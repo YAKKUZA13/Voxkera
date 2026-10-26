@@ -1,0 +1,11 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { root, names, run, removeOwned } from './lib.mjs';
+const check=process.argv.includes('--typecheck');
+for (const name of [...names,...(check?['example-character']:[])]) {
+  const dir=path.join(root,name==='example-character'?'examples/character':`packages/${name}`);
+  const dist=path.join(dir,'dist');
+  if (!check && fs.existsSync(dist)) removeOwned(dist,dir);
+  console.log(`${check?'CHECK':'BUILD'} ${name}`);
+  process.stdout.write(run([path.join(root,'node_modules/typescript/bin/tsc'),'-p',path.join(dir,'tsconfig.json'),...(check?['--noEmit']:[])]));
+}

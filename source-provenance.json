@@ -1,0 +1,280 @@
+{
+  "source": "Tower",
+  "sourceHead": "26b3a757afb9b3f887c57cb0266c7af29d37b35d",
+  "workingTreeWasDirty": true,
+  "note": "Working-file extraction; no Git history rewrite, publication or license grant. Original hashes are before separating game content.",
+  "originalModules": [
+    {
+      "file": "packages/engine-recipe/src/character-schema.ts",
+      "classification": "engine",
+      "sha256": "e4ecb86fec7e00a549ee6883e33227851068c0a325535e3e4e21ca8943a6a025"
+    },
+    {
+      "file": "packages/engine-recipe/src/character-validate.ts",
+      "classification": "engine",
+      "sha256": "28a90440483eba212a1bfb79db4d702ba8ed935e873cb468a2c077cf7ed69d08"
+    },
+    {
+      "file": "packages/engine-recipe/src/compile.ts",
+      "classification": "engine",
+      "sha256": "98e8bbe0e90b967c58e8995285b527f0c38d970fe6acc05a345796168eda89f5"
+    },
+    {
+      "file": "packages/engine-recipe/src/errors.ts",
+      "classification": "engine",
+      "sha256": "c9939c40cdf0d8b848f469641bafbcee2bd5f13108031d46ceff947f3d1f1e96"
+    },
+    {
+      "file": "packages/engine-recipe/src/index.ts",
+      "classification": "engine",
+      "sha256": "2a347f6507d9631b6fc02bb5c2f322e1ad850535dd57572cfbbac2ee8180db3b"
+    },
+    {
+      "file": "packages/engine-recipe/src/place.ts",
+      "classification": "engine",
+      "sha256": "7897daec09e5feecd1189eaac5eb9dfc5e044ee9898320e64a2244cf2b254bbe"
+    },
+    {
+      "file": "packages/engine-recipe/src/types.ts",
+      "classification": "engine",
+      "sha256": "c9bc8f3b3a1b2893181be02c7f0ac6b6a63c1e996485358f39280fa39bd225bf"
+    },
+    {
+      "file": "packages/engine-recipe/src/xorshift32.ts",
+      "classification": "engine",
+      "sha256": "e7259948485f0493e94ad930ec03434b1a7fffed46358fb10e9d3676f732e130"
+    },
+    {
+      "file": "packages/engine-scene/src/fragment.ts",
+      "classification": "engine",
+      "sha256": "5092345a8d52cf0f6da2ba673385e0b17295333a7f3b5d960532217054563d7e"
+    },
+    {
+      "file": "packages/engine-scene/src/index.ts",
+      "classification": "engine",
+      "sha256": "fe8baad720ef20381e42f3398d6c25108b00874ab4243d5b7b8ba00a22fe82a7"
+    },
+    {
+      "file": "packages/engine-scene/src/nav-grid.ts",
+      "classification": "engine",
+      "sha256": "a1053f2985d71d277ae9aa5ef7ad6770634c8d8910b72461a5611a4086e88548"
+    },
+    {
+      "file": "packages/engine-scene/src/random.ts",
+      "classification": "engine",
+      "sha256": "0681b65ff4ec24b87b5a75ba92793de0f623f71d0d29a5c9166ea00b40143237"
+    },
+    {
+      "file": "packages/engine-scene/src/types.ts",
+      "classification": "engine",
+      "sha256": "9ac01db7c7aa7f374676311fa5c9a9a666adcd15cc1044fa075f3714b37806cf"
+    },
+    {
+      "file": "packages/engine-scene/src/validate.ts",
+      "classification": "engine",
+      "sha256": "178c64a382c54dbf4a14ec1ec6086e028de40b7fb08ec38fd98de4bf9cdde84a"
+    },
+    {
+      "file": "packages/engine-terrain/src/grid-math.ts",
+      "classification": "engine",
+      "sha256": "c5e6a29d51cc91c906c3a85f1dfbe84c1231b95ca0db0c0a9fbeda28b21d672e"
+    },
+    {
+      "file": "packages/engine-terrain/src/index.ts",
+      "classification": "engine",
+      "sha256": "a9840a0a30101d1a0b943b4e15e846bbd1da76bf1540d8a0a98094c57cc8886a"
+    },
+    {
+      "file": "packages/engine-terrain/src/navigation.ts",
+      "classification": "engine",
+      "sha256": "c7dc9a31a5d317b016263c9006e4e56cd971eb07536264c2a29f7a298f5b3e0d"
+    },
+    {
+      "file": "packages/scene-babylon/src/area-effects.ts",
+      "classification": "engine",
+      "sha256": "2d8116b1cc58f3062e1562de226900d23d846c6c8e236d214c802c2e34e409b2"
+    },
+    {
+      "file": "packages/scene-babylon/src/index.ts",
+      "classification": "engine",
+      "sha256": "2287cde2ca9b2b35d1936cf3c89521038336774fb4ea754d76532779c2e07cd7"
+    },
+    {
+      "file": "packages/voxel-babylon/src/character-asset-rig.ts",
+      "classification": "engine",
+      "sha256": "8d891e4bb2158fe7e6fcacd1dbb9d81fabc887014067f3525596d420197291bd"
+    },
+    {
+      "file": "packages/voxel-babylon/src/character-material.ts",
+      "classification": "engine",
+      "sha256": "3197cd26d9721c97799ae19cfebdb38a65b6d735f3268638f5d269b47f578d25"
+    },
+    {
+      "file": "packages/voxel-babylon/src/character-rig-handle.ts",
+      "classification": "engine",
+      "sha256": "4a5229ac18f94915a09624427163b6ae454df4a36bb142f67229d541e809b088"
+    },
+    {
+      "file": "packages/voxel-babylon/src/character-template.ts",
+      "classification": "engine",
+      "sha256": "f479edce479ad8094e64e5350351c5b06a348742905df3927f504789889d7ee2"
+    },
+    {
+      "file": "packages/voxel-babylon/src/index.ts",
+      "classification": "engine",
+      "sha256": "a2e40efbeeacf7cda8c9a6074cf174a1d96ec13576d66280afec91b915371550"
+    },
+    {
+      "file": "packages/voxel-babylon/src/rig.ts",
+      "classification": "engine",
+      "sha256": "fa1c1c39c000d64a9726f37f3a0db28d94bb956afaf9c534fcdcfd4280f1f646"
+    },
+    {
+      "file": "packages/voxel-babylon/src/voxel-geometry.ts",
+      "classification": "engine",
+      "sha256": "0128b4cca0342e3fdf453ec20256b25c2b4d7ee6dd653c404637468d492766af"
+    },
+    {
+      "file": "packages/voxel-babylon/src/voxel-material-mesh.ts",
+      "classification": "engine",
+      "sha256": "9c09e3ae3bde6baee68171234c3651697faeb90784de07f92deda44bcfb5e87c"
+    },
+    {
+      "file": "packages/voxel-babylon/src/voxel-stage.ts",
+      "classification": "engine",
+      "sha256": "cbaf2e2f02abc3cc54ac5c57ef7893c24a89546fc05476dc1e196294950bee66"
+    },
+    {
+      "file": "packages/voxel-core/src/character-animation.ts",
+      "classification": "engine",
+      "sha256": "ff37c3f3257fbd91e6a6bd312bbd8861ebd238357b6f7567ea4f8a75e7127f82"
+    },
+    {
+      "file": "packages/voxel-core/src/character-animator.ts",
+      "classification": "engine",
+      "sha256": "37e1af4a461f3a35664adbea968e82b98c0c3315176fc884ba12081331667ebc"
+    },
+    {
+      "file": "packages/voxel-core/src/character-asset.ts",
+      "classification": "engine",
+      "sha256": "d6ad0786c735d35e9bac74bca69a81fad8e5b2b1211580632fc06e9be40899aa"
+    },
+    {
+      "file": "packages/voxel-core/src/dark-palette.ts",
+      "classification": "mixed-split-before-extraction",
+      "sha256": "108701de961e3099ddb812015e4e18767731db7769a11eec848a90f0d3395fce"
+    },
+    {
+      "file": "packages/voxel-core/src/index.ts",
+      "classification": "engine",
+      "sha256": "6f43ed88821bb1077bd372c06ab8e5a6c5f0c9e541df9ce6b5c467012bebd416"
+    },
+    {
+      "file": "packages/voxel-core/src/rig-motion.ts",
+      "classification": "engine",
+      "sha256": "eb673531d3780c22afe820db1cefcd96b97faf69241927f1a23999b21b19584e"
+    },
+    {
+      "file": "packages/voxel-core/src/types.ts",
+      "classification": "engine",
+      "sha256": "0362e565ca08ba242c3406a3eb72b8ee4f8ed6a5ed44c78763f9a5e466a51bdd"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-builders.ts",
+      "classification": "game-content-stay-in-Tower",
+      "sha256": "5faaaccb053283356108084552fba54554beb71e162683f59e2c69202dd7ba43"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-greedy.ts",
+      "classification": "engine",
+      "sha256": "e16e50a56493a71960e025ce5de378900c09986f58ed46913ddf4be22658b899"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-helpers.ts",
+      "classification": "engine",
+      "sha256": "04d699b8c108cd45b70750538abf28d11e6980c5bb063b2d4b9822d2d27fa8ba"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-io/vox-importer.ts",
+      "classification": "engine",
+      "sha256": "573b1f179dddc0676069775318a9c8312ccac6f7cfc4b1217904f0df07961c10"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-io/vox-writer.ts",
+      "classification": "engine",
+      "sha256": "b9630c8d3cb91fa01a4e068a55ec53ca0da3872a50d64dad3699185a89e14d31"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-kit/kit-assembler.ts",
+      "classification": "game-content-stay-in-Tower",
+      "sha256": "8b0ffff8def45ed14623b90b8f8aed5e62279c596e8e5247b8a4734bf18a40cc"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-kit/parts-library.ts",
+      "classification": "game-content-stay-in-Tower",
+      "sha256": "6b03b677c6eb3b06a1db5815c1c7e91dd4c58eebf9fdf31e808fa6f4a6ee4eb6"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-masonry.ts",
+      "classification": "engine",
+      "sha256": "37108bd896df694d4ca82bd15a38c76f3a2f1e42400653ed3397b2da71fb8d05"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-material-geometry.ts",
+      "classification": "engine",
+      "sha256": "d2ce95bbf705c4a1811525b3921c61708163e07be0ac085551c862c0cf3c6258"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-palette-core.ts",
+      "classification": "mixed-split-before-extraction",
+      "sha256": "d862f538a6e1612856275ae2dbc597957765237385929111c9b03a5b096ddabb"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-parts-types.ts",
+      "classification": "engine",
+      "sha256": "5d481b4533adf4c2a965ff8648db6cad81a26ed1d94f15438a654dd84d8dac27"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-sdf.ts",
+      "classification": "engine",
+      "sha256": "4ab611dd6be10243801f0e6bc0bc573027075fd9ec91bc1871c63ff0c0f726fc"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-solid-voxelization.ts",
+      "classification": "engine",
+      "sha256": "85bffe7c35fcd64382330f0be5f56dcab638a25e27a65134cce553700a478cd3"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-stamps/voxel-stamps.ts",
+      "classification": "mixed-split-before-extraction",
+      "sha256": "1f37139b2e7d704d2a4ce9326a0e29a6bb3d34fc0bc68605d92731e4fc609e09"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-traversal.ts",
+      "classification": "engine",
+      "sha256": "d04e9586324c2e4f08174838d7ce8c50cbabd60b3ed3a2694f04fda8e13252ae"
+    },
+    {
+      "file": "packages/voxel-core/src/voxel-visualhull.ts",
+      "classification": "engine",
+      "sha256": "b116c9a96821c7b3f1c3a8028850f0a56e723658790b6017275fd312298f6647"
+    }
+  ],
+  "supportingFiles": [
+    {
+      "source": "packages/engine-recipe/README.md",
+      "target": "docs/character-contract.md",
+      "sourceSha256": "e847a99d792886bc46c721338a01a8be2ec13e98013f6812a2d8596f1d1523ac"
+    },
+    {
+      "source": "packages/voxel-babylon/README.md",
+      "target": "docs/voxel-babylon-guide.md",
+      "sourceSha256": "88ee7084d729ab40f327430b401bc9add0d0d29554b521f560ba73280685ecd8"
+    },
+    {
+      "source": "packages/engine-terrain/demo/heightmap-demo.ts",
+      "target": "demos/heightmap-demo.ts",
+      "sourceSha256": "5fa2ca2c1487338d226cce1f776e3e53abeae77b1a5c7235d0cfd2c41729477c"
+    }
+  ]
+}

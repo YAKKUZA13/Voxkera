@@ -1,0 +1,348 @@
+{
+  "capturedAt": "2026-10-26T19:43:59.852Z",
+  "backend": "WebGL / SwiftShader",
+  "mockups": false,
+  "packages": [
+    {
+      "name": "@voxkera/engine-recipe",
+      "version": "0.1.0",
+      "integrity": "sha512-ilFGja4hma8oUnIFaDzk4sVIio2/2wAeZowmgl7JmSojT7bVQQrBYiFZuHUy8u7+xfWPIl4+5eoODiWTxeEbhw=="
+    },
+    {
+      "name": "@voxkera/engine-terrain",
+      "version": "0.1.0",
+      "integrity": "sha512-X6grhZFLvhNttrwwULIUBmwNYCXJ6/bzAQZPPxHjwsZskEv1+R1plZj71mrUfZS3PF5+5zWpZ1El3C3Hw/JaFA=="
+    },
+    {
+      "name": "@voxkera/engine-scene",
+      "version": "0.1.0",
+      "integrity": "sha512-2fl7PBJFb5sz76N4oJYOuQq9Jj8tqH3wpEYppiAekNUSHjbmr/KrrTN+6MBxlmYqZq0V5Jpfj2ZZ14DEVnhaxg=="
+    },
+    {
+      "name": "@voxkera/voxel-core",
+      "version": "0.1.0",
+      "integrity": "sha512-C4V7ZKgblouXLMU3RRESxth1p/8zLxX+5KwRBK3lF2knCd7immZw/o8Z274SwBXGDNkmPdm7rXzDk8fG0h7iHw=="
+    },
+    {
+      "name": "@voxkera/voxel-babylon",
+      "version": "0.1.0",
+      "integrity": "sha512-e5vOIsfRi/a8T+UOfC5PC44TApDmfKARtZfpbbjg4wJPqS9ewl07bayAMjWPZDYgS8krQ5PTEq5t2ZZ9SwdNgQ=="
+    },
+    {
+      "name": "@voxkera/scene-babylon",
+      "version": "0.1.0",
+      "integrity": "sha512-1hX8G+IoOnizvgNd6d8EWfrHsUVaBPSHAhHW/cFEP29LZolWv6OA2VI37l3+0idTJUUTjLDBX2ZfleoIxC7WHw=="
+    }
+  ],
+  "captures": [
+    {
+      "filename": "character-attachments.png",
+      "title": "Character recipe, articulated pose and socket-mounted equipment",
+      "testedWorkspace": "D:\\projeckt\\Voxkera",
+      "url": "http://127.0.0.1:50114/",
+      "packageApis": [
+        "engine-recipe",
+        "voxel-core",
+        "voxel-babylon"
+      ],
+      "visual": {
+        "colors": 306,
+        "foreground": 66658,
+        "samples": 1116416
+      },
+      "stats": {
+        "frames": 51,
+        "ready": true,
+        "meshes": 26,
+        "nodes": 19,
+        "materials": 9,
+        "geometries": 14,
+        "activeMeshes": 14
+      },
+      "sha256": "d19c80d897989a881db006a0ff89a09ba312d41c17d0d5d0a5230239251de417",
+      "source": "standalone example",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "filename": "character-creature.png",
+      "title": "Non-humanoid character recipe and independent material regions",
+      "testedWorkspace": "D:\\projeckt\\Voxkera",
+      "url": "http://127.0.0.1:50114/",
+      "packageApis": [
+        "engine-recipe",
+        "voxel-core",
+        "voxel-babylon"
+      ],
+      "visual": {
+        "colors": 223,
+        "foreground": 98443,
+        "samples": 1116416
+      },
+      "stats": {
+        "frames": 79,
+        "ready": true,
+        "meshes": 15,
+        "nodes": 10,
+        "materials": 4,
+        "geometries": 8,
+        "activeMeshes": 8
+      },
+      "sha256": "bddeb6278677f09b5fe09ab4becf8e3ad6b859f99d782cadbaf4ebf63a713561",
+      "source": "standalone example",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "filename": "materials-courtyard.png",
+      "title": "Procedural masonry, recessed joints, light and emissive regions",
+      "testedWorkspace": "D:\\projeckt\\Tower",
+      "url": "http://127.0.0.1:5173/#material",
+      "packageApis": [
+        "voxel-core",
+        "voxel-babylon"
+      ],
+      "visual": {
+        "colors": 6544,
+        "foreground": 299940,
+        "samples": 1089536
+      },
+      "stats": {
+        "frames": 37,
+        "meshes": 10,
+        "nodes": 0,
+        "materials": 16,
+        "ready": true,
+        "activeMeshes": 9,
+        "clearColor": [
+          0.018,
+          0.021,
+          0.025,
+          1
+        ],
+        "drawCalls": 1575,
+        "cameraMode": 1,
+        "postProcesses": [
+          {
+            "name": "voxel-stage:pixels",
+            "ready": true,
+            "width": 732,
+            "height": 540,
+            "error": ""
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1220,
+          "height": 900,
+          "top": 0,
+          "right": 1220,
+          "bottom": 900,
+          "left": 0
+        },
+        "scrollY": 0,
+        "projection": [
+          -6.777777777777779,
+          6.777777777777779,
+          -5,
+          5
+        ],
+        "isWebGPU": false,
+        "engineDescription": "WebGL2",
+        "adapterInfo": {
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "renderWidth": 1220,
+        "renderHeight": 900,
+        "firstFrameMs": 288.80000001192093,
+        "cpuRenderMs": 3.643243240343558,
+        "gpuFrameMs": 61.90764444444445,
+        "timingNote": "CPU is render submission only; null GPU means no timing samples. Not a mobile benchmark."
+      },
+      "sha256": "0a9352e92aeb8cd735ddeffb155c017890e5c788b6361337bbe8220c199925de",
+      "source": "Tower Voxel Lab",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "filename": "scene-kit-ritual.png",
+      "title": "Instanced scene kit with PBR materials, emitters and shadows; Tower-authored fixture",
+      "testedWorkspace": "D:\\projeckt\\Tower",
+      "url": "http://127.0.0.1:5173/#material",
+      "packageApis": [
+        "engine-scene",
+        "scene-babylon",
+        "voxel-babylon"
+      ],
+      "visual": {
+        "colors": 18288,
+        "foreground": 908145,
+        "samples": 1089536
+      },
+      "stats": {
+        "frames": 66,
+        "meshes": 472,
+        "nodes": 440,
+        "materials": 36,
+        "ready": true,
+        "activeMeshes": 424,
+        "clearColor": [
+          0.018,
+          0.021,
+          0.025,
+          1
+        ],
+        "drawCalls": 4047,
+        "cameraMode": 1,
+        "postProcesses": [
+          {
+            "name": "voxel-stage:pixels",
+            "ready": true,
+            "width": 732,
+            "height": 540,
+            "error": ""
+          }
+        ],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1220,
+          "height": 900,
+          "top": 0,
+          "right": 1220,
+          "bottom": 900,
+          "left": 0
+        },
+        "scrollY": 0,
+        "projection": [
+          -6.032222222222223,
+          6.032222222222223,
+          -4.45,
+          4.45
+        ],
+        "isWebGPU": false,
+        "engineDescription": "WebGL2",
+        "adapterInfo": {
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "renderWidth": 1220,
+        "renderHeight": 900,
+        "firstFrameMs": 288.80000001192093,
+        "cpuRenderMs": 4.984848482590733,
+        "gpuFrameMs": 71.60355882352941,
+        "timingNote": "CPU is render submission only; null GPU means no timing samples. Not a mobile benchmark."
+      },
+      "sha256": "ea968c7aa52e1bf16d2f4af039ad0a093635f977a42eaa9a5962eda9087e0219",
+      "source": "Tower Voxel Lab",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "filename": "greedy-meshing.png",
+      "title": "Greedy meshing and voxel statistics; Tower-authored model",
+      "testedWorkspace": "D:\\projeckt\\Tower",
+      "url": "http://127.0.0.1:5173/#material",
+      "packageApis": [
+        "voxel-core",
+        "voxel-babylon"
+      ],
+      "visual": {
+        "colors": 632,
+        "foreground": 104048,
+        "samples": 1089536
+      },
+      "stats": {
+        "frames": 132,
+        "meshes": 2,
+        "nodes": 0,
+        "materials": 3,
+        "ready": true,
+        "activeMeshes": 2,
+        "clearColor": [
+          0.08,
+          0.08,
+          0.14,
+          1
+        ],
+        "drawCalls": 4381,
+        "cameraMode": 0,
+        "postProcesses": [],
+        "canvasRect": {
+          "x": 0,
+          "y": 0,
+          "width": 1220,
+          "height": 900,
+          "top": 0,
+          "right": 1220,
+          "bottom": 900,
+          "left": 0
+        },
+        "scrollY": 0,
+        "projection": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "isWebGPU": false,
+        "engineDescription": "WebGL2",
+        "adapterInfo": {
+          "vendor": "Google Inc. (Google)",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+        },
+        "renderWidth": 1220,
+        "renderHeight": 900,
+        "firstFrameMs": 288.80000001192093,
+        "cpuRenderMs": 4.439166665325562,
+        "gpuFrameMs": 42.92868857142857,
+        "timingNote": "CPU is render submission only; null GPU means no timing samples. Not a mobile benchmark."
+      },
+      "sha256": "288e57502d5f02905163f438dab3e21e0c00c635b3e83237c1dcf041e5afe781",
+      "source": "Tower Voxel Lab",
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "filename": "rts-overview.png",
+      "title": "Tower RTS integration",
+      "source": "Tower RTS browser regression",
+      "testedWorkspace": "D:\\projeckt\\Tower",
+      "width": 1584,
+      "height": 805,
+      "sha256": "c0254ef8d7f9f1826f3900ad90c9ca92b108f27d398e6b70c2fdd7165d0386f5"
+    },
+    {
+      "filename": "rts-fortress.png",
+      "title": "Tower-owned procedural fortress",
+      "source": "Tower RTS browser regression",
+      "testedWorkspace": "D:\\projeckt\\Tower",
+      "width": 1584,
+      "height": 805,
+      "sha256": "7cb1bf10e3550df23a6d00ba102bf32f0586bf73c487c68181a7308a79aafbf9"
+    },
+    {
+      "filename": "rts-meteor.png",
+      "title": "Meteor rendering",
+      "source": "Tower RTS browser regression",
+      "testedWorkspace": "D:\\projeckt\\Tower",
+      "width": 1584,
+      "height": 805,
+      "sha256": "df3916cabc4ea9a9cae18723ab6ac92af9f4df9e64d9c44f97296e4287754624"
+    },
+    {
+      "filename": "rts-frost.png",
+      "title": "Frost area effect",
+      "source": "Tower RTS browser regression",
+      "testedWorkspace": "D:\\projeckt\\Tower",
+      "width": 1584,
+      "height": 805,
+      "sha256": "acc00ec6b7709be5edc4ee95de02501ed8098443f380277a2e8ae211558118a3"
+    }
+  ]
+}

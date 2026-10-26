@@ -1,0 +1,33 @@
+{
+  "name": "@voxkera/scene-babylon",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "dependencies": {
+    "@voxkera/engine-scene": "0.1.0"
+  },
+  "peerDependencies": {
+    "@babylonjs/core": "7.54.3"
+  },
+  "devDependencies": {
+    "@babylonjs/core": "7.54.3"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  }
+}
