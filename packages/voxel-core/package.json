@@ -1,8 +1,17 @@
 {
   "name": "@voxkera/voxel-core",
+  "description": "Renderer-independent voxel geometry, greedy meshing, VOX I/O and character animation for Voxkera.",
+  "homepage": "https://github.com/YAKKUZA13/Voxkera/tree/main/packages/voxel-core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YAKKUZA13/Voxkera.git",
+    "directory": "packages/voxel-core"
+  },
+  "bugs": { "url": "https://github.com/YAKKUZA13/Voxkera/issues" },
+  "keywords": ["voxkera", "voxel", "greedy-meshing", "sdf", "vox", "animation", "typescript", "esm"],
   "version": "0.1.0",
-  "private": true,
-  "license": "UNLICENSED",
+  "private": false,
+  "license": "MIT",
   "files": [
     "dist",
     "README.md"
@@ -23,5 +32,9 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

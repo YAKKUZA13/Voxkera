@@ -1,0 +1,24 @@
+# Voxkera documentation
+
+Start with the [root README](../README.md#quick-start) to install the published packages or run the character editor.
+
+| Task | Guide |
+| --- | --- |
+| Choose an API or inspect exported types | [Public API](public-api.md) |
+| Author a character, animation or attachment | [Character contract](character-contract.md) |
+| Render voxel meshes, rigs and lighting stages | [Babylon guide](voxel-babylon-guide.md) |
+| Configure TypeScript for pure packages or Babylon adapters | [TypeScript compatibility](typescript-compatibility.md) |
+| Reproduce the screenshots | [Showcase and capture provenance](showcase.md) |
+| Publish packages or connect Tower / GitHub Pages | [Publishing](publishing.md) |
+| Set up the repository's About and npm links | [Repository presentation](repository-presentation.md) |
+| Change a package or contribute a fix | [Contributing](../CONTRIBUTING.md) |
+| Review release changes | [Changelog](../CHANGELOG.md) |
+
+## Package guides
+
+- [engine-recipe](../packages/engine-recipe/README.md): recipe and character validation.
+- [engine-terrain](../packages/engine-terrain/README.md): grid transforms, heights and navigation.
+- [engine-scene](../packages/engine-scene/README.md): scene contracts and deterministic composition.
+- [voxel-core](../packages/voxel-core/README.md): geometry, VOX I/O and character animation.
+- [voxel-babylon](../packages/voxel-babylon/README.md): Babylon voxel and character rendering.
+- [scene-babylon](../packages/scene-babylon/README.md): Babylon scene kits and effects.

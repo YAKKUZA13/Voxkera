@@ -1,6 +1,6 @@
 # Публикация Voxkera в npm и RTS на GitHub Pages
 
-Публикация и деплой в этой сессии не выполнялись. Шесть библиотек пока имеют `private: true`, `UNLICENSED`; root и character example должны оставаться private. Подготовлены release helper, переключение dependency transport в Tower и Pages workflow.
+Релиз `0.1.0` опубликован с лицензией MIT: все шесть библиотек доступны в публичном npm, registry integrity совпадает с проверенными tarballs. Результат записан в `artifacts/release-0.1.0-state.json`. Root и character example остаются private. Для следующего релиза нужна новая версия, например `0.1.1`: повторять публикацию `0.1.0` нельзя. Удалённый GitHub Pages deploy выполняется отдельно.
 
 ## 1. Учётная запись и лицензия
 
@@ -8,7 +8,7 @@
 
 Включите 2FA в npm. Для первой ручной публикации используйте `npm login`; токен в исходники и Pages workflow не требуется. Прямой public publish требует 2FA либо соответствующий granular token. Источник: [npm scoped publishing](https://docs.npmjs.com/creating-and-publishing-scoped-public-packages/).
 
-Выберите лицензию для своего кода и создайте полный `LICENSE` в корне Voxkera с корректными copyright holders. Ниже **MIT — пример, а не уже выбранная лицензия**. Release helper копирует предоставленный текст, не придумывает правообладателя и не выбирает лицензию автоматически.
+В этом репозитории выбрана MIT, полный текст находится в корневом `LICENSE` и скопирован в каждую библиотеку. Для другого проекта заранее выберите лицензию и создайте полный текст с корректными copyright holders. Release helper копирует предоставленный текст, не выбирая лицензию автоматически.
 
 ## 2. Подготовить локальный релиз
 
@@ -17,17 +17,17 @@ Set-Location D:\projeckt\Voxkera
 npm.cmd ci
 
 # Сначала посмотреть план без записи:
-npm.cmd run release:prepare -- --version 0.1.0 --license MIT --license-file LICENSE --repository https://github.com/YOUR_ACCOUNT/Voxkera --dry-run
+npm.cmd run release:prepare -- --version 0.1.1 --license MIT --license-file LICENSE --repository https://github.com/YAKKUZA13/Voxkera --dry-run
 
-# После создания выбранного LICENSE и подстановки настоящего repository URL:
-npm.cmd run release:prepare -- --version 0.1.0 --license MIT --license-file LICENSE --repository https://github.com/YOUR_ACCOUNT/Voxkera
+# Подготовка следующего релиза; 0.1.0 уже опубликован:
+npm.cmd run release:prepare -- --version 0.1.1 --license MIT --license-file LICENSE --repository https://github.com/YAKKUZA13/Voxkera
 npm.cmd run ci
 npm.cmd run smoke:browser
 ```
 
 Helper устанавливает `private: false` и `publishConfig.access: public` только шести библиотекам, синхронизирует версии и internal dependencies, добавляет license/repository metadata и обновляет lockfile. Root и example сохраняют `private: true`. Ничего не публикуется.
 
-`0.1.0` — пример первого registry release. Убедитесь, что выбранная версия ещё не опубликована; использованную npm version нельзя переиспользовать. При следующем изменении задайте новую версию, например `0.1.1`. Старые vendored tarballs в Tower не перезаписывайте.
+Ниже команды показывают следующий релиз `0.1.1`; первый релиз `0.1.0` уже опубликован. Убедитесь, что выбранная новая версия ещё свободна: использованную npm version нельзя переиспользовать. Старые vendored tarballs в Tower не перезаписывайте.
 
 Просмотрите diff, package file lists и API. README screenshots находятся вне library package files и не раздувают npm tarballs. Babylon остаётся peer dependency 7.54.3, не включается в bundle движка.
 
@@ -60,12 +60,14 @@ foreach ($p in $packages) {
   if ($LASTEXITCODE -ne 0) { throw "Publish failed: $p" }
 }
 
-npm.cmd view @voxkera/voxel-babylon@0.1.0 version peerDependencies --json
+npm.cmd view @voxkera/voxel-babylon@0.1.1 version peerDependencies --json
 ```
 
 Не используйте массовую публикацию всех workspaces: example не является распространяемой библиотекой. В случае частичной публикации не меняйте исходники под уже использованной версией; продолжите оставшиеся пакеты либо подготовьте согласованный следующий release.
 
-Если выбрана prerelease-версия вроде `0.1.1-rc.0`, явно укажите dist-tag, например `--tag next`, и в dry run, и в настоящей публикации. Для стабильного `0.1.0` команды выше используют стандартный `latest`.
+После успешного `npm publish` сообщение `Your package is being processed` означает проверку npm перед доступностью установки. В этот период `npm view` и `npm install` могут возвращать E404. Обычно проверка занимает около пяти минут, при нагрузке — 15 минут и больше; повторно публиковать ту же версию не нужно. Дождитесь доступности всех шести пакетов, затем сравните `npm view <package>@<version> dist.integrity` с `artifacts/packages/manifest.json`. Источник: [npm publish-time scanning](https://github.blog/changelog/2026-07-28-npm-publish-time-malware-scanning-and-dual-use-metadata/).
+
+Если выбрана prerelease-версия вроде `0.1.1-rc.0`, явно укажите dist-tag, например `--tag next`, и в dry run, и в настоящей публикации. Для стабильного `0.1.1` команды выше используют стандартный `latest`.
 
 Для последующих автоматических releases можно настроить [npm trusted publishing через OIDC](https://docs.npmjs.com/trusted-publishers/) для каждого пакета и отдельного GitHub release workflow. Текущие Node 24/npm 11.6.2 удовлетворяют минимальным требованиям OIDC; стандартный CI намеренно не публикует. Pages build читает public npm dependencies без publish token.
 
@@ -75,15 +77,15 @@ npm.cmd view @voxkera/voxel-babylon@0.1.0 version peerDependencies --json
 
 ```powershell
 Set-Location D:\projeckt\Tower
-npm.cmd run engine:source -- registry --version 0.1.0 --dry-run
-npm.cmd run engine:source -- registry --version 0.1.0
+npm.cmd run engine:source -- registry --version 0.1.1 --dry-run
+npm.cmd run engine:source -- registry --version 0.1.1
 npm.cmd run typecheck
 npm.cmd run smoke:rts
 npm.cmd run smoke:engine:consumer
 npm.cmd run build:pages
 ```
 
-Переключатель сначала проверяет наличие всех шести версий в npm. Затем заменяет `file:*.tgz` на точные registry versions в root/client/shared/lab manifests, выполняет install и проверяет lockfile/установленные пакеты. `check:engine` принимает оба transport, запрещая source links, deep imports и смешанные версии. В consumer smoke устанавливается именно выбранный transport.
+Переключатель сначала проверяет наличие всех шести версий в npm. Затем заменяет `file:*.tgz` на точные registry versions в root/client/shared/lab manifests, повторно разрешает только engine-записи через `npm install --package-lock-only` и выполняет чистый `npm ci`. Это необходимо и при одинаковом номере версии: обычный install может сохранить прежний `file:` URL и integrity. Остальные зависимости остаются зафиксированными. `check:engine` проверяет lockfile/установленные пакеты, запрещая source links, deep imports и смешанные версии. В consumer smoke устанавливается именно выбранный transport.
 
 Вернуться к vendored artifacts:
 
@@ -91,11 +93,11 @@ npm.cmd run build:pages
 npm.cmd run engine:source -- vendor
 ```
 
-Registry installation до настоящей публикации не выполнялась: она требует существования ваших public packages. Проверены текущий tarball transport и dry-run плана переключения.
+Tower уже переключён на публичные `@voxkera/*@0.1.0`; чистый `npm ci` завершился успешно. Установленные пакеты имеют MIT license, их lockfile integrity совпадает с проверенными опубликованными архивами. Логи дальнейших проверок находятся в `Tower/artifacts/voxkera-migration/registry-*.log`.
 
 ## 5. GitHub Pages
 
-**npm publication не обязательна для Pages.** Текущий Tower уже собирается из committed `vendor/voxkera/*.tgz` и lockfile. Если выбираете этот вариант, добавьте vendor archives в Git; одного локального node_modules недостаточно. После registry switch зафиксируйте изменённые manifests и lockfile.
+Текущий Tower устанавливает движок из публичного npm: Pages workflow не требует npm token или соседнего Voxkera checkout. Зафиксируйте изменённые manifests и lockfile вместе с workflow. Vendor transport остаётся запасным вариантом; при его использовании архивы `vendor/voxkera/*.tgz` тоже должны находиться в Git, одного локального node_modules недостаточно.
 
 В GitHub репозитории Tower выберите **Settings → Pages → Build and deployment → Source: GitHub Actions**. Workflow `.github/workflows/pages.yml` собирает и загружает `client/dist`, затем выполняет Pages deploy при push в `main` либо ручном запуске.
 

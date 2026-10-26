@@ -1,8 +1,17 @@
 {
   "name": "@voxkera/voxel-babylon",
+  "description": "Babylon.js adapter for Voxkera voxel meshes, material regions, character rigs, sockets and lighting stages.",
+  "homepage": "https://github.com/YAKKUZA13/Voxkera/tree/main/packages/voxel-babylon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YAKKUZA13/Voxkera.git",
+    "directory": "packages/voxel-babylon"
+  },
+  "bugs": { "url": "https://github.com/YAKKUZA13/Voxkera/issues" },
+  "keywords": ["voxkera", "voxel", "babylonjs", "3d", "character", "animation", "typescript", "esm"],
   "version": "0.1.0",
-  "private": true,
-  "license": "UNLICENSED",
+  "private": false,
+  "license": "MIT",
   "files": [
     "dist",
     "README.md"
@@ -29,5 +38,9 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

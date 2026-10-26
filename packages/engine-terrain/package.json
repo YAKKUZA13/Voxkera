@@ -1,8 +1,17 @@
 {
   "name": "@voxkera/engine-terrain",
+  "description": "Renderer-independent grid math, height sampling and navigation utilities for Voxkera.",
+  "homepage": "https://github.com/YAKKUZA13/Voxkera/tree/main/packages/engine-terrain#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YAKKUZA13/Voxkera.git",
+    "directory": "packages/engine-terrain"
+  },
+  "bugs": { "url": "https://github.com/YAKKUZA13/Voxkera/issues" },
+  "keywords": ["voxkera", "terrain", "grid", "heightmap", "pathfinding", "navigation", "typescript", "esm"],
   "version": "0.1.0",
-  "private": true,
-  "license": "UNLICENSED",
+  "private": false,
+  "license": "MIT",
   "files": [
     "dist",
     "README.md"
@@ -21,5 +30,9 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

@@ -1,8 +1,17 @@
 {
   "name": "@voxkera/engine-scene",
+  "description": "Renderer-independent scene contracts, validation, seeded randomness and fragment composition for Voxkera.",
+  "homepage": "https://github.com/YAKKUZA13/Voxkera/tree/main/packages/engine-scene#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YAKKUZA13/Voxkera.git",
+    "directory": "packages/engine-scene"
+  },
+  "bugs": { "url": "https://github.com/YAKKUZA13/Voxkera/issues" },
+  "keywords": ["voxkera", "scene", "procedural-generation", "deterministic", "validation", "typescript", "esm"],
   "version": "0.1.0",
-  "private": true,
-  "license": "UNLICENSED",
+  "private": false,
+  "license": "MIT",
   "files": [
     "dist",
     "README.md"
@@ -21,5 +30,9 @@
     "build": "tsc",
     "typecheck": "tsc --noEmit"
   },
-  "dependencies": {}
+  "dependencies": {},
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

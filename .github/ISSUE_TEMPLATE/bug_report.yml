@@ -1,0 +1,35 @@
+name: Bug report
+description: Report a reproducible problem with a Voxkera package.
+body:
+  - type: input
+    id: packages
+    attributes:
+      label: Package and version
+      placeholder: "@voxkera/voxel-babylon@0.1.0"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Node or browser version, operating system, Babylon version and graphics backend when applicable.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide a small example or repository link and exact steps to reproduce.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Logs or screenshots
+      description: Include relevant output without credentials or personal data.
