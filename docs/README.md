@@ -6,6 +6,8 @@ Start with the [root README](../README.md#quick-start) to install the published 
 | --- | --- |
 | Choose an API or inspect exported types | [Public API](public-api.md) |
 | Author a character, animation or attachment | [Character contract](character-contract.md) |
+| Generate character JSON in an ordinary chat | [Chat authoring](chat-authoring.md) |
+| Review asset-pipeline evidence and remaining release gates | [2026-10-27 checkpoint](asset-contract-checkpoint-2026-10-27.md) |
 | Render voxel meshes, rigs and lighting stages | [Babylon guide](voxel-babylon-guide.md) |
 | Configure TypeScript for pure packages or Babylon adapters | [TypeScript compatibility](typescript-compatibility.md) |
 | Reproduce the screenshots | [Showcase and capture provenance](showcase.md) |

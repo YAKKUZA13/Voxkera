@@ -11,6 +11,7 @@ export * from './xorshift32.js';
 export { compile, type CompileResult } from './compile.js';
 export * from './character-schema.js';
 export * from './character-validate.js';
+export { createCharacterAuthoringPrompt } from './character-authoring.js';
 
 /** loadRecipe: JSON-строка → RecipeV3 (базовая валидация формата). Бросает при невалидном JSON. */
 export function loadRecipe(json: string): import('./types.js').RecipeV3 {

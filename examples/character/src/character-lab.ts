@@ -6,10 +6,11 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js'
 import type { Scene } from '@babylonjs/core/scene.js';
 import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents.js';
 import '@babylonjs/core/Culling/ray.js';
-import { loadCharacterRecipe } from '@voxkera/engine-recipe';
+import { CHARACTER_LIMITS, createCharacterAuthoringPrompt, loadCharacterRecipe } from '@voxkera/engine-recipe';
 import {compileCharacterAsset} from '@voxkera/voxel-core';
 import { collectRigMeshes, createCharacterAssetRig, createVoxelStage } from '@voxkera/voxel-babylon';
 import type { LabScene } from './types.js';
+import { downloadText, readChatRecipe } from './chat-io.js';
 
 /** Uses only public engine APIs; no RTS types, generators or animation drivers. */
 export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
@@ -17,11 +18,21 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   content.innerHTML = `
     <h2>Character recipe v1</h2>
     <p>Runtime geometry · strict JSON · no model files</p>
-    <label>Fixture</label><select id="character-fixture"><option value="warden">Humanoid warden</option><option value="lantern-beetle">Lantern beetle</option><option value="rune-sword">Equipment: rune sword</option></select>
+    <details><summary>Create with a chat</summary>
+      <p>Describe an asset, download its prompt and attach it to an ordinary chat. Paste or import the returned JSON below.</p>
+      <label for="character-brief">Asset description / revision notes</label><textarea id="character-brief" rows="3" placeholder="A copper owl sentinel with hinged wings, glowing eyes and a scanning motion"></textarea>
+      <button id="character-prompt">Download chat prompt</button>
+      <p>After previewing, export feedback with errors or your visual revision notes for the next chat turn.</p>
+      <button id="character-feedback">Export feedback for chat</button>
+    </details>
+    <label>Fixture</label><select id="character-fixture"><option value="warden">Humanoid warden</option><option value="lantern-beetle">Lantern beetle</option><option value="rune-sword">Equipment: rune sword</option><option value="copper-owl">Copper owl · authoring example</option></select>
     <label>Resolution</label><select id="character-resolution"><option value="540">540p nearest upscale</option><option value="0">Native (no postprocess)</option></select>
     <label>Recipe</label><textarea id="character-json" rows="8" style="width:100%"></textarea>
+    <label for="character-import">Import recipe JSON</label><input id="character-import" type="file" accept=".json,application/json">
     <button id="character-build">Validate and build</button>
+    <button id="character-export">Download validated recipe</button>
     <pre id="character-errors" style="white-space:pre-wrap;color:#f99"></pre>
+    <p id="character-validation" role="status"></p>
     <label>Clip</label><select id="character-clip"></select>
     <label><input id="character-play" type="checkbox" checked> Play</label>
     <label>Time (seconds)</label><input id="character-time" type="range" min="0" max="1" step="0.01" value="0">
@@ -30,12 +41,15 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       <option value="side">Side (+X)</option><option value="back">Back (-Z)</option>
     </select><label>Part (or click model)</label><select id="character-part"></select>
     <label>Socket</label><select id="character-socket"></select>
+    <label><input id="character-show-sockets" type="checkbox"> Show socket markers</label>
     <button id="character-equip">Attach rune sword to selected socket</button>
     <label>Explode inspection</label><input id="character-explode" type="range" min="0" max="1.5" step="0.05" value="0">
     <pre id="character-inspect" style="white-space:pre-wrap"></pre><p id="character-events"></p>
     <p id="character-contract"></p>`;
   const textarea = content.querySelector<HTMLTextAreaElement>('#character-json')!;
   const errors = content.querySelector<HTMLElement>('#character-errors')!;
+  const brief = content.querySelector<HTMLTextAreaElement>('#character-brief')!;
+  const validation = content.querySelector<HTMLElement>('#character-validation')!;
   const clips = content.querySelector<HTMLSelectElement>('#character-clip')!;
   const play = content.querySelector<HTMLInputElement>('#character-play')!;
   const time = content.querySelector<HTMLInputElement>('#character-time')!;
@@ -51,9 +65,14 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   let explodeCentres = new Map<string, number[]>();
   const partSelect = content.querySelector<HTMLSelectElement>('#character-part')!;
   const socketSelect = content.querySelector<HTMLSelectElement>('#character-socket')!;
+  const showSockets = content.querySelector<HTMLInputElement>('#character-show-sockets')!;
+  let socketMarkers: ReturnType<typeof MeshBuilder.CreateBox>[] = [];
+  showSockets.onchange = () => { for (const marker of socketMarkers) marker.isVisible = showSockets.checked; };
   const explode = content.querySelector<HTMLInputElement>('#character-explode')!;
   const eventsLabel = content.querySelector<HTMLElement>('#character-events')!;
   let requestVersion = 0;
+  // A pending fixture/file must never overwrite a newer edit or build.
+  textarea.oninput = () => { ++requestVersion; validation.textContent = 'Edited · validate to update the preview'; };
   let durations = new Map<string, { duration: number; loop: boolean }>();
   let disposed = false, elapsed = 0;
   let reviewDiameter = 1.4;
@@ -77,12 +96,15 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     content.querySelector('#character-inspect')!.textContent = JSON.stringify({ part, socket }, null, 2);
   }
   function rebuild() {
+    ++requestVersion;
     errors.textContent = '';
-    const parsed = loadCharacterRecipe(textarea.value);
-    const result = parsed.ok ? compileCharacterAsset(parsed.recipe) : parsed;
-    if (!result.ok) { errors.textContent = result.errors.map(issue => `${issue.path}: ${issue.message}`).join('\n'); return; }
+    const result = readChatRecipe(textarea.value);
+    if (!result.ok) {
+      errors.textContent = result.errors.map(issue => `${issue.path} [${issue.code}]: ${issue.message}`).join('\n');
+      validation.textContent = 'Rejected · previous preview preserved'; return;
+    }
     // Preserve the previous good preview on invalid input.
-    equipment?.dispose(); equipment = undefined; rig?.dispose();
+    equipment?.dispose(); equipment = undefined; delete document.body.dataset.equipmentReady; rig?.dispose();
     asset = result.asset;
     explodeCentres = new Map(asset.recipe.parts.map(part => {
       const source = findPart(asset!.character.root, part.id);
@@ -95,9 +117,11 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     const meshes = collectRigMeshes(rig.root);
     for (const mesh of meshes) { stage.addMesh(mesh); mesh.isPickable = true; }
     // Every named socket is inspectable; no special Tower weapon/socket names.
+    socketMarkers = [];
     for (const [id, socket] of rig.sockets) {
       const marker = MeshBuilder.CreateBox(`character-socket:${id}`, { size: .7 }, scene);
       marker.parent = socket;
+      marker.isVisible = showSockets.checked; marker.isPickable = false; socketMarkers.push(marker);
       const markerMat = new StandardMaterial(`character-socket-material:${id}`, scene);
       markerMat.emissiveColor = new Color3(0.15, 0.8, 0.6); marker.material = markerMat;
       marker.onDisposeObservable.addOnce(() => markerMat.dispose());
@@ -114,8 +138,38 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     content.querySelector('#character-contract')!.textContent = 'Review targets (not auto-approved): ' + result.asset.recipe.quality.criticalFeatures.join('; ');
     onStats(meshes.reduce((sum, mesh) => sum + mesh.getTotalIndices() / 3, 0), result.asset.metrics.voxels, `character v1 / ${meshes.length} parts`);
     document.body.dataset.characterReady = result.asset.recipe.id;
+    validation.textContent = `Validated and compiled · ${result.asset.metrics.voxels} voxels · visual review pending`;
   }
   content.querySelector<HTMLButtonElement>('#character-build')!.onclick = rebuild;
+  content.querySelector<HTMLButtonElement>('#character-prompt')!.onclick = () =>
+    downloadText('voxkera-chat-prompt.md', createCharacterAuthoringPrompt(brief.value), 'text/markdown');
+  content.querySelector<HTMLButtonElement>('#character-export')!.onclick = () => {
+    const result = readChatRecipe(textarea.value);
+    if (!result.ok) { rebuild(); return; }
+    downloadText(`${result.asset.recipe.id}.json`, JSON.stringify(result.asset.recipe, null, 2) + '\n', 'application/json');
+  };
+  content.querySelector<HTMLButtonElement>('#character-feedback')!.onclick = () => {
+    const result = readChatRecipe(textarea.value);
+    const report = result.ok
+      ? { ok: true, metrics: result.asset.metrics, visualApproval: 'pending human review' }
+      : { ok: false, errors: result.errors };
+    downloadText('voxkera-chat-feedback.md', `Revise the character below using the same Voxkera v1 contract. Return one complete JSON object. Preserve unaffected IDs.\n\nRevision notes:\n${brief.value}\n\nHost validation/compile result:\n${JSON.stringify(report, null, 2)}\n\nCurrent response:\n${textarea.value.length <= CHARACTER_LIMITS.jsonChars ? textarea.value : '(Omitted: response exceeds host text ceiling. Return a smaller asset.)'}\n`, 'text/markdown');
+  };
+  const fileInput = content.querySelector<HTMLInputElement>('#character-import')!;
+  fileInput.onchange = async () => {
+    const file = fileInput.files?.[0]; fileInput.value = '';
+    if (!file) return;
+    const version = ++requestVersion;
+    // UTF-8 uses at most four bytes per character; the loader enforces text size too.
+    if (file.size > CHARACTER_LIMITS.jsonChars * 4) {
+      errors.textContent = '/ [InputLimit]: Recipe file exceeds host byte ceiling';
+      validation.textContent = 'Rejected · previous preview preserved'; return;
+    }
+    try {
+      const text = await file.text();
+      if (!disposed && version === requestVersion) { textarea.value = text; rebuild(); }
+    } catch (error) { if (!disposed && version === requestVersion) errors.textContent = String(error); }
+  };
   clips.onchange = () => {
     elapsed = 0; time.value = '0'; time.max = String(durations.get(clips.value)?.duration ?? 1);
     if (clips.value) rig?.play(clips.value, { fadeSeconds: .15 }); else rig?.stop();
@@ -156,7 +210,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (!response.ok) throw new Error(`Character fixture HTTP ${response.status}`);
     return response.text();
   }).then(json => { if (!disposed && version === requestVersion) { textarea.value = json; rebuild(); } })
-    .catch(error => { if (!disposed) errors.textContent = String(error); });
+    .catch(error => { if (!disposed && version === requestVersion) errors.textContent = String(error); });
   }
   content.querySelector<HTMLSelectElement>('#character-fixture')!.onchange = event => loadFixture((event.target as HTMLSelectElement).value);
   content.querySelector<HTMLButtonElement>('#character-equip')!.onclick = async () => {

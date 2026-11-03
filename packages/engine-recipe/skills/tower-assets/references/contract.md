@@ -1,7 +1,8 @@
 # Portable contract and public API
 
-Use the version installed by the consuming project. All packages remain private
-until release/license approval; local tarball installation is supported.
+Use the version installed by the consuming project. The six `@voxkera/*` packages
+have a public MIT-licensed 0.1.0 baseline. New APIs in the working tree require a
+subsequent release or locally packed candidate; do not assume npm 0.1.0 has them.
 
 ```ts
 import { loadCharacterRecipe, characterRecipeJsonSchema } from '@voxkera/engine-recipe';
@@ -14,7 +15,8 @@ const compiled = compileCharacterAsset(loaded.recipe);
 if (!compiled.ok) throw new Error(JSON.stringify(compiled.errors));
 const template = createCharacterAssetTemplate(scene, compiled.asset);
 const actor = template.instantiate();
-actor.play(compiled.asset.recipe.clips[0].id, { fadeSeconds: 0.15 });
+const firstClip = compiled.asset.recipe.clips[0];
+if (firstClip) actor.play(firstClip.id, { fadeSeconds: 0.15 });
 const events = actor.advance(1 / 60);
 // Events: started / marker / interrupted / completed. No side effects are applied.
 actor.stop(); // rest pose
@@ -33,11 +35,20 @@ Get the complete current structural schema with:
 node --input-type=module -e "import {characterRecipeJsonSchema} from '@voxkera/engine-recipe'; console.log(JSON.stringify(characterRecipeJsonSchema(),null,2))"
 ```
 
-In the Tower checkout, run `npm run smoke:assets`, then `npm run dev:lab` and open
-`http://127.0.0.1:5184/#character`. The lab offers humanoid, nonhumanoid and equipment
-fixtures, named-part picking, socket inspection, grip alignment, exploded views,
-manual seeks, fades/events and four review cameras. Select WebGPU explicitly with
-`?backend=webgpu#character`; check the **selected**, not just requested, backend.
+In the Voxkera checkout, run `npm run build`, then
+`npm --workspace @voxkera/example-character run dev`. Open Vite's printed URL.
+The editor offers humanoid, nonhumanoid and equipment fixtures, named-part picking,
+socket inspection, grip alignment, exploded views, manual seeks, fades/events and
+four review cameras. Its Create with a chat section downloads context and revision
+feedback; recipe import/export needs no repository access in the authoring chat.
+The standalone editor uses WebGL. Tower's separate lab has an opt-in WebGPU
+experiment; never describe the standalone editor as a WebGPU or device test.
+
+On a locally built candidate, `createCharacterAuthoringPrompt('asset description')`
+returns portable context including the generated schema. In the checkout,
+`npm run author:character -- --brief "asset description"` writes the prompt,
+schema and starter into `artifacts/character-authoring`. This operation does not
+call a model, send a message or validate a newly authored asset.
 
 Root object fields: `formatVersion`, `kind`, `id`, `palette`, `parts`, `sockets`,
 `clips`, `budget`, `quality`. Unknown keys are errors. Optional surface properties:

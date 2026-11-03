@@ -36,6 +36,7 @@
     "check:api": "node scripts/public-api.mjs",
     "demo:terrain": "node --import tsx demos/heightmap-demo.ts",
     "validate:character": "node --import tsx scripts/validate-character-asset.ts",
+    "author:character": "node --import tsx scripts/export-character-authoring.ts",
     "release:prepare": "node scripts/prepare-release.mjs",
     "smoke:release": "node scripts/smoke-release.mjs"
   },

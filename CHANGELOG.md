@@ -2,11 +2,15 @@
 
 ## Unreleased
 
+- Add portable ordinary-chat character authoring context from the public `createCharacterAuthoringPrompt` API, with the generated v1 JSON Schema and semantic rules.
+- Add editor prompt/feedback downloads, JSON import, validated export and bounded whole-response fence handling; preserve newer edits when older fixture loads finish.
+- Add a seven-part copper owl JSON fixture with scanning, hinged wings, alert marker and sockets, plus host workflow, sharing/lifecycle and browser review regressions.
+
 - Add repository and issue-tracker links, descriptions and search keywords to the six library manifests for the next npm release.
 - Expand the root and package READMEs with installation examples, documentation links, release badges and the browser screenshot gallery.
 - Add contributor guidance and GitHub issue / pull-request templates.
 
-These documentation and metadata updates do not alter the published `0.1.0` artifacts.
+These working-tree changes do not alter the published `0.1.0` artifacts.
 
 ## 0.1.0
 

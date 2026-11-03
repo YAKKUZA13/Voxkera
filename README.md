@@ -102,6 +102,8 @@ npm --workspace @voxkera/example-character run dev
 
 Open the local URL printed by Vite. Edit character recipes, inspect parts, change poses and attach equipment. The editor consumes the built public APIs; fixture JSON stays in the examples and tests. Color palettes and recipe material resolution are injected by applications.
 
+The unreleased **Create with a chat** workflow exports a self-contained prompt for an ordinary chat, imports its JSON response and sends validation errors or visual revision notes back as a file. See [chat authoring](docs/chat-authoring.md). No model API key or repository access is needed in the authoring chat.
+
 ## Documentation
 
 - [Documentation index](docs/README.md) — choose a package and find the relevant guide.

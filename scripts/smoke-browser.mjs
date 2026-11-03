@@ -46,12 +46,63 @@ try {
   await page.locator('#character-socket').selectOption('weapon');await page.locator('#character-equip').click();
   await page.waitForFunction(()=>document.body.dataset.equipmentReady==='rune-sword');await capture('attachment');
   for(const id of ['lantern-beetle','rune-sword']) {await page.locator('#character-fixture').selectOption(id);await ready(id);await capture(id);}
+  // Ordinary-chat flow: download context, import response, export feedback and valid data.
+  await page.locator('details summary').click();
+  await page.locator('#character-brief').fill('Медная сова с подвижными крыльями');
+  async function downloaded(click, filename) {
+    const event=page.waitForEvent('download'); await click(); const download=await event;
+    const file=path.join(output,filename); await download.saveAs(file); return fs.readFileSync(file,'utf8');
+  }
+  const prompt=await downloaded(()=>page.locator('#character-prompt').click(),'chat-prompt.md');
+  assert.ok(prompt.includes('Медная сова с подвижными крыльями')&&prompt.includes('Structural JSON Schema'));
+  const owlFile=path.join(root,'examples/character/public/characters/copper-owl.json');
+  const owl=fs.readFileSync(owlFile,'utf8');
+  await page.locator('#character-import').setInputFiles(owlFile);await ready('copper-owl');
+  const owlCounts=await page.evaluate(()=>window.__voxkeraDiagnostics());
+  const badOwl=JSON.parse(owl);badOwl.clips[0].tracks[0].part='missing';
+  await page.locator('#character-json').fill(JSON.stringify(badOwl));await page.locator('#character-build').click();
+  assert.match(await page.locator('#character-errors').textContent(),/\/clips\/0\/tracks\/0\/part \[UnknownPart\]/);
+  const feedback=await downloaded(()=>page.locator('#character-feedback').click(),'chat-feedback.md');
+  assert.ok(feedback.includes('UnknownPart')&&feedback.includes('/clips/0/tracks/0/part'));
+  for(const key of ['meshes','nodes','materials','geometries'])assert.equal((await page.evaluate(()=>window.__voxkeraDiagnostics()))[key],owlCounts[key],`${key}: rejected chat response allocated resources`);
+  await page.locator('#character-json').fill('```json\n'+owl+'\n```');await page.locator('#character-build').click();await ready('copper-owl');
+  const exported=await downloaded(()=>page.locator('#character-export').click(),'copper-owl-export.json');
+  assert.deepEqual(JSON.parse(exported),JSON.parse(owl),'Export is validated current input, without Markdown fences');
+  await page.locator('#character-play').uncheck();
+  async function painted(){const frame=await page.evaluate(()=>window.__voxkeraDiagnostics().frames);await page.waitForFunction(frame=>window.__voxkeraDiagnostics().frames>frame+2,frame);}
+  await page.locator('#character-clip').selectOption('');
+  for(const view of ['front','side','back','three-quarter']) {
+    await page.locator('#character-view').selectOption(view);await painted();await capture(`copper-owl-${view}`);
+  }
+  await page.locator('#character-clip').selectOption('flap');
+  await page.locator('#character-time').evaluate(input=>{input.value='0.5';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  await painted();await capture('copper-owl-flap');
+  await page.locator('#character-socket').selectOption('head-top');await page.locator('#character-equip').click();
+  await page.waitForFunction(()=>document.body.dataset.equipmentReady==='rune-sword');
+  await page.locator('#character-clip').selectOption('scan');
+  await page.locator('#character-time').evaluate(input=>{input.value='1';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  await painted();await capture('copper-owl-attachment');
+  // Resolve an older fixture request after a newer hand-authored response was built.
+  let releaseFixture,fixtureRequested;
+  const held=new Promise(resolve=>{releaseFixture=resolve;}),requested=new Promise(resolve=>{fixtureRequested=resolve;});
+  const fixtureRoute=async route=>{fixtureRequested();await held;await route.fulfill({contentType:'application/json',body:fs.readFileSync(path.join(root,'tests/fixtures/lantern-beetle.json'),'utf8')});};
+  await page.route('**/characters/lantern-beetle.json',fixtureRoute);
+  try {
+    await page.locator('#character-fixture').selectOption('lantern-beetle');await requested;
+    await page.locator('#character-json').fill(owl);await page.locator('#character-build').click();await ready('copper-owl');
+    const response=page.waitForResponse('**/characters/lantern-beetle.json');releaseFixture();await (await response).finished();
+    await page.waitForLoadState('networkidle');
+    assert.equal(await page.locator('#character-json').inputValue(),owl,'Late fixture must not overwrite a newer edit');
+    await ready('copper-owl');
+  } finally {releaseFixture();await page.unroute('**/characters/lantern-beetle.json',fixtureRoute);}
+  for(const key of ['meshes','nodes','materials','geometries'])assert.equal((await page.evaluate(()=>window.__voxkeraDiagnostics()))[key],owlCounts[key],`${key}: chat round trip leaked`);
+  await page.locator('#character-fixture').selectOption('rune-sword');await ready('rune-sword');
   await page.setViewportSize({width:900,height:600});await ready('rune-sword');await capture('resized');
   await page.locator('#character-fixture').selectOption('warden');await ready('warden');
   await page.locator('#character-resolution').selectOption('0');await capture('native-resolution');
   await page.evaluate(()=>window.__voxkeraDispose());
   assert.deepEqual(errors,[],'Console/network/runtime errors');
-  const result={ok:true,testedWorkspace:root,source:'production Vite bundle; public dist APIs',backend:'webgl/swiftshader',counts,screenshots};
+  const result={ok:true,testedWorkspace:root,source:'production Vite bundle; public dist APIs',backend:'webgl/swiftshader',counts,screenshots,chatWorkflow:{promptDownload:true,fileImport:true,fencedResponse:true,semanticFeedback:true,validatedExport:true,lateFixturePreservesEdit:true,newAssetViews:4,motionAndAttachment:true,independentAuthor:false}};
   fs.writeFileSync(path.join(output,'report.json'),JSON.stringify(result,null,2)+'\n');
   for(const stale of ['failure.png','errors.json'])fs.rmSync(path.join(output,stale),{force:true});
   console.log(JSON.stringify(result,null,2));

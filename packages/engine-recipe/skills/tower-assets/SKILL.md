@@ -1,13 +1,25 @@
 ---
 name: tower-assets
-description: Author and validate runtime-generated articulated voxel characters, creatures and equipment for the Tower engine using its JSON asset contract and public APIs. Use for asset creation and animation/socket review, not for implementing gameplay or importing premade models.
+description: Author and validate runtime-generated articulated voxel characters, creatures and equipment for Voxkera using its JSON asset contract and public APIs. Use for asset creation and animation/socket review, not for implementing gameplay or importing premade models.
 ---
 
-# Tower runtime assets
+# Voxkera runtime assets
 
 Produce data, not a bespoke character renderer. Use the installed engine's
 `characterRecipeJsonSchema()` and [contract/API notes](references/contract.md).
 The [starter](assets/starter.json) is executable input, not a mandatory anatomy.
+The historical `tower-assets` folder name is retained for installed consumers;
+neither Tower nor a game repository is needed to author an asset.
+
+## Ordinary chat, without repository tools
+
+The host can generate a self-contained instruction and current JSON Schema with
+`createCharacterAuthoringPrompt(brief)` from `@voxkera/engine-recipe`. Give that
+text to a normal chat and request one complete recipe JSON. A text-only author
+cannot run the validation/rendering steps below: the host performs them and sends
+back exact path/code diagnostics and visual revision notes. Do not claim those
+steps passed from schema inspection alone. Return a complete replacement JSON on
+each revision, preserving unaffected IDs. No custom renderer or source edits.
 
 ## Workflow
 

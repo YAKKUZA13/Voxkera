@@ -61,6 +61,9 @@ preview. This tests public packages without importing Tower client/gameplay code
 
 ## Agent authoring
 
+For the ordinary-chat workflow, portable prompt, import/export and revision
+feedback, see [Characters from an ordinary chat](chat-authoring.md).
+
 The packaged [tower-assets skill](../packages/engine-recipe/skills/tower-assets/SKILL.md) includes a portable
 contract reference and a validated starter asset. It does not require another skill,
 Tower's client or an external model file. Public `createCharacterAssetTemplate`
