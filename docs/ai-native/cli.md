@@ -9,6 +9,8 @@ npm.cmd run --silent asset -- validate tests/fixtures/warden.json --type charact
 node scripts/ai-native/cli.mjs validate skills/voxkera-assets/assets/black-gold-knight.json --json
 node scripts/ai-native/cli.mjs --help
 node scripts/ai-native/cli.mjs --version
+node scripts/ai-native/cli.mjs inspect tests/fixtures/warden.json --json
+node scripts/ai-native/cli.mjs schema export character-v1 --json
 ```
 
 Use native Node or npm `--silent` for machine output: npm's own banner is outside
@@ -42,8 +44,14 @@ JSON is data only; no expressions, dynamic imports or generated code are evaluat
 Input paths are explicit caller-selected local files, including absolute paths;
 the command does not fetch remote references or write model files.
 
-Current stage provides validate only. Inspect/schema export/render belong to
-subsequent E2 commits. Existing `validate:character` remains compatible.
+`schema export character-v1` emits the exact public JSON Schema object, without
+an envelope, so stdout can be redirected to a schema file. `inspect` validates and
+compiles before returning source SHA-256, actual installed voxel-core version (or
+null if metadata is unavailable), root/part/socket/clip IDs, palette and topology,
+per-part occupied bounds and whole-asset bounds. Bounds include half-cell faces,
+not just voxel centres; empty joint parts have null bounds. Shape order is preserved.
+Sharing/GPU stats are not invented by this renderer-independent command.
+Render belongs to the next E2 commit. Existing `validate:character` remains compatible.
 
 ## Verification
 
@@ -55,6 +63,8 @@ Each process has a test timeout. No duplicated Zod schema.
 `tests/pack-cli.mjs`, called by `smoke:pack`, runs the copied repository CLI
 against isolated engine tarballs with native Node, without tsx or engine source
 links. This verifies the repository adapter's consumption, not npm CLI distribution.
+Inspection tests also verify exported schema parity, topology and correct bounds
+for an asymmetric inclusive box, plus stable geometry under whitespace-only edits.
 
 Commands: `npm.cmd ci`, `npm.cmd run ci`. Logs are under
 `artifacts/ai-native/e2-01/`. The prior E1 tests and packed consumers remain gates.

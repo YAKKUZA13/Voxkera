@@ -16,7 +16,9 @@ Commit each verified step with the configured repository author and no coauthor 
 - E2-01 / WO-02: COMPLETE — repository validate command, bounded local input,
   deterministic JSON diagnostics/exit codes, 13 invalid vectors and isolated
   packed consumer; npm ci and full CI passed (artifacts/ai-native/e2-01/).
-- E2-02: TODO — schema export and semantic inspection using public engine roots.
+- E2-02: COMPLETE — schema export and semantic inspection using public engine
+  roots; topology, occupied bounds, source hash/version; full CI and isolated
+  consumer passed (artifacts/ai-native/e2-02/).
 - E2-03 / WO-03: TODO — render arbitrary validated local recipe, fixed review
   profile, actual PNG/manifests; reuse the existing Babylon Example.
 - E2-04: optional compatibility/skill checks after mandatory tooling works.

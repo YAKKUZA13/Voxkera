@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { characterRecipeJsonSchema } from '@voxkera/engine-recipe';
+import { removeOwned } from '../scripts/lib.mjs';
+const root = fileURLToPath(new URL('../', import.meta.url));
+const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'voxkera-inspect-'));
+const invoke = (args: string[]) => {
+  const r = spawnSync(process.execPath, [path.join(root, 'scripts/ai-native/cli.mjs'), ...args], { cwd: temp, encoding: 'utf8', windowsHide: true, timeout: 10000 });
+  assert.equal(r.error, undefined); return { code: r.status, data: JSON.parse(r.stdout), stderr: r.stderr };
+};
+try {
+  const schema = invoke(['schema', 'export', 'character-v1', '--json']);
+  assert.equal(schema.code, 0); assert.equal(schema.stderr, '');
+  assert.deepEqual(schema.data, characterRecipeJsonSchema(), 'Export the real schema, not an independently maintained copy');
+  assert.equal(invoke(['schema', 'export', 'other', '--json']).code, 5);
+  const fixture = fs.readFileSync(path.join(root, 'tests/fixtures/warden.json'));
+  const recipe = JSON.parse(fixture.toString());
+  const warden = invoke(['inspect', path.join(root, 'tests/fixtures/warden.json'), '--type', 'character-v1', '--json']);
+  assert.equal(warden.code, 0);
+  assert.equal(warden.data.runtimeVersion, '0.1.0');
+  assert.equal(warden.data.sourceHash, createHash('sha256').update(fixture).digest('hex'));
+  assert.deepEqual(warden.data.inspection.partIds, recipe.parts.map((p: { id: string }) => p.id));
+  assert.deepEqual(warden.data.inspection.socketIds, recipe.sockets.map((p: { id: string }) => p.id));
+  assert.deepEqual(warden.data.inspection.clipIds, recipe.clips.map((p: { id: string }) => p.id));
+  const box = { ...recipe, id: 'bounds-test', parts: [{ id: 'root', pivot: [0, 0, 0], shapes: [{ kind: 'box', min: [-2, 4, 7], max: [1, 9, 8], color: recipe.palette[0].id }] }], sockets: [], clips: [] };
+  const file = path.join(temp, 'box.json'); fs.writeFileSync(file, JSON.stringify(box));
+  const a = invoke(['inspect', file, '--json']); assert.equal(a.code, 0);
+  assert.equal(a.data.stats.voxels, 48);
+  assert.deepEqual(a.data.inspection.bounds, { min: [-2.5, 3.5, 6.5], max: [1.5, 9.5, 8.5] });
+  assert.equal(a.data.inspection.rootPartId, 'root');
+  fs.appendFileSync(file, '\n');
+  const b = invoke(['inspect', file, '--json']);
+  assert.notEqual(b.data.sourceHash, a.data.sourceHash);
+  assert.deepEqual(b.data.inspection, a.data.inspection, 'Formatting changes source hash but not asset inspection');
+  fs.writeFileSync(file, '{}'); assert.equal(invoke(['inspect', file, '--json']).code, 2);
+  console.log('PASS asset inspection: authoritative schema export, topology, source hashes and inclusive occupied bounds');
+} finally { removeOwned(temp, os.tmpdir()); }
