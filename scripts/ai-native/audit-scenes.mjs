@@ -21,6 +21,7 @@ const git = args => { const result = spawnSync('git', args, { cwd: tower, encodi
 const files = ['package-lock.json', 'packages/voxel-lab/index.html', 'packages/voxel-lab/src/main.ts',
   'packages/voxel-lab/src/scenes/ritual-lab.ts', 'packages/voxel-lab/src/fixtures/procedural-sanctum.ts',
   'packages/voxel-lab/src/fixtures/ritual-sanctum.ts', 'packages/voxel-lab/src/fixtures/ritual-caster.ts'];
+for (const file of ['packages/voxel-lab/src/fixtures/sanctum-presets.ts', 'packages/voxel-lab/src/scenes/ritual-stage-preset.ts']) if (fs.existsSync(path.join(tower, file))) files.push(file);
 const sourceHashes = Object.fromEntries(files.map(file => [file, sha(fs.readFileSync(path.join(tower, file)))]));
 const report = JSON.parse(run(['--import', 'tsx', '--input-type=module', '-e', `
   import assert from 'node:assert/strict';
@@ -62,12 +63,24 @@ try {
     const rect = await page.locator('#canvas').boundingBox();
     captures.push({ view, file: `${view}.png`, sha256: sha(fs.readFileSync(file)), gate: gate.visualGate(fs.readFileSync(file), rect) });
   }
+  let presetSwitch;
+  if (await page.locator('#ritual-preset').count()) {
+    assert.equal(await page.locator('#ritual-density').inputValue(), '0.72');
+    await page.locator('#ritual-preset').selectOption('sparse');
+    const sparse = Number(await page.locator('#stat-vox').textContent()); assert.notEqual(sparse, report.validation.metrics.nodes);
+    await page.locator('#ritual-preset').selectOption('reference');
+    assert.equal(Number(await page.locator('#stat-vox').textContent()), report.validation.metrics.nodes);
+    const frame = await page.evaluate(() => { window.__setRitualView('reference'); return window.__labDiagnostics().frames; });
+    await page.waitForFunction(frame => window.__labDiagnostics().frames > frame + 4, frame);
+    const restored = await page.locator('#canvas').screenshot(); assert.equal(sha(restored), captures[0].sha256, 'Preset round-trip must restore the same rendered pixels');
+    presetSwitch = { sparseNodes: sparse, restoredReferencePixels: true, densityControlMatchesSource: true };
+  }
   const diagnostics = await page.evaluate(() => window.__labDiagnostics());
   assert.deepEqual(errors, []);
   for (const file of files) assert.equal(sha(fs.readFileSync(path.join(tower, file))), sourceHashes[file], 'Audited source changed during capture');
   const manifest = { ok: true, stage: 'E4-01 audit only', tower, towerCommit: git(['rev-parse', 'HEAD']), towerStatus: git(['status', '--short']),
     sourceHashes, node: process.version, os: `${os.platform()} ${os.release()}`, browser: browser.version(), viewport: { width: 1600, height: 900, dpr: 1 },
-    ...report, controls, captures, diagnostics, visualStatus: 'captured; human fidelity review pending',
+    ...report, controls, presetSwitch, captures, diagnostics, visualStatus: 'captured; human fidelity review pending',
     timingNote: 'Existing host diagnostics under software rendering; not a controlled performance benchmark or GPU certification.' };
   fs.writeFileSync(path.join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   console.log(`PASS E4-01: same-seed scene validation and 3 nonblank Tower captures; ${report.validation.metrics.nodes} nodes; ${output}`);

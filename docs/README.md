@@ -11,6 +11,7 @@ Start with the [root README](../README.md#quick-start) to install the published 
 | Validate local assets with machine-readable diagnostics | [Asset CLI](ai-native/cli.md) |
 | Edit recipes with source history and reimport checks | [Studio](ai-native/studio.md) |
 | Review scene parameter boundaries and Tower baseline | [Scene audit](ai-native/scene-parameter-audit.md) |
+| Inspect deterministic Tower-local scene presets | [Scene presets](ai-native/scene-presets.md) |
 | Review asset-pipeline evidence and remaining release gates | [2026-10-27 checkpoint](asset-contract-checkpoint-2026-10-27.md) |
 | Render voxel meshes, rigs and lighting stages | [Babylon guide](voxel-babylon-guide.md) |
 | Configure TypeScript for pure packages or Babylon adapters | [TypeScript compatibility](typescript-compatibility.md) |

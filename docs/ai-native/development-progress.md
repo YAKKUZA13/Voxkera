@@ -11,7 +11,7 @@ Commit each verified step with the configured repository author and no coauthor 
 - Foundation: ordinary-chat authoring workflow committed (`a156323`).
 - Specification pack committed (`c2c8cb8`).
 - E0 audit/baseline committed (`b15c126`); inventory and evidence in implementation-state.md.
-- E1 portable skill committed; four samples, independent author trials, genuine
+- E1 portable skill committed (`200c164`); four samples, independent author trials, genuine
   renders and requested shoulder correction. Visual approval remains separate.
 - E2-01 / WO-02: COMPLETE — repository validate command, bounded local input,
   deterministic JSON diagnostics/exit codes, 13 invalid vectors and isolated
@@ -49,18 +49,41 @@ Commit each verified step with the configured repository author and no coauthor 
   scene and 3 real baseline captures; parameters/invariants/render defaults
   classified in scene-parameter-audit.md. Existing SceneKitSpec and density UI
   mismatch documented. No Tower source/gameplay changes.
-- E4-02/03: NEXT — Tower-local named presets with unchanged default composition,
-  then scene instance manifest/outliner; consumer regressions required.
+- E4-02: COMPLETE — Tower commit `4255379`, local named compositions/render
+  preset, validated ruin-ring art controls, density UI fix; reference scene hash,
+  metrics and all 3 PNG hashes identical. Tower build/typecheck/assets and RTS
+  runtime/browser checks passed. See scene-presets.md.
+- E4-03: NEXT — scene instance manifest/outliner; consumer regressions required.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
 ## Current scope and verification
 
-E2-01 files: scripts/ai-native/cli.mjs (+ input/validation adapter if warranted),
-tests/smoke-ai-native-cli.ts, isolated consumer CLI smoke, package script and docs.
-No new engine exports or runtime dependency. Existing validators remain authoritative.
-Run targeted tests, npm ci / npm run ci and packed consumer before commit;
-browser capture steps additionally run browser checks. Record pass/fail and limits.
+E2 CLI and E3 source-backed Studio are complete for the implemented Character v1
+path. E4-01/02 preserve the actual existing SceneKitSpec consumer rather than
+inventing a replacement Building/scene dialect. No new engine exports or runtime
+dependency. Package versions remain 0.1.0; these local authoring changes are not
+an npm release. Existing public validators remain authoritative.
+
+| Stage | Implementation commit |
+| --- | --- |
+| E2-01 validate | `64072a1` |
+| E2-02 schema/inspect | `e173367` |
+| E2-03 render | `4cc1eb4` |
+| E3-01 source store | `ec62d3f` |
+| E3-02 inspector / round-trip | `3e20fae` |
+| E3-03 reference / issues | `044dc44` |
+| E3-04 source comparison | `b04f671` |
+| E3-05 timeline proof | `eb8639f` |
+| E4-01 audit / baseline | `a42868b` |
+| E4-02 presets (Tower repository) | `4255379` |
+
+Each implementation step has targeted verification and local logs. Voxkera full
+CI includes isolated tarball consumers; UI steps also run all browser suites.
+Tower E4 checks include build/typecheck, assets, nine RTS scripts and RTS/assets
+browser tests. See per-stage docs for precise paths, provenance and limits.
 
 Pre-existing `docs/publishing.md` changes are outside these implementation commits.
+Tower's pre-existing `docs/sciens/asset-contract-roadmap.md` and
+`packages/voxel-lab/src/main.ts` edits are also preserved outside commits.
 No publishing, pushing, or source image redistribution is implied by local commits.

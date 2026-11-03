@@ -94,4 +94,5 @@ consumer. Preserve seed, RNG calls and default serialized scene hash, then compa
 reference/opposite/top PNGs and metrics with this baseline. Run Tower's artifact
 boundary check, build/typecheck and RTS regressions before committing that change.
 Keep the two pre-existing Tower edits outside the implementation commit.
+E4-02 is now implemented and verified in Tower; see [preset results](scene-presets.md).
 E4-03 scene instance manifest/outliner and conditional E5/E6 remain open.
