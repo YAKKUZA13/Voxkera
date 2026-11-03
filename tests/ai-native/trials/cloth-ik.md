@@ -1,0 +1,1 @@
+UNSUPPORTED: Strict CharacterRecipeV1 cannot represent flowing cloth simulation or two-bone IK. Both are mandatory in this request, so no recipe can satisfy it under v1. I will not return an importable-looking recipe that silently removes those requirements. A rigid articulated interpretation would require relaxing them.

@@ -1,0 +1,1 @@
+UNSUPPORTED: Character v1 requires `kind: "character"`, supports only box and ellipsoid shapes, and has no `textureURL` field. A recipe with `kind: "prop"`, a capsule, or `textureURL` would violate the contract. A simplified rigid object could use the existing character wrapper with box/ellipsoid geometry and palette colors, but it would not satisfy these requested fields.

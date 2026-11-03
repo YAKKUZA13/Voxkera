@@ -1,0 +1,160 @@
+{
+  "reviewVersion": 1,
+  "recipeSha256": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+  "reference": {
+    "identifier": "user-chat-2026-11-03-black-gold-knight",
+    "path": null,
+    "sha256": null,
+    "sourceBytesAvailable": false,
+    "provenance": "user-provided-for-local-authoring",
+    "redistribution": "not-authorized"
+  },
+  "validation": "passed",
+  "compilation": "passed",
+  "metrics": {
+    "parts": 18,
+    "voxels": 40143,
+    "candidateCells": 41901,
+    "meshingCells": 64938
+  },
+  "rendering": {
+    "status": "rendered",
+    "manifest": "artifacts/ai-native/e1/renders/black-gold-knight/57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e/summary.json",
+    "captures": {
+      "front": {
+        "file": "front.png",
+        "sha256": "e7bc6c2d9b3d4cea52d7a5d7f487aa01d946c5c784e268f9fcf0d886b3d22267",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 25137,
+        "nonblank": {
+          "colors": 585,
+          "foreground": 142849,
+          "samples": 1241016
+        }
+      },
+      "side": {
+        "file": "side.png",
+        "sha256": "4ece6e64607f7f9d635bab9b451ed69725a7e0dd969058320cca015a821f2185",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 11480,
+        "nonblank": {
+          "colors": 287,
+          "foreground": 56283,
+          "samples": 1241016
+        }
+      },
+      "back": {
+        "file": "back.png",
+        "sha256": "1ce8446bd4d0c6994d338b5c400f707cec132bd8351d02acfae1a63715c4529f",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 8223,
+        "nonblank": {
+          "colors": 128,
+          "foreground": 142351,
+          "samples": 1241016
+        }
+      },
+      "three-quarter": {
+        "file": "three-quarter.png",
+        "sha256": "c92aff9ca8c3f85c61ea717ccf1e62f1ce15ebcadc7817790579ed7427d27a23",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 57664,
+        "nonblank": {
+          "colors": 1456,
+          "foreground": 133921,
+          "samples": 1241016
+        }
+      },
+      "motion-start": {
+        "file": "motion-start.png",
+        "sha256": "ca92ee43294f18dee92f57e78fc81628ea514458e43f9668f960ea08e049cd99",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 57803,
+        "nonblank": {
+          "colors": 1505,
+          "foreground": 133969,
+          "samples": 1241016
+        }
+      },
+      "motion-middle": {
+        "file": "motion-middle.png",
+        "sha256": "ca5d15362c77a7bcefbf567157d85f420193e1c1105574114ad93ea6354eafed",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 57316,
+        "nonblank": {
+          "colors": 1485,
+          "foreground": 133923,
+          "samples": 1241016
+        }
+      },
+      "motion-end": {
+        "file": "motion-end.png",
+        "sha256": "ca92ee43294f18dee92f57e78fc81628ea514458e43f9668f960ea08e049cd99",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 57803,
+        "nonblank": {
+          "colors": 1505,
+          "foreground": 133969,
+          "samples": 1241016
+        }
+      }
+    },
+    "browser": {
+      "version": "156.0.8078.80",
+      "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "pixelHeight": 0,
+      "renderer": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "url": "http://127.0.0.1:55264/"
+    }
+  },
+  "agentReview": {
+    "status": "visuallyReviewed",
+    "inspectedViews": [
+      "front",
+      "side",
+      "back",
+      "three-quarter"
+    ],
+    "verdict": "needsRefinement",
+    "observed": [
+      "Broad black/gold shoulder silhouette, closed gold-lined faceplate, cloak panels, boots and raised greatsword are visible.",
+      "The source reflection places the sword on image-right in the frontal capture, matching the supplied reference placement.",
+      "The whole rest model fits all four views. The blade is broad and planar; helmet and shoulders remain visibly block-like.",
+      "After explicit user feedback the two pauldrons are wider in front and three-quarter captures. The model still fits all four views; sword, helmet, cloak, joints and motion source remain unchanged."
+    ],
+    "limitations": [
+      "The original flowing cloak is rigid, with sparse gold marks instead of embroidered linework.",
+      "Sloped helmet/armor and blade bevels are represented by axis-aligned steps; exact reference fidelity is not achieved.",
+      "Unknown rear geometry is inferred. Back/side lighting gives low contrast for black materials.",
+      "Only a small head-watch motion is authored; no cloth, IK or realistic material response."
+    ]
+  },
+  "humanReview": {
+    "status": "feedbackApplied",
+    "request": "????????? ????? ?? 20%",
+    "manualCorrection": "validated-compiled-rendered",
+    "approval": "notEvaluated",
+    "evidence": "skills/voxkera-assets/assets/black-gold-knight.correction.json"
+  },
+  "performance": "notMeasured",
+  "corrections": [
+    "Split hilt and blade into separate rigid parts after 73 sword shapes exceeded the 64-shapes-per-part ceiling. Geometry and host ceilings unchanged.",
+    "Reflected source geometry, anchors and corresponding animation offsets in model X so the raised sword appears on image-right in the +Z front view, as in the user reference. IDs retained.",
+    "User requested +20% shoulders: changed only 48 X-coordinate values in the two pauldrons; centre span 50 -> 60, occupied width 51 -> 61. Revalidated, recompiled and recaptured."
+  ]
+}

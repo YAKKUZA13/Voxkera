@@ -1,0 +1,156 @@
+{
+  "reviewVersion": 1,
+  "recipeSha256": "fd6c70861fa8b385a569d28df35a8689623ef779c6bef9104390697eae76aca8",
+  "reference": {
+    "path": "tests/ai-native/references/signal-lantern.svg",
+    "sha256": "11da6cd24cffc07a3b5345f999f03e02323b1774550181f1ebc90bf393bedd54",
+    "provenance": "original-test-artwork",
+    "license": "MIT",
+    "redistribution": "permitted",
+    "viewedRaster": {
+      "path": "artifacts/ai-native/e1/signal-lantern-reference.png",
+      "sha256": "c2e992b72a0770aae3cb9bb1b2b80dca4a4f705b6abfbee009ad9dc4a358eced"
+    }
+  },
+  "validation": "passed",
+  "compilation": "passed",
+  "metrics": {
+    "parts": 8,
+    "voxels": 6962,
+    "candidateCells": 7008,
+    "meshingCells": 15392
+  },
+  "rendering": {
+    "status": "rendered",
+    "manifest": "artifacts/ai-native/e1/renders/signal-lantern/fd6c70861fa8b385a569d28df35a8689623ef779c6bef9104390697eae76aca8/summary.json",
+    "captures": {
+      "front": {
+        "file": "front.png",
+        "sha256": "fec87104714c7410ae0478151676952a1965be2906ccd67ee209a0e685337b8d",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 9536,
+        "nonblank": {
+          "colors": 141,
+          "foreground": 110851,
+          "samples": 1241016
+        }
+      },
+      "side": {
+        "file": "side.png",
+        "sha256": "3748b6655b5baff67f82ff8cba183995308ef163a08bf6f0bf2c1514ad1991b8",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 9393,
+        "nonblank": {
+          "colors": 269,
+          "foreground": 100206,
+          "samples": 1241016
+        }
+      },
+      "back": {
+        "file": "back.png",
+        "sha256": "dd8341cd42dbd435620b911171c57a7f5d41a15fc4c41c0601ec7543a69a9c1d",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 12190,
+        "nonblank": {
+          "colors": 169,
+          "foreground": 110851,
+          "samples": 1241016
+        }
+      },
+      "three-quarter": {
+        "file": "three-quarter.png",
+        "sha256": "2a6a647e6fb9ffaa8532b65f41a8708146016de34d314a2f785da85492c7a6d1",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 31821,
+        "nonblank": {
+          "colors": 1052,
+          "foreground": 158075,
+          "samples": 1241016
+        }
+      },
+      "motion-start": {
+        "file": "motion-start.png",
+        "sha256": "2a6a647e6fb9ffaa8532b65f41a8708146016de34d314a2f785da85492c7a6d1",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 31821,
+        "nonblank": {
+          "colors": 1052,
+          "foreground": 158075,
+          "samples": 1241016
+        }
+      },
+      "motion-middle": {
+        "file": "motion-middle.png",
+        "sha256": "4e466a4a75e24dbd2da8729a4dfeab9eb8c3525bd63a39d390e7489a6f84cc25",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 41202,
+        "nonblank": {
+          "colors": 1248,
+          "foreground": 181160,
+          "samples": 1241016
+        }
+      },
+      "motion-end": {
+        "file": "motion-end.png",
+        "sha256": "2a6a647e6fb9ffaa8532b65f41a8708146016de34d314a2f785da85492c7a6d1",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 31821,
+        "nonblank": {
+          "colors": 1052,
+          "foreground": 158075,
+          "samples": 1241016
+        }
+      }
+    },
+    "browser": {
+      "version": "156.0.8078.80",
+      "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "pixelHeight": 0,
+      "renderer": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "url": "http://127.0.0.1:53786/"
+    }
+  },
+  "agentReview": {
+    "status": "visuallyReviewed",
+    "inspectedViews": [
+      "front",
+      "side",
+      "back",
+      "three-quarter",
+      "motion-middle"
+    ],
+    "verdict": "acceptableStylizedDraft",
+    "observed": [
+      "Green frame, brass bands, open handle and four support feet are visible.",
+      "Reduced emission restores amber panes instead of the original flat bright-yellow clipping.",
+      "The hinge opens in the mid-clip capture and returns at the loop endpoint."
+    ],
+    "limitations": [
+      "Door mounting/back construction and exact camera correspondence are inferred.",
+      "Rigid stepped handle/feet and opaque panels replace continuous curves and transparent glass."
+    ]
+  },
+  "humanReview": {
+    "status": "notEvaluated",
+    "manualCorrection": "awaiting-user-feedback"
+  },
+  "performance": "notMeasured",
+  "corrections": [
+    "Reduced amber/light emissiveStrength from .45/.8 to .06/.12 after captured panes clipped to flat yellow. Geometry and clip unchanged."
+  ]
+}

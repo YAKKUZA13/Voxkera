@@ -1,0 +1,47 @@
+[
+  {
+    "id": "moss-courier",
+    "structureAndSemantics": "passed",
+    "compilation": "passed",
+    "metrics": {
+      "parts": 13,
+      "voxels": 8349,
+      "candidateCells": 10617,
+      "meshingCells": 11506
+    }
+  },
+  {
+    "id": "reef-ray",
+    "structureAndSemantics": "passed",
+    "compilation": "passed",
+    "metrics": {
+      "parts": 5,
+      "voxels": 4221,
+      "candidateCells": 10136,
+      "meshingCells": 8991
+    }
+  },
+  {
+    "id": "signal-lantern",
+    "structureAndSemantics": "passed",
+    "compilation": "passed",
+    "metrics": {
+      "parts": 8,
+      "voxels": 6962,
+      "candidateCells": 7008,
+      "meshingCells": 15392
+    }
+  },
+  {
+    "id": "black-gold-knight",
+    "structureAndSemantics": "failed",
+    "compilation": "notCompleted",
+    "errors": [
+      {
+        "path": "/",
+        "code": "CollectionLimit",
+        "message": "Character collection exceeds host ceiling"
+      }
+    ]
+  }
+]

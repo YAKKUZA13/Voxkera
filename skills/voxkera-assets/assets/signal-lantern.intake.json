@@ -1,0 +1,71 @@
+{
+  "reference": {
+    "path": "tests/ai-native/references/signal-lantern.svg",
+    "sha256": "11da6cd24cffc07a3b5345f999f03e02323b1774550181f1ebc90bf393bedd54",
+    "provenance": "original-test-artwork",
+    "license": "MIT",
+    "redistribution": "permitted",
+    "viewedRaster": {
+      "path": "artifacts/ai-native/e1/signal-lantern-reference.png",
+      "sha256": "c2e992b72a0770aae3cb9bb1b2b80dca4a4f705b6abfbee009ad9dc4a358eced"
+    }
+  },
+  "provenance": {
+    "source": "Parent supplied a local reference image for an independent first-response authoring trial.",
+    "inspection": "Image visually inspected directly using view_image; SHA-256 read from the local source bytes.",
+    "authoringInputs": [
+      "skills/voxkera-assets/SKILL.md",
+      "skills/voxkera-assets/PORTABLE_PROMPT.md including embedded generated structural schema",
+      "skills/voxkera-assets/references/image-analysis.md",
+      "skills/voxkera-assets/assets/starter.json",
+      "Supplied lantern reference image"
+    ],
+    "independence": "No engine source, validators, compilers, browsers, fixtures, other trial outputs, or prior recipes inspected."
+  },
+  "observed": [
+    "Single stylized three-quarter illustration on a pale background; no reverse or orthographic views are supplied.",
+    "Upright box lantern with two visible amber rectangular light panels, forest-green framing and a flat green roof.",
+    "Broad muted-brass bands run around the roof lip and lower housing.",
+    "Each visible amber panel has a pale narrow vertical highlight, offset from its center.",
+    "A broad arch-shaped brass handle with a dark outline rises above the roof and has a clearly open center.",
+    "A green hinged panel projects toward image-right; it has a dark rectangular inset and an ochre circular knob near its free outer edge.",
+    "Three short green splayed support feet are visible beneath the body.",
+    "The body occupies most of the height; the handle and feet are secondary silhouette features."
+  ],
+  "inferred": [
+    "Use X-right, Y-up and +Z-forward. Front and model-right glowing panels are intended to correspond to the two visible faces; no rendered view confirms that mapping.",
+    "Model the hidden rear as an access opening with a solid green door hinged along the rear-right vertical housing edge at absolute grid [8,8,-8]. The image establishes a hinged panel but does not establish this exact three-dimensional mounting.",
+    "Author the closed door as the rest pose, then swing it outward around Y by -1.4 radians to approximate the illustrated open pose. Exact angle, direction and clearances need host inspection.",
+    "Infer a fourth foot and a matching amber panel on the unobserved model-left side for a stable, coherent rear/side silhouette.",
+    "Treat the handle as fixed and structurally attached to the roof; no handle motion is evidenced.",
+    "Use a solid emissive amber core rather than an inferred burner, lens, or transparent glass assembly.",
+    "Keep all geometry, pivots and sockets in absolute rest coordinates; housing is the sole physical root."
+  ],
+  "criticalFeatures": [
+    "Forest-green box housing with brass roof and base bands",
+    "Amber panes and pale vertical highlights",
+    "Open arched carry handle",
+    "Green hinged door, dark inset and ochre knob",
+    "Meaningful hinge-driven open-and-close loop",
+    "Short splayed feet"
+  ],
+  "unsupported": [
+    "Smooth illustration contours, flat painted outlines and continuously slanted feet are approximated by stepped axis-aligned boxes and palette contrast.",
+    "Transparent glowing glass, transmission and optical lens effects are outside the supplied v1 material schema; opaque amber geometry with modest emission approximates the light panels.",
+    "Door opening uses authored Euler keyframes; no physical hinge constraint, collision solver, latch mechanics or interaction gameplay is represented.",
+    "Exact concealed construction, depth and back detail cannot be recovered from this single image."
+  ],
+  "trial": {
+    "author": "independent-skill-forward-test",
+    "mode": "first-response-without-validation-tools",
+    "initialRecipeSha256": "487dc3c1437a7de33894e5a575f73c033b28b945b08833866d6b594f1e6766d5",
+    "initialValidation": "passed",
+    "agentRepairs": [
+      "Reduced amber/light emissiveStrength from .45/.8 to .06/.12 after captured panes clipped to flat yellow. Geometry and clip unchanged."
+    ]
+  },
+  "hostReviewNotes": [
+    "Reduced amber/light emissiveStrength from .45/.8 to .06/.12 after captured panes clipped to flat yellow. Geometry and clip unchanged.",
+    "First responses and prior captures remain unchanged; this correction requires fresh hash-bound validation/rendering."
+  ]
+}

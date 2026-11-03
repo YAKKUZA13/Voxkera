@@ -1,0 +1,171 @@
+{
+  "formatVersion": 1,
+  "kind": "character",
+  "id": "signal-lantern",
+  "palette": [
+    { "id": "frame", "color": [0.19, 0.31, 0.27] },
+    { "id": "green", "color": [0.33, 0.46, 0.39] },
+    { "id": "brass", "color": [0.64, 0.53, 0.32] },
+    { "id": "amber", "color": [0.94, 0.65, 0.21], "surface": { "emissive": [1, 0.56, 0.12], "emissiveStrength": 0.45 } },
+    { "id": "light", "color": [1, 0.87, 0.49], "surface": { "emissive": [1, 0.77, 0.31], "emissiveStrength": 0.8 } },
+    { "id": "knob", "color": [0.84, 0.49, 0.15] }
+  ],
+  "parts": [
+    {
+      "id": "housing",
+      "pivot": [0, 6, 0],
+      "shapes": [
+        { "kind": "box", "min": [-9, 5, -8], "max": [9, 6, 8], "color": "brass" },
+        { "kind": "box", "min": [-9, 7, -8], "max": [9, 7, 8], "color": "frame" },
+        { "kind": "box", "min": [-9, 28, -8], "max": [9, 29, 8], "color": "brass" },
+        { "kind": "box", "min": [-9, 30, -8], "max": [9, 30, 8], "color": "green" },
+        { "kind": "box", "min": [-9, 8, -8], "max": [-8, 27, -7], "color": "frame" },
+        { "kind": "box", "min": [8, 8, -8], "max": [9, 27, -7], "color": "frame" },
+        { "kind": "box", "min": [-9, 8, 7], "max": [-8, 27, 8], "color": "frame" },
+        { "kind": "box", "min": [8, 8, 7], "max": [9, 27, 8], "color": "frame" },
+        { "kind": "box", "min": [-7, 8, 7], "max": [7, 8, 8], "color": "frame" },
+        { "kind": "box", "min": [-7, 27, 7], "max": [7, 27, 8], "color": "frame" },
+        { "kind": "box", "min": [-9, 8, -6], "max": [-8, 8, 6], "color": "frame" },
+        { "kind": "box", "min": [-9, 27, -6], "max": [-8, 27, 6], "color": "frame" },
+        { "kind": "box", "min": [8, 8, -6], "max": [9, 8, 6], "color": "frame" },
+        { "kind": "box", "min": [8, 27, -6], "max": [9, 27, 6], "color": "frame" },
+        { "kind": "box", "min": [-7, 8, -8], "max": [7, 8, -7], "color": "frame" },
+        { "kind": "box", "min": [-7, 27, -8], "max": [7, 27, -7], "color": "frame" },
+        { "kind": "box", "min": [8, 11, -9], "max": [9, 13, -7], "color": "brass" },
+        { "kind": "box", "min": [8, 22, -9], "max": [9, 24, -7], "color": "brass" }
+      ]
+    },
+    {
+      "id": "light-core",
+      "parent": "housing",
+      "pivot": [0, 18, 0],
+      "shapes": [
+        { "kind": "box", "min": [-7, 9, -5], "max": [7, 26, 6], "color": "amber" },
+        { "kind": "box", "min": [-4, 12, 7], "max": [-2, 24, 7], "color": "light" },
+        { "kind": "box", "min": [8, 12, -1], "max": [8, 24, 1], "color": "light" },
+        { "kind": "box", "min": [-8, 12, -1], "max": [-8, 24, 1], "color": "light" }
+      ]
+    },
+    {
+      "id": "handle",
+      "parent": "housing",
+      "pivot": [0, 31, 0],
+      "shapes": [
+        { "kind": "box", "min": [-6, 31, -1], "max": [-4, 37, 1], "color": "frame" },
+        { "kind": "box", "min": [4, 31, -1], "max": [6, 37, 1], "color": "frame" },
+        { "kind": "box", "min": [-4, 37, -1], "max": [-2, 39, 1], "color": "frame" },
+        { "kind": "box", "min": [2, 37, -1], "max": [4, 39, 1], "color": "frame" },
+        { "kind": "box", "min": [-2, 39, -1], "max": [2, 40, 1], "color": "frame" },
+        { "kind": "box", "min": [-5, 31, 2], "max": [-5, 37, 2], "color": "brass" },
+        { "kind": "box", "min": [5, 31, 2], "max": [5, 37, 2], "color": "brass" },
+        { "kind": "box", "min": [-4, 38, 2], "max": [-2, 38, 2], "color": "brass" },
+        { "kind": "box", "min": [2, 38, 2], "max": [4, 38, 2], "color": "brass" },
+        { "kind": "box", "min": [-2, 39, 2], "max": [2, 39, 2], "color": "brass" },
+        { "kind": "box", "min": [-5, 31, -2], "max": [-5, 37, -2], "color": "brass" },
+        { "kind": "box", "min": [5, 31, -2], "max": [5, 37, -2], "color": "brass" },
+        { "kind": "box", "min": [-4, 38, -2], "max": [-2, 38, -2], "color": "brass" },
+        { "kind": "box", "min": [2, 38, -2], "max": [4, 38, -2], "color": "brass" },
+        { "kind": "box", "min": [-2, 39, -2], "max": [2, 39, -2], "color": "brass" }
+      ]
+    },
+    {
+      "id": "access-door",
+      "parent": "housing",
+      "pivot": [8, 8, -8],
+      "shapes": [
+        { "kind": "box", "min": [-7, 9, -8], "max": [7, 26, -8], "color": "green" },
+        { "kind": "box", "min": [-5, 11, -9], "max": [5, 24, -9], "color": "frame" },
+        { "kind": "box", "min": [-4, 12, -10], "max": [4, 23, -10], "color": "green" },
+        { "kind": "box", "min": [7, 11, -8], "max": [8, 13, -8], "color": "brass" },
+        { "kind": "box", "min": [7, 22, -8], "max": [8, 24, -8], "color": "brass" },
+        { "kind": "ellipsoid", "center": [-5, 17, -11], "radii": [1.1, 1.1, 0.9], "color": "knob" }
+      ]
+    },
+    {
+      "id": "foot-front-left",
+      "parent": "housing",
+      "pivot": [-6, 5, 5],
+      "shapes": [
+        { "kind": "box", "min": [-8, 3, 4], "max": [-5, 4, 7], "color": "frame" },
+        { "kind": "box", "min": [-9, 1, 5], "max": [-6, 2, 8], "color": "frame" },
+        { "kind": "box", "min": [-10, 0, 6], "max": [-7, 0, 9], "color": "green" }
+      ]
+    },
+    {
+      "id": "foot-front-right",
+      "parent": "housing",
+      "pivot": [6, 5, 5],
+      "shapes": [
+        { "kind": "box", "min": [5, 3, 4], "max": [8, 4, 7], "color": "frame" },
+        { "kind": "box", "min": [6, 1, 5], "max": [9, 2, 8], "color": "frame" },
+        { "kind": "box", "min": [7, 0, 6], "max": [10, 0, 9], "color": "green" }
+      ]
+    },
+    {
+      "id": "foot-back-left",
+      "parent": "housing",
+      "pivot": [-6, 5, -5],
+      "shapes": [
+        { "kind": "box", "min": [-8, 3, -7], "max": [-5, 4, -4], "color": "frame" },
+        { "kind": "box", "min": [-9, 1, -8], "max": [-6, 2, -5], "color": "frame" },
+        { "kind": "box", "min": [-10, 0, -9], "max": [-7, 0, -6], "color": "green" }
+      ]
+    },
+    {
+      "id": "foot-back-right",
+      "parent": "housing",
+      "pivot": [6, 5, -5],
+      "shapes": [
+        { "kind": "box", "min": [5, 3, -7], "max": [8, 4, -4], "color": "frame" },
+        { "kind": "box", "min": [6, 1, -8], "max": [9, 2, -5], "color": "frame" },
+        { "kind": "box", "min": [7, 0, -9], "max": [10, 0, -6], "color": "green" }
+      ]
+    }
+  ],
+  "sockets": [
+    { "id": "grip", "part": "handle", "position": [0, 39, 0] },
+    { "id": "door-knob", "part": "access-door", "position": [-5, 17, -12] }
+  ],
+  "clips": [
+    {
+      "id": "open-close",
+      "duration": 4,
+      "loop": true,
+      "events": [
+        { "id": "door-open", "time": 1.6 },
+        { "id": "door-closed", "time": 3.5 }
+      ],
+      "tracks": [
+        {
+          "part": "access-door",
+          "interpolation": "linear",
+          "keys": [
+            { "time": 0, "rotation": [0, 0, 0], "translation": [0, 0, 0] },
+            { "time": 0.5, "rotation": [0, 0, 0], "translation": [0, 0, 0] },
+            { "time": 1.6, "rotation": [0, -1.4, 0], "translation": [0, 0, 0] },
+            { "time": 2.4, "rotation": [0, -1.4, 0], "translation": [0, 0, 0] },
+            { "time": 3.5, "rotation": [0, 0, 0], "translation": [0, 0, 0] },
+            { "time": 4, "rotation": [0, 0, 0], "translation": [0, 0, 0] }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "maxCandidateCells": 12000,
+    "maxMeshingCells": 24000,
+    "maxVoxels": 10000
+  },
+  "quality": {
+    "criticalFeatures": [
+      "Tall forest-green lantern housing with broad brass bands at roof and base",
+      "Amber front and side panels with narrow pale-yellow vertical highlights",
+      "Open arch handle remains a readable hole above the flat green roof",
+      "Separate green access door has a dark inset panel and an ochre round knob",
+      "Door rotates around its physical vertical hinge and returns to the same closed pose",
+      "Short splayed feet support the lantern without humanoid anatomy",
+      "Grip stays attached to handle and door-knob socket follows the moving door"
+    ],
+    "requiredViews": ["front", "side", "back", "three-quarter"]
+  }
+}

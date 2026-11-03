@@ -1,0 +1,82 @@
+{
+  "reference": {
+    "path": "tests/ai-native/references/reef-ray.svg",
+    "sha256": "5dc5a9056347a6bf86c1d964875c97ca8ab64d0a4f912c52071f6d0f9deb901a",
+    "provenance": "original-test-artwork",
+    "license": "MIT",
+    "redistribution": "permitted",
+    "viewedRaster": {
+      "path": "artifacts/ai-native/e1/reef-ray-reference.png",
+      "sha256": "e25171858b0b42d8fbb4864d5f8f8369839f7178d397b626a5342ee243a9ebbf"
+    }
+  },
+  "provenance": {
+    "source": "User-supplied local reference, visually inspected through the image-viewing tool.",
+    "authoringMode": "Independent chat-only first-response forward test; file tools used only to read skill/reference guidance, view the image, and save the three requested outputs.",
+    "guidanceRead": [
+      "skills/voxkera-assets/SKILL.md",
+      "skills/voxkera-assets/PORTABLE_PROMPT.md",
+      "skills/voxkera-assets/references/image-analysis.md"
+    ],
+    "schemaSource": "Full structural schema embedded in PORTABLE_PROMPT.md.",
+    "engineSourceInspected": false,
+    "existingCharacterFixturesInspected": false,
+    "otherTrialOutputsInspected": false,
+    "attemptPolicy": "First saved recipe is immutable for this trial."
+  },
+  "observed": [
+    "Single flat frontal illustration on a very pale background, with a ground-shadow ellipse below the creature.",
+    "Central nearly circular teal disk/body, enclosed by a thick dark blue-green outline.",
+    "Full fin span is approximately 2.6 times the central disk diameter; each side fin reaches almost as high and low as the disk.",
+    "Two very broad bow-tie-like side fins: upper and lower outer corners project outward, and the outer edge indents at its midpoint.",
+    "Fin bases pass behind the central disk. Fin interiors contain lighter turquoise inset areas shaped like broad concave-ended wedges.",
+    "A light turquoise horizontal oval sits near the top of the central disk.",
+    "Two separated dark oval eyes contain small pale yellow glints positioned toward image-left and upward within both eyes.",
+    "A short dark upward-ended smile sits below the eyes; a large pale mint lower-face patch tapers into the bottom of the disk.",
+    "A narrow dark teal tail emerges below the disk, bends toward image-right, and tapers toward image-left near its bottom.",
+    "No arms, legs, antennae, humanoid torso, equipment, or extra appendages are visible."
+  ],
+  "inferred": [
+    "The illustration is treated as the front of an upright stylized ray creature. +Z faces the viewer, +Y points toward the forehead, and X spans the fins. This is an interpretive coordinate choice rather than proven ray anatomy.",
+    "The disk is shallow and rounded in depth; fins are thin plates with stepped borders. Neither depth nor rear coloration is visible in the reference.",
+    "The back uses the same dark/teal base structure with no invented rear face or extra markings; colored front insets are raised shallow voxel regions.",
+    "The two fins hinge near their attachments to the disk; the tail is split into two rigid sections to permit a small trailing motion. No deformable membrane is assumed.",
+    "A 2.4-second symmetric fin flutter and smaller tail swish form an authored loop; motion is inferred from creature function, not observed in the static image.",
+    "Five parts are chosen because they correspond to one physical disk, two fins, and two tail sections; no extra parts are added solely to meet the preferred part-count range.",
+    "For this face-on interpretation, negative X is image-left in the authored frontal diagram. Character-own left/right has not been confirmed by a renderer; finLeft/finRight name coordinate sides rather than claiming anatomical handedness.",
+    "Two semantic sockets mark the body rear-center and the moving tail endpoint; they do not imply equipment or gameplay."
+  ],
+  "criticalFeatures": [
+    "Round teal disk with dark rim and small depth, spanning about two fifths of the fin-to-fin width.",
+    "Symmetric broad side fins with upper/lower outward points and an inward midpoint notch.",
+    "Turquoise fin insets and forehead oval.",
+    "Dark oval eyes with yellow glints, small smile, and pale mint lower face.",
+    "Short curved tapered dark teal tail beneath the disk.",
+    "Stable body with meaningful gentle rigid fin and tail motion."
+  ],
+  "unsupported": [
+    {
+      "feature": "Perfectly smooth circular outline, thin curved smile and diagonal fin borders",
+      "approximation": "Voxel-sampled ellipsoids and stair-stepped inclusive boxes; exact vector smoothness is unavailable."
+    },
+    {
+      "feature": "Soft membrane bending and continuously curved tail deformation",
+      "approximation": "Two rigid fin parts and two hinged tail sections; no skinning, cloth or IK is claimed."
+    },
+    {
+      "feature": "Painted line-art outline of identical screen-space thickness from every view",
+      "approximation": "Dark geometry behind front color masses; side and rear appearance will differ from the flat illustration."
+    },
+    {
+      "feature": "Ground contact shadow and background illustration",
+      "approximation": "Not modeled as creature geometry; these belong to the preview environment."
+    }
+  ],
+  "trial": {
+    "author": "independent-skill-forward-test",
+    "mode": "first-response-without-validation-tools",
+    "initialRecipeSha256": "a5a7cb7928cf04d843e302388292a105276cff7239922bc65445c9ff7da7d578",
+    "initialValidation": "passed",
+    "agentRepairs": []
+  }
+}

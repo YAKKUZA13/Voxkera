@@ -1,0 +1,575 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "formatVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "kind": {
+      "type": "string",
+      "const": "character"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+    },
+    "palette": {
+      "minItems": 1,
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "color": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "surface": {
+            "type": "object",
+            "properties": {
+              "emissive": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "emissiveStrength": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 4
+              },
+              "specular": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              }
+            },
+            "required": [
+              "emissive",
+              "emissiveStrength"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "color"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "parts": {
+      "minItems": 1,
+      "maxItems": 128,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "parent": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "pivot": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -256,
+                "maximum": 256
+              },
+              {
+                "type": "number",
+                "minimum": -256,
+                "maximum": 256
+              },
+              {
+                "type": "number",
+                "minimum": -256,
+                "maximum": 256
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Absolute model-grid joint position; not parent-local"
+          },
+          "shapes": {
+            "maxItems": 64,
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "box"
+                    },
+                    "min": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": -256,
+                          "maximum": 256
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -256,
+                          "maximum": 256
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -256,
+                          "maximum": 256
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "max": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "integer",
+                          "minimum": -256,
+                          "maximum": 256
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -256,
+                          "maximum": 256
+                        },
+                        {
+                          "type": "integer",
+                          "minimum": -256,
+                          "maximum": 256
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "min",
+                    "max",
+                    "color"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "const": "ellipsoid"
+                    },
+                    "center": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": -256,
+                          "maximum": 256
+                        },
+                        {
+                          "type": "number",
+                          "minimum": -256,
+                          "maximum": 256
+                        },
+                        {
+                          "type": "number",
+                          "minimum": -256,
+                          "maximum": 256
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "radii": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 64
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 64
+                        },
+                        {
+                          "type": "number",
+                          "exclusiveMinimum": 0,
+                          "maximum": 64
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "color": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                    }
+                  },
+                  "required": [
+                    "kind",
+                    "center",
+                    "radii",
+                    "color"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "pivot",
+          "shapes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "sockets": {
+      "maxItems": 128,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "part": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "position": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number",
+                "minimum": -256,
+                "maximum": 256
+              },
+              {
+                "type": "number",
+                "minimum": -256,
+                "maximum": 256
+              },
+              {
+                "type": "number",
+                "minimum": -256,
+                "maximum": 256
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "Absolute model-grid socket position at rest"
+          }
+        },
+        "required": [
+          "id",
+          "part",
+          "position"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "clips": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+          },
+          "duration": {
+            "type": "number",
+            "minimum": 0.001,
+            "maximum": 60
+          },
+          "loop": {
+            "type": "boolean"
+          },
+          "events": {
+            "maxItems": 128,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "time": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 60
+                }
+              },
+              "required": [
+                "id",
+                "time"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "tracks": {
+            "minItems": 1,
+            "maxItems": 128,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "part": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+                },
+                "interpolation": {
+                  "type": "string",
+                  "enum": [
+                    "linear",
+                    "step"
+                  ]
+                },
+                "keys": {
+                  "minItems": 1,
+                  "maxItems": 256,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "time": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 60
+                      },
+                      "rotation": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "minimum": -100.53096491487338,
+                            "maximum": 100.53096491487338
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -100.53096491487338,
+                            "maximum": 100.53096491487338
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -100.53096491487338,
+                            "maximum": 100.53096491487338
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "description": "Rest-relative Euler radians [X,Y,Z], YXZ composition (Babylon yaw/pitch/roll)"
+                      },
+                      "translation": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number",
+                            "minimum": -256,
+                            "maximum": 256
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -256,
+                            "maximum": 256
+                          },
+                          {
+                            "type": "number",
+                            "minimum": -256,
+                            "maximum": 256
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3,
+                        "description": "Rest-relative translation in model-grid units"
+                      }
+                    },
+                    "required": [
+                      "time",
+                      "rotation",
+                      "translation"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "part",
+                "interpolation",
+                "keys"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "duration",
+          "loop",
+          "tracks"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "maxCandidateCells": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 250000
+        },
+        "maxMeshingCells": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 250000
+        },
+        "maxVoxels": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "maxCandidateCells",
+        "maxMeshingCells",
+        "maxVoxels"
+      ],
+      "additionalProperties": false
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "criticalFeatures": {
+          "minItems": 1,
+          "maxItems": 24,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        },
+        "requiredViews": {
+          "minItems": 1,
+          "maxItems": 4,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "front",
+              "side",
+              "back",
+              "three-quarter"
+            ]
+          }
+        }
+      },
+      "required": [
+        "criticalFeatures",
+        "requiredViews"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "formatVersion",
+    "kind",
+    "id",
+    "palette",
+    "parts",
+    "sockets",
+    "clips",
+    "budget",
+    "quality"
+  ],
+  "additionalProperties": false
+}

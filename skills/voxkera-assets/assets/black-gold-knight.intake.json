@@ -1,0 +1,54 @@
+{
+  "observed": [
+    "Full-length dark armored humanoid, closed pointed helmet and very broad shoulders",
+    "Black and muted golden armor borders and small ornaments",
+    "Floor-length draped cloak covering most legs",
+    "Raised hand around a long grip above a huge black/gold pointed sword",
+    "Only small armored boots visible under the cloak"
+  ],
+  "inferred": [
+    "Unseen back plates, cape rear seams and rigid skeletal joints",
+    "Symmetric core anatomy behind the asymmetric blade and raised hand",
+    "Depth of helmet and blade, neutral +Z frontal rest view"
+  ],
+  "unsupported": [
+    "Exact angled armor bevels: stepped boxes",
+    "Embroidery and fine linework: sparse golden marks",
+    "Soft layered cloak: rigid panels without cloth simulation"
+  ],
+  "provenance": {
+    "kind": "user-provided-conversation-image",
+    "identifier": "user-chat-2026-11-03-black-gold-knight",
+    "sourceBytesAvailable": false,
+    "redistribution": "not-authorized"
+  },
+  "reference": {
+    "identifier": "user-chat-2026-11-03-black-gold-knight",
+    "path": null,
+    "sha256": null,
+    "sourceBytesAvailable": false,
+    "provenance": "user-provided-for-local-authoring",
+    "redistribution": "not-authorized"
+  },
+  "trial": {
+    "author": "primary-agent",
+    "mode": "first-response-without-validation-tools",
+    "initialRecipeSha256": "d1bbac92e0c3e3740818703d0bda49f4358826cfc1e2f142cf69487bee28f9e7",
+    "initialValidation": "failed-CollectionLimit",
+    "agentRepairs": [
+      "Split hilt and blade into separate rigid parts after 73 sword shapes exceeded the 64-shapes-per-part ceiling. Geometry and host ceilings unchanged.",
+      "Reflected source geometry, anchors and corresponding animation offsets in model X so the raised sword appears on image-right in the +Z front view, as in the user reference. IDs retained."
+    ]
+  },
+  "hostReviewNotes": [
+    "Reflected source geometry, anchors and corresponding animation offsets in model X so the raised sword appears on image-right in the +Z front view, as in the user reference. IDs retained.",
+    "First responses and prior captures remain unchanged; this correction requires fresh hash-bound validation/rendering."
+  ],
+  "humanCorrections": [
+    {
+      "request": "????????? ????? ?? 20%",
+      "record": "skills/voxkera-assets/assets/black-gold-knight.correction.json",
+      "status": "validated-compiled-rendered-agentReviewed"
+    }
+  ]
+}

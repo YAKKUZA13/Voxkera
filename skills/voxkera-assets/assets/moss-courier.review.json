@@ -1,0 +1,156 @@
+{
+  "reviewVersion": 1,
+  "recipeSha256": "6b77849fa60fb53558d30b3cafdd4fb1ea48161a8bd8abc5232290c636b97463",
+  "reference": {
+    "path": "tests/ai-native/references/moss-courier.svg",
+    "sha256": "7270781d4bb08e902fd981747f4cba1095bce55161e4985f123e6dd6f71b6fcf",
+    "provenance": "original-test-artwork",
+    "license": "MIT",
+    "redistribution": "permitted",
+    "viewedRaster": {
+      "path": "artifacts/ai-native/e1/moss-courier-reference.png",
+      "sha256": "4470854a13f9681b0739d8369d4ecf4334031d27dba981df2891e17cfb4b3e61"
+    }
+  },
+  "validation": "passed",
+  "compilation": "passed",
+  "metrics": {
+    "parts": 13,
+    "voxels": 8349,
+    "candidateCells": 10617,
+    "meshingCells": 11506
+  },
+  "rendering": {
+    "status": "rendered",
+    "manifest": "artifacts/ai-native/e1/renders/moss-courier/6b77849fa60fb53558d30b3cafdd4fb1ea48161a8bd8abc5232290c636b97463/summary.json",
+    "captures": {
+      "front": {
+        "file": "front.png",
+        "sha256": "2dc9fe6ed087c93cfcb1fbe484b18e9d689538b36e200182d41264c748d65946",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 13616,
+        "nonblank": {
+          "colors": 446,
+          "foreground": 84365,
+          "samples": 1241016
+        }
+      },
+      "side": {
+        "file": "side.png",
+        "sha256": "91153a76961552046e335a63191c0cc0d1ceab9320607ea84f83c919dd4c8064",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 8665,
+        "nonblank": {
+          "colors": 364,
+          "foreground": 46166,
+          "samples": 1241016
+        }
+      },
+      "back": {
+        "file": "back.png",
+        "sha256": "68cea24fffeaa4acd860068463f205a4242998e09d4f49d3252a08391db65b07",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 7392,
+        "nonblank": {
+          "colors": 127,
+          "foreground": 84366,
+          "samples": 1241016
+        }
+      },
+      "three-quarter": {
+        "file": "three-quarter.png",
+        "sha256": "3e174b3543dcdf27e5e844e556fab7dac05a37b57c34cb22e60365a19824cd8f",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 33117,
+        "nonblank": {
+          "colors": 1383,
+          "foreground": 87516,
+          "samples": 1241016
+        }
+      },
+      "motion-start": {
+        "file": "motion-start.png",
+        "sha256": "3e174b3543dcdf27e5e844e556fab7dac05a37b57c34cb22e60365a19824cd8f",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 33117,
+        "nonblank": {
+          "colors": 1383,
+          "foreground": 87516,
+          "samples": 1241016
+        }
+      },
+      "motion-middle": {
+        "file": "motion-middle.png",
+        "sha256": "3e174b3543dcdf27e5e844e556fab7dac05a37b57c34cb22e60365a19824cd8f",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 33117,
+        "nonblank": {
+          "colors": 1383,
+          "foreground": 87516,
+          "samples": 1241016
+        }
+      },
+      "motion-end": {
+        "file": "motion-end.png",
+        "sha256": "3e174b3543dcdf27e5e844e556fab7dac05a37b57c34cb22e60365a19824cd8f",
+        "width": 1250,
+        "height": 1000,
+        "bytes": 33117,
+        "nonblank": {
+          "colors": 1383,
+          "foreground": 87516,
+          "samples": 1241016
+        }
+      }
+    },
+    "browser": {
+      "version": "156.0.8078.80",
+      "executablePath": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "deviceScaleFactor": 1,
+      "pixelHeight": 0,
+      "renderer": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "url": "http://127.0.0.1:53786/"
+    }
+  },
+  "agentReview": {
+    "status": "visuallyReviewed",
+    "inspectedViews": [
+      "front",
+      "side",
+      "back",
+      "three-quarter",
+      "motion-middle"
+    ],
+    "verdict": "acceptableStylizedDraft",
+    "observed": [
+      "Corrected front places the orange feather on image-left and the satchel on image-right, matching the reference.",
+      "Green clothing, tan face, diagonal strap and separate boots remain readable.",
+      "Side/back geometry is coherent but inferred; small idle movement is visible."
+    ],
+    "limitations": [
+      "Stepped hat/feather and strap replace continuous illustration slopes.",
+      "Rear surfaces and depths are inferred, with dark rear lighting."
+    ]
+  },
+  "humanReview": {
+    "status": "notEvaluated",
+    "manualCorrection": "awaiting-user-feedback"
+  },
+  "performance": "notMeasured",
+  "corrections": [
+    "Reflected torso strap, feather and satchel in model X after actual +Z front capture showed reversed reference asymmetry. Unaffected limb/head/hat IDs and geometry preserved."
+  ]
+}

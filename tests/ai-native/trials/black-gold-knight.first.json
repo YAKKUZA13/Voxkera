@@ -1,0 +1,4444 @@
+{
+  "formatVersion": 1,
+  "kind": "character",
+  "id": "black-gold-knight",
+  "palette": [
+    {
+      "id": "armor",
+      "color": [
+        0.14,
+        0.16,
+        0.18
+      ]
+    },
+    {
+      "id": "facet",
+      "color": [
+        0.21,
+        0.23,
+        0.25
+      ]
+    },
+    {
+      "id": "abyss",
+      "color": [
+        0.045,
+        0.055,
+        0.07
+      ]
+    },
+    {
+      "id": "cloth",
+      "color": [
+        0.065,
+        0.07,
+        0.085
+      ]
+    },
+    {
+      "id": "fold",
+      "color": [
+        0.11,
+        0.12,
+        0.145
+      ]
+    },
+    {
+      "id": "gold",
+      "color": [
+        0.72,
+        0.53,
+        0.25
+      ]
+    },
+    {
+      "id": "goldLight",
+      "color": [
+        0.96,
+        0.79,
+        0.42
+      ]
+    },
+    {
+      "id": "goldShade",
+      "color": [
+        0.4,
+        0.29,
+        0.14
+      ]
+    },
+    {
+      "id": "eye",
+      "color": [
+        0.95,
+        0.81,
+        0.43
+      ],
+      "surface": {
+        "emissive": [
+          0.7,
+          0.47,
+          0.15
+        ],
+        "emissiveStrength": 0.25
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "torso",
+      "pivot": [
+        0,
+        43,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            40,
+            -5
+          ],
+          "max": [
+            8,
+            41,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            42,
+            -5
+          ],
+          "max": [
+            8,
+            43,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            44,
+            -5
+          ],
+          "max": [
+            9,
+            45,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            46,
+            -5
+          ],
+          "max": [
+            9,
+            47,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -10,
+            48,
+            -5
+          ],
+          "max": [
+            10,
+            49,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -10,
+            50,
+            -5
+          ],
+          "max": [
+            10,
+            51,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -11,
+            52,
+            -5
+          ],
+          "max": [
+            11,
+            53,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -11,
+            54,
+            -5
+          ],
+          "max": [
+            11,
+            55,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -12,
+            56,
+            -5
+          ],
+          "max": [
+            12,
+            57,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -12,
+            58,
+            -5
+          ],
+          "max": [
+            12,
+            59,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            39,
+            -4
+          ],
+          "max": [
+            9,
+            42,
+            5
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            40,
+            6
+          ],
+          "max": [
+            7,
+            41,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -2,
+            42,
+            6
+          ],
+          "max": [
+            2,
+            45,
+            7
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -10,
+            57,
+            6
+          ],
+          "max": [
+            -9,
+            58,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            57,
+            6
+          ],
+          "max": [
+            10,
+            58,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            56,
+            6
+          ],
+          "max": [
+            -8,
+            57,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            8,
+            56,
+            6
+          ],
+          "max": [
+            9,
+            57,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            55,
+            6
+          ],
+          "max": [
+            -7,
+            56,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            7,
+            55,
+            6
+          ],
+          "max": [
+            8,
+            56,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            54,
+            6
+          ],
+          "max": [
+            -6,
+            55,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            6,
+            54,
+            6
+          ],
+          "max": [
+            7,
+            55,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            53,
+            6
+          ],
+          "max": [
+            -5,
+            54,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            5,
+            53,
+            6
+          ],
+          "max": [
+            6,
+            54,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            52,
+            6
+          ],
+          "max": [
+            -4,
+            53,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            4,
+            52,
+            6
+          ],
+          "max": [
+            5,
+            53,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            51,
+            6
+          ],
+          "max": [
+            -3,
+            52,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            51,
+            6
+          ],
+          "max": [
+            4,
+            52,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            50,
+            6
+          ],
+          "max": [
+            -2,
+            51,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            50,
+            6
+          ],
+          "max": [
+            3,
+            51,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -2,
+            49,
+            6
+          ],
+          "max": [
+            -1,
+            50,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            1,
+            49,
+            6
+          ],
+          "max": [
+            2,
+            50,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            47,
+            6
+          ],
+          "max": [
+            -6,
+            48,
+            6
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            6,
+            47,
+            6
+          ],
+          "max": [
+            7,
+            48,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            46,
+            6
+          ],
+          "max": [
+            -5,
+            47,
+            6
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            5,
+            46,
+            6
+          ],
+          "max": [
+            6,
+            47,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            45,
+            6
+          ],
+          "max": [
+            -4,
+            46,
+            6
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            4,
+            45,
+            6
+          ],
+          "max": [
+            5,
+            46,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            44,
+            6
+          ],
+          "max": [
+            -3,
+            45,
+            6
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            44,
+            6
+          ],
+          "max": [
+            4,
+            45,
+            6
+          ],
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "id": "neck",
+      "parent": "torso",
+      "pivot": [
+        0,
+        59,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            58,
+            -3
+          ],
+          "max": [
+            3,
+            63,
+            3
+          ],
+          "color": "abyss"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            60,
+            -4
+          ],
+          "max": [
+            5,
+            61,
+            4
+          ],
+          "color": "goldShade"
+        }
+      ]
+    },
+    {
+      "id": "helmet",
+      "parent": "neck",
+      "pivot": [
+        0,
+        63,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            63,
+            -4
+          ],
+          "max": [
+            6,
+            63,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            64,
+            -4
+          ],
+          "max": [
+            6,
+            64,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            65,
+            -4
+          ],
+          "max": [
+            6,
+            65,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            66,
+            -4
+          ],
+          "max": [
+            6,
+            66,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            67,
+            -4
+          ],
+          "max": [
+            6,
+            67,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            68,
+            -4
+          ],
+          "max": [
+            6,
+            68,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            69,
+            -4
+          ],
+          "max": [
+            6,
+            69,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            70,
+            -4
+          ],
+          "max": [
+            6,
+            70,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            71,
+            -4
+          ],
+          "max": [
+            6,
+            71,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            72,
+            -4
+          ],
+          "max": [
+            6,
+            72,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            73,
+            -4
+          ],
+          "max": [
+            5,
+            73,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            74,
+            -4
+          ],
+          "max": [
+            4,
+            74,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            75,
+            -4
+          ],
+          "max": [
+            4,
+            75,
+            4
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -2,
+            76,
+            -3
+          ],
+          "max": [
+            2,
+            76,
+            3
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            65,
+            6
+          ],
+          "max": [
+            1,
+            74,
+            7
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            72,
+            6
+          ],
+          "max": [
+            -6,
+            73,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            6,
+            72,
+            6
+          ],
+          "max": [
+            6,
+            73,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            71,
+            6
+          ],
+          "max": [
+            -5,
+            72,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            5,
+            71,
+            6
+          ],
+          "max": [
+            5,
+            72,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            70,
+            6
+          ],
+          "max": [
+            -4,
+            71,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            4,
+            70,
+            6
+          ],
+          "max": [
+            4,
+            71,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            69,
+            6
+          ],
+          "max": [
+            -3,
+            70,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            69,
+            6
+          ],
+          "max": [
+            3,
+            70,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -2,
+            68,
+            6
+          ],
+          "max": [
+            -2,
+            69,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            68,
+            6
+          ],
+          "max": [
+            2,
+            69,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            67,
+            6
+          ],
+          "max": [
+            -1,
+            68,
+            6
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            1,
+            67,
+            6
+          ],
+          "max": [
+            1,
+            68,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            70,
+            6
+          ],
+          "max": [
+            -2,
+            70,
+            7
+          ],
+          "color": "eye"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            70,
+            6
+          ],
+          "max": [
+            5,
+            70,
+            7
+          ],
+          "color": "eye"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            64,
+            6
+          ],
+          "max": [
+            -2,
+            65,
+            6
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            64,
+            6
+          ],
+          "max": [
+            4,
+            65,
+            6
+          ],
+          "color": "goldShade"
+        }
+      ]
+    },
+    {
+      "id": "left-pauldron",
+      "parent": "torso",
+      "pivot": [
+        -11,
+        58,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -25,
+            55,
+            -6
+          ],
+          "max": [
+            -10,
+            56,
+            7
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -24,
+            57,
+            -6
+          ],
+          "max": [
+            -11,
+            58,
+            7
+          ],
+          "color": "facet"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -23,
+            59,
+            -6
+          ],
+          "max": [
+            -12,
+            60,
+            7
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -22,
+            61,
+            -6
+          ],
+          "max": [
+            -13,
+            62,
+            7
+          ],
+          "color": "facet"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -22,
+            55,
+            8
+          ],
+          "max": [
+            -10,
+            55,
+            8
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -20,
+            62,
+            -5
+          ],
+          "max": [
+            -12,
+            63,
+            6
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -21,
+            57,
+            8
+          ],
+          "max": [
+            -20,
+            61,
+            8
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -12,
+            57,
+            8
+          ],
+          "max": [
+            -11,
+            61,
+            8
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -19,
+            60,
+            9
+          ],
+          "max": [
+            -18,
+            60,
+            9
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -18,
+            59,
+            9
+          ],
+          "max": [
+            -17,
+            59,
+            9
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -17,
+            58,
+            9
+          ],
+          "max": [
+            -16,
+            58,
+            9
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -16,
+            57,
+            9
+          ],
+          "max": [
+            -15,
+            57,
+            9
+          ],
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "id": "left-leg",
+      "parent": "torso",
+      "pivot": [
+        -5,
+        39,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            8,
+            -4
+          ],
+          "max": [
+            -1,
+            38,
+            4
+          ],
+          "color": "abyss"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            17,
+            4
+          ],
+          "max": [
+            -1,
+            23,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            19,
+            6
+          ],
+          "max": [
+            -2,
+            20,
+            6
+          ],
+          "color": "goldShade"
+        }
+      ]
+    },
+    {
+      "id": "left-boot",
+      "parent": "left-leg",
+      "pivot": [
+        -5,
+        6,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            0,
+            -4
+          ],
+          "max": [
+            -1,
+            7,
+            7
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            0,
+            3
+          ],
+          "max": [
+            -1,
+            2,
+            8
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            1,
+            7
+          ],
+          "max": [
+            -3,
+            4,
+            8
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            5,
+            5
+          ],
+          "max": [
+            -2,
+            5,
+            6
+          ],
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "id": "right-pauldron",
+      "parent": "torso",
+      "pivot": [
+        11,
+        58,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            10,
+            55,
+            -6
+          ],
+          "max": [
+            25,
+            56,
+            7
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            57,
+            -6
+          ],
+          "max": [
+            24,
+            58,
+            7
+          ],
+          "color": "facet"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            59,
+            -6
+          ],
+          "max": [
+            23,
+            60,
+            7
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            61,
+            -6
+          ],
+          "max": [
+            22,
+            62,
+            7
+          ],
+          "color": "facet"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            55,
+            8
+          ],
+          "max": [
+            22,
+            55,
+            8
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            62,
+            -5
+          ],
+          "max": [
+            20,
+            63,
+            6
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            57,
+            8
+          ],
+          "max": [
+            12,
+            61,
+            8
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            20,
+            57,
+            8
+          ],
+          "max": [
+            21,
+            61,
+            8
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            60,
+            9
+          ],
+          "max": [
+            14,
+            60,
+            9
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            59,
+            9
+          ],
+          "max": [
+            15,
+            59,
+            9
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            58,
+            9
+          ],
+          "max": [
+            16,
+            58,
+            9
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            57,
+            9
+          ],
+          "max": [
+            17,
+            57,
+            9
+          ],
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "id": "right-leg",
+      "parent": "torso",
+      "pivot": [
+        5,
+        39,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            1,
+            8,
+            -4
+          ],
+          "max": [
+            9,
+            38,
+            4
+          ],
+          "color": "abyss"
+        },
+        {
+          "kind": "box",
+          "min": [
+            1,
+            17,
+            4
+          ],
+          "max": [
+            9,
+            23,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            19,
+            6
+          ],
+          "max": [
+            8,
+            20,
+            6
+          ],
+          "color": "goldShade"
+        }
+      ]
+    },
+    {
+      "id": "right-boot",
+      "parent": "right-leg",
+      "pivot": [
+        5,
+        6,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            1,
+            0,
+            -4
+          ],
+          "max": [
+            9,
+            7,
+            7
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            1,
+            0,
+            3
+          ],
+          "max": [
+            9,
+            2,
+            8
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            1,
+            7
+          ],
+          "max": [
+            7,
+            4,
+            8
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            5,
+            5
+          ],
+          "max": [
+            8,
+            5,
+            6
+          ],
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "id": "left-arm",
+      "parent": "torso",
+      "pivot": [
+        -13,
+        54,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -18,
+            39,
+            -2
+          ],
+          "max": [
+            -12,
+            55,
+            4
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -18,
+            41,
+            5
+          ],
+          "max": [
+            -12,
+            43,
+            6
+          ],
+          "color": "goldShade"
+        }
+      ]
+    },
+    {
+      "id": "left-gauntlet",
+      "parent": "left-arm",
+      "pivot": [
+        -15,
+        38,
+        2
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -18,
+            29,
+            0
+          ],
+          "max": [
+            -12,
+            39,
+            6
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -18,
+            37,
+            7
+          ],
+          "max": [
+            -12,
+            38,
+            7
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -17,
+            30,
+            7
+          ],
+          "max": [
+            -13,
+            31,
+            7
+          ],
+          "color": "goldShade"
+        }
+      ]
+    },
+    {
+      "id": "raised-arm",
+      "parent": "torso",
+      "pivot": [
+        14,
+        55,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            15,
+            51,
+            -2
+          ],
+          "max": [
+            21,
+            62,
+            5
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            18,
+            59,
+            -1
+          ],
+          "max": [
+            24,
+            66,
+            6
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            21,
+            63,
+            1
+          ],
+          "max": [
+            27,
+            72,
+            7
+          ],
+          "color": "abyss"
+        },
+        {
+          "kind": "box",
+          "min": [
+            20,
+            63,
+            7
+          ],
+          "max": [
+            27,
+            65,
+            8
+          ],
+          "color": "goldShade"
+        }
+      ]
+    },
+    {
+      "id": "sword-hand",
+      "parent": "raised-arm",
+      "pivot": [
+        25,
+        70,
+        4
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            23,
+            68,
+            3
+          ],
+          "max": [
+            30,
+            74,
+            9
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            68,
+            9
+          ],
+          "max": [
+            31,
+            69,
+            10
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            29,
+            68,
+            10
+          ],
+          "max": [
+            31,
+            68,
+            10
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            70,
+            9
+          ],
+          "max": [
+            31,
+            71,
+            10
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            29,
+            70,
+            10
+          ],
+          "max": [
+            31,
+            70,
+            10
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            72,
+            9
+          ],
+          "max": [
+            31,
+            73,
+            10
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            29,
+            72,
+            10
+          ],
+          "max": [
+            31,
+            72,
+            10
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            74,
+            9
+          ],
+          "max": [
+            31,
+            75,
+            10
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            29,
+            74,
+            10
+          ],
+          "max": [
+            31,
+            74,
+            10
+          ],
+          "color": "goldLight"
+        }
+      ]
+    },
+    {
+      "id": "greatsword",
+      "parent": "sword-hand",
+      "pivot": [
+        28,
+        71,
+        7
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            27,
+            64,
+            6
+          ],
+          "max": [
+            29,
+            90,
+            8
+          ],
+          "color": "abyss"
+        },
+        {
+          "kind": "box",
+          "min": [
+            26,
+            88,
+            6
+          ],
+          "max": [
+            30,
+            91,
+            8
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            89,
+            9
+          ],
+          "max": [
+            29,
+            90,
+            9
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            65,
+            9
+          ],
+          "max": [
+            29,
+            65,
+            9
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            68,
+            9
+          ],
+          "max": [
+            29,
+            68,
+            9
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            71,
+            9
+          ],
+          "max": [
+            29,
+            71,
+            9
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            74,
+            9
+          ],
+          "max": [
+            29,
+            74,
+            9
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            77,
+            9
+          ],
+          "max": [
+            29,
+            77,
+            9
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            80,
+            9
+          ],
+          "max": [
+            29,
+            80,
+            9
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            83,
+            9
+          ],
+          "max": [
+            29,
+            83,
+            9
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            17,
+            61,
+            7
+          ],
+          "max": [
+            38,
+            64,
+            10
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            18,
+            63,
+            11
+          ],
+          "max": [
+            37,
+            64,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            17,
+            60,
+            8
+          ],
+          "max": [
+            21,
+            63,
+            11
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            34,
+            60,
+            8
+          ],
+          "max": [
+            38,
+            63,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            1,
+            8
+          ],
+          "max": [
+            14,
+            2,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            3,
+            8
+          ],
+          "max": [
+            17,
+            4,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            3,
+            12
+          ],
+          "max": [
+            15,
+            4,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            5,
+            8
+          ],
+          "max": [
+            19,
+            6,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            5,
+            12
+          ],
+          "max": [
+            17,
+            6,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            7,
+            8
+          ],
+          "max": [
+            21,
+            8,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            7,
+            12
+          ],
+          "max": [
+            19,
+            8,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            7,
+            9,
+            8
+          ],
+          "max": [
+            23,
+            10,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            9,
+            12
+          ],
+          "max": [
+            21,
+            10,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            6,
+            11,
+            8
+          ],
+          "max": [
+            26,
+            12,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            8,
+            11,
+            12
+          ],
+          "max": [
+            24,
+            12,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            6,
+            13,
+            8
+          ],
+          "max": [
+            26,
+            14,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            8,
+            13,
+            12
+          ],
+          "max": [
+            24,
+            14,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            6,
+            15,
+            8
+          ],
+          "max": [
+            26,
+            16,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            8,
+            15,
+            12
+          ],
+          "max": [
+            24,
+            16,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            7,
+            17,
+            8
+          ],
+          "max": [
+            27,
+            18,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            17,
+            12
+          ],
+          "max": [
+            25,
+            18,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            7,
+            19,
+            8
+          ],
+          "max": [
+            27,
+            20,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            19,
+            12
+          ],
+          "max": [
+            25,
+            20,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            8,
+            21,
+            8
+          ],
+          "max": [
+            28,
+            22,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            21,
+            12
+          ],
+          "max": [
+            26,
+            22,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            8,
+            23,
+            8
+          ],
+          "max": [
+            28,
+            24,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            23,
+            12
+          ],
+          "max": [
+            26,
+            24,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            25,
+            8
+          ],
+          "max": [
+            29,
+            26,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            25,
+            12
+          ],
+          "max": [
+            27,
+            26,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            27,
+            8
+          ],
+          "max": [
+            29,
+            28,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            27,
+            12
+          ],
+          "max": [
+            27,
+            28,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            29,
+            8
+          ],
+          "max": [
+            30,
+            30,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            29,
+            12
+          ],
+          "max": [
+            28,
+            30,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            31,
+            8
+          ],
+          "max": [
+            30,
+            32,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            31,
+            12
+          ],
+          "max": [
+            28,
+            32,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            33,
+            8
+          ],
+          "max": [
+            31,
+            34,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            33,
+            12
+          ],
+          "max": [
+            29,
+            34,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            11,
+            35,
+            8
+          ],
+          "max": [
+            31,
+            36,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            35,
+            12
+          ],
+          "max": [
+            29,
+            36,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            37,
+            8
+          ],
+          "max": [
+            32,
+            38,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            37,
+            12
+          ],
+          "max": [
+            30,
+            38,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            39,
+            8
+          ],
+          "max": [
+            32,
+            40,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            39,
+            12
+          ],
+          "max": [
+            30,
+            40,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            41,
+            8
+          ],
+          "max": [
+            32,
+            42,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            41,
+            12
+          ],
+          "max": [
+            30,
+            42,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            43,
+            8
+          ],
+          "max": [
+            33,
+            44,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            43,
+            12
+          ],
+          "max": [
+            31,
+            44,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            45,
+            8
+          ],
+          "max": [
+            33,
+            46,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            45,
+            12
+          ],
+          "max": [
+            31,
+            46,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            47,
+            8
+          ],
+          "max": [
+            34,
+            48,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            47,
+            12
+          ],
+          "max": [
+            32,
+            48,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            49,
+            8
+          ],
+          "max": [
+            34,
+            50,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            49,
+            12
+          ],
+          "max": [
+            32,
+            50,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            51,
+            8
+          ],
+          "max": [
+            35,
+            52,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            17,
+            51,
+            12
+          ],
+          "max": [
+            33,
+            52,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            53,
+            8
+          ],
+          "max": [
+            35,
+            54,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            17,
+            53,
+            12
+          ],
+          "max": [
+            33,
+            54,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            55,
+            8
+          ],
+          "max": [
+            36,
+            56,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            18,
+            55,
+            12
+          ],
+          "max": [
+            34,
+            56,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            57,
+            8
+          ],
+          "max": [
+            36,
+            58,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            18,
+            57,
+            12
+          ],
+          "max": [
+            34,
+            58,
+            12
+          ],
+          "color": "armor"
+        },
+        {
+          "kind": "box",
+          "min": [
+            17,
+            59,
+            8
+          ],
+          "max": [
+            37,
+            60,
+            11
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            19,
+            59,
+            12
+          ],
+          "max": [
+            35,
+            60,
+            12
+          ],
+          "color": "armor"
+        }
+      ]
+    },
+    {
+      "id": "blade-inlay",
+      "parent": "greatsword",
+      "pivot": [
+        28,
+        71,
+        7
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            11,
+            11,
+            13
+          ],
+          "max": [
+            13,
+            12,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            21,
+            12,
+            13
+          ],
+          "max": [
+            22,
+            13,
+            13
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            14,
+            13
+          ],
+          "max": [
+            14,
+            15,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            17,
+            13
+          ],
+          "max": [
+            16,
+            18,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            22,
+            18,
+            13
+          ],
+          "max": [
+            23,
+            19,
+            13
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            20,
+            13
+          ],
+          "max": [
+            15,
+            21,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            23,
+            13
+          ],
+          "max": [
+            16,
+            24,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            23,
+            24,
+            13
+          ],
+          "max": [
+            24,
+            25,
+            13
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            26,
+            13
+          ],
+          "max": [
+            18,
+            27,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            29,
+            13
+          ],
+          "max": [
+            17,
+            30,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            25,
+            30,
+            13
+          ],
+          "max": [
+            26,
+            31,
+            13
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            32,
+            13
+          ],
+          "max": [
+            18,
+            33,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            18,
+            35,
+            13
+          ],
+          "max": [
+            20,
+            36,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            26,
+            36,
+            13
+          ],
+          "max": [
+            27,
+            37,
+            13
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            17,
+            38,
+            13
+          ],
+          "max": [
+            19,
+            39,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            18,
+            41,
+            13
+          ],
+          "max": [
+            20,
+            42,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            42,
+            13
+          ],
+          "max": [
+            28,
+            43,
+            13
+          ],
+          "color": "goldLight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            20,
+            44,
+            13
+          ],
+          "max": [
+            22,
+            45,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            19,
+            47,
+            13
+          ],
+          "max": [
+            21,
+            48,
+            13
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            29,
+            48,
+            13
+          ],
+          "max": [
+            30,
+            49,
+            13
+          ],
+          "color": "goldLight"
+        }
+      ]
+    },
+    {
+      "id": "left-cloak",
+      "parent": "torso",
+      "pivot": [
+        -10,
+        59,
+        -5
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -28,
+            1,
+            -8
+          ],
+          "max": [
+            -3,
+            6,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -28,
+            1,
+            -4
+          ],
+          "max": [
+            -27,
+            6,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -25,
+            2,
+            -4
+          ],
+          "max": [
+            -24,
+            4,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -28,
+            7,
+            -8
+          ],
+          "max": [
+            -3,
+            12,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -28,
+            7,
+            -4
+          ],
+          "max": [
+            -27,
+            12,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -27,
+            13,
+            -8
+          ],
+          "max": [
+            -3,
+            18,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -27,
+            13,
+            -4
+          ],
+          "max": [
+            -26,
+            18,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -24,
+            14,
+            -4
+          ],
+          "max": [
+            -23,
+            16,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -26,
+            19,
+            -8
+          ],
+          "max": [
+            -3,
+            24,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -26,
+            19,
+            -4
+          ],
+          "max": [
+            -25,
+            24,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -25,
+            25,
+            -8
+          ],
+          "max": [
+            -3,
+            30,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -25,
+            25,
+            -4
+          ],
+          "max": [
+            -24,
+            30,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -22,
+            26,
+            -4
+          ],
+          "max": [
+            -21,
+            28,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -24,
+            31,
+            -8
+          ],
+          "max": [
+            -3,
+            36,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -24,
+            31,
+            -4
+          ],
+          "max": [
+            -23,
+            36,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -23,
+            37,
+            -8
+          ],
+          "max": [
+            -3,
+            42,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -23,
+            37,
+            -4
+          ],
+          "max": [
+            -22,
+            42,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -20,
+            38,
+            -4
+          ],
+          "max": [
+            -19,
+            40,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -22,
+            43,
+            -8
+          ],
+          "max": [
+            -3,
+            48,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -22,
+            43,
+            -4
+          ],
+          "max": [
+            -21,
+            48,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -21,
+            49,
+            -8
+          ],
+          "max": [
+            -3,
+            54,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -21,
+            49,
+            -4
+          ],
+          "max": [
+            -20,
+            54,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -18,
+            50,
+            -4
+          ],
+          "max": [
+            -17,
+            52,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -20,
+            55,
+            -8
+          ],
+          "max": [
+            -3,
+            60,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -20,
+            55,
+            -4
+          ],
+          "max": [
+            -19,
+            60,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -14,
+            3,
+            -4
+          ],
+          "max": [
+            -13,
+            46,
+            -3
+          ],
+          "color": "fold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -11,
+            3,
+            -4
+          ],
+          "max": [
+            -10,
+            46,
+            -3
+          ],
+          "color": "fold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            3,
+            -4
+          ],
+          "max": [
+            -7,
+            46,
+            -3
+          ],
+          "color": "fold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -14,
+            6,
+            -2
+          ],
+          "max": [
+            -13,
+            7,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -15,
+            8,
+            -2
+          ],
+          "max": [
+            -14,
+            9,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -16,
+            10,
+            -2
+          ],
+          "max": [
+            -15,
+            11,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -16,
+            12,
+            -2
+          ],
+          "max": [
+            -15,
+            13,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -15,
+            14,
+            -2
+          ],
+          "max": [
+            -14,
+            15,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -14,
+            16,
+            -2
+          ],
+          "max": [
+            -13,
+            17,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -26,
+            2,
+            -4
+          ],
+          "max": [
+            -4,
+            3,
+            -4
+          ],
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "id": "right-cloak",
+      "parent": "torso",
+      "pivot": [
+        10,
+        59,
+        -5
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            3,
+            1,
+            -8
+          ],
+          "max": [
+            28,
+            6,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            1,
+            -4
+          ],
+          "max": [
+            28,
+            6,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            24,
+            2,
+            -4
+          ],
+          "max": [
+            25,
+            4,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            7,
+            -8
+          ],
+          "max": [
+            28,
+            12,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            27,
+            7,
+            -4
+          ],
+          "max": [
+            28,
+            12,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            13,
+            -8
+          ],
+          "max": [
+            27,
+            18,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            26,
+            13,
+            -4
+          ],
+          "max": [
+            27,
+            18,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            23,
+            14,
+            -4
+          ],
+          "max": [
+            24,
+            16,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            19,
+            -8
+          ],
+          "max": [
+            26,
+            24,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            25,
+            19,
+            -4
+          ],
+          "max": [
+            26,
+            24,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            25,
+            -8
+          ],
+          "max": [
+            25,
+            30,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            24,
+            25,
+            -4
+          ],
+          "max": [
+            25,
+            30,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            21,
+            26,
+            -4
+          ],
+          "max": [
+            22,
+            28,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            31,
+            -8
+          ],
+          "max": [
+            24,
+            36,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            23,
+            31,
+            -4
+          ],
+          "max": [
+            24,
+            36,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            37,
+            -8
+          ],
+          "max": [
+            23,
+            42,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            22,
+            37,
+            -4
+          ],
+          "max": [
+            23,
+            42,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            19,
+            38,
+            -4
+          ],
+          "max": [
+            20,
+            40,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            43,
+            -8
+          ],
+          "max": [
+            22,
+            48,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            21,
+            43,
+            -4
+          ],
+          "max": [
+            22,
+            48,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            49,
+            -8
+          ],
+          "max": [
+            21,
+            54,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            20,
+            49,
+            -4
+          ],
+          "max": [
+            21,
+            54,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            17,
+            50,
+            -4
+          ],
+          "max": [
+            18,
+            52,
+            -4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            55,
+            -8
+          ],
+          "max": [
+            20,
+            60,
+            -5
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            19,
+            55,
+            -4
+          ],
+          "max": [
+            20,
+            60,
+            -3
+          ],
+          "color": "goldShade"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            3,
+            -4
+          ],
+          "max": [
+            11,
+            46,
+            -3
+          ],
+          "color": "fold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            3,
+            -4
+          ],
+          "max": [
+            14,
+            46,
+            -3
+          ],
+          "color": "fold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            3,
+            -4
+          ],
+          "max": [
+            17,
+            46,
+            -3
+          ],
+          "color": "fold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            6,
+            -2
+          ],
+          "max": [
+            15,
+            7,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            8,
+            -2
+          ],
+          "max": [
+            16,
+            9,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            10,
+            -2
+          ],
+          "max": [
+            17,
+            11,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            16,
+            12,
+            -2
+          ],
+          "max": [
+            17,
+            13,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            14,
+            -2
+          ],
+          "max": [
+            16,
+            15,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            16,
+            -2
+          ],
+          "max": [
+            15,
+            17,
+            -2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            4,
+            2,
+            -4
+          ],
+          "max": [
+            26,
+            3,
+            -4
+          ],
+          "color": "gold"
+        }
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "id": "grip",
+      "part": "sword-hand",
+      "position": [
+        28,
+        71,
+        7
+      ]
+    },
+    {
+      "id": "helmet-top",
+      "part": "helmet",
+      "position": [
+        0,
+        76,
+        0
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "watch",
+      "duration": 3,
+      "loop": true,
+      "tracks": [
+        {
+          "part": "helmet",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                -0.06,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1.5,
+              "rotation": [
+                0,
+                0.06,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 3,
+              "rotation": [
+                0,
+                -0.06,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "maxCandidateCells": 100000,
+    "maxMeshingCells": 180000,
+    "maxVoxels": 65000
+  },
+  "quality": {
+    "criticalFeatures": [
+      "Closed pointed helmet with gold V-shaped face ridges",
+      "Massive layered black pauldrons with golden trim",
+      "Floor-length dark cloak with rigid folds and sparse gold ornament",
+      "Oversized black-and-gold sword with a long raised grip and broad pointed blade",
+      "Raised sword hand, armored fingers and small visible gold-edged boots",
+      "Black and gold color masses with a very broad shoulder silhouette"
+    ],
+    "requiredViews": [
+      "front",
+      "side",
+      "back",
+      "three-quarter"
+    ]
+  }
+}

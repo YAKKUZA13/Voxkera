@@ -1,0 +1,78 @@
+{
+  "reference": {
+    "path": "tests/ai-native/references/moss-courier.svg",
+    "sha256": "7270781d4bb08e902fd981747f4cba1095bce55161e4985f123e6dd6f71b6fcf",
+    "provenance": "original-test-artwork",
+    "license": "MIT",
+    "redistribution": "permitted",
+    "viewedRaster": {
+      "path": "artifacts/ai-native/e1/moss-courier-reference.png",
+      "sha256": "4470854a13f9681b0739d8369d4ecf4334031d27dba981df2891e17cfb4b3e61"
+    }
+  },
+  "provenance": {
+    "authoringMode": "single first-response recipe, manually authored from the supplied image and portable skill contract",
+    "instructionsRead": [
+      "skills/voxkera-assets/SKILL.md",
+      "skills/voxkera-assets/PORTABLE_PROMPT.md",
+      "skills/voxkera-assets/references/image-analysis.md"
+    ],
+    "otherFixturesOrEngineSourceInspected": false,
+    "attemptRevisedAfterSave": false
+  },
+  "observed": [
+    "A single front-facing flat illustration shows a small humanoid courier on a pale background with a ground shadow.",
+    "The courier has a large green angular hat crown, broad horizontal very dark green brim, and one orange feather on image-left, leaning outward.",
+    "The tan face is wide and geometric, with a narrowing chin, two tiny dark square eyes and one short horizontal mouth; no visible hair or ears.",
+    "The tunic and long sleeves are moss green. The arms hang beside the torso and terminate in tan hands.",
+    "A brown strap crosses from image-left shoulder down toward the satchel at image-right hip.",
+    "The satchel is a vertical brown rounded rectangle with a dark border and small ochre rectangular flap detail near its top.",
+    "A wide dark belt crosses the waist with a centered gold square buckle.",
+    "Two dark green trouser legs are separated by a light vertical gap and end in broad dark teal boots.",
+    "The reference has bold dark outlines, very little shading, and no visible back or side surfaces."
+  ],
+  "inferred": [
+    "Use +Z as face/front and assign the satchel to +X and feather to -X. These signs intend to preserve image-right/image-left, but the rendered front-view handedness has not been checked.",
+    "The intended satchel side corresponds to the figure's own left in a front-facing reading; axis-neutral part IDs avoid claiming verified anatomical handedness.",
+    "Body, head, hat, limbs and satchel are given modest box depth; all hidden rear surfaces and strap termination are invented simplifications.",
+    "The hat is modeled as stacked rigid masses. The feather is represented as rigid stepped geometry pivoted at its visible base.",
+    "Shoulder, elbow, hip, knee and neck anchors are inferred from the silhouette rather than visible joint evidence.",
+    "A four-second waiting loop introduces a roughly two-degree head glance and small feather/satchel sway; motion is an artistic addition, not evidence from the still image.",
+    "The belt and strap belong to the torso, the hat follows the head, and the satchel swings slightly from its upper corner."
+  ],
+  "criticalFeatures": [
+    "Broad dark green brim and angular green crown",
+    "Single orange image-left feather",
+    "Tan geometric face with two square eyes and straight mouth",
+    "Moss green tunic, diagonal brown strap and image-right satchel",
+    "Central gold belt buckle and gold satchel flap inset",
+    "Separated dark trouser legs and broad deep teal boots"
+  ],
+  "unsupported": [
+    {
+      "detail": "Exact sloping polygonal outlines of hat, feather, shoulders and boots",
+      "approximation": "Axis-aligned voxel boxes with stepped profiles; no arbitrary meshes or rotated rest shapes."
+    },
+    {
+      "detail": "Smooth rounded corners and continuous bold illustration outlines",
+      "approximation": "Block edges and selected dark border masses rather than a full contour-rendering effect."
+    },
+    {
+      "detail": "Naturally bending feather, fabric and leather strap",
+      "approximation": "Rigid feather and satchel pivots; torso-mounted stair-step strap; no cloth or deformation."
+    }
+  ],
+  "trial": {
+    "author": "independent-skill-forward-test",
+    "mode": "first-response-without-validation-tools",
+    "initialRecipeSha256": "bf22f5c1def404b979c971dc8e441456bcd07544942f2fdaa780700c505a70e2",
+    "initialValidation": "passed",
+    "agentRepairs": [
+      "Reflected torso strap, feather and satchel in model X after actual +Z front capture showed reversed reference asymmetry. Unaffected limb/head/hat IDs and geometry preserved."
+    ]
+  },
+  "hostReviewNotes": [
+    "Reflected torso strap, feather and satchel in model X after actual +Z front capture showed reversed reference asymmetry. Unaffected limb/head/hat IDs and geometry preserved.",
+    "First responses and prior captures remain unchanged; this correction requires fresh hash-bound validation/rendering."
+  ]
+}

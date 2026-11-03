@@ -1,0 +1,213 @@
+{
+  "formatVersion": 1,
+  "kind": "character",
+  "id": "reef-ray",
+  "palette": [
+    {"id": "outline", "color": [0.055, 0.24, 0.29]},
+    {"id": "reef", "color": [0.19, 0.54, 0.59]},
+    {"id": "finInset", "color": [0.38, 0.76, 0.74]},
+    {"id": "belly", "color": [0.66, 0.87, 0.79]},
+    {"id": "eye", "color": [0.025, 0.18, 0.22]},
+    {"id": "eyeGlint", "color": [0.91, 0.94, 0.58]},
+    {"id": "tail", "color": [0.15, 0.39, 0.45]}
+  ],
+  "parts": [
+    {
+      "id": "disk",
+      "pivot": [0, 0, 0],
+      "shapes": [
+        {"kind": "ellipsoid", "center": [0, 0, 0], "radii": [11, 11, 3], "color": "outline"},
+        {"kind": "ellipsoid", "center": [0, 0, 1], "radii": [10, 10, 3], "color": "reef"},
+        {"kind": "ellipsoid", "center": [0, 6, 4], "radii": [6, 2.4, 1], "color": "finInset"},
+        {"kind": "box", "min": [-6, -3, 4], "max": [-4, -2, 4], "color": "belly"},
+        {"kind": "box", "min": [4, -3, 4], "max": [6, -2, 4], "color": "belly"},
+        {"kind": "box", "min": [-6, -5, 4], "max": [6, -4, 5], "color": "belly"},
+        {"kind": "box", "min": [-5, -6, 4], "max": [5, -6, 5], "color": "belly"},
+        {"kind": "box", "min": [-4, -7, 3], "max": [4, -7, 4], "color": "belly"},
+        {"kind": "box", "min": [-3, -8, 3], "max": [3, -8, 4], "color": "belly"},
+        {"kind": "box", "min": [-1, -9, 2], "max": [1, -9, 3], "color": "belly"},
+        {"kind": "ellipsoid", "center": [-5, 1.5, 4], "radii": [1.7, 2.1, 1.2], "color": "eye"},
+        {"kind": "ellipsoid", "center": [5, 1.5, 4], "radii": [1.7, 2.1, 1.2], "color": "eye"},
+        {"kind": "box", "min": [-6, 2, 5], "max": [-6, 2, 5], "color": "eyeGlint"},
+        {"kind": "box", "min": [4, 2, 5], "max": [4, 2, 5], "color": "eyeGlint"},
+        {"kind": "box", "min": [-2, -3, 5], "max": [-2, -3, 5], "color": "outline"},
+        {"kind": "box", "min": [-1, -4, 5], "max": [1, -4, 5], "color": "outline"},
+        {"kind": "box", "min": [2, -3, 5], "max": [2, -3, 5], "color": "outline"}
+      ]
+    },
+    {
+      "id": "finLeft",
+      "parent": "disk",
+      "pivot": [-9, 0, 0],
+      "shapes": [
+        {"kind": "box", "min": [-27, 9, -1], "max": [-25, 10, 1], "color": "outline"},
+        {"kind": "box", "min": [-26, 7, -1], "max": [-18, 8, 1], "color": "outline"},
+        {"kind": "box", "min": [-25, 5, -1], "max": [-10, 6, 1], "color": "outline"},
+        {"kind": "box", "min": [-24, 3, -1], "max": [-9, 4, 1], "color": "outline"},
+        {"kind": "box", "min": [-23, 1, -1], "max": [-9, 2, 1], "color": "outline"},
+        {"kind": "box", "min": [-22, 0, -1], "max": [-9, 0, 1], "color": "outline"},
+        {"kind": "box", "min": [-23, -2, -1], "max": [-9, -1, 1], "color": "outline"},
+        {"kind": "box", "min": [-24, -4, -1], "max": [-9, -3, 1], "color": "outline"},
+        {"kind": "box", "min": [-25, -6, -1], "max": [-10, -5, 1], "color": "outline"},
+        {"kind": "box", "min": [-26, -8, -1], "max": [-18, -7, 1], "color": "outline"},
+        {"kind": "box", "min": [-27, -10, -1], "max": [-25, -9, 1], "color": "outline"},
+        {"kind": "box", "min": [-26, 9, 1], "max": [-25, 9, 2], "color": "reef"},
+        {"kind": "box", "min": [-25, 7, 1], "max": [-20, 8, 2], "color": "reef"},
+        {"kind": "box", "min": [-24, 5, 1], "max": [-13, 6, 2], "color": "reef"},
+        {"kind": "box", "min": [-23, 3, 1], "max": [-9, 4, 2], "color": "reef"},
+        {"kind": "box", "min": [-22, 1, 1], "max": [-9, 2, 2], "color": "reef"},
+        {"kind": "box", "min": [-21, 0, 1], "max": [-9, 0, 2], "color": "reef"},
+        {"kind": "box", "min": [-22, -2, 1], "max": [-9, -1, 2], "color": "reef"},
+        {"kind": "box", "min": [-23, -4, 1], "max": [-9, -3, 2], "color": "reef"},
+        {"kind": "box", "min": [-24, -6, 1], "max": [-13, -5, 2], "color": "reef"},
+        {"kind": "box", "min": [-25, -8, 1], "max": [-20, -7, 2], "color": "reef"},
+        {"kind": "box", "min": [-26, -9, 1], "max": [-25, -9, 2], "color": "reef"},
+        {"kind": "box", "min": [-21, 6, 2], "max": [-19, 6, 3], "color": "finInset"},
+        {"kind": "box", "min": [-20, 5, 2], "max": [-15, 5, 3], "color": "finInset"},
+        {"kind": "box", "min": [-20, 4, 2], "max": [-11, 4, 3], "color": "finInset"},
+        {"kind": "box", "min": [-19, 3, 2], "max": [-10, 3, 3], "color": "finInset"},
+        {"kind": "box", "min": [-19, 2, 2], "max": [-10, 2, 3], "color": "finInset"},
+        {"kind": "box", "min": [-18, 1, 2], "max": [-10, 1, 3], "color": "finInset"},
+        {"kind": "box", "min": [-17, 0, 2], "max": [-10, 0, 3], "color": "finInset"},
+        {"kind": "box", "min": [-18, -1, 2], "max": [-10, -1, 3], "color": "finInset"},
+        {"kind": "box", "min": [-19, -2, 2], "max": [-10, -2, 3], "color": "finInset"},
+        {"kind": "box", "min": [-19, -3, 2], "max": [-10, -3, 3], "color": "finInset"},
+        {"kind": "box", "min": [-20, -4, 2], "max": [-11, -4, 3], "color": "finInset"},
+        {"kind": "box", "min": [-20, -5, 2], "max": [-15, -5, 3], "color": "finInset"},
+        {"kind": "box", "min": [-21, -6, 2], "max": [-19, -6, 3], "color": "finInset"}
+      ]
+    },
+    {
+      "id": "finRight",
+      "parent": "disk",
+      "pivot": [9, 0, 0],
+      "shapes": [
+        {"kind": "box", "min": [25, 9, -1], "max": [27, 10, 1], "color": "outline"},
+        {"kind": "box", "min": [18, 7, -1], "max": [26, 8, 1], "color": "outline"},
+        {"kind": "box", "min": [10, 5, -1], "max": [25, 6, 1], "color": "outline"},
+        {"kind": "box", "min": [9, 3, -1], "max": [24, 4, 1], "color": "outline"},
+        {"kind": "box", "min": [9, 1, -1], "max": [23, 2, 1], "color": "outline"},
+        {"kind": "box", "min": [9, 0, -1], "max": [22, 0, 1], "color": "outline"},
+        {"kind": "box", "min": [9, -2, -1], "max": [23, -1, 1], "color": "outline"},
+        {"kind": "box", "min": [9, -4, -1], "max": [24, -3, 1], "color": "outline"},
+        {"kind": "box", "min": [10, -6, -1], "max": [25, -5, 1], "color": "outline"},
+        {"kind": "box", "min": [18, -8, -1], "max": [26, -7, 1], "color": "outline"},
+        {"kind": "box", "min": [25, -10, -1], "max": [27, -9, 1], "color": "outline"},
+        {"kind": "box", "min": [25, 9, 1], "max": [26, 9, 2], "color": "reef"},
+        {"kind": "box", "min": [20, 7, 1], "max": [25, 8, 2], "color": "reef"},
+        {"kind": "box", "min": [13, 5, 1], "max": [24, 6, 2], "color": "reef"},
+        {"kind": "box", "min": [9, 3, 1], "max": [23, 4, 2], "color": "reef"},
+        {"kind": "box", "min": [9, 1, 1], "max": [22, 2, 2], "color": "reef"},
+        {"kind": "box", "min": [9, 0, 1], "max": [21, 0, 2], "color": "reef"},
+        {"kind": "box", "min": [9, -2, 1], "max": [22, -1, 2], "color": "reef"},
+        {"kind": "box", "min": [9, -4, 1], "max": [23, -3, 2], "color": "reef"},
+        {"kind": "box", "min": [13, -6, 1], "max": [24, -5, 2], "color": "reef"},
+        {"kind": "box", "min": [20, -8, 1], "max": [25, -7, 2], "color": "reef"},
+        {"kind": "box", "min": [25, -9, 1], "max": [26, -9, 2], "color": "reef"},
+        {"kind": "box", "min": [19, 6, 2], "max": [21, 6, 3], "color": "finInset"},
+        {"kind": "box", "min": [15, 5, 2], "max": [20, 5, 3], "color": "finInset"},
+        {"kind": "box", "min": [11, 4, 2], "max": [20, 4, 3], "color": "finInset"},
+        {"kind": "box", "min": [10, 3, 2], "max": [19, 3, 3], "color": "finInset"},
+        {"kind": "box", "min": [10, 2, 2], "max": [19, 2, 3], "color": "finInset"},
+        {"kind": "box", "min": [10, 1, 2], "max": [18, 1, 3], "color": "finInset"},
+        {"kind": "box", "min": [10, 0, 2], "max": [17, 0, 3], "color": "finInset"},
+        {"kind": "box", "min": [10, -1, 2], "max": [18, -1, 3], "color": "finInset"},
+        {"kind": "box", "min": [10, -2, 2], "max": [19, -2, 3], "color": "finInset"},
+        {"kind": "box", "min": [10, -3, 2], "max": [19, -3, 3], "color": "finInset"},
+        {"kind": "box", "min": [11, -4, 2], "max": [20, -4, 3], "color": "finInset"},
+        {"kind": "box", "min": [15, -5, 2], "max": [20, -5, 3], "color": "finInset"},
+        {"kind": "box", "min": [19, -6, 2], "max": [21, -6, 3], "color": "finInset"}
+      ]
+    },
+    {
+      "id": "tailBase",
+      "parent": "disk",
+      "pivot": [0, -10, 0],
+      "shapes": [
+        {"kind": "box", "min": [-1, -16, -1], "max": [2, -10, 1], "color": "outline"},
+        {"kind": "box", "min": [0, -18, -1], "max": [2, -16, 1], "color": "outline"},
+        {"kind": "box", "min": [0, -16, 1], "max": [1, -11, 2], "color": "tail"},
+        {"kind": "box", "min": [1, -18, 1], "max": [1, -16, 2], "color": "tail"}
+      ]
+    },
+    {
+      "id": "tailTip",
+      "parent": "tailBase",
+      "pivot": [1, -17, 0],
+      "shapes": [
+        {"kind": "box", "min": [-1, -21, -1], "max": [1, -17, 1], "color": "outline"},
+        {"kind": "box", "min": [-2, -22, -1], "max": [0, -21, 1], "color": "outline"},
+        {"kind": "box", "min": [0, -20, 1], "max": [0, -17, 2], "color": "tail"}
+      ]
+    }
+  ],
+  "sockets": [
+    {"id": "bodyAnchor", "part": "disk", "position": [0, 0, -3]},
+    {"id": "tailTipAnchor", "part": "tailTip", "position": [-1, -22, 0]}
+  ],
+  "clips": [
+    {
+      "id": "reefSwim",
+      "duration": 2.4,
+      "loop": true,
+      "tracks": [
+        {
+          "part": "finLeft",
+          "interpolation": "linear",
+          "keys": [
+            {"time": 0, "rotation": [0, 0, 0], "translation": [0, 0, 0]},
+            {"time": 0.6, "rotation": [0, 0.12, -0.14], "translation": [0, 0, 0]},
+            {"time": 1.2, "rotation": [0, 0, 0], "translation": [0, 0, 0]},
+            {"time": 1.8, "rotation": [0, -0.12, 0.14], "translation": [0, 0, 0]},
+            {"time": 2.4, "rotation": [0, 0, 0], "translation": [0, 0, 0]}
+          ]
+        },
+        {
+          "part": "finRight",
+          "interpolation": "linear",
+          "keys": [
+            {"time": 0, "rotation": [0, 0, 0], "translation": [0, 0, 0]},
+            {"time": 0.6, "rotation": [0, -0.12, 0.14], "translation": [0, 0, 0]},
+            {"time": 1.2, "rotation": [0, 0, 0], "translation": [0, 0, 0]},
+            {"time": 1.8, "rotation": [0, 0.12, -0.14], "translation": [0, 0, 0]},
+            {"time": 2.4, "rotation": [0, 0, 0], "translation": [0, 0, 0]}
+          ]
+        },
+        {
+          "part": "tailBase",
+          "interpolation": "linear",
+          "keys": [
+            {"time": 0, "rotation": [0, 0, 0], "translation": [0, 0, 0]},
+            {"time": 0.6, "rotation": [0.04, 0, 0.09], "translation": [0, 0, 0]},
+            {"time": 1.2, "rotation": [0, 0, 0], "translation": [0, 0, 0]},
+            {"time": 1.8, "rotation": [-0.04, 0, -0.09], "translation": [0, 0, 0]},
+            {"time": 2.4, "rotation": [0, 0, 0], "translation": [0, 0, 0]}
+          ]
+        },
+        {
+          "part": "tailTip",
+          "interpolation": "linear",
+          "keys": [
+            {"time": 0, "rotation": [0, 0, -0.08], "translation": [0, 0, 0]},
+            {"time": 0.6, "rotation": [0.02, 0, 0.04], "translation": [0, 0, 0]},
+            {"time": 1.2, "rotation": [0, 0, 0.08], "translation": [0, 0, 0]},
+            {"time": 1.8, "rotation": [-0.02, 0, -0.04], "translation": [0, 0, 0]},
+            {"time": 2.4, "rotation": [0, 0, -0.08], "translation": [0, 0, 0]}
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": {"maxCandidateCells": 18000, "maxMeshingCells": 15000, "maxVoxels": 10000},
+  "quality": {
+    "criticalFeatures": [
+      "Round teal disk with a dark rim and small body depth, spanning about two fifths of the total fin-to-fin width.",
+      "Two broad symmetric bow-tie fins with outward upper and lower points and a concave notch at each outer midpoint.",
+      "Lighter turquoise inset regions inside both fins and a broad turquoise oval above the eyes.",
+      "Two dark oval eyes with tiny pale yellow glints, a small curved smile, and a pale mint lower face.",
+      "Short dark teal tapered tail descending from the disk and bending slightly toward one side.",
+      "A gentle repeatable rigid fin flutter and a smaller trailing tail swish, with the round disk remaining stable."
+    ],
+    "requiredViews": ["front", "side", "back", "three-quarter"]
+  }
+}

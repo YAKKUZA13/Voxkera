@@ -1,0 +1,300 @@
+{
+  "correctionVersion": 1,
+  "requestedBy": "user",
+  "request": "????????? ????? ?? 20%",
+  "date": "2026-11-03",
+  "affectedParts": [
+    "left-pauldron",
+    "right-pauldron"
+  ],
+  "operation": "Multiply shoulder box X coordinates by 1.2 about model centre, round to integer voxel centres; retain pivots, Y/Z, palette, clips, sockets and all other parts.",
+  "before": {
+    "recipe": "tests/ai-native/trials/black-gold-knight.before-human-correction.json",
+    "recipeSha256": "af7e546caaae4e9ff36f4b85e872a5134c588de024739a3c118a244956acd821",
+    "bounds": {
+      "minCentreX": -25,
+      "maxCentreX": 25,
+      "centreSpan": 50,
+      "occupiedCellWidth": 51
+    },
+    "renderManifest": "artifacts/ai-native/e1/renders/black-gold-knight/af7e546caaae4e9ff36f4b85e872a5134c588de024739a3c118a244956acd821/summary.json"
+  },
+  "after": {
+    "recipe": "skills/voxkera-assets/assets/black-gold-knight.json",
+    "recipeSha256": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "bounds": {
+      "minCentreX": -30,
+      "maxCentreX": 30,
+      "centreSpan": 60,
+      "occupiedCellWidth": 61
+    },
+    "renderManifest": "artifacts/ai-native/e1/renders/black-gold-knight/57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e/summary.json",
+    "metrics": {
+      "parts": 18,
+      "voxels": 40143,
+      "candidateCells": 41901,
+      "meshingCells": 64938
+    }
+  },
+  "discretization": "Extreme voxel-centre span grows 50 -> 60 (+20%); inclusive occupied width grows 51 -> 61 (+19.6078%).",
+  "changes": [
+    {
+      "path": "/parts/3/shapes/0/min/0",
+      "before": 10,
+      "after": 12
+    },
+    {
+      "path": "/parts/3/shapes/0/max/0",
+      "before": 25,
+      "after": 30
+    },
+    {
+      "path": "/parts/3/shapes/1/min/0",
+      "before": 11,
+      "after": 13
+    },
+    {
+      "path": "/parts/3/shapes/1/max/0",
+      "before": 24,
+      "after": 29
+    },
+    {
+      "path": "/parts/3/shapes/2/min/0",
+      "before": 12,
+      "after": 14
+    },
+    {
+      "path": "/parts/3/shapes/2/max/0",
+      "before": 23,
+      "after": 28
+    },
+    {
+      "path": "/parts/3/shapes/3/min/0",
+      "before": 13,
+      "after": 16
+    },
+    {
+      "path": "/parts/3/shapes/3/max/0",
+      "before": 22,
+      "after": 26
+    },
+    {
+      "path": "/parts/3/shapes/4/min/0",
+      "before": 10,
+      "after": 12
+    },
+    {
+      "path": "/parts/3/shapes/4/max/0",
+      "before": 22,
+      "after": 26
+    },
+    {
+      "path": "/parts/3/shapes/5/min/0",
+      "before": 12,
+      "after": 14
+    },
+    {
+      "path": "/parts/3/shapes/5/max/0",
+      "before": 20,
+      "after": 24
+    },
+    {
+      "path": "/parts/3/shapes/6/min/0",
+      "before": 20,
+      "after": 24
+    },
+    {
+      "path": "/parts/3/shapes/6/max/0",
+      "before": 21,
+      "after": 25
+    },
+    {
+      "path": "/parts/3/shapes/7/min/0",
+      "before": 11,
+      "after": 13
+    },
+    {
+      "path": "/parts/3/shapes/7/max/0",
+      "before": 12,
+      "after": 14
+    },
+    {
+      "path": "/parts/3/shapes/8/min/0",
+      "before": 18,
+      "after": 22
+    },
+    {
+      "path": "/parts/3/shapes/8/max/0",
+      "before": 19,
+      "after": 23
+    },
+    {
+      "path": "/parts/3/shapes/9/min/0",
+      "before": 17,
+      "after": 20
+    },
+    {
+      "path": "/parts/3/shapes/9/max/0",
+      "before": 18,
+      "after": 22
+    },
+    {
+      "path": "/parts/3/shapes/10/min/0",
+      "before": 16,
+      "after": 19
+    },
+    {
+      "path": "/parts/3/shapes/10/max/0",
+      "before": 17,
+      "after": 20
+    },
+    {
+      "path": "/parts/3/shapes/11/min/0",
+      "before": 15,
+      "after": 18
+    },
+    {
+      "path": "/parts/3/shapes/11/max/0",
+      "before": 16,
+      "after": 19
+    },
+    {
+      "path": "/parts/6/shapes/0/min/0",
+      "before": -25,
+      "after": -30
+    },
+    {
+      "path": "/parts/6/shapes/0/max/0",
+      "before": -10,
+      "after": -12
+    },
+    {
+      "path": "/parts/6/shapes/1/min/0",
+      "before": -24,
+      "after": -29
+    },
+    {
+      "path": "/parts/6/shapes/1/max/0",
+      "before": -11,
+      "after": -13
+    },
+    {
+      "path": "/parts/6/shapes/2/min/0",
+      "before": -23,
+      "after": -28
+    },
+    {
+      "path": "/parts/6/shapes/2/max/0",
+      "before": -12,
+      "after": -14
+    },
+    {
+      "path": "/parts/6/shapes/3/min/0",
+      "before": -22,
+      "after": -26
+    },
+    {
+      "path": "/parts/6/shapes/3/max/0",
+      "before": -13,
+      "after": -16
+    },
+    {
+      "path": "/parts/6/shapes/4/min/0",
+      "before": -22,
+      "after": -26
+    },
+    {
+      "path": "/parts/6/shapes/4/max/0",
+      "before": -10,
+      "after": -12
+    },
+    {
+      "path": "/parts/6/shapes/5/min/0",
+      "before": -20,
+      "after": -24
+    },
+    {
+      "path": "/parts/6/shapes/5/max/0",
+      "before": -12,
+      "after": -14
+    },
+    {
+      "path": "/parts/6/shapes/6/min/0",
+      "before": -12,
+      "after": -14
+    },
+    {
+      "path": "/parts/6/shapes/6/max/0",
+      "before": -11,
+      "after": -13
+    },
+    {
+      "path": "/parts/6/shapes/7/min/0",
+      "before": -21,
+      "after": -25
+    },
+    {
+      "path": "/parts/6/shapes/7/max/0",
+      "before": -20,
+      "after": -24
+    },
+    {
+      "path": "/parts/6/shapes/8/min/0",
+      "before": -14,
+      "after": -17
+    },
+    {
+      "path": "/parts/6/shapes/8/max/0",
+      "before": -13,
+      "after": -16
+    },
+    {
+      "path": "/parts/6/shapes/9/min/0",
+      "before": -15,
+      "after": -18
+    },
+    {
+      "path": "/parts/6/shapes/9/max/0",
+      "before": -14,
+      "after": -17
+    },
+    {
+      "path": "/parts/6/shapes/10/min/0",
+      "before": -16,
+      "after": -19
+    },
+    {
+      "path": "/parts/6/shapes/10/max/0",
+      "before": -15,
+      "after": -18
+    },
+    {
+      "path": "/parts/6/shapes/11/min/0",
+      "before": -17,
+      "after": -20
+    },
+    {
+      "path": "/parts/6/shapes/11/max/0",
+      "before": -16,
+      "after": -19
+    }
+  ],
+  "status": "validated-compiled-rendered-agentReviewed",
+  "humanApproval": "notEvaluated",
+  "verification": {
+    "validation": {
+      "exitCode": 0,
+      "log": "artifacts/ai-native/e1/manual-shoulders-20/validate.log"
+    },
+    "capture": {
+      "exitCode": 0,
+      "log": "artifacts/ai-native/e1/manual-shoulders-20/capture.log",
+      "pngCount": 7,
+      "uiRoundTrip": true
+    },
+    "ci": {
+      "exitCode": 0,
+      "log": "artifacts/ai-native/e1/manual-shoulders-20/ci.log"
+    }
+  }
+}
