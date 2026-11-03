@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a source-backed Studio inspector for part/shape/palette/socket edits, bounded undo/redo, hash-guarded agent commands and validated export/reimport.
+- Add schema export, semantic inspection and deterministic four-view Babylon CLI renders with source/profile manifests.
 - Add a repository asset-validation CLI with bounded UTF-8 input, structured stage/path diagnostics, explicit exit codes and isolated tarball consumption tests.
 
 - Add portable ordinary-chat character authoring context from the public `createCharacterAuthoringPrompt` API, with the generated v1 JSON Schema and semantic rules.

@@ -26,5 +26,42 @@ fields into v1 JSON. A failing transaction preserves the previous source/hash.
 Unit verification: `tests/smoke-character-store.ts` executes 100 seeded randomized
 edit/undo/redo/export/reimport sequences, runtime immutability, invalid atomic
 batch, stale hash, overlapping async edits, cancelled edit and unsupported command.
-Browser editing and its UI/e2e evidence are the next E3 step; this source store
-alone is not a completed Studio UI.
+
+## E3-02 / WO-04: source inspector and round-trip
+
+Start `npm --workspace @voxkera/example-character run dev` and open the printed
+localhost URL. The left panel loads recipes, selects parts/sockets, samples clips
+and switches between front/side/back/three-quarter views. The right inspector
+edits parent links, absolute pivots, box bounds, ellipsoid centers/radii, shape
+colors, palette entries and socket positions. Add/remove-shape edits use the same
+source transaction path. Numeric fields never silently clamp invalid values.
+
+Every accepted edit recompiles source and replaces the preview while retaining
+selection, clip/time and an attachment whose socket still exists. Undo/Redo also
+works with Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z (or Ctrl+Y) outside text inputs. Editing
+raw JSON creates a draft and locks the inspector until successful validation;
+invalid edits leave the last valid source/hash and preview intact. Validated
+export downloads the canonical recipe; editor/preview state is never serialized.
+
+Agent edit files contain only `baseHash` and `commands`, for example:
+
+```json
+{"baseHash":"<current source hash from inspector>","commands":[{"type":"set-part-pivot","partId":"head","value":[0,12,0]}]}
+```
+
+These are allowlisted semantic commands, not RFC 6902 JSON Patch and not code.
+A stale hash is rejected; obtain a fresh export before regenerating the edit.
+WebCrypto requires localhost or HTTPS; on an insecure host the ordinary validated
+viewer remains available and reports that source-history editing is unavailable.
+
+`node scripts/smoke-studio.mjs` tests the production bundle: warden pivot selection,
+undo/redo and ten actual file download/import cycles; invalid edit/stale agent
+patch rejection; generated owl ellipsoid edit and edited socket attachment at
+three animation times; desktop/mobile layout without horizontal overflow.
+Evidence and one observed socket-edit latency are under
+`artifacts/ai-native/e3-ui/`; this is a local software-rendered check, not a
+physical-device or representative performance benchmark. Full CI and the existing
+browser/resource-lifecycle and deterministic CLI-render regressions also apply.
+Canvas-only captures exclude editor text and UI controls.
+
+E3-03 reference comparison and E3-04 changed-source views remain subsequent steps.

@@ -1,1 +1,4 @@
-export interface LabScene { dispose(): void }
+export interface LabScene {
+  dispose(): void;
+  diagnostics?(): { sourceHash: string | null; socketPosition?: number[]; attachmentAnchor?: number[]; lastEditMs: number };
+}

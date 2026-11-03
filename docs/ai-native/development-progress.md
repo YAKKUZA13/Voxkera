@@ -28,8 +28,12 @@ Commit each verified step with the configured repository author and no coauthor 
 - E3-01: COMPLETE — immutable source transactions and SHA-256 history;
   100 randomized edit/undo/redo/reimport sequences, atomic/conflict guards and
   full CI passed (artifacts/ai-native/e3-01/).
-- E3 UI / WO-04: NEXT — edit commands, history controls, inspector,
-  export/reimport and browser regressions; keep preview state separate.
+- E3-02 / WO-04: COMPLETE — source inspector, history controls, geometry /
+  pivot / palette / socket edits, hash-guarded agent edits, validated export /
+  reimport and moving attachments. Full CI, tarball consumers and all three
+  browser suites passed (artifacts/ai-native/e3-ui/).
+- E3-03/04: NEXT — reference comparison, source change view and issue navigation;
+  existing four cameras/timeline stay preview-only.
 - E4: follow E3 and inspect Tower-specific rules, scene consumers and baseline.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.

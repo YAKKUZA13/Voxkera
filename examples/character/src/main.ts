@@ -4,6 +4,7 @@ import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { createCharacterLab } from './character-lab.js';
+import './studio.css';
 const canvas=document.querySelector<HTMLCanvasElement>('#canvas')!;
 const engine=new Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true});
 const scene=new Scene(engine);scene.clearColor=new Color4(.08,.08,.14,1);
@@ -23,3 +24,6 @@ Object.assign(window,{
   __voxkeraDispose:dispose,
 });
 window.addEventListener('pagehide',dispose,{once:true});
+if (new URLSearchParams(location.search).get('studio-test') === '1') {
+  Object.assign(window, { __voxkeraStudio: () => lab?.diagnostics?.() });
+}

@@ -1,5 +1,16 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Voxkera · Character recipes</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#141823;color:#eee;font:14px system-ui}main{display:flex;height:100vh}canvas{display:block;width:calc(100% - 350px);height:100%;touch-action:none}aside{width:350px;padding:20px;overflow:auto;background:#202738}h1{font-size:20px;margin-top:0}label,select,textarea,button{display:block;width:100%;margin:8px 0}input[type=checkbox]{width:auto}select,textarea,button{padding:8px;background:#101725;color:#eee;border:1px solid #536077;border-radius:4px}button{cursor:pointer}#status{color:#9fcebe}pre{font-size:12px}@media(max-width:700px){aside{width:280px}canvas{width:calc(100% - 280px)}}
-</style></head><body><main><canvas id="canvas"></canvas><aside><h1>Voxkera</h1><p id="status">Loading character…</p><div id="content"></div></aside></main><script type="module" src="/src/main.ts"></script></body></html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,"><title>Voxkera Studio | Character workspace</title>
+</head>
+<body>
+  <header class="workspace-header"><h1>VOXKERA <span>STUDIO</span></h1><p id="status">Loading character...</p><span class="workspace-local">Local files &middot; editable recipes</span></header>
+  <main>
+    <aside class="asset-panel"><div id="content"></div></aside>
+    <section class="viewport" aria-label="Character preview"><canvas id="canvas"></canvas><span class="viewport-help">Drag to orbit &middot; right-drag to pan &middot; scroll to zoom</span></section>
+    <aside id="editor-inspector" class="editor-panel" aria-label="Source inspector"></aside>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
