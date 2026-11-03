@@ -1,0 +1,38 @@
+# Staged implementation progress
+
+Original objective: reference/image -> portable CharacterRecipeV1 -> validation /
+compile -> Babylon review -> source-backed Studio correction -> game integration.
+Follow `docs/voxkera_ai_native_spec/16_IMPLEMENTATION_BACKLOG.md` and work orders.
+Keep Character v1 / Building v3 compatible, engine/game boundaries intact.
+Commit each verified step with the configured repository author and no coauthor trailer.
+
+## Checkpoints
+
+- Foundation: ordinary-chat authoring workflow committed (`a156323`).
+- Specification pack committed (`c2c8cb8`).
+- E0 audit/baseline committed (`b15c126`); inventory and evidence in implementation-state.md.
+- E1 portable skill committed; four samples, independent author trials, genuine
+  renders and requested shoulder correction. Visual approval remains separate.
+- E2-01 / WO-02: COMPLETE — repository validate command, bounded local input,
+  deterministic JSON diagnostics/exit codes, 13 invalid vectors and isolated
+  packed consumer; npm ci and full CI passed (artifacts/ai-native/e2-01/).
+- E2-02: TODO — schema export and semantic inspection using public engine roots.
+- E2-03 / WO-03: TODO — render arbitrary validated local recipe, fixed review
+  profile, actual PNG/manifests; reuse the existing Babylon Example.
+- E2-04: optional compatibility/skill checks after mandatory tooling works.
+- E3 / WO-04: TODO — immutable source store, edit commands, history, inspector,
+  export/reimport and browser regressions; keep preview state separate.
+- E4: follow E3 and inspect Tower-specific rules, scene consumers and baseline.
+- E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
+  runtime scheduler or format migration without measured evidence and decisions.
+
+## Current scope and verification
+
+E2-01 files: scripts/ai-native/cli.mjs (+ input/validation adapter if warranted),
+tests/smoke-ai-native-cli.ts, isolated consumer CLI smoke, package script and docs.
+No new engine exports or runtime dependency. Existing validators remain authoritative.
+Run targeted tests, npm ci / npm run ci and packed consumer before commit;
+browser capture steps additionally run browser checks. Record pass/fail and limits.
+
+Pre-existing `docs/publishing.md` changes are outside these implementation commits.
+No publishing, pushing, or source image redistribution is implied by local commits.

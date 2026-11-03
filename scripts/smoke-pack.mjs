@@ -15,6 +15,11 @@ try {
   fs.copyFileSync(path.join(root,'tests/pack-types.mts'),path.join(sandbox,'types.mts'));
   fs.copyFileSync(path.join(root,'tests/pack-pure-types.mts'),path.join(sandbox,'pure-types.mts'));
   process.stdout.write(run(['runtime.mjs'],sandbox));
+  fs.mkdirSync(path.join(sandbox,'scripts/ai-native'),{recursive:true});
+  fs.copyFileSync(path.join(root,'scripts/ai-native/cli.mjs'),path.join(sandbox,'scripts/ai-native/cli.mjs'));
+  fs.copyFileSync(path.join(root,'tests/pack-cli.mjs'),path.join(sandbox,'cli-test.mjs'));
+  fs.copyFileSync(path.join(root,'tests/fixtures/warden.json'),path.join(sandbox,'warden.json'));
+  process.stdout.write(run(['cli-test.mjs'],sandbox));
   const typeChecks=[
     {compiler:'typescript',mode:'NodeNext',skip:false,file:'pure-types.mts'},
     {compiler:'typescript',mode:'Bundler',skip:true,file:'types.mts'},

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add a repository asset-validation CLI with bounded UTF-8 input, structured stage/path diagnostics, explicit exit codes and isolated tarball consumption tests.
+
 - Add portable ordinary-chat character authoring context from the public `createCharacterAuthoringPrompt` API, with the generated v1 JSON Schema and semantic rules.
 - Add editor prompt/feedback downloads, JSON import, validated export and bounded whole-response fence handling; preserve newer edits when older fixture loads finish.
 - Add a seven-part copper owl JSON fixture with scanning, hinged wings, alert marker and sockets, plus host workflow, sharing/lifecycle and browser review regressions.
