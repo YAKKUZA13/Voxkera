@@ -1,0 +1,111 @@
+import { loadCharacterRecipe, type CharacterRecipeV1, type CharacterAssetIssue } from '@voxkera/engine-recipe';
+import { compileCharacterAsset, type CompiledCharacterAsset } from '@voxkera/voxel-core';
+
+export interface RecipeSnapshot { readonly recipe: CharacterRecipeV1; readonly text: string; readonly hash: string }
+export type EditResult = { ok: true; snapshot: RecipeSnapshot; asset: CompiledCharacterAsset }
+  | { ok: false; errors: CharacterAssetIssue[] };
+const rejected = (code: string, message: string): EditResult => ({ ok: false, errors: [{ path: '/', code, message }] });
+function freeze<T>(value: T): T {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value); Object.values(value).forEach(freeze);
+  }
+  return value;
+}
+async function snapshot(recipe: CharacterRecipeV1): Promise<RecipeSnapshot> {
+  const clone = structuredClone(recipe), text = JSON.stringify(clone, null, 2) + '\n';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return freeze({ recipe: clone, text, hash: [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('') });
+}
+const commandFields: Record<string, string[]> = {
+  'set-part-pivot': ['partId', 'value'], 'set-part-parent': ['partId', 'parentId'],
+  'set-socket-position': ['socketId', 'value'], 'set-palette-color': ['paletteId', 'value'],
+  'set-box-bounds': ['partId', 'shapeIndex', 'min', 'max'],
+  'set-ellipsoid': ['partId', 'shapeIndex', 'center', 'radii'],
+  'set-shape-color': ['partId', 'shapeIndex', 'color'],
+  'add-shape': ['partId', 'shape'], 'remove-shape': ['partId', 'shapeIndex'],
+};
+
+/** Source-only transactions. No Babylon objects, IO, gameplay, or executable patches. */
+export class RecipeStore {
+  private past: RecipeSnapshot[] = [];
+  private future: RecipeSnapshot[] = [];
+  private generation = 0;
+  private constructor(private current: RecipeSnapshot) {}
+  get snapshot() { return this.current; }
+  get undoCount() { return this.past.length; }
+  get redoCount() { return this.future.length; }
+  cancelPending() { this.generation++; }
+  static async fromCompiled(asset: CompiledCharacterAsset) { return new RecipeStore(await snapshot(asset.recipe)); }
+  static async create(text: string) {
+    const loaded = loadCharacterRecipe(text);
+    if (!loaded.ok) return loaded;
+    const compiled = compileCharacterAsset(loaded.recipe);
+    if (!compiled.ok) return compiled;
+    return { ok: true as const, store: await RecipeStore.fromCompiled(compiled.asset), asset: compiled.asset };
+  }
+  private trimHistory() {
+    let chars = this.past.reduce((sum, item) => sum + item.text.length, 0);
+    while (this.past.length > 100 || chars > 4_000_000) chars -= this.past.shift()!.text.length;
+  }
+  async apply(commands: unknown, baseHash = this.current.hash): Promise<EditResult> {
+    if (baseHash !== this.current.hash) return rejected('SourceConflict', 'Source changed; obtain a new source hash before applying edits');
+    if (!Array.isArray(commands) || !commands.length || commands.length > 64) return rejected('InvalidCommand', 'Provide 1..64 edit commands');
+    const before = this.current, generation = this.generation, recipe = structuredClone(before.recipe);
+    try {
+      for (const raw of commands) {
+        if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return rejected('InvalidCommand', 'Edit command must be an object');
+        const command = raw as Record<string, unknown>, type = command.type;
+        if (typeof type !== 'string' || !Object.hasOwn(commandFields, type)) return rejected('UnsupportedEdit', 'Unsupported edit command');
+        const fields = commandFields[type]!;
+        if (Object.keys(command).some(key => key !== 'type' && !fields.includes(key)) || fields.some(key => !Object.hasOwn(command, key))) return rejected('InvalidCommand', 'Edit command has missing or unknown fields');
+        if (type === 'set-socket-position') {
+          const socket = recipe.sockets.find(item => item.id === command.socketId);
+          if (!socket) return rejected('EditTargetMissing', 'Socket does not exist');
+          socket.position = command.value as typeof socket.position; continue;
+        }
+        if (type === 'set-palette-color') {
+          const color = recipe.palette.find(item => item.id === command.paletteId);
+          if (!color) return rejected('EditTargetMissing', 'Palette entry does not exist');
+          color.color = command.value as typeof color.color; continue;
+        }
+        const part = recipe.parts.find(item => item.id === command.partId);
+        if (!part) return rejected('EditTargetMissing', 'Part does not exist');
+        if (type === 'set-part-pivot') { part.pivot = command.value as typeof part.pivot; continue; }
+        if (type === 'set-part-parent') {
+          if (command.parentId === null) delete part.parent;
+          else part.parent = command.parentId as string;
+          continue;
+        }
+        if (type === 'add-shape') { part.shapes.push(command.shape as CharacterRecipeV1['parts'][number]['shapes'][number]); continue; }
+        const index = command.shapeIndex;
+        if (!Number.isInteger(index) || Number(index) < 0 || Number(index) >= part.shapes.length) return rejected('EditTargetMissing', 'Shape index does not exist');
+        const shape = part.shapes[Number(index)]!;
+        if (type === 'remove-shape') { part.shapes.splice(Number(index), 1); continue; }
+        if (type === 'set-shape-color') { shape.color = command.color as string; continue; }
+        if (type === 'set-box-bounds' && shape.kind === 'box') { shape.min = command.min as typeof shape.min; shape.max = command.max as typeof shape.max; continue; }
+        if (type === 'set-ellipsoid' && shape.kind === 'ellipsoid') { shape.center = command.center as typeof shape.center; shape.radii = command.radii as typeof shape.radii; continue; }
+        return rejected('InvalidCommand', 'Shape kind does not match the edit');
+      }
+    } catch { return rejected('InvalidCommand', 'Edit contains invalid data'); }
+    // The engine remains the authority for all value ranges, references and budgets.
+    const compiled = compileCharacterAsset(recipe);
+    if (!compiled.ok) return compiled;
+    const next = await snapshot(compiled.asset.recipe);
+    if (generation !== this.generation || this.current !== before) return rejected('SourceConflict', 'A newer edit or draft superseded this operation');
+    if (next.hash !== before.hash) {
+      this.past.push(before); this.future = []; this.current = next; this.generation++; this.trimHistory();
+    }
+    return { ok: true, snapshot: this.current, asset: compiled.asset };
+  }
+  undo(baseHash = this.current.hash): EditResult { return this.restore(this.past, this.future, baseHash); }
+  redo(baseHash = this.current.hash): EditResult { return this.restore(this.future, this.past, baseHash); }
+  private restore(from: RecipeSnapshot[], to: RecipeSnapshot[], baseHash: string): EditResult {
+    if (baseHash !== this.current.hash) return rejected('SourceConflict', 'Source changed before history operation');
+    const target = from.at(-1);
+    if (!target) return rejected('EmptyHistory', 'No history step available');
+    const compiled = compileCharacterAsset(target.recipe);
+    if (!compiled.ok) return compiled;
+    from.pop(); to.push(this.current); this.current = target; this.generation++; this.trimHistory();
+    return { ok: true, snapshot: target, asset: compiled.asset };
+  }
+}
