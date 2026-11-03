@@ -1,9 +1,11 @@
 import type { RecipeStore, EditResult } from './recipe-store.js';
+import { showIssues } from './source-navigation.js';
 
 export function createCharacterInspector(panel: HTMLElement, actions: {
   store: () => RecipeStore | undefined;
   edit: (commands: unknown, baseHash?: string) => Promise<void>;
   history: (direction: 'undo' | 'redo') => void;
+  navigate: (path: string) => void;
 }) {
   const vector = (id: string, label: string, step = '.1') => `<label>${label}</label><div class="vector-fields">${['x', 'y', 'z'].map(axis => `<label class="axis axis-${axis}">${axis.toUpperCase()}<input id="${id}-${axis}" type="number" step="${step}" aria-label="${label} ${axis.toUpperCase()}"></label>`).join('')}</div>`;
   panel.innerHTML = `<div class="inspector-heading"><span class="eyebrow">Source inspector</span><h2 id="edit-part-title">Select a part</h2></div>
@@ -82,7 +84,7 @@ export function createCharacterInspector(panel: HTMLElement, actions: {
         select('edit-parent').value = part.parent ?? ''; set('edit-pivot', part.pivot);
         const previousShape = select('edit-shape').value, previousPalette = select('edit-palette').value;
         select('edit-shape').replaceChildren(...part.shapes.map((shape, i) => new Option(`${i + 1} · ${shape.kind}`, String(i))));
-        if (part.shapes[Number(previousShape)]) select('edit-shape').value = previousShape;
+        if (previousShape !== '' && part.shapes[Number(previousShape)]) select('edit-shape').value = previousShape;
         for (const id of ['edit-shape-color', 'edit-palette']) select(id).replaceChildren(...recipe.palette.map(p => new Option(p.id, p.id)));
         if (recipe.palette.some(p => p.id === previousPalette)) select('edit-palette').value = previousPalette;
         shapeFields(); paletteFields();
@@ -91,7 +93,7 @@ export function createCharacterInspector(panel: HTMLElement, actions: {
       get<HTMLButtonElement>('#edit-socket-apply').disabled = !socket;
       if (socket) set('edit-socket', socket.position);
     },
-    showResult(result: EditResult) { get('#editor-errors').textContent = result.ok ? '' : result.errors.map(issue => `${issue.path} [${issue.code}]: ${issue.message}`).join('\n'); },
+    showResult(result: EditResult) { showIssues(get('#editor-errors'), result.ok ? [] : result.errors, actions.navigate); },
     error(message: string) { get('#editor-errors').textContent = message; },
     dispose() { panel.replaceChildren(); },
   };

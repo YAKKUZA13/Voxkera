@@ -64,4 +64,27 @@ physical-device or representative performance benchmark. Full CI and the existin
 browser/resource-lifecycle and deterministic CLI-render regressions also apply.
 Canvas-only captures exclude editor text and UI controls.
 
-E3-03 reference comparison and E3-04 changed-source views remain subsequent steps.
+## E3-03: reference review and issues
+
+Load a local PNG/JPEG/WebP under Reference comparison, then adjust opacity, scale
+and horizontal/vertical alignment. Images retain their aspect ratio. The UI always
+labels the projection as unaligned: matching a camera is a human review action,
+not an automatic visual pass. The bitmap stays in browser memory, is never added
+to recipe JSON and is released when removed or the workspace is disposed. No
+remote image service or account is required. The host accepts up to 8 MB and
+8192 pixels per dimension. Reference controls and four named camera views only
+affect preview state.
+
+Diagnostic JSON Pointers are clickable: a click selects the offending value in a
+parseable raw JSON draft and its part when applicable. Invalid syntax still shows
+the error without inventing a source location. Escaped keys and nested arrays are
+covered by `tests/smoke-studio-navigation.ts`. The Studio browser suite verifies
+navigation, raster decoding, alignment/opacity controls, camera changes, rejected
+unsupported image types and unchanged recipe/hash after reference review.
+
+The black/gold knight example is byte-identical to the E1 skill sample, including
+the user's shoulder enlargement. The demonstration comparison image in the
+browser test is a generated render, explicitly not the original chat attachment.
+Desktop/mobile evidence is in `artifacts/ai-native/e3-ui/`.
+
+E3-04 changed-source views remain the next step.

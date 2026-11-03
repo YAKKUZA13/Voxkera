@@ -32,8 +32,11 @@ Commit each verified step with the configured repository author and no coauthor 
   pivot / palette / socket edits, hash-guarded agent edits, validated export /
   reimport and moving attachments. Full CI, tarball consumers and all three
   browser suites passed (artifacts/ai-native/e3-ui/).
-- E3-03/04: NEXT — reference comparison, source change view and issue navigation;
-  existing four cameras/timeline stay preview-only.
+- E3-03: COMPLETE — aspect-safe local reference overlay, opacity/alignment,
+  four camera views, clickable issue pointers and reviewed knight example.
+  Full CI, tarball consumers and all browser suites passed; local evidence in
+  artifacts/ai-native/e3-ui/review-{ci,browser}.log.
+- E3-04: NEXT — changed-source view; existing timeline stays preview-only.
 - E4: follow E3 and inspect Tower-specific rules, scene consumers and baseline.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.

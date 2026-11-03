@@ -63,6 +63,7 @@ for (const testCase of cases) {
   ]) assert.equal(loadCharacterRecipe(JSON.stringify(mutation)).ok, false, 'No invented prop/metadata/shape fields');
 }
 const courier = json(`${skill}/assets/moss-courier.json`);
+assert.equal(read('examples/character/public/characters/black-gold-knight.json'), read(`${skill}/assets/black-gold-knight.json`), 'Studio knight example must retain the reviewed source and shoulder correction');
 assert.ok(courier.parts.find((part: { id: string }) => part.id === 'hat-feather').pivot[0] > 0, 'Reference image-left feather uses +X in the shipped front camera');
 assert.ok(courier.parts.find((part: { id: string }) => part.id === 'satchel').pivot[0] < 0, 'Reference image-right bag uses -X');
 const injected = loadCharacterRecipe(read('tests/ai-native/trials/image-text.json'));

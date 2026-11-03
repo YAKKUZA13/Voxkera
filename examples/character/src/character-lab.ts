@@ -13,6 +13,8 @@ import type { LabScene } from './types.js';
 import { downloadText, readChatRecipe } from './chat-io.js';
 import { RecipeStore, type EditResult } from './recipe-store.js';
 import { createCharacterInspector } from './character-inspector.js';
+import { createReferenceReview } from './reference-review.js';
+import { pointerRange, showIssues } from './source-navigation.js';
 
 /** Uses only public engine APIs; no RTS types, generators or animation drivers. */
 export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
@@ -26,7 +28,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       <p>After previewing, export feedback with errors or your visual revision notes for the next chat turn.</p>
       <button id="character-feedback">Export feedback for chat</button>
     </details>
-    <label>Fixture</label><select id="character-fixture"><option value="warden">Humanoid warden</option><option value="lantern-beetle">Lantern beetle</option><option value="rune-sword">Equipment: rune sword</option><option value="copper-owl">Copper owl · authoring example</option></select>
+    <label>Load example</label><select id="character-fixture"><option value="" disabled>Choose an example...</option><option value="warden">Humanoid warden</option><option value="lantern-beetle">Lantern beetle</option><option value="rune-sword">Equipment: rune sword</option><option value="copper-owl">Copper owl · authoring example</option><option value="black-gold-knight">Black / gold knight · shoulders +20%</option></select>
     <label>Resolution</label><select id="character-resolution"><option value="540">540p nearest upscale</option><option value="0">Native (no postprocess)</option></select>
     <label>Recipe</label><textarea id="character-json" rows="8" style="width:100%"></textarea>
     <label for="character-import">Import recipe JSON</label><input id="character-import" type="file" accept=".json,application/json">
@@ -40,7 +42,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     <label>Review view</label><select id="character-view">
       <option value="three-quarter">Three-quarter</option><option value="front">Front (+Z)</option>
       <option value="side">Side (+X)</option><option value="back">Back (-Z)</option>
-    </select><label>Part (or click model)</label><select id="character-part"></select>
+    </select><div id="reference-review"></div><label>Part (or click model)</label><select id="character-part"></select>
     <label>Socket</label><select id="character-socket"></select>
     <label><input id="character-show-sockets" type="checkbox"> Show socket markers</label>
     <button id="character-equip">Attach rune sword to selected socket</button>
@@ -65,6 +67,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     stage.fill.diffuse.set(1, 1, 1); stage.fill.groundColor.set(.8, .8, .8); stage.fill.intensity = 1;
     scene.clearColor = new Color4(.18, .20, .23, 1);
     document.body.dataset.reviewProfile = 'neutral-v1';
+    content.querySelector<HTMLSelectElement>('#character-resolution')!.value = '0';
   }
   content.querySelector<HTMLSelectElement>('#character-resolution')!.onchange = event => stage.setPixelHeight(Number((event.target as HTMLSelectElement).value));
   let rig: ReturnType<typeof createCharacterAssetRig> | undefined;
@@ -83,8 +86,15 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   // A pending fixture/file must never overwrite a newer edit or build.
   let store: RecipeStore | undefined, builtText = '', dirty = true, busy = false, lastEditMs = 0;
   const inspector = createCharacterInspector(document.querySelector<HTMLElement>('#editor-inspector')!, {
-    store: () => store, edit: applyEdit, history: changeHistory,
+    store: () => store, edit: applyEdit, history: changeHistory, navigate,
   });
+  const reference = createReferenceReview(content.querySelector<HTMLElement>('#reference-review')!, document.querySelector<HTMLElement>('.preview-surface')!);
+  function navigate(path: string) {
+    const match = /^\/parts\/(\d+)(?:\/|$)/.exec(path);
+    if (match && asset?.recipe.parts[Number(match[1])]) { partSelect.value = asset.recipe.parts[Number(match[1])]!.id; inspect(); }
+    const range = pointerRange(textarea.value, path);
+    if (range) { textarea.focus(); textarea.setSelectionRange(...range); textarea.scrollTop = textarea.value.slice(0, range[0]).split('\n').length * 17 - textarea.clientHeight / 2; }
+  }
   textarea.oninput = () => { ++requestVersion; store?.cancelPending(); busy = false; dirty = true; inspect(); validation.textContent = 'Edited · validate to update the preview'; };
   let durations = new Map<string, { duration: number; loop: boolean }>();
   let disposed = false, elapsed = 0, revision = 0;
@@ -115,7 +125,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     errors.textContent = '';
     const result = readChatRecipe(textarea.value);
     if (!result.ok) {
-      errors.textContent = result.errors.map(issue => `${issue.path} [${issue.code}]: ${issue.message}`).join('\n');
+      showIssues(errors, result.errors, navigate);
       validation.textContent = 'Rejected · previous preview preserved'; dirty = true; busy = false; inspect(); return false;
     }
     try {
@@ -174,7 +184,8 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     elapsed = preserve ? selected.elapsed : 0; time.value = String(elapsed);
     time.max = String(asset.recipe.clips.find(clip => clip.id === clips.value)?.duration ?? 1);
     content.querySelector('#character-contract')!.textContent = 'Review targets (not auto-approved): ' + asset.recipe.quality.criticalFeatures.join('; ');
-    onStats(meshes.reduce((sum, mesh) => sum + mesh.getTotalIndices() / 3, 0), asset.metrics.voxels, `character v1 / ${meshes.length} parts`);
+    content.querySelector<HTMLSelectElement>('#character-fixture')!.value = '';
+    onStats(meshes.reduce((sum, mesh) => sum + mesh.getTotalIndices() / 3, 0), asset.metrics.voxels, `character v1 / ${asset.recipe.id} / ${meshes.length} parts`);
     document.body.dataset.characterReady = asset.recipe.id;
     document.body.dataset.characterRevision = String(++revision);
     validation.textContent = `Validated and compiled · ${asset.metrics.voxels} voxels · visual review pending`;
@@ -226,7 +237,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     }
     try {
       const text = await file.text();
-      if (!disposed && version === requestVersion) { textarea.value = text; rebuild(); }
+      if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(); }
     } catch (error) { if (!disposed && version === requestVersion) errors.textContent = String(error); }
   };
   clips.onchange = () => {
@@ -310,7 +321,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (disposed) return;
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     scene.getEngine().onResizeObservable.remove(fitObserver);
-    store?.cancelPending(); inspector.dispose(); window.removeEventListener('keydown', keyboard);
+    store?.cancelPending(); inspector.dispose(); reference.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
     delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;

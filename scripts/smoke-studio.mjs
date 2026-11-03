@@ -66,11 +66,42 @@ try {
     assert.ok(Math.hypot(...data.socketPosition.map((v, i) => v - data.attachmentAnchor[i])) < 1e-6, 'Attachment follows edited socket through motion');
   }
   const responsiveness = await page.evaluate(() => window.__voxkeraStudio().lastEditMs);
+  // Click a semantic diagnostic and select that exact value in the draft.
+  const invalid = await source(); invalid.clips[0].tracks[0].part = 'missing';
+  await page.locator('#character-json').fill(JSON.stringify(invalid, null, 2)); await page.locator('#character-build').click();
+  await page.locator('#character-errors .issue-pointer').filter({ hasText: '/clips/0/tracks/0/part' }).click();
+  assert.equal(await page.locator('#character-json').evaluate(e => e.value.slice(e.selectionStart, e.selectionEnd)), '"missing"');
+  // Review the user's existing generated knight, with a local raster comparison.
+  const knight = fs.readFileSync(path.join(root, 'skills/voxkera-assets/assets/black-gold-knight.json'));
+  old = await revision(); await page.locator('#character-import').setInputFiles({ name: 'knight.json', mimeType: 'application/json', buffer: knight }); await changed(old);
+  await page.locator('#character-play').uncheck(); await page.locator('#character-clip').selectOption('');
+  await page.waitForFunction(() => window.__voxkeraDiagnostics().ready);
+  const reference = await page.locator('canvas').screenshot(); const originalSource = await source(), originalHash = await hash();
+  await page.locator('#review-reference').setInputFiles({ name: 'test-render-reference.png', mimeType: 'image/png', buffer: reference });
+  await page.waitForFunction(() => !document.querySelector('.reference-overlay').hidden);
+  assert.match(await page.locator('#review-reference-status').textContent(), /Projection is unaligned/);
+  await page.locator('#review-opacity').fill('0.65');
+  assert.equal(await page.locator('.reference-overlay').evaluate(e => e.style.opacity), '0.65');
+  await page.locator('#review-scale').fill('1.2'); await page.locator('#review-offset-x').fill('10');
+  assert.match(await page.locator('.reference-overlay').evaluate(e => e.style.transform), /translate\(10%, 0%\) scale\(1.2\)/);
+  assert.equal(await page.locator('.reference-overlay').evaluate(e => getComputedStyle(e).objectFit), 'contain');
+  for (const view of ['front', 'side', 'back', 'three-quarter']) {
+    await page.locator('#character-view').selectOption(view);
+    assert.equal(await page.locator('#character-view').inputValue(), view);
+  }
+  await page.screenshot({ path: path.join(output, 'studio-reference-overlay.png') });
+  await page.locator('#review-reference-visible').uncheck();
+  assert.deepEqual(await source(), originalSource); assert.equal(await hash(), originalHash);
+  await page.locator('#review-reference-clear').click();
+  assert.equal(await page.locator('.reference-overlay').getAttribute('src'), null);
+  await page.locator('#review-reference').setInputFiles({ name: 'untrusted.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg/>') });
+  await page.waitForFunction(() => document.querySelector('#review-reference-status').textContent.includes('Use a PNG'));
+  await page.evaluate(() => document.querySelectorAll('aside').forEach(e => { e.scrollTop = 0; }));
   await page.screenshot({ path: path.join(output, 'studio-desktop.png') });
   await page.setViewportSize({ width: 390, height: 844 }); await page.screenshot({ path: path.join(output, 'studio-mobile.png') });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Mobile has no horizontal clipping');
   await page.evaluate(() => window.__voxkeraDispose()); assert.deepEqual(errors, []);
-  fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ ok: true, testedWorkspace: root, cases: ['warden pivot/history/10 roundtrips', 'invalid/stale atomic rejection', 'owl geometry/socket/motion attachment'], lastSocketEditMs: responsiveness, screenshots: ['studio-desktop.png', 'studio-mobile.png'] }, null, 2) + '\n');
-  console.log('PASS Studio: source edits/history, ten round trips, invalid/stale rejection, generated geometry, moving socket attachment and responsive layout');
+  fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ ok: true, testedWorkspace: root, cases: ['warden pivot/history/10 roundtrips', 'invalid/stale atomic rejection', 'owl geometry/socket/motion attachment', 'clickable JSON Pointer issue', 'knight/raster reference/opacity/alignment/cameras/source isolation'], referenceImage: 'test render, not original user reference', lastSocketEditMs: responsiveness, screenshots: ['studio-desktop.png', 'studio-mobile.png', 'studio-reference-overlay.png'] }, null, 2) + '\n');
+  console.log('PASS Studio: edits/history, ten round trips, invalid/stale rejection, moving attachments, issue navigation, local raster comparison, four cameras and responsive layout');
 } catch (error) { if (page) await page.screenshot({ path: path.join(output, 'failure.png'), fullPage: true }).catch(() => {}); throw error; }
 finally { await browser?.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
