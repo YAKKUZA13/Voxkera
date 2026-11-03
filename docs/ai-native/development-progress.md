@@ -53,14 +53,20 @@ Commit each verified step with the configured repository author and no coauthor 
   preset, validated ruin-ring art controls, density UI fix; reference scene hash,
   metrics and all 3 PNG hashes identical. Tower build/typecheck/assets and RTS
   runtime/browser checks passed. See scene-presets.md.
-- E4-03: NEXT — scene instance manifest/outliner; consumer regressions required.
+- E4-03: COMPLETE — Tower commit `d1241b8`, local asset/instance manifest,
+  Outliner hierarchy + picking, source-backed placement/reassignment/copy/remove,
+  undo/redo and bounded import/export. Full CI, tarball consumers and Voxkera /
+  Tower browsers, assets and nine RTS scripts passed. Default scene hash,
+  metrics and all three PNG hashes unchanged. See scene-outliner.md.
+- E4-04: CONDITIONAL — new authoring modules have only the Tower ritual consumer;
+  no engine promotion without a second actual consumer.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
 ## Current scope and verification
 
 E2 CLI and E3 source-backed Studio are complete for the implemented Character v1
-path. E4-01/02 preserve the actual existing SceneKitSpec consumer rather than
+path. E4-01/02/03 preserve the actual existing SceneKitSpec consumer rather than
 inventing a replacement Building/scene dialect. No new engine exports or runtime
 dependency. Package versions remain 0.1.0; these local authoring changes are not
 an npm release. Existing public validators remain authoritative.
@@ -77,6 +83,7 @@ an npm release. Existing public validators remain authoritative.
 | E3-05 timeline proof | `eb8639f` |
 | E4-01 audit / baseline | `a42868b` |
 | E4-02 presets (Tower repository) | `4255379` |
+| E4-03 manifest / Outliner (Tower repository) | `d1241b8` |
 
 Each implementation step has targeted verification and local logs. Voxkera full
 CI includes isolated tarball consumers; UI steps also run all browser suites.

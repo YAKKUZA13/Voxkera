@@ -21,7 +21,9 @@ const git = args => { const result = spawnSync('git', args, { cwd: tower, encodi
 const files = ['package-lock.json', 'packages/voxel-lab/index.html', 'packages/voxel-lab/src/main.ts',
   'packages/voxel-lab/src/scenes/ritual-lab.ts', 'packages/voxel-lab/src/fixtures/procedural-sanctum.ts',
   'packages/voxel-lab/src/fixtures/ritual-sanctum.ts', 'packages/voxel-lab/src/fixtures/ritual-caster.ts'];
-for (const file of ['packages/voxel-lab/src/fixtures/sanctum-presets.ts', 'packages/voxel-lab/src/scenes/ritual-stage-preset.ts']) if (fs.existsSync(path.join(tower, file))) files.push(file);
+for (const file of ['packages/voxel-lab/src/fixtures/sanctum-presets.ts', 'packages/voxel-lab/src/scenes/ritual-stage-preset.ts',
+  'packages/voxel-lab/src/scenes/scene-manifest.ts', 'packages/voxel-lab/src/scenes/scene-manifest-runtime.ts',
+  'packages/voxel-lab/src/scenes/scene-outliner.ts', 'packages/voxel-lab/src/scenes/scene-outliner.css']) if (fs.existsSync(path.join(tower, file))) files.push(file);
 const sourceHashes = Object.fromEntries(files.map(file => [file, sha(fs.readFileSync(path.join(tower, file)))]));
 const report = JSON.parse(run(['--import', 'tsx', '--input-type=module', '-e', `
   import assert from 'node:assert/strict';
@@ -78,12 +80,12 @@ try {
   const diagnostics = await page.evaluate(() => window.__labDiagnostics());
   assert.deepEqual(errors, []);
   for (const file of files) assert.equal(sha(fs.readFileSync(path.join(tower, file))), sourceHashes[file], 'Audited source changed during capture');
-  const manifest = { ok: true, stage: 'E4-01 audit only', tower, towerCommit: git(['rev-parse', 'HEAD']), towerStatus: git(['status', '--short']),
+  const manifest = { ok: true, stage: 'ritual read-only audit', captureTag: tag, tower, towerCommit: git(['rev-parse', 'HEAD']), towerStatus: git(['status', '--short']),
     sourceHashes, node: process.version, os: `${os.platform()} ${os.release()}`, browser: browser.version(), viewport: { width: 1600, height: 900, dpr: 1 },
     ...report, controls, presetSwitch, captures, diagnostics, visualStatus: 'captured; human fidelity review pending',
     timingNote: 'Existing host diagnostics under software rendering; not a controlled performance benchmark or GPU certification.' };
   fs.writeFileSync(path.join(output, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
-  console.log(`PASS E4-01: same-seed scene validation and 3 nonblank Tower captures; ${report.validation.metrics.nodes} nodes; ${output}`);
+  console.log(`PASS ritual audit: same-seed scene validation and 3 nonblank Tower captures; ${report.validation.metrics.nodes} nodes; ${output}`);
 } catch (error) {
   fs.writeFileSync(path.join(output, 'failure.json'), JSON.stringify({ ok: false, error: String(error), errors, sourceHashes }, null, 2) + '\n'); throw error;
 } finally { await browser?.close(); await server?.close(); }
