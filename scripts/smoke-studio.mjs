@@ -25,8 +25,17 @@ try {
   const edited = await source(); assert.equal(edited.parts.find(p => p.id === 'head').pivot[0], head.pivot[0] + 1);
   assert.deepEqual(edited.parts.filter(p => p.id !== 'head'), initial.parts.filter(p => p.id !== 'head'));
   assert.equal(await page.locator('#character-part').inputValue(), 'head');
+  assert.equal(await page.locator('.source-change').count(), 1);
+  await page.locator('.source-change').click();
+  assert.deepEqual(JSON.parse(await page.locator('#source-before').textContent()), head);
+  assert.deepEqual(JSON.parse(await page.locator('#source-after').textContent()), edited.parts.find(p => p.id === 'head'));
+  await page.evaluate(() => document.querySelectorAll('aside').forEach(e => { e.scrollTop = 0; }));
+  await page.screenshot({ path: path.join(output, 'studio-source-changes.png') });
   old = await revision(); await page.locator('#character-undo').click(); await changed(old); assert.deepEqual(await source(), initial);
+  assert.equal(await page.locator('.source-change').count(), 0);
   old = await revision(); await page.locator('#character-redo').click(); await changed(old); assert.deepEqual(await source(), edited);
+  const editedHash = await hash(); await page.locator('#source-pin-baseline').click();
+  assert.equal(await page.locator('.source-change').count(), 0); assert.equal(await hash(), editedHash);
   const download = async () => { const event = page.waitForEvent('download'); await page.locator('#character-export').click(); const d = await event; const bytes = fs.readFileSync(await d.path()); return bytes; };
   for (let round = 0; round < 10; round++) {
     const bytes = await download(); assert.deepEqual(JSON.parse(bytes.toString()), edited);
@@ -38,10 +47,17 @@ try {
   await page.locator('#edit-pivot-x').fill('999'); await page.locator('#edit-pivot-apply').click();
   await page.waitForFunction(() => document.querySelector('#editor-errors').textContent.includes('InvalidStructure'));
   assert.equal(await hash(), goodHash); assert.equal(await revision(), before);
+  const current = await source();
+  const validPatch = { baseHash: goodHash, commands: [{ type: 'set-palette-color', paletteId: current.palette[0].id, value: [.2, .3, .4] }] };
+  old = await revision(); await page.locator('#editor-patch').setInputFiles({ name: 'fresh.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(validPatch)) }); await changed(old);
+  assert.deepEqual((await source()).palette[0].color, [.2, .3, .4]);
+  assert.equal(await page.locator('.source-change').count(), 1); assert.match(await page.locator('.source-change').textContent(), /^palette/);
+  old = await revision(); await page.locator('#character-undo').click(); await changed(old); assert.equal(await hash(), goodHash);
+  const staleRevision = await revision();
   const patch = { baseHash: '0'.repeat(64), commands: [{ type: 'set-part-pivot', partId: 'head', value: [0, 0, 0] }] };
   await page.locator('#editor-patch').setInputFiles({ name: 'stale.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(patch)) });
   await page.waitForFunction(() => document.querySelector('#editor-errors').textContent.includes('SourceConflict'));
-  assert.equal(await hash(), goodHash); assert.equal(await revision(), before);
+  assert.equal(await hash(), goodHash); assert.equal(await revision(), staleRevision);
   // Generated nonhumanoid: ellipsoid edits, moving socket and actual attachment.
   const owl = fs.readFileSync(path.join(root, 'examples/character/public/characters/copper-owl.json'));
   old = await revision(); await page.locator('#character-import').setInputFiles({ name: 'owl.json', mimeType: 'application/json', buffer: owl }); await changed(old);
@@ -101,7 +117,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 }); await page.screenshot({ path: path.join(output, 'studio-mobile.png') });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Mobile has no horizontal clipping');
   await page.evaluate(() => window.__voxkeraDispose()); assert.deepEqual(errors, []);
-  fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ ok: true, testedWorkspace: root, cases: ['warden pivot/history/10 roundtrips', 'invalid/stale atomic rejection', 'owl geometry/socket/motion attachment', 'clickable JSON Pointer issue', 'knight/raster reference/opacity/alignment/cameras/source isolation'], referenceImage: 'test render, not original user reference', lastSocketEditMs: responsiveness, screenshots: ['studio-desktop.png', 'studio-mobile.png', 'studio-reference-overlay.png'] }, null, 2) + '\n');
+  fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ ok: true, testedWorkspace: root, cases: ['warden pivot/history/10 roundtrips', 'invalid/stale atomic rejection', 'ID-based change view/before-after/baseline pin/fresh agent patch', 'owl geometry/socket/motion attachment', 'clickable JSON Pointer issue', 'knight/raster reference/opacity/alignment/cameras/source isolation'], referenceImage: 'test render, not original user reference', lastSocketEditMs: responsiveness, screenshots: ['studio-desktop.png', 'studio-mobile.png', 'studio-reference-overlay.png'] }, null, 2) + '\n');
   console.log('PASS Studio: edits/history, ten round trips, invalid/stale rejection, moving attachments, issue navigation, local raster comparison, four cameras and responsive layout');
 } catch (error) { if (page) await page.screenshot({ path: path.join(output, 'failure.png'), fullPage: true }).catch(() => {}); throw error; }
 finally { await browser?.close(); await new Promise(resolve => server.httpServer.close(resolve)); }

@@ -87,4 +87,25 @@ the user's shoulder enlargement. The demonstration comparison image in the
 browser test is a generated render, explicitly not the original chat attachment.
 Desktop/mobile evidence is in `artifacts/ai-native/e3-ui/`.
 
-E3-04 changed-source views remain the next step.
+## E3-04: semantic source comparison
+
+The inspector compares the last validated source against an immutable baseline
+set on first import or explicit "Use current source as baseline". The list groups
+parts, palette entries, sockets and clips by stable ID, with before/after values;
+deleting an entity does not mark every later array element as modified. Array
+reorders and other top-level changes are reported explicitly. Selecting a change
+selects its source value and its part where applicable. Long before/after displays
+are truncated with a visible notice; source export retains the full document.
+
+Undo/Redo updates the comparison, while pinning a baseline changes neither source
+nor history. Raw drafts are labeled pending and compare the last validated source.
+A real new validated import establishes a new baseline. Palette changes are shown
+as palette entries; they may affect multiple rendered parts without changing those
+parts' shape definitions. No temporary editor IDs are added to strict v1 JSON;
+shape indices in an agent command are valid only for its exact baseHash.
+
+Verification: `tests/smoke-studio-comparison.ts` covers unchanged, edited, added,
+removed and reordered entities, palette changes and baseline immutability. Browser
+tests compare real before/after values, return to an empty diff on undo, pin a
+baseline without changing the source hash, apply a current-hash agent edit and
+reject a stale-hash edit without changing the valid preview/source.

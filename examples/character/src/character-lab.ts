@@ -15,6 +15,7 @@ import { RecipeStore, type EditResult } from './recipe-store.js';
 import { createCharacterInspector } from './character-inspector.js';
 import { createReferenceReview } from './reference-review.js';
 import { pointerRange, showIssues } from './source-navigation.js';
+import { createSourceComparison } from './source-comparison.js';
 
 /** Uses only public engine APIs; no RTS types, generators or animation drivers. */
 export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
@@ -89,6 +90,9 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     store: () => store, edit: applyEdit, history: changeHistory, navigate,
   });
   const reference = createReferenceReview(content.querySelector<HTMLElement>('#reference-review')!, document.querySelector<HTMLElement>('.preview-surface')!);
+  const comparisonHost = document.createElement('div'); comparisonHost.id = 'source-comparison';
+  document.querySelector('#editor-errors')!.after(comparisonHost);
+  const comparison = createSourceComparison(comparisonHost, navigate);
   function navigate(path: string) {
     const match = /^\/parts\/(\d+)(?:\/|$)/.exec(path);
     if (match && asset?.recipe.parts[Number(match[1])]) { partSelect.value = asset.recipe.parts[Number(match[1])]!.id; inspect(); }
@@ -118,6 +122,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     const socket = asset?.recipe.sockets.find(socket => socket.id === socketSelect.value);
     content.querySelector('#character-inspect')!.textContent = JSON.stringify({ part, socket }, null, 2);
     inspector.refresh(store, partSelect.value, socketSelect.value, dirty, busy);
+    comparison.refresh(store?.snapshot, dirty || busy);
   }
   async function rebuild(): Promise<boolean> {
     const version = ++requestVersion;
@@ -132,6 +137,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       const next = store && JSON.stringify(store.snapshot.recipe) === JSON.stringify(result.asset.recipe)
         ? store : await RecipeStore.fromCompiled(result.asset);
       if (disposed || version !== requestVersion) return false;
+      if (next !== store) comparison.reset(next.snapshot);
       store = next; builtText = textarea.value; dirty = false; busy = false;
       mountAsset(result.asset, false); return true;
     } catch (error) {
@@ -321,7 +327,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (disposed) return;
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     scene.getEngine().onResizeObservable.remove(fitObserver);
-    store?.cancelPending(); inspector.dispose(); reference.dispose(); window.removeEventListener('keydown', keyboard);
+    store?.cancelPending(); comparison.dispose(); inspector.dispose(); reference.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
     delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;
