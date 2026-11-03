@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "kind": "character",
+  "id": "ForestBuddy",
+  "palette": [
+    { "id": "leaf", "color": [0.19, 0.57, 0.28] },
+    { "id": "face", "color": [0.81, 0.78, 0.54] },
+    { "id": "eye", "color": [0.06, 0.08, 0.07] }
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "pivot": [0, 2, 0],
+      "shapes": [
+        { "kind": "ellipsoid", "center": [0, 4, 0], "radii": [3, 4, 2], "color": "leaf" }
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "body",
+      "pivot": [0, 7, 0],
+      "shapes": [
+        { "kind": "ellipsoid", "center": [0, 8, 0], "radii": [3, 3, 2], "color": "face" },
+        { "kind": "box", "min": [-2, 8, 2], "max": [-2, 9, 2], "color": "eye" },
+        { "kind": "box", "min": [2, 8, 2], "max": [2, 9, 2], "color": "eye" }
+      ]
+    },
+    {
+      "id": "legL",
+      "parent": "body",
+      "pivot": [-2, 2, 0],
+      "shapes": [
+        { "kind": "box", "min": [-3, 0, -1], "max": [-2, 2, 1], "color": "leaf" }
+      ]
+    },
+    {
+      "id": "legR",
+      "parent": "body",
+      "pivot": [2, 2, 0],
+      "shapes": [
+        { "kind": "box", "min": [2, 0, -1], "max": [3, 2, 1], "color": "leaf" }
+      ]
+    }
+  ],
+  "sockets": [],
+  "clips": [
+    {
+      "id": "idle",
+      "duration": 1.2,
+      "loop": true,
+      "tracks": [
+        {
+          "part": "head",
+          "interpolation": "linear",
+          "keys": [
+            { "time": 0, "rotation": [0, 0, 0], "translation": [0, 0, 0] },
+            { "time": 0.6, "rotation": [0.05, 0, 0], "translation": [0, 0.1, 0] },
+            { "time": 1.2, "rotation": [0, 0, 0], "translation": [0, 0, 0] }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": { "maxCandidateCells": 20000, "maxMeshingCells": 20000, "maxVoxels": 10000 },
+  "quality": {
+    "criticalFeatures": ["Round leafy body", "Light face with two dark front eyes", "Two short legs"],
+    "requiredViews": ["front", "side", "back", "three-quarter"]
+  }
+}
