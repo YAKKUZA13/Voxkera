@@ -45,7 +45,12 @@ Commit each verified step with the configured repository author and no coauthor 
   Full CI/tarball consumers and all browser suites passed; additional all-key /
   quarter-pose regression passed (artifacts/ai-native/e3-ui/pose-*.log).
   Committed production screenshots in docs/media/ai-native/studio-*.png.
-- E4: follow E3 and inspect Tower-specific rules, scene consumers and baseline.
+- E4-01: COMPLETE — read-only Tower source inventory, deterministic validated
+  scene and 3 real baseline captures; parameters/invariants/render defaults
+  classified in scene-parameter-audit.md. Existing SceneKitSpec and density UI
+  mismatch documented. No Tower source/gameplay changes.
+- E4-02/03: NEXT — Tower-local named presets with unchanged default composition,
+  then scene instance manifest/outliner; consumer regressions required.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
