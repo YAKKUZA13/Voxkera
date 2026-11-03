@@ -40,6 +40,11 @@ Commit each verified step with the configured repository author and no coauthor 
   explicit baseline, current-hash agent edits and conflict rejection.
   Full CI, tarball consumers and all browser suites passed; local evidence in
   artifacts/ai-native/e3-ui/comparison-{ci,browser}.log.
+- E3-05: COMPLETE — clip/time retained through source/socket edits; all-key
+  pose review, attachment alignment and event-free timeline seeking.
+  Full CI/tarball consumers and all browser suites passed; additional all-key /
+  quarter-pose regression passed (artifacts/ai-native/e3-ui/pose-*.log).
+  Committed production screenshots in docs/media/ai-native/studio-*.png.
 - E4: follow E3 and inspect Tower-specific rules, scene consumers and baseline.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.

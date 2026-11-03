@@ -56,8 +56,8 @@ viewer remains available and reports that source-history editing is unavailable.
 
 `node scripts/smoke-studio.mjs` tests the production bundle: warden pivot selection,
 undo/redo and ten actual file download/import cycles; invalid edit/stale agent
-patch rejection; generated owl ellipsoid edit and edited socket attachment at
-three animation times; desktop/mobile layout without horizontal overflow.
+patch rejection; generated owl ellipsoid edit and edited socket attachments;
+desktop/mobile layout without horizontal overflow.
 Evidence and one observed socket-edit latency are under
 `artifacts/ai-native/e3-ui/`; this is a local software-rendered check, not a
 physical-device or representative performance benchmark. Full CI and the existing
@@ -109,3 +109,23 @@ removed and reordered entities, palette changes and baseline immutability. Brows
 tests compare real before/after values, return to an empty diff on undo, pin a
 baseline without changing the source hash, apply a current-hash agent edit and
 reject a stale-hash edit without changing the valid preview/source.
+
+## E3-05: timeline and pose stress review
+
+The existing timeline remains preview-only. A socket edit preserves selected
+clip and sampled time, then reattaches equipment by stable socket ID. The browser
+suite samples all authored key times and 0/25/50/75/100% for every generated
+owl clip (`scan`, `flap`, `alert`), including rotation and translated head poses.
+Sampled poses keep the equipment grip/socket distance below 1e-6 world units,
+preserve the source hash and do not emit gameplay events while seeking. This
+verifies attachment alignment; it does not certify absence of intersections or
+visual likeness to a reference.
+
+The local report records navigation-through-ready wall time (including the
+networkidle wait) and source-edit latency. These software-rendered observations
+are not GPU timings, production frame-rate guarantees or physical-device tests.
+Screenshots below show the real production Studio bundle and E1 knight recipe.
+
+![Studio with the reviewed knight](../media/ai-native/studio-knight.png)
+
+![Source changes before and after a pivot edit](../media/ai-native/studio-source-changes.png)

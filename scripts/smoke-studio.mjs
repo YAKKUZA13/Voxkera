@@ -12,12 +12,14 @@ try {
   browser = await chromium.launch({ headless: true, executablePath: process.env.TOWER_CHROME || (process.platform === 'win32' && fs.existsSync(chrome) ? chrome : undefined), args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   page = await browser.newPage({ viewport: { width: 1600, height: 1000 } }); page.setDefaultTimeout(10000);
   page.on('pageerror', error => errors.push(error.message));
+  const initialStarted = performance.now();
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}/?review=neutral-v1&studio-test=1`, { waitUntil: 'networkidle' });
   const revision = () => page.evaluate(() => Number(document.body.dataset.characterRevision ?? 0));
   const changed = old => page.waitForFunction(old => Number(document.body.dataset.characterRevision) > old, old);
   const source = async () => JSON.parse(await page.locator('#character-json').inputValue());
   const hash = () => page.locator('#editor-source-hash').inputValue();
   await page.waitForFunction(() => document.body.dataset.characterReady === 'warden');
+  const initialPageReadyWallMs = performance.now() - initialStarted;
   const initial = await source(), head = initial.parts.find(part => part.id === 'head');
   await page.locator('#character-part').selectOption('head');
   await page.locator('#edit-pivot-x').fill(String(head.pivot[0] + 1));
@@ -68,19 +70,29 @@ try {
   old = await revision(); await page.locator('#edit-shape-apply').click(); await changed(old);
   assert.equal((await source()).parts.find(p => p.id === 'head').shapes[0].radii[0], shape.radii[0] + 1);
   await page.locator('#character-socket').selectOption('head-top');
+  await page.locator('#character-play').uncheck(); await page.locator('#character-clip').selectOption('scan');
+  await page.locator('#character-time').evaluate(e => { e.value = '0.5'; e.dispatchEvent(new Event('input', { bubbles: true })); });
   await page.locator('#character-equip').click(); await page.waitForFunction(() => document.body.dataset.equipmentReady === 'rune-sword');
   const socket = (await source()).sockets.find(s => s.id === 'head-top');
   await page.locator('#edit-socket-y').fill(String(socket.position[1] + 1));
   old = await revision(); await page.locator('#edit-socket-apply').click(); await changed(old);
   await page.waitForFunction(() => document.body.dataset.equipmentReady === 'rune-sword');
-  await page.locator('#character-clip').selectOption('scan');
-  for (const time of [0, .5, 1]) {
-    await page.locator('#character-time').evaluate((e, t) => { e.value = String(t); e.dispatchEvent(new Event('input', { bubbles: true })); }, time);
-    const frame = await page.evaluate(() => window.__voxkeraDiagnostics().frames);
-    await page.waitForFunction(n => window.__voxkeraDiagnostics().frames > n + 3, frame);
-    const data = await page.evaluate(() => window.__voxkeraStudio());
-    assert.ok(Math.hypot(...data.socketPosition.map((v, i) => v - data.attachmentAnchor[i])) < 1e-6, 'Attachment follows edited socket through motion');
+  assert.equal(await page.locator('#character-clip').inputValue(), 'scan'); assert.equal(await page.locator('#character-time').inputValue(), '0.5');
+  const poseHash = await hash(), poseEvents = await page.locator('#character-events').textContent(), poses = [];
+  for (const clip of (await source()).clips) {
+    await page.locator('#character-clip').selectOption(clip.id);
+    const times = [...new Set([...[0, .25, .5, .75, 1].map(fraction => fraction * clip.duration), ...clip.tracks.flatMap(track => track.keys.map(key => key.time))])].sort((a, b) => a - b);
+    assert.ok(times.every(Number.isFinite), 'Every sampled authored time is finite');
+    for (const time of times) {
+      await page.locator('#character-time').evaluate((e, t) => { e.value = String(t); e.dispatchEvent(new Event('input', { bubbles: true })); }, time);
+      const frame = await page.evaluate(() => window.__voxkeraDiagnostics().frames);
+      await page.waitForFunction(n => window.__voxkeraDiagnostics().frames > n + 3, frame);
+      const data = await page.evaluate(() => window.__voxkeraStudio());
+      const error = Math.hypot(...data.socketPosition.map((v, i) => v - data.attachmentAnchor[i]));
+      assert.ok(error < 1e-6, `${clip.id}@${time}: attachment follows edited socket`); poses.push({ clip: clip.id, time, anchorError: error });
+    }
   }
+  assert.equal(await hash(), poseHash); assert.equal(await page.locator('#character-events').textContent(), poseEvents, 'Timeline seeking emits no gameplay events');
   const responsiveness = await page.evaluate(() => window.__voxkeraStudio().lastEditMs);
   // Click a semantic diagnostic and select that exact value in the draft.
   const invalid = await source(); invalid.clips[0].tracks[0].part = 'missing';
@@ -117,7 +129,7 @@ try {
   await page.setViewportSize({ width: 390, height: 844 }); await page.screenshot({ path: path.join(output, 'studio-mobile.png') });
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'Mobile has no horizontal clipping');
   await page.evaluate(() => window.__voxkeraDispose()); assert.deepEqual(errors, []);
-  fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ ok: true, testedWorkspace: root, cases: ['warden pivot/history/10 roundtrips', 'invalid/stale atomic rejection', 'ID-based change view/before-after/baseline pin/fresh agent patch', 'owl geometry/socket/motion attachment', 'clickable JSON Pointer issue', 'knight/raster reference/opacity/alignment/cameras/source isolation'], referenceImage: 'test render, not original user reference', lastSocketEditMs: responsiveness, screenshots: ['studio-desktop.png', 'studio-mobile.png', 'studio-reference-overlay.png'] }, null, 2) + '\n');
+  fs.writeFileSync(path.join(output, 'report.json'), JSON.stringify({ ok: true, testedWorkspace: root, cases: ['warden pivot/history/10 roundtrips', 'invalid/stale atomic rejection', 'ID-based change view/before-after/baseline pin/fresh agent patch', 'owl geometry/socket/all-key motion attachment/no seek events', 'clickable JSON Pointer issue', 'knight/raster reference/opacity/alignment/cameras/source isolation'], referenceImage: 'test render, not original user reference', initialPageReadyWallMs, initialTimingNote: 'Local navigation through networkidle and ready-source hook; includes networkidle wait, not pure compile/GPU time.', lastSocketEditMs: responsiveness, poses, screenshots: ['studio-desktop.png', 'studio-mobile.png', 'studio-reference-overlay.png', 'studio-source-changes.png'] }, null, 2) + '\n');
   console.log('PASS Studio: edits/history, ten round trips, invalid/stale rejection, moving attachments, issue navigation, local raster comparison, four cameras and responsive layout');
 } catch (error) { if (page) await page.screenshot({ path: path.join(output, 'failure.png'), fullPage: true }).catch(() => {}); throw error; }
 finally { await browser?.close(); await new Promise(resolve => server.httpServer.close(resolve)); }
