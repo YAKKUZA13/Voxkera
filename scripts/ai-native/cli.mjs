@@ -94,11 +94,12 @@ export async function execute(args) {
   try { parsed = parseArgs({ args, allowPositionals: true, options: {
     type: { type: 'string' }, json: { type: 'boolean' }, quiet: { type: 'boolean' },
     help: { type: 'boolean', short: 'h' }, version: { type: 'boolean' },
+    out: { type: 'string' }, views: { type: 'string' }, force: { type: 'boolean' }, clip: { type: 'string' }, time: { type: 'string' },
   } }); }
   catch (error) { return { exitCode: 2, report: report('usage', [issue('InvalidArguments', error.message)]) }; }
   const { values, positionals } = parsed;
   if (values.help) return { exitCode: 0, report: { ok: true, tool, usage: 'npm run --silent asset -- <validate|inspect> <file> [--type character-v1] [--json]; schema export character-v1',
-    commands: ['validate', 'inspect', 'schema export'], maxInputBytes: MAX_INPUT_BYTES, exitCodes: { success: 0, internal: 1, input: 2, compile: 3, render: 4, unsupported: 5 } } };
+    commands: ['validate', 'inspect', 'schema export', 'render <file> --out <directory> [--views front,side,back,three-quarter] [--clip id --time seconds] [--force]'], maxInputBytes: MAX_INPUT_BYTES, exitCodes: { success: 0, internal: 1, input: 2, compile: 3, render: 4, unsupported: 5 } } };
   if (values.version) {
     let version = 'unreleased';
     try { version = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version ?? version; } catch { /* Copied repository CLI remains runnable in isolated consumers. */ }
@@ -110,9 +111,19 @@ export async function execute(args) {
     if (positionals[2] !== 'character-v1') return { exitCode: 5, report: report('input', [issue('UnsupportedDialect', 'Supported dialect: character-v1')]) };
     return { exitCode: 0, report: characterRecipeJsonSchema() };
   }
-  if (!['validate', 'inspect'].includes(positionals[0])) return { exitCode: 5, report: report('usage', [issue('UnsupportedCommand', 'Supported commands: validate, inspect, schema export')]) };
+  if (!['validate', 'inspect', 'render'].includes(positionals[0])) return { exitCode: 5, report: report('usage', [issue('UnsupportedCommand', 'Supported commands: validate, inspect, schema export, render')]) };
   if (positionals.length !== 2) return { exitCode: 2, report: report('usage', [issue('InvalidArguments', 'Expected command <local-recipe.json>')]) };
   const result = validateFile(positionals[1]);
+  if (positionals[0] === 'render') {
+    if (!result.asset) return { ...result, report: { ...result.report, rendered: false } };
+    try {
+      const { renderRecipe } = await import('./render.mjs');
+      return { exitCode: 0, report: await renderRecipe(result, values, runtimeVersion()) };
+    } catch (error) {
+      return { exitCode: error.exitCode ?? 4, report: { ...result.report, ok: false, stage: 'render', rendered: false,
+        errors: [issue(error.code ?? 'RenderFailure', error.message ?? 'Render job failed')] } };
+    }
+  }
   if (result.asset && positionals[0] === 'inspect') result.report = { ...result.report, stage: 'inspect',
     sourceHash: createHash('sha256').update(result.text).digest('hex'), runtimeVersion: runtimeVersion(), inspection: inspectAsset(result.asset) };
   return result;

@@ -30,7 +30,7 @@
     "test": "node scripts/test.mjs",
     "pack:artifacts": "node scripts/pack.mjs",
     "smoke:pack": "node scripts/smoke-pack.mjs",
-    "smoke:browser": "node scripts/smoke-browser.mjs",
+    "smoke:browser": "node scripts/smoke-browser.mjs && node scripts/smoke-asset-render.mjs",
     "ci": "npm run check:boundaries && npm run build && npm run typecheck && npm run check:api && npm test && npm run smoke:pack",
     "api:update": "node scripts/public-api.mjs --update",
     "check:api": "node scripts/public-api.mjs",

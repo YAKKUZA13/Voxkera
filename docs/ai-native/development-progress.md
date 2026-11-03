@@ -19,10 +19,13 @@ Commit each verified step with the configured repository author and no coauthor 
 - E2-02: COMPLETE — schema export and semantic inspection using public engine
   roots; topology, occupied bounds, source hash/version; full CI and isolated
   consumer passed (artifacts/ai-native/e2-02/).
-- E2-03 / WO-03: TODO — render arbitrary validated local recipe, fixed review
-  profile, actual PNG/manifests; reuse the existing Babylon Example.
-- E2-04: optional compatibility/skill checks after mandatory tooling works.
-- E3 / WO-04: TODO — immutable source store, edit commands, history, inspector,
+- E2-03 / WO-03: COMPLETE — render arbitrary validated local recipe,
+  opt-in neutral profile, exact source-revision readiness and real PNG/manifests;
+  deterministic/no-overwrite/missing-browser and translated-pose regressions pass
+  with full CI/browser checks (artifacts/ai-native/e2-03/).
+- E2-04: optional doctor deferred; existing schema-parity/skill tests cover the
+  current local kit. No external installer or npm CLI distribution is required.
+- E3 / WO-04: NEXT — immutable source store, edit commands, history, inspector,
   export/reimport and browser regressions; keep preview state separate.
 - E4: follow E3 and inspect Tower-specific rules, scene consumers and baseline.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,

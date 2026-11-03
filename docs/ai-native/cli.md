@@ -11,6 +11,7 @@ node scripts/ai-native/cli.mjs --help
 node scripts/ai-native/cli.mjs --version
 node scripts/ai-native/cli.mjs inspect tests/fixtures/warden.json --json
 node scripts/ai-native/cli.mjs schema export character-v1 --json
+node scripts/ai-native/cli.mjs render tests/fixtures/warden.json --out artifacts/review --json
 ```
 
 Use native Node or npm `--silent` for machine output: npm's own banner is outside
@@ -28,7 +29,7 @@ not a claim that this repository command was published to npm.
 | 1 | Unexpected internal tool failure |
 | 2 | Invalid arguments, local IO/UTF-8/JSON/schema/semantic input |
 | 3 | Structurally/semantically valid source failed geometry compilation |
-| 4 | Reserved for the subsequent render command |
+| 4 | Renderer/capture/preview failure |
 | 5 | Unsupported command/dialect/input capability, including network URLs |
 
 Result includes `ok`, `dialect`, `schemaVersion`, `stage`, `validated`, `compiled`,
@@ -51,7 +52,52 @@ null if metadata is unavailable), root/part/socket/clip IDs, palette and topolog
 per-part occupied bounds and whole-asset bounds. Bounds include half-cell faces,
 not just voxel centres; empty joint parts have null bounds. Shape order is preserved.
 Sharing/GPU stats are not invented by this renderer-independent command.
-Render belongs to the next E2 commit. Existing `validate:character` remains compatible.
+Existing `validate:character` remains compatible.
+
+## Render: E2-03 / WO-03
+
+`render <file> --out <local-directory> [--views front,side,back,three-quarter]`
+`[--clip id --time seconds] [--force]` validates/compiles before launching a browser.
+It uploads that exact source snapshot through the existing Character Example and
+waits for a new successful source revision, even when its id equals the initial
+warden. Export is checked against the validated source; viewport rendering is real
+Babylon, not a replacement renderer. Build the Example first (`npm run build`).
+
+The opt-in `?review=neutral-v1` profile provides a neutral background and balanced
+white key/hemisphere fill, so dark rear surfaces can be inspected. Default Example
+lighting is unchanged. Orthographic named cameras frame actual model bounds;
+animation is frozen at rest or the requested clip/time. Framing follows actual
+posed bounds, including a translated root, instead of assuming the rest centre.
+No new engine API.
+
+Output: `<out>/<source-sha256>/<profile-sha256>/` with four actual PNGs by default,
+source `recipe.json`, and `summary.json`. The profile records actual browser/GPU
+backend, angles, viewport/DPR, light values and built bundle hash. Each PNG has
+dimensions, content hash and a nonblank gate. One-color geometry is valid; the
+general gate requires a visible foreground, not eight unrelated material colors.
+`rendered:true` does not imply fidelity or human approval: `visualStatus` stays
+`notEvaluated`. No image base64/progress appears on stdout.
+
+Existing output is rejected without `--force`; output names use hashes and
+allowlisted views, never untrusted recipe paths. Forced jobs invalidate an older
+success manifest before capture. Browser errors fail with exit 4; missing browser
+or stale/missing build is an explicit environment limitation (exit 5), without
+fake PNG or success. User-selected clip/view errors exit 2. Failed source input
+retains validation/compile exits and never starts a browser job.
+
+`scripts/smoke-asset-render.mjs` is included in `npm run smoke:browser`. It renders
+the same one-cell `warden` id through the initially loaded 353-voxel warden viewer,
+checks round-trip, PNG hashes/dimensions, repeatable captures in one fixed environment,
+overwrite/force, malformed views, absent clip and unavailable-browser behavior.
+It also moves the entire model 100 grid units through an authored clip; the
+neutral camera reframes posed bounds rather than returning a blank offscreen image.
+Cross-OS/GPU pixel equality is not promised; environment/profile hashes distinguish
+captures. Optional albedo/silhouette passes remain future extensions.
+
+E2-03 verification: `npm run ci` and `npm run smoke:browser` passed, logs under
+`artifacts/ai-native/e2-03/`. `knight-render.json` records a real four-view run of
+the E1 knight with the new neutral profile. Older E1 images retain their own
+lighting profile and are not overwritten or treated as pixel-equivalent snapshots.
 
 ## Verification
 

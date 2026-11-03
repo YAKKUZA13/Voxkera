@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { inflateSync } = require('node:zlib');
 
 // CDP screenshots are non-interlaced 8-bit RGB(A). No image dependency.
-function visualGate(png, region) {
+function visualGate(png, region, options = {}) {
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
   let width, height, channels;
   const compressed = [];
@@ -43,7 +43,7 @@ function visualGate(png, region) {
   }
   const dominant = [...colors.values()].reduce((max, count) => Math.max(max, count), 0);
   const foreground = samples - dominant;
-  assert.ok(colors.size >= 8 && foreground > 250, `Blank/flat canvas: ${colors.size} colors, ${foreground} non-background pixels`);
+  assert.ok(colors.size >= (options.minColors ?? 8) && foreground > 250, `Blank/flat canvas: ${colors.size} colors, ${foreground} non-background pixels`);
   return { colors: colors.size, foreground, samples };
 }
 module.exports = { visualGate };

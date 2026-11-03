@@ -1,5 +1,5 @@
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
-import { Color3 } from '@babylonjs/core/Maths/math.color.js';
+import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
@@ -54,10 +54,17 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   const play = content.querySelector<HTMLInputElement>('#character-play')!;
   const time = content.querySelector<HTMLInputElement>('#character-time')!;
   const review = content.querySelector<HTMLSelectElement>('#character-view')!;
-  const stage = createVoxelStage(scene, camera, { viewHeight: 1.8, pixelHeight: 540, fillIntensity: .9 });
+  const neutralReview = new URLSearchParams(location.search).get('review') === 'neutral-v1';
+  const stage = createVoxelStage(scene, camera, { viewHeight: 1.8, pixelHeight: neutralReview ? 0 : 540, fillIntensity: .9 });
   // Face-forward neutral review lighting, not the darker environment default.
   stage.key.direction.set(-.6, -1, -.8); stage.key.position.set(6, 10, 8);
   stage.fill.diffuse.set(.9, .95, 1); stage.fill.groundColor.set(.25, .28, .3);
+  if (neutralReview) {
+    stage.key.diffuse.set(1, 1, 1); stage.key.intensity = .6;
+    stage.fill.diffuse.set(1, 1, 1); stage.fill.groundColor.set(.8, .8, .8); stage.fill.intensity = 1;
+    scene.clearColor = new Color4(.18, .20, .23, 1);
+    document.body.dataset.reviewProfile = 'neutral-v1';
+  }
   content.querySelector<HTMLSelectElement>('#character-resolution')!.onchange = event => stage.setPixelHeight(Number((event.target as HTMLSelectElement).value));
   let rig: ReturnType<typeof createCharacterAssetRig> | undefined;
   let equipment: ReturnType<typeof createCharacterAssetRig> | undefined;
@@ -74,7 +81,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   // A pending fixture/file must never overwrite a newer edit or build.
   textarea.oninput = () => { ++requestVersion; validation.textContent = 'Edited · validate to update the preview'; };
   let durations = new Map<string, { duration: number; loop: boolean }>();
-  let disposed = false, elapsed = 0;
+  let disposed = false, elapsed = 0, revision = 0;
   let reviewDiameter = 1.4;
   function fitView() {
     const engine = scene.getEngine();
@@ -138,6 +145,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     content.querySelector('#character-contract')!.textContent = 'Review targets (not auto-approved): ' + result.asset.recipe.quality.criticalFeatures.join('; ');
     onStats(meshes.reduce((sum, mesh) => sum + mesh.getTotalIndices() / 3, 0), result.asset.metrics.voxels, `character v1 / ${meshes.length} parts`);
     document.body.dataset.characterReady = result.asset.recipe.id;
+    document.body.dataset.characterRevision = String(++revision);
     validation.textContent = `Validated and compiled · ${result.asset.metrics.voxels} voxels · visual review pending`;
   }
   content.querySelector<HTMLButtonElement>('#character-build')!.onclick = rebuild;
@@ -203,6 +211,11 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     }
     const clip = durations.get(clips.value);
     if (play.checked && clip) time.value = String(clip.loop ? elapsed % clip.duration : Math.min(elapsed, clip.duration));
+    if (neutralReview) {
+      const bounds = rig.root.getHierarchyBoundingVectors(true);
+      camera.target.copyFrom(bounds.min.add(bounds.max).scale(.5));
+      reviewDiameter = bounds.max.subtract(bounds.min).length(); fitView();
+    }
   });
   function loadFixture(id: string) {
   const version = ++requestVersion;
@@ -234,6 +247,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     scene.getEngine().onResizeObservable.remove(fitObserver);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
+    delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;
   } };
 }
