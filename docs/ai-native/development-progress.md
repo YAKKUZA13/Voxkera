@@ -73,6 +73,10 @@ Commit each verified step with the configured repository author and no coauthor 
   Private executable v1 lowering validated; see geometry-dialect-rfc.md.
 - E5-04: REVIEWED / patch layer not triggered — no observed brush task; current
   corpus compile-cost measurements and reopening criteria in voxel-patch-decision.md.
+- E6-01: COMPLETE local spike — 360 actual browser trials / 36 configurations with ten
+  repeats; 50/500/5000 shared and unique controls, warm cache and route/latency
+  stress. Full CI/packed consumers passed. Data/plots and scoped go/no-go in
+  streaming-benchmark.md; physical-device/upload-only GPU gates remain open.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 

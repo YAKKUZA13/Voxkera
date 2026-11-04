@@ -38,6 +38,7 @@
     "validate:character": "node --import tsx scripts/validate-character-asset.ts",
     "author:character": "node --import tsx scripts/export-character-authoring.ts",
     "asset": "node scripts/ai-native/cli.mjs",
+    "benchmark:streaming": "node research/e6/run.mjs",
     "release:prepare": "node scripts/prepare-release.mjs",
     "smoke:release": "node scripts/smoke-release.mjs"
   },

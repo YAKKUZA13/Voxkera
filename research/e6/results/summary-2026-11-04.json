@@ -1,0 +1,7445 @@
+{
+  "ok": true,
+  "environment": {
+    "node": "v24.13.0",
+    "os": "win32 10.0.19045",
+    "browser": "156.0.8078.80",
+    "backend": "WebGL2 / requested ANGLE SwiftShader",
+    "harnessSha256": "0d5b54b2b964eaa9923cc6a284361dd043783c5aa3e4cf5940fffbe5bfe69dc4",
+    "compilerIdentity": {
+      "version": "0.1.0",
+      "schemaSha256": "2489d0f349684423157cd0ca85c4cc3ea969975c6a5e9d6c2d729b52eed7cd07",
+      "artifactSha256": "532b87e85b1f8ede2fdebb7cb4f86ca0f67da1a39e5bf504d2862362cc600e58"
+    },
+    "repetitions": 10,
+    "scope": "Controlled localhost response latency. Shared case: eight real recipes maximum; unique case: one independently colored box marker recipe per instance. Software renderer only. Not the full device/network matrix.",
+    "renderer": {
+      "vendor": "Google Inc. (Google)",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "timerQuery": true
+  },
+  "trials": 360,
+  "statistics": "Medians and deterministic 2000-resample bootstrap 95% intervals over ten trial-level metrics; transition metric is p95 within each trace. Descriptive repeated-world intervals, not population/physical-device inference.",
+  "limitations": [
+    "InitialReady is the timed asset phase, after JS and manifest delivery. It is not page FCP.",
+    "Network profiles add localhost response latency, not bandwidth/loss/real 4G.",
+    "Predictive hints are explicit next-zone hints; teleport intentionally has none.",
+    "Unique control uses simple independent marker recipes, not 5000 artist-created characters.",
+    "Driver whole-frame values sample the last-known software query per render and may repeat; upload-only GPU time is unavailable.",
+    "Heap is the observed Chrome report; geometry buffer bytes are estimates, not driver memory.",
+    "Stage durations sum per-asset work; concurrent fetch sums are not critical-path wall time.",
+    "This measured subset is not the full network/device cross-product or a physical-device acceptance."
+  ],
+  "summary": [
+    {
+      "size": 50,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "87ae96336fb469368229ca22a7bdce61bb31c16e5ae4eb9010d82b35b9e17d4a",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 246.19999998807907,
+        "min": 225.20000004768372,
+        "max": 259.40000009536743,
+        "medianBootstrap95": [
+          240.25,
+          252.4000000357628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 18,
+        "min": 15.699999928474426,
+        "max": 19.700000047683716,
+        "medianBootstrap95": [
+          16.5,
+          18.799999952316284
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 26.149999976158142,
+        "min": 22.300000071525574,
+        "max": 30.699999928474426,
+        "medianBootstrap95": [
+          25.19999998807907,
+          28.300000071525574
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 7.0761,
+        "min": 5.5616,
+        "max": 22.1943,
+        "medianBootstrap95": [
+          5.8361,
+          21.1095
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 31174633,
+        "min": 30731975,
+        "max": 31459455,
+        "medianBootstrap95": [
+          30967231,
+          31232677
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 87400,
+        "min": 87400,
+        "max": 87400,
+        "medianBootstrap95": [
+          87400,
+          87400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 468,
+        "min": 468,
+        "max": 468,
+        "medianBootstrap95": [
+          468,
+          468
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 5598,
+        "min": 5598,
+        "max": 5598,
+        "medianBootstrap95": [
+          5598,
+          5598
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 148.44999998807907,
+          "min": 143.70000004768372,
+          "max": 152,
+          "medianBootstrap95": [
+            145.90000009536743,
+            150.19999998807907
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.2999999523162842,
+          "min": 0.19999992847442627,
+          "max": 0.40000009536743164,
+          "medianBootstrap95": [
+            0.20000004768371582,
+            0.34999996423721313
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.10000002384185791,
+          "min": 0,
+          "max": 0.20000004768371582,
+          "medianBootstrap95": [
+            0,
+            0.20000004768371582
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.149999976158142,
+          "min": 4.799999952316284,
+          "max": 5.4999998807907104,
+          "medianBootstrap95": [
+            4.9999998807907104,
+            5.299999892711639
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.2000001072883606,
+          "min": 1.100000023841858,
+          "max": 1.899999976158142,
+          "medianBootstrap95": [
+            1.1999999284744263,
+            1.4000000357627869
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 15.099999964237213,
+          "min": 13.00000011920929,
+          "max": 15.700000047683716,
+          "medianBootstrap95": [
+            13.950000047683716,
+            15.449999988079071
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 98.49999994039536,
+          "min": 90.60000002384186,
+          "max": 107.70000004768372,
+          "medianBootstrap95": [
+            95.94999998807907,
+            105.60000002384186
+          ]
+        }
+      }
+    },
+    {
+      "size": 50,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "87ae96336fb469368229ca22a7bdce61bb31c16e5ae4eb9010d82b35b9e17d4a",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 200.3499999642372,
+        "min": 190.70000004768372,
+        "max": 210.60000002384186,
+        "medianBootstrap95": [
+          195.70000004768372,
+          208.09999990463257
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 136.89999997615814,
+        "min": 124.09999990463257,
+        "max": 142.60000002384186,
+        "medianBootstrap95": [
+          131.70000004768372,
+          138.09999990463257
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 22.94999998807907,
+        "min": 20.299999952316284,
+        "max": 28.399999976158142,
+        "medianBootstrap95": [
+          22.600000023841858,
+          23.549999952316284
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 7.03505,
+        "min": 5.2676,
+        "max": 22.4409,
+        "medianBootstrap95": [
+          5.5348,
+          20.0807
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 29871127,
+        "min": 29600433,
+        "max": 30805121,
+        "medianBootstrap95": [
+          29752761,
+          30310009
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 87400,
+        "min": 87400,
+        "max": 87400,
+        "medianBootstrap95": [
+          87400,
+          87400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 5598,
+        "min": 5598,
+        "max": 5598,
+        "medianBootstrap95": [
+          5598,
+          5598
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 135.99999994039536,
+          "min": 125.50000011920929,
+          "max": 152.79999995231628,
+          "medianBootstrap95": [
+            129.19999992847443,
+            138.4999998807907
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.19999998807907104,
+          "min": 0,
+          "max": 0.3999999761581421,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.30000007152557373
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.10000002384185791,
+          "min": 0,
+          "max": 0.20000004768371582,
+          "medianBootstrap95": [
+            0.050000011920928955,
+            0.20000004768371582
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.249999940395355,
+          "min": 4.8999998569488525,
+          "max": 6.199999928474426,
+          "medianBootstrap95": [
+            5.049999952316284,
+            5.399999976158142
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.3499999642372131,
+          "min": 1.100000023841858,
+          "max": 1.5000001192092896,
+          "medianBootstrap95": [
+            1.2000000476837158,
+            1.5
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 15,
+          "min": 13.599999904632568,
+          "max": 16.49999988079071,
+          "medianBootstrap95": [
+            14.299999952316284,
+            15.800000071525574
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 103.09999996423721,
+          "min": 98.10000002384186,
+          "max": 105.79999995231628,
+          "medianBootstrap95": [
+            100.34999996423721,
+            104.60000002384186
+          ]
+        }
+      }
+    },
+    {
+      "size": 50,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "87ae96336fb469368229ca22a7bdce61bb31c16e5ae4eb9010d82b35b9e17d4a",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 198.19999998807907,
+        "min": 185.60000002384186,
+        "max": 215.60000002384186,
+        "medianBootstrap95": [
+          194.60000002384186,
+          201.5
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 67.04999995231628,
+        "min": 61.10000002384186,
+        "max": 72.59999990463257,
+        "medianBootstrap95": [
+          62.700000047683716,
+          69.30000001192093
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 47.19999998807907,
+        "min": 24.200000047683716,
+        "max": 52.89999997615814,
+        "medianBootstrap95": [
+          46.39999997615814,
+          50.40000003576279
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 6.78825,
+        "min": 5.4459,
+        "max": 21.919,
+        "medianBootstrap95": [
+          5.9922,
+          20.9472
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 23432839,
+        "min": 22849549,
+        "max": 23768049,
+        "medianBootstrap95": [
+          23053121,
+          23677085
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 87400,
+        "min": 87400,
+        "max": 87400,
+        "medianBootstrap95": [
+          87400,
+          87400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 293,
+        "min": 293,
+        "max": 293,
+        "medianBootstrap95": [
+          293,
+          293
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 5598,
+        "min": 5598,
+        "max": 5598,
+        "medianBootstrap95": [
+          5598,
+          5598
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 140.89999997615814,
+          "min": 128.5000001192093,
+          "max": 160,
+          "medianBootstrap95": [
+            132.39999997615814,
+            146.79999995231628
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0.10000002384185791,
+          "max": 0.30000007152557373,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.2999999523162842
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.10000002384185791,
+          "min": 0.09999990463256836,
+          "max": 0.20000004768371582,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.20000004768371582
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.699999988079071,
+          "min": 5.399999976158142,
+          "max": 12.200000047683716,
+          "medianBootstrap95": [
+            5.599999904632568,
+            5.900000035762787
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.5,
+          "min": 1.2000000476837158,
+          "max": 2.399999976158142,
+          "medianBootstrap95": [
+            1.3999998569488525,
+            1.7000001072883606
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 16.299999952316284,
+          "min": 15.200000047683716,
+          "max": 23.300000071525574,
+          "medianBootstrap95": [
+            15.800000071525574,
+            18.399999976158142
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 106.25,
+          "min": 100.89999997615814,
+          "max": 113,
+          "medianBootstrap95": [
+            104.90000009536743,
+            107.64999997615814
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "oscillate",
+      "latency": 60,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 1343.050000011921,
+        "min": 1302.1999999284744,
+        "max": 1387.7000000476837,
+        "medianBootstrap95": [
+          1309.8500000238419,
+          1371.3000000715256
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 23.649999976158142,
+        "min": 20,
+        "max": 25.5,
+        "medianBootstrap95": [
+          21,
+          24.75
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 30.849999964237213,
+        "min": 15,
+        "max": 39.59999990463257,
+        "medianBootstrap95": [
+          27.799999952316284,
+          34.15000009536743
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.25355,
+        "min": 9.6064,
+        "max": 11.3515,
+        "medianBootstrap95": [
+          9.94265,
+          10.7068
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1.5,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 254633013,
+        "min": 253612567,
+        "max": 255333987,
+        "medianBootstrap95": [
+          254351825,
+          255050459
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 4220,
+        "min": 4220,
+        "max": 4220,
+        "medianBootstrap95": [
+          4220,
+          4220
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 53220,
+        "min": 53220,
+        "max": 53220,
+        "medianBootstrap95": [
+          53220,
+          53220
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "medianBootstrap95": [
+          8,
+          8
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 800.9500000476837,
+          "min": 722.0999999046326,
+          "max": 836.1999998092651,
+          "medianBootstrap95": [
+            763.4999997615814,
+            811.8999999761581
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.5000001192092896,
+          "min": 0.30000007152557373,
+          "max": 0.6999999284744263,
+          "medianBootstrap95": [
+            0.3500000834465027,
+            0.6000001430511475
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.3999999761581421,
+          "min": 0.2999999523162842,
+          "max": 0.6999996900558472,
+          "medianBootstrap95": [
+            0.30000001192092896,
+            0.4999999403953552
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.550000011920929,
+          "min": 7.199999928474426,
+          "max": 9.600000143051147,
+          "medianBootstrap95": [
+            8.200000047683716,
+            9.299999952316284
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 22.650000154972076,
+          "min": 20.99999988079071,
+          "max": 26.50000023841858,
+          "medianBootstrap95": [
+            21.800000190734863,
+            24.299999952316284
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 243.39999997615814,
+          "min": 229.69999980926514,
+          "max": 264.0999997854233,
+          "medianBootstrap95": [
+            235.69999980926514,
+            255.09999990463257
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 860.6999999880791,
+          "min": 829.3999999761581,
+          "max": 902,
+          "medianBootstrap95": [
+            839.3000000715256,
+            888.3000000715256
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "oscillate",
+      "latency": 60,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 201.30000001192093,
+        "min": 192.89999997615814,
+        "max": 217.60000002384186,
+        "medianBootstrap95": [
+          196.94999998807907,
+          209.29999995231628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 136.4000000357628,
+        "min": 128.70000004768372,
+        "max": 141.19999992847443,
+        "medianBootstrap95": [
+          131.80000007152557,
+          139.29999995231628
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 25.5,
+        "min": 22.200000047683716,
+        "max": 28.700000047683716,
+        "medianBootstrap95": [
+          23.94999998807907,
+          27.700000047683716
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.90355,
+        "min": 9.5804,
+        "max": 12.5248,
+        "medianBootstrap95": [
+          9.8561,
+          10.00865
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 39463341,
+        "min": 29919776,
+        "max": 39862967,
+        "medianBootstrap95": [
+          30160744,
+          39695391
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 87400,
+        "min": 87400,
+        "max": 87400,
+        "medianBootstrap95": [
+          87400,
+          87400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 293,
+        "min": 293,
+        "max": 293,
+        "medianBootstrap95": [
+          293,
+          293
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 5598,
+        "min": 5598,
+        "max": 5598,
+        "medianBootstrap95": [
+          5598,
+          5598
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 142.5,
+          "min": 125.79999995231628,
+          "max": 148.10000002384186,
+          "medianBootstrap95": [
+            139.50000005960464,
+            146.89999997615814
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.19999992847442627,
+          "min": 0.09999990463256836,
+          "max": 0.20000004768371582,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.19999998807907104
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.1499999761581421,
+          "min": 0.10000002384185791,
+          "max": 0.20000004768371582,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.20000004768371582
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.25,
+          "min": 4.900000095367432,
+          "max": 5.799999952316284,
+          "medianBootstrap95": [
+            5.100000023841858,
+            5.5
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.3000000715255737,
+          "min": 1.100000023841858,
+          "max": 1.600000023841858,
+          "medianBootstrap95": [
+            1.25,
+            1.4500000476837158
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 14.79999989271164,
+          "min": 14.099999904632568,
+          "max": 16.5,
+          "medianBootstrap95": [
+            14.300000071525574,
+            15.699999928474426
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 199.14999997615814,
+          "min": 190.20000004768372,
+          "max": 210.69999992847443,
+          "medianBootstrap95": [
+            194.79999995231628,
+            204.89999997615814
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "oscillate",
+      "latency": 60,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 206.10000002384186,
+        "min": 196.30000007152557,
+        "max": 214.10000002384186,
+        "medianBootstrap95": [
+          202.14999997615814,
+          211.39999997615814
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 81.70000004768372,
+        "min": 78,
+        "max": 87.70000004768372,
+        "medianBootstrap95": [
+          80.5,
+          84.75
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 43.30000001192093,
+        "min": 40.5,
+        "max": 48.09999990463257,
+        "medianBootstrap95": [
+          41.90000003576279,
+          45.5
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.06745,
+        "min": 9.5777,
+        "max": 20.2533,
+        "medianBootstrap95": [
+          9.6822,
+          13.62395
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 39604823,
+        "min": 30069584,
+        "max": 39717127,
+        "medianBootstrap95": [
+          39594553,
+          39666415
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 87400,
+        "min": 87400,
+        "max": 87400,
+        "medianBootstrap95": [
+          87400,
+          87400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 293,
+        "min": 293,
+        "max": 293,
+        "medianBootstrap95": [
+          293,
+          293
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 5598,
+        "min": 5598,
+        "max": 5598,
+        "medianBootstrap95": [
+          5598,
+          5598
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 152.29999995231628,
+          "min": 130.39999997615814,
+          "max": 163.19999992847443,
+          "medianBootstrap95": [
+            141.70000004768372,
+            155.10000002384186
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0.10000002384185791,
+          "max": 0.40000009536743164,
+          "medianBootstrap95": [
+            0.19999992847442627,
+            0.2999999523162842
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.1499999761581421,
+          "min": 0,
+          "max": 0.29999983310699463,
+          "medianBootstrap95": [
+            0.09999996423721313,
+            0.24999988079071045
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.550000071525574,
+          "min": 5.200000047683716,
+          "max": 15.199999928474426,
+          "medianBootstrap95": [
+            5.400000095367432,
+            5.999999940395355
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.5,
+          "min": 1.2999999523162842,
+          "max": 1.9000000953674316,
+          "medianBootstrap95": [
+            1.4500000476837158,
+            1.649999976158142
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 18.649999976158142,
+          "min": 15.899999976158142,
+          "max": 29.699999928474426,
+          "medianBootstrap95": [
+            17.25,
+            21.05000001192093
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 205.04999989271164,
+          "min": 194.89999985694885,
+          "max": 222.9999998807907,
+          "medianBootstrap95": [
+            200.65000015497208,
+            211.0999999642372
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "sprint",
+      "latency": 60,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 1338.8999999761581,
+        "min": 1295.7000000476837,
+        "max": 1399.3000000715256,
+        "medianBootstrap95": [
+          1321.75,
+          1364.5
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 33,
+        "min": 27.5,
+        "max": 36.700000047683716,
+        "medianBootstrap95": [
+          28.600000023841858,
+          34.199999928474426
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 31.849999964237213,
+        "min": 29,
+        "max": 38.700000047683716,
+        "medianBootstrap95": [
+          30.600000023841858,
+          35.34999996423721
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 16.97195,
+        "min": 15.9781,
+        "max": 18.4596,
+        "medianBootstrap95": [
+          16.458550000000002,
+          17.5657
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 257244339,
+        "min": 252766851,
+        "max": 258834607,
+        "medianBootstrap95": [
+          256493443,
+          258299887
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 4220,
+        "min": 4220,
+        "max": 4220,
+        "medianBootstrap95": [
+          4220,
+          4220
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 53220,
+        "min": 53220,
+        "max": 53220,
+        "medianBootstrap95": [
+          53220,
+          53220
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "medianBootstrap95": [
+          8,
+          8
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 791.8000000119209,
+          "min": 726.6000001430511,
+          "max": 828.200000166893,
+          "medianBootstrap95": [
+            786.0000001192093,
+            809.4499999284744
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.3999999165534973,
+          "min": 0.09999990463256836,
+          "max": 0.6999999284744263,
+          "medianBootstrap95": [
+            0.20000004768371582,
+            0.49999988079071045
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.5000000596046448,
+          "min": 0.2999999523162842,
+          "max": 0.6000001430511475,
+          "medianBootstrap95": [
+            0.30000007152557373,
+            0.6000001430511475
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.20000010728836,
+          "min": 7.699999928474426,
+          "max": 13.5,
+          "medianBootstrap95": [
+            7.799999952316284,
+            9.450000047683716
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 23.30000001192093,
+          "min": 21,
+          "max": 27.300000190734863,
+          "medianBootstrap95": [
+            21.399999856948853,
+            24.399999916553497
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 243.3499999642372,
+          "min": 235.69999980926514,
+          "max": 257.1999999284744,
+          "medianBootstrap95": [
+            236,
+            250.299999833107
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 861.0500000119209,
+          "min": 833,
+          "max": 900.5999999046326,
+          "medianBootstrap95": [
+            849.4000000357628,
+            880.5
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "sprint",
+      "latency": 60,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 207.5999999642372,
+        "min": 196.5,
+        "max": 210.10000002384186,
+        "medianBootstrap95": [
+          201.79999995231628,
+          209.30000007152557
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 173.19999998807907,
+        "min": 169.40000009536743,
+        "max": 180.60000002384186,
+        "medianBootstrap95": [
+          171.20000004768372,
+          176
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 23.850000023841858,
+        "min": 21.100000023841858,
+        "max": 27.100000023841858,
+        "medianBootstrap95": [
+          21.90000009536743,
+          25.700000047683716
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 14.6913,
+        "min": 12.6772,
+        "max": 19.3732,
+        "medianBootstrap95": [
+          13.4491,
+          17.3952
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 3,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 55207385,
+        "min": 40462945,
+        "max": 59867909,
+        "medianBootstrap95": [
+          40515113,
+          59737541
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 372232,
+        "min": 372232,
+        "max": 372232,
+        "medianBootstrap95": [
+          372232,
+          372232
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 14599,
+        "min": 14599,
+        "max": 14599,
+        "medianBootstrap95": [
+          14599,
+          14599
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 281.4000001549721,
+          "min": 270.9999998807907,
+          "max": 301.6999999284744,
+          "medianBootstrap95": [
+            275.8000000715256,
+            291.9999998807907
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.30000007152557373,
+          "min": 0.20000004768371582,
+          "max": 0.5,
+          "medianBootstrap95": [
+            0.25,
+            0.44999992847442627
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.4500000476837158,
+          "min": 0.19999992847442627,
+          "max": 0.7000000476837158,
+          "medianBootstrap95": [
+            0.29999983310699463,
+            0.6000000238418579
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 6.200000107288361,
+          "min": 5.900000095367432,
+          "max": 6.899999976158142,
+          "medianBootstrap95": [
+            6.050000011920929,
+            6.349999964237213
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 4.549999952316284,
+          "min": 3.9000000953674316,
+          "max": 5,
+          "medianBootstrap95": [
+            4.200000047683716,
+            4.899999976158142
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 51.75,
+          "min": 49.39999997615814,
+          "max": 54.699999928474426,
+          "medianBootstrap95": [
+            49.80000019073486,
+            53.700000047683716
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 173.39999997615814,
+          "min": 168.5,
+          "max": 196.80000007152557,
+          "medianBootstrap95": [
+            171.69999992847443,
+            183.85000002384186
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "sprint",
+      "latency": 60,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 207.60000002384186,
+        "min": 195.70000004768372,
+        "max": 215.19999992847443,
+        "medianBootstrap95": [
+          202.19999992847443,
+          209.39999997615814
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 76.55000001192093,
+        "min": 73.39999997615814,
+        "max": 77.70000004768372,
+        "medianBootstrap95": [
+          75.25,
+          77.25
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 49.19999998807907,
+        "min": 46.10000002384186,
+        "max": 51.60000002384186,
+        "medianBootstrap95": [
+          47.80000001192093,
+          50.35000002384186
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 17.0798,
+        "min": 12.784,
+        "max": 22.4263,
+        "medianBootstrap95": [
+          15.497,
+          19.74065
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 3,
+        "medianBootstrap95": [
+          2,
+          2.5
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 54327055,
+        "min": 45325137,
+        "max": 54817105,
+        "medianBootstrap95": [
+          45683377,
+          54462875
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 372232,
+        "min": 372232,
+        "max": 372232,
+        "medianBootstrap95": [
+          372232,
+          372232
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 293,
+        "min": 293,
+        "max": 293,
+        "medianBootstrap95": [
+          293,
+          293
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 14599,
+        "min": 14599,
+        "max": 14599,
+        "medianBootstrap95": [
+          14599,
+          14599
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 289.39999997615814,
+          "min": 279.2999999523163,
+          "max": 310.3000000715256,
+          "medianBootstrap95": [
+            283.10000002384186,
+            298.6999999284744
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.3999999761581421,
+          "min": 0.20000004768371582,
+          "max": 0.5000001192092896,
+          "medianBootstrap95": [
+            0.30000007152557373,
+            0.44999998807907104
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.25,
+          "min": 0.09999990463256836,
+          "max": 0.30000007152557373,
+          "medianBootstrap95": [
+            0.1499999761581421,
+            0.30000007152557373
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 7.050000071525574,
+          "min": 6.300000071525574,
+          "max": 11.200000047683716,
+          "medianBootstrap95": [
+            6.599999845027924,
+            7.250000059604645
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 6.099999964237213,
+          "min": 5.700000166893005,
+          "max": 7.200000047683716,
+          "medianBootstrap95": [
+            5.800000071525574,
+            6.5000001192092896
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 62.25,
+          "min": 61.39999985694885,
+          "max": 70.69999992847443,
+          "medianBootstrap95": [
+            61.999999821186066,
+            64
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 200.80000001192093,
+          "min": 196.69999980926514,
+          "max": 207.60000002384186,
+          "medianBootstrap95": [
+            198,
+            203.54999995231628
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "teleport",
+      "latency": 60,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 1342.550000011921,
+        "min": 1320.2000000476837,
+        "max": 1407.3000000715256,
+        "medianBootstrap95": [
+          1331.8999999761581,
+          1361.699999988079
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 24.400000035762787,
+        "min": 22.700000047683716,
+        "max": 26.100000023841858,
+        "medianBootstrap95": [
+          23.399999976158142,
+          24.799999952316284
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 97.80000001192093,
+        "min": 69.79999995231628,
+        "max": 107.5,
+        "medianBootstrap95": [
+          71.70000004768372,
+          106
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 6.9857499999999995,
+        "min": 5.0712,
+        "max": 23.8396,
+        "medianBootstrap95": [
+          5.3042,
+          20.9683
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 255256763,
+        "min": 248045819,
+        "max": 257755499,
+        "medianBootstrap95": [
+          253472671,
+          256793825
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 4220,
+        "min": 4220,
+        "max": 4220,
+        "medianBootstrap95": [
+          4220,
+          4220
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 53220,
+        "min": 53220,
+        "max": 53220,
+        "medianBootstrap95": [
+          53220,
+          53220
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "medianBootstrap95": [
+          8,
+          8
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 801.0500000119209,
+          "min": 744.5999997854233,
+          "max": 830.8000001907349,
+          "medianBootstrap95": [
+            776.6999999284744,
+            815.1000000238419
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.5,
+          "min": 0.20000004768371582,
+          "max": 0.6000001430511475,
+          "medianBootstrap95": [
+            0.3999999761581421,
+            0.550000011920929
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.44999998807907104,
+          "min": 0.10000002384185791,
+          "max": 0.6000001430511475,
+          "medianBootstrap95": [
+            0.2999999523162842,
+            0.5000000596046448
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.149999976158142,
+          "min": 7.6000001430511475,
+          "max": 8.800000071525574,
+          "medianBootstrap95": [
+            7.899999976158142,
+            8.699999809265137
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 24.55000001192093,
+          "min": 21.899999856948853,
+          "max": 27.700000047683716,
+          "medianBootstrap95": [
+            23.349999964237213,
+            25.700000166893005
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 242.85000002384186,
+          "min": 235,
+          "max": 259.0000001192093,
+          "medianBootstrap95": [
+            236.4999998807907,
+            247.4000000357628
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 869.3000000119209,
+          "min": 850.8000000715256,
+          "max": 906.3000000715256,
+          "medianBootstrap95": [
+            858.0999999046326,
+            880.2000000476837
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "teleport",
+      "latency": 60,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 203.9000000357628,
+        "min": 192.5,
+        "max": 219.89999997615814,
+        "medianBootstrap95": [
+          197.69999992847443,
+          210.79999995231628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 142.10000002384186,
+        "min": 137.10000002384186,
+        "max": 151.39999997615814,
+        "medianBootstrap95": [
+          138.89999997615814,
+          148.09999990463257
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 24.349999964237213,
+        "min": 22.5,
+        "max": 29.100000023841858,
+        "medianBootstrap95": [
+          23.199999928474426,
+          26.749999940395355
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 6.5390999999999995,
+        "min": 5.2823,
+        "max": 23.6182,
+        "medianBootstrap95": [
+          6.2090499999999995,
+          19.887
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 25081441.5,
+        "min": 24489379,
+        "max": 35437215,
+        "medianBootstrap95": [
+          24700423,
+          25352597.5
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 108744,
+        "min": 108744,
+        "max": 108744,
+        "medianBootstrap95": [
+          108744,
+          108744
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 6394,
+        "min": 6394,
+        "max": 6394,
+        "medianBootstrap95": [
+          6394,
+          6394
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 140.19999998807907,
+          "min": 128.40000009536743,
+          "max": 150.59999990463257,
+          "medianBootstrap95": [
+            138.89999985694885,
+            146.05000001192093
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0.10000002384185791,
+          "max": 0.30000007152557373,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.2999999523162842
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.10000002384185791,
+          "min": 0,
+          "max": 0.20000004768371582,
+          "medianBootstrap95": [
+            0.09999990463256836,
+            0.20000004768371582
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.449999988079071,
+          "min": 4.799999952316284,
+          "max": 5.800000071525574,
+          "medianBootstrap95": [
+            5.200000047683716,
+            5.549999952316284
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.449999988079071,
+          "min": 1.3000000715255737,
+          "max": 1.8000000715255737,
+          "medianBootstrap95": [
+            1.399999976158142,
+            1.6500000357627869
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 16.900000035762787,
+          "min": 15.5,
+          "max": 17.799999952316284,
+          "medianBootstrap95": [
+            15.899999976158142,
+            17.399999976158142
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 100.05000001192093,
+          "min": 94.30000007152557,
+          "max": 109.89999997615814,
+          "medianBootstrap95": [
+            96.89999997615814,
+            104.69999998807907
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "teleport",
+      "latency": 60,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 209.80000001192093,
+        "min": 192.79999995231628,
+        "max": 212.39999997615814,
+        "medianBootstrap95": [
+          201.25000005960464,
+          211.79999995231628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 142.35000002384186,
+        "min": 133.39999997615814,
+        "max": 152.5,
+        "medianBootstrap95": [
+          136.75,
+          145.29999995231628
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 24.44999998807907,
+        "min": 21,
+        "max": 30.40000009536743,
+        "medianBootstrap95": [
+          23.900000035762787,
+          25.799999952316284
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 6.3125,
+        "min": 4.9883,
+        "max": 21.7139,
+        "medianBootstrap95": [
+          6.1234,
+          13.017
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 25070219.5,
+        "min": 24721087,
+        "max": 35515599,
+        "medianBootstrap95": [
+          24834115,
+          30265547.5
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 108744,
+        "min": 108744,
+        "max": 108744,
+        "medianBootstrap95": [
+          108744,
+          108744
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 6394,
+        "min": 6394,
+        "max": 6394,
+        "medianBootstrap95": [
+          6394,
+          6394
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 2,
+        "min": 2,
+        "max": 2,
+        "medianBootstrap95": [
+          2,
+          2
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 142.60000002384186,
+          "min": 136.5000001192093,
+          "max": 153.29999995231628,
+          "medianBootstrap95": [
+            140.30000007152557,
+            146.10000002384186
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.19999998807907104,
+          "min": 0.10000002384185791,
+          "max": 0.30000007152557373,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.30000001192092896
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.10000002384185791,
+          "min": 0,
+          "max": 0.20000004768371582,
+          "medianBootstrap95": [
+            0.050000011920928955,
+            0.19999992847442627
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.449999988079071,
+          "min": 5.199999928474426,
+          "max": 6.1000001430511475,
+          "medianBootstrap95": [
+            5.300000071525574,
+            5.650000035762787
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.399999976158142,
+          "min": 1.2000000476837158,
+          "max": 1.6999998092651367,
+          "medianBootstrap95": [
+            1.3499999642372131,
+            1.5
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 17.000000059604645,
+          "min": 15.200000047683716,
+          "max": 18.800000071525574,
+          "medianBootstrap95": [
+            15.999999940395355,
+            17.600000143051147
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 99.29999995231628,
+          "min": 94.39999997615814,
+          "max": 102.30000007152557,
+          "medianBootstrap95": [
+            97.39999997615814,
+            101.10000002384186
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 1263.699999988079,
+        "min": 1231.2999999523163,
+        "max": 1342.2000000476837,
+        "medianBootstrap95": [
+          1237.7000000476837,
+          1323.6000000238419
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 22.799999952316284,
+        "min": 21,
+        "max": 24.5,
+        "medianBootstrap95": [
+          22,
+          23.25
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 31.350000023841858,
+        "min": 28.09999990463257,
+        "max": 38.799999952316284,
+        "medianBootstrap95": [
+          29.200000047683716,
+          35.59999990463257
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.16465,
+        "min": 9.8438,
+        "max": 10.844,
+        "medianBootstrap95": [
+          10.0808,
+          10.3773
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 254931233,
+        "min": 254239743,
+        "max": 260363539,
+        "medianBootstrap95": [
+          254573663,
+          256132719.5
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 4220,
+        "min": 4220,
+        "max": 4220,
+        "medianBootstrap95": [
+          4220,
+          4220
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 53220,
+        "min": 53220,
+        "max": 53220,
+        "medianBootstrap95": [
+          53220,
+          53220
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "medianBootstrap95": [
+          8,
+          8
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 355.14999985694885,
+          "min": 343.60000026226044,
+          "max": 475.4999998807907,
+          "medianBootstrap95": [
+            350.19999998807907,
+            390.89999997615814
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.40000009536743164,
+          "min": 0.09999990463256836,
+          "max": 1,
+          "medianBootstrap95": [
+            0.25,
+            0.6000000238418579
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.40000003576278687,
+          "min": 0.20000004768371582,
+          "max": 0.7000001668930054,
+          "medianBootstrap95": [
+            0.30000007152557373,
+            0.5500000715255737
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.499999940395355,
+          "min": 7.599999785423279,
+          "max": 9.099999904632568,
+          "medianBootstrap95": [
+            8.200000047683716,
+            8.700000166893005
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 23.05000001192093,
+          "min": 20.100000143051147,
+          "max": 29.600000023841858,
+          "medianBootstrap95": [
+            21.09999990463257,
+            24.500000059604645
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 248.5999999642372,
+          "min": 232.89999997615814,
+          "max": 280.299999833107,
+          "medianBootstrap95": [
+            233.40000009536743,
+            256.3499999642372
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 850.4500000476837,
+          "min": 842.0999999046326,
+          "max": 909.9000000953674,
+          "medianBootstrap95": [
+            843.7999999523163,
+            885.8999999761581
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 136.69999998807907,
+        "min": 124.19999992847443,
+        "max": 144.60000002384186,
+        "medianBootstrap95": [
+          132.69999992847443,
+          139.79999995231628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 79.20000004768372,
+        "min": 75.69999992847443,
+        "max": 83.10000002384186,
+        "medianBootstrap95": [
+          76.5,
+          82.75
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 23.649999976158142,
+        "min": 22.299999952316284,
+        "max": 28.5,
+        "medianBootstrap95": [
+          22.799999952316284,
+          24.800000071525574
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.97305,
+        "min": 9.5121,
+        "max": 22.8651,
+        "medianBootstrap95": [
+          9.6963,
+          16.26175
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 36439763,
+        "min": 35111613,
+        "max": 36571531,
+        "medianBootstrap95": [
+          35787462,
+          36535719
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 34.000000059604645,
+          "min": 26.800000071525574,
+          "max": 50.60000002384186,
+          "medianBootstrap95": [
+            28.09999990463257,
+            41.90000009536743
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.2999998927116394,
+          "min": 0.10000002384185791,
+          "max": 0.6000000238418579,
+          "medianBootstrap95": [
+            0.20000004768371582,
+            0.44999992847442627
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0,
+          "max": 0.3999999761581421,
+          "medianBootstrap95": [
+            0.15000003576278687,
+            0.30000007152557373
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 6.499999940395355,
+          "min": 5.700000047683716,
+          "max": 7.400000095367432,
+          "medianBootstrap95": [
+            6.399999976158142,
+            7.099999904632568
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 2.100000023841858,
+          "min": 1.899999976158142,
+          "max": 2.5000001192092896,
+          "medianBootstrap95": [
+            2,
+            2.399999976158142
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 22.449999928474426,
+          "min": 20.199999928474426,
+          "max": 23.50000011920929,
+          "medianBootstrap95": [
+            20.49999988079071,
+            22.899999856948853
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 142.34999990463257,
+          "min": 135.09999990463257,
+          "max": 150.30000007152557,
+          "medianBootstrap95": [
+            139.40000009536743,
+            146.05000001192093
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 131.75,
+        "min": 121.89999997615814,
+        "max": 155.5,
+        "medianBootstrap95": [
+          126.19999992847443,
+          141.79999995231628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 64.54999995231628,
+        "min": 61.799999952316284,
+        "max": 67.39999997615814,
+        "medianBootstrap95": [
+          62.700000047683716,
+          65.65000003576279
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 24.30000001192093,
+        "min": 21.5,
+        "max": 25.600000023841858,
+        "medianBootstrap95": [
+          22.5,
+          25.25
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.5267,
+        "min": 9.2279,
+        "max": 24.1952,
+        "medianBootstrap95": [
+          9.6494,
+          21.4016
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 36360149,
+        "min": 36238779,
+        "max": 36457215,
+        "medianBootstrap95": [
+          36290567,
+          36395353
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 293,
+        "min": 293,
+        "max": 293,
+        "medianBootstrap95": [
+          293,
+          293
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 33.299999952316284,
+          "min": 13.399999976158142,
+          "max": 39.700000047683716,
+          "medianBootstrap95": [
+            28.100000023841858,
+            36.95000010728836
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.2999999523162842,
+          "min": 0.10000002384185791,
+          "max": 0.3999999761581421,
+          "medianBootstrap95": [
+            0.20000004768371582,
+            0.30000007152557373
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0.19999992847442627,
+          "max": 0.40000009536743164,
+          "medianBootstrap95": [
+            0.19999992847442627,
+            0.30000001192092896
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 6.549999952316284,
+          "min": 5.699999928474426,
+          "max": 7,
+          "medianBootstrap95": [
+            6.1000001430511475,
+            6.949999928474426
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 2.1000000834465027,
+          "min": 1.7000000476837158,
+          "max": 2.6999999284744263,
+          "medianBootstrap95": [
+            1.899999976158142,
+            2.2000001668930054
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 22.149999916553497,
+          "min": 19.59999990463257,
+          "max": 25.09999990463257,
+          "medianBootstrap95": [
+            21.549999952316284,
+            22.950000047683716
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 145.8999999165535,
+          "min": 141.80000007152557,
+          "max": 151.80000007152557,
+          "medianBootstrap95": [
+            144.44999998807907,
+            149.20000004768372
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 1349.5,
+        "min": 1305.2000000476837,
+        "max": 1378,
+        "medianBootstrap95": [
+          1325.5,
+          1370.6000000238419
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 21.69999998807907,
+        "min": 19.799999952316284,
+        "max": 23.5,
+        "medianBootstrap95": [
+          20.900000035762787,
+          22.699999928474426
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 16.94999998807907,
+        "min": 13.5,
+        "max": 33.5,
+        "medianBootstrap95": [
+          15.100000023841858,
+          28
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.938649999999999,
+        "min": 9.7514,
+        "max": 10.6239,
+        "medianBootstrap95": [
+          9.8461,
+          10.410599999999999
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1.5,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 254541727,
+        "min": 253880915,
+        "max": 259177411,
+        "medianBootstrap95": [
+          254267767,
+          255165689
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 4220,
+        "min": 4220,
+        "max": 4220,
+        "medianBootstrap95": [
+          4220,
+          4220
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 53220,
+        "min": 53220,
+        "max": 53220,
+        "medianBootstrap95": [
+          53220,
+          53220
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "medianBootstrap95": [
+          8,
+          8
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 814.9500000476837,
+          "min": 713.9999997615814,
+          "max": 836.3999999761581,
+          "medianBootstrap95": [
+            785.8500000238419,
+            824.7499999403954
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.3999999165534973,
+          "min": 0.20000004768371582,
+          "max": 0.6000001430511475,
+          "medianBootstrap95": [
+            0.2999998927116394,
+            0.5499998927116394
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.3999999761581421,
+          "min": 0.2999999523162842,
+          "max": 0.7000001668930054,
+          "medianBootstrap95": [
+            0.2999999523162842,
+            0.5000000596046448
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.199999988079071,
+          "min": 7.599999904632568,
+          "max": 9.200000047683716,
+          "medianBootstrap95": [
+            7.8999998569488525,
+            8.49999988079071
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 22.40000009536743,
+          "min": 21.199999928474426,
+          "max": 25.5,
+          "medianBootstrap95": [
+            21.65000009536743,
+            24.399999976158142
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 241.44999998807907,
+          "min": 230.60000002384186,
+          "max": 246.799999833107,
+          "medianBootstrap95": [
+            236.25,
+            246.10000014305115
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 875.8000000119209,
+          "min": 834.2999999523163,
+          "max": 904,
+          "medianBootstrap95": [
+            847.9999999403954,
+            897.8000000715256
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 204.69999998807907,
+        "min": 194.39999997615814,
+        "max": 220.09999990463257,
+        "medianBootstrap95": [
+          197.19999992847443,
+          212.79999995231628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 136.94999998807907,
+        "min": 131.30000007152557,
+        "max": 145.5,
+        "medianBootstrap95": [
+          132.6500000357628,
+          138.44999998807907
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 17.599999964237213,
+        "min": 16.5,
+        "max": 20.899999976158142,
+        "medianBootstrap95": [
+          17.299999952316284,
+          20
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.758099999999999,
+        "min": 9.4218,
+        "max": 12.4121,
+        "medianBootstrap95": [
+          9.5572,
+          9.9921
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 24908863.5,
+        "min": 24466019,
+        "max": 33773139,
+        "medianBootstrap95": [
+          24667603,
+          26700321
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 287.5999999642372,
+          "min": 267.60000002384186,
+          "max": 299.2000000476837,
+          "medianBootstrap95": [
+            282.60000002384186,
+            293.10000002384186
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.30000001192092896,
+          "min": 0.09999990463256836,
+          "max": 0.49999988079071045,
+          "medianBootstrap95": [
+            0.20000004768371582,
+            0.3999999761581421
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.24999994039535522,
+          "min": 0,
+          "max": 0.40000009536743164,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.30000001192092896
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.950000107288361,
+          "min": 5.5000001192092896,
+          "max": 6.5,
+          "medianBootstrap95": [
+            5.75,
+            6.300000071525574
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.8999999165534973,
+          "min": 1.600000023841858,
+          "max": 2.5,
+          "medianBootstrap95": [
+            1.7000000476837158,
+            2.349999964237213
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 20.300000071525574,
+          "min": 17.5,
+          "max": 22.700000047683716,
+          "medianBootstrap95": [
+            19.300000071525574,
+            20.899999976158142
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 136.19999992847443,
+          "min": 131.4999998807907,
+          "max": 144.89999985694885,
+          "medianBootstrap95": [
+            131.89999997615814,
+            140.30000019073486
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 204.5,
+        "min": 183.19999992847443,
+        "max": 212.89999997615814,
+        "medianBootstrap95": [
+          191.35000002384186,
+          210.50000005960464
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 62.049999952316284,
+        "min": 61.39999997615814,
+        "max": 75.19999992847443,
+        "medianBootstrap95": [
+          61.60000002384186,
+          65.75
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 21.75,
+        "min": 19.800000071525574,
+        "max": 26.5,
+        "medianBootstrap95": [
+          21.150000035762787,
+          23.349999964237213
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.89565,
+        "min": 9.693,
+        "max": 20.7991,
+        "medianBootstrap95": [
+          9.754,
+          10.001100000000001
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 36189069,
+        "min": 27245219,
+        "max": 36528751,
+        "medianBootstrap95": [
+          31709485,
+          36253539
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 293,
+        "min": 293,
+        "max": 293,
+        "medianBootstrap95": [
+          293,
+          293
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 293.80000001192093,
+          "min": 275.6999999284744,
+          "max": 309.7999999523163,
+          "medianBootstrap95": [
+            283.50000005960464,
+            300.2999999523163
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.34999996423721313,
+          "min": 0.10000002384185791,
+          "max": 0.5,
+          "medianBootstrap95": [
+            0.2999999523162842,
+            0.39999985694885254
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.25,
+          "min": 0.10000002384185791,
+          "max": 0.3999999761581421,
+          "medianBootstrap95": [
+            0.19999992847442627,
+            0.30000007152557373
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 6.600000023841858,
+          "min": 5.899999976158142,
+          "max": 10.300000190734863,
+          "medianBootstrap95": [
+            6.399999976158142,
+            6.999999940395355
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 2.300000011920929,
+          "min": 2,
+          "max": 2.4000000953674316,
+          "medianBootstrap95": [
+            2.150000035762787,
+            2.4000000953674316
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 24.05000001192093,
+          "min": 22.800000071525574,
+          "max": 25.199999928474426,
+          "medianBootstrap95": [
+            23.399999916553497,
+            24.44999998807907
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 146.49999994039536,
+          "min": 136.60000002384186,
+          "max": 152.60000002384186,
+          "medianBootstrap95": [
+            141.60000002384186,
+            148.89999997615814
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": true,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 991.0500000119209,
+        "min": 958.7000000476837,
+        "max": 1079.6000000238419,
+        "medianBootstrap95": [
+          977.2999999523163,
+          1006.7000000476837
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 21.899999976158142,
+        "min": 20.5,
+        "max": 25,
+        "medianBootstrap95": [
+          21.44999998807907,
+          23.5
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 13.350000023841858,
+        "min": 12.799999952316284,
+        "max": 16.100000023841858,
+        "medianBootstrap95": [
+          12.800000071525574,
+          14.850000023841858
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.3174,
+        "min": 9.8226,
+        "max": 11.5775,
+        "medianBootstrap95": [
+          9.932,
+          10.509
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 254714987,
+        "min": 254033371,
+        "max": 259771887,
+        "medianBootstrap95": [
+          254296763,
+          256972211
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 4220,
+        "min": 4220,
+        "max": 4220,
+        "medianBootstrap95": [
+          4220,
+          4220
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 875.3499999642372,
+          "min": 836.2999999523163,
+          "max": 940.8000000715256,
+          "medianBootstrap95": [
+            855.5,
+            884.6999999880791
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": true,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 112.1499999165535,
+        "min": 107.39999997615814,
+        "max": 123.30000007152557,
+        "medianBootstrap95": [
+          109.29999995231628,
+          118.5
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 64.80000001192093,
+        "min": 56.799999952316284,
+        "max": 69.30000007152557,
+        "medianBootstrap95": [
+          60.25,
+          67.59999990463257
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 21.849999964237213,
+        "min": 19.799999952316284,
+        "max": 23.40000009536743,
+        "medianBootstrap95": [
+          20.69999998807907,
+          22.5
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 20.589199999999998,
+        "min": 9.7945,
+        "max": 24.6914,
+        "medianBootstrap95": [
+          10.0481,
+          22.704050000000002
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 67774967,
+        "min": 62130312,
+        "max": 77496919,
+        "medianBootstrap95": [
+          64742668,
+          71677253
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 345,
+        "min": 345,
+        "max": 345,
+        "medianBootstrap95": [
+          345,
+          345
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 146.6499999165535,
+          "min": 139.20000004768372,
+          "max": 160.200000166893,
+          "medianBootstrap95": [
+            143.10000002384186,
+            152.90000009536743
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": true,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 111.14999997615814,
+        "min": 103.5,
+        "max": 141.39999997615814,
+        "medianBootstrap95": [
+          108.80000007152557,
+          119.30000001192093
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 65.25,
+        "min": 60.89999997615814,
+        "max": 68.70000004768372,
+        "medianBootstrap95": [
+          61.10000002384186,
+          67.80000007152557
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 22.149999976158142,
+        "min": 20.600000023841858,
+        "max": 24.100000023841858,
+        "medianBootstrap95": [
+          21.44999998807907,
+          23.699999928474426
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.034199999999998,
+        "min": 9.4406,
+        "max": 22.4864,
+        "medianBootstrap95": [
+          9.8948,
+          10.6837
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 72318504.5,
+        "min": 62229876,
+        "max": 77776087,
+        "medianBootstrap95": [
+          66242921.5,
+          77652903
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 345,
+        "min": 345,
+        "max": 345,
+        "medianBootstrap95": [
+          345,
+          345
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 0,
+          "min": 0,
+          "max": 0,
+          "medianBootstrap95": [
+            0,
+            0
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 143.14999985694885,
+          "min": 138.90000021457672,
+          "max": 168.29999995231628,
+          "medianBootstrap95": [
+            141.05000001192093,
+            150.80000001192093
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 180,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 1542.3500000238419,
+        "min": 1515,
+        "max": 1586.6000000238419,
+        "medianBootstrap95": [
+          1532.2999999523163,
+          1564.5
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 22.5,
+        "min": 19.799999952316284,
+        "max": 29.100000023841858,
+        "medianBootstrap95": [
+          21.200000047683716,
+          24.09999990463257
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 16.600000023841858,
+        "min": 14.700000047683716,
+        "max": 27.899999976158142,
+        "medianBootstrap95": [
+          15.800000011920929,
+          20.800000071525574
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.92215,
+        "min": 9.647,
+        "max": 10.7158,
+        "medianBootstrap95": [
+          9.7424,
+          10.4331
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          2
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 255303685,
+        "min": 254511875,
+        "max": 259591491,
+        "medianBootstrap95": [
+          254670587,
+          257837760
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 4220,
+        "min": 4220,
+        "max": 4220,
+        "medianBootstrap95": [
+          4220,
+          4220
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 53220,
+        "min": 53220,
+        "max": 53220,
+        "medianBootstrap95": [
+          53220,
+          53220
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "medianBootstrap95": [
+          8,
+          8
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 1669.5499999523163,
+          "min": 1639.2999999523163,
+          "max": 1745.4999998807907,
+          "medianBootstrap95": [
+            1650.799999833107,
+            1706.6499998569489
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.4999999403953552,
+          "min": 0.30000007152557373,
+          "max": 0.6000001430511475,
+          "medianBootstrap95": [
+            0.3500000834465027,
+            0.6000000238418579
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.40000003576278687,
+          "min": 0.29999983310699463,
+          "max": 0.6000000238418579,
+          "medianBootstrap95": [
+            0.3500000238418579,
+            0.4500000476837158
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.299999833106995,
+          "min": 8.100000023841858,
+          "max": 10.100000143051147,
+          "medianBootstrap95": [
+            8.200000047683716,
+            9.299999952316284
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 22.550000071525574,
+          "min": 21.299999952316284,
+          "max": 26.199999928474426,
+          "medianBootstrap95": [
+            21.700000047683716,
+            24.449999928474426
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 236.7499998807907,
+          "min": 225.0000001192093,
+          "max": 250.39999997615814,
+          "medianBootstrap95": [
+            228.89999973773956,
+            243.30000001192093
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 857.1500000357628,
+          "min": 828.7000000476837,
+          "max": 884.1999999284744,
+          "medianBootstrap95": [
+            846.5,
+            867.1999999284744
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 180,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 314.6500000357628,
+        "min": 305.7999999523163,
+        "max": 346.5,
+        "medianBootstrap95": [
+          308.55000001192093,
+          334.8499999642372
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 256.6999999284744,
+        "min": 249.10000002384186,
+        "max": 266,
+        "medianBootstrap95": [
+          251.10000002384186,
+          263.60000002384186
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 15.449999988079071,
+        "min": 11.399999976158142,
+        "max": 16.800000071525574,
+        "medianBootstrap95": [
+          11.799999952316284,
+          15.899999976158142
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.56095,
+        "min": 9.2991,
+        "max": 16.0762,
+        "medianBootstrap95": [
+          9.502400000000002,
+          14.8966
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 28120731,
+        "min": 27454903,
+        "max": 33676623,
+        "medianBootstrap95": [
+          27786147,
+          33308247
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 757.0500000715256,
+          "min": 740.2000000476837,
+          "max": 767,
+          "medianBootstrap95": [
+            745.3999999761581,
+            761.9000000953674
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.30000007152557373,
+          "min": 0.10000002384185791,
+          "max": 0.40000009536743164,
+          "medianBootstrap95": [
+            0.24999994039535522,
+            0.40000003576278687
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0.10000002384185791,
+          "max": 0.40000009536743164,
+          "medianBootstrap95": [
+            0.19999992847442627,
+            0.2999999523162842
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 6.150000035762787,
+          "min": 5.700000047683716,
+          "max": 6.8999998569488525,
+          "medianBootstrap95": [
+            5.700000166893005,
+            6.400000035762787
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.949999988079071,
+          "min": 1.7000000476837158,
+          "max": 2.299999952316284,
+          "medianBootstrap95": [
+            1.800000011920929,
+            2.200000047683716
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 19.55000001192093,
+          "min": 18.59999990463257,
+          "max": 20.40000009536743,
+          "medianBootstrap95": [
+            19.300000071525574,
+            20.199999928474426
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 139.69999992847443,
+          "min": 134.5,
+          "max": 151.30000007152557,
+          "medianBootstrap95": [
+            137.74999994039536,
+            143.79999995231628
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 180,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "8eab52300b039c83297a7349158e382de211dc7f9e594e6c7ea467bd35570729",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 319.44999998807907,
+        "min": 301.60000002384186,
+        "max": 332.10000002384186,
+        "medianBootstrap95": [
+          311.39999997615814,
+          324.6999999284744
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 101.55000001192093,
+        "min": 90.59999990463257,
+        "max": 105.89999997615814,
+        "medianBootstrap95": [
+          95.3999999165535,
+          105.30000007152557
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 17.94999998807907,
+        "min": 15.899999976158142,
+        "max": 21.100000023841858,
+        "medianBootstrap95": [
+          16.850000023841858,
+          19.450000047683716
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.77355,
+        "min": 9.0942,
+        "max": 13.9456,
+        "medianBootstrap95": [
+          9.6823,
+          9.9797
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 30720983,
+        "min": 27688959,
+        "max": 36417011,
+        "medianBootstrap95": [
+          27735763,
+          33413511
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 755.8999999165535,
+          "min": 736.6000001430511,
+          "max": 767.7999999523163,
+          "medianBootstrap95": [
+            741.7999999523163,
+            763.3999998569489
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.30000007152557373,
+          "min": 0.20000004768371582,
+          "max": 0.4999997615814209,
+          "medianBootstrap95": [
+            0.2500000596046448,
+            0.3999999761581421
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.10000002384185791,
+          "min": 0,
+          "max": 0.40000009536743164,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.20000004768371582
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 6.25,
+          "min": 5.699999928474426,
+          "max": 7.100000023841858,
+          "medianBootstrap95": [
+            5.950000166893005,
+            6.600000083446503
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.9999999403953552,
+          "min": 1.600000023841858,
+          "max": 2.700000047683716,
+          "medianBootstrap95": [
+            1.7999999523162842,
+            2.199999988079071
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 20.05000001192093,
+          "min": 18.09999990463257,
+          "max": 23.299999952316284,
+          "medianBootstrap95": [
+            19.69999998807907,
+            20.799999952316284
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 140.80000001192093,
+          "min": 132.9999998807907,
+          "max": 143.89999997615814,
+          "medianBootstrap95": [
+            135.6499999165535,
+            142.5999999642372
+          ]
+        }
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "243d687768be849b3009e47640af69a784972d0e336802b6c5678d2e5a1205f4",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 9966.300000011921,
+        "min": 9865.399999976158,
+        "max": 10450.300000071526,
+        "medianBootstrap95": [
+          9939.600000023842,
+          10071.75
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 86.39999997615814,
+        "min": 80.60000002384186,
+        "max": 91.79999995231628,
+        "medianBootstrap95": [
+          82.90000003576279,
+          89.70000004768372
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 222.20000004768372,
+        "min": 208.5,
+        "max": 287.8000000715256,
+        "medianBootstrap95": [
+          216.0999999642372,
+          252
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 18.782600000000002,
+        "min": 8.8707,
+        "max": 37.8655,
+        "medianBootstrap95": [
+          12.11365,
+          23.7771
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 5,
+        "min": 4,
+        "max": 6,
+        "medianBootstrap95": [
+          4,
+          6
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 2480516405,
+        "min": 2477545759,
+        "max": 2486571687,
+        "medianBootstrap95": [
+          2479208627.5,
+          2481444171
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 1791424,
+        "min": 1791424,
+        "max": 1791424,
+        "medianBootstrap95": [
+          1791424,
+          1791424
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 43820,
+        "min": 43820,
+        "max": 43820,
+        "medianBootstrap95": [
+          43820,
+          43820
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 53220,
+        "min": 53220,
+        "max": 53220,
+        "medianBootstrap95": [
+          53220,
+          53220
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 8,
+        "min": 8,
+        "max": 8,
+        "medianBootstrap95": [
+          8,
+          8
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 757.0999999642372,
+          "min": 716.3999998569489,
+          "max": 821.9000002145767,
+          "medianBootstrap95": [
+            732.6000001430511,
+            786.2999999523163
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.39999979734420776,
+          "min": 0.20000004768371582,
+          "max": 0.5,
+          "medianBootstrap95": [
+            0.2500000596046448,
+            0.4500000476837158
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.49999988079071045,
+          "min": 0.30000007152557373,
+          "max": 0.5999999046325684,
+          "medianBootstrap95": [
+            0.30000007152557373,
+            0.5000001192092896
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 7.750000059604645,
+          "min": 7.5000001192092896,
+          "max": 9.800000190734863,
+          "medianBootstrap95": [
+            7.549999833106995,
+            8.449999928474426
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 23.700000286102295,
+          "min": 20.199999928474426,
+          "max": 25.899999976158142,
+          "medianBootstrap95": [
+            21.399999976158142,
+            24.750000059604645
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 248.44999986886978,
+          "min": 234,
+          "max": 261.3000000715256,
+          "medianBootstrap95": [
+            240.60000014305115,
+            254.19999998807907
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 8999.25,
+          "min": 8875.300000071526,
+          "max": 9469.600000023842,
+          "medianBootstrap95": [
+            8964.100000023842,
+            9120.75
+          ]
+        }
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "243d687768be849b3009e47640af69a784972d0e336802b6c5678d2e5a1205f4",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 199.69999998807907,
+        "min": 193.40000009536743,
+        "max": 206.39999997615814,
+        "medianBootstrap95": [
+          196.39999997615814,
+          203.70000004768372
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 138,
+        "min": 131.10000002384186,
+        "max": 144,
+        "medianBootstrap95": [
+          132.30000007152557,
+          139
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 18.499999940395355,
+        "min": 16.5,
+        "max": 21.100000023841858,
+        "medianBootstrap95": [
+          17.899999976158142,
+          20.100000023841858
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 9.74,
+        "min": 9.3184,
+        "max": 11.9196,
+        "medianBootstrap95": [
+          9.54415,
+          9.9397
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 40632520,
+        "min": 39864749,
+        "max": 40925625,
+        "medianBootstrap95": [
+          40222599,
+          40808243
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 286,
+        "min": 286,
+        "max": 286,
+        "medianBootstrap95": [
+          286,
+          286
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 284.4000000357628,
+          "min": 261.0000001192093,
+          "max": 297.7000000476837,
+          "medianBootstrap95": [
+            266,
+            289.60000002384186
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.2999999523162842,
+          "min": 0.10000002384185791,
+          "max": 0.5,
+          "medianBootstrap95": [
+            0.25,
+            0.3999999761581421
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0.10000002384185791,
+          "max": 0.5,
+          "medianBootstrap95": [
+            0.1999998688697815,
+            0.30000001192092896
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.950000047683716,
+          "min": 5.700000047683716,
+          "max": 6.299999952316284,
+          "medianBootstrap95": [
+            5.799999952316284,
+            6.199999928474426
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 1.9999999403953552,
+          "min": 1.6999999284744263,
+          "max": 2.2000001668930054,
+          "medianBootstrap95": [
+            1.899999976158142,
+            2.0500001311302185
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 19.049999833106995,
+          "min": 17.600000023841858,
+          "max": 19.899999976158142,
+          "medianBootstrap95": [
+            18.800000071525574,
+            19.699999928474426
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 140.2500001192093,
+          "min": 132.20000004768372,
+          "max": 143.799999833107,
+          "medianBootstrap95": [
+            137.19999998807907,
+            143.20000004768372
+          ]
+        }
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "243d687768be849b3009e47640af69a784972d0e336802b6c5678d2e5a1205f4",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 193,
+        "min": 184.70000004768372,
+        "max": 219.70000004768372,
+        "medianBootstrap95": [
+          188.10000002384186,
+          204
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 67.54999995231628,
+        "min": 63.299999952316284,
+        "max": 69.39999997615814,
+        "medianBootstrap95": [
+          66.39999997615814,
+          68.60000002384186
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 22.350000023841858,
+        "min": 21.200000047683716,
+        "max": 34.200000047683716,
+        "medianBootstrap95": [
+          21.80000001192093,
+          23.199999928474426
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 10.195699999999999,
+        "min": 9.3719,
+        "max": 22.8563,
+        "medianBootstrap95": [
+          9.555299999999999,
+          14.6889
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 33095804,
+        "min": 32669631,
+        "max": 33306559,
+        "medianBootstrap95": [
+          32962155,
+          33179247
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 161184,
+        "min": 161184,
+        "max": 161184,
+        "medianBootstrap95": [
+          161184,
+          161184
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 293,
+        "min": 293,
+        "max": 293,
+        "medianBootstrap95": [
+          293,
+          293
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 9777,
+        "min": 9777,
+        "max": 9777,
+        "medianBootstrap95": [
+          9777,
+          9777
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 4,
+        "min": 4,
+        "max": 4,
+        "medianBootstrap95": [
+          4,
+          4
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 288.6000000834465,
+          "min": 269.7000000476837,
+          "max": 310.8000000715256,
+          "medianBootstrap95": [
+            277.25000005960464,
+            300.10000002384186
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.34999996423721313,
+          "min": 0.10000002384185791,
+          "max": 0.6000000238418579,
+          "medianBootstrap95": [
+            0.25,
+            0.40000009536743164
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.20000004768371582,
+          "min": 0.10000002384185791,
+          "max": 0.3999999761581421,
+          "medianBootstrap95": [
+            0.10000002384185791,
+            0.24999994039535522
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 6.749999940395355,
+          "min": 6.200000047683716,
+          "max": 12.699999928474426,
+          "medianBootstrap95": [
+            6.5,
+            7.800000011920929
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 2.3500000834465027,
+          "min": 1.9000000953674316,
+          "max": 3.100000023841858,
+          "medianBootstrap95": [
+            2.1999999284744263,
+            2.600000023841858
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 22,
+          "min": 21,
+          "max": 24.5,
+          "medianBootstrap95": [
+            21.29999989271164,
+            23.699999928474426
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 147.6500000357628,
+          "min": 144.4999998807907,
+          "max": 157,
+          "medianBootstrap95": [
+            145.7000002861023,
+            152.9999998807907
+          ]
+        }
+      }
+    },
+    {
+      "size": 50,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "81e95f5b66b755b62a2c555fc37fe624ca2d813ebf76424a748c283decaa8efa",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 94.30000001192093,
+        "min": 89.10000002384186,
+        "max": 101.39999997615814,
+        "medianBootstrap95": [
+          91.5,
+          96.34999996423721
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 12.850000083446503,
+        "min": 7,
+        "max": 14.700000047683716,
+        "medianBootstrap95": [
+          12.400000095367432,
+          13.199999928474426
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 15.600000023841858,
+        "min": 13.600000023841858,
+        "max": 17.100000023841858,
+        "medianBootstrap95": [
+          15,
+          16.5
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 3.2047999999999996,
+        "min": 2.4776,
+        "max": 17.0007,
+        "medianBootstrap95": [
+          2.92515,
+          9.89165
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 15840367,
+        "min": 15776757,
+        "max": 15923541,
+        "medianBootstrap95": [
+          15785261,
+          15888913
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 55200,
+        "min": 55200,
+        "max": 55200,
+        "medianBootstrap95": [
+          55200,
+          55200
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "medianBootstrap95": [
+          100,
+          100
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 21445,
+        "min": 21445,
+        "max": 21445,
+        "medianBootstrap95": [
+          21445,
+          21445
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "medianBootstrap95": [
+          50,
+          50
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 280.5500001311302,
+          "min": 262.4999997615814,
+          "max": 310.5000002384186,
+          "medianBootstrap95": [
+            273.1999997496605,
+            287.15000039339066
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.8000001311302185,
+          "min": 0.6999999284744263,
+          "max": 1.4000000953674316,
+          "medianBootstrap95": [
+            0.7500001192092896,
+            1.2000000476837158
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.49999988079071045,
+          "min": 0.20000004768371582,
+          "max": 0.6000000238418579,
+          "medianBootstrap95": [
+            0.3999999761581421,
+            0.550000011920929
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.450000166893005,
+          "min": 4.800000190734863,
+          "max": 6.200000047683716,
+          "medianBootstrap95": [
+            5.149999797344208,
+            5.899999976158142
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 2.200000047683716,
+          "min": 1.6999998092651367,
+          "max": 2.599999785423279,
+          "medianBootstrap95": [
+            1.8500000834465027,
+            2.3999996185302734
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 28.40000009536743,
+          "min": 26.00000011920929,
+          "max": 34.199999928474426,
+          "medianBootstrap95": [
+            27.049999952316284,
+            29.54999989271164
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 14.600000023841858,
+          "min": 14.300000071525574,
+          "max": 16.799999952316284,
+          "medianBootstrap95": [
+            14.550000011920929,
+            14.949999988079071
+          ]
+        }
+      }
+    },
+    {
+      "size": 50,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "81e95f5b66b755b62a2c555fc37fe624ca2d813ebf76424a748c283decaa8efa",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 68,
+        "min": 65.10000002384186,
+        "max": 73,
+        "medianBootstrap95": [
+          65.94999998807907,
+          70.10000002384186
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 47.5,
+        "min": 40.800000071525574,
+        "max": 60,
+        "medianBootstrap95": [
+          44.40000003576279,
+          53.60000002384186
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 16.05000001192093,
+        "min": 14.100000023841858,
+        "max": 17.800000071525574,
+        "medianBootstrap95": [
+          14.350000023841858,
+          17.299999952316284
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 3.67335,
+        "min": 2.908,
+        "max": 5.3622,
+        "medianBootstrap95": [
+          3.2636,
+          4.41785
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 15319093,
+        "min": 13335358,
+        "max": 15391009,
+        "medianBootstrap95": [
+          15220269,
+          15359717
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 55200,
+        "min": 55200,
+        "max": 55200,
+        "medianBootstrap95": [
+          55200,
+          55200
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 75,
+        "min": 75,
+        "max": 75,
+        "medianBootstrap95": [
+          75,
+          75
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 21445,
+        "min": 21445,
+        "max": 21445,
+        "medianBootstrap95": [
+          21445,
+          21445
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "medianBootstrap95": [
+          50,
+          50
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 296.54999977350235,
+          "min": 272.80000019073486,
+          "max": 345.20000076293945,
+          "medianBootstrap95": [
+            281,
+            340.7000005245209
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.8999999165534973,
+          "min": 0.5999999046325684,
+          "max": 1.4000003337860107,
+          "medianBootstrap95": [
+            0.699999988079071,
+            1.0999995470046997
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.6000000834465027,
+          "min": 0.2999999523162842,
+          "max": 0.8000001907348633,
+          "medianBootstrap95": [
+            0.5,
+            0.7000001668930054
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.600000202655792,
+          "min": 5.0000001192092896,
+          "max": 6.099999904632568,
+          "medianBootstrap95": [
+            5.4999998807907104,
+            5.899999678134918
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 2.2500001788139343,
+          "min": 1.600000023841858,
+          "max": 2.7000004053115845,
+          "medianBootstrap95": [
+            2.0500000715255737,
+            2.5000001192092896
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 28.800000250339508,
+          "min": 26.899999260902405,
+          "max": 33.799999594688416,
+          "medianBootstrap95": [
+            27.799999475479126,
+            29.50000011920929
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 16.04999989271164,
+          "min": 15.100000023841858,
+          "max": 17.100000023841858,
+          "medianBootstrap95": [
+            15.400000095367432,
+            16.600000023841858
+          ]
+        }
+      }
+    },
+    {
+      "size": 50,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "81e95f5b66b755b62a2c555fc37fe624ca2d813ebf76424a748c283decaa8efa",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 68.90000003576279,
+        "min": 64.59999990463257,
+        "max": 73.30000007152557,
+        "medianBootstrap95": [
+          65.60000002384186,
+          71.79999995231628
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 26.299999952316284,
+        "min": 19.09999990463257,
+        "max": 28.100000023841858,
+        "medianBootstrap95": [
+          21.700000047683716,
+          27
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 15.500000059604645,
+        "min": 11.600000023841858,
+        "max": 17.90000009536743,
+        "medianBootstrap95": [
+          14.25,
+          17
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 3.2268499999999998,
+        "min": 2.8718,
+        "max": 19.5603,
+        "medianBootstrap95": [
+          2.96265,
+          3.6686
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 13634411.5,
+        "min": 13562333,
+        "max": 14042250,
+        "medianBootstrap95": [
+          13603585,
+          13807348
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 55200,
+        "min": 55200,
+        "max": 55200,
+        "medianBootstrap95": [
+          55200,
+          55200
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 75,
+        "min": 75,
+        "max": 75,
+        "medianBootstrap95": [
+          75,
+          75
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 21445,
+        "min": 21445,
+        "max": 21445,
+        "medianBootstrap95": [
+          21445,
+          21445
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 50,
+        "min": 50,
+        "max": 50,
+        "medianBootstrap95": [
+          50,
+          50
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 278.05000001192093,
+          "min": 268.3999992609024,
+          "max": 367.89999997615814,
+          "medianBootstrap95": [
+            270.900000333786,
+            291.2999997138977
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 0.7499999403953552,
+          "min": 0.6000000238418579,
+          "max": 0.8999999761581421,
+          "medianBootstrap95": [
+            0.6500000357627869,
+            0.8499999642372131
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.5000001192092896,
+          "min": 0.19999992847442627,
+          "max": 0.8000000715255737,
+          "medianBootstrap95": [
+            0.25,
+            0.6499998569488525
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 5.599999904632568,
+          "min": 4.799999952316284,
+          "max": 6.799999833106995,
+          "medianBootstrap95": [
+            5.350000202655792,
+            6.099999666213989
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 2.2499998211860657,
+          "min": 1.5000001192092896,
+          "max": 3.200000286102295,
+          "medianBootstrap95": [
+            1.7999999523162842,
+            2.4999998211860657
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 28.25,
+          "min": 25.99999988079071,
+          "max": 29.59999978542328,
+          "medianBootstrap95": [
+            27.199999928474426,
+            28.899999737739563
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 17.44999998807907,
+          "min": 15.300000071525574,
+          "max": 20,
+          "medianBootstrap95": [
+            16.050000071525574,
+            18.600000023841858
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "66dba5154f5a52b04b2884b6e8fb1fe2368324b86267d1649e0240f14373457f",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 483.94999998807907,
+        "min": 466.8000000715256,
+        "max": 508.89999997615814,
+        "medianBootstrap95": [
+          473.80000001192093,
+          496
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 14.199999988079071,
+        "min": 13.899999976158142,
+        "max": 15.200000047683716,
+        "medianBootstrap95": [
+          14,
+          14.75
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 8.899999976158142,
+        "min": 8.399999976158142,
+        "max": 9.199999928474426,
+        "medianBootstrap95": [
+          8.699999928474426,
+          9.050000011920929
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 3.33005,
+        "min": 2.7244,
+        "max": 4.2862,
+        "medianBootstrap95": [
+          2.9722999999999997,
+          3.4923
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 1,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 45432695,
+        "min": 45188045,
+        "max": 46553085,
+        "medianBootstrap95": [
+          45356055,
+          45793109
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 552000,
+        "min": 552000,
+        "max": 552000,
+        "medianBootstrap95": [
+          552000,
+          552000
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 1000,
+        "min": 1000,
+        "max": 1000,
+        "medianBootstrap95": [
+          1000,
+          1000
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 214203,
+        "min": 214203,
+        "max": 214203,
+        "medianBootstrap95": [
+          214203,
+          214203
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 500,
+        "min": 500,
+        "max": 500,
+        "medianBootstrap95": [
+          500,
+          500
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 1857.6000008583069,
+          "min": 1778.4000016450882,
+          "max": 1956.1000009775162,
+          "medianBootstrap95": [
+            1789.9000000953674,
+            1921.7999987602234
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 7.09999942779541,
+          "min": 5.7999995946884155,
+          "max": 7.9999998807907104,
+          "medianBootstrap95": [
+            6.449999511241913,
+            7.499999403953552
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 3.75,
+          "min": 3.200000047683716,
+          "max": 4.7999995946884155,
+          "medianBootstrap95": [
+            3.400000512599945,
+            4.299999952316284
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 18.199999630451202,
+          "min": 15.599999189376831,
+          "max": 19.199999809265137,
+          "medianBootstrap95": [
+            17.0999995470047,
+            18.799999952316284
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 12.750000417232513,
+          "min": 10.0999995470047,
+          "max": 13.100000381469727,
+          "medianBootstrap95": [
+            10.699999570846558,
+            12.999999523162842
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 159.1999997496605,
+          "min": 153.20000112056732,
+          "max": 166.70000278949738,
+          "medianBootstrap95": [
+            155.09999907016754,
+            164.50000023841858
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 99.10000002384186,
+          "min": 94.5,
+          "max": 105.5,
+          "medianBootstrap95": [
+            97,
+            102.30000001192093
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "66dba5154f5a52b04b2884b6e8fb1fe2368324b86267d1649e0240f14373457f",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 65.44999998807907,
+        "min": 64.70000004768372,
+        "max": 72.80000007152557,
+        "medianBootstrap95": [
+          64.84999996423721,
+          68.64999997615814
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 46.94999998807907,
+        "min": 42,
+        "max": 55.699999928474426,
+        "medianBootstrap95": [
+          43.60000002384186,
+          48.44999998807907
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 13,
+        "min": 11.600000023841858,
+        "max": 14.899999976158142,
+        "medianBootstrap95": [
+          12,
+          14.25
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 3.52875,
+        "min": 3.0985,
+        "max": 18.6117,
+        "medianBootstrap95": [
+          3.2873,
+          10.414050000000001
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 21423635,
+        "min": 21331271,
+        "max": 21732343,
+        "medianBootstrap95": [
+          21355759,
+          21502307
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 110400,
+        "min": 110400,
+        "max": 110400,
+        "medianBootstrap95": [
+          110400,
+          110400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 125,
+        "min": 125,
+        "max": 125,
+        "medianBootstrap95": [
+          125,
+          125
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 42860,
+        "min": 42860,
+        "max": 42860,
+        "medianBootstrap95": [
+          42860,
+          42860
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "medianBootstrap95": [
+          100,
+          100
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 490.70000010728836,
+          "min": 478.69999945163727,
+          "max": 546.9000000953674,
+          "medianBootstrap95": [
+            483.5499999523163,
+            529.8500000238419
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 1.6999998092651367,
+          "min": 1.1999996900558472,
+          "max": 2.800000309944153,
+          "medianBootstrap95": [
+            1.4999998807907104,
+            2.0499998331069946
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.9499998092651367,
+          "min": 0.5,
+          "max": 1.7000001668930054,
+          "medianBootstrap95": [
+            0.800000011920929,
+            1.249999761581421
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.199999988079071,
+          "min": 7.399999976158142,
+          "max": 9.100000381469727,
+          "medianBootstrap95": [
+            7.849999785423279,
+            8.700000166893005
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 3.4999998807907104,
+          "min": 2.5999999046325684,
+          "max": 4.299999713897705,
+          "medianBootstrap95": [
+            3.1500000953674316,
+            3.900000214576721
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 46.749999821186066,
+          "min": 44.20000076293945,
+          "max": 53.89999997615814,
+          "medianBootstrap95": [
+            45.35000056028366,
+            48.05000001192093
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 28.649999916553497,
+          "min": 26.90000009536743,
+          "max": 32.59999990463257,
+          "medianBootstrap95": [
+            28.149999916553497,
+            29.34999990463257
+          ]
+        }
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "66dba5154f5a52b04b2884b6e8fb1fe2368324b86267d1649e0240f14373457f",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 69.94999998807907,
+        "min": 64.20000004768372,
+        "max": 75.70000004768372,
+        "medianBootstrap95": [
+          68.44999998807907,
+          72.19999992847443
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 26.94999998807907,
+        "min": 20.899999976158142,
+        "max": 28.5,
+        "medianBootstrap95": [
+          24.799999952316284,
+          27.749999940395355
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 13.599999964237213,
+        "min": 9.899999976158142,
+        "max": 15.300000071525574,
+        "medianBootstrap95": [
+          10.900000095367432,
+          14.299999952316284
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 4.4293499999999995,
+        "min": 3.4178,
+        "max": 17.8555,
+        "medianBootstrap95": [
+          3.7150499999999997,
+          11.0573
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 22525517,
+        "min": 18967707,
+        "max": 22583555,
+        "medianBootstrap95": [
+          22451889,
+          22573263
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 110400,
+        "min": 110400,
+        "max": 110400,
+        "medianBootstrap95": [
+          110400,
+          110400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 125,
+        "min": 125,
+        "max": 125,
+        "medianBootstrap95": [
+          125,
+          125
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 42860,
+        "min": 42860,
+        "max": 42860,
+        "medianBootstrap95": [
+          42860,
+          42860
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "medianBootstrap95": [
+          100,
+          100
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 528.1999992728233,
+          "min": 451.899999499321,
+          "max": 711.0999997854233,
+          "medianBootstrap95": [
+            475.1500000357628,
+            603.8000001311302
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 1.850000023841858,
+          "min": 1.2999999523162842,
+          "max": 2.400000214576721,
+          "medianBootstrap95": [
+            1.6000001430511475,
+            2.2499999403953552
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.9000000357627869,
+          "min": 0.5,
+          "max": 1.2999999523162842,
+          "medianBootstrap95": [
+            0.6000001430511475,
+            1.100000023841858
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.499999523162842,
+          "min": 6.799999833106995,
+          "max": 10.800000309944153,
+          "medianBootstrap95": [
+            7.600000500679016,
+            9.599999845027924
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 3.7999998331069946,
+          "min": 2.9000000953674316,
+          "max": 4.700000166893005,
+          "medianBootstrap95": [
+            3.099999785423279,
+            4.199999928474426
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 47.700000047683716,
+          "min": 44.99999952316284,
+          "max": 56.80000042915344,
+          "medianBootstrap95": [
+            45.60000038146973,
+            49.799999833106995
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 32.34999996423721,
+          "min": 29.899999856948853,
+          "max": 34.89999985694885,
+          "medianBootstrap95": [
+            30.900000035762787,
+            33.69999998807907
+          ]
+        }
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "eager",
+      "trials": 10,
+      "manifestSha256": "f1c0fc5c9262928d471233a5e8f99c2730ff458c9f4874607c1725d789c70a08",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 4740.050000011921,
+        "min": 4604.600000023842,
+        "max": 5115.899999976158,
+        "medianBootstrap95": [
+          4642.299999952316,
+          4876.600000023842
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 17.100000023841858,
+        "min": 15.600000023841858,
+        "max": 39.700000047683716,
+        "medianBootstrap95": [
+          16.300000071525574,
+          17.800000071525574
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 9.25,
+        "min": 9.100000023841858,
+        "max": 9.5,
+        "medianBootstrap95": [
+          9.100000023841858,
+          9.350000083446503
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 2.5355,
+        "min": 2.2613,
+        "max": 2.6564,
+        "medianBootstrap95": [
+          2.4065,
+          2.5924
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 1,
+        "min": 1,
+        "max": 2,
+        "medianBootstrap95": [
+          1,
+          1
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 251606162,
+        "min": 243618661,
+        "max": 256135329,
+        "medianBootstrap95": [
+          248939085,
+          253602525
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 5520000,
+        "min": 5520000,
+        "max": 5520000,
+        "medianBootstrap95": [
+          5520000,
+          5520000
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 10000,
+        "min": 10000,
+        "max": 10000,
+        "medianBootstrap95": [
+          10000,
+          10000
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 2141585,
+        "min": 2141585,
+        "max": 2141585,
+        "medianBootstrap95": [
+          2141585,
+          2141585
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 5000,
+        "min": 5000,
+        "max": 5000,
+        "medianBootstrap95": [
+          5000,
+          5000
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 20011.749997377396,
+          "min": 19373.60001027584,
+          "max": 21460.999997377396,
+          "medianBootstrap95": [
+            19595.649991214275,
+            20773.199998915195
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 62.69999945163727,
+          "min": 57.99999940395355,
+          "max": 74.09999978542328,
+          "medianBootstrap95": [
+            59.40000021457672,
+            71.49999958276749
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 41.800000727176666,
+          "min": 38.299999594688416,
+          "max": 44.79999792575836,
+          "medianBootstrap95": [
+            40.60000002384186,
+            43.99999928474426
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 113.10000044107437,
+          "min": 106.8999992609024,
+          "max": 129.90000295639038,
+          "medianBootstrap95": [
+            111.30000150203705,
+            119.45000088214874
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 80.39999896287918,
+          "min": 72.69999957084656,
+          "max": 84.40000033378601,
+          "medianBootstrap95": [
+            74.49999982118607,
+            82.94999939203262
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 1572.7000059485435,
+          "min": 1528.3000012636185,
+          "max": 1688.000005364418,
+          "medianBootstrap95": [
+            1547.8499917387962,
+            1644.2000025510788
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 897.8999999761581,
+          "min": 888.2999999523163,
+          "max": 1022.5999999046326,
+          "medianBootstrap95": [
+            889.6000000238419,
+            953.8999999761581
+          ]
+        }
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "lazy",
+      "trials": 10,
+      "manifestSha256": "f1c0fc5c9262928d471233a5e8f99c2730ff458c9f4874607c1725d789c70a08",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 99.89999997615814,
+        "min": 82,
+        "max": 107.80000007152557,
+        "medianBootstrap95": [
+          93.54999995231628,
+          104.60000002384186
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 48.25,
+        "min": 41.700000047683716,
+        "max": 63.299999952316284,
+        "medianBootstrap95": [
+          46.19999998807907,
+          62.39999997615814
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 14.399999976158142,
+        "min": 11.5,
+        "max": 16.700000047683716,
+        "medianBootstrap95": [
+          13.050000011920929,
+          15.949999988079071
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 3.73215,
+        "min": 3.3055,
+        "max": 18.0519,
+        "medianBootstrap95": [
+          3.5129,
+          9.55735
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 26718175,
+        "min": 24498419,
+        "max": 28992249,
+        "medianBootstrap95": [
+          24552393,
+          28857379
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 110400,
+        "min": 110400,
+        "max": 110400,
+        "medianBootstrap95": [
+          110400,
+          110400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 125,
+        "min": 125,
+        "max": 125,
+        "medianBootstrap95": [
+          125,
+          125
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 42860,
+        "min": 42860,
+        "max": 42860,
+        "medianBootstrap95": [
+          42860,
+          42860
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "medianBootstrap95": [
+          100,
+          100
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 3,
+        "min": 3,
+        "max": 3,
+        "medianBootstrap95": [
+          3,
+          3
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 671.9999995827675,
+          "min": 585.9000000953674,
+          "max": 784.6000002622604,
+          "medianBootstrap95": [
+            644.4999996423721,
+            723.6000007390976
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 1.500000238418579,
+          "min": 1,
+          "max": 3.3000000715255737,
+          "medianBootstrap95": [
+            1.3000000715255737,
+            1.9999998211860657
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 0.9999998807907104,
+          "min": 0.8000001907348633,
+          "max": 1.4999998807907104,
+          "medianBootstrap95": [
+            0.9000000953674316,
+            1.199999988079071
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.800000131130219,
+          "min": 7.699999451637268,
+          "max": 11.500000476837158,
+          "medianBootstrap95": [
+            8,
+            9.249999642372131
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 3.2499998211860657,
+          "min": 2.5,
+          "max": 4.59999942779541,
+          "medianBootstrap95": [
+            2.899999976158142,
+            3.800000548362732
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 50.150000393390656,
+          "min": 45.40000009536743,
+          "max": 53.29999876022339,
+          "medianBootstrap95": [
+            47.200000405311584,
+            52.24999964237213
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 29.79999989271164,
+          "min": 27.50000011920929,
+          "max": 33.00000023841858,
+          "medianBootstrap95": [
+            28.300000071525574,
+            31.700000047683716
+          ]
+        }
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "mode": "predictive",
+      "trials": 10,
+      "manifestSha256": "f1c0fc5c9262928d471233a5e8f99c2730ff458c9f4874607c1725d789c70a08",
+      "initialReadyMs": {
+        "n": 10,
+        "median": 96.89999997615814,
+        "min": 85.79999995231628,
+        "max": 102.79999995231628,
+        "medianBootstrap95": [
+          88.09999990463257,
+          99.10000002384186
+        ]
+      },
+      "transitionP95Ms": {
+        "n": 10,
+        "median": 25.699999928474426,
+        "min": 21.800000071525574,
+        "max": 28.299999952316284,
+        "medianBootstrap95": [
+          22.699999928474426,
+          26.700000047683716
+        ]
+      },
+      "frameP95Ms": {
+        "n": 10,
+        "median": 13.599999964237213,
+        "min": 11.300000071525574,
+        "max": 16.899999976158142,
+        "medianBootstrap95": [
+          12.349999964237213,
+          14.849999904632568
+        ]
+      },
+      "driverFrameP95Ms": {
+        "n": 10,
+        "median": 3.7016,
+        "min": 3.3633,
+        "max": 17.2958,
+        "medianBootstrap95": [
+          3.4736,
+          3.8963
+        ]
+      },
+      "longTasks": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "observedHeapBytes": {
+        "n": 10,
+        "median": 29825171,
+        "min": 26208907,
+        "max": 29998411,
+        "medianBootstrap95": [
+          27389017,
+          29915555
+        ]
+      },
+      "estimatedGeometryBytes": {
+        "n": 10,
+        "median": 110400,
+        "min": 110400,
+        "max": 110400,
+        "medianBootstrap95": [
+          110400,
+          110400
+        ]
+      },
+      "peakMeshes": {
+        "n": 10,
+        "median": 125,
+        "min": 125,
+        "max": 125,
+        "medianBootstrap95": [
+          125,
+          125
+        ]
+      },
+      "bodyBytesReceived": {
+        "n": 10,
+        "median": 42860,
+        "min": 42860,
+        "max": 42860,
+        "medianBootstrap95": [
+          42860,
+          42860
+        ]
+      },
+      "requests": {
+        "n": 10,
+        "median": 100,
+        "min": 100,
+        "max": 100,
+        "medianBootstrap95": [
+          100,
+          100
+        ]
+      },
+      "coldTransitionMisses": {
+        "n": 10,
+        "median": 0,
+        "min": 0,
+        "max": 0,
+        "medianBootstrap95": [
+          0,
+          0
+        ]
+      },
+      "stageSumMedians": {
+        "fetchMs": {
+          "n": 10,
+          "median": 717.9499992728233,
+          "min": 568.700000166893,
+          "max": 793.4000000953674,
+          "medianBootstrap95": [
+            648.7499997615814,
+            745.8000001907349
+          ]
+        },
+        "hashMs": {
+          "n": 10,
+          "median": 1.950000286102295,
+          "min": 1.3999994993209839,
+          "max": 2.1999999284744263,
+          "medianBootstrap95": [
+            1.5,
+            2.100000023841858
+          ]
+        },
+        "parseMs": {
+          "n": 10,
+          "median": 1.199999988079071,
+          "min": 0.8999999761581421,
+          "max": 2.6999998092651367,
+          "medianBootstrap95": [
+            0.9000002145767212,
+            1.9999998807907104
+          ]
+        },
+        "validateMs": {
+          "n": 10,
+          "median": 8.349999964237213,
+          "min": 7.7000004053115845,
+          "max": 9.500000596046448,
+          "medianBootstrap95": [
+            8.000000238418579,
+            8.700000047683716
+          ]
+        },
+        "compileMs": {
+          "n": 10,
+          "median": 3.7999998331069946,
+          "min": 2.000000238418579,
+          "max": 5.499999761581421,
+          "medianBootstrap95": [
+            3.3000001907348633,
+            4.8999998569488525
+          ]
+        },
+        "templateCpuSubmissionMs": {
+          "n": 10,
+          "median": 52.450000166893005,
+          "min": 43.5,
+          "max": 67.8999992609024,
+          "medianBootstrap95": [
+            47.94999969005585,
+            56.100000619888306
+          ]
+        },
+        "instantiateMs": {
+          "n": 10,
+          "median": 32.5,
+          "min": 30.09999990463257,
+          "max": 37.50000011920929,
+          "medianBootstrap95": [
+            31.09999990463257,
+            33.44999998807907
+          ]
+        }
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "size": 50,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "transitionReductionFraction": 0.510226442921889,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 136.89999997615814,
+        "min": 124.09999990463257,
+        "max": 142.60000002384186,
+        "medianBootstrap95": [
+          131.70000004768372,
+          138.09999990463257
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 67.04999995231628,
+        "min": 61.10000002384186,
+        "max": 72.59999990463257,
+        "medianBootstrap95": [
+          62.700000047683716,
+          69.30000001192093
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "oscillate",
+      "latency": 60,
+      "warm": false,
+      "transitionReductionFraction": 0.4010263927693347,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 136.4000000357628,
+        "min": 128.70000004768372,
+        "max": 141.19999992847443,
+        "medianBootstrap95": [
+          131.80000007152557,
+          139.29999995231628
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 81.70000004768372,
+        "min": 78,
+        "max": 87.70000004768372,
+        "medianBootstrap95": [
+          80.5,
+          84.75
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "sprint",
+      "latency": 60,
+      "warm": false,
+      "transitionReductionFraction": 0.5580254040577963,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 173.19999998807907,
+        "min": 169.40000009536743,
+        "max": 180.60000002384186,
+        "medianBootstrap95": [
+          171.20000004768372,
+          176
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 76.55000001192093,
+        "min": 73.39999997615814,
+        "max": 77.70000004768372,
+        "medianBootstrap95": [
+          75.25,
+          77.25
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "teleport",
+      "latency": 60,
+      "warm": false,
+      "transitionReductionFraction": -0.00175932441912785,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 142.10000002384186,
+        "min": 137.10000002384186,
+        "max": 151.39999997615814,
+        "medianBootstrap95": [
+          138.89999997615814,
+          148.09999990463257
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 142.35000002384186,
+        "min": 133.39999997615814,
+        "max": 152.5,
+        "medianBootstrap95": [
+          136.75,
+          145.29999995231628
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "transitionReductionFraction": 0.1849747485675145,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 79.20000004768372,
+        "min": 75.69999992847443,
+        "max": 83.10000002384186,
+        "medianBootstrap95": [
+          76.5,
+          82.75
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 64.54999995231628,
+        "min": 61.799999952316284,
+        "max": 67.39999997615814,
+        "medianBootstrap95": [
+          62.700000047683716,
+          65.65000003576279
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "transitionReductionFraction": 0.5469149327658454,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 136.94999998807907,
+        "min": 131.30000007152557,
+        "max": 145.5,
+        "medianBootstrap95": [
+          132.6500000357628,
+          138.44999998807907
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 62.049999952316284,
+        "min": 61.39999997615814,
+        "max": 75.19999992847443,
+        "medianBootstrap95": [
+          61.60000002384186,
+          65.75
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": true,
+      "transitionReductionFraction": -0.006944444259201932,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 64.80000001192093,
+        "min": 56.799999952316284,
+        "max": 69.30000007152557,
+        "medianBootstrap95": [
+          60.25,
+          67.59999990463257
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 65.25,
+        "min": 60.89999997615814,
+        "max": 68.70000004768372,
+        "medianBootstrap95": [
+          61.10000002384186,
+          67.80000007152557
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 180,
+      "warm": false,
+      "transitionReductionFraction": 0.6044020255542801,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 256.6999999284744,
+        "min": 249.10000002384186,
+        "max": 266,
+        "medianBootstrap95": [
+          251.10000002384186,
+          263.60000002384186
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 101.55000001192093,
+        "min": 90.59999990463257,
+        "max": 105.89999997615814,
+        "medianBootstrap95": [
+          95.3999999165535,
+          105.30000007152557
+        ]
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "transitionReductionFraction": 0.5105072467223457,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 138,
+        "min": 131.10000002384186,
+        "max": 144,
+        "medianBootstrap95": [
+          132.30000007152557,
+          139
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 67.54999995231628,
+        "min": 63.299999952316284,
+        "max": 69.39999997615814,
+        "medianBootstrap95": [
+          66.39999997615814,
+          68.60000002384186
+        ]
+      }
+    },
+    {
+      "size": 50,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "transitionReductionFraction": 0.4463157904775519,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 47.5,
+        "min": 40.800000071525574,
+        "max": 60,
+        "medianBootstrap95": [
+          44.40000003576279,
+          53.60000002384186
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 26.299999952316284,
+        "min": 19.09999990463257,
+        "max": 28.100000023841858,
+        "medianBootstrap95": [
+          21.700000047683716,
+          27
+        ]
+      }
+    },
+    {
+      "size": 500,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "transitionReductionFraction": 0.42598509062999224,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 46.94999998807907,
+        "min": 42,
+        "max": 55.699999928474426,
+        "medianBootstrap95": [
+          43.60000002384186,
+          48.44999998807907
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 26.94999998807907,
+        "min": 20.899999976158142,
+        "max": 28.5,
+        "medianBootstrap95": [
+          24.799999952316284,
+          27.749999940395355
+        ]
+      }
+    },
+    {
+      "size": 5000,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "transitionReductionFraction": 0.46735751443576323,
+      "lazyTransitionP95": {
+        "n": 10,
+        "median": 48.25,
+        "min": 41.700000047683716,
+        "max": 63.299999952316284,
+        "medianBootstrap95": [
+          46.19999998807907,
+          62.39999997615814
+        ]
+      },
+      "predictiveTransitionP95": {
+        "n": 10,
+        "median": 25.699999928474426,
+        "min": 21.800000071525574,
+        "max": 28.299999952316284,
+        "medianBootstrap95": [
+          22.699999928474426,
+          26.700000047683716
+        ]
+      }
+    }
+  ],
+  "renderParity": [
+    {
+      "size": 50,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "sha256": "9145d322445f7dc8f10947525c8655d5ff57f465d08f3afabd7be0427b46e43a",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "oscillate",
+      "latency": 60,
+      "warm": false,
+      "sha256": "9145d322445f7dc8f10947525c8655d5ff57f465d08f3afabd7be0427b46e43a",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "sprint",
+      "latency": 60,
+      "warm": false,
+      "sha256": "879388ce9d894f6fe6bb56998696d976f9402bf1e3c3ea47a1c078e0fe48f3b9",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "teleport",
+      "latency": 60,
+      "warm": false,
+      "sha256": "6eb3ea023a87571449df50eea80283271a80ecc32655605c77c91478bdfe12a6",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "sha256": "8ed28018826b4001f48ea3b98a5253160022b50e694e410fc013902429267fd4",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "sha256": "8ed28018826b4001f48ea3b98a5253160022b50e694e410fc013902429267fd4",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": true,
+      "sha256": "8ed28018826b4001f48ea3b98a5253160022b50e694e410fc013902429267fd4",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 180,
+      "warm": false,
+      "sha256": "8ed28018826b4001f48ea3b98a5253160022b50e694e410fc013902429267fd4",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 5000,
+      "pattern": "shared",
+      "route": "walk",
+      "latency": 60,
+      "warm": false,
+      "sha256": "8ed28018826b4001f48ea3b98a5253160022b50e694e410fc013902429267fd4",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 50,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "sha256": "084a5c2a5a2fe8b0e3dafbb6d3933ada849d210a156886fe6c83be4b2c9d1017",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 500,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "sha256": "6f523f0dd8b8442ddb18420802190040af8ee470acab341fb6ebafd14a70cf81",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    },
+    {
+      "size": 5000,
+      "pattern": "unique",
+      "route": "walk",
+      "latency": 0,
+      "warm": false,
+      "sha256": "6f523f0dd8b8442ddb18420802190040af8ee470acab341fb6ebafd14a70cf81",
+      "policies": [
+        "eager",
+        "lazy",
+        "predictive"
+      ]
+    }
+  ]
+}
