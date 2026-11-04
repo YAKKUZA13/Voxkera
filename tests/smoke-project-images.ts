@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {decodeBytes,encodeBytes,imageFromBytes,rasterDimensions,validateProjectImage} from '../examples/character/src/project-images.js';
+const bytes=fs.readFileSync('docs/media/ai-native/review-knight-passes.png'),image=await imageFromBytes(bytes,'image/png','original.png');assert.deepEqual(await validateProjectImage(image),image);assert.deepEqual(decodeBytes(image.data!),new Uint8Array(bytes));
+for(const data of ['https://example.test','data:image/svg+xml;base64,PHN2Zz4=','AAAA====','AB==','AAA','!!!!'])assert.throws(()=>decodeBytes(data));
+const large=new Uint8Array(2000000);assert.equal(decodeBytes(encodeBytes(large)).length,large.length);
+const altered=structuredClone(image);altered.sha256='0'.repeat(64);await assert.rejects(validateProjectImage(altered));
+const wrong=structuredClone(image);wrong.width++;await assert.rejects(validateProjectImage(wrong));
+const oversized=Buffer.from(bytes);oversized.writeUInt32BE(8192,16);oversized.writeUInt32BE(8192,20);assert.throws(()=>rasterDimensions(oversized,'image/png'));
+assert.throws(()=>rasterDimensions(new TextEncoder().encode('<svg onload="fetch()"/>'),'image/png'));
+await assert.rejects(validateProjectImage({...image,url:'https://example.test'}));
+console.log('PASS project raster boundary: original byte hashes, canonical bounded base64, large inputs without regex recursion, signature/dimension/pixel limits and no URL/SVG fields');

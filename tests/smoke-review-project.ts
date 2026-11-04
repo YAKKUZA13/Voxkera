@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {RecipeStore} from '../examples/character/src/recipe-store.js';
+import {ReviewProject} from '../examples/character/src/review-project.js';
+import {imageFromBytes} from '../examples/character/src/project-images.js';
+const loaded=await RecipeStore.create(fs.readFileSync('tests/fixtures/warden.json','utf8'));assert.ok(loaded.ok);
+const {store}=loaded,project=ReviewProject.create(store.snapshot);assert.equal(project.decisionState,'notReviewed');
+// Original owned PNG already committed by the preceding render step.
+const png=await imageFromBytes(fs.readFileSync('docs/media/ai-native/review-knight-passes.png'),'image/png','owned-render.png',1000000);
+project.setIntake({provenance:'user-owned',observations:'Seen front view',assumptions:'Back inferred',reference:png});
+const without=project.exportText(),withImage=project.exportText(true);assert.equal(JSON.parse(without).intake.reference.data,null);assert.ok(JSON.parse(withImage).intake.reference.data);
+const reopened=await ReviewProject.open(withImage);assert.equal(reopened.project.exportText(true),withImage);
+await project.addEvidence(png,project.snapshot.presentation,store.snapshot.hash);
+for(const feature of project.snapshot.features)project.setFeature({...feature,status:'pass',notes:'Synthetic unit-test assertion; not human evaluation'});
+project.setIssue({id:'issue-1',partId:'head',path:'/parts/1/pivot',message:'Synthetic defect',status:'open'});
+await assert.rejects(project.decide('approved','Automated test','Not a human review'),e=>e.code==='ReviewIncomplete');
+project.setIssue({...project.snapshot.issues[0],status:'resolved'});await project.decide('approved','Automated test','Not a human review');assert.equal(project.decisionState,'approved');
+const approved=await ReviewProject.open(project.exportText(true));assert.equal(approved.project.decisionState,'imported-unverified');assert.equal(approved.project.snapshot.decision.status,'approved');
+const omitted=await ReviewProject.open(project.exportText());omitted.project.setIntake({...omitted.project.snapshot.intake,reference:png});assert.equal(omitted.project.decisionState,'imported-unverified','Reattaching identical reference bytes must not change the review context');
+const tampered=JSON.parse(project.exportText(true));tampered.features[0].label='Other visual feature';await assert.rejects(ReviewProject.open(JSON.stringify(tampered)),e=>e.code==='StaleDecision');
+assert.throws(()=>{project.snapshot.features[0].status='fail';},TypeError);
+const edit=await store.apply([{type:'set-part-pivot',partId:'head',value:[0,11,0]}]);assert.ok(edit.ok);project.syncSource(store.snapshot,'agent','Synthetic local correction');assert.equal(project.decisionState,'stale');assert.equal(project.snapshot.corrections.used,1);
+const undo=store.undo();assert.ok(undo.ok);project.syncSource(store.snapshot,'undo','Undo synthetic correction');assert.equal(project.decisionState,'stale','Undo cannot reactivate a past approval');
+const reopenedStale=await ReviewProject.open(project.exportText(true));assert.equal(reopenedStale.project.decisionState,'stale');
+await assert.rejects(project.addEvidence(png,project.snapshot.presentation,'f'.repeat(64)),e=>e.code==='SourceConflict');
+for(const mutate of [(d:any)=>{d.source.sha256='f'.repeat(64);},(d:any)=>{d.url='https://example.test';},(d:any)=>{d.journal.at(-1).fromHash='a'.repeat(64);},(d:any)=>{d.corrections.used=0;},(d:any)=>{d.intake.reference.data='https://example.test';},(d:any)=>{d.intake.reference.width=1;},(d:any)=>{d.features.push({...d.features[0]});},(d:any)=>{d.presentation.alpha=Infinity;}]){const copy=JSON.parse(project.exportText(true));mutate(copy);await assert.rejects(ReviewProject.open(JSON.stringify(copy)));}
+const race=project.decide('needsChanges','Automated test','Not a human review');project.setIntake({...project.snapshot.intake,assumptions:'Changed while hashing'});await assert.rejects(race,e=>e.code==='SourceConflict');
+const small=ReviewProject.create(store.snapshot);for(let i=0;i<8;i++){const changed=await store.apply([{type:'set-part-pivot',partId:'head',value:[i+1,11,0]}]);assert.ok(changed.ok);small.syncSource(store.snapshot,'agent','Synthetic correction '+i);}assert.throws(()=>small.assertCanChange(true),e=>e.code==='CorrectionLimit');
+const features=ReviewProject.create(store.snapshot);features.setFeature({id:'extra',label:'Additional identity feature',required:true,status:'unreviewed',notes:'',sourceHash:null});assert.ok(features.snapshot.features.some(item=>item.id==='extra'));features.removeFeature('extra');await ReviewProject.open(features.exportText());
+const attempts=ReviewProject.create(store.snapshot);for(let i=0;i<8;i++)attempts.recordAgentAttempt('Synthetic rejected/no-op attempt');assert.throws(()=>attempts.assertCanChange(true),e=>e.code==='CorrectionLimit');assert.equal(attempts.snapshot.source.sha256,store.snapshot.hash);await ReviewProject.open(attempts.exportText());
+await assert.rejects(ReviewProject.open(' '.repeat(24000001)),e=>e.code==='ProjectByteLimit');
+console.log('PASS review project: immutable source/intake/evidence round trips, manual/imported/stale decisions, undo invalidation, hash/image/journal guards, races and bounded agent corrections');

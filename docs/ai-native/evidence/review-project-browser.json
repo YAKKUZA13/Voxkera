@@ -1,0 +1,36 @@
+{
+  "ok": true,
+  "scope": "Automated synthetic workflow checks only; demonstration knight remains notReviewed",
+  "sourceHash": "3f1cd3044bc8bd628eef14b44228993027dd47ebde645f43bb6fd5ebccbad812",
+  "demonstrationSourceHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+  "features": 3,
+  "checks": [
+    "reference opt-in export",
+    "source-bound evidence",
+    "feature/issue decision gates",
+    "stale after edit and undo",
+    "imported approval unverified",
+    "image/alignment roundtrip",
+    "invalid import non-destructive",
+    "held import superseded by draft",
+    "metadata rendered as text/no network",
+    "PNG/JPEG/WebP headers and actual decoding",
+    "eight rejected attempts block ninth edit"
+  ],
+  "screenshot": {
+    "file": "docs/media/ai-native/studio-review-project.png",
+    "sha256": "6df1559553bbec1ed46ca800eb06dbd9541127afa5ccb7edd2f0addc18620df6"
+  },
+  "example": {
+    "file": "docs/ai-native/evidence/knight.review-project.json",
+    "sha256": "413d4b75d2d102612497fedb353e38ef2bf86b7ba5f6f5a096b6afeca23c5a97"
+  },
+  "logs": "artifacts/ai-native/review-project/{ci-commit,browser-commit,evidence-current}.log",
+  "code": {
+    "project": "f06048806a9d18348b305bddc1f953f9376da0b3c9605e778f387c665054a6f1",
+    "reference": "522b125c8718f832a632059f9ece9f21836b9f6df3d59ceceed00737471dfdf8",
+    "studio": "3ffb6c6569baf987176bcda31da799e85db8db6a19fbbeacf53bbe0553384f87",
+    "panel": "83716314c46eacb4caf617289ffc6e3a1c8c38ae6de3f2acc3276f2ad9dbd34d",
+    "raster": "cf8f87a034f728cd3683601eeb8e6a82af1347d455bf5aefff39fc9da14f7ffe"
+  }
+}

@@ -11,24 +11,31 @@ Commit each verified step with the configured repository author and no coauthor 
 The checkpoints below record narrow backlog deliveries, not completion of the
 entire product specification. [The full coverage audit](spec-coverage-audit.md)
 supersedes any broader interpretation of COMPLETE. Studio is a working minimum
-slice; animation authoring and persistent project/review workflow are incomplete.
+slice; animation authoring remains incomplete. Persistent review projects have
+since been implemented as described in review-project.md.
 Scene editing is Tower ritual-specific. E5 remains research/RFC, and E6 helpers
 remain experimental rather than an integrated runtime asset manager. Independent
 quality evaluation and several render/security/performance gates remain open.
 
 SPEC-08/20 render passes, game-size views and generalized quarter-pose matrix
-are now implemented; see render-review.md. Next ready work: source-bound review
-project/correction state and SPEC-22 pilot infrastructure. See the audit for the
+are now implemented; see render-review.md. Source-bound review projects/correction
+state are implemented in review-project.md. Next ready work: SPEC-22 pilot infrastructure. See the audit for the
 complete ordered queue and evidence.
 
 ## Checkpoints
 
+- SPEC-03/05/09/14/20 follow-up: IMPLEMENTED local review project — closed sidecar,
+  validated source/intake/features/issues/evidence, original raster opt-in,
+  source/context-bound manual decisions, imported-claim warning, stale approval
+  after edit/undo, full journal and eight current-hash agent attempts including
+  rejected/no-op edits. Full CI/tarballs/browser and current evidence smoke passed.
+  See review-project.md; actual human evaluation remains separate.
 - SPEC-08/20 follow-up after full audit: IMPLEMENTED — separate bounded review
   command, neutral/silhouette/albedo, actual 64/128 WebGL buffers, every clip's
   quarter-pose matrix, socket dummies, finite transforms and exact rest reset.
   CI, isolated tarballs, all browser suites and final review smoke passed;
   unchanged knight produced 27 captures. See render-review.md and its proof.
-  Persistent review project/correction state remains the next separate step.
+  Persistent review project/correction state followed in review-project.md.
 - Foundation: ordinary-chat authoring workflow committed (`a156323`).
 - Specification pack committed (`c2c8cb8`).
 - E0 audit/baseline committed (`b15c126`); inventory and evidence in implementation-state.md.

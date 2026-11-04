@@ -16,6 +16,9 @@ import { createCharacterInspector } from './character-inspector.js';
 import { createReferenceReview } from './reference-review.js';
 import { pointerRange, showIssues } from './source-navigation.js';
 import { createSourceComparison } from './source-comparison.js';
+import {ReviewProject,PROJECT_LIMITS,type ProjectPresentation} from './review-project.js';
+import {createReviewProjectPanel} from './review-project-panel.js';
+import {decodeBytes,imageFromBytes} from './project-images.js';
 
 /** Uses only public engine APIs; no RTS types, generators or animation drivers. */
 export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
@@ -42,7 +45,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     <label>Time (seconds)</label><input id="character-time" type="range" min="0" max="1" step="0.01" value="0">
     <label>Review view</label><select id="character-view">
       <option value="three-quarter">Three-quarter</option><option value="front">Front (+Z)</option>
-      <option value="side">Side (+X)</option><option value="back">Back (-Z)</option>
+      <option value="side">Side (+X)</option><option value="back">Back (-Z)</option><option value="custom">Custom camera</option>
     </select><div id="reference-review"></div><label>Part (or click model)</label><select id="character-part"></select>
     <label>Socket</label><select id="character-socket"></select>
     <label><input id="character-show-sockets" type="checkbox"> Show socket markers</label>
@@ -86,13 +89,16 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   let requestVersion = 0;
   // A pending fixture/file must never overwrite a newer edit or build.
   let store: RecipeStore | undefined, builtText = '', dirty = true, busy = false, lastEditMs = 0;
+  let project:ReviewProject|undefined;
   const inspector = createCharacterInspector(document.querySelector<HTMLElement>('#editor-inspector')!, {
     store: () => store, edit: applyEdit, history: changeHistory, navigate,
   });
-  const reference = createReferenceReview(content.querySelector<HTMLElement>('#reference-review')!, document.querySelector<HTMLElement>('.preview-surface')!);
+  const reference = createReferenceReview(content.querySelector<HTMLElement>('#reference-review')!, document.querySelector<HTMLElement>('.preview-surface')!,image=>{if(!project)return;try{project.setIntake({...project.snapshot.intake,reference:image});projectPanel.clearError();}catch(error){projectPanel.error(error);throw error;}inspect();});
   const comparisonHost = document.createElement('div'); comparisonHost.id = 'source-comparison';
   document.querySelector('#editor-errors')!.after(comparisonHost);
   const comparison = createSourceComparison(comparisonHost, navigate);
+  const projectHost=document.createElement('div');projectHost.id='review-project';comparisonHost.after(projectHost);
+  const projectPanel=createReviewProjectPanel(projectHost,{current:()=>project,run:job=>{void runProject(job);},open:file=>{void openProject(file);},save:includeReference=>{void runProject(p=>{p.setPresentation(presentation());downloadText(`${asset!.recipe.id}.review-project.json`,p.exportText(includeReference),'application/json');});},capture:()=>{void runProject(async p=>{const hash=store!.snapshot.hash;play.checked=false;const clip=durations.get(clips.value);if(clip)elapsed=clip.loop?elapsed%clip.duration:Math.min(elapsed,clip.duration);time.value=String(elapsed);if(clip)elapsed=Number(time.value);for(let i=0;i<120;i++){await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));if(i>1&&scene.isReady())break;if(i===119)throw new Error('Viewport readiness timeout');}if(project!==p||dirty||store?.snapshot.hash!==hash)throw new Error('Source changed during viewport capture');if(scene.getActiveMeshes().length===0)throw new Error('No model visible in current viewport');const view=presentation(),canvas=document.querySelector<HTMLCanvasElement>('#canvas')!;const image=await imageFromBytes(decodeBytes(canvas.toDataURL('image/png').split(',')[1],1000000),'image/png','viewport.png',1000000);await p.addEvidence(image,view,hash);});},navigate});
   function navigate(path: string) {
     const match = /^\/parts\/(\d+)(?:\/|$)/.exec(path);
     if (match && asset?.recipe.parts[Number(match[1])]) { partSelect.value = asset.recipe.parts[Number(match[1])]!.id; inspect(); }
@@ -113,6 +119,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   const previous = { alpha: camera.alpha, beta: camera.beta, radius: camera.radius, target: camera.target.clone() };
   camera.target = Vector3.Zero(); camera.radius = 5; camera.beta = 1.1;
   const setView = () => {
+    if(review.value==='custom')return;
     camera.alpha = ({ front: Math.PI / 2, side: 0, back: -Math.PI / 2, 'three-quarter': Math.PI / 4 })[review.value]!;
     camera.beta = review.value === 'three-quarter' ? 1.1 : Math.PI / 2;
   };
@@ -123,8 +130,9 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     content.querySelector('#character-inspect')!.textContent = JSON.stringify({ part, socket }, null, 2);
     inspector.refresh(store, partSelect.value, socketSelect.value, dirty, busy);
     comparison.refresh(store?.snapshot, dirty || busy);
+    projectPanel.refresh(project,dirty||busy,dirty);reference.setDisabled(busy);
   }
-  async function rebuild(): Promise<boolean> {
+  async function rebuild(newProject=false): Promise<boolean> {
     const version = ++requestVersion;
     store?.cancelPending(); dirty = true; busy = true; inspect();
     errors.textContent = '';
@@ -134,12 +142,16 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       validation.textContent = 'Rejected · previous preview preserved'; dirty = true; busy = false; inspect(); return false;
     }
     try {
+      const changed=!store||JSON.stringify(store.snapshot.recipe)!==JSON.stringify(result.asset.recipe);
+      if(changed&&!newProject)project?.assertCanChange();reference.cancelPending();
       const next = store && JSON.stringify(store.snapshot.recipe) === JSON.stringify(result.asset.recipe)
         ? store : await RecipeStore.fromCompiled(result.asset);
       if (disposed || version !== requestVersion) return false;
+      const nextProject=newProject||!project?ReviewProject.create(next.snapshot):project;
+      mountAsset(result.asset, false);
+      if(nextProject===project)nextProject.syncSource(next.snapshot,'source','Validated source JSON draft');else{reference.reset();projectPanel.clearError();}
       if (next !== store) comparison.reset(next.snapshot);
-      store = next; builtText = textarea.value; dirty = false; busy = false;
-      mountAsset(result.asset, false); return true;
+      store = next;project=nextProject; builtText = textarea.value; dirty = false; busy = false;inspect();return true;
     } catch (error) {
       if (!disposed && version === requestVersion) {
         busy = false;
@@ -153,6 +165,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     }
   }
   function mountAsset(nextAsset: NonNullable<typeof asset>, preserve: boolean) {
+    inspector.error('');
     const selected = { part: partSelect.value, socket: socketSelect.value, clip: clips.value, elapsed, equipped: equippedSocketId };
     const nextRig = createCharacterAssetRig(scene, nextAsset);
     equipment?.dispose(); equipment = undefined; delete document.body.dataset.equipmentReady; rig?.dispose();
@@ -197,24 +210,28 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     validation.textContent = `Validated and compiled · ${asset.metrics.voxels} voxels · visual review pending`;
     if (preserve && selected.equipped && asset.recipe.sockets.some(s => s.id === selected.equipped)) void equip(selected.equipped);
   }
-  function acceptEdit(result: EditResult) {
+  function acceptEdit(result: EditResult,event:'source'|'agent'|'undo'|'redo'='source',summary='Manual source edit') {
     inspector.showResult(result);
     if (!result.ok) return;
+    project?.syncSource(result.snapshot,event,summary);
     textarea.value = result.snapshot.text; builtText = textarea.value; dirty = false;
     mountAsset(result.asset, true);
   }
   async function applyEdit(commands: unknown, baseHash?: string) {
     if (!store || dirty || busy || textarea.value !== builtText) { inspector.error('/ [DraftPending]: Validate the JSON draft before editing'); return; }
-    const owner = store, version = ++requestVersion, start = performance.now(); busy = true; inspect();
+    try{project?.assertCanChange(baseHash!==undefined);}catch(error){projectPanel.error(error);return;}reference.cancelPending();
+    const owner = store, priorHash=store.snapshot.hash, version = ++requestVersion, start = performance.now(); busy = true; inspect();
     const result = await owner.apply(commands, baseHash ?? owner.snapshot.hash);
     if (disposed || version !== requestVersion || owner !== store) return;
-    busy = false; acceptEdit(result); lastEditMs = performance.now() - start; inspect();
+    if(baseHash!==undefined&&baseHash===priorHash&&(!result.ok||result.snapshot.hash===priorHash))project?.recordAgentAttempt('Agent attempt without source change: '+JSON.stringify(result.ok?commands:result.errors.map(issue=>({code:issue.code,path:issue.path}))));
+    busy = false; acceptEdit(result,baseHash!==undefined?'agent':'source',(baseHash!==undefined?'Agent commands: ':'Inspector commands: ')+JSON.stringify(commands)); lastEditMs = performance.now() - start; inspect();
   }
   function changeHistory(direction: 'undo' | 'redo') {
     if (!store || dirty || busy) return;
-    ++requestVersion; acceptEdit(direction === 'undo' ? store.undo() : store.redo()); inspect();
+    try{project?.assertCanChange();}catch(error){projectPanel.error(error);return;}reference.cancelPending();
+    ++requestVersion; acceptEdit(direction === 'undo' ? store.undo() : store.redo(),direction,'Source history '+direction); inspect();
   }
-  content.querySelector<HTMLButtonElement>('#character-build')!.onclick = rebuild;
+  content.querySelector<HTMLButtonElement>('#character-build')!.onclick = ()=>{void rebuild();};
   content.querySelector<HTMLButtonElement>('#character-prompt')!.onclick = () =>
     downloadText('voxkera-chat-prompt.md', createCharacterAuthoringPrompt(brief.value), 'text/markdown');
   content.querySelector<HTMLButtonElement>('#character-export')!.onclick = async () => {
@@ -243,7 +260,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     }
     try {
       const text = await file.text();
-      if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(); }
+      if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(true); }
     } catch (error) { if (!disposed && version === requestVersion) errors.textContent = String(error); }
   };
   clips.onchange = () => {
@@ -291,7 +308,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   void fetch(`/characters/${id}.json`, { signal: abort.signal }).then(response => {
     if (!response.ok) throw new Error(`Character fixture HTTP ${response.status}`);
     return response.text();
-  }).then(json => { if (!disposed && version === requestVersion) { textarea.value = json; rebuild(); } })
+  }).then(json => { if (!disposed && version === requestVersion) { textarea.value = json; rebuild(true); } })
     .catch(error => { if (!disposed && version === requestVersion) errors.textContent = String(error); });
   }
   content.querySelector<HTMLSelectElement>('#character-fixture')!.onchange = event => loadFixture((event.target as HTMLSelectElement).value);
@@ -318,6 +335,21 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     else if (event.key.toLowerCase() === 'y') { event.preventDefault(); changeHistory('redo'); }
   };
   window.addEventListener('keydown', keyboard);
+  function presentation():ProjectPresentation{return{alpha:camera.alpha,beta:camera.beta,radius:camera.radius,target:camera.target.asArray(),viewHeight:camera.orthoTop!-camera.orthoBottom!,pixelHeight:Number(content.querySelector<HTMLSelectElement>('#character-resolution')!.value),clip:clips.value||null,time:clips.value?Number(time.value):0,overlay:reference.snapshot().overlay};}
+  async function runProject(job:(p:ReviewProject)=>void|Promise<void>){if(!project||dirty||busy)return;const version=++requestVersion;reference.cancelPending();busy=true;projectPanel.clearError();inspect();try{await job(project);}catch(error){if(!disposed&&version===requestVersion)projectPanel.error(error);}finally{if(!disposed&&version===requestVersion){busy=false;inspect();}}}
+  async function openProject(file:File){
+    const version=++requestVersion;store?.cancelPending();reference.cancelPending();busy=true;projectPanel.clearError();inspect();let prepared:Awaited<ReturnType<typeof reference.prepare>>|undefined;
+    try{
+      if(file.size>PROJECT_LIMITS.bytes)throw new Error('Project exceeds 24 MB');const text=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()),loaded=await ReviewProject.open(text);
+      for(const evidence of loaded.project.snapshot.evidence){const bitmap=await createImageBitmap(new Blob([decodeBytes(evidence.image.data!,1000000)],{type:'image/png'}));try{if(bitmap.width!==evidence.image.width||bitmap.height!==evidence.image.height)throw new Error('Evidence raster dimensions mismatch');}finally{bitmap.close();}}
+      prepared=await reference.prepare({image:loaded.project.snapshot.intake.reference,overlay:loaded.project.snapshot.presentation.overlay});
+      if(disposed||version!==requestVersion)return;
+      mountAsset(loaded.asset,false);store=loaded.store;project=loaded.project;textarea.value=store.snapshot.text;builtText=textarea.value;dirty=false;
+      comparison.reset(store.snapshot);prepared.commit();const p=project.snapshot.presentation;clips.value=p.clip??'';play.checked=false;elapsed=p.time;time.max=String(durations.get(clips.value)?.duration??1);time.value=String(p.time);if(p.clip)rig?.sampleClip(p.clip,p.time);else rig?.stop();
+      camera.alpha=p.alpha;camera.beta=p.beta;camera.radius=p.radius;camera.target.set(...p.target as [number,number,number]);stage.setViewHeight(p.viewHeight);content.querySelector<HTMLSelectElement>('#character-resolution')!.value=String(p.pixelHeight);stage.setPixelHeight(p.pixelHeight);review.value='custom';
+      const aspect=scene.getEngine().getRenderWidth(true)/Math.max(1,scene.getEngine().getRenderHeight(true));reviewDiameter=p.viewHeight*Math.min(1,aspect)/1.2;
+    }catch(error){if(!disposed&&version===requestVersion)projectPanel.error(error);}finally{prepared?.dispose();if(!disposed&&version===requestVersion){busy=false;inspect();}}
+  }
   loadFixture('warden');
   return { diagnostics() {
     const socket = rig?.sockets.get(socketSelect.value), anchor = equipment?.sockets.get('grip');
@@ -327,7 +359,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (disposed) return;
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     scene.getEngine().onResizeObservable.remove(fitObserver);
-    store?.cancelPending(); comparison.dispose(); inspector.dispose(); reference.dispose(); window.removeEventListener('keydown', keyboard);
+    store?.cancelPending(); comparison.dispose(); inspector.dispose(); reference.dispose();projectPanel.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
     delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;

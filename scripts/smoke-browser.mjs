@@ -48,7 +48,7 @@ try {
   await page.waitForFunction(()=>document.body.dataset.equipmentReady==='rune-sword');await capture('attachment');
   for(const id of ['lantern-beetle','rune-sword']) {await page.locator('#character-fixture').selectOption(id);await ready(id);await capture(id);}
   // Ordinary-chat flow: download context, import response, export feedback and valid data.
-  await page.locator('details summary').click();
+  await page.locator('#content details > summary').click();
   await page.locator('#character-brief').fill('Медная сова с подвижными крыльями');
   async function downloaded(click, filename) {
     const event=page.waitForEvent('download'); await click(); const download=await event;
