@@ -77,6 +77,10 @@ Commit each verified step with the configured repository author and no coauthor 
   repeats; 50/500/5000 shared and unique controls, warm cache and route/latency
   stress. Full CI/packed consumers passed. Data/plots and scoped go/no-go in
   streaming-benchmark.md; physical-device/upload-only GPU gates remain open.
+- E6-02: COMPLETE local tooling — normalized content manifest, strict local
+  paths/dependency DAG/host budgets, compiler-identity guard, hash verification,
+  immutable compiled CPU cache, LRU/in-flight limits. Full CI/pack + targeted
+  tests passed; see content-cache.md. No game scheduler integration.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
