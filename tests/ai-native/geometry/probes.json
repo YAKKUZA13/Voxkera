@@ -1,0 +1,16 @@
+{
+  "probeVersion": 1,
+  "provenance": "Original analytic geometry probes authored for Voxkera; MIT. Balanced technical sample, not independent chat trials or human likeness scores.",
+  "probes": [
+    { "id": "horn", "candidate": "tapered-sweep", "origin": "SPEC-21 synthetic use case", "knots": [[-6,-10,0,4],[-4,-2,0,3],[0,5,0,2],[6,10,0,0.7]] },
+    { "id": "tail", "candidate": "tapered-sweep", "origin": "reef-ray stepped tail limitation", "knots": [[-12,6,0,3],[-5,2,0,2.5],[1,-4,0,1.8],[9,-6,0,1],[14,-2,0,0.6]] },
+    { "id": "branch", "candidate": "tapered-sweep", "origin": "SPEC-21 synthetic use case", "knots": [[0,-12,0,3],[0,-3,0,2.5],[-5,4,0,1.8],[-10,9,0,0.8]] },
+    { "id": "handle", "candidate": "tapered-sweep", "origin": "signal-lantern curved-handle approximation", "knots": [[-8,-5,0,1.6],[-8,4,0,1.6],[-4,9,0,1.6],[4,9,0,1.6],[8,4,0,1.6],[8,-5,0,1.6]] },
+    { "id": "hair-lock", "candidate": "tapered-sweep", "origin": "SPEC-21 synthetic use case", "knots": [[-6,12,0,3],[-1,6,0,2.6],[-3,-1,0,2],[3,-6,0,1.4],[4,-12,0,0.6]] },
+    { "id": "shield", "candidate": "extruded-profile", "origin": "SPEC-21 shield use case; related to black-gold-knight planar blade/facet limitations", "polygon": [[-8,10],[8,10],[10,4],[7,-8],[0,-14],[-7,-8],[-10,4]], "depth": 3 },
+    { "id": "fin", "candidate": "extruded-profile", "origin": "reef-ray broad stepped fin contour", "polygon": [[-12,-8],[-9,0],[-5,6],[2,11],[10,13],[7,3],[2,-5]], "depth": 1 },
+    { "id": "roof", "candidate": "extruded-profile", "origin": "signal-lantern slanted housing/roof contour", "polygon": [[-12,0],[-8,3],[0,11],[8,3],[12,0],[8,-2],[-8,-2]], "depth": 7 },
+    { "id": "banner", "candidate": "extruded-profile", "origin": "SPEC-21 synthetic use case", "polygon": [[-9,12],[9,12],[9,-12],[0,-6],[-9,-12]], "depth": 1 },
+    { "id": "cape", "candidate": "extruded-profile", "origin": "black-gold-knight rigid stepped cloak contour", "polygon": [[-4,12],[4,12],[6,4],[8,-3],[12,-12],[5,-10],[0,-13],[-5,-10],[-12,-12],[-8,-3],[-6,4]], "depth": 1 }
+  ]
+}

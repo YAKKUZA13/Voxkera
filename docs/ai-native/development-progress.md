@@ -60,6 +60,10 @@ Commit each verified step with the configured repository author and no coauthor 
   metrics and all three PNG hashes unchanged. See scene-outliner.md.
 - E4-04: REVIEWED / extraction not triggered — one production ritual consumer;
   no engine promotion without a second actual consumer. See engine-promotion-review.md.
+- E5-01: COMPLETE — recorded E1 limitations classified separately from
+  lighting/material/deformation/authoring issues; two ranked candidate families
+  and ten owned analytic reference probes. Full CI/packed consumers passed
+  (artifacts/ai-native/e5-01/ci.log); geometry-failure-analysis.md records limits.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 

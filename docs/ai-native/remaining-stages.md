@@ -5,8 +5,8 @@ reviewable result for each step, and commit each verified step without coauthor
 trailers. E0–E3 and E4-01/02/03 are implemented; E4-04 is a conditional reuse gate.
 Preserve the pre-existing publishing.md and Tower main.ts/roadmap edits.
 
-1. E4-04: record actual consumers and promotion decision.
-2. E5-01: classify observed feature failures; prepare ten owned, controlled
+1. E4-04: REVIEWED, extraction not triggered; one real production consumer.
+2. E5-01: COMPLETE. Classify observed feature failures; prepare ten owned, controlled
    geometry reference probes; rank two candidates without inventing user scores.
 3. E5-02: isolated local research branch/worktree, bounded deterministic tapered
    sweep, equivalent v1 baselines, geometry/size/work/time data and real renders.
