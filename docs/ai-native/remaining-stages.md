@@ -2,11 +2,18 @@
 
 Original objective: follow the AI-native specification in order, complete a
 reviewable result for each step, and commit each verified step without coauthor
-trailers. E0–E3 and E4-01/02/03 are implemented; E4-04 is a conditional reuse gate.
+trailers. E0–E3 and E4-01/02/03 have minimum working slices; broader specification
+requirements remain. E4-04 is a conditional reuse gate.
 Preserve the pre-existing publishing.md and Tower main.ts/roadmap edits.
 
+**Current queue and coverage:** [full specification audit](spec-coverage-audit.md).
+The following list records the earlier backlog pass. It is not the remaining
+product backlog: render passes, persistent review projects, animation authoring,
+the broader scene editor, evaluation harness and runtime integration still need
+work. Start with the audit's ordered queue, beginning with SPEC-08/20 review.
+
 1. E4-04: REVIEWED, extraction not triggered; one real production consumer.
-2. E5-01: COMPLETE. Classify observed feature failures; prepare ten owned, controlled
+2. E5-01: PARTIAL against full image-study protocol. Classify observed feature failures; prepare ten owned, controlled
    geometry reference probes; rank two candidates without inventing user scores.
 3. E5-02: COMPLETE as isolated local research branch/worktree, bounded deterministic tapered
    sweep, equivalent v1 baselines, geometry/size/work/time data and real renders.
@@ -30,9 +37,10 @@ stage. Conditional gates have an explicit decision, not fabricated completion.
 
 ## Outcome and remaining gates
 
-All next ready steps through E6-04 have a committed implementation, research
-result or explicit conditional decision. See development-progress.md for commit
-IDs and evidence. The E5 prototype remains on research/e5-geometry, with no new
+The earlier pass through E6-04 produced committed implementations, research
+results and explicit conditional decisions. It did not close all requirements
+in the complete SPEC pack. See spec-coverage-audit.md for missing functionality
+and development-progress.md for commit IDs and evidence. The E5 prototype remains on research/e5-geometry, with no new
 production shape dialect. The E6 helpers remain outside package exports.
 
 The specification does not make these local results a published 0.2 release.

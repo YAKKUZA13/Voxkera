@@ -14,6 +14,7 @@ Start with the [root README](../README.md#quick-start) to install the published 
 | Inspect deterministic Tower-local scene presets | [Scene presets](ai-native/scene-presets.md) |
 | Place scene instances and inspect their generated hierarchy | [Scene manifest and Outliner](ai-native/scene-outliner.md) |
 | Check implementation stages, commits and remaining gates | [AI-native development progress](ai-native/development-progress.md) |
+| Compare every specification area with actual code and next work | [Full specification coverage audit](ai-native/spec-coverage-audit.md) |
 | Review geometry limitations and an isolated sweep prototype | [Geometry analysis](ai-native/geometry-failure-analysis.md), [spike](ai-native/geometry-spike.md), [dialect RFC](ai-native/geometry-dialect-rfc.md) |
 | Compare actual eager/lazy/predictive measurements | [Streaming benchmark and graphs](ai-native/streaming-benchmark.md) |
 | Validate local content manifests and compiled caching | [Content cache](ai-native/content-cache.md) |

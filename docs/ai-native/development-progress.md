@@ -6,6 +6,20 @@ Follow `docs/voxkera_ai_native_spec/16_IMPLEMENTATION_BACKLOG.md` and work order
 Keep Character v1 / Building v3 compatible, engine/game boundaries intact.
 Commit each verified step with the configured repository author and no coauthor trailer.
 
+## Coverage correction after full specification audit (2026-11-04)
+
+The checkpoints below record narrow backlog deliveries, not completion of the
+entire product specification. [The full coverage audit](spec-coverage-audit.md)
+supersedes any broader interpretation of COMPLETE. Studio is a working minimum
+slice; animation authoring and persistent project/review workflow are incomplete.
+Scene editing is Tower ritual-specific. E5 remains research/RFC, and E6 helpers
+remain experimental rather than an integrated runtime asset manager. Independent
+quality evaluation and several render/security/performance gates remain open.
+
+Next ready work: SPEC-08/20 render passes, game-size views and generalized pose
+matrix, then source-bound review project/correction state and SPEC-22 pilot
+infrastructure. See the audit for the complete ordered queue and evidence.
+
 ## Checkpoints
 
 - Foundation: ordinary-chat authoring workflow committed (`a156323`).
@@ -60,10 +74,11 @@ Commit each verified step with the configured repository author and no coauthor 
   metrics and all three PNG hashes unchanged. See scene-outliner.md.
 - E4-04: REVIEWED / extraction not triggered — one production ritual consumer;
   no engine promotion without a second actual consumer. See engine-promotion-review.md.
-- E5-01: COMPLETE — recorded E1 limitations classified separately from
+- E5-01: PARTIAL against full SPEC-21 — recorded E1 limitations classified separately from
   lighting/material/deformation/authoring issues; two ranked candidate families
   and ten owned analytic reference probes. Full CI/packed consumers passed
   (artifacts/ai-native/e5-01/ci.log); geometry-failure-analysis.md records limits.
+  Ten analytic probes do not satisfy ten independently failing image references.
 - E5-02: COMPLETE as isolated spike — branch research/e5-geometry, commit c7268f8,
   worktree D:/projeckt/Voxkera-e5-spike. Bounded deterministic sweep, five measured
   v1 comparisons, 400 oracle trials, ten real Babylon captures and full CI/pack
@@ -73,7 +88,7 @@ Commit each verified step with the configured repository author and no coauthor 
   Private executable v1 lowering validated; see geometry-dialect-rfc.md.
 - E5-04: REVIEWED / patch layer not triggered — no observed brush task; current
   corpus compile-cost measurements and reopening criteria in voxel-patch-decision.md.
-- E6-01: COMPLETE local spike — 360 actual browser trials / 36 configurations with ten
+- E6-01: LOCAL SPIKE COMPLETE / full SPEC-13 acceptance PARTIAL — 360 actual browser trials / 36 configurations with ten
   repeats; 50/500/5000 shared and unique controls, warm cache and route/latency
   stress. Full CI/packed consumers passed. Data/plots and scoped go/no-go in
   streaming-benchmark.md; physical-device/upload-only GPU gates remain open.
@@ -94,8 +109,8 @@ Commit each verified step with the configured repository author and no coauthor 
 
 ## Current scope and verification
 
-E2 CLI and E3 source-backed Studio are complete for the implemented Character v1
-path. E4-01/02/03 preserve the actual existing SceneKitSpec consumer rather than
+E2 CLI and E3 source-backed Studio implement the minimum Character v1 path;
+broader requirements remain in spec-coverage-audit.md. E4-01/02/03 preserve the actual existing SceneKitSpec consumer rather than
 inventing a replacement Building/scene dialect. No new engine exports or runtime
 dependency. Package versions remain 0.1.0; these local authoring changes are not
 an npm release. Existing public validators remain authoritative.
