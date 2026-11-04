@@ -64,6 +64,10 @@ Commit each verified step with the configured repository author and no coauthor 
   lighting/material/deformation/authoring issues; two ranked candidate families
   and ten owned analytic reference probes. Full CI/packed consumers passed
   (artifacts/ai-native/e5-01/ci.log); geometry-failure-analysis.md records limits.
+- E5-02: COMPLETE as isolated spike — branch research/e5-geometry, commit c7268f8,
+  worktree D:/projeckt/Voxkera-e5-spike. Bounded deterministic sweep, five measured
+  v1 comparisons, 400 oracle trials, ten real Babylon captures and full CI/pack
+  passed. See geometry-spike.md. No production schema merge.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
