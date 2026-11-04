@@ -58,8 +58,8 @@ Commit each verified step with the configured repository author and no coauthor 
   undo/redo and bounded import/export. Full CI, tarball consumers and Voxkera /
   Tower browsers, assets and nine RTS scripts passed. Default scene hash,
   metrics and all three PNG hashes unchanged. See scene-outliner.md.
-- E4-04: CONDITIONAL — new authoring modules have only the Tower ritual consumer;
-  no engine promotion without a second actual consumer.
+- E4-04: REVIEWED / extraction not triggered — one production ritual consumer;
+  no engine promotion without a second actual consumer. See engine-promotion-review.md.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
