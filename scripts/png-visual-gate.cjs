@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const { inflateSync } = require('node:zlib');
 
 // CDP screenshots are non-interlaced 8-bit RGB(A). No image dependency.
-function visualGate(png, region, options = {}) {
+function decodePng(png) {
   assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
   let width, height, channels;
   const compressed = [];
@@ -32,6 +32,11 @@ function visualGate(png, region, options = {}) {
       pixels[y * stride + x] = (raw[y * (stride + 1) + 1 + x] + [0, left, up, Math.floor((left + up) / 2), paeth][filter]) & 255;
     }
   }
+  return { width, height, channels, pixels };
+}
+function visualGate(png, region, options = {}) {
+  const { width, height, channels, pixels } = decodePng(png);
+  const stride = width * channels;
   const colors = new Map(); let samples = 0;
   // Only canvas pixels, never editor text. Ignore a two-pixel border.
   for (let y = 2; y < Math.min(height, region.height) - 2; y++) {
@@ -43,7 +48,7 @@ function visualGate(png, region, options = {}) {
   }
   const dominant = [...colors.values()].reduce((max, count) => Math.max(max, count), 0);
   const foreground = samples - dominant;
-  assert.ok(colors.size >= (options.minColors ?? 8) && foreground > 250, `Blank/flat canvas: ${colors.size} colors, ${foreground} non-background pixels`);
+  assert.ok(colors.size >= (options.minColors ?? 8) && foreground > (options.minForeground ?? 250), `Blank/flat canvas: ${colors.size} colors, ${foreground} non-background pixels`);
   return { colors: colors.size, foreground, samples };
 }
-module.exports = { visualGate };
+module.exports = { visualGate, decodePng };

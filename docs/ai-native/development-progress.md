@@ -16,12 +16,19 @@ Scene editing is Tower ritual-specific. E5 remains research/RFC, and E6 helpers
 remain experimental rather than an integrated runtime asset manager. Independent
 quality evaluation and several render/security/performance gates remain open.
 
-Next ready work: SPEC-08/20 render passes, game-size views and generalized pose
-matrix, then source-bound review project/correction state and SPEC-22 pilot
-infrastructure. See the audit for the complete ordered queue and evidence.
+SPEC-08/20 render passes, game-size views and generalized quarter-pose matrix
+are now implemented; see render-review.md. Next ready work: source-bound review
+project/correction state and SPEC-22 pilot infrastructure. See the audit for the
+complete ordered queue and evidence.
 
 ## Checkpoints
 
+- SPEC-08/20 follow-up after full audit: IMPLEMENTED — separate bounded review
+  command, neutral/silhouette/albedo, actual 64/128 WebGL buffers, every clip's
+  quarter-pose matrix, socket dummies, finite transforms and exact rest reset.
+  CI, isolated tarballs, all browser suites and final review smoke passed;
+  unchanged knight produced 27 captures. See render-review.md and its proof.
+  Persistent review project/correction state remains the next separate step.
 - Foundation: ordinary-chat authoring workflow committed (`a156323`).
 - Specification pack committed (`c2c8cb8`).
 - E0 audit/baseline committed (`b15c126`); inventory and evidence in implementation-state.md.

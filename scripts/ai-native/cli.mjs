@@ -99,7 +99,7 @@ export async function execute(args) {
   catch (error) { return { exitCode: 2, report: report('usage', [issue('InvalidArguments', error.message)]) }; }
   const { values, positionals } = parsed;
   if (values.help) return { exitCode: 0, report: { ok: true, tool, usage: 'npm run --silent asset -- <validate|inspect> <file> [--type character-v1] [--json]; schema export character-v1',
-    commands: ['validate', 'inspect', 'schema export', 'render <file> --out <directory> [--views front,side,back,three-quarter] [--clip id --time seconds] [--force]'], maxInputBytes: MAX_INPUT_BYTES, exitCodes: { success: 0, internal: 1, input: 2, compile: 3, render: 4, unsupported: 5 } } };
+    commands: ['validate', 'inspect', 'schema export', 'render <file> --out <directory> [--views front,side,back,three-quarter] [--clip id --time seconds] [--force]', 'review <file> --out <directory> (three passes, game sizes, all-clip pose matrix)'], maxInputBytes: MAX_INPUT_BYTES, exitCodes: { success: 0, internal: 1, input: 2, compile: 3, render: 4, unsupported: 5 } } };
   if (values.version) {
     let version = 'unreleased';
     try { version = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8')).version ?? version; } catch { /* Copied repository CLI remains runnable in isolated consumers. */ }
@@ -111,12 +111,13 @@ export async function execute(args) {
     if (positionals[2] !== 'character-v1') return { exitCode: 5, report: report('input', [issue('UnsupportedDialect', 'Supported dialect: character-v1')]) };
     return { exitCode: 0, report: characterRecipeJsonSchema() };
   }
-  if (!['validate', 'inspect', 'render'].includes(positionals[0])) return { exitCode: 5, report: report('usage', [issue('UnsupportedCommand', 'Supported commands: validate, inspect, schema export, render')]) };
+  if (!['validate', 'inspect', 'render', 'review'].includes(positionals[0])) return { exitCode: 5, report: report('usage', [issue('UnsupportedCommand', 'Supported commands: validate, inspect, schema export, render, review')]) };
   if (positionals.length !== 2) return { exitCode: 2, report: report('usage', [issue('InvalidArguments', 'Expected command <local-recipe.json>')]) };
   const result = validateFile(positionals[1]);
-  if (positionals[0] === 'render') {
+  if (positionals[0] === 'render' || positionals[0] === 'review') {
     if (!result.asset) return { ...result, report: { ...result.report, rendered: false } };
     try {
+      if(positionals[0]==='review'){const{reviewRecipe}=await import('./review.mjs');return{exitCode:0,report:await reviewRecipe(result,values,runtimeVersion())};}
       const { renderRecipe } = await import('./render.mjs');
       return { exitCode: 0, report: await renderRecipe(result, values, runtimeVersion()) };
     } catch (error) {

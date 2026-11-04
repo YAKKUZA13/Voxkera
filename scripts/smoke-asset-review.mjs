@@ -1,0 +1,33 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {root} from './lib.mjs';
+import gate from './png-visual-gate.cjs';
+const directory=fs.mkdtempSync(path.join(root,'artifacts/ai-native/review-test-')),cli=path.join(root,'scripts/ai-native/cli.mjs');
+const recipe={formatVersion:1,kind:'character',id:'review-probe',palette:[{id:'red',color:[1,0,0],surface:{emissive:[0,1,0],emissiveStrength:2}},{id:'blue',color:[0,0,1]}],parts:[{id:'root',pivot:[0,0,0],shapes:[{kind:'box',min:[-2,0,-1],max:[2,4,1],color:'red'}]},{id:'arm',parent:'root',pivot:[3,3,0],shapes:[{kind:'box',min:[3,1,-1],max:[5,4,1],color:'blue'}]}],sockets:[{id:'grip',part:'arm',position:[5,2,0]}],clips:[{id:'loop',duration:1,loop:true,tracks:[{part:'arm',interpolation:'linear',keys:[{time:0,rotation:[0,0,0],translation:[0,0,0]},{time:.5,rotation:[0,0,.7],translation:[0,0,0]},{time:1,rotation:[0,0,0],translation:[0,0,0]}]}]},{id:'once',duration:1,loop:false,tracks:[{part:'root',interpolation:'linear',keys:[{time:0,rotation:[0,0,0],translation:[0,0,0]},{time:1,rotation:[0,0,0],translation:[100,0,0]}]}]}],budget:{maxCandidateCells:1000,maxMeshingCells:1000,maxVoxels:1000},quality:{criticalFeatures:['red body blue hinged arm'],requiredViews:['front','side','back','three-quarter']}};
+const file=path.join(directory,'probe.json');fs.writeFileSync(file,JSON.stringify(recipe));
+const run=(source,out,extra=[],env=process.env)=>{const result=spawnSync(process.execPath,[cli,'review',source,'--out',out,'--json',...extra],{cwd:root,encoding:'utf8',windowsHide:true,timeout:210000,env});assert.equal(result.error,undefined,String(result.error));return{code:result.status,report:JSON.parse(result.stdout),stderr:result.stderr};};
+const first=run(file,path.join(directory,'first'));assert.equal(first.code,0,JSON.stringify(first));const report=first.report;
+assert.equal(report.rendered,true);assert.equal(report.visualStatus,'notEvaluated');assert.equal(report.humanApproval,'notEvaluated');assert.equal(report.captures.length,32);
+assert.equal(report.sourceHash,createHash('sha256').update(fs.readFileSync(file)).digest('hex'));assert.deepEqual(JSON.parse(fs.readFileSync(path.join(report.output,'recipe.json'))),recipe);
+assert.deepEqual([report.cleanup.meshes,report.cleanup.nodes,report.cleanup.materials],[0,0,0]);assert.deepEqual(report.consoleErrors,[]);
+for(const shot of report.captures){const bytes=fs.readFileSync(path.join(report.output,shot.file));assert.equal(createHash('sha256').update(bytes).digest('hex'),shot.sha256);assert.equal(bytes.readUInt32BE(16),shot.size);assert.equal(bytes.readUInt32BE(20),shot.size);assert.equal(shot.state.sourceHash,report.sourceHash);assert.ok(shot.state.finiteTransforms);if(shot.category==='motion'){assert.equal(shot.state.attachments.length,1);assert.ok(shot.state.attachments[0].error<1e-6);}}
+const front=pass=>report.captures.find(shot=>shot.category==='views'&&shot.pass===pass&&shot.view==='front');
+assert.equal(new Set(['neutral','silhouette','albedo'].map(pass=>front(pass).sha256)).size,3);
+const silhouette=gate.decodePng(fs.readFileSync(path.join(report.output,front('silhouette').file)));let black=0,white=0;
+for(let i=0;i<silhouette.pixels.length;i+=silhouette.channels){const[r,g,b]=silhouette.pixels.subarray(i,i+3);assert.ok(Math.abs(r-g)<=1&&Math.abs(g-b)<=1,'Silhouette must ignore vertex/palette colors');if(r===0)black++;if(r===255)white++;}assert.ok(black>100&&white>100);
+const albedo=gate.decodePng(fs.readFileSync(path.join(report.output,front('albedo').file)));let red=0,blue=0,green=0;
+for(let i=0;i<albedo.pixels.length;i+=albedo.channels){const[r,g,b]=albedo.pixels.subarray(i,i+3);if(r>250&&g<2&&b<2)red++;if(b>250&&r<2&&g<2)blue++;if(g>250&&r<2&&b<2)green++;}
+assert.ok(red>100&&blue>100,'Albedo preserves exact palette RGB without vertex face tint/AO');assert.equal(green,0,'Authored green surface emission is excluded from red albedo');
+const pose=(clip,time)=>report.captures.find(shot=>shot.category==='motion'&&shot.pose.clip===clip&&shot.pose.time===time);
+assert.equal(pose('loop',0).sha256,pose('loop',1).sha256);assert.ok(pose('once',1).state.camera.target[0]-pose('once',0).state.camera.target[0]>1,'Review camera follows root translation while keeping one scale');
+assert.equal(report.restResetSha256,pose(null,0).sha256);
+const duplicate=run(file,path.join(directory,'first'));assert.equal(duplicate.code,2);assert.equal(duplicate.report.errors[0].code,'OutputExists');
+const repeat=run(file,path.join(directory,'repeat'));assert.equal(repeat.code,0,JSON.stringify(repeat));assert.equal(repeat.report.profileHash,report.profileHash);assert.deepEqual(repeat.report.captures.map(shot=>shot.sha256),report.captures.map(shot=>shot.sha256));
+const invalid=path.join(directory,'invalid.json');fs.writeFileSync(invalid,'{}');assert.equal(run(invalid,path.join(directory,'bad')).code,2);assert.equal(fs.existsSync(path.join(directory,'bad')),false);
+assert.equal(run(file,path.join(directory,'custom'),['--clip','loop']).code,2);assert.equal(fs.existsSync(path.join(directory,'custom')),false);
+const missing=run(file,path.join(directory,'missing'),[],{...process.env,TOWER_CHROME:path.join(directory,'absent-browser.exe')});assert.equal(missing.code,5);assert.equal(fs.existsSync(path.join(directory,'missing')),false);
+const staticRecipe=structuredClone(recipe);staticRecipe.clips=[];staticRecipe.sockets=[];fs.writeFileSync(file,JSON.stringify(staticRecipe));const stationary=run(file,path.join(directory,'static'));assert.equal(stationary.code,0,JSON.stringify(stationary));assert.equal(stationary.report.captures.length,22);assert.deepEqual(stationary.report.captures.find(shot=>shot.category==='motion').state.attachments,[]);
+console.log(`PASS asset review: actual RGB/silhouette semantics, 64/128 buffers, all-clip/end/rest/attachment checks, deterministic repeats, static fallback, no-overwrite and failed environment; ${directory}`);

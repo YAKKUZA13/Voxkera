@@ -10,7 +10,9 @@ Preserve the pre-existing publishing.md and Tower main.ts/roadmap edits.
 The following list records the earlier backlog pass. It is not the remaining
 product backlog: render passes, persistent review projects, animation authoring,
 the broader scene editor, evaluation harness and runtime integration still need
-work. Start with the audit's ordered queue, beginning with SPEC-08/20 review.
+work. SPEC-08/20 multi-pass review and the generalized quarter-pose matrix are
+implemented (render-review.md). Continue with the audit's review-project /
+correction-state step, then pilot infrastructure.
 
 1. E4-04: REVIEWED, extraction not triggered; one real production consumer.
 2. E5-01: PARTIAL against full image-study protocol. Classify observed feature failures; prepare ten owned, controlled

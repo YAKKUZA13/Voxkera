@@ -92,7 +92,8 @@ overwrite/force, malformed views, absent clip and unavailable-browser behavior.
 It also moves the entire model 100 grid units through an authored clip; the
 neutral camera reframes posed bounds rather than returning a blank offscreen image.
 Cross-OS/GPU pixel equality is not promised; environment/profile hashes distinguish
-captures. Optional albedo/silhouette passes remain future extensions.
+captures. The separate [review command](render-review.md) now provides
+albedo/silhouette passes, game-size views and every clip's quarter-pose matrix.
 
 E2-03 verification: `npm run ci` and `npm run smoke:browser` passed, logs under
 `artifacts/ai-native/e2-03/`. `knight-render.json` records a real four-view run of

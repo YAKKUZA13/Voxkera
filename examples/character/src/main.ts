@@ -4,6 +4,7 @@ import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { createCharacterLab } from './character-lab.js';
+import { createCaptureReview } from './capture-review.js';
 import './studio.css';
 const canvas=document.querySelector<HTMLCanvasElement>('#canvas')!;
 const engine=new Engine(canvas,true,{preserveDrawingBuffer:true,stencil:true});
@@ -12,7 +13,11 @@ const camera=new ArcRotateCamera('camera',Math.PI/4,1.1,5,Vector3.Zero(),scene);
 camera.attachControl(canvas,true);
 const status=document.querySelector<HTMLElement>('#status')!;
 let lab:ReturnType<typeof createCharacterLab>|undefined;
-function mount(){lab=createCharacterLab(scene,camera,(tri,vox,label)=>{status.textContent=`${label} · ${vox} voxels · ${tri} triangles`;},document.querySelector<HTMLElement>('#content')!);}
+const captureReview=new URLSearchParams(location.search).get('capture-review')==='1';
+function mount(){
+ if(captureReview){document.body.dataset.captureReview='1';const host=createCaptureReview(scene,camera);lab=host;engine.resize();Object.assign(window,{__voxkeraReview:host});}
+ else lab=createCharacterLab(scene,camera,(tri,vox,label)=>{status.textContent=`${label} · ${vox} voxels · ${tri} triangles`;},document.querySelector<HTMLElement>('#content')!);
+}
 mount();
 const resize=()=>engine.resize();window.addEventListener('resize',resize);
 engine.runRenderLoop(()=>scene.render());

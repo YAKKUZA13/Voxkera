@@ -19,6 +19,7 @@ try {
   page.on('requestfailed',request=>errors.push(`${request.url()}: ${request.failure()?.errorText}`));
   page.on('response',response=>{if(response.status()>=400)errors.push(`${response.status()} ${response.url()}`);});
   await page.goto(`http://127.0.0.1:${server.httpServer.address().port}`,{waitUntil:'networkidle'});
+  assert.equal(await page.evaluate(()=>typeof window.__voxkeraReview),'undefined','Capture operations require their explicit opt-in route');
   const ready=async id=>page.waitForFunction(id=>document.body.dataset.characterReady===id&&window.__voxkeraDiagnostics?.().ready&&window.__voxkeraDiagnostics().frames>10,id,{timeout:60_000});
   await ready('warden');
   const counts=await page.evaluate(()=>window.__voxkeraDiagnostics());

@@ -9,6 +9,7 @@ Start with the [root README](../README.md#quick-start) to install the published 
 | Generate character JSON in an ordinary chat | [Chat authoring](chat-authoring.md) |
 | Turn reference images into recipes with the portable Skill | [AI-native authoring E1](ai-native/e1-portable-skill.md) |
 | Validate local assets with machine-readable diagnostics | [Asset CLI](ai-native/cli.md) |
+| Capture silhouette/albedo, game-size views and every clip's pose matrix | [Multi-pass render review](ai-native/render-review.md) |
 | Edit recipes with source history and reimport checks | [Studio](ai-native/studio.md) |
 | Review scene parameter boundaries and Tower baseline | [Scene audit](ai-native/scene-parameter-audit.md) |
 | Inspect deterministic Tower-local scene presets | [Scene presets](ai-native/scene-presets.md) |

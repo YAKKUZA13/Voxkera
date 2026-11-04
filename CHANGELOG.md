@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add bounded multi-pass Character v1 review captures: neutral/silhouette/albedo, true 64/128-pixel game views, all-clip quarter poses with socket dummies and source-bound contact sheets.
 - Add ID-based source comparison, before/after inspection and explicit comparison baselines without modifying recipe/history state.
 - Add local raster comparison with manual alignment, clickable JSON Pointer diagnostics and the reviewed black/gold knight example to Studio.
 - Add a source-backed Studio inspector for part/shape/palette/socket edits, bounded undo/redo, hash-guarded agent commands and validated export/reimport.
