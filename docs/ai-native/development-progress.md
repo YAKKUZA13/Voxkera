@@ -71,6 +71,8 @@ Commit each verified step with the configured repository author and no coauthor 
 - E5-03: RFC complete — opt-in authoring dialect direction, explicit version /
   capabilities, work semantics, migration/loss report and release gates.
   Private executable v1 lowering validated; see geometry-dialect-rfc.md.
+- E5-04: REVIEWED / patch layer not triggered — no observed brush task; current
+  corpus compile-cost measurements and reopening criteria in voxel-patch-decision.md.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
