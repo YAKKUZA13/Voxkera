@@ -76,7 +76,7 @@ the tapered-sweep result and must not be advertised as supported.
    is claimed by the single-part private spike.
 
 The private `lowerSweepToV1` example is source code plus executable tests on the
-research branch. It emits a valid current recipe **and** explicit losses; there
+research branch, commit `edddb53`. It emits a valid current recipe **and** explicit losses; there
 is no production CLI/editor export path that silently invokes it.
 
 ## Gates before public implementation

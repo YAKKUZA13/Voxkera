@@ -113,6 +113,16 @@ an npm release. Existing public validators remain authoritative.
 | E4-01 audit / baseline | `a42868b` |
 | E4-02 presets (Tower repository) | `4255379` |
 | E4-03 manifest / Outliner (Tower repository) | `d1241b8` |
+| E4-04 engine promotion decision | `4bce059` |
+| E5-01 failure analysis / owned probes | `e8e1946` |
+| E5-02 isolated spike review | `8ed5c10` (prototype branch `c7268f8`) |
+| E5-03 dialect / migration RFC | `4eb3859` (private lowering `edddb53`) |
+| E5-04 voxel patch decision / cost measurements | `bf817da` |
+| E6-01 360-trial streaming experiment | `61da0e5` |
+| E6-02 manifest / compiled cache | `57c43ca` |
+| E6-03 resource ownership / cancellation | `1cef786` |
+| E6-04 verified compressed source delivery | `e1e1d8e` |
+| Benchmark environment resume guard | `5b6b559` |
 
 Each implementation step has targeted verification and local logs. Voxkera full
 CI includes isolated tarball consumers; UI steps also run all browser suites.
@@ -123,3 +133,20 @@ Pre-existing `docs/publishing.md` changes are outside these implementation commi
 Tower's pre-existing `docs/sciens/asset-contract-roadmap.md` and
 `packages/voxel-lab/src/main.ts` edits are also preserved outside commits.
 No publishing, pushing, or source image redistribution is implied by local commits.
+
+## Final verification of E4-04 through E6-04 (2026-11-04)
+
+Voxkera full CI, isolated tarball consumers and all three browser suites passed
+after the E6 implementations and resume guard. Browser checks include the
+character runtime, real four-view rendering and Studio edit/history/reimport,
+attachments, reference review and responsive layout. Tower's artifact-only
+boundary/typecheck, asset tests, all nine RTS scripts and RTS browser interaction
+also passed. Logs are under `artifacts/ai-native/stages-final/` (`ci.log`,
+`browser.log`, `tower-typecheck.log`, `tower-assets.log`, `tower-rts.log`,
+`tower-rts-browser.log`). No Tower source was changed by these E5/E6 steps.
+
+The geometry worktree is clean on `research/e5-geometry`; its primitive and
+loss-aware lowering were not merged into main. All staged commits omit coauthor
+trailers. [Remaining conditions](remaining-stages.md#outcome-and-remaining-gates)
+distinguish completed local steps from the independent evaluation, public
+geometry migration, production scheduler and real-device release gates.

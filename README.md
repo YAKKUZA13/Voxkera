@@ -104,6 +104,8 @@ Open the local URL printed by Vite. Edit character recipes, inspect parts, chang
 
 The unreleased **Create with a chat** workflow exports a self-contained prompt for an ordinary chat, imports its JSON response and sends validation errors or visual revision notes back as a file. See [chat authoring](docs/chat-authoring.md). No model API key or repository access is needed in the authoring chat.
 
+Repository development also includes the [asset CLI and source-backed Studio](docs/README.md), plus isolated geometry and streaming experiments. [Stage progress](docs/ai-native/development-progress.md) records implementation commits, measured results and open release gates; these local tools are separate from the published 0.1.0 packages.
+
 ## Documentation
 
 - [Documentation index](docs/README.md) — choose a package and find the relevant guide.
