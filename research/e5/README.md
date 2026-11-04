@@ -57,3 +57,10 @@ primitive is never smuggled through the v1 recipe compiler.
 Outcome: go for versioning/migration RFC and a larger independent study; no merge
 into the production schema. The ten balanced analytic references are controlled
 probes, not ten fresh user images or the separate 20-reference AI study.
+
+E5-03 adds the isolated `lowerSweepToV1` example and executable lowering tests.
+It validates source, bounds expansion to 64 ellipsoids, runs the real v1 compiler
+and returns canonical source/recipe hashes, occupied-cell delta and explicit
+geometry/editability loss metadata. The caller must retain that report and the
+original authoring source; no production CLI/editor performs this conversion.
+Full CI/packed consumers passed, followed by the targeted canonical-hash guard.
