@@ -21,7 +21,10 @@ Outliner, исследовательская ветка и сохранённы�
 [evaluation-pilot.md](evaluation-pilot.md): 12 собственных иллюстраций, планы A/B
 и отдельной C, валидаторы и анонимная форма. Само исследование не выполнено:
 модель ещё не выбрана, признаки не утверждены независимым человеком, реальных
-прогонов/оценок нет. Следующая инженерная задача — source animation editor.
+прогонов/оценок нет. Source animation editor теперь реализован в
+[studio.md](studio.md#spec-020910-follow-up-animation-source-editor): clips/tracks/
+keys/events, история и round-trip. Следующий инженерный шаг — структурные
+операции parts/sockets; затем отдельный split/merge.
 
 ## Как читать статусы
 
@@ -43,7 +46,7 @@ Outliner, исследовательская ветка и сохранённы�
 | 00, SPEC: сквозной путь | Skill → v1 → CLI → Babylon → исправление исходника работает | Нет завершённой демонстрации всего нового reference-to-game пути с одобренным результатом; нет launch-видео из PRD |
 | 01: исследовательские гипотезы | Сняты локальные технические данные, есть исходный baseline | H1/H2 о выигрышах времени/стоимости и game-ready качестве не доказаны; технические проверки их не заменяют |
 | 02: US-01/02/03/04 | Portable prompt, импорт, диагностические указатели, четыре камеры, исходные правки и round-trip | Visual approval образцов не завершён; критерии целевого игрового масштаба и всего delivery-пути закрыты частично |
-| 02: US-05/06/07/08 | Публичные templates/instances, статический/шарнирный v1 wrapper, отказы, локальные команды | Новые E1-рецепты не найдены в игровом consumer-контенте Tower; единый сохраняемый corrective workflow отсутствует |
+| 02: US-05/06/07/08 | Публичные templates/instances, статический/шарнирный v1 wrapper, отказы, локальные команды и сохраняемый review project | Новые E1-рецепты не найдены в игровом consumer-контенте Tower; сквозной delivery нового ассета через Studio в реальный consumer остаётся открытым |
 | 03: границы / ADR-001/002/003/005/006/007/008 | Схемы и корни пакетов сохранены, исходник является источником истины, статусы не приравниваются к сходству | Общего маршрутизатора Character/Building для authoring нет; не следует добавлять новый пакет ради одной обёртки |
 | 03 ADR-004, 05: provenance, состояния | Реализован review project: source/context hashes, intake/features/issues, PNG evidence, импорт/экспорт, устаревание решения и неподтверждённые imported claims | Старые E1 sidecar остаются отдельными историческими отчётами; независимое визуальное одобрение не получено |
 | 05: bounded correction / delivery | baseHash-команды, сохраняемый журнал, лимит 8 current-hash agent-попыток, включая rejected/no-op; пример плеч +20% | Решение об улучшении/остановке по качеству принимает человек/агент; автоматический судья сходства не реализован и не подменяется счётчиком |
@@ -54,7 +57,7 @@ Outliner, исследовательская ветка и сохранённы�
 | 08: pose stress / visual gates | Универсальная quarter-pose matrix всех клипов, dummy sockets, finite transforms, exact rest reset и montage; per-feature review в проекте | Непрерывная проверка пересечений/правдоподобия движений и настоящее человеческое одобрение не подтверждены |
 | 09: минимальный Studio | Picking, выбор части, parent/pivot, box/ellipsoid, palette/socket position, undo/redo, diff/conflicts, export/reimport | Более широкий редактор не закончен: структурные операции над parts/sockets и управление их связями, split/merge как отдельная P2-возможность |
 | 09: review / persistence | Открываемый проект сохраняет source, reference по opt-in, alignment, camera/resolution/clip/time, intake/review/evidence/journal | Transient undo/redo stack не сериализуется; autosave допускается позже и не является blocker MVP |
-| 02 P1–P2, 09, 10: animation authoring | Выбор, проигрывание и seek существующих клипов, сохранение времени при правках | Нет редактора ключей/треков/длительности/событий, команд истории этих правок и их e2e round-trip; timeline сейчас preview-only |
+| 02 P1–P2, 09, 10: animation authoring | Source CRUD clips/tracks/keys/events, duration/loop/retarget/interpolation, атомарная история, 10 e2e round-trips, реальные poses/attachments и seek без событий | Визуальная правдоподобность новых движений требует отдельной приёмки; IK/blend trees/root motion остаются будущими RFC |
 | 10: runtime / rig | Rest/YXZ/иерархия/сокеты и независимость инстансов тестируются | Полная визуальная матрица всех образцов и игровой пример нового ассета остаются; IK/blend tree/root motion — отдельные будущие RFC |
 | 11: CLI | validate, inspect, schema export, render, review; JSON/exit semantics, packed-consumer smoke; отдельный pilot CLI | Нет skill doctor/print, pack в общем CLI, устанавливаемого npm binary; первые/последние из них planned/optional, не условие P0 |
 | 12: параметры / сцены | Tower ritual presets, seeded baseline, Outliner, picking, placement/snap, copy/remove, history | Только generator ritual-sanctum и максимум четыре экземпляра; нет общего каталога character/building/prop, transform gizmos, multi-select, authoring group/mirror/row и zones |
@@ -144,7 +147,8 @@ Outliner, исследовательская ветка и сохранённы�
 
 Пункты 1–2 реализованы после аудита; инфраструктура пункта 3 подготовлена, а его
 реальные экспериментальные данные и независимые оценки остаются открытыми.
-Следующий инженерный шаг — пункт 4. Пункты 1–3 возвращают
+Animation-часть пункта 4 реализована; следующий инженерный шаг — его структурные
+операции parts/sockets, затем самостоятельный split/merge. Пункты 1–3 возвращают
 проверку реального качества в основной путь прежде, чем расширять движок новыми
 абстракциями. Текущие условные отказы от brush/GLB/IK остаются обоснованными:
 большое число документов не превращает каждое их предложение в обязательство MVP.

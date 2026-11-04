@@ -11,7 +11,7 @@ Commit each verified step with the configured repository author and no coauthor 
 The checkpoints below record narrow backlog deliveries, not completion of the
 entire product specification. [The full coverage audit](spec-coverage-audit.md)
 supersedes any broader interpretation of COMPLETE. Studio is a working minimum
-slice; animation authoring remains incomplete. Persistent review projects have
+slice; structural parts/sockets and split/merge remain incomplete. Persistent review projects have
 since been implemented as described in review-project.md.
 Scene editing is Tower ritual-specific. E5 remains research/RFC, and E6 helpers
 remain experimental rather than an integrated runtime asset manager. Independent
@@ -21,11 +21,19 @@ SPEC-08/20 render passes, game-size views and generalized quarter-pose matrix
 are now implemented; see render-review.md. Source-bound review projects/correction
 state are implemented in review-project.md. SPEC-22 pilot infrastructure is
 prepared in evaluation-pilot.md; actual model trials/human evaluation remain open.
-Next ready engineering work: source animation editor. See the audit for the
+Source animation authoring is now implemented in studio.md. Next ready
+engineering work: structural parts/sockets, then split/merge. See the audit for the
 complete ordered queue and evidence.
 
 ## Checkpoints
 
+- SPEC-02/09/10 follow-up: IMPLEMENTED local source animation editor — clips,
+  tracks, keys and notification events CRUD; duration/loop/retarget/interpolation;
+  chronological retiming, immutable atomic history, guarded agent patches and
+  canonical export/reimport. Browser evidence includes actual poses/attachments,
+  authored playback markers, event-free seek and ten round trips. See studio.md.
+  Full CI/tarballs and all seven browser suites passed on the final implementation.
+  Public v1/v3/API/package versions unchanged; no new human fidelity approval.
 - SPEC-22 follow-up: PREPARED infrastructure — 12 owned PNG/SVG references,
   rights/hashes/holdout registry, 72 A/B + separate 36 C requests, fixed draft protocol,
   identity/usage/evidence validators and anonymous offline human-rating page.

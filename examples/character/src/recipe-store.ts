@@ -1,5 +1,6 @@
 import { loadCharacterRecipe, type CharacterRecipeV1, type CharacterAssetIssue } from '@voxkera/engine-recipe';
 import { compileCharacterAsset, type CompiledCharacterAsset } from '@voxkera/voxel-core';
+import { animationCommandFields, applyAnimationEdit } from './animation-edits.js';
 
 export interface RecipeSnapshot { readonly recipe: CharacterRecipeV1; readonly text: string; readonly hash: string }
 export type EditResult = { ok: true; snapshot: RecipeSnapshot; asset: CompiledCharacterAsset }
@@ -17,6 +18,7 @@ async function snapshot(recipe: CharacterRecipeV1): Promise<RecipeSnapshot> {
   return freeze({ recipe: clone, text, hash: [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('') });
 }
 const commandFields: Record<string, string[]> = {
+  ...animationCommandFields,
   'set-part-pivot': ['partId', 'value'], 'set-part-parent': ['partId', 'parentId'],
   'set-socket-position': ['socketId', 'value'], 'set-palette-color': ['paletteId', 'value'],
   'set-box-bounds': ['partId', 'shapeIndex', 'min', 'max'],
@@ -54,10 +56,15 @@ export class RecipeStore {
     try {
       for (const raw of commands) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return rejected('InvalidCommand', 'Edit command must be an object');
-        const command = raw as Record<string, unknown>, type = command.type;
+        const command = structuredClone(raw) as Record<string, unknown>, type = command.type;
         if (typeof type !== 'string' || !Object.hasOwn(commandFields, type)) return rejected('UnsupportedEdit', 'Unsupported edit command');
         const fields = commandFields[type]!;
         if (Object.keys(command).some(key => key !== 'type' && !fields.includes(key)) || fields.some(key => !Object.hasOwn(command, key))) return rejected('InvalidCommand', 'Edit command has missing or unknown fields');
+        if (Object.hasOwn(animationCommandFields, type)) {
+          const error = applyAnimationEdit(recipe, command);
+          if (error) return { ok: false, errors: [error] };
+          continue;
+        }
         if (type === 'set-socket-position') {
           const socket = recipe.sockets.find(item => item.id === command.socketId);
           if (!socket) return rejected('EditTargetMissing', 'Socket does not exist');

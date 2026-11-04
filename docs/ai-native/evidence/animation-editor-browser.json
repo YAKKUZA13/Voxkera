@@ -1,0 +1,67 @@
+{
+  "ok": true,
+  "sourceHash": "08b411dd6c4d6e5f51734fe4a7aa2123842c61e7b90d789c2d694a22a8b98183",
+  "newClipHash": "45bc56f22091b43c9c26aba011acef416df81b82e31a3595d3c35578e186c0e9",
+  "roundTrips": 10,
+  "actualSocketPoses": {
+    "rest": [
+      0,
+      0.40625,
+      0
+    ],
+    "moved": [
+      0.125,
+      0.40625,
+      0
+    ],
+    "stepped": [
+      0,
+      0.40625,
+      0
+    ],
+    "halfway": [
+      0.0625,
+      0.40625,
+      0
+    ]
+  },
+  "checks": [
+    "clips/tracks/keys/events CRUD",
+    "linear/step actual pose",
+    "duplicate event IDs",
+    "playback emits authored marker",
+    "seek emits no events",
+    "equipment attachment <1e-6",
+    "atomic invalid duration and duplicate key",
+    "undo/redo",
+    "rename and remove clip",
+    "duration clamps preview",
+    "agent edit and stale rejection",
+    "expanded mobile layout"
+  ],
+  "visualApproval": "not evaluated",
+  "scope": "Automated source animation editing/runtime assertions; not independent human visual approval",
+  "evidence": [
+    {
+      "file": "docs/media/ai-native/studio-animation.png",
+      "sha256": "10cff6f9d845fc9a3f395067b977435805357c6c9cde5a156ed2337567b39f99"
+    },
+    {
+      "file": "docs/media/ai-native/studio-animation-overview.png",
+      "sha256": "b7ee86003a4183e25baf35b7b91adee2cb7f773e67e07ff043b5e56a1215666a"
+    },
+    {
+      "file": "docs/ai-native/evidence/copper-owl-animation.json",
+      "sha256": "08b411dd6c4d6e5f51734fe4a7aa2123842c61e7b90d789c2d694a22a8b98183"
+    }
+  ],
+  "logs": "artifacts/ai-native/animation-editor/{ci-final,browser-final}.log",
+  "code": {
+    "examples/character/src/animation-edits.ts": "52b55646faf6c4b6024b3b7c31c9f7873134682e89cd37e76132b67d0eaf337c",
+    "examples/character/src/animation-inspector.ts": "d03c09fba29ef1f3d4030e8a4e6830f7305f1c9d59078591c30da33d184c3227",
+    "examples/character/src/recipe-store.ts": "80f6c886c68e41d76e86cf5ae843c871016d49879793ca2ca507b985f00213c9",
+    "examples/character/src/character-lab.ts": "137481c498b3fef2f58b7c6dd3ec7e6dcbcbe39590ad22f3130cd31f5cc160cb",
+    "tests/smoke-animation-editor.ts": "33e036ead59dce6b2ec2a1c57b4d80d63746c675ab50f13ef4683d60095bc929",
+    "scripts/smoke-animation-editor.mjs": "e2f2e7bad64d2ecfc17dff9423503e9453d25e31fe9c203bc3b5c79512b51313"
+  }
+}

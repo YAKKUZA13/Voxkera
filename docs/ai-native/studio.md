@@ -10,7 +10,8 @@ before applying an agent edit.
 
 Edits use `{baseHash, commands:[...]}` outside the strict recipe. Supported commands:
 set-part-pivot/parent, set-socket-position, set-palette-color, set-box-bounds,
-set-ellipsoid, set-shape-color, add-shape and remove-shape. Targets use stable part /
+set-ellipsoid, set-shape-color, add-shape and remove-shape; animation commands are
+listed below. Targets use stable part /
 socket / palette IDs and a shape index scoped to that source hash. Unknown command
 types/fields or missing targets fail without changing source. Batches contain 1..64
 commands; they are atomic. Value ranges, graph references and actual geometry
@@ -112,7 +113,8 @@ reject a stale-hash edit without changing the valid preview/source.
 
 ## E3-05: timeline and pose stress review
 
-The existing timeline remains preview-only. A socket edit preserves selected
+At the E3-05 checkpoint the timeline was preview-only; the source editor below
+now adds animation authoring. A socket edit preserves selected
 clip and sampled time, then reattaches equipment by stable socket ID. The browser
 suite samples all authored key times and 0/25/50/75/100% for every generated
 owl clip (`scan`, `flap`, `alert`), including rotation and translated head poses.
@@ -129,3 +131,67 @@ Screenshots below show the real production Studio bundle and E1 knight recipe.
 ![Studio with the reviewed knight](../media/ai-native/studio-knight.png)
 
 ![Source changes before and after a pivot edit](../media/ai-native/studio-source-changes.png)
+
+## SPEC-02/09/10 follow-up: animation source editor
+
+Open **Animation source editor** in the right panel. Add a clip on the selected
+part, select its track and edit time, rotation, translation and interpolation.
+Clip ID/duration/loop, track targets, keys and notification events support
+add/update/remove. Selecting a clip also selects its preview. **Seek to selected
+key** samples the exact authored time without dispatching events. No clip is
+automatically added to a static asset.
+
+All actions go through RecipeStore, public validation/compilation, canonical
+export, history and the review-project source journal. Raw drafts/busy operations
+lock these controls. A rejected edit preserves source/hash, history and preview.
+Changing duration never silently rescales/deletes keys or events: an incompatible
+duration fails. After a valid reduction, preview time clamps to the new duration;
+removing the active clip returns to rest. Rotation is Euler radians, YXZ;
+translation remains relative to rest in model-grid units.
+
+Local agent command fields (all required, unknown fields rejected):
+
+| Type | Fields besides `type` |
+|---|---|
+| `add-clip` | `clip` (complete public v1 clip) |
+| `set-clip` | `clipId`, `id`, `duration`, `loop` |
+| `remove-clip` | `clipId` |
+| `add-track` | `clipId`, `track` (complete public v1 track) |
+| `set-track` | `clipId`, `partId`, `part`, `interpolation` |
+| `remove-track` | `clipId`, `partId` |
+| `add-key` | `clipId`, `partId`, `key` (`time`, `rotation`, `translation`) |
+| `set-key` | `clipId`, `partId`, `keyIndex`, `key` |
+| `remove-key` | `clipId`, `partId`, `keyIndex` |
+| `add-event` | `clipId`, `event` (`id`, `time`) |
+| `set-event` | `clipId`, `eventIndex`, `event` |
+| `remove-event` | `clipId`, `eventIndex` |
+
+Wrap these in the existing `{baseHash, commands}` patch envelope. Track identity
+is its unique part ID within the clip. Keys/events use source-scoped indices:
+v1 permits repeated event IDs. Add/retime operations sort keys/events by time;
+duplicate key times fail validation, while equal event times remain legal.
+Indices in a multi-command transaction address its evolving private clone,
+so remove several indices in descending order. Removing the final key/track fails
+unless the same atomic transaction supplies a replacement or removes the clip.
+The public engine schema, exports and package versions remain unchanged.
+
+`tests/smoke-animation-editor.ts` verifies command coverage, sampled linear/step
+poses, chronological retiming, duplicate event IDs, invalid/oversized batches,
+immutable history and reimport. `node scripts/smoke-animation-editor.mjs` uses
+the production bundle for actual source CRUD, posed sockets/attachments (<1e-6
+world units), authored playback markers, seek without events, ten file round
+trips, undo/redo, clip rename/removal, duration clamping, guarded agent patches
+and expanded mobile layout. Logs/artifacts: `artifacts/ai-native/animation-editor/`.
+The committed browser report and screenshot show automated workflow evidence,
+not independent human approval or animation aesthetics acceptance.
+
+Full `npm run ci` and all seven `npm run smoke:browser` suites passed after the
+final implementation (2026-11-04). [Browser report](evidence/animation-editor-browser.json)
+includes exact source/code/screenshot hashes; [the edited owl source](evidence/copper-owl-animation.json)
+can be imported directly into Studio. No new Tower runtime test is claimed by
+this editor-only step; isolated public tarball consumers passed within CI.
+
+![Animation source editor with authored owl pose](../media/ai-native/studio-animation.png)
+
+Next within audit item 4: structural part/socket operations, then the separate
+split/merge step with relationship and transform preservation.

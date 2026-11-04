@@ -13,6 +13,7 @@ import type { LabScene } from './types.js';
 import { downloadText, readChatRecipe } from './chat-io.js';
 import { RecipeStore, type EditResult } from './recipe-store.js';
 import { createCharacterInspector } from './character-inspector.js';
+import { createAnimationInspector } from './animation-inspector.js';
 import { createReferenceReview } from './reference-review.js';
 import { pointerRange, showIssues } from './source-navigation.js';
 import { createSourceComparison } from './source-comparison.js';
@@ -42,7 +43,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     <p id="character-validation" role="status"></p>
     <label>Clip</label><select id="character-clip"></select>
     <label><input id="character-play" type="checkbox" checked> Play</label>
-    <label>Time (seconds)</label><input id="character-time" type="range" min="0" max="1" step="0.01" value="0">
+    <label>Time (seconds)</label><input id="character-time" type="range" min="0" max="1" step="any" value="0">
     <label>Review view</label><select id="character-view">
       <option value="three-quarter">Three-quarter</option><option value="front">Front (+Z)</option>
       <option value="side">Side (+X)</option><option value="back">Back (-Z)</option><option value="custom">Custom camera</option>
@@ -97,6 +98,14 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   const comparisonHost = document.createElement('div'); comparisonHost.id = 'source-comparison';
   document.querySelector('#editor-errors')!.after(comparisonHost);
   const comparison = createSourceComparison(comparisonHost, navigate);
+  const animationHost = document.createElement('div'); animationHost.id = 'animation-inspector';
+  comparisonHost.after(animationHost);
+  const animation = createAnimationInspector(animationHost, {
+    store: () => store,
+    edit: commands => { play.checked = false; elapsed = Number(time.value); return applyEdit(commands); },
+    selectClip: id => { if (clips.value !== id) { clips.value = id; changeClip(); } else inspect(); },
+    seek: seconds => { play.checked = false; elapsed = seconds; time.value = String(seconds); },
+  });
   const projectHost=document.createElement('div');projectHost.id='review-project';comparisonHost.after(projectHost);
   const projectPanel=createReviewProjectPanel(projectHost,{current:()=>project,run:job=>{void runProject(job);},open:file=>{void openProject(file);},save:includeReference=>{void runProject(p=>{p.setPresentation(presentation());downloadText(`${asset!.recipe.id}.review-project.json`,p.exportText(includeReference),'application/json');});},capture:()=>{void runProject(async p=>{const hash=store!.snapshot.hash;play.checked=false;const clip=durations.get(clips.value);if(clip)elapsed=clip.loop?elapsed%clip.duration:Math.min(elapsed,clip.duration);time.value=String(elapsed);if(clip)elapsed=Number(time.value);for(let i=0;i<120;i++){await new Promise<void>(resolve=>requestAnimationFrame(()=>resolve()));if(i>1&&scene.isReady())break;if(i===119)throw new Error('Viewport readiness timeout');}if(project!==p||dirty||store?.snapshot.hash!==hash)throw new Error('Source changed during viewport capture');if(scene.getActiveMeshes().length===0)throw new Error('No model visible in current viewport');const view=presentation(),canvas=document.querySelector<HTMLCanvasElement>('#canvas')!;const image=await imageFromBytes(decodeBytes(canvas.toDataURL('image/png').split(',')[1],1000000),'image/png','viewport.png',1000000);await p.addEvidence(image,view,hash);});},navigate});
   function navigate(path: string) {
@@ -129,6 +138,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     const socket = asset?.recipe.sockets.find(socket => socket.id === socketSelect.value);
     content.querySelector('#character-inspect')!.textContent = JSON.stringify({ part, socket }, null, 2);
     inspector.refresh(store, partSelect.value, socketSelect.value, dirty, busy);
+    animation.refresh(store, clips.value, partSelect.value, dirty || busy);
     comparison.refresh(store?.snapshot, dirty || busy);
     projectPanel.refresh(project,dirty||busy,dirty);reference.setDisabled(busy);
   }
@@ -166,7 +176,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   }
   function mountAsset(nextAsset: NonNullable<typeof asset>, preserve: boolean) {
     inspector.error('');
-    const selected = { part: partSelect.value, socket: socketSelect.value, clip: clips.value, elapsed, equipped: equippedSocketId };
+    const selected = { part: partSelect.value, socket: socketSelect.value, clip: clips.value, elapsed: Number(time.value), equipped: equippedSocketId };
     const nextRig = createCharacterAssetRig(scene, nextAsset);
     equipment?.dispose(); equipment = undefined; delete document.body.dataset.equipmentReady; rig?.dispose();
     equippedSocketId = undefined;
@@ -192,7 +202,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       marker.onDisposeObservable.addOnce(() => markerMat.dispose());
     }
     clips.replaceChildren(new Option('Rest pose', ''), ...asset.recipe.clips.map(clip => new Option(clip.id, clip.id)));
-    clips.value = preserve && (selected.clip === '' || asset.recipe.clips.some(c => c.id === selected.clip)) ? selected.clip : asset.recipe.clips[0]?.id ?? '';
+    clips.value = preserve ? (asset.recipe.clips.some(c => c.id === selected.clip) ? selected.clip : '') : asset.recipe.clips[0]?.id ?? '';
     if (clips.value) rig.play(clips.value);
     partSelect.replaceChildren(...asset.recipe.parts.map(part => new Option(part.id, part.id)));
     socketSelect.replaceChildren(...asset.recipe.sockets.map(socket => new Option(socket.id, socket.id)));
@@ -200,8 +210,10 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (preserve && asset.recipe.sockets.some(s => s.id === selected.socket)) socketSelect.value = selected.socket;
     explode.value = '0'; inspect();
     durations = new Map(asset.recipe.clips.map(clip => [clip.id, { duration: clip.duration, loop: clip.loop }]));
-    elapsed = preserve ? selected.elapsed : 0; time.value = String(elapsed);
-    time.max = String(asset.recipe.clips.find(clip => clip.id === clips.value)?.duration ?? 1);
+    const duration = durations.get(clips.value)?.duration;
+    elapsed = preserve && duration !== undefined ? Math.max(0, Math.min(selected.elapsed, duration)) : 0;
+    time.max = String(duration ?? 1); time.value = String(elapsed);
+    if (clips.value) rig.sampleClip(clips.value, elapsed);
     content.querySelector('#character-contract')!.textContent = 'Review targets (not auto-approved): ' + asset.recipe.quality.criticalFeatures.join('; ');
     content.querySelector<HTMLSelectElement>('#character-fixture')!.value = '';
     onStats(meshes.reduce((sum, mesh) => sum + mesh.getTotalIndices() / 3, 0), asset.metrics.voxels, `character v1 / ${asset.recipe.id} / ${meshes.length} parts`);
@@ -263,10 +275,12 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(true); }
     } catch (error) { if (!disposed && version === requestVersion) errors.textContent = String(error); }
   };
-  clips.onchange = () => {
+  function changeClip() {
     elapsed = 0; time.value = '0'; time.max = String(durations.get(clips.value)?.duration ?? 1);
     if (clips.value) rig?.play(clips.value, { fadeSeconds: .15 }); else rig?.stop();
-  };
+    inspect();
+  }
+  clips.onchange = changeClip;
   partSelect.onchange = inspect; socketSelect.onchange = inspect;
   explode.oninput = () => { play.checked = false; };
   const pointerObserver = scene.onPointerObservable.add(event => {
@@ -359,7 +373,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (disposed) return;
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     scene.getEngine().onResizeObservable.remove(fitObserver);
-    store?.cancelPending(); comparison.dispose(); inspector.dispose(); reference.dispose();projectPanel.dispose(); window.removeEventListener('keydown', keyboard);
+    store?.cancelPending(); comparison.dispose(); animation.dispose(); inspector.dispose(); reference.dispose();projectPanel.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
     delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;
