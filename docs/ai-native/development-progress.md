@@ -85,6 +85,10 @@ Commit each verified step with the configured repository author and no coauthor 
   late-result cleanup, bounded physical work, pinned LRU and backend-instance
   ownership. Full CI/pack and real NullEngine resource teardown passed; see
   resource-ownership.md. No production scheduler or device-performance claim.
+- E6-04: COMPLETE optional lossless delivery prototype — gzip/Brotli content
+  chunks and versioned loss/provenance sidecar, bounded verified decompression,
+  exact four-recipe round trips. Full CI/pack passed; see source-compression.md.
+  GLB conversion remains deferred with explicit semantic-loss gates.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 

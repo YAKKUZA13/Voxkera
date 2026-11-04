@@ -1,0 +1,32 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import {buildAssetManifest,sha256} from '../research/e6/content-cache.mjs';
+import {packSourceBundle,unpackSourceBundle,validateCompressedManifest,parseCompressedManifest} from '../research/e6/compression.mjs';
+const compiler={version:'0.1.0',schemaSha256:'1'.repeat(64),artifactSha256:'2'.repeat(64)};
+const inputs=['moss-courier','reef-ray','signal-lantern','black-gold-knight'].map(id=>({id,text:fs.readFileSync(`skills/voxkera-assets/assets/${id}.json`,'utf8'),dependencies:[]}));
+inputs.push({...inputs[0],id:'alias'});
+const{manifest,contents}=await buildAssetManifest(inputs,compiler);
+for(const codec of ['gzip','brotli']){
+ const bundle=await packSourceBundle(manifest,contents,codec),again=await packSourceBundle(manifest,contents,codec);
+ assert.equal(bundle.metadata.chunks.length,4);assert.deepEqual(bundle.metadata.losses,[]);assert.deepEqual(again,bundle);
+ const decoded=await unpackSourceBundle(parseCompressedManifest(JSON.stringify(bundle.metadata)),bundle.encoded);
+ assert.deepEqual(decoded.contents,contents);assert.deepEqual(decoded.manifest,manifest);
+ const corrupt=new Map(bundle.encoded),key=corrupt.keys().next().value,body=Buffer.from(corrupt.get(key));body[body.length-1]^=1;corrupt.set(key,body);
+ await assert.rejects(unpackSourceBundle(bundle.metadata,corrupt),e=>e.code==='CompressedHashMismatch');
+ const truncated=new Map(bundle.encoded);truncated.set(key,body.subarray(1));await assert.rejects(unpackSourceBundle(bundle.metadata,truncated),e=>e.code==='ChunkByteMismatch');
+ const unsafe=structuredClone(bundle.metadata);unsafe.chunks[0].path='../escape';assert.throws(()=>validateCompressedManifest(unsafe),e=>e.code==='UnsafeChunkPath');
+ const losses=structuredClone(bundle.metadata);losses.losses.push('sockets');assert.throws(()=>validateCompressedManifest(losses),e=>e.code==='UnexpectedLoss');
+ const count=structuredClone(bundle.metadata);count.chunks.push(count.chunks[0]);assert.throws(()=>validateCompressedManifest(count),e=>e.code==='ChunkCount');
+ const unknown=structuredClone(bundle.metadata);unknown.url='https://example.com';assert.throws(()=>validateCompressedManifest(unknown),e=>e.code==='InvalidPackage');
+ const source=structuredClone(bundle.metadata);source.chunks[0].sha256='f'.repeat(64);assert.throws(()=>validateCompressedManifest(source),e=>e.code==='ChunkIdentity');
+}
+const bomb=await packSourceBundle(manifest,contents,'gzip'),chunk=bomb.metadata.chunks[0],expanded=gzipSync(Buffer.alloc(chunk.bytes+100000,65));
+chunk.compressedBytes=expanded.length;chunk.compressedSha256=await sha256(expanded);bomb.encoded.set(chunk.path,expanded);
+await assert.rejects(unpackSourceBundle(bomb.metadata,bomb.encoded),e=>e.code==='DecodeFailed');
+const wrong=await packSourceBundle(manifest,contents,'gzip'),first=wrong.metadata.chunks[0],altered=Buffer.from(contents.get(first.sha256).replace('character','characteR'));
+const recompressed=gzipSync(altered);first.compressedBytes=recompressed.length;first.compressedSha256=await sha256(recompressed);wrong.encoded.set(first.path,recompressed);
+await assert.rejects(unpackSourceBundle(wrong.metadata,wrong.encoded),e=>e.code==='SourceHashMismatch');
+await assert.rejects(packSourceBundle(manifest,contents,'zip'),e=>e.code==='UnsupportedCodec');
+assert.throws(()=>parseCompressedManifest('{'),e=>e.code==='InvalidJson');
+console.log('PASS lossless source compression: actual E1 corpus, aliases, deterministic gzip/Brotli, exact round trips, corruption/path/loss guards and bounded decompression');

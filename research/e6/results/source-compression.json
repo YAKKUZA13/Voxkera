@@ -1,0 +1,122 @@
+{
+  "kind": "source-compression-evidence",
+  "node": "v24.13.0",
+  "zlib": "1.3.1-470d3a2",
+  "brotli": "1.1.0",
+  "compiler": {
+    "version": "0.1.0",
+    "schemaSha256": "2489d0f349684423157cd0ca85c4cc3ea969975c6a5e9d6c2d729b52eed7cd07",
+    "artifactSha256": "532b87e85b1f8ede2fdebb7cb4f86ca0f67da1a39e5bf504d2862362cc600e58"
+  },
+  "sourceFiles": [
+    {
+      "id": "moss-courier",
+      "originalBytes": 20836,
+      "originalSha256": "6b77849fa60fb53558d30b3cafdd4fb1ea48161a8bd8abc5232290c636b97463"
+    },
+    {
+      "id": "reef-ray",
+      "originalBytes": 12177,
+      "originalSha256": "a5a7cb7928cf04d843e302388292a105276cff7239922bc65445c9ff7da7d578"
+    },
+    {
+      "id": "signal-lantern",
+      "originalBytes": 17815,
+      "originalSha256": "fd6c70861fa8b385a569d28df35a8689623ef779c6bef9104390697eae76aca8"
+    },
+    {
+      "id": "black-gold-knight",
+      "originalBytes": 73198,
+      "originalSha256": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e"
+    }
+  ],
+  "normalization": "sorted-json-v1 before compression; exact normalized bytes restored",
+  "codecs": [
+    {
+      "codec": "gzip",
+      "settings": {
+        "level": 9
+      },
+      "sourceBytes": 43447,
+      "compressedBytes": 8342,
+      "metadataBytes": 3140,
+      "totalTransportBytes": 11482,
+      "payloadReductionPercent": 80.79959490873938,
+      "roundTrip": "exact normalized UTF-8 bytes and validated Character v1",
+      "losses": [],
+      "chunks": [
+        {
+          "sha256": "2d5f84832f27d1b36b9c8b044f59bec619ababe48b8aa30b3c3b651a3a8c9fcf",
+          "bytes": 6845,
+          "compressedSha256": "0d4f42ff663da7c2fccced3e78d26517c215af5b7332ced6495f05c13eedab6d",
+          "compressedBytes": 1645,
+          "path": "./assets/2d5f84832f27d1b36b9c8b044f59bec619ababe48b8aa30b3c3b651a3a8c9fcf.json.gz"
+        },
+        {
+          "sha256": "c9cf705110390c27cadcc8f1b794a5193638e5a9e36decf8f4cb3075b42dd4a5",
+          "bytes": 9088,
+          "compressedSha256": "5e046bd24796877b6c306ca42e4ccd6b14bbd35e93ac333ccff8995c38acfbcc",
+          "compressedBytes": 1794,
+          "path": "./assets/c9cf705110390c27cadcc8f1b794a5193638e5a9e36decf8f4cb3075b42dd4a5.json.gz"
+        },
+        {
+          "sha256": "c62dea5d01b935b2021e51cc656e04e3a091b31d8b2d0c0553f58735866bd6c8",
+          "bytes": 5758,
+          "compressedSha256": "ec2474b9fbb16dedeeba9977a4ffa50af8dbcd24fe92e47855e506b8174ccfbf",
+          "compressedBytes": 1447,
+          "path": "./assets/c62dea5d01b935b2021e51cc656e04e3a091b31d8b2d0c0553f58735866bd6c8.json.gz"
+        },
+        {
+          "sha256": "71ad2b74b1e7737d92c312f4900f2bebd9d87f275b6080f1a371f7d944611c3b",
+          "bytes": 21756,
+          "compressedSha256": "c6a4680e46ed709152700c82d17571c513a0ce3f2d322f9daaae0651488e4d75",
+          "compressedBytes": 3456,
+          "path": "./assets/71ad2b74b1e7737d92c312f4900f2bebd9d87f275b6080f1a371f7d944611c3b.json.gz"
+        }
+      ]
+    },
+    {
+      "codec": "brotli",
+      "settings": {
+        "quality": 5
+      },
+      "sourceBytes": 43447,
+      "compressedBytes": 7697,
+      "metadataBytes": 3142,
+      "totalTransportBytes": 10839,
+      "payloadReductionPercent": 82.28416231270283,
+      "roundTrip": "exact normalized UTF-8 bytes and validated Character v1",
+      "losses": [],
+      "chunks": [
+        {
+          "sha256": "2d5f84832f27d1b36b9c8b044f59bec619ababe48b8aa30b3c3b651a3a8c9fcf",
+          "bytes": 6845,
+          "compressedSha256": "5da41f415f574457ea9e38abd7d26c161d13022c1da7006419ed2ff91e1c5e79",
+          "compressedBytes": 1543,
+          "path": "./assets/2d5f84832f27d1b36b9c8b044f59bec619ababe48b8aa30b3c3b651a3a8c9fcf.json.br"
+        },
+        {
+          "sha256": "c9cf705110390c27cadcc8f1b794a5193638e5a9e36decf8f4cb3075b42dd4a5",
+          "bytes": 9088,
+          "compressedSha256": "ca83e0ece255ad1fd5d3fb4600a8792881955be161b4ead7d475fb6ce8226e17",
+          "compressedBytes": 1681,
+          "path": "./assets/c9cf705110390c27cadcc8f1b794a5193638e5a9e36decf8f4cb3075b42dd4a5.json.br"
+        },
+        {
+          "sha256": "c62dea5d01b935b2021e51cc656e04e3a091b31d8b2d0c0553f58735866bd6c8",
+          "bytes": 5758,
+          "compressedSha256": "43fbdc4a723207e397048c0db13074f42cf1a47f21dc8a6dc821c606ac76101c",
+          "compressedBytes": 1343,
+          "path": "./assets/c62dea5d01b935b2021e51cc656e04e3a091b31d8b2d0c0553f58735866bd6c8.json.br"
+        },
+        {
+          "sha256": "71ad2b74b1e7737d92c312f4900f2bebd9d87f275b6080f1a371f7d944611c3b",
+          "bytes": 21756,
+          "compressedSha256": "3fc0f4076a123942ea47a658453ac0b771c1de9f61802a7eeffb29243a635dfb",
+          "compressedBytes": 3130,
+          "path": "./assets/71ad2b74b1e7737d92c312f4900f2bebd9d87f275b6080f1a371f7d944611c3b.json.br"
+        }
+      ]
+    }
+  ]
+}

@@ -50,3 +50,12 @@ whole-frame values and can repeat; upload-only GPU timing is unavailable.
 Chrome heap samples and geometry-buffer estimates are not exclusive driver
 allocations or exhaustive peaks. Physical-device/performance acceptance and the
 full matrix in SPEC-13 are separate gates. Report these limits with every graph.
+
+## Subsequent local tooling
+
+- E6-02: [content manifest and compiled cache](../../docs/ai-native/content-cache.md).
+- E6-03: [resource ownership and cancellation](../../docs/ai-native/resource-ownership.md).
+- E6-04: [lossless compressed delivery](../../docs/ai-native/source-compression.md).
+
+These helpers are independently tested experiments, outside engine exports.
+They do not retroactively change the measured E6-01 harness or its results.
