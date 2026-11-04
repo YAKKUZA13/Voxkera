@@ -17,7 +17,11 @@ Outliner, исследовательская ветка и сохранённы�
 аудита; отмеченные render-пробелы закрыты в описанном там объёме.
 Пункт 2 теперь реализован в [review-project.md](review-project.md): сохраняемый
 проект, source/context-bound decisions, issues/evidence, оригинал только по opt-in,
-журнал и лимит agent-попыток. Следующий пункт — pilot infrastructure SPEC-22.
+журнал и лимит agent-попыток. Pilot infrastructure SPEC-22 теперь подготовлена в
+[evaluation-pilot.md](evaluation-pilot.md): 12 собственных иллюстраций, планы A/B
+и отдельной C, валидаторы и анонимная форма. Само исследование не выполнено:
+модель ещё не выбрана, признаки не утверждены независимым человеком, реальных
+прогонов/оценок нет. Следующая инженерная задача — source animation editor.
 
 ## Как читать статусы
 
@@ -41,30 +45,30 @@ Outliner, исследовательская ветка и сохранённы�
 | 02: US-01/02/03/04 | Portable prompt, импорт, диагностические указатели, четыре камеры, исходные правки и round-trip | Visual approval образцов не завершён; критерии целевого игрового масштаба и всего delivery-пути закрыты частично |
 | 02: US-05/06/07/08 | Публичные templates/instances, статический/шарнирный v1 wrapper, отказы, локальные команды | Новые E1-рецепты не найдены в игровом consumer-контенте Tower; единый сохраняемый corrective workflow отсутствует |
 | 03: границы / ADR-001/002/003/005/006/007/008 | Схемы и корни пакетов сохранены, исходник является источником истины, статусы не приравниваются к сходству | Общего маршрутизатора Character/Building для authoring нет; не следует добавлять новый пакет ради одной обёртки |
-| 03 ADR-004, 05: provenance, состояния | У четырёх E1-образцов есть intake/review; CLI связывает снимки с hash | Нет общего загрузчика/валидатора проекта с sidecar, сохранения review в Studio, проверки актуальности approval после редактирования проекта |
-| 05: bounded correction / delivery | Команды с baseHash, отказы, инструкция ограниченных исправлений, пример плеч +20% | Нет общего сохраняемого журнала итераций/решений/доказательств и механического лимита corrective driver; сейчас это ручной агентский процесс |
+| 03 ADR-004, 05: provenance, состояния | Реализован review project: source/context hashes, intake/features/issues, PNG evidence, импорт/экспорт, устаревание решения и неподтверждённые imported claims | Старые E1 sidecar остаются отдельными историческими отчётами; независимое визуальное одобрение не получено |
+| 05: bounded correction / delivery | baseHash-команды, сохраняемый журнал, лимит 8 current-hash agent-попыток, включая rejected/no-op; пример плеч +20% | Решение об улучшении/остановке по качеству принимает человек/агент; автоматический судья сходства не реализован и не подменяется счётчиком |
 | 06: portable/executable Skill | Реальная схема синхронизирована, положительные/отрицательные trials, skills-ref проверялся | Нет полноценного контрольного исследования; отдельный обычный chat-UI smoke/внешний клиент не проверен |
 | 07: validator/compiler | Строгая схема, graph/bytes/UTF-8/budgets, реальные compile errors | Нет указанного общего 1000+ valid/invalid recipe fuzz-прогона с timeout/crash monitoring; 100 историй правок — другой тест |
 | 07: diagnostics | stage, path, code, severity и детерминированный вывод в CLI | Поле suggested action не оформлено общим контрактом; унификация помощи по ошибкам неполная |
-| 08: камеры / профиль | Четыре ортографических вида, bounds framing, neutral-v1, настоящие PNG и manifest | Нет отдельного силуэтного и unlit/albedo проходов, игрового camera-профиля и набора читаемости на 64/128 px |
-| 08: pose stress / visual gates | Owl проверяется по ключам и четвертям клипа, сокеты/attachments и seek-events тестируются | Нет универсальной команды всей pose matrix для произвольного ассета с монтажом и per-feature review; человеческая пригодность движений не подтверждена |
+| 08: камеры / профиль | Нейтральный/силуэтный/albedo passes, 5 ортографических ракурсов, RTS review camera, actual 64/128 WebGL buffers и hash manifests | Человеческая оценка читаемости/сходства остаётся открытой; один RTS preset не равен камере любой игры |
+| 08: pose stress / visual gates | Универсальная quarter-pose matrix всех клипов, dummy sockets, finite transforms, exact rest reset и montage; per-feature review в проекте | Непрерывная проверка пересечений/правдоподобия движений и настоящее человеческое одобрение не подтверждены |
 | 09: минимальный Studio | Picking, выбор части, parent/pivot, box/ellipsoid, palette/socket position, undo/redo, diff/conflicts, export/reimport | Более широкий редактор не закончен: структурные операции над parts/sockets и управление их связями, split/merge как отдельная P2-возможность |
-| 09: review / persistence | Локальный raster overlay и file upload/download, ошибки ведут в JSON | Reference/alignment/intake/review не сохраняются как открываемый проект; autosave прямо допускается позже и не является blocker MVP |
+| 09: review / persistence | Открываемый проект сохраняет source, reference по opt-in, alignment, camera/resolution/clip/time, intake/review/evidence/journal | Transient undo/redo stack не сериализуется; autosave допускается позже и не является blocker MVP |
 | 02 P1–P2, 09, 10: animation authoring | Выбор, проигрывание и seek существующих клипов, сохранение времени при правках | Нет редактора ключей/треков/длительности/событий, команд истории этих правок и их e2e round-trip; timeline сейчас preview-only |
 | 10: runtime / rig | Rest/YXZ/иерархия/сокеты и независимость инстансов тестируются | Полная визуальная матрица всех образцов и игровой пример нового ассета остаются; IK/blend tree/root motion — отдельные будущие RFC |
-| 11: CLI | validate, inspect, schema export, render, JSON/exit semantics, packed-consumer smoke | Нет skill doctor/print, pack в общем CLI, устанавливаемого npm binary; первые/последние из них planned/optional, не условие P0 |
+| 11: CLI | validate, inspect, schema export, render, review; JSON/exit semantics, packed-consumer smoke; отдельный pilot CLI | Нет skill doctor/print, pack в общем CLI, устанавливаемого npm binary; первые/последние из них planned/optional, не условие P0 |
 | 12: параметры / сцены | Tower ritual presets, seeded baseline, Outliner, picking, placement/snap, copy/remove, history | Только generator ritual-sanctum и максимум четыре экземпляра; нет общего каталога character/building/prop, transform gizmos, multi-select, authoring group/mirror/row и zones |
 | 12: проверки генератора | Валидация параметров, ограничения входов, одинаковые старые captures | Полный набор property checks опоры/пересечений/достижимости центра и общая Scene Studio не доказаны текущим срезом |
 | 13: сравнение загрузки | 360 испытаний, десять повторов, eager/lazy/predictive, 50/500/5000, реальные shared-рецепты и отдельные unique-marker controls | Не вся матрица SPEC-13: bandwidth/loss/4G, hardware/mobile/integrated GPU, upload-only GPU, culling on/off; initialReady не является page FCP |
 | 13: runtime manager | Отдельно протестированы content manifest/cache и resource leases | Нет объединённого asset/zone manager, scheduler FSM/очереди с aging и budget по кадру, публичных preloadZone/pinAsset/evictAsset, wrong-hint stress и consumer integration |
 | 13: packing | Lossless gzip/Brotli исходников, provenance/loss sidecar и bounded decode | Не подключено к игровому загрузчику/общему CLI; GLB/meshoptimizer — опциональные отдельные решения |
 | 14: безопасность | Strict JSON, ceilings, локальные пути и запрет исполняемых рецептов, injection-negative trials | Сквозной security corpus для всех импортов/экспортов и будущего проекта не завершён; политики в документах не равны протестированному покрытию |
-| 15: T0–T4 | Есть unit/runtime/browser/Studio проверки и три реальные Studio assets | Полный compiler fuzz/digest/golden-regression corpus и универсальная pose/readability review матрица ещё не собраны |
-| 15 T5, 22: сравнение авторинга | Четыре E1-кейса, scoped fresh-author trials и отказы | Нет pilot 12 refs / main 40, групп A/B/C с одинаковой моделью/бюджетом, трёх повторов, holdout, двух blind reviewers, времени/токенов и анализа game-ready completion |
+| 15: T0–T4 | Unit/runtime/browser/Studio, три Studio assets, универсальная pose/readability matrix и review-project regressions | Полный compiler fuzz/digest/golden-regression corpus и независимая визуальная приёмка остаются открытыми |
+| 15 T5, 22: сравнение авторинга | 12 оригинальных pilot PNG с hashes/правами, планы 72 A/B и 36 C, фиксированный протокол, validators, offline anonymous rating page | Модель не выбрана; feature inventories agent-draft; настоящих прогонов и human ratings — 0; main 40, реальные time/tokens и statistical game-ready comparison не выполнены |
 | 16, 17: backlog / work orders | У пунктов есть коммиты, реализации или решения по условным шагам | Эта краткая сетка не покрывает полностью требования остальных документов; локальный DoD не даёт закрыть продукт целиком |
 | 18: открытые решения | Часть решений документирована в аудитах/RFC | D-06/08/11/13/14/15 и другие остаются зависимыми от реальных потребителей и измерений; не все требуют добавления функции |
 | 19: источники | Внешние ссылки сохранены как исходные ссылки проекта | В этом аудите внешние утверждения/новые версии API не проверялись: проверены локальные файлы, не свежесть всех сайтов |
-| 20: harness | Validator adapter, preview host, capture runner и source-hash conflicts есть | Review Recorder / Correction Driver не собраны в единый сохраняемый workflow; общей автоматической pose matrix нет |
+| 20: harness | Validator/preview/capture adapters, полная quarter-pose matrix и сохраняемый review/correction workflow с source hashes | Полная демонстрация reference-to-game, независимые quality decisions и испытания на физических устройствах остаются открытыми |
 | 21: геометрия | Частный tapered-sweep voxelizer и loss-aware single-part lowering на research/e5-geometry | Пять sweep-проб не заменяют 10 неудачных image refs; profile не реализован, нет whole-character dialect/schema/мигратора/Studio и полных fidelity/token/editor-time сравнений |
 | 21: прочие кандидаты | Есть направления и ограничения | Symmetry preprocessor и sparse paint не реализованы; это conditional proposals, а не разрешение тайно расширить v1 |
 | 23: совместимость / релиз | API snapshots, tarball consumers, legacy fixtures, границы пакетов | Публичная поставка новых функций/совместимость устанавливаемого toolchain и release notes не завершены; версия пакетов 0.1.0, не 0.2 |
@@ -138,8 +142,9 @@ Outliner, исследовательская ветка и сохранённы�
    Устанавливаемый CLI/doctor — отдельный toolchain deliverable; публикация
    производится отдельным авторизованным действием.
 
-Пункты 1–2 реализованы после аудита; непосредственный следующий инженерный шаг —
-пункт 3. Пункты 1–3 возвращают
+Пункты 1–2 реализованы после аудита; инфраструктура пункта 3 подготовлена, а его
+реальные экспериментальные данные и независимые оценки остаются открытыми.
+Следующий инженерный шаг — пункт 4. Пункты 1–3 возвращают
 проверку реального качества в основной путь прежде, чем расширять движок новыми
 абстракциями. Текущие условные отказы от brush/GLB/IK остаются обоснованными:
 большое число документов не превращает каждое их предложение в обязательство MVP.

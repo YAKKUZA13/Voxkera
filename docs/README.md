@@ -12,6 +12,7 @@ Start with the [root README](../README.md#quick-start) to install the published 
 | Capture silhouette/albedo, game-size views and every clip's pose matrix | [Multi-pass render review](ai-native/render-review.md) |
 | Edit recipes with source history and reimport checks | [Studio](ai-native/studio.md) |
 | Save source-bound review notes, references, evidence and correction history | [Review projects](ai-native/review-project.md) |
+| Prepare registered A/B/C trials and anonymous human rating forms | [Pilot evaluation infrastructure](ai-native/evaluation-pilot.md) |
 | Review scene parameter boundaries and Tower baseline | [Scene audit](ai-native/scene-parameter-audit.md) |
 | Inspect deterministic Tower-local scene presets | [Scene presets](ai-native/scene-presets.md) |
 | Place scene instances and inspect their generated hierarchy | [Scene manifest and Outliner](ai-native/scene-outliner.md) |

@@ -17,7 +17,9 @@ function decodePng(png) {
     if (type === 'IDAT') compressed.push(data);
     offset += length + 12;
   }
-  const raw = inflateSync(Buffer.concat(compressed)), stride = width * channels;
+  assert.ok(width > 0 && height > 0 && width * height <= 16777216, 'PNG pixel budget exceeded');
+  const stride = width * channels;
+  const raw = inflateSync(Buffer.concat(compressed), { maxOutputLength: (stride + 1) * height });
   assert.equal(raw.length, (stride + 1) * height);
   const pixels = Buffer.alloc(stride * height);
   for (let y = 0; y < height; y++) {

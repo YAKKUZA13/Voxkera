@@ -1,0 +1,32 @@
+{
+  "protocolVersion": 1,
+  "model": {
+    "name": null,
+    "version": null
+  },
+  "replicates": 3,
+  "seed": 220411,
+  "generationBudget": {
+    "seconds": 1200,
+    "outputTokens": 12000
+  },
+  "captureProfile": {
+    "version": "pilot-neutral-v1",
+    "width": 512,
+    "height": 512,
+    "dpr": 1,
+    "cameras": "front-side-back-three-quarter",
+    "lighting": "white-key-0.6-fill-1",
+    "framing": "pose-bounds-diagonal-1.2",
+    "renderer": "Babylon-7.54.3"
+  },
+  "portableTools": false,
+  "toolsPhase": {
+    "maxCorrections": 8
+  },
+  "minimumReviewers": 2,
+  "thresholds": {
+    "completionGain": 0.15,
+    "effortReduction": 0.25
+  }
+}

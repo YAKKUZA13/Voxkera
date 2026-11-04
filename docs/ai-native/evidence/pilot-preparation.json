@@ -1,0 +1,39 @@
+{
+  "kind": "pilot-infrastructure-preparation",
+  "registry": "tests/ai-native/evaluation/pilot-dataset.json",
+  "registrySha256": "eecbb3e8a5b7340516e952aeb8b9183444238e6e0e159058eb51478d246a790b",
+  "protocol": "tests/ai-native/evaluation/protocol-draft.json",
+  "protocolSha256": "6f2051e98fad1047d515c165a5d3e1eec6482d4c9e36f8cf52bf24e02955650c",
+  "harnessSha256": "68063a8795c86df43a7eebcd64141188cd8e9683a9e04cbfa39e3f8bedbd870f",
+  "portablePlanHash": "82ad374113f1bb26065a22bcd0fc6edc45c980e81c49b022605593591eca939b",
+  "toolsPlanHash": "9fb176a60ed95778948b27b600c79563804d1904a5b1819044ba84a815ca8110",
+  "referenceImages": 12,
+  "perClass": {
+    "humanoid": 3,
+    "creature": 3,
+    "articulated-prop": 3,
+    "out-of-scope": 3
+  },
+  "plannedPortableTrials": 72,
+  "plannedSeparateToolsTrials": 36,
+  "requestFilesWritten": 108,
+  "ready": false,
+  "blockers": [
+    "Select and record the exact model/version before trials",
+    "Independent human must freeze all feature inventories before generation"
+  ],
+  "actualPilotGenerations": 0,
+  "genuineHumanRatings": 0,
+  "measuredTokenUsage": null,
+  "qualityGain": null,
+  "effortReduction": null,
+  "inventoryOrigins": [
+    "agent-draft"
+  ],
+  "scope": "Infrastructure only. Synthetic test fixtures are excluded from actual experiment counts.",
+  "preview": {
+    "file": "docs/media/ai-native/pilot-reference-corpus.png",
+    "sha256": "b9e1788f61f7cea93dfee0dd3981eb71e8422408945f99a7f7b04478925082ed"
+  },
+  "logs": "artifacts/ai-native/pilot-checks/"
+}

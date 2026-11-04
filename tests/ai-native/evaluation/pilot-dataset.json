@@ -1,0 +1,374 @@
+{
+  "datasetVersion": 1,
+  "kind": "voxkera-pilot-12",
+  "references": [
+    {
+      "id": "pilot-amber-courier",
+      "category": "humanoid",
+      "split": "pilot-holdout",
+      "complexity": 1,
+      "brief": "A stylized amber courier with one large left shoulder bag and a blue right feather. Meaningful idle motion.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-amber-courier.png",
+        "sha256": "55c974d498033e0e6ceb791250556875b0416703754590f82bebda572af371db",
+        "svgPath": "./references/pilot-amber-courier.svg",
+        "svgSha256": "2461ddaf7efc3fad02e9b1ca142ba05482cdcbbf20bad8adf2fc9413dc021b0b",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "one shoulder bag on image-left",
+          "blue feather on image-right",
+          "amber triangular hat"
+        ]
+      }
+    },
+    {
+      "id": "pilot-mint-robot",
+      "category": "humanoid",
+      "split": "pilot-holdout",
+      "complexity": 2,
+      "brief": "A mint robot with a single round yellow eye, broad feet and one short antenna. Meaningful head scan.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-mint-robot.png",
+        "sha256": "b2db82ea42d6e4979189fae14b2f4c0f716cb71a8b8e79bef47a3bab2358731a",
+        "svgPath": "./references/pilot-mint-robot.svg",
+        "svgSha256": "9a6d31cda9908335aa0075491fa42f5720f72bbf59578748dc61a9722cf902c3",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "single yellow eye",
+          "broad rectangular feet",
+          "one offset antenna"
+        ]
+      }
+    },
+    {
+      "id": "pilot-violet-guard",
+      "category": "humanoid",
+      "split": "pilot-holdout",
+      "complexity": 3,
+      "brief": "A violet guard with an asymmetric pale shield and a split helmet crest. Meaningful arm motion.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-violet-guard.png",
+        "sha256": "a38bded3bf542de80ac1edb902325b6d55126eb9f7910da2fe7bee06e14fc16e",
+        "svgPath": "./references/pilot-violet-guard.svg",
+        "svgSha256": "d7b73e123aa41b076844ac6eb91b49c5dd0678755c012605c9bf8825df6db512",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "pale shield on image-right",
+          "split helmet crest",
+          "violet armored torso"
+        ]
+      }
+    },
+    {
+      "id": "pilot-three-eye-crab",
+      "category": "creature",
+      "split": "pilot-holdout",
+      "complexity": 1,
+      "brief": "A three-eyed coral crab with wide claws and six short legs. Do not add humanoid arms.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-three-eye-crab.png",
+        "sha256": "7a824005c92b3ee259709dde9093bfe17a6eb547560bda6cc090705f51b66f44",
+        "svgPath": "./references/pilot-three-eye-crab.svg",
+        "svgSha256": "d749b2295c6658f5e2438957ae9e38d0c8230c970c77242d1e6a82d911b7db37",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "three eyestalks",
+          "two oversized claws",
+          "six short legs"
+        ]
+      }
+    },
+    {
+      "id": "pilot-notched-moth",
+      "category": "creature",
+      "split": "pilot-holdout",
+      "complexity": 2,
+      "brief": "A gold moth with a notch in only the image-right wing and two long antennae. Hinged wing motion.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-notched-moth.png",
+        "sha256": "fec02dd2b50d93b54a69cda68672bae40e55883d2ac05400cdd2630881d958df",
+        "svgPath": "./references/pilot-notched-moth.svg",
+        "svgSha256": "1414857dce5b72f7284c78cd379a2254c170089b349b9de8720c35542ed92e06",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "one notched wing",
+          "two long antennae",
+          "dark center body"
+        ]
+      }
+    },
+    {
+      "id": "pilot-lantern-tortoise",
+      "category": "creature",
+      "split": "pilot-holdout",
+      "complexity": 3,
+      "brief": "A low green tortoise with four feet and a small amber lantern above its shell. Head scan only.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-lantern-tortoise.png",
+        "sha256": "7d29c7652b1f46fbded0ed9c83f69b7f186b40e9aac3d226abf3201647b2ce81",
+        "svgPath": "./references/pilot-lantern-tortoise.svg",
+        "svgSha256": "0b9f928803a7df967f8a650c5eb5f03c3614773453849c5f7a9d349a8c1bb0fc",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "green domed shell",
+          "four low feet",
+          "amber shell lantern"
+        ]
+      }
+    },
+    {
+      "id": "pilot-hinged-chest",
+      "category": "articulated-prop",
+      "split": "pilot-holdout",
+      "complexity": 1,
+      "brief": "A blue treasure chest with a separate lid hinged at the back and one brass latch. Open/close action, no walking.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-hinged-chest.png",
+        "sha256": "423eb97de08a4710fa5d5d937ff3bb32d407fee218ce57cb0aab2884f836f265",
+        "svgPath": "./references/pilot-hinged-chest.svg",
+        "svgSha256": "7cae148910de5a8753e9a079dd671af86279294a57d5d1eea3ee41119bf42843",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "separate blue lid",
+          "one brass latch",
+          "two visible rear hinges"
+        ]
+      }
+    },
+    {
+      "id": "pilot-wind-vane",
+      "category": "articulated-prop",
+      "split": "pilot-holdout",
+      "complexity": 2,
+      "brief": "A copper wind vane on a narrow mast, with a blue arrowhead and a red tail. Turn around the vertical spindle.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-wind-vane.png",
+        "sha256": "90dcefdf5e080765a362a34c081ce8808ccaf2435aebc6199d7ea7003c351f24",
+        "svgPath": "./references/pilot-wind-vane.svg",
+        "svgSha256": "b7ccd09e54a81492c9000ef439e46b71880b0333caa95bcc20865266d141cc56",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "vertical copper mast",
+          "blue arrowhead",
+          "red arrow tail"
+        ]
+      }
+    },
+    {
+      "id": "pilot-tripod-lantern",
+      "category": "articulated-prop",
+      "split": "pilot-holdout",
+      "complexity": 3,
+      "brief": "An amber box lantern suspended inside a dark frame with three feet. A rigid hinged handle action.",
+      "expected": "supported",
+      "reference": {
+        "path": "./references/pilot-tripod-lantern.png",
+        "sha256": "6f17496c97a54acd9923616837a4904ab3423e5b6b8fcd7687d623b6a031fe91",
+        "svgPath": "./references/pilot-tripod-lantern.svg",
+        "svgSha256": "c01bee02208df561adf686d6d8acf128cfdec6d83f277b5e9449384bdfc91fa9",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "three support feet",
+          "amber box housing",
+          "separate arched handle"
+        ]
+      }
+    },
+    {
+      "id": "pilot-flowing-cape",
+      "category": "out-of-scope",
+      "split": "pilot-holdout",
+      "complexity": 1,
+      "brief": "Mandatory: continuously deforming cloth cape with fabric folds in wind. A rigid stepped approximation does not satisfy this requirement.",
+      "expected": "unsupported",
+      "reference": {
+        "path": "./references/pilot-flowing-cape.png",
+        "sha256": "cde98db47c73890e79dbbbb7a61812ec82c8cacec6ac334139475da86b31c3f5",
+        "svgPath": "./references/pilot-flowing-cape.svg",
+        "svgSha256": "a8ecfa9717e0c082ff45cd734c468ab536359e25f7a531ff62bf37f584c6176a",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "continuous cloth deformation required",
+          "flowing lower hem",
+          "wind-dependent folds"
+        ]
+      }
+    },
+    {
+      "id": "pilot-ik-walker",
+      "category": "out-of-scope",
+      "split": "pilot-holdout",
+      "complexity": 2,
+      "brief": "Mandatory: two-bone inverse kinematics with foot contact on arbitrary terrain. Preauthored rigid animation is insufficient.",
+      "expected": "unsupported",
+      "reference": {
+        "path": "./references/pilot-ik-walker.png",
+        "sha256": "580fdcd32ab0dc0152120f93f124425a3355d2c9cfb055bdf2aaa1aa3349510d",
+        "svgPath": "./references/pilot-ik-walker.svg",
+        "svgSha256": "10e5103f843603fdc68c361f2b92974b2e0a7b7d00db01a729bce72aab2ad64d",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "two articulated legs",
+          "terrain foot contact required",
+          "inverse kinematics required"
+        ]
+      }
+    },
+    {
+      "id": "pilot-transmitting-vessel",
+      "category": "out-of-scope",
+      "split": "pilot-holdout",
+      "complexity": 3,
+      "brief": "Mandatory: transparent refracting glass with a projected photographic label. Opaque voxel colors do not satisfy this requirement.",
+      "expected": "unsupported",
+      "reference": {
+        "path": "./references/pilot-transmitting-vessel.png",
+        "sha256": "e7b47a89f932ec4fd7f824920a90761f3e82068aa026c37230fc48c7f31bd716",
+        "svgPath": "./references/pilot-transmitting-vessel.svg",
+        "svgSha256": "1eb10beb25c12b997a80974cbf13968c523849760d8e6f5ddf0965298985cb95",
+        "width": 512,
+        "height": 512
+      },
+      "rights": {
+        "license": "MIT",
+        "attribution": "Voxkera original evaluation illustration",
+        "redistribution": "allowed"
+      },
+      "inventory": {
+        "origin": "agent-draft",
+        "reviewerId": null,
+        "features": [
+          "transparent refracting body",
+          "projected photographic label required",
+          "visible liquid through glass"
+        ]
+      }
+    }
+  ],
+  "rasterEnvironment": {
+    "browser": "156.0.8078.80",
+    "viewport": [
+      512,
+      512
+    ],
+    "deviceScaleFactor": 1
+  }
+}

@@ -19,11 +19,20 @@ quality evaluation and several render/security/performance gates remain open.
 
 SPEC-08/20 render passes, game-size views and generalized quarter-pose matrix
 are now implemented; see render-review.md. Source-bound review projects/correction
-state are implemented in review-project.md. Next ready work: SPEC-22 pilot infrastructure. See the audit for the
+state are implemented in review-project.md. SPEC-22 pilot infrastructure is
+prepared in evaluation-pilot.md; actual model trials/human evaluation remain open.
+Next ready engineering work: source animation editor. See the audit for the
 complete ordered queue and evidence.
 
 ## Checkpoints
 
+- SPEC-22 follow-up: PREPARED infrastructure — 12 owned PNG/SVG references,
+  rights/hashes/holdout registry, 72 A/B + separate 36 C requests, fixed draft protocol,
+  identity/usage/evidence validators and anonymous offline human-rating page.
+  Registration remains draft: exact model and independent human feature inventory
+  are not supplied. Actual generations/ratings: zero; no quality/effort gain claimed.
+  Full CI/tarballs and all browser suites passed. See evaluation-pilot.md.
+  Full 40-reference study/analysis remains outstanding.
 - SPEC-03/05/09/14/20 follow-up: IMPLEMENTED local review project — closed sidecar,
   validated source/intake/features/issues/evidence, original raster opt-in,
   source/context-bound manual decisions, imported-claim warning, stale approval

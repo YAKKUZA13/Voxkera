@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add SPEC-22 pilot preparation: original reference registry, deterministic A/B and separate tools-phase plans, bounded trial/review validation and an anonymous offline rating page; no experimental quality results are claimed.
 - Add local review projects with source-bound annotations/evidence, opt-in reference bytes, manual decision invalidation, imported-claim warnings and a bounded agent-correction journal.
 - Add bounded multi-pass Character v1 review captures: neutral/silhouette/albedo, true 64/128-pixel game views, all-clip quarter poses with socket dummies and source-bound contact sheets.
 - Add ID-based source comparison, before/after inspection and explicit comparison baselines without modifying recipe/history state.
