@@ -81,6 +81,10 @@ Commit each verified step with the configured repository author and no coauthor 
   paths/dependency DAG/host budgets, compiler-identity guard, hash verification,
   immutable compiled CPU cache, LRU/in-flight limits. Full CI/pack + targeted
   tests passed; see content-cache.md. No game scheduler integration.
+- E6-03: COMPLETE local tooling — shared resource leases, isolated cancellation,
+  late-result cleanup, bounded physical work, pinned LRU and backend-instance
+  ownership. Full CI/pack and real NullEngine resource teardown passed; see
+  resource-ownership.md. No production scheduler or device-performance claim.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
