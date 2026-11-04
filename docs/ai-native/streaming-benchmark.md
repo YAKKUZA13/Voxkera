@@ -75,3 +75,16 @@ scheduler integration or universal predictive claim** follows from software
 rendering, perfect explicit hints and a limited device/network matrix. Require
 consumer integration, wrong-hint/cancellation stress, budget validation and real
 device traces before making that production decision.
+
+## Post-measurement reproducibility guard
+
+The 360-trial evidence remains from source commit `61da0e5`; it has not been
+replaced by later cache/compression experiments. A subsequent runner guard now
+checks Node, OS/CPU, browser, compiler/harness and actual graphics capabilities
+before resuming or appending trials. It preserves the original environment file
+and rejects missing/mismatched provenance. A real three-policy smoke run, a
+successful unchanged-environment resume and a changed-browser rejection passed;
+the rejection left metadata and trials byte-identical. Logs are under
+`artifacts/ai-native/e6-04/resume-*.log`. These smoke timings are not added to the
+360-trial performance dataset. Older evidence is read-only; its older harness
+identity cannot be resumed with the changed runner.

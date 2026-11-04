@@ -29,7 +29,9 @@ node research/e6/summarize.mjs e6-measure-new
 python research/e6/plot.py e6-measure-new
 ```
 
-Resume accepts only matching source/build/harness identity. Each trial is
+Resume accepts only matching source/build/harness identity and the same recorded
+Node/OS/CPU, browser and actual graphics backend. Missing or changed provenance
+fails before appending trials or rewriting environment evidence. Each trial is
 appended immediately, uses a fresh browser context and closes it. Trial failure
 prevents a success marker. Teardown asserts zero owned meshes/nodes/materials;
 captured live canvases pass a nonblank gate. Hash, byte-count or source validation
