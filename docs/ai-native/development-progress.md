@@ -68,6 +68,9 @@ Commit each verified step with the configured repository author and no coauthor 
   worktree D:/projeckt/Voxkera-e5-spike. Bounded deterministic sweep, five measured
   v1 comparisons, 400 oracle trials, ten real Babylon captures and full CI/pack
   passed. See geometry-spike.md. No production schema merge.
+- E5-03: RFC complete — opt-in authoring dialect direction, explicit version /
+  capabilities, work semantics, migration/loss report and release gates.
+  Private executable v1 lowering validated; see geometry-dialect-rfc.md.
 - E5/E6: conditional research/RFC/benchmarks; no silent shape dialect changes,
   runtime scheduler or format migration without measured evidence and decisions.
 
