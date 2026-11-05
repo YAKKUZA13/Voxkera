@@ -1,0 +1,626 @@
+{
+  "formatVersion": 1,
+  "kind": "character",
+  "id": "copper-owl",
+  "palette": [
+    {
+      "id": "copper",
+      "color": [
+        0.65,
+        0.32,
+        0.16
+      ]
+    },
+    {
+      "id": "patina",
+      "color": [
+        0.16,
+        0.43,
+        0.37
+      ]
+    },
+    {
+      "id": "ivory",
+      "color": [
+        0.8,
+        0.73,
+        0.51
+      ]
+    },
+    {
+      "id": "dark",
+      "color": [
+        0.14,
+        0.18,
+        0.21
+      ]
+    },
+    {
+      "id": "amber",
+      "color": [
+        1,
+        0.64,
+        0.12
+      ],
+      "surface": {
+        "emissive": [
+          1,
+          0.42,
+          0.05
+        ],
+        "emissiveStrength": 1.2
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "pivot": [
+        0,
+        6,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            6,
+            0
+          ],
+          "radii": [
+            3,
+            4,
+            2
+          ],
+          "color": "copper"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            4,
+            2
+          ],
+          "max": [
+            1,
+            7,
+            2
+          ],
+          "color": "ivory"
+        }
+      ]
+    },
+    {
+      "id": "face",
+      "parent": "body",
+      "pivot": [
+        0,
+        10,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            11,
+            0
+          ],
+          "radii": [
+            3,
+            3,
+            2
+          ],
+          "color": "patina"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -2,
+            11,
+            2
+          ],
+          "max": [
+            -1,
+            12,
+            2
+          ],
+          "color": "amber"
+        },
+        {
+          "kind": "box",
+          "min": [
+            1,
+            11,
+            2
+          ],
+          "max": [
+            2,
+            12,
+            2
+          ],
+          "color": "amber"
+        },
+        {
+          "kind": "box",
+          "min": [
+            0,
+            10,
+            3
+          ],
+          "max": [
+            0,
+            11,
+            3
+          ],
+          "color": "ivory"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            13,
+            0
+          ],
+          "max": [
+            -2,
+            15,
+            0
+          ],
+          "color": "copper"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            13,
+            0
+          ],
+          "max": [
+            3,
+            15,
+            0
+          ],
+          "color": "copper"
+        }
+      ]
+    },
+    {
+      "id": "wingL",
+      "parent": "body",
+      "pivot": [
+        -3,
+        9,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            5,
+            -1
+          ],
+          "max": [
+            -3,
+            9,
+            1
+          ],
+          "color": "copper"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            4,
+            0
+          ],
+          "max": [
+            -5,
+            8,
+            1
+          ],
+          "color": "patina"
+        }
+      ]
+    },
+    {
+      "id": "wingR",
+      "parent": "body",
+      "pivot": [
+        3,
+        9,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            3,
+            5,
+            -1
+          ],
+          "max": [
+            5,
+            9,
+            1
+          ],
+          "color": "copper"
+        },
+        {
+          "kind": "box",
+          "min": [
+            5,
+            4,
+            0
+          ],
+          "max": [
+            6,
+            8,
+            1
+          ],
+          "color": "patina"
+        }
+      ]
+    },
+    {
+      "id": "footL",
+      "parent": "body",
+      "pivot": [
+        -2,
+        2,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -2,
+            0,
+            -1
+          ],
+          "max": [
+            -1,
+            2,
+            2
+          ],
+          "color": "dark"
+        }
+      ]
+    },
+    {
+      "id": "footR",
+      "parent": "body",
+      "pivot": [
+        2,
+        2,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            1,
+            0,
+            -1
+          ],
+          "max": [
+            2,
+            2,
+            2
+          ],
+          "color": "dark"
+        }
+      ]
+    },
+    {
+      "id": "tail",
+      "parent": "body",
+      "pivot": [
+        0,
+        4,
+        -2
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            2,
+            -3
+          ],
+          "max": [
+            1,
+            4,
+            -2
+          ],
+          "color": "patina"
+        }
+      ]
+    },
+    {
+      "id": "helper",
+      "parent": "face",
+      "pivot": [
+        0,
+        10,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            0,
+            10,
+            0
+          ],
+          "max": [
+            0,
+            10,
+            0
+          ],
+          "color": "copper"
+        }
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "id": "crown",
+      "part": "face",
+      "position": [
+        0,
+        14,
+        0
+      ]
+    },
+    {
+      "id": "chest-effect",
+      "part": "body",
+      "position": [
+        0,
+        7,
+        3
+      ]
+    },
+    {
+      "id": "helper-point",
+      "part": "body",
+      "position": [
+        1,
+        12,
+        0
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "scan",
+      "duration": 2,
+      "loop": true,
+      "tracks": [
+        {
+          "part": "face",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                -0.5,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0.5,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 2,
+              "rotation": [
+                0,
+                -0.5,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flap",
+      "duration": 1,
+      "loop": true,
+      "tracks": [
+        {
+          "part": "wingL",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0,
+                0,
+                -1.1
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "wingR",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0,
+                0,
+                1.1
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alert",
+      "duration": 0.8,
+      "loop": false,
+      "events": [
+        {
+          "id": "alert",
+          "time": 0.25
+        }
+      ],
+      "tracks": [
+        {
+          "part": "face",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.25,
+              "rotation": [
+                -0.15,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0.5,
+                0
+              ]
+            },
+            {
+              "time": 0.8,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "maxCandidateCells": 1500,
+    "maxMeshingCells": 1600,
+    "maxVoxels": 900
+  },
+  "quality": {
+    "criticalFeatures": [
+      "Two amber eyes on the +Z face; body stays nonemissive",
+      "Copper ear tufts and pale belly readable from front",
+      "Wings hinge independently at shoulders",
+      "Two grounded feet and a visible rear tail",
+      "Head socket follows scanning and alert"
+    ],
+    "requiredViews": [
+      "front",
+      "side",
+      "back",
+      "three-quarter"
+    ]
+  }
+}

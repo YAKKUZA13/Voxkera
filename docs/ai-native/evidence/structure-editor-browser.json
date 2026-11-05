@@ -1,0 +1,77 @@
+{
+  "ok": true,
+  "sourceHash": "b84f3b4b00e239ea06a997e8cfb3e3763f05713b8c464f4351f9efa9d13d71ba",
+  "roundTrips": 10,
+  "posedSocketBeforeRename": [
+    0,
+    0.43469277024269104,
+    -0.037359531968832016
+  ],
+  "posedSocketAfterRename": [
+    0,
+    0.43469277024269104,
+    -0.037359531968832016
+  ],
+  "restPointBeforeRetarget": [
+    0,
+    0.15625,
+    0
+  ],
+  "restPointAfterRetarget": [
+    0,
+    0.15625,
+    0
+  ],
+  "checks": [
+    "part/point CRUD",
+    "references and selection follow rename/undo/redo",
+    "actual posed equipment alignment <1e-6",
+    "rest-preserving owner change",
+    "referenced-part deletion protection and counted cascade",
+    "empty clips removed and unrelated points retained",
+    "cyclic/duplicate/stale edits rejected atomically",
+    "canonical export/import x10",
+    "agent structural edit",
+    "mobile panel",
+    "delete last socket and recreate"
+  ],
+  "visualApproval": "not evaluated",
+  "scope": "Automated structural source editing, posed attachment and lifecycle assertions; not independent human visual approval",
+  "evidence": [
+    {
+      "file": "docs/media/ai-native/structure-parts.png",
+      "sha256": "2af1c95daffe6011ace0a7d42de7c365474a3cfaebde60827251e4c5aba7f001"
+    },
+    {
+      "file": "docs/media/ai-native/structure-points.png",
+      "sha256": "7f958b440b85601152112d4e295079bfd791fa97e5ef354eddf9a1c533682b74"
+    },
+    {
+      "file": "docs/media/ai-native/structure-mobile.png",
+      "sha256": "3c6f954e7e13e3e532f41900e7ff1459a6b61d5abfc7ed34ed5c9e376bb3e7c7"
+    },
+    {
+      "file": "docs/ai-native/evidence/structure-edited-owl.json",
+      "sha256": "b84f3b4b00e239ea06a997e8cfb3e3763f05713b8c464f4351f9efa9d13d71ba"
+    }
+  ],
+  "code": {
+    "examples/character/src/structure-edits.ts": "84dc4a00f07d44e4d7351fc8574ae45e3ee464f572276888c5cf59b7098fbe7e",
+    "examples/character/src/structure-inspector.ts": "642ba206d661a7c0fc056afcc216ed2a91621bc0fbedcc452efbd618af26d246",
+    "examples/character/src/structure-review-links.ts": "9c4f52b968ffa800ef9884756e71014bdd1de28478ca193ad423a6ff54403e9f",
+    "examples/character/src/recipe-store.ts": "3a31e321bccee2aaa25d275b0356e5bc46ad4513ed768950e8653b87694d567d",
+    "examples/character/src/character-lab.ts": "d729613e592f5c4969dd4b936048bcfe09fbb124f53b7af8d62a2ea6f746a9f5",
+    "examples/character/src/animation-inspector.ts": "1d46e5e41f3b11096c81d6805e222c30aa9a280d0c04ed51ddd673c7c6c53470",
+    "examples/character/src/review-project.ts": "269958dad14656b508f2b091496963fac0dbf6dc8d468ec81b148455f9e90537",
+    "examples/character/src/studio-workspace.ts": "a77b46f57691cbaf05b0103dea276a6cb99fa1ec95de62ed8179901c01380dbe",
+    "examples/character/src/studio.css": "1ecff3313ab3814b2c174f7055fd1541b24691ca0e3cfaa514281a7d780c76ed",
+    "tests/smoke-structure-editor.ts": "f1c73a227d0d3aff288c804a5112040180eb88f57f0b9f530681c8ea03a26969",
+    "scripts/smoke-structure-editor.mjs": "9dcf2a29b4121d3b4aa9011418f6e97f48f19412f07b7d408978115616cebf19",
+    "scripts/studio-test-navigation.mjs": "3887515f8ac0ff09823c60b624199b696e99eea8c94e608c50e7c46a4aa1ec3f"
+  },
+  "validation": {
+    "ci": "passed",
+    "browserSuites": 9,
+    "logs": "artifacts/ai-native/structure-editor/{ci-commit,browser-commit,current-posed}.log"
+  }
+}

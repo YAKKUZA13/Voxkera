@@ -1,9 +1,10 @@
 import { loadCharacterRecipe, type CharacterRecipeV1, type CharacterAssetIssue } from '@voxkera/engine-recipe';
 import { compileCharacterAsset, type CompiledCharacterAsset } from '@voxkera/voxel-core';
 import { animationCommandFields, applyAnimationEdit } from './animation-edits.js';
+import { structureCommandFields, applyStructureEdit, invertSelection, type SelectionRemap } from './structure-edits.js';
 
 export interface RecipeSnapshot { readonly recipe: CharacterRecipeV1; readonly text: string; readonly hash: string }
-export type EditResult = { ok: true; snapshot: RecipeSnapshot; asset: CompiledCharacterAsset }
+export type EditResult = { ok: true; snapshot: RecipeSnapshot; asset: CompiledCharacterAsset; selection: SelectionRemap }
   | { ok: false; errors: CharacterAssetIssue[] };
 const rejected = (code: string, message: string): EditResult => ({ ok: false, errors: [{ path: '/', code, message }] });
 function freeze<T>(value: T): T {
@@ -19,6 +20,7 @@ async function snapshot(recipe: CharacterRecipeV1): Promise<RecipeSnapshot> {
 }
 const commandFields: Record<string, string[]> = {
   ...animationCommandFields,
+  ...structureCommandFields,
   'set-part-pivot': ['partId', 'value'], 'set-part-parent': ['partId', 'parentId'],
   'set-socket-position': ['socketId', 'value'], 'set-palette-color': ['paletteId', 'value'],
   'set-box-bounds': ['partId', 'shapeIndex', 'min', 'max'],
@@ -29,8 +31,8 @@ const commandFields: Record<string, string[]> = {
 
 /** Source-only transactions. No Babylon objects, IO, gameplay, or executable patches. */
 export class RecipeStore {
-  private past: RecipeSnapshot[] = [];
-  private future: RecipeSnapshot[] = [];
+  private past: { snapshot: RecipeSnapshot; selection: SelectionRemap }[] = [];
+  private future: typeof this.past = [];
   private generation = 0;
   private constructor(private current: RecipeSnapshot) {}
   get snapshot() { return this.current; }
@@ -46,13 +48,14 @@ export class RecipeStore {
     return { ok: true as const, store: await RecipeStore.fromCompiled(compiled.asset), asset: compiled.asset };
   }
   private trimHistory() {
-    let chars = this.past.reduce((sum, item) => sum + item.text.length, 0);
-    while (this.past.length > 100 || chars > 4_000_000) chars -= this.past.shift()!.text.length;
+    let chars = this.past.reduce((sum, item) => sum + item.snapshot.text.length, 0);
+    while (this.past.length > 100 || chars > 4_000_000) chars -= this.past.shift()!.snapshot.text.length;
   }
   async apply(commands: unknown, baseHash = this.current.hash): Promise<EditResult> {
     if (baseHash !== this.current.hash) return rejected('SourceConflict', 'Source changed; obtain a new source hash before applying edits');
     if (!Array.isArray(commands) || !commands.length || commands.length > 64) return rejected('InvalidCommand', 'Provide 1..64 edit commands');
     const before = this.current, generation = this.generation, recipe = structuredClone(before.recipe);
+    const parts = new Map(recipe.parts.map(p => [p.id, p.id])), sockets = new Map(recipe.sockets.map(s => [s.id, s.id]));
     try {
       for (const raw of commands) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return rejected('InvalidCommand', 'Edit command must be an object');
@@ -60,6 +63,15 @@ export class RecipeStore {
         if (typeof type !== 'string' || !Object.hasOwn(commandFields, type)) return rejected('UnsupportedEdit', 'Unsupported edit command');
         const fields = commandFields[type]!;
         if (Object.keys(command).some(key => key !== 'type' && !fields.includes(key)) || fields.some(key => !Object.hasOwn(command, key))) return rejected('InvalidCommand', 'Edit command has missing or unknown fields');
+        if (Object.hasOwn(structureCommandFields, type)) {
+          const error = applyStructureEdit(recipe, command);
+          if (error) return { ok: false, errors: [error] };
+          if ((type === 'rename-part' || type === 'rename-socket') && typeof command.id === 'string') {
+            const map = type === 'rename-part' ? parts : sockets, from = type === 'rename-part' ? command.partId : command.socketId;
+            for (const [original, current] of map) if (current === from) map.set(original, command.id);
+          }
+          continue;
+        }
         if (Object.hasOwn(animationCommandFields, type)) {
           const error = applyAnimationEdit(recipe, command);
           if (error) return { ok: false, errors: [error] };
@@ -99,20 +111,21 @@ export class RecipeStore {
     if (!compiled.ok) return compiled;
     const next = await snapshot(compiled.asset.recipe);
     if (generation !== this.generation || this.current !== before) return rejected('SourceConflict', 'A newer edit or draft superseded this operation');
+    const selection: SelectionRemap = freeze({ parts: [...parts].filter(([a, b]) => a !== b), sockets: [...sockets].filter(([a, b]) => a !== b) });
     if (next.hash !== before.hash) {
-      this.past.push(before); this.future = []; this.current = next; this.generation++; this.trimHistory();
+      this.past.push({ snapshot: before, selection: freeze(invertSelection(selection)) }); this.future = []; this.current = next; this.generation++; this.trimHistory();
     }
-    return { ok: true, snapshot: this.current, asset: compiled.asset };
+    return { ok: true, snapshot: this.current, asset: compiled.asset, selection };
   }
   undo(baseHash = this.current.hash): EditResult { return this.restore(this.past, this.future, baseHash); }
   redo(baseHash = this.current.hash): EditResult { return this.restore(this.future, this.past, baseHash); }
-  private restore(from: RecipeSnapshot[], to: RecipeSnapshot[], baseHash: string): EditResult {
+  private restore(from: typeof this.past, to: typeof this.past, baseHash: string): EditResult {
     if (baseHash !== this.current.hash) return rejected('SourceConflict', 'Source changed before history operation');
     const target = from.at(-1);
     if (!target) return rejected('EmptyHistory', 'No history step available');
-    const compiled = compileCharacterAsset(target.recipe);
+    const compiled = compileCharacterAsset(target.snapshot.recipe);
     if (!compiled.ok) return compiled;
-    from.pop(); to.push(this.current); this.current = target; this.generation++; this.trimHistory();
-    return { ok: true, snapshot: target, asset: compiled.asset };
+    from.pop(); to.push({ snapshot: this.current, selection: freeze(invertSelection(target.selection)) }); this.current = target.snapshot; this.generation++; this.trimHistory();
+    return { ok: true, snapshot: target.snapshot, asset: compiled.asset, selection: target.selection };
   }
 }

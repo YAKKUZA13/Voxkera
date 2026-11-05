@@ -37,7 +37,7 @@ export function createAnimationInspector(panel: HTMLElement, actions: {
   const number = (id: string) => input(id).value.trim() === '' ? NaN : Number(input(id).value);
   const values = (id: string) => ['x', 'y', 'z'].map(axis => number(`${id}-${axis}`));
   const set = (id: string, v: number[]) => ['x', 'y', 'z'].forEach((axis, i) => { input(`${id}-${axis}`).value = String(v[i]); });
-  let locked = true, clipId = '', partId = '', selectedPart = '';
+  let locked = true, clipId = '', partId = '', selectedPart = '', preferredTrack: string | undefined;
   const clip = () => actions.store()?.snapshot.recipe.clips.find(c => c.id === clipId);
   const track = () => clip()?.tracks.find(t => t.part === partId);
   const key = () => ({ time: number('key-time'), rotation: values('rotation'), translation: values('translation') });
@@ -72,7 +72,7 @@ export function createAnimationInspector(panel: HTMLElement, actions: {
   button('remove-event', () => ({ type: 'remove-event', clipId, eventIndex: Number(select('event').value) }));
   get<HTMLButtonElement>('seek-key').onclick = () => { const k = track()?.keys[Number(select('key').value)]; if (!locked && k) { actions.selectClip(clipId); actions.seek(k.time); } };
   const options = (id: string, entries: [string, string][]) => {
-    const previous = select(id).value;
+    const previous = id === 'track' && preferredTrack !== undefined ? preferredTrack : select(id).value;
     select(id).replaceChildren(...entries.map(([value, label]) => new Option(label, value)));
     if (entries.some(([value]) => value === previous)) select(id).value = previous;
   };
@@ -101,6 +101,7 @@ export function createAnimationInspector(panel: HTMLElement, actions: {
   select('clip').onchange = () => chooseClip(select('clip').value);
   select('track').onchange = trackFields; select('key').onchange = keyFields; select('event').onchange = eventFields;
   return {
+    remapParts(pairs: readonly (readonly [string, string])[]) { preferredTrack = pairs.find(([from]) => from === select('track').value)?.[1]; },
     refresh(store: RecipeStore | undefined, previewClip: string, part: string, disabled: boolean) {
       locked = !store || disabled; selectedPart = part;
       get<HTMLFieldSetElement>('fields').disabled = locked;
@@ -108,7 +109,7 @@ export function createAnimationInspector(panel: HTMLElement, actions: {
       options('clip', (recipe?.clips ?? []).map(c => [c.id, c.id]));
       clipId = recipe?.clips.some(c => c.id === previewClip) ? previewClip : select('clip').value;
       select('clip').value = clipId;
-      options('part', (recipe?.parts ?? []).map(p => [p.id, p.id])); clipFields();
+      options('part', (recipe?.parts ?? []).map(p => [p.id, p.id])); clipFields(); preferredTrack = undefined;
     },
     dispose() { panel.replaceChildren(); },
   };

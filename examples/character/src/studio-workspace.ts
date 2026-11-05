@@ -44,7 +44,7 @@ export function createStudioWorkspace(inspector: HTMLElement) {
   const subnavs = new Map<Tool, HTMLElement>();
   let active: Tool = 'model';
   const groups: Partial<Record<Tool, [string, string][]>> = {
-    model: [['model-transform', 'Joint'], ['model-shape', 'Shape'], ['model-color', 'Color'], ['model-socket', 'Points'], ['model-equipment', 'Equip']],
+    model: [['model-transform', 'Joint'], ['model-shape', 'Shape'], ['model-color', 'Color'], ['model-parts', 'Parts'], ['model-socket', 'Points'], ['model-equipment', 'Equip']],
     animate: [['animate-clip', 'Clips'], ['animate-track', 'Tracks'], ['animate-key', 'Keys'], ['animate-event', 'Events']],
     review: [['review-notes', 'Notes'], ['review-features', 'Features'], ['review-issues', 'Issues'], ['review-evidence', 'Captures'], ['review-decision', 'Decision']],
     source: [['source-json', 'JSON'], ['source-changes', 'Changes'], ['source-agent', 'Agent'], ['source-chat', 'Chat'], ['source-selection', 'Selection']],

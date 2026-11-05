@@ -7,11 +7,13 @@ export function studioLocator(page, selector) {
       if (['click', 'fill', 'selectOption', 'setInputFiles', 'check', 'uncheck', 'scrollIntoViewIfNeeded'].includes(key)) return async (...args) => {
         const route = await target.first().evaluate(e => ({ tool: e.closest('[data-tool]')?.dataset.tool,
           sub: e.closest('[data-page]')?.dataset.page ?? (e.closest('.socket-selector') ? 'model-equipment' : e.closest('.animation-track-picker') ? 'animate-track' : undefined),
+          point: e.closest('[data-structure-page]')?.dataset.structurePage,
           library: Boolean(e.closest('.asset-panel')), viewOptions: Boolean(e.closest('#viewport-options')) }));
         if (route.viewOptions && !await target.isVisible()) await page.locator('#viewport-options > summary').click();
         if (route.tool) {
           await page.locator(`[data-open-tool="${route.tool}"]`).click();
           if (route.sub) await page.locator(`[data-open-page="${route.sub}"]`).click();
+          if (route.point) await page.locator(`[data-structure-open="${route.point}"]`).click();
         }
         if (route.library && !await target.isVisible()) {
           if (await page.locator('#workspace-close-tool').isVisible()) await page.locator('#workspace-close-tool').click();

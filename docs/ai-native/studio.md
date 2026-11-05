@@ -195,5 +195,7 @@ this editor-only step; isolated public tarball consumers passed within CI.
 
 ![Animation source editor with authored owl pose](../media/ai-native/studio-animation.png)
 
-Next within audit item 4: structural part/socket operations, then the separate
+Structural part/socket operations from audit item 4 are now implemented in
+[studio-structure.md](studio-structure.md), including source commands, reference
+rewrites, explicit cascade and posed attachment/history checks. Next: the separate
 split/merge step with relationship and transform preservation.

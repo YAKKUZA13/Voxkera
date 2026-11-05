@@ -21,6 +21,8 @@ import {ReviewProject,PROJECT_LIMITS,type ProjectPresentation} from './review-pr
 import {createReviewProjectPanel} from './review-project-panel.js';
 import {decodeBytes,imageFromBytes} from './project-images.js';
 import { createStudioWorkspace } from './studio-workspace.js';
+import { createStructureInspector } from './structure-inspector.js';
+import type { SelectionRemap } from './structure-edits.js';
 
 /** Uses only public engine APIs; no RTS types, generators or animation drivers. */
 export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
@@ -102,6 +104,11 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   const inspector = createCharacterInspector(document.querySelector<HTMLElement>('#editor-inspector')!, {
     store: () => store, edit: applyEdit, history: changeHistory, navigate,
   });
+  const structure = createStructureInspector({ store: () => store, edit: applyEdit,
+    selectPart: id => { partSelect.value = id; inspect(); },
+    selectSocket: id => { socketSelect.value = id; inspect(); },
+    openShape: () => workspace?.open('model', 'model-shape'),
+  });
   const reference = createReferenceReview(document.querySelector<HTMLElement>('#reference-review')!, document.querySelector<HTMLElement>('.preview-surface')!,image=>{if(!project)return;try{project.setIntake({...project.snapshot.intake,reference:image});projectPanel.clearError();}catch(error){projectPanel.error(error);throw error;}inspect();});
   const comparisonHost = document.createElement('div'); comparisonHost.id = 'source-comparison';
   document.querySelector('#editor-errors')!.after(comparisonHost);
@@ -147,6 +154,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     const socket = asset?.recipe.sockets.find(socket => socket.id === socketSelect.value);
     document.querySelector('#character-inspect')!.textContent = JSON.stringify({ part, socket }, null, 2);
     inspector.refresh(store, partSelect.value, socketSelect.value, dirty, busy);
+    structure.refresh(store, partSelect.value, socketSelect.value, dirty || busy);
     animation.refresh(store, clips.value, partSelect.value, dirty || busy);
     comparison.refresh(store?.snapshot, dirty || busy);
     projectPanel.refresh(project,dirty||busy,dirty);reference.setDisabled(busy);
@@ -184,10 +192,16 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       return false;
     }
   }
-  function mountAsset(nextAsset: NonNullable<typeof asset>, preserve: boolean) {
+  function mountAsset(nextAsset: NonNullable<typeof asset>, preserve: boolean, selection?: SelectionRemap) {
     inspector.error('');
     equipmentRequest++; attachmentLoading = false;
     const selected = { part: partSelect.value, socket: socketSelect.value, clip: clips.value, elapsed: Number(time.value), equipped: equippedSocketId };
+    if (selection) {
+      const remap = (id: string, pairs: SelectionRemap['parts']) => pairs.find(([from]) => from === id)?.[1] ?? id;
+      selected.part = remap(selected.part, selection.parts); selected.socket = remap(selected.socket, selection.sockets);
+      if (selected.equipped) selected.equipped = remap(selected.equipped, selection.sockets);
+      animation.remapParts(selection.parts);
+    }
     const nextRig = createCharacterAssetRig(scene, nextAsset);
     equipment?.dispose(); equipment = undefined; delete document.body.dataset.equipmentReady; rig?.dispose();
     equippedSocketId = undefined;
@@ -244,9 +258,9 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   function acceptEdit(result: EditResult,event:'source'|'agent'|'undo'|'redo'='source',summary='Manual source edit') {
     inspector.showResult(result);
     if (!result.ok) return;
-    project?.syncSource(result.snapshot,event,summary);
+    project?.syncSource(result.snapshot,event,summary,result.selection);
     textarea.value = result.snapshot.text; builtText = textarea.value; dirty = false;
-    mountAsset(result.asset, true);
+    mountAsset(result.asset, true, result.selection);
   }
   async function applyEdit(commands: unknown, baseHash?: string) {
     if (!store || dirty || busy || textarea.value !== builtText) { inspector.error('/ [DraftPending]: Validate the JSON draft before editing'); return; }
@@ -435,7 +449,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (disposed) return;
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     scene.getEngine().onResizeObservable.remove(fitObserver);
-    store?.cancelPending(); comparison.dispose(); animation.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);
+    store?.cancelPending(); comparison.dispose(); animation.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
     delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;

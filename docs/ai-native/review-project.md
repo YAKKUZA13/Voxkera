@@ -30,6 +30,10 @@ container around the existing recipe, not a new recipe dialect.
 Source edits retain old annotations and images as historical evidence, labelled
 stale by source hash. A source change invalidates the decision permanently until
 an explicit new decision; undo to the old hash does not silently approve again.
+Structural rename/history commands update issue part IDs and navigation paths;
+array removals rebase surviving part/socket/clip/track targets by identity. A
+deleted target loses its navigation path, while the issue message remains for
+explicit resolution. Source undo does not restore discarded navigation metadata.
 Changing reference content clears feature results. Reattaching identical omitted
 image bytes preserves the review context. Presentation-only camera/overlay
 settings do not claim a visual result or change source geometry.

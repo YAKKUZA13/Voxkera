@@ -11,7 +11,7 @@ Commit each verified step with the configured repository author and no coauthor 
 The checkpoints below record narrow backlog deliveries, not completion of the
 entire product specification. [The full coverage audit](spec-coverage-audit.md)
 supersedes any broader interpretation of COMPLETE. Studio is a working minimum
-slice; structural parts/sockets and split/merge remain incomplete. Persistent review projects have
+slice; split/merge remains incomplete. Persistent review projects have
 since been implemented as described in review-project.md.
 Scene editing is Tower ritual-specific. E5 remains research/RFC, and E6 helpers
 remain experimental rather than an integrated runtime asset manager. Independent
@@ -21,12 +21,20 @@ SPEC-08/20 render passes, game-size views and generalized quarter-pose matrix
 are now implemented; see render-review.md. Source-bound review projects/correction
 state are implemented in review-project.md. SPEC-22 pilot infrastructure is
 prepared in evaluation-pilot.md; actual model trials/human evaluation remain open.
-Source animation authoring is now implemented in studio.md. Next ready
-engineering work: structural parts/sockets, then split/merge. See the audit for the
+Source animation authoring is implemented in studio.md; structural parts/sockets
+are implemented in studio-structure.md. Next ready engineering work: split/merge. See the audit for the
 complete ordered queue and evidence.
 
 ## Checkpoints
 
+- SPEC-02/09/10 structural follow-up: IMPLEMENTED parts/points CRUD, atomic
+  parent/owner/track reference rewrites, guarded deletion and explicitly counted
+  cascade, rename selection mappings through undo/redo and posed attachments,
+  rest-preserving owner/parent changes, rebased review issue links and x10 file
+  round trips. Source v1/v3 and public engine exports remain unchanged. Details,
+  deletion semantics and evidence: studio-structure.md. Split/merge is next.
+  Full CI/tarballs and all nine browser suites passed, plus the current structural
+  browser check using a translated/tilted pose for rename preservation.
 - UX follow-up (2026-11-05): contextual fixed workspace in the requested burgundy /
   midnight palette; pinned import/export/history, tool rail and playback; mobile
   drawers, paused rest defaults, explicit equipment placement and reset with
