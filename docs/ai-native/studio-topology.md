@@ -54,6 +54,8 @@ The exported owl retains the animated `head` joint and places its head geometry
 and `head-top` point on the new `head-shell` child. Its unchanged clips exercise
 normal inheritance. This file is the planned input to the next game-consumer
 step; this editor commit alone does not establish game integration or likeness.
+The subsequent [Copper Relay consumer](game-consumer.md) now completes the
+playable delivery step using these exact exported bytes.
 
 Full CI, isolated public tarballs and all ten browser suites passed. The
 [browser report](evidence/topology-editor-browser.json) binds code, screenshot

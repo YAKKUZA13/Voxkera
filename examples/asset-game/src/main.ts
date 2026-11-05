@@ -1,0 +1,144 @@
+import { Engine } from '@babylonjs/core/Engines/engine.js';
+import { Scene } from '@babylonjs/core/scene.js';
+import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
+import { Vector3, Matrix } from '@babylonjs/core/Maths/math.vector.js';
+import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
+import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder.js';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
+import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents.js';
+import '@babylonjs/core/Culling/ray.js';
+import { createVoxelStage, collectRigMeshes } from '@voxkera/voxel-babylon';
+import { loadAssetFamily, MAX_ASSET_BYTES } from './asset-family.js';
+import { RelayGame, cellLocations, relay } from './game-state.js';
+import './style.css';
+const get = <T extends HTMLElement>(id: string) => document.getElementById(id)! as T;
+const canvas = get<HTMLCanvasElement>('game'), engine = new Engine(canvas, true, { preserveDrawingBuffer: true });
+const scene = new Scene(engine), camera = new ArcRotateCamera('arena-camera', Math.PI / 4, .85, 24, Vector3.Zero(), scene);
+camera.attachControl(canvas, true); camera.lowerBetaLimit = .45; camera.upperBetaLimit = 1.3;
+camera.inputs.removeByType('ArcRotateCameraKeyboardMoveInput'); // Arrow keys belong to the courier, not the camera.
+camera.lowerRadiusLimit = 10; camera.upperRadiusLimit = 40;
+const stage = createVoxelStage(scene, camera, { viewHeight: 19, pixelHeight: 0, shadowMapSize: 1024, fillIntensity: .9, keyIntensity: .8 });
+stage.fill.diffuse.set(.95, .92, .9); stage.fill.groundColor.set(.25, .22, .22); scene.clearColor = new Color4(28/255, 28/255, 28/255, 1);
+function material(name: string, color: string) { const m = new StandardMaterial(name, scene); m.diffuseColor = Color3.FromHexString(color); m.specularColor.setAll(.05); return m; }
+const floorMat = material('arena', '#2d282a'), lineMat = material('tile-lines', '#494044'), burgundy = material('relay', '#800020'), stone = material('barriers', '#4b3c42'), dark = material('border', '#201c1e'), gold = material('cell-pads', '#ba8c4b');
+function box(name: string, x: number, y: number, z: number, width: number, height: number, depth: number, m: StandardMaterial) { const mesh = MeshBuilder.CreateBox(name, { width, height, depth }, scene); mesh.position.set(x,y,z); mesh.material = m; mesh.isPickable = false; return mesh; }
+const floor = box('walkable-floor', 0, -.18, 0, 19, .35, 15, floorMat); floor.isPickable = true; floor.receiveShadows = true;
+for (let x = -9; x <= 9; x++) box('tile-x', x + .5, .002, 0, .012, .004, 15, lineMat);
+for (let z = -7; z <= 7; z++) box('tile-z', 0, .002, z + .5, 19, .004, .012, lineMat);
+for (const x of [-3, 3]) { const b = box('barrier', x, .65, 0, 2, 1.3, 3.4, stone); stage.addMesh(b); box('barrier-cap', x, 1.31, 0, 2.04, .08, 3.44, burgundy); }
+for (const x of [-9.4,9.4]) box('edge',x,.12,0,.2,.24,15,dark);
+for (const z of [-7.4,7.4]) box('edge',0,.12,z,19,.24,.2,dark);
+const pad = MeshBuilder.CreateCylinder('relay-pad', { diameter: 2.5, height: .1, tessellation: 8 }, scene); pad.position.set(relay.x,.05,relay.z); pad.material = burgundy; pad.isPickable = false;
+const indicators = [-.6,0,.6].map(x => box('relay-charge',x,.16,relay.z-1,.35,.18,.25,dark));
+for (const location of cellLocations) box('cell-pad',location.x,.06,location.z,1.3,.12,1.3,gold);
+type Family = Awaited<ReturnType<typeof loadAssetFamily>>;
+type Actor = ReturnType<Family['instantiate']>;
+let family: Family | undefined, coreFamily: Family | undefined, actors: Actor[] = [], cores: (Actor | undefined)[] = [];
+let game = new RelayGame(), disposed = false, epoch = 0, gesture = 0, currentClip = '', animationTime = 0;
+let viewBase = 19, capturing = false;
+let lastPick: {mesh:string|null;x?:number;z?:number} | undefined;
+const controller = new AbortController(), keys = new Set<string>();
+const notice = (message: string) => { get('notice').textContent = message; };
+function round() {
+  actors.forEach(a => a.dispose()); cores.forEach(c => c?.dispose());
+  game = new RelayGame(); gesture = 0; animationTime = 0; currentClip = ''; keys.clear();
+  if (!family || !coreFamily) return;
+  actors = Array.from({ length: 3 }, () => family!.instantiate());
+  actors.forEach((a, i) => { a.root.scaling.setAll(1.8); a.root.position.set(i === 0 ? relay.x : i === 1 ? -7 : 7, .9, i === 0 ? relay.z : -3); collectRigMeshes(a.root).forEach(m => { stage.addMesh(m); m.isPickable = false; }); });
+  actors[1]!.play('scan'); actors[2]!.play('flap');
+  cores = cellLocations.map(p => { const c = coreFamily!.instantiate(); c.root.scaling.setAll(.75); c.root.position.set(p.x,.5,p.z); collectRigMeshes(c.root).forEach(m => { stage.addMesh(m); m.isPickable = false; }); return c; });
+  get('finish').hidden = true; notice('Choose a cell, move close, then interact.'); update();
+}
+function update() {
+  get('score').textContent = String(game.delivered.size); get('cargo').textContent = game.carrying === null ? 'No cell carried' : 'Cell secured';
+  get('objective').textContent = game.won ? 'Relay online. Route complete.' : game.carrying === null ? 'Recover an energy cell' : 'Return to the relay';
+  indicators.forEach((mesh, i) => { mesh.material = i < game.delivered.size ? gold : dark; });
+  get('finish').hidden = !game.won;
+}
+function interact() {
+  if (!actors.length) return; const previous = game.carrying, action = game.interact();
+  if (action === 'pickup') { const core = cores[game.carrying!]!; actors[0]!.attach('chest-effect', core.root, 5, core.sockets.get('anchor')); notice('Cell secured. Return to the burgundy relay pad.'); }
+  else if (action === 'deliver' || action === 'complete') { cores[previous!]?.dispose(); cores[previous!] = undefined; notice(action === 'complete' ? 'Signal restored.' : 'Cell delivered. Find the next one.'); }
+  else notice(game.carrying !== null ? 'Move closer to the relay to deliver.' : 'Move closer to an energy cell.');
+  gesture = .8; currentClip = 'alert'; actors[0]!.play('alert', { fadeSeconds: .08 }); update(); canvas.focus();
+}
+get<HTMLButtonElement>('interact').onclick = interact;
+get<HTMLButtonElement>('restart').onclick = get<HTMLButtonElement>('play-again').onclick = () => { round(); canvas.focus(); };
+const keyDown = (event: KeyboardEvent) => {
+  if (event.target instanceof Element && event.target.closest('input,button,select,textarea')) return;
+  if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE','KeyR'].includes(event.code)) event.preventDefault();
+  keys.add(event.code);
+  if (!event.repeat && ['Space','KeyE'].includes(event.code)) interact();
+  if (!event.repeat && event.code === 'KeyR') round();
+};
+const keyUp = (event: KeyboardEvent) => { keys.delete(event.code); }, blur = () => keys.clear();
+window.addEventListener('keydown', keyDown); window.addEventListener('keyup', keyUp); window.addEventListener('blur', blur);
+for (const b of document.querySelectorAll<HTMLButtonElement>('[data-move]')) {
+  const code = ({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'} as Record<string,string>)[b.dataset.move!]!;
+  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); keys.add(code); }; b.onpointerup = b.onpointercancel = () => { keys.delete(code); };
+}
+const pointer = scene.onPointerObservable.add(info => {
+  lastPick = {mesh:`${info.type}:${info.pickInfo?.pickedMesh?.name??'none'}`,x:info.pickInfo?.pickedPoint?.x,z:info.pickInfo?.pickedPoint?.z};
+  // Tap events also cover rapid double clicks; POINTERPICK alone suppresses the second order.
+  if (![PointerEventTypes.POINTERTAP, PointerEventTypes.POINTERDOUBLETAP].includes(info.type) || !actors.length || info.pickInfo?.pickedMesh !== floor || !info.pickInfo.pickedPoint) return;
+  const p = info.pickInfo.pickedPoint; if (!game.order(p.x, p.z)) notice('That tile is blocked. Choose an open tile.'); canvas.focus();
+});
+const observer = scene.onBeforeRenderObservable.add(() => {
+  if (!capturing) stage.setViewHeight(viewBase * camera.radius / 24);
+  if (!actors.length) return;
+  const dt = Math.min(engine.getDeltaTime()/1000,.1), previous = { ...game.position };
+  const up = Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown'));
+  const right = Number(keys.has('KeyD') || keys.has('ArrowRight')) - Number(keys.has('KeyA') || keys.has('ArrowLeft'));
+  const forward = camera.target.subtract(camera.position); forward.y = 0; forward.normalize();
+  game.step(dt, forward.x * up + forward.z * right, forward.z * up - forward.x * right);
+  const dx = game.position.x - previous.x, dz = game.position.z - previous.z, moving = Math.hypot(dx,dz) > .0001;
+  actors[0]!.root.position.set(game.position.x,.9,game.position.z);
+  if (moving) actors[0]!.root.rotation.y = Math.atan2(dx,dz);
+  gesture = Math.max(0, gesture-dt); const clip = gesture > 0 ? 'alert' : moving ? 'flap' : 'scan';
+  if (clip !== currentClip) { actors[0]!.play(clip, { fadeSeconds: .1 }); currentClip = clip; }
+  const events = actors[0]!.advance(dt); animationTime += dt;
+  // Engine markers are notifications; pickup/delivery rules live exclusively in RelayGame.
+  if (events.some(e => e.type === 'marker')) document.body.dataset.lastMarker = events.filter(e => e.type === 'marker').map(e => e.id).join(',');
+  actors[1]!.advance(dt * .7); actors[2]!.advance(dt * 1.1);
+  cores.forEach((core,i) => { if (core && i !== game.carrying) core.root.rotation.y += dt * .6; });
+});
+const resize = () => { engine.resize(); viewBase = Math.max(19, 21 / Math.max(.3, engine.getRenderWidth()/engine.getRenderHeight())); stage.setViewHeight(viewBase * camera.radius / 24); };
+window.addEventListener('resize', resize); resize(); engine.runRenderLoop(() => scene.render());
+async function load(bytes: Uint8Array) {
+  const ticket = ++epoch; get('load-error').textContent = '';
+  try {
+    const next = await loadAssetFamily(scene, bytes, { clips: ['scan','flap','alert'], sockets: ['chest-effect'] }, controller.signal);
+    if (disposed || ticket !== epoch) { next.dispose(); return; }
+    actors.forEach(a => a.dispose()); actors = []; cores.forEach(c => c?.dispose()); cores = []; family?.dispose(); family = next;
+    get('asset-name').textContent = next.recipe.id; get('asset-hash').textContent = next.hash; document.body.dataset.gameReady = next.hash;
+    round(); canvas.focus();
+  } catch (e) { if (!disposed && ticket === epoch) get('load-error').textContent = String(e); }
+}
+const file = get<HTMLInputElement>('asset-import');
+file.onchange = async () => { const selected = file.files?.[0]; file.value = ''; if (!selected) return;
+  const ticket = ++epoch;
+  try { if (selected.size > MAX_ASSET_BYTES) throw new Error('Asset exceeds 1 MB'); const bytes = new Uint8Array(await selected.arrayBuffer()); if (!disposed && ticket === epoch) await load(bytes); }
+  catch (e) { if (!disposed && ticket === epoch) get('load-error').textContent = String(e); }
+};
+async function fetchBytes(url: string) { const r = await fetch(url, {signal:controller.signal}); if (!r.ok) throw new Error(`Asset HTTP ${r.status}`); return new Uint8Array(await r.arrayBuffer()); }
+void (async () => { try {
+  const [core, owl] = await Promise.all([fetchBytes('/assets/cell.json'), fetchBytes('/assets/studio-owl.json')]);
+  coreFamily = await loadAssetFamily(scene, core, {clips:[],sockets:['anchor']}, controller.signal); await load(owl);
+} catch(e) { if (!disposed) get('load-error').textContent = String(e); } finally { if (!disposed) file.disabled = false; } })();
+function dispose() {
+  if (disposed) return; disposed = true; epoch++; controller.abort();
+  window.removeEventListener('resize', resize); window.removeEventListener('keydown', keyDown); window.removeEventListener('keyup', keyUp); window.removeEventListener('blur', blur);
+  scene.onPointerObservable.remove(pointer); scene.onBeforeRenderObservable.remove(observer); engine.stopRenderLoop();
+  actors.forEach(a => a.dispose()); cores.forEach(c => c?.dispose()); family?.dispose(); coreFamily?.dispose(); stage.dispose(); scene.dispose(); engine.dispose();
+}
+window.addEventListener('pagehide', dispose, {once:true});
+if (new URLSearchParams(location.search).get('game-test') === '1') Object.assign(window, { __relay: {
+  state() {
+    const point = actors[0]?.sockets.get('chest-effect'), anchor = game.carrying === null ? undefined : cores[game.carrying]?.sockets.get('anchor'); point?.computeWorldMatrix(true); anchor?.computeWorldMatrix(true);
+    const a = actors[0] && collectRigMeshes(actors[0].root), b = actors[1] && collectRigMeshes(actors[1].root);
+    return { sourceHash:family?.hash,position:{...game.position},carrying:game.carrying,delivered:[...game.delivered],won:game.won,instances:family?.template.liveInstances,geometryShared:a?.every((m,i)=>m.geometry===b?.[i]?.geometry),partCount:family?.recipe.parts.length,frames:scene.getFrameId(),ready:scene.isReady(),point:point?.getAbsolutePosition().asArray(),anchor:anchor?.getAbsolutePosition().asArray(),animationTime,clip:currentClip,npcHead:actors[1]?.parts.get('head')?.rotation.asArray(),playerHead:actors[0]?.parts.get('head')?.rotation.asArray(),meshes:scene.meshes.length,nodes:scene.transformNodes.length,materials:scene.materials.length,geometries:scene.geometries.length,camera:{alpha:camera.alpha,beta:camera.beta},lastPick };
+  },
+  project(x:number,z:number) { const r=canvas.getBoundingClientRect(),p=Vector3.Project(new Vector3(x,0,z),Matrix.Identity(),scene.getTransformMatrix(),camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()));return{x:r.left+p.x*r.width/engine.getRenderWidth(),y:r.top+p.y*r.height/engine.getRenderHeight()}; },
+  capture(size:number) { if (![64,128].includes(size)) throw new Error('Unsupported capture size'); const target=camera.target.clone(),height=camera.orthoTop!-camera.orthoBottom!; capturing=true;try{camera.target.set(game.position.x,1,game.position.z);stage.setViewHeight(3.5);engine.setSize(size,size);scene.render();return canvas.toDataURL('image/png');}finally{capturing=false;camera.target.copyFrom(target);engine.resize();stage.setViewHeight(height);} },
+  dispose
+} });

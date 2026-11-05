@@ -1,0 +1,122 @@
+{
+  "ok": true,
+  "isolatedTarballs": true,
+  "packages": [
+    {
+      "name": "@voxkera/engine-recipe",
+      "integrity": "sha512-PzfSTDKk8c/KVA/O3Tz0gpYntDTQ5Fi2mQr6X0GGCDjq296oKgzd+gQADNoEzg8opfVNEPrFC3Z08dW5VZuMEQ=="
+    },
+    {
+      "name": "@voxkera/engine-terrain",
+      "integrity": "sha512-M0NRFiJU6K/LbwNb9GpjqMKRcGmi81I95LnAMNmX7OFuExhNbR5TRCo+DiRfPXwYUR8vpixAfmCgrIumYnRtzw=="
+    },
+    {
+      "name": "@voxkera/engine-scene",
+      "integrity": "sha512-IsOSuejJFmn/GTWXxmt77hxZTZA0tA9Hb5j+giayTpYPLzYiI/RHLqH3nUxtPcBt9OUG0V3hI6leQJ0GYHVYgA=="
+    },
+    {
+      "name": "@voxkera/voxel-core",
+      "integrity": "sha512-bo6gZowP8v4CxKbb55bI2q/pyskt+fqdn6RbjCy250WJDAtCYph32X+Qj2ld9ySwEPDPD+iV0A6noIruZaro/g=="
+    },
+    {
+      "name": "@voxkera/voxel-babylon",
+      "integrity": "sha512-uxYLbLsRXeQMZ1zRwj0w3ZG/1fEyLrtA9NEkOR5mWiu1Oy5vclLIsnU8TL+1VR1PAYFoaWL5LaRGCbHIKFW/yw=="
+    },
+    {
+      "name": "@voxkera/scene-babylon",
+      "integrity": "sha512-NYHz6kPEBLwVzbUkowOeNKK+e4neq8sRsjCy18bqLQtJyd4RS+ZgobhU1fgqhgtKcwEmDs0b1E/49dVhbI6bnA=="
+    }
+  ],
+  "studioSourceHash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+  "consumerSourceHash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+  "instances": 3,
+  "sharedGeometry": true,
+  "deliveries": 3,
+  "anchorErrors": [
+    4.76837158203125e-7,
+    2.682209014892578e-7,
+    4.76837158203125e-7
+  ],
+  "captures": [
+    {
+      "size": 64,
+      "sha256": "830f34adfb51c8d95f56ce038e42383aee7214a2beb8a6dbaef1fb9937d3568b",
+      "nonblank": {
+        "colors": 277,
+        "foreground": 2879,
+        "samples": 3600
+      }
+    },
+    {
+      "size": 128,
+      "sha256": "3d1496bbd2651779847f6ce0dbe79cf3175efd6c1cf4c66cb83f07c04677dbc2",
+      "nonblank": {
+        "colors": 440,
+        "foreground": 12392,
+        "samples": 15376
+      }
+    }
+  ],
+  "video": "studio-to-game.mp4",
+  "checks": [
+    "real Studio split/export/import into game",
+    "keyboard and pointer gameplay",
+    "public navigation around blockers",
+    "independent shared-template instances",
+    "chest attachment",
+    "win/restart lifecycle",
+    "invalid/unsupported/oversized input isolation",
+    "late file read cancellation",
+    "real 64/128 buffers",
+    "mobile movement"
+  ],
+  "visualApproval": "not evaluated",
+  "evidence": [
+    {
+      "file": "docs/media/ai-native/game-start.png",
+      "sha256": "7b0cac2251d3a5d801f0c3292a6843151024df635339ac5a7298c76dffa68590"
+    },
+    {
+      "file": "docs/media/ai-native/game-carrying.png",
+      "sha256": "4d268e1780204862ae0ee7c353f743e15bd2e14ade59903ace377fed335e456a"
+    },
+    {
+      "file": "docs/media/ai-native/game-complete.png",
+      "sha256": "1d11e4444c152effb19a116d4e1d9b4c07fe23ada08bd4fc6634b38c5716f1e6"
+    },
+    {
+      "file": "docs/media/ai-native/game-mobile.png",
+      "sha256": "a88eee8c5d4b38d9963c289bd6229f5c46dac91a07269c8926f26cbb571c80d7"
+    },
+    {
+      "file": "docs/media/ai-native/game-64.png",
+      "sha256": "830f34adfb51c8d95f56ce038e42383aee7214a2beb8a6dbaef1fb9937d3568b"
+    },
+    {
+      "file": "docs/media/ai-native/game-128.png",
+      "sha256": "3d1496bbd2651779847f6ce0dbe79cf3175efd6c1cf4c66cb83f07c04677dbc2"
+    },
+    {
+      "file": "docs/media/ai-native/studio-to-game.mp4",
+      "sha256": "7f68e3b20ff2c81f0ba842cd3a63bd2a9f42420403f7bdaabd369520d4248949"
+    }
+  ],
+  "scope": "Automated actual Studio export, isolated public-tarball playable consumer and rendered evidence; not human visual approval or production/device certification",
+  "code": {
+    "examples/asset-game/src/main.ts": "e25927774a71ee8122f81b0723cb49ad3a572929d019cbe3daa4e5a12030d7ba",
+    "examples/asset-game/src/asset-family.ts": "2c8e18e8aaa4a9beca875b0050bfcc06c9b392d90630770898308ad9ab77aa74",
+    "examples/asset-game/src/game-state.ts": "455f6e5127965297be5c7bb8684fc9d181f69aa4b958d1bdad659fba8ff21ca6",
+    "examples/asset-game/src/style.css": "bef0b38693d3033bbac65c0aabbad745818252265cd3c7b11ba5536ceff81770",
+    "examples/asset-game/index.html": "0efdbf005e744f116c2056516cb37db60b1c8cc43b30cd2bddd60403247b630e",
+    "examples/asset-game/package.json": "d53496464552c6309ac045ed3cd5368d13c0442f6b782a9848e9724b77f6236d",
+    "examples/asset-game/public/assets/studio-owl.json": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "examples/asset-game/public/assets/cell.json": "bca0a619452e80235a896c17252963e1f0d0bc361ad665be35f846328af013ad",
+    "tests/smoke-relay-game.ts": "43d95b8b9584139754737d4b33fcad198f8da20da43b3da3c7e8cfb9fc38949d",
+    "scripts/smoke-game-consumer.mjs": "a8732d59981b3ceb53fbcdf4378cacec85e7b1981dc4be984580279f94baf7bc"
+  },
+  "validation": {
+    "ci": "passed",
+    "browserSuites": 11,
+    "logs": "artifacts/ai-native/game-consumer/{ci-final,browser}.log"
+  }
+}

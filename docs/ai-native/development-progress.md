@@ -11,7 +11,7 @@ Commit each verified step with the configured repository author and no coauthor 
 The checkpoints below record narrow backlog deliveries, not completion of the
 entire product specification. [The full coverage audit](spec-coverage-audit.md)
 supersedes any broader interpretation of COMPLETE. Studio is a working minimum
-slice; game delivery and the broader Scene Studio remain incomplete. Persistent review projects have
+slice; the broader Scene Studio and independent evaluation remain incomplete. Persistent review projects have
 since been implemented as described in review-project.md.
 Scene editing is Tower ritual-specific. E5 remains research/RFC, and E6 helpers
 remain experimental rather than an integrated runtime asset manager. Independent
@@ -23,12 +23,22 @@ state are implemented in review-project.md. SPEC-22 pilot infrastructure is
 prepared in evaluation-pilot.md; actual model trials/human evaluation remain open.
 Source animation authoring is implemented in studio.md; structural parts/sockets
 are implemented in studio-structure.md; exact split/merge is implemented in
-studio-topology.md. Next ready engineering work: a new Studio asset in a real
-playable consumer. See the audit for the
+studio-topology.md. Copper Relay supplies the new-asset playable consumer step
+(game-consumer.md). Next ready engineering work: broader Scene Studio. See the audit for the
 complete ordered queue and evidence.
 
 ## Checkpoints
 
+- SPEC-02/05/10 game consumer: IMPLEMENTED Copper Relay, a separate playable app
+  using the actual Studio split/export with identical byte hash. Shared template /
+  three independent instances, public navigation, explicit pickup/delivery,
+  carried prop/socket alignment, restart/teardown and guarded asset loading.
+  Artifact-only delivery verification and visual/video evidence: game-consumer.md.
+  No Tower gameplay or public engine package changes; no production-consumer or
+  physical-device gate is implied by this bounded example.
+  Full CI/tarballs and all eleven browser suites passed. The isolated game run
+  typechecks/builds the copied app and records actual Studio-to-game video plus
+  64/128 backing-buffer captures; source hashes match exactly.
 - SPEC-09 split/merge: IMPLEMENTED exact whole-shape split to an inheriting child
   and guarded parent/sibling merge. Point/child ownership, world voxel/material
   placement and animation are preserved in supported cases; incompatible motion

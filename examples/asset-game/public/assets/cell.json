@@ -1,0 +1,8 @@
+{
+  "formatVersion": 1, "kind": "character", "id": "relay-cell",
+  "palette": [{"id":"core","color":[0.95,0.66,0.22],"surface":{"emissive":[1,0.6,0.12],"emissiveStrength":0.8}},{"id":"frame","color":[0.3,0.25,0.2]}],
+  "parts": [{"id":"core","pivot":[0,0,0],"shapes":[{"kind":"box","min":[-1,-1,-1],"max":[1,1,1],"color":"core"},{"kind":"box","min":[-1,-2,-1],"max":[1,-2,1],"color":"frame"}]}],
+  "sockets":[{"id":"anchor","part":"core","position":[0,0,0]}],"clips":[],
+  "budget":{"maxCandidateCells":100,"maxMeshingCells":100,"maxVoxels":100},
+  "quality":{"criticalFeatures":["Golden core with dark lower frame"],"requiredViews":["front"]}
+}

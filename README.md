@@ -106,6 +106,13 @@ The unreleased **Create with a chat** workflow exports a self-contained prompt f
 
 Repository development also includes the [asset CLI and source-backed Studio](docs/README.md), plus isolated geometry and streaming experiments. [Stage progress](docs/ai-native/development-progress.md) records implementation commits, measured results and open release gates; these local tools are separate from the published 0.1.0 packages.
 
+[Copper Relay](examples/asset-game/README.md) is a separate playable consumer of
+an actual Studio export: click/WASD movement, cell pickup/delivery, independent
+shared-template characters and a socket attachment. After building, run
+`npm --workspace @voxkera/example-asset-game run dev -- --port 5174`.
+The [delivery report](docs/ai-native/game-consumer.md) tracks source hashes,
+isolated tarball verification and the Studio-to-game recording.
+
 ## Documentation
 
 - [Documentation index](docs/README.md) — choose a package and find the relevant guide.

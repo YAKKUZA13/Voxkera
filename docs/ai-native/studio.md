@@ -197,5 +197,6 @@ this editor-only step; isolated public tarball consumers passed within CI.
 
 Structural part/socket operations from audit item 4 are now implemented in
 [studio-structure.md](studio-structure.md), including source commands, reference
-rewrites, explicit cascade and posed attachment/history checks. Next: the separate
-split/merge step with relationship and transform preservation.
+rewrites, explicit cascade and posed attachment/history checks. The subsequent
+[split/merge](studio-topology.md) and [playable consumer](game-consumer.md) steps
+are also implemented; the audit tracks the remaining Scene Studio work.

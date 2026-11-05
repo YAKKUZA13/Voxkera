@@ -1,8 +1,8 @@
 # SPEC-02/09/10: structural parts and attachment points
 
 This step extends the existing Character v1 source editor. It does not change
-Character v1, Building v3, engine exports or package versions. Split/merge remains
-the next separate step.
+Character v1, Building v3, engine exports or package versions. The subsequent
+split/merge step is now implemented in [studio-topology.md](studio-topology.md).
 
 ## User path
 
