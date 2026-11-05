@@ -35,3 +35,5 @@ body[data-capture-review] main{display:block;width:100vw;height:100dvh}body[data
 .viewport{isolation:isolate}
 
 [data-tool="model"]>.tool-subnav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.inline-action{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.inline-action button{width:auto;margin:0}.point-subnav{display:flex;gap:4px;margin-bottom:14px}.point-subnav button{font-size:11px;flex:1;padding:6px 4px;margin:0}.point-subnav button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent-light)}
+
+.choice-list{max-height:150px;overflow:auto;border:1px solid var(--line);padding:6px}.choice-list:empty{display:none}.choice-list label{margin:5px 0;font-size:11px}#topology-split,#topology-merge{background:var(--accent);border-color:var(--accent)}

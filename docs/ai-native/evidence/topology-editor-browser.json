@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "originalHash": "2dc5816305eb7b4c9c466829ea6eff835060b6660325f7bfbf0a7e472018ba17",
+  "studioExportHash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+  "posedBefore": [
+    0,
+    0.43469277024269104,
+    -0.037359531968832016
+  ],
+  "posedAfter": [
+    0,
+    0.43469277024269104,
+    -0.037359531968832016
+  ],
+  "checks": [
+    "shape split with socket transfer",
+    "exact source restored by merge",
+    "history and export/reimport",
+    "posed attachment alignment",
+    "overlap/independent-motion rejection",
+    "mobile"
+  ],
+  "visualApproval": "not evaluated",
+  "evidence": [
+    {
+      "file": "docs/ai-native/evidence/studio-export-owl.json",
+      "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+    },
+    {
+      "file": "docs/media/ai-native/split-merge.png",
+      "sha256": "beb2713f18f8c344292475ca226371203c999acf8325adf8313079b1f5f3e1ef"
+    }
+  ],
+  "code": {
+    "examples/character/src/topology-edits.ts": "03f6608133907e96c489073e787907e2556d43d0a5bb8d6d705523162a05c4f3",
+    "examples/character/src/topology-inspector.ts": "8cc36317f8560285f32497c10c3d482c446d9d7dbbb0a740f7a50d14262a0c6d",
+    "examples/character/src/recipe-store.ts": "2fcc590da6ad836c22a816c1321880a7fedede74d7b64e9dd28966a3a48881bc",
+    "examples/character/src/structure-review-links.ts": "e7f0f5e434cc54175468ba30ba8e1c00474ec599eec07815bf79f2ade25f6007",
+    "tests/smoke-topology-editor.ts": "fda92f396c658752953660aafd62b117cb51f15c28c1849808ed95e87dbfc2cf",
+    "scripts/smoke-topology-editor.mjs": "c11a451e214359f0e914076056388abdb7ccd224767c52801a88a14a18705691"
+  },
+  "validation": {
+    "ci": "passed",
+    "browserSuites": 10,
+    "logs": "artifacts/ai-native/topology-editor/{ci,browser}.log"
+  }
+}

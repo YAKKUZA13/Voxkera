@@ -2,6 +2,7 @@ import { loadCharacterRecipe, type CharacterRecipeV1, type CharacterAssetIssue }
 import { compileCharacterAsset, type CompiledCharacterAsset } from '@voxkera/voxel-core';
 import { animationCommandFields, applyAnimationEdit } from './animation-edits.js';
 import { structureCommandFields, applyStructureEdit, invertSelection, type SelectionRemap } from './structure-edits.js';
+import { topologyCommandFields, applyTopologyEdit } from './topology-edits.js';
 
 export interface RecipeSnapshot { readonly recipe: CharacterRecipeV1; readonly text: string; readonly hash: string }
 export type EditResult = { ok: true; snapshot: RecipeSnapshot; asset: CompiledCharacterAsset; selection: SelectionRemap }
@@ -21,6 +22,7 @@ async function snapshot(recipe: CharacterRecipeV1): Promise<RecipeSnapshot> {
 const commandFields: Record<string, string[]> = {
   ...animationCommandFields,
   ...structureCommandFields,
+  ...topologyCommandFields,
   'set-part-pivot': ['partId', 'value'], 'set-part-parent': ['partId', 'parentId'],
   'set-socket-position': ['socketId', 'value'], 'set-palette-color': ['paletteId', 'value'],
   'set-box-bounds': ['partId', 'shapeIndex', 'min', 'max'],
@@ -56,6 +58,7 @@ export class RecipeStore {
     if (!Array.isArray(commands) || !commands.length || commands.length > 64) return rejected('InvalidCommand', 'Provide 1..64 edit commands');
     const before = this.current, generation = this.generation, recipe = structuredClone(before.recipe);
     const parts = new Map(recipe.parts.map(p => [p.id, p.id])), sockets = new Map(recipe.sockets.map(s => [s.id, s.id]));
+    let topologyCount = 0;
     try {
       for (const raw of commands) {
         if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return rejected('InvalidCommand', 'Edit command must be an object');
@@ -63,6 +66,11 @@ export class RecipeStore {
         if (typeof type !== 'string' || !Object.hasOwn(commandFields, type)) return rejected('UnsupportedEdit', 'Unsupported edit command');
         const fields = commandFields[type]!;
         if (Object.keys(command).some(key => key !== 'type' && !fields.includes(key)) || fields.some(key => !Object.hasOwn(command, key))) return rejected('InvalidCommand', 'Edit command has missing or unknown fields');
+        if (Object.hasOwn(topologyCommandFields, type)) {
+          if (++topologyCount > 4) return rejected('TopologyBudget', 'At most four split/merge operations per transaction');
+          const error = applyTopologyEdit(recipe, command); if (error) return { ok: false, errors: [error] };
+          continue;
+        }
         if (Object.hasOwn(structureCommandFields, type)) {
           const error = applyStructureEdit(recipe, command);
           if (error) return { ok: false, errors: [error] };

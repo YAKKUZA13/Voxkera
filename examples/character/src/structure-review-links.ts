@@ -14,6 +14,7 @@ export function rebaseReviewLinks(issues: ProjectIssue[], before: CharacterRecip
     const nextIndex = after[section].findIndex(item => item.id === renamed(previous.id, section));
     if (nextIndex < 0) { issue.path = null; continue; }
     let suffix = match[3] ?? '';
+    if (section === 'parts' && suffix.startsWith('/shapes/') && before.parts[index]!.shapes.length !== after.parts[nextIndex]!.shapes.length) { issue.path = null; continue; }
     const track = section === 'clips' && /^\/tracks\/(\d+)(\/.*)?$/.exec(suffix);
     if (track) {
       const oldTrack = before.clips[index]?.tracks[Number(track[1])];

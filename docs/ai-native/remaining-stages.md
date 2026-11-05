@@ -14,8 +14,9 @@ work. SPEC-08/20 multi-pass review and the generalized quarter-pose matrix are
 implemented (render-review.md). The audit's review-project / correction-state
 step is also implemented (review-project.md). SPEC-22 pilot infrastructure is
 prepared (evaluation-pilot.md); real trials/human review await registration.
-Source animation authoring and structural part/socket editing are implemented
-(studio.md, studio-structure.md). Continue with the audit's separate split/merge step.
+Source animation, structural part/socket editing and exact split/merge are
+implemented (studio.md, studio-structure.md, studio-topology.md). Continue with
+the audit's new-asset game-consumer step.
 
 1. E4-04: REVIEWED, extraction not triggered; one real production consumer.
 2. E5-01: PARTIAL against full image-study protocol. Classify observed feature failures; prepare ten owned, controlled

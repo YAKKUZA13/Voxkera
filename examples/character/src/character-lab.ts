@@ -23,6 +23,7 @@ import {decodeBytes,imageFromBytes} from './project-images.js';
 import { createStudioWorkspace } from './studio-workspace.js';
 import { createStructureInspector } from './structure-inspector.js';
 import type { SelectionRemap } from './structure-edits.js';
+import { createTopologyInspector } from './topology-inspector.js';
 
 /** Uses only public engine APIs; no RTS types, generators or animation drivers. */
 export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
@@ -109,6 +110,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     selectSocket: id => { socketSelect.value = id; inspect(); },
     openShape: () => workspace?.open('model', 'model-shape'),
   });
+  const topology = createTopologyInspector({ store: () => store, edit: applyEdit, select: id => { partSelect.value = id; inspect(); } });
   const reference = createReferenceReview(document.querySelector<HTMLElement>('#reference-review')!, document.querySelector<HTMLElement>('.preview-surface')!,image=>{if(!project)return;try{project.setIntake({...project.snapshot.intake,reference:image});projectPanel.clearError();}catch(error){projectPanel.error(error);throw error;}inspect();});
   const comparisonHost = document.createElement('div'); comparisonHost.id = 'source-comparison';
   document.querySelector('#editor-errors')!.after(comparisonHost);
@@ -155,6 +157,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     document.querySelector('#character-inspect')!.textContent = JSON.stringify({ part, socket }, null, 2);
     inspector.refresh(store, partSelect.value, socketSelect.value, dirty, busy);
     structure.refresh(store, partSelect.value, socketSelect.value, dirty || busy);
+    topology.refresh(store, partSelect.value, dirty || busy);
     animation.refresh(store, clips.value, partSelect.value, dirty || busy);
     comparison.refresh(store?.snapshot, dirty || busy);
     projectPanel.refresh(project,dirty||busy,dirty);reference.setDisabled(busy);
@@ -449,7 +452,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (disposed) return;
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     scene.getEngine().onResizeObservable.remove(fitObserver);
-    store?.cancelPending(); comparison.dispose(); animation.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);
+    store?.cancelPending(); comparison.dispose(); animation.dispose(); topology.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
     delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;

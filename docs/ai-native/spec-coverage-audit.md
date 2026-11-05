@@ -25,7 +25,8 @@ Outliner, исследовательская ветка и сохранённы�
 [studio.md](studio.md#spec-020910-follow-up-animation-source-editor): clips/tracks/
 keys/events, история и round-trip. Структурные операции parts/sockets также
 реализованы в [studio-structure.md](studio-structure.md). Следующий инженерный
-шаг — отдельный split/merge с сохранением transforms и связей.
+split/merge с сохранением transforms и связей реализован в
+[studio-topology.md](studio-topology.md). Следующий шаг — игровой consumer.
 
 ## Как читать статусы
 
@@ -56,7 +57,7 @@ keys/events, история и round-trip. Структурные операци
 | 07: diagnostics | stage, path, code, severity и детерминированный вывод в CLI | Поле suggested action не оформлено общим контрактом; унификация помощи по ошибкам неполная |
 | 08: камеры / профиль | Нейтральный/силуэтный/albedo passes, 5 ортографических ракурсов, RTS review camera, actual 64/128 WebGL buffers и hash manifests | Человеческая оценка читаемости/сходства остаётся открытой; один RTS preset не равен камере любой игры |
 | 08: pose stress / visual gates | Универсальная quarter-pose matrix всех клипов, dummy sockets, finite transforms, exact rest reset и montage; per-feature review в проекте | Непрерывная проверка пересечений/правдоподобия движений и настоящее человеческое одобрение не подтверждены |
-| 09: минимальный Studio | Picking, parent/pivot, box/ellipsoid, palette/socket position, parts/socket CRUD с переносом ссылок и guarded/cascade deletion, история, diff/conflicts, round-trip; закреплённые режимы и чистый rest/reset preview | Split/merge остаётся отдельной P2-возможностью; полноценная независимая приёмка ассетов не заменяется техническими проверками |
+| 09: минимальный Studio | Picking, source geometry/rig/animation edits, parts/socket CRUD, guarded split/merge, история, diff/conflicts, round-trip и закреплённые режимы | Split/merge поддерживает только доказуемо совместимые transforms и непересекающиеся группы; независимая приёмка ассетов остаётся отдельной |
 | 09: review / persistence | Открываемый проект сохраняет source, reference по opt-in, alignment, camera/resolution/clip/time, intake/review/evidence/journal | Transient undo/redo stack не сериализуется; autosave допускается позже и не является blocker MVP |
 | 02 P1–P2, 09, 10: animation authoring | Source CRUD clips/tracks/keys/events, duration/loop/retarget/interpolation, атомарная история, 10 e2e round-trips, реальные poses/attachments и seek без событий | Визуальная правдоподобность новых движений требует отдельной приёмки; IK/blend trees/root motion остаются будущими RFC |
 | 10: runtime / rig | Rest/YXZ/иерархия/сокеты и независимость инстансов тестируются | Полная визуальная матрица всех образцов и игровой пример нового ассета остаются; IK/blend tree/root motion — отдельные будущие RFC |
@@ -149,7 +150,8 @@ keys/events, история и round-trip. Структурные операци
 Пункты 1–2 реализованы после аудита; инфраструктура пункта 3 подготовлена, а его
 реальные экспериментальные данные и независимые оценки остаются открытыми.
 Animation-часть и структурные операции parts/sockets из пункта 4 реализованы;
-следующий инженерный шаг — самостоятельный split/merge. Пункты 1–3 возвращают
+split/merge также реализован; следующий инженерный шаг — пункт 5, игровой
+consumer нового Studio-ассета. Пункты 1–3 возвращают
 проверку реального качества в основной путь прежде, чем расширять движок новыми
 абстракциями. Текущие условные отказы от brush/GLB/IK остаются обоснованными:
 большое число документов не превращает каждое их предложение в обязательство MVP.

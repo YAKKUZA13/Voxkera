@@ -11,7 +11,7 @@ Commit each verified step with the configured repository author and no coauthor 
 The checkpoints below record narrow backlog deliveries, not completion of the
 entire product specification. [The full coverage audit](spec-coverage-audit.md)
 supersedes any broader interpretation of COMPLETE. Studio is a working minimum
-slice; split/merge remains incomplete. Persistent review projects have
+slice; game delivery and the broader Scene Studio remain incomplete. Persistent review projects have
 since been implemented as described in review-project.md.
 Scene editing is Tower ritual-specific. E5 remains research/RFC, and E6 helpers
 remain experimental rather than an integrated runtime asset manager. Independent
@@ -22,11 +22,18 @@ are now implemented; see render-review.md. Source-bound review projects/correcti
 state are implemented in review-project.md. SPEC-22 pilot infrastructure is
 prepared in evaluation-pilot.md; actual model trials/human evaluation remain open.
 Source animation authoring is implemented in studio.md; structural parts/sockets
-are implemented in studio-structure.md. Next ready engineering work: split/merge. See the audit for the
+are implemented in studio-structure.md; exact split/merge is implemented in
+studio-topology.md. Next ready engineering work: a new Studio asset in a real
+playable consumer. See the audit for the
 complete ordered queue and evidence.
 
 ## Checkpoints
 
+- SPEC-09 split/merge: IMPLEMENTED exact whole-shape split to an inheriting child
+  and guarded parent/sibling merge. Point/child ownership, world voxel/material
+  placement and animation are preserved in supported cases; incompatible motion
+  and occupied overlap fail atomically. Studio exports a head-shell owl for the
+  next consumer step. See studio-topology.md; no public schema/API changes.
 - SPEC-02/09/10 structural follow-up: IMPLEMENTED parts/points CRUD, atomic
   parent/owner/track reference rewrites, guarded deletion and explicitly counted
   cascade, rename selection mappings through undo/redo and posed attachments,
