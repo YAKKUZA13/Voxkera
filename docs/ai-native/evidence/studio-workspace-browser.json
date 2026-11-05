@@ -1,0 +1,61 @@
+{
+  "ok": true,
+  "date": "2026-11-05",
+  "palette": [
+    "#800020",
+    "#1C1C1C"
+  ],
+  "checks": [
+    "primary controls fixed at desktop and mobile sizes",
+    "frequent tools require no scrolling at 1280x720",
+    "one active contextual tool",
+    "clean rest pose on import",
+    "unverified sword mounts require explicit placement-test opt-in",
+    "reset restores head/socket pose and removes sword without changing source",
+    "late attachment response cancelled by reset",
+    "tool shortcuts and mobile drawers",
+    "selected root and inspector agree after importing another asset",
+    "reset clears exploded layout and markers before framing"
+  ],
+  "owlSourceHash": "2dc5816305eb7b4c9c466829ea6eff835060b6660325f7bfbf0a7e472018ba17",
+  "independentHumanReview": false,
+  "screenshots": [
+    {
+      "file": "docs/media/ai-native/workspace-knight.png",
+      "sha256": "ea88f172e8a4320c621fdef43c1b97bde84ee338f2fcfe4cc3958395c4547a12"
+    },
+    {
+      "file": "docs/media/ai-native/workspace-owl.png",
+      "sha256": "c583cee8df1dd9f23aa0bc8f1204b2824c783767c9e73f118f17eb96baa8e54a"
+    },
+    {
+      "file": "docs/media/ai-native/workspace-mobile.png",
+      "sha256": "d4782c281ab01bde17fb9776cba2a14c0d46ed17a477383824a000f0f8ae983d"
+    },
+    {
+      "file": "docs/media/ai-native/workspace-mobile-tools.png",
+      "sha256": "445f80fddd0088eef017c05ecceab6607109503fab138e1d47e22b0899e041e3"
+    },
+    {
+      "file": "docs/media/ai-native/workspace-animation.png",
+      "sha256": "2f5495cafc9cfdecf28deb226a7ea225b477d22377d7e04f50d2c5fa53ce0191"
+    }
+  ],
+  "scope": "Automated production-bundle UX/layout and source-preservation checks; no independent user study",
+  "code": {
+    "examples/character/index.html": "2527f23f136edaca73e83a3f34be4007a6103cf1b95ccb1ab9a0aa53ce9a7745",
+    "examples/character/src/studio-workspace.ts": "5dab665a2423031c7124f32d925aa3146b61caa77f8aa4cf5ac290b8dc79953c",
+    "examples/character/src/studio.css": "e53f1e36dabfa61ae10485df8fc17913378fdc42d84127d48cfaac3221d54a64",
+    "examples/character/src/character-lab.ts": "9cc6cdad572a039bebef18b1d3d1fadc3bcaeddb2bcbed7147c40f60f913608d",
+    "examples/character/src/character-inspector.ts": "e7e27aca7d42dfe78f1e69d0da2f899efe5f3d5cd4ce7cef5e895dc642d17a21",
+    "examples/character/src/animation-inspector.ts": "b5035d23b7f920dac785d43eb17cd9cfb565d47ea3221e6fd7e895535d7d0acc",
+    "examples/character/src/review-project-panel.ts": "1f5b70ac11446d3fc81e9a27580c7f51eb155c780b57635ebac8206eb8a86129",
+    "scripts/smoke-studio-workspace.mjs": "b893be84a081c19c848db0aedb394c3bffac65036d66e9b9af3661be37065273",
+    "scripts/studio-test-navigation.mjs": "d0bafc5e39d5a29d83e8cfac587d6923d22aec8461c37d50b3580e10079ceb1e"
+  },
+  "validation": {
+    "ci": "passed",
+    "browserSuites": 8,
+    "logs": "artifacts/ai-native/studio-workspace/{ci-final,browser-final}.log"
+  }
+}

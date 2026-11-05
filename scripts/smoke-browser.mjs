@@ -1,3 +1,4 @@
+import { studioLocator } from './studio-test-navigation.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,6 +14,7 @@ try {
   const installedChrome='C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
   const executablePath=process.env.TOWER_CHROME||(process.platform==='win32'&&fs.existsSync(installedChrome)?installedChrome:undefined);
   browser=await chromium.launch({headless:true,executablePath,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+  const control = selector => studioLocator(page, selector);
   page=await browser.newPage({viewport:{width:1600,height:900}});
   page.on('pageerror',error=>errors.push(error.message));
   page.on('console',message=>{if(message.type()==='error'||(/GPUValidationError|Invalid ShaderModule|Invalid RenderPipeline/i.test(message.text())))errors.push(message.text());});
@@ -25,63 +27,63 @@ try {
   const counts=await page.evaluate(()=>window.__voxkeraDiagnostics());
   const screenshots={};
   async function capture(name){
-    const canvas=page.locator('canvas'),bounds=await canvas.boundingBox(),png=await canvas.screenshot();
+    const canvas=control('canvas'),bounds=await canvas.boundingBox(),png=await canvas.screenshot();
     fs.writeFileSync(path.join(output,`${name}.png`),png);screenshots[name]=gate.visualGate(png,bounds);
   }
   await capture('warden');
   const fixture=fs.readFileSync(path.join(root,'tests/fixtures/warden.json'),'utf8');
   const invalid=JSON.parse(fixture);invalid.parts[0].shapes[0].kind='unknown';
-  await page.locator('#character-json').fill(JSON.stringify(invalid));await page.locator('#character-build').click();
-  assert.ok((await page.locator('#character-errors').textContent()).length>0);
+  await control('#character-json').fill(JSON.stringify(invalid));await control('#character-build').click();
+  assert.ok((await control('#character-errors').textContent()).length>0);
   assert.equal((await page.evaluate(()=>window.__voxkeraDiagnostics())).meshes,counts.meshes,'Invalid recipe preserves good preview');
   for(let repeat=0;repeat<3;repeat++) {
     await page.evaluate(()=>window.__voxkeraRemount());await ready('warden');
     const after=await page.evaluate(()=>window.__voxkeraDiagnostics());
     for(const key of ['meshes','nodes','materials','geometries'])assert.equal(after[key],counts[key],`${key} leaks on remount`);
   }
-  await page.locator('#character-play').uncheck();
-  await page.locator('#character-part').selectOption({index:0});
+  await control('#character-play').uncheck();
+  await control('#character-part').selectOption({index:0});
   await page.evaluate(()=>{document.querySelector('#character-part').value='';});
-  const box=await page.locator('canvas').boundingBox();await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+  const box=await control('canvas').boundingBox();await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
   await page.waitForFunction(()=>document.querySelector('#character-part').value.length>0,{timeout:5000});
-  await page.locator('#character-socket').selectOption('weapon');await page.locator('#character-equip').click();
+  await control('#character-socket').selectOption('weapon');if(!await control('#attachment-test-label').evaluate(e=>e.hidden))await control('#attachment-test').check(); await control('#character-equip').click();
   await page.waitForFunction(()=>document.body.dataset.equipmentReady==='rune-sword');await capture('attachment');
-  for(const id of ['lantern-beetle','rune-sword']) {await page.locator('#character-fixture').selectOption(id);await ready(id);await capture(id);}
+  for(const id of ['lantern-beetle','rune-sword']) {await control('#character-fixture').selectOption(id);await ready(id);await capture(id);}
   // Ordinary-chat flow: download context, import response, export feedback and valid data.
-  await page.locator('#content details > summary').click();
-  await page.locator('#character-brief').fill('Медная сова с подвижными крыльями');
+  await page.locator('[data-open-tool=source]').click();await page.locator('[data-open-page=source-chat]').click();
+  await control('#character-brief').fill('Медная сова с подвижными крыльями');
   async function downloaded(click, filename) {
     const event=page.waitForEvent('download'); await click(); const download=await event;
     const file=path.join(output,filename); await download.saveAs(file); return fs.readFileSync(file,'utf8');
   }
-  const prompt=await downloaded(()=>page.locator('#character-prompt').click(),'chat-prompt.md');
+  const prompt=await downloaded(()=>control('#character-prompt').click(),'chat-prompt.md');
   assert.ok(prompt.includes('Медная сова с подвижными крыльями')&&prompt.includes('Structural JSON Schema'));
   const owlFile=path.join(root,'examples/character/public/characters/copper-owl.json');
   const owl=fs.readFileSync(owlFile,'utf8');
-  await page.locator('#character-import').setInputFiles(owlFile);await ready('copper-owl');
+  await control('#character-import').setInputFiles(owlFile);await ready('copper-owl');
   const owlCounts=await page.evaluate(()=>window.__voxkeraDiagnostics());
   const badOwl=JSON.parse(owl);badOwl.clips[0].tracks[0].part='missing';
-  await page.locator('#character-json').fill(JSON.stringify(badOwl));await page.locator('#character-build').click();
-  assert.match(await page.locator('#character-errors').textContent(),/\/clips\/0\/tracks\/0\/part \[UnknownPart\]/);
-  const feedback=await downloaded(()=>page.locator('#character-feedback').click(),'chat-feedback.md');
+  await control('#character-json').fill(JSON.stringify(badOwl));await control('#character-build').click();
+  assert.match(await control('#character-errors').textContent(),/\/clips\/0\/tracks\/0\/part \[UnknownPart\]/);
+  const feedback=await downloaded(()=>control('#character-feedback').click(),'chat-feedback.md');
   assert.ok(feedback.includes('UnknownPart')&&feedback.includes('/clips/0/tracks/0/part'));
   for(const key of ['meshes','nodes','materials','geometries'])assert.equal((await page.evaluate(()=>window.__voxkeraDiagnostics()))[key],owlCounts[key],`${key}: rejected chat response allocated resources`);
-  await page.locator('#character-json').fill('```json\n'+owl+'\n```');await page.locator('#character-build').click();await ready('copper-owl');
-  const exported=await downloaded(()=>page.locator('#character-export').click(),'copper-owl-export.json');
+  await control('#character-json').fill('```json\n'+owl+'\n```');await control('#character-build').click();await ready('copper-owl');
+  const exported=await downloaded(()=>control('#character-export').click(),'copper-owl-export.json');
   assert.deepEqual(JSON.parse(exported),JSON.parse(owl),'Export is validated current input, without Markdown fences');
-  await page.locator('#character-play').uncheck();
+  await control('#character-play').uncheck();
   async function painted(){const frame=await page.evaluate(()=>window.__voxkeraDiagnostics().frames);await page.waitForFunction(frame=>window.__voxkeraDiagnostics().frames>frame+2,frame);}
-  await page.locator('#character-clip').selectOption('');
+  await control('#character-clip').selectOption('');
   for(const view of ['front','side','back','three-quarter']) {
-    await page.locator('#character-view').selectOption(view);await painted();await capture(`copper-owl-${view}`);
+    await control('#character-view').selectOption(view);await painted();await capture(`copper-owl-${view}`);
   }
-  await page.locator('#character-clip').selectOption('flap');
-  await page.locator('#character-time').evaluate(input=>{input.value='0.5';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  await control('#character-clip').selectOption('flap');
+  await control('#character-time').evaluate(input=>{input.value='0.5';input.dispatchEvent(new Event('input',{bubbles:true}));});
   await painted();await capture('copper-owl-flap');
-  await page.locator('#character-socket').selectOption('head-top');await page.locator('#character-equip').click();
+  await control('#character-socket').selectOption('head-top');if(!await control('#attachment-test-label').evaluate(e=>e.hidden))await control('#attachment-test').check(); await control('#character-equip').click();
   await page.waitForFunction(()=>document.body.dataset.equipmentReady==='rune-sword');
-  await page.locator('#character-clip').selectOption('scan');
-  await page.locator('#character-time').evaluate(input=>{input.value='1';input.dispatchEvent(new Event('input',{bubbles:true}));});
+  await control('#character-clip').selectOption('scan');
+  await control('#character-time').evaluate(input=>{input.value='1';input.dispatchEvent(new Event('input',{bubbles:true}));});
   await painted();await capture('copper-owl-attachment');
   // Resolve an older fixture request after a newer hand-authored response was built.
   let releaseFixture,fixtureRequested;
@@ -89,18 +91,18 @@ try {
   const fixtureRoute=async route=>{fixtureRequested();await held;await route.fulfill({contentType:'application/json',body:fs.readFileSync(path.join(root,'tests/fixtures/lantern-beetle.json'),'utf8')});};
   await page.route('**/characters/lantern-beetle.json',fixtureRoute);
   try {
-    await page.locator('#character-fixture').selectOption('lantern-beetle');await requested;
-    await page.locator('#character-json').fill(owl);await page.locator('#character-build').click();await ready('copper-owl');
+    await control('#character-fixture').selectOption('lantern-beetle');await requested;
+    await control('#character-json').fill(owl);await control('#character-build').click();await ready('copper-owl');
     const response=page.waitForResponse('**/characters/lantern-beetle.json');releaseFixture();await (await response).finished();
     await page.waitForLoadState('networkidle');
-    assert.equal(await page.locator('#character-json').inputValue(),owl,'Late fixture must not overwrite a newer edit');
+    assert.equal(await control('#character-json').inputValue(),owl,'Late fixture must not overwrite a newer edit');
     await ready('copper-owl');
   } finally {releaseFixture();await page.unroute('**/characters/lantern-beetle.json',fixtureRoute);}
   for(const key of ['meshes','nodes','materials','geometries'])assert.equal((await page.evaluate(()=>window.__voxkeraDiagnostics()))[key],owlCounts[key],`${key}: chat round trip leaked`);
-  await page.locator('#character-fixture').selectOption('rune-sword');await ready('rune-sword');
+  await control('#character-fixture').selectOption('rune-sword');await ready('rune-sword');
   await page.setViewportSize({width:900,height:600});await ready('rune-sword');await capture('resized');
-  await page.locator('#character-fixture').selectOption('warden');await ready('warden');
-  await page.locator('#character-resolution').selectOption('0');await capture('native-resolution');
+  await control('#character-fixture').selectOption('warden');await ready('warden');
+  await control('#character-resolution').selectOption('0');await capture('native-resolution');
   await page.evaluate(()=>window.__voxkeraDispose());
   assert.deepEqual(errors,[],'Console/network/runtime errors');
   const result={ok:true,testedWorkspace:root,source:'production Vite bundle; public dist APIs',backend:'webgl/swiftshader',counts,screenshots,chatWorkflow:{promptDownload:true,fileImport:true,fencedResponse:true,semanticFeedback:true,validatedExport:true,lateFixturePreservesEdit:true,newAssetViews:4,motionAndAttachment:true,independentAuthor:false}};

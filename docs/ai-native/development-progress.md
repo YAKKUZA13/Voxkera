@@ -27,6 +27,13 @@ complete ordered queue and evidence.
 
 ## Checkpoints
 
+- UX follow-up (2026-11-05): contextual fixed workspace in the requested burgundy /
+  midnight palette; pinned import/export/history, tool rail and playback; mobile
+  drawers, paused rest defaults, explicit equipment placement and reset with
+  cancellation of late mounts. The inspector selects the actual root on import.
+  See studio-workspace.md for the user's reported test-pose issue and evidence.
+  Full CI/tarballs and all eight browser suites passed; the direct layout test
+  covers 1280×720, 1600×1000 and 390×844. Public schemas/engine exports unchanged.
 - SPEC-02/09/10 follow-up: IMPLEMENTED local source animation editor — clips,
   tracks, keys and notification events CRUD; duration/loop/retarget/interpolation;
   chronological retiming, immutable atomic history, guarded agent patches and

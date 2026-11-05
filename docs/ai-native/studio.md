@@ -31,8 +31,9 @@ batch, stale hash, overlapping async edits, cancelled edit and unsupported comma
 ## E3-02 / WO-04: source inspector and round-trip
 
 Start `npm --workspace @voxkera/example-character run dev` and open the printed
-localhost URL. The left panel loads recipes, selects parts/sockets, samples clips
-and switches between front/side/back/three-quarter views. The right inspector
+localhost URL. The [current workspace layout](studio-workspace.md) keeps import,
+export and history in the header, parts in the left outline, camera/reset above
+the viewport and animation playback below it. The contextual right inspector
 edits parent links, absolute pivots, box bounds, ellipsoid centers/radii, shape
 colors, palette entries and socket positions. Add/remove-shape edits use the same
 source transaction path. Numeric fields never silently clamp invalid values.
@@ -134,7 +135,8 @@ Screenshots below show the real production Studio bundle and E1 knight recipe.
 
 ## SPEC-02/09/10 follow-up: animation source editor
 
-Open **Animation source editor** in the right panel. Add a clip on the selected
+Choose **Animate** in the fixed tool rail. Use its Clips/Tracks/Keys/Events tabs.
+Add a clip on the selected
 part, select its track and edit time, rotation, translation and interpolation.
 Clip ID/duration/loop, track targets, keys and notification events support
 add/update/remove. Selecting a clip also selects its preview. **Seek to selected

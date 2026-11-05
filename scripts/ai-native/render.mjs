@@ -65,6 +65,7 @@ export async function renderRecipe(input, options, runtimeVersion) {
     if (clip) await page.locator('#character-time').evaluate((element, time) => {
       element.value = String(time); element.dispatchEvent(new Event('input', { bubbles: true }));
     }, time);
+    await page.locator('#viewport-options > summary').click();
     await page.locator('#character-resolution').selectOption('0');
     const renderer = await page.locator('canvas').evaluate(canvas => {
       const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');

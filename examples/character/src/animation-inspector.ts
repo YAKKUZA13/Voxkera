@@ -9,26 +9,27 @@ export function createAnimationInspector(panel: HTMLElement, actions: {
 }) {
   const vector = (id: string, label: string) => `<label>${label}</label><div class="vector-fields">${['x', 'y', 'z'].map(axis => `<label class="axis axis-${axis}">${axis.toUpperCase()}<input id="${id}-${axis}" type="number" step="any" aria-label="${label} ${axis.toUpperCase()}"></label>`).join('')}</div>`;
   panel.innerHTML = `<details id="animation-editor"><summary>Animation source editor</summary>
-    <p>Seconds; rest-relative Euler radians [X,Y,Z], YXZ order. Translation uses model-grid units. Retiming sorts keys/events by time. Each clip needs a track; each track needs a key.</p>
     <fieldset id="animation-fields" disabled>
     <label for="animation-clip">Edit clip / preview</label><select id="animation-clip"></select>
+    <section data-page="animate-clip">
     <label for="animation-new-id">New clip ID</label><input id="animation-new-id" maxlength="64" value="clip-1"><button id="animation-add-clip">Add clip on selected part</button>
-    <fieldset id="animation-clip-fields"><label for="animation-id">Clip ID</label><input id="animation-id" maxlength="64">
+    <fieldset id="animation-meta-fields"><label for="animation-id">Clip ID</label><input id="animation-id" maxlength="64">
     <label for="animation-duration">Duration (seconds)</label><input id="animation-duration" type="number" min="0.001" max="60" step="any">
     <label><input id="animation-loop" type="checkbox"> Loop</label>
-    <div class="history-controls"><button id="animation-set-clip">Apply clip</button><button id="animation-remove-clip">Remove clip</button></div>
-    <div class="inspector-section"><label for="animation-track">Track</label><select id="animation-track"></select>
+    <div class="history-controls"><button id="animation-set-clip">Apply clip</button><button id="animation-remove-clip">Remove clip</button></div></fieldset></section>
+    <div class="animation-track-picker"><label for="animation-track">Track</label><select id="animation-track"></select></div>
+    <fieldset id="animation-clip-fields"><section data-page="animate-track">
     <label for="animation-part">Part / new track target</label><select id="animation-part"></select>
     <label for="animation-interpolation">Interpolation</label><select id="animation-interpolation"><option value="linear">Linear Euler</option><option value="step">Step</option></select>
-    <button id="animation-set-track">Apply track</button><div class="history-controls"><button id="animation-add-track">Add track</button><button id="animation-remove-track">Remove track</button></div>
+    <button id="animation-set-track">Apply track</button><div class="history-controls"><button id="animation-add-track">Add track</button><button id="animation-remove-track">Remove track</button></div></section><section data-page="animate-key">
     <label for="animation-key">Key</label><select id="animation-key"></select>
     <label for="animation-key-time">Key time (seconds)</label><input id="animation-key-time" type="number" min="0" max="60" step="any">
     ${vector('animation-rotation', 'Rotation (radians)')}${vector('animation-translation', 'Translation')}
-    <button id="animation-set-key">Apply key</button><div class="history-controls"><button id="animation-add-key">Add key</button><button id="animation-remove-key">Remove key</button></div><button id="animation-seek-key">Seek to selected key (no events)</button></div>
-    <div class="inspector-section"><label for="animation-event">Event occurrence</label><select id="animation-event"></select>
+    <button id="animation-set-key">Apply key</button><div class="history-controls"><button id="animation-add-key">Add key</button><button id="animation-remove-key">Remove key</button></div><button id="animation-seek-key">Seek to selected key</button><p class="field-help">Rotation in radians; translation in grid units. Seek does not fire events.</p></section>
+    <section data-page="animate-event"><label for="animation-event">Event occurrence</label><select id="animation-event"></select>
     <label for="animation-event-id">Event ID (notification only)</label><input id="animation-event-id" maxlength="64">
     <label for="animation-event-time">Event time (seconds)</label><input id="animation-event-time" type="number" min="0" max="60" step="any">
-    <button id="animation-set-event">Apply event</button><div class="history-controls"><button id="animation-add-event">Add event</button><button id="animation-remove-event">Remove event</button></div></div>
+    <button id="animation-set-event">Apply event</button><div class="history-controls"><button id="animation-add-event">Add event</button><button id="animation-remove-event">Remove event</button></div></section>
     </fieldset></fieldset></details>`;
   const get = <T extends HTMLElement>(id: string) => panel.querySelector<T>(`#animation-${id}`)!;
   const input = (id: string) => get<HTMLInputElement>(id);
@@ -91,7 +92,7 @@ export function createAnimationInspector(panel: HTMLElement, actions: {
     options('key', (t?.keys ?? []).map((k, i) => [String(i), `${i + 1} · ${k.time} s`])); keyFields();
   }
   function clipFields() {
-    const c = clip(); get<HTMLFieldSetElement>('clip-fields').disabled = !c;
+    const c = clip(); get<HTMLFieldSetElement>('clip-fields').disabled = !c; get<HTMLFieldSetElement>('meta-fields').disabled = !c;
     if (!c) return;
     input('id').value = c.id; input('duration').value = String(c.duration); input('loop').checked = c.loop;
     options('track', c.tracks.map(t => [t.part, t.part])); trackFields();

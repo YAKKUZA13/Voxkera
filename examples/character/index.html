@@ -5,12 +5,15 @@
   <link rel="icon" href="data:,"><title>Voxkera Studio | Character workspace</title>
 </head>
 <body>
-  <header class="workspace-header"><h1>VOXKERA <span>STUDIO</span></h1><p id="status">Loading character...</p><span class="workspace-local">Local files &middot; editable recipes</span></header>
+  <header class="workspace-header"><h1>VOXKERA<span>STUDIO</span></h1><div class="workspace-identity"><strong id="workspace-name">Character workspace</strong><span>LOCAL FILES / YOUR ASSETS</span></div><div id="workspace-actions"></div></header>
   <main>
+    <nav id="workspace-tools" aria-label="Workspace tools"></nav>
     <aside class="asset-panel"><div id="content"></div></aside>
-    <section class="viewport" aria-label="Character preview"><div class="preview-surface"><canvas id="canvas"></canvas></div><span class="viewport-help">Drag to orbit &middot; right-drag to pan &middot; scroll to zoom</span></section>
+    <section class="viewport" aria-label="Character preview"><div id="viewport-tools"></div><div class="preview-surface"><canvas id="canvas"></canvas><span class="viewport-corner corner-tl"></span><span class="viewport-corner corner-br"></span><div class="viewport-caption"><span>ASSET PREVIEW</span><span id="viewport-pose">Rest pose</span></div></div><span class="viewport-help">Orbit: drag &nbsp; / &nbsp; Pan: right drag &nbsp; / &nbsp; Zoom: scroll</span></section>
     <aside id="editor-inspector" class="editor-panel" aria-label="Source inspector"></aside>
+    <section id="workspace-transport" aria-label="Animation playback"></section>
   </main>
+  <footer class="workspace-footer"><p id="status" role="status">Loading character...</p><span>1–5 TOOLS &nbsp; / &nbsp; F FRAME</span></footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

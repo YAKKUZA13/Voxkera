@@ -7,7 +7,8 @@ project/evidence browser check. No Character v1/Building v3 schema or public eng
 
 ## Workflow and format
 
-Open **Review project** in Studio's inspector. Record intake notes and reference
+Choose **Review** in Studio's fixed tool rail. Its Notes/Features/Issues/Captures/
+Decision tabs organize the project. Record intake notes and reference
 rights, review features, add issues, record a viewport and save the project.
 The separate `*.review-project.json` document contains:
 

@@ -12,18 +12,20 @@ export function createCharacterInspector(panel: HTMLElement, actions: {
     <div class="history-controls"><button id="character-undo">Undo</button><button id="character-redo">Redo</button></div>
     <p id="editor-status" role="status">Import a recipe to edit its source.</p><pre id="editor-errors" role="alert"></pre>
     <fieldset id="editor-fields" disabled>
+    <section data-page="model-transform">
     <label for="edit-parent">Parent</label><select id="edit-parent"></select><button id="edit-parent-apply">Change parent</button>
     ${vector('edit-pivot', 'Pivot')}<button id="edit-pivot-apply">Apply pivot</button>
-    <div class="inspector-section"><label for="edit-shape">Shape</label><select id="edit-shape"></select>
+    <p class="field-help">The pivot is the joint used for rotation. It does not move the shape at rest.</p></section>
+    <section data-page="model-shape"><label for="edit-shape">Shape</label><select id="edit-shape"></select>
     <div id="edit-box">${vector('edit-min', 'Minimum', '1')}${vector('edit-max', 'Maximum', '1')}</div>
     <div id="edit-ellipsoid">${vector('edit-center', 'Center')}${vector('edit-radius', 'Radii')}</div>
     <button id="edit-shape-apply">Apply shape</button>
     <label for="edit-shape-color">Shape color</label><select id="edit-shape-color"></select><button id="edit-shape-color-apply">Assign color</button>
-    <div class="history-controls"><button id="edit-add-box">Add box</button><button id="edit-remove-shape">Remove shape</button></div></div>
-    <div class="inspector-section"><label for="edit-palette">Palette color (all uses)</label><select id="edit-palette"></select>${vector('edit-rgb', 'RGB', '.01')}<button id="edit-palette-apply">Apply palette color</button></div>
-    <div class="inspector-section"><h3 id="edit-socket-title">Socket</h3>${vector('edit-socket', 'Socket position')}<button id="edit-socket-apply">Apply socket</button></div>
-    </fieldset><div class="inspector-section"><label for="editor-source-hash">Current source hash</label><input id="editor-source-hash" readonly aria-label="Current source hash"><label for="editor-patch">Import agent edits</label><input id="editor-patch" type="file" accept=".json,application/json"></div>`;
-  const get = <T extends HTMLElement>(selector: string) => panel.querySelector<T>(selector)!;
+    <div class="history-controls"><button id="edit-add-box">Add box</button><button id="edit-remove-shape">Remove shape</button></div></section>
+    <section data-page="model-color"><label for="edit-palette">Palette color (all uses)</label><select id="edit-palette"></select>${vector('edit-rgb', 'RGB', '.01')}<button id="edit-palette-apply">Apply palette color</button></section>
+    <section data-page="model-socket"><h3 id="edit-socket-title">Attachment point</h3>${vector('edit-socket', 'Socket position')}<button id="edit-socket-apply">Apply socket</button></section>
+    </fieldset><div id="agent-edits"><label for="editor-source-hash">Current source hash</label><input id="editor-source-hash" readonly aria-label="Current source hash"><label for="editor-patch">Import agent edits</label><input id="editor-patch" type="file" accept=".json,application/json"></div>`;
+  const get = <T extends HTMLElement>(selector: string) => document.querySelector<T>(selector)!;
   const select = (id: string) => get<HTMLSelectElement>(`#${id}`);
   const input = (id: string) => get<HTMLInputElement>(`#${id}`);
   const values = (id: string) => ['x', 'y', 'z'].map(axis => input(`${id}-${axis}`).value.trim() === '' ? NaN : Number(input(`${id}-${axis}`).value));
