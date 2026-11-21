@@ -1,9 +1,12 @@
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { CharacterAnimator, type CompiledCharacterAsset, type CharacterPartPose } from '@voxkera/voxel-core';
+import type { CharacterGeometryMetadata, CharacterInstance, CharacterMaterialOverrides } from './character-types.js';
 
 export function createCharacterRigHandle(asset: CompiledCharacterAsset, root: TransformNode,
-  parts: Map<string, TransformNode>, release: () => void) {
+  parts: Map<string, TransformNode>, metadata: CharacterGeometryMetadata,
+  materials: { setMaterialOverrides(value: CharacterMaterialOverrides): void; clearMaterialOverrides(): void },
+  release: () => void): CharacterInstance {
   const rest = new Map([...parts].map(([id, node]) => [id, node.position.clone()]));
   const animator = new CharacterAnimator(asset.recipe.clips, asset.recipe.parts.map(part => part.id));
   const sockets = new Map<string, TransformNode>();
@@ -19,18 +22,29 @@ export function createCharacterRigHandle(asset: CompiledCharacterAsset, root: Tr
   const live = () => { if (disposed) throw new Error('Character rig has been disposed'); };
   function resetPose() {
     live();
-    for (const [id, node] of parts) { node.position.copyFrom(rest.get(id)!); node.rotation.setAll(0); }
+    for (const [id, node] of parts) { node.position.copyFrom(rest.get(id)!); node.rotationQuaternion = null; node.rotation.setAll(0); }
   }
   function apply(pose: readonly CharacterPartPose[]) {
+    live();
+    if (!Array.isArray(pose)) throw new Error('Character pose must be an array');
+    const seen = new Set<string>();
+    for (const entry of pose) {
+      if (!entry || !parts.has(entry.part) || seen.has(entry.part)) throw new Error('Pose parts must be known and unique');
+      seen.add(entry.part);
+      for (const value of [entry.rotation, entry.translation]) if (!Array.isArray(value) || value.length !== 3 || !value.every(Number.isFinite)) throw new Error('Pose transforms must be finite triples');
+    }
     resetPose();
     for (const entry of pose) {
       const node = parts.get(entry.part)!, position = rest.get(entry.part)!;
-      node.rotation.set(...entry.rotation);
+      node.rotation.set(entry.rotation[0], entry.rotation[1], entry.rotation[2]);
       node.position.set(position.x + entry.translation[0], position.y + entry.translation[1], position.z + entry.translation[2]);
     }
   }
   return {
-    root, parts: parts as ReadonlyMap<string, TransformNode>, sockets: sockets as ReadonlyMap<string, TransformNode>,
+    root, metadata, parts: parts as ReadonlyMap<string, TransformNode>, sockets: sockets as ReadonlyMap<string, TransformNode>,
+    applyPose: apply,
+    setMaterialOverrides(value) { live(); materials.setMaterialOverrides(value); },
+    clearMaterialOverrides() { live(); materials.clearMaterialOverrides(); },
     resetPose() { live(); animator.stop(); resetPose(); },
     play(id: string, options?: { fadeSeconds?: number; restart?: boolean }) { live(); animator.play(id, options); },
     advance(dt: number) { live(); const frame = animator.advance(dt); apply(frame.pose); return frame.events; },

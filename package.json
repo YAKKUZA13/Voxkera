@@ -9,8 +9,15 @@
   "bugs": {
     "url": "https://github.com/YAKKUZA13/Voxkera/issues"
   },
-  "keywords": ["voxkera", "voxel", "procedural-generation", "babylonjs", "typescript", "game-engine"],
-  "version": "0.1.0",
+  "keywords": [
+    "voxkera",
+    "voxel",
+    "procedural-generation",
+    "babylonjs",
+    "typescript",
+    "game-engine"
+  ],
+  "version": "0.2.0",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -41,7 +48,8 @@
     "asset": "node scripts/ai-native/cli.mjs",
     "benchmark:streaming": "node research/e6/run.mjs",
     "release:prepare": "node scripts/prepare-release.mjs",
-    "smoke:release": "node scripts/smoke-release.mjs"
+    "smoke:release": "node scripts/smoke-release.mjs",
+    "smoke:arpg": "node scripts/smoke-arpg-consumer.mjs"
   },
   "devDependencies": {
     "typescript": "6.0.3",

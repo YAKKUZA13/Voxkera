@@ -26,7 +26,7 @@ Build geometry and asset logic independently of the renderer, then connect the B
 Add the voxel renderer to an existing Babylon.js application:
 
 ```sh
-npm install @voxkera/voxel-babylon@0.1.0 @babylonjs/core@7.54.3
+npm install @voxkera/voxel-babylon@0.2.0 @babylonjs/core@7.54.3
 ```
 
 Create a small voxel mesh in your existing `Scene`:
@@ -58,7 +58,9 @@ The Babylon adapters currently require **Babylon.js 7.54.3**. With TypeScript 6,
 | [@voxkera/voxel-babylon](https://www.npmjs.com/package/@voxkera/voxel-babylon) | Voxel meshes, material regions, character rigs, sockets and lighting stages | Babylon.js adapter |
 | [@voxkera/scene-babylon](https://www.npmjs.com/package/@voxkera/scene-babylon) | Scene-kit rendering, materials, emitters and area effects | Babylon.js adapter |
 
-The current public release is **0.1.0**, under MIT. Voxkera is in early development; review the [changelog](CHANGELOG.md) and public API when upgrading.
+Version **0.2.0**, under MIT, adds explicit character grounding and materials,
+masked pose composition, static voxel templates and continuous XZ geometry.
+Voxkera is in early development; review the [changelog](CHANGELOG.md) and public API when upgrading.
 
 ## Showcase
 
@@ -102,9 +104,9 @@ npm --workspace @voxkera/example-character run dev
 
 Open the local URL printed by Vite. Edit character recipes, inspect parts, change poses and attach equipment. The editor consumes the built public APIs; fixture JSON stays in the examples and tests. Color palettes and recipe material resolution are injected by applications.
 
-The unreleased **Create with a chat** workflow exports a self-contained prompt for an ordinary chat, imports its JSON response and sends validation errors or visual revision notes back as a file. See [chat authoring](docs/chat-authoring.md). No model API key or repository access is needed in the authoring chat.
+The **Create with a chat** workflow exports a self-contained prompt for an ordinary chat, imports its JSON response and sends validation errors or visual revision notes back as a file. See [chat authoring](docs/chat-authoring.md). No model API key or repository access is needed in the authoring chat.
 
-Repository development also includes the [asset CLI and source-backed Studio](docs/README.md), plus isolated geometry and streaming experiments. [Stage progress](docs/ai-native/development-progress.md) records implementation commits, measured results and open release gates; these local tools are separate from the published 0.1.0 packages.
+Repository development also includes the [asset CLI and source-backed Studio](docs/README.md), plus isolated geometry and streaming experiments. [Stage progress](docs/ai-native/development-progress.md) records implementation commits, measured results and open release gates. Repository tools/examples and research helpers remain separate from library package exports. See [character and geometry APIs](docs/engineering/character-and-geometry-api.md) for the 0.2.0 contracts and consumer checks.
 
 [Copper Relay](examples/asset-game/README.md) is a separate playable consumer of
 an actual Studio export: click/WASD movement, cell pickup/delivery, independent
@@ -145,4 +147,4 @@ Tower builds its GitHub Pages RTS demo from public npm packages pinned in its lo
 
 [MIT](LICENSE) © 2026 YAKKUZA13 and Voxkera contributors.
 
-Voxkera was extracted from Tower. Original paths and hashes are retained in [source-provenance.json](source-provenance.json). All six `0.1.0` packages are published to [npm](https://www.npmjs.com/org/voxkera); their registry integrity matches the tested tarballs. GitHub Pages deployment is a separate step in the Tower repository.
+Voxkera was extracted from Tower. Original paths and hashes are retained in [source-provenance.json](source-provenance.json). The six [npm libraries](https://www.npmjs.com/org/voxkera) use synchronized versions; the original `0.1.0` release stays immutable. GitHub Pages deployment is a separate step in the Tower repository.

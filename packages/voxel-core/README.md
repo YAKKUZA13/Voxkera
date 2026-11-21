@@ -23,4 +23,8 @@ console.log(geometry.indices.length / 3); // 12 triangles
 
 Greedy meshing accepts unit voxels. Geometry contains positions, indices, vertex colors and normals. See the [character contract](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/character-contract.md) for compiled character assets, clips and animation.
 
+Since 0.2.0, `blendCharacterPoses` composes sparse rest-relative poses with an
+explicit weight and exact part mask, without mutating inputs. See the
+[pose composition example](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/engineering/character-and-geometry-api.md#pose-composition).
+
 ESM JavaScript and TypeScript declarations are included. Strict NodeNext is supported. This package does not require Babylon or browser globals. Import the package root; source subpaths are not exported.

@@ -6,6 +6,7 @@ export * from './voxel-stage.js';
 export * from './rig.js';
 export * from './character-asset-rig.js';
 export * from './voxel-material-mesh.js';
+export * from './voxel-template.js';
 
 import { Color3 } from '@babylonjs/core/Maths/math.color.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';

@@ -22,7 +22,7 @@ try {
   const recipe = JSON.parse(fixture.toString());
   const warden = invoke(['inspect', path.join(root, 'tests/fixtures/warden.json'), '--type', 'character-v1', '--json']);
   assert.equal(warden.code, 0);
-  assert.equal(warden.data.runtimeVersion, '0.1.0');
+  assert.equal(warden.data.runtimeVersion, JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version);
   assert.equal(warden.data.sourceHash, createHash('sha256').update(fixture).digest('hex'));
   assert.deepEqual(warden.data.inspection.partIds, recipe.parts.map((p: { id: string }) => p.id));
   assert.deepEqual(warden.data.inspection.socketIds, recipe.sockets.map((p: { id: string }) => p.id));

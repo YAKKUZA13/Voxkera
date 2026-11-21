@@ -21,4 +21,8 @@ console.log(gridToWorldData(grid, 0, 0)); // { x: -3, y: 0, z: -3 }
 
 The public API also includes height sampling, pathfinding and agent separation. Applications supply walkability and game rules.
 
+Version 0.2.0 adds continuous circle/AABB and circle/circle sweeps,
+bounded deterministic `SpatialHashXZ` queries and overlapping-owner
+`DynamicNavigationGrid` occupancy. See the [geometry contracts and examples](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/engineering/character-and-geometry-api.md#continuous-xz-geometry).
+
 ESM JavaScript and TypeScript declarations are included. Strict NodeNext is supported. This package does not require Babylon or browser globals. Import the package root; source subpaths are not exported.

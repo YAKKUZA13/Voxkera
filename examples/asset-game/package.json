@@ -2,9 +2,16 @@
   "name": "@voxkera/example-asset-game",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build", "typecheck": "tsc --noEmit" },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
   "dependencies": {
-    "@voxkera/engine-recipe": "0.1.0", "@voxkera/engine-terrain": "0.1.0",
-    "@voxkera/voxel-core": "0.1.0", "@voxkera/voxel-babylon": "0.1.0", "@babylonjs/core": "7.54.3"
+    "@voxkera/engine-recipe": "0.2.0",
+    "@voxkera/engine-terrain": "0.2.0",
+    "@voxkera/voxel-core": "0.2.0",
+    "@voxkera/voxel-babylon": "0.2.0",
+    "@babylonjs/core": "7.54.3"
   }
 }

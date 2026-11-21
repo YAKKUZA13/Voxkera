@@ -5,6 +5,7 @@ Start with the [root README](../README.md#quick-start) to install the published 
 | Task | Guide |
 | --- | --- |
 | Choose an API or inspect exported types | [Public API](public-api.md) |
+| Place characters, customize materials, blend poses, share prefab geometry or sweep XZ collisions | [Character and geometry APIs (0.2.0)](engineering/character-and-geometry-api.md) |
 | Author a character, animation or attachment | [Character contract](character-contract.md) |
 | Generate character JSON in an ordinary chat | [Chat authoring](chat-authoring.md) |
 | Turn reference images into recipes with the portable Skill | [AI-native authoring E1](ai-native/e1-portable-skill.md) |

@@ -30,8 +30,12 @@ if(repository)rootManifest.repository={type:'git',url:repositoryUrl};
 fs.writeFileSync(path.join(root,'package.json'),JSON.stringify(rootManifest,null,2)+'\n');
 const rootReadme=path.join(root,'README.md');
 if(fs.existsSync(rootReadme))fs.writeFileSync(rootReadme,fs.readFileSync(rootReadme,'utf8').replace('Private npm workspace monorepo; UNLICENSED.',`npm workspace monorepo. License: ${license}.`));
-const exampleFile=path.join(root,'examples/character/package.json'),example=readJson(exampleFile);assert.equal(example.private,true);
-for(const dependency of Object.keys(example.dependencies))if(dependency.startsWith('@voxkera/'))example.dependencies[dependency]=version;
-fs.writeFileSync(exampleFile,JSON.stringify(example,null,2)+'\n');
+for(const name of fs.readdirSync(path.join(root,'examples'))) {
+  const exampleFile=path.join(root,'examples',name,'package.json');
+  if(!fs.existsSync(exampleFile))continue;
+  const example=readJson(exampleFile);assert.equal(example.private,true,`Example ${name} must remain private`);
+  for(const dependency of Object.keys(example.dependencies??{}))if(dependency.startsWith('@voxkera/'))example.dependencies[dependency]=version;
+  fs.writeFileSync(exampleFile,JSON.stringify(example,null,2)+'\n');
+}
 process.stdout.write(npm(['install','--package-lock-only','--ignore-scripts','--no-audit','--no-fund']));
 console.log('Prepared locally. Run npm run ci and npm publish --dry-run for each library. Publishing remains a separate manual command.');

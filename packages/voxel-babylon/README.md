@@ -25,4 +25,9 @@ export function createVoxelMarker(scene: Scene) {
 
 The application provides Babylon.js **7.54.3** as a peer dependency. ESM JavaScript and TypeScript declarations are included. Import the package root; source subpaths are not exported.
 
+Version 0.2.0 exposes named `CharacterTemplate` / `CharacterInstance`
+handles, explicit bounds/grounding, shared or isolated material overrides,
+`applyPose`, and `createVoxelMeshTemplate` for static shared-geometry families.
+See [contracts, ownership and examples](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/engineering/character-and-geometry-api.md).
+
 Use Bundler module resolution. With TypeScript 6, set `skipLibCheck: true` for Babylon's upstream declarations. See [TypeScript compatibility](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/typescript-compatibility.md) and the [standalone character editor](https://github.com/YAKKUZA13/Voxkera/tree/main/examples/character).

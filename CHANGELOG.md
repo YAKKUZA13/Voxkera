@@ -1,7 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 — 2026-11-21
 
+- Add named character template/instance APIs, explicit bounds/scale/grounding, direct shared and isolated material overrides, and atomic public pose application with masked pose blending.
+- Add reusable static voxel templates with bounded greedy work and deferred shared-resource disposal.
+- Add renderer-independent continuous circle/AABB and circle/circle queries, bounded spatial hashing and overlapping-owner navigation occupancy; validate these additions in the real PathOfBydlo consumer through local tarballs.
 - Add SPEC-22 pilot preparation: original reference registry, deterministic A/B and separate tools-phase plans, bounded trial/review validation and an anonymous offline rating page; no experimental quality results are claimed.
 - Add local review projects with source-bound annotations/evidence, opt-in reference bytes, manual decision invalidation, imported-claim warnings and a bounded agent-correction journal.
 - Add bounded multi-pass Character v1 review captures: neutral/silhouette/albedo, true 64/128-pixel game views, all-clip quarter poses with socket dummies and source-bound contact sheets.
@@ -19,7 +22,8 @@
 - Expand the root and package READMEs with installation examples, documentation links, release badges and the browser screenshot gallery.
 - Add contributor guidance and GitHub issue / pull-request templates.
 
-These working-tree changes do not alter the published `0.1.0` artifacts.
+The `0.1.0` artifacts remain unchanged. All six libraries use synchronized
+`0.2.0` versions and exact internal dependencies; the root and examples remain private.
 
 ## 0.1.0
 
