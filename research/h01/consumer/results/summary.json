@@ -1,0 +1,544 @@
+{
+  "trace": [
+    {
+      "hash": "bca0a619452e80235a896c17252963e1f0d0bc361ad665be35f846328af013ad",
+      "request": null,
+      "parts": 1,
+      "voxels": 36,
+      "quads": 10,
+      "numericBytes": 3760
+    },
+    {
+      "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+      "request": null,
+      "parts": 7,
+      "voxels": 383,
+      "quads": 348,
+      "numericBytes": 130848
+    },
+    {
+      "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+      "request": "import-0",
+      "parts": 7,
+      "voxels": 383,
+      "quads": 348,
+      "numericBytes": 130848
+    }
+  ],
+  "transport": {
+    "C": {
+      "packMs": 0.0,
+      "deliveryMs": 0.10009765625,
+      "unpackMs": 0.16015625,
+      "totalMs": 0.26513671875,
+      "postMs": 0.0849609375,
+      "p95TotalMs": 0.794921875
+    },
+    "D": {
+      "packMs": 0.054931640625,
+      "deliveryMs": 0.03515625,
+      "unpackMs": 0.28515625,
+      "totalMs": 0.389892578125,
+      "postMs": 0.02001953125,
+      "p95TotalMs": 0.760009765625
+    },
+    "F": {
+      "packMs": 0.2099609375,
+      "deliveryMs": 0.090087890625,
+      "unpackMs": 0.139892578125,
+      "totalMs": 0.455078125,
+      "bytes": 131984.0,
+      "p95TotalMs": 0.919921875
+    }
+  },
+  "imports": {
+    "A": {
+      "n": 600,
+      "p50Ms": 11.344970703125,
+      "p95Ms": 13.650146484375,
+      "p99Ms": 15.3349609375,
+      "maxMs": 18.43505859375,
+      "templateMedianMs": 2.4849999994039536,
+      "meshMedianMs": 1.7400000020861626,
+      "observedPrivatePeakMiB": 624.6953125,
+      "medianPrivatePeakMiB": 618.91015625,
+      "observedWorkingSetPeakMiB": 730.74609375,
+      "readyMedianMs": 0.04500000178813934,
+      "wins": 0,
+      "additionalPrivateMiB": 0.0,
+      "withinLatency": true,
+      "passesReplacementScreen": false
+    },
+    "C": {
+      "n": 600,
+      "p50Ms": 11.4898681640625,
+      "p95Ms": 13.614990234375,
+      "p99Ms": 15.554931640625,
+      "maxMs": 18.85986328125,
+      "templateMedianMs": 2.139999996870756,
+      "meshMedianMs": 1.1674999967217445,
+      "observedPrivatePeakMiB": 690.828125,
+      "medianPrivatePeakMiB": 682.23828125,
+      "observedWorkingSetPeakMiB": 784.24609375,
+      "readyMedianMs": 7.264999993145466,
+      "wins": 0,
+      "additionalPrivateMiB": 63.328125,
+      "withinLatency": true,
+      "passesReplacementScreen": false
+    },
+    "D": {
+      "n": 600,
+      "p50Ms": 11.4349365234375,
+      "p95Ms": 13.7001953125,
+      "p99Ms": 15.419921875,
+      "maxMs": 19.494873046875,
+      "templateMedianMs": 2.089999996125698,
+      "meshMedianMs": 1.2049999982118607,
+      "observedPrivatePeakMiB": 677.60546875,
+      "medianPrivatePeakMiB": 676.91015625,
+      "observedWorkingSetPeakMiB": 783.45703125,
+      "readyMedianMs": 7.2249999940395355,
+      "wins": 0,
+      "additionalPrivateMiB": 58.0,
+      "withinLatency": true,
+      "passesReplacementScreen": false
+    },
+    "F": {
+      "n": 600,
+      "p50Ms": 11.777587890625,
+      "p95Ms": 13.68017578125,
+      "p99Ms": 15.655029296875,
+      "maxMs": 17.91015625,
+      "templateMedianMs": 2.462499998509884,
+      "meshMedianMs": 1.5150000005960464,
+      "observedPrivatePeakMiB": 917.71484375,
+      "medianPrivatePeakMiB": 913.80078125,
+      "observedWorkingSetPeakMiB": 762.1796875,
+      "readyMedianMs": 24.57999999821186,
+      "wins": 0,
+      "additionalPrivateMiB": 294.890625,
+      "withinLatency": true,
+      "passesReplacementScreen": false
+    }
+  },
+  "sessions": {
+    "A": [
+      {
+        "n": 200,
+        "p50Ms": 11.1275634765625,
+        "p95Ms": 13.5849609375,
+        "p99Ms": 16.769775390625,
+        "maxMs": 18.43505859375,
+        "templateMedianMs": 2.457499999552965,
+        "meshMedianMs": 1.7249999977648258,
+        "memorySamples": 24,
+        "privatePeakBytes": 655040512,
+        "workingSetPeakBytes": 766242816,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.4849853515625,
+        "p95Ms": 13.650146484375,
+        "p99Ms": 14.8349609375,
+        "maxMs": 16.409912109375,
+        "templateMedianMs": 2.4900000020861626,
+        "meshMedianMs": 1.7499999962747097,
+        "memorySamples": 26,
+        "privatePeakBytes": 648974336,
+        "workingSetPeakBytes": 758931456,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.344970703125,
+        "p95Ms": 13.669921875,
+        "p99Ms": 14.860107421875,
+        "maxMs": 15.35498046875,
+        "templateMedianMs": 2.489999994635582,
+        "meshMedianMs": 1.7450000122189522,
+        "memorySamples": 25,
+        "privatePeakBytes": 638799872,
+        "workingSetPeakBytes": 746864640,
+        "processReadMisses": 0
+      }
+    ],
+    "C": [
+      {
+        "n": 200,
+        "p50Ms": 11.257568359375,
+        "p95Ms": 13.364990234375,
+        "p99Ms": 16.85009765625,
+        "maxMs": 17.889892578125,
+        "templateMedianMs": 2.0750000029802322,
+        "meshMedianMs": 1.1274999976158142,
+        "memorySamples": 26,
+        "privatePeakBytes": 715378688,
+        "workingSetPeakBytes": 822341632,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.7650146484375,
+        "p95Ms": 13.849853515625,
+        "p99Ms": 15.01513671875,
+        "maxMs": 18.85986328125,
+        "templateMedianMs": 2.1975000016391277,
+        "meshMedianMs": 1.205000001937151,
+        "memorySamples": 27,
+        "privatePeakBytes": 724385792,
+        "workingSetPeakBytes": 821288960,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.4525146484375,
+        "p95Ms": 13.574951171875,
+        "p99Ms": 15.144775390625,
+        "maxMs": 18.68994140625,
+        "templateMedianMs": 2.1124999970197678,
+        "meshMedianMs": 1.1624999977648258,
+        "memorySamples": 24,
+        "privatePeakBytes": 705978368,
+        "workingSetPeakBytes": 818982912,
+        "processReadMisses": 0
+      }
+    ],
+    "D": [
+      {
+        "n": 200,
+        "p50Ms": 11.4150390625,
+        "p95Ms": 13.81494140625,
+        "p99Ms": 14.755126953125,
+        "maxMs": 18.284912109375,
+        "templateMedianMs": 2.0899999998509884,
+        "meshMedianMs": 1.1950000040233135,
+        "memorySamples": 24,
+        "privatePeakBytes": 707207168,
+        "workingSetPeakBytes": 819552256,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.3800048828125,
+        "p95Ms": 13.739990234375,
+        "p99Ms": 15.419921875,
+        "maxMs": 17.43505859375,
+        "templateMedianMs": 2.094999998807907,
+        "meshMedianMs": 1.2025000005960464,
+        "memorySamples": 24,
+        "privatePeakBytes": 709791744,
+        "workingSetPeakBytes": 820023296,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.494873046875,
+        "p95Ms": 13.5,
+        "p99Ms": 15.510009765625,
+        "maxMs": 19.494873046875,
+        "templateMedianMs": 2.0724999979138374,
+        "meshMedianMs": 1.2074999995529652,
+        "memorySamples": 24,
+        "privatePeakBytes": 710520832,
+        "workingSetPeakBytes": 821514240,
+        "processReadMisses": 0
+      }
+    ],
+    "F": [
+      {
+        "n": 200,
+        "p50Ms": 11.60498046875,
+        "p95Ms": 13.34521484375,
+        "p99Ms": 14.184814453125,
+        "maxMs": 16.52001953125,
+        "templateMedianMs": 2.4150000028312206,
+        "meshMedianMs": 1.4849999994039536,
+        "memorySamples": 26,
+        "privatePeakBytes": 958189568,
+        "workingSetPeakBytes": 797491200,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.782470703125,
+        "p95Ms": 13.68017578125,
+        "p99Ms": 15.655029296875,
+        "maxMs": 17.365234375,
+        "templateMedianMs": 2.480000000447035,
+        "meshMedianMs": 1.5099999979138374,
+        "memorySamples": 26,
+        "privatePeakBytes": 962293760,
+        "workingSetPeakBytes": 799203328,
+        "processReadMisses": 0
+      },
+      {
+        "n": 200,
+        "p50Ms": 11.9149169921875,
+        "p95Ms": 14.025146484375,
+        "p99Ms": 15.739990234375,
+        "maxMs": 17.91015625,
+        "templateMedianMs": 2.487500000745058,
+        "meshMedianMs": 1.5325000025331974,
+        "memorySamples": 27,
+        "privatePeakBytes": 940294144,
+        "workingSetPeakBytes": 782929920,
+        "processReadMisses": 0
+      }
+    ]
+  },
+  "checks": [
+    {
+      "repetition": 1,
+      "mode": "A",
+      "readyMs": 0.034999996423721313,
+      "elapsedMs": 2554.6229999999996,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 0,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 23.300048828125
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 16.1650390625
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 1,
+      "mode": "C",
+      "readyMs": 7.1400000005960464,
+      "elapsedMs": 2558.5240000000013,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 4,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 20.43505859375
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 16.860107421875
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 1,
+      "mode": "D",
+      "readyMs": 8.010000005364418,
+      "elapsedMs": 2579.3846999999987,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 4,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 20.695068359375
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 16.4951171875
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 1,
+      "mode": "F",
+      "readyMs": 24.57999999821186,
+      "elapsedMs": 2608.5482999999986,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 6,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 28.47509765625
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 24.31494140625
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 2,
+      "mode": "F",
+      "readyMs": 23.33000000566244,
+      "elapsedMs": 2649.1260999999977,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 5,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 24.905029296875
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 20.530029296875
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 2,
+      "mode": "D",
+      "readyMs": 6.804999999701977,
+      "elapsedMs": 2584.025600000001,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 4,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 20.510009765625
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 16.300048828125
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 2,
+      "mode": "C",
+      "readyMs": 8.03999999910593,
+      "elapsedMs": 2656.6221000000005,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 4,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 21.110107421875
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 16.9951171875
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 2,
+      "mode": "A",
+      "readyMs": 0.04500000178813934,
+      "elapsedMs": 2601.5218999999997,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 0,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 23.4951171875
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 16
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 3,
+      "mode": "D",
+      "readyMs": 7.2249999940395355,
+      "elapsedMs": 2580.7209999999977,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 4,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 20.35498046875
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 16.784912109375
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 3,
+      "mode": "A",
+      "readyMs": 0.04500000178813934,
+      "elapsedMs": 2569.493899999994,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 0,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 23.695068359375
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 15.52001953125
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 3,
+      "mode": "F",
+      "readyMs": 25.57499999552965,
+      "elapsedMs": 2677.1428000000014,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 6,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 28.170166015625
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 23.894775390625
+        }
+      },
+      "checked": 7
+    },
+    {
+      "repetition": 3,
+      "mode": "C",
+      "readyMs": 7.264999993145466,
+      "elapsedMs": 2594.651399999995,
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+      "liveWorkers": 4,
+      "race": {
+        "stale": {
+          "status": "discarded",
+          "hash": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d",
+          "ms": 23.510009765625
+        },
+        "accepted": {
+          "status": "frame",
+          "hash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+          "ms": 19.085205078125
+        }
+      },
+      "checked": 7
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "git": "4527e065ec88f109524a1bbd93e1e52ab552253c",
+  "standSha256": "3d4d30b2941445ad40aa604fc0e932edbdd566159fb8c6430685af3f13f66194",
+  "node": "v24.13.0",
+  "browser": "158.0.8127.88",
+  "browserMode": "Chrome headless",
+  "os": "win32 10.0.19045 x64",
+  "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+  "logicalCpus": 32,
+  "memoryBytes": 33505730560,
+  "packages": {
+    "@arv/threads": {
+      "version": "0.2.0",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "@arv/threads-check": {
+      "version": "0.2.0",
+      "integrity": "sha512-PKXfbRkVHIKONZg6M/pAmjDVD1VyzZuCz4A9xfVzBeN8xtWyltkdwQ2+nyzC+gbeBVrcDwO3i7yUyOR3iNY0xQ=="
+    },
+    "@voxkera/voxel-core": {
+      "version": "0.2.0",
+      "integrity": "sha512-3GTQkfA0+Bu4+R2c7YYEaFM+9FOiSZFBKJqO6uTDCeYaXGLEaWzaO7p4pHnyEWmP01fuVZGo+QuJo92HbbaA9g=="
+    },
+    "@voxkera/engine-recipe": {
+      "version": "0.2.0",
+      "integrity": "sha512-Fu0xdzS0ycoPH5Jv+PVaWPdZfOowpwQiF5k4RV9Xc59uFY2CZQXlRQHT5pBzE81a5I/c6t9n0gqV2POy7HiJcQ=="
+    },
+    "typescript": {
+      "version": "7.1.0-dev.20261011.1",
+      "integrity": "sha512-Oestzc61TT5cqxAyVxRsbL+pmMF8pzPlsnLcbCqAWqvC0eYQcp8EJrLWatIgjdUh4RiL79avUCHfM8hdkv07xg=="
+    },
+    "vite": {
+      "version": "8.4.0",
+      "integrity": "sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw=="
+    },
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    }
+  },
+  "smoke": false,
+  "repeats": 7,
+  "matrix": [
+    {
+      "fixture": "wall",
+      "side": 16,
+      "count": 1,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 16,
+      "count": 4,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 16,
+      "count": 8,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 16,
+      "count": 16,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 32,
+      "count": 1,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 32,
+      "count": 4,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 32,
+      "count": 8,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 32,
+      "count": 16,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 64,
+      "count": 1,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 64,
+      "count": 4,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 64,
+      "count": 8,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 64,
+      "count": 16,
+      "seed": 42
+    },
+    {
+      "fixture": "mixed",
+      "side": 16,
+      "count": 1,
+      "seed": 42
+    },
+    {
+      "fixture": "mixed",
+      "side": 16,
+      "count": 4,
+      "seed": 42
+    },
+    {
+      "fixture": "mixed",
+      "side": 16,
+      "count": 16,
+      "seed": 42
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 1,
+      "seed": 42
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 4,
+      "seed": 42
+    },
+    {
+      "fixture": "solid",
+      "side": 32,
+      "count": 1,
+      "seed": 42
+    },
+    {
+      "fixture": "solid",
+      "side": 32,
+      "count": 4,
+      "seed": 42
+    },
+    {
+      "fixture": "solid",
+      "side": 32,
+      "count": 8,
+      "seed": 42
+    },
+    {
+      "fixture": "solid",
+      "side": 32,
+      "count": 16,
+      "seed": 42
+    }
+  ],
+  "gates": [
+    {
+      "fixture": "empty",
+      "side": 16,
+      "count": 1,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 16,
+      "count": 7,
+      "seed": 42
+    },
+    {
+      "fixture": "solid",
+      "side": 64,
+      "count": 1,
+      "seed": 42
+    }
+  ],
+  "modes": [
+    {
+      "backend": "seq",
+      "workers": 0
+    },
+    {
+      "backend": "native",
+      "workers": 1
+    },
+    {
+      "backend": "native",
+      "workers": 2
+    },
+    {
+      "backend": "native",
+      "workers": 4
+    },
+    {
+      "backend": "native",
+      "workers": 8
+    },
+    {
+      "backend": "arv",
+      "workers": 1
+    },
+    {
+      "backend": "arv",
+      "workers": 2
+    },
+    {
+      "backend": "arv",
+      "workers": 4
+    },
+    {
+      "backend": "arv",
+      "workers": 8
+    }
+  ],
+  "coldSample": {
+    "fixture": "wall",
+    "side": 16,
+    "count": 1,
+    "seed": 42
+  },
+  "warmups": [
+    {
+      "fixture": "wall",
+      "side": 32,
+      "count": 8,
+      "seed": 42
+    },
+    {
+      "fixture": "wall",
+      "side": 32,
+      "count": 8,
+      "seed": 42
+    },
+    {
+      "fixture": "mixed",
+      "side": 16,
+      "count": 8,
+      "seed": 42
+    }
+  ],
+  "watchMs": 45000
+}
