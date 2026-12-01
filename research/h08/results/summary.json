@@ -1,0 +1,362 @@
+{
+  "startedAt": "2026-12-01T12:37:02.055Z",
+  "finishedAt": "2026-12-01T12:37:12.667Z",
+  "workers": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "seeds": [
+    19,
+    37,
+    97,
+    731,
+    2027,
+    20261201
+  ],
+  "statusCounts": {
+    "pass": 126,
+    "expected_timeout": 1,
+    "covered_in_h07": 2,
+    "unsupported": 1
+  },
+  "scenarioCounts": {
+    "C01": {
+      "pass": 24
+    },
+    "C02": {
+      "pass": 24
+    },
+    "C03": {
+      "pass": 72
+    },
+    "C04": {
+      "pass": 2
+    },
+    "C05": {
+      "pass": 1
+    },
+    "C06": {
+      "expected_timeout": 1
+    },
+    "C07": {
+      "pass": 1
+    },
+    "C08": {
+      "pass": 1
+    },
+    "C09": {
+      "covered_in_h07": 1
+    },
+    "C10": {
+      "covered_in_h07": 1
+    },
+    "C11": {
+      "unsupported": 1
+    },
+    "C12": {
+      "pass": 1
+    }
+  },
+  "stressCoverage": [
+    {
+      "id": "C01",
+      "capacity": null,
+      "label": "Atomic counter",
+      "coverage": {
+        "1": {
+          "pass": 6,
+          "total": 6
+        },
+        "2": {
+          "pass": 6,
+          "total": 6
+        },
+        "4": {
+          "pass": 6,
+          "total": 6
+        },
+        "8": {
+          "pass": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "id": "C02",
+      "capacity": null,
+      "label": "SharedMap histories",
+      "coverage": {
+        "1": {
+          "pass": 6,
+          "total": 6
+        },
+        "2": {
+          "pass": 6,
+          "total": 6
+        },
+        "4": {
+          "pass": 6,
+          "total": 6
+        },
+        "8": {
+          "pass": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "capacity": 0,
+      "label": "Channel · rendezvous",
+      "coverage": {
+        "1": {
+          "pass": 6,
+          "total": 6
+        },
+        "2": {
+          "pass": 6,
+          "total": 6
+        },
+        "4": {
+          "pass": 6,
+          "total": 6
+        },
+        "8": {
+          "pass": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "capacity": 1,
+      "label": "Channel · capacity 1",
+      "coverage": {
+        "1": {
+          "pass": 6,
+          "total": 6
+        },
+        "2": {
+          "pass": 6,
+          "total": 6
+        },
+        "4": {
+          "pass": 6,
+          "total": 6
+        },
+        "8": {
+          "pass": 6,
+          "total": 6
+        }
+      }
+    },
+    {
+      "id": "C03",
+      "capacity": 4,
+      "label": "Channel · capacity 4",
+      "coverage": {
+        "1": {
+          "pass": 6,
+          "total": 6
+        },
+        "2": {
+          "pass": 6,
+          "total": 6
+        },
+        "4": {
+          "pass": 6,
+          "total": 6
+        },
+        "8": {
+          "pass": 6,
+          "total": 6
+        }
+      }
+    }
+  ],
+  "counter": [
+    {
+      "workers": 1,
+      "samples": [
+        {
+          "seed": 19,
+          "expected": 2978,
+          "atomicLost": 0,
+          "controlLost": 0
+        },
+        {
+          "seed": 37,
+          "expected": 9367,
+          "atomicLost": 0,
+          "controlLost": 0
+        },
+        {
+          "seed": 97,
+          "expected": 7511,
+          "atomicLost": 0,
+          "controlLost": 0
+        },
+        {
+          "seed": 731,
+          "expected": 3270,
+          "atomicLost": 0,
+          "controlLost": 0
+        },
+        {
+          "seed": 2027,
+          "expected": 2309,
+          "atomicLost": 0,
+          "controlLost": 0
+        },
+        {
+          "seed": 20261201,
+          "expected": 4654,
+          "atomicLost": 0,
+          "controlLost": 0
+        }
+      ],
+      "controlLostPctMedian": 0.0
+    },
+    {
+      "workers": 2,
+      "samples": [
+        {
+          "seed": 19,
+          "expected": 5956,
+          "atomicLost": 0,
+          "controlLost": 1593
+        },
+        {
+          "seed": 37,
+          "expected": 18734,
+          "atomicLost": 0,
+          "controlLost": 4980
+        },
+        {
+          "seed": 97,
+          "expected": 15022,
+          "atomicLost": 0,
+          "controlLost": 815
+        },
+        {
+          "seed": 731,
+          "expected": 6540,
+          "atomicLost": 0,
+          "controlLost": 486
+        },
+        {
+          "seed": 2027,
+          "expected": 4618,
+          "atomicLost": 0,
+          "controlLost": 1065
+        },
+        {
+          "seed": 20261201,
+          "expected": 9308,
+          "atomicLost": 0,
+          "controlLost": 0
+        }
+      ],
+      "controlLostPctMedian": 15.246562116329798
+    },
+    {
+      "workers": 4,
+      "samples": [
+        {
+          "seed": 19,
+          "expected": 11912,
+          "atomicLost": 0,
+          "controlLost": 3488
+        },
+        {
+          "seed": 37,
+          "expected": 37468,
+          "atomicLost": 0,
+          "controlLost": 9367
+        },
+        {
+          "seed": 97,
+          "expected": 30044,
+          "atomicLost": 0,
+          "controlLost": 10892
+        },
+        {
+          "seed": 731,
+          "expected": 13080,
+          "atomicLost": 0,
+          "controlLost": 9761
+        },
+        {
+          "seed": 2027,
+          "expected": 9236,
+          "atomicLost": 0,
+          "controlLost": 0
+        },
+        {
+          "seed": 20261201,
+          "expected": 18616,
+          "atomicLost": 0,
+          "controlLost": 642
+        }
+      ],
+      "controlLostPctMedian": 27.140698455339155
+    },
+    {
+      "workers": 8,
+      "samples": [
+        {
+          "seed": 19,
+          "expected": 23824,
+          "atomicLost": 0,
+          "controlLost": 8065
+        },
+        {
+          "seed": 37,
+          "expected": 74936,
+          "atomicLost": 0,
+          "controlLost": 27315
+        },
+        {
+          "seed": 97,
+          "expected": 60088,
+          "atomicLost": 0,
+          "controlLost": 17048
+        },
+        {
+          "seed": 731,
+          "expected": 26160,
+          "atomicLost": 0,
+          "controlLost": 2466
+        },
+        {
+          "seed": 2027,
+          "expected": 18472,
+          "atomicLost": 0,
+          "controlLost": 6853
+        },
+        {
+          "seed": 20261201,
+          "expected": 37232,
+          "atomicLost": 0,
+          "controlLost": 6518
+        }
+      ],
+      "controlLostPctMedian": 31.11206960259495
+    }
+  ],
+  "mapOperations": 450,
+  "channelMessages": {
+    "0": 1432,
+    "1": 1432,
+    "4": 1432
+  },
+  "differential": [
+    {
+      "inputs": 108,
+      "matched": 108,
+      "passedReference": true
+    }
+  ]
+}
