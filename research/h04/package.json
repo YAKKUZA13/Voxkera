@@ -1,0 +1,15 @@
+{
+  "name": "voxkera-h04-research",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "measure": "node measure.mjs"
+  },
+  "dependencies": {
+    "@arv/threads": "0.2.0"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}
