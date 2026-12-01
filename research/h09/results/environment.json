@@ -1,0 +1,910 @@
+{
+  "experiment": "H09",
+  "startedAt": "2026-12-01T15:00:21.714Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "logicalCpus": 24,
+  "memoryBytes": 33687650304,
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)",
+    "gpuDevices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 12120,
+        "subSysId": 1049104451,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.15.9191"
+      },
+      {
+        "vendorId": 32902,
+        "deviceId": 32103,
+        "subSysId": 1049104451,
+        "revision": 6,
+        "vendorString": "",
+        "deviceString": "Intel(R) Graphics",
+        "driverVendor": "",
+        "driverVersion": "32.0.101.8826"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "skia_graphite": "enabled_on",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    }
+  },
+  "sourceSha256": {
+    "build.mjs": "9742929ba8b1c7ed93767c1538c141de7888680281c3dd45e4922cba39ea02f1",
+    "gpu-engines.ps1": "ef27333a48043c96451fc8252aab8a143f7b71eeb880d8e86a589c5aaf60b86d",
+    "index.html": "c75d3878675274aa6c0b7930b79cc23acb23eca0fcf9c13de68a1e787137ffa5",
+    "measure.mjs": "29d465c813c4442cfb22bad26a761268a6fbdd38254f06dd4f5ee0ba2663af13",
+    "package-lock.json": "40296edc6a76eb3e5cdc93ce2bf4c013779f945fa984d7664cf2de949795d037",
+    "package.json": "1b4950a39d67e05aa1d6308d1358efc6f6d4d90a8bec1cf0e4a6e81f24d52405",
+    "src/arv.ts": "ea573d1e731400d36bc4d63a5182e648256875918940a11caf55dba6f87fd0a2",
+    "src/backends.mjs": "e5cb6c1fdf90be4cca43bd806c3f2332c4c8577f003d3631ea43a9ab27171c0f",
+    "src/gpu.mjs": "4dcf65dd640239c1f3eca3f1d3d6aeb400aa177f743e6c000212e6ba02044b7f",
+    "src/kernel.ts": "7ca83ef791b5fb3c15b13151ab52e355a5aded2a3b16d02ed6b79dd828b00130",
+    "src/page.mjs": "3cf3d34812285c6965fdc4a6a8c94c2f112c8475862f4908252cf6b24c07bb62",
+    "src/worker.mjs": "18907a6e7e5a2123bfd334b50b37891884f1065c0f842ad71e00dc925776f61e",
+    "tsconfig.json": "812bf9e058f2a5b3b3f7307561634b2896fabf718c94a4c3631b7a8f77973a3e"
+  },
+  "buildSha256": "628dc85ec0cf5d48c90ca702ee3f44021b37e547c7b03588022b9fe716365904",
+  "modes": [
+    "main",
+    "worker",
+    "arv",
+    "webgpu"
+  ],
+  "setup": {
+    "calibrated": [
+      {
+        "steps": 256,
+        "durations": [
+          1.1050000190734863,
+          1.100000023841858,
+          1.1049998998641968,
+          1.1100000143051147,
+          1.0950000286102295,
+          1.100000023841858,
+          1.0950000286102295,
+          1.1699999570846558,
+          1.1100000143051147
+        ],
+        "medianMs": 1.1049998998641968
+      },
+      {
+        "steps": 512,
+        "durations": [
+          2.215000033378601,
+          2.5649999380111694,
+          2.2850000858306885,
+          2.2450000047683716,
+          2.2149999141693115,
+          2.2850000858306885,
+          2.2549999952316284,
+          2.2149999141693115,
+          2.2549999952316284
+        ],
+        "medianMs": 2.2549999952316284
+      },
+      {
+        "steps": 1024,
+        "durations": [
+          4.434999942779541,
+          4.495000004768372,
+          4.450000047683716,
+          4.449999928474426,
+          4.4700000286102295,
+          4.6549999713897705,
+          4.460000038146973,
+          4.509999990463257,
+          4.564999938011169
+        ],
+        "medianMs": 4.4700000286102295
+      },
+      {
+        "steps": 1536,
+        "durations": [
+          6.745000004768372,
+          6.764999985694885,
+          6.995000004768372,
+          6.709999918937683,
+          6.925000071525574,
+          6.684999942779541,
+          6.745000004768372,
+          6.769999980926514,
+          6.770000100135803
+        ],
+        "medianMs": 6.764999985694885
+      },
+      {
+        "steps": 2048,
+        "durations": [
+          9.044999957084656,
+          9.004999995231628,
+          8.919999957084656,
+          8.950000047683716,
+          8.90499997138977,
+          9,
+          8.990000009536743,
+          8.960000038146973,
+          9.019999980926514
+        ],
+        "medianMs": 8.990000009536743
+      },
+      {
+        "steps": 4096,
+        "durations": [
+          18.269999980926514,
+          18.24500000476837,
+          18.31500005722046,
+          18.479999899864197,
+          17.979999899864197,
+          18.03000009059906,
+          18.144999980926514,
+          17.9099999666214,
+          17.93500006198883
+        ],
+        "medianMs": 18.144999980926514
+      },
+      {
+        "steps": 8192,
+        "durations": [
+          35.96999990940094,
+          35.88499999046326,
+          36.075000047683716,
+          37.77499997615814,
+          36.10000002384186,
+          35.955000042915344,
+          36.39999997615814,
+          36.669999957084656,
+          37.700000047683716
+        ],
+        "medianMs": 36.10000002384186
+      },
+      {
+        "steps": 12288,
+        "durations": [
+          54.169999957084656,
+          55.24499988555908,
+          55.09499990940094,
+          54.34500002861023,
+          53.855000019073486,
+          53.91499996185303,
+          53.830000042915344,
+          53.68499994277954,
+          53.68500006198883
+        ],
+        "medianMs": 53.91499996185303
+      },
+      {
+        "steps": 16384,
+        "durations": [
+          71.75,
+          72.16499996185303,
+          72.38499999046326,
+          71.65000009536743,
+          72.74000000953674,
+          72.31499993801117,
+          71.94500005245209,
+          71.91499996185303,
+          71.71000003814697
+        ],
+        "medianMs": 71.94500005245209
+      }
+    ],
+    "tiers": [
+      2048,
+      12288
+    ],
+    "webgpu": {
+      "gate": [
+        {
+          "version": 5,
+          "iterations": 2048,
+          "hashes": [
+            141300984,
+            4250256524
+          ],
+          "cells": [
+            1147951551,
+            1165920185,
+            512821812,
+            3121503922
+          ]
+        },
+        {
+          "version": 6,
+          "iterations": 31,
+          "hashes": [
+            1136268047,
+            1293735468
+          ],
+          "cells": [
+            1116578591,
+            714549414,
+            2289805026,
+            4216091222
+          ]
+        },
+        {
+          "version": 9,
+          "iterations": 2048,
+          "hashes": [
+            1460919611,
+            2194690716
+          ],
+          "cells": [
+            2944054431,
+            3916778106,
+            2039686937,
+            2290290416
+          ]
+        },
+        {
+          "version": 17,
+          "iterations": 2048,
+          "hashes": [
+            3531545325,
+            3512082771
+          ],
+          "cells": [
+            2601420896,
+            2186336117,
+            2774690038,
+            1162563360
+          ]
+        }
+      ],
+      "rejectsTorn": true,
+      "gpu": {
+        "vendor": "nvidia",
+        "architecture": "blackwell",
+        "adapterId": "",
+        "description": "",
+        "isFallbackAdapter": false
+      }
+    }
+  },
+  "durationMs": 6000,
+  "viewport": {
+    "width": 900,
+    "height": 520
+  },
+  "hzValues": [
+    10,
+    30,
+    60,
+    120
+  ],
+  "order": [
+    [
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "idle",
+        "tier": "idle",
+        "hz": 0,
+        "iterations": 0
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      }
+    ],
+    [
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "idle",
+        "tier": "idle",
+        "hz": 0,
+        "iterations": 0
+      }
+    ],
+    [
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "heavy",
+        "hz": 30,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 10,
+        "iterations": 12288
+      },
+      {
+        "mode": "worker",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "idle",
+        "tier": "idle",
+        "hz": 0,
+        "iterations": 0
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 30,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 10,
+        "iterations": 2048
+      },
+      {
+        "mode": "worker",
+        "tier": "light",
+        "hz": 60,
+        "iterations": 2048
+      },
+      {
+        "mode": "webgpu",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 60,
+        "iterations": 12288
+      },
+      {
+        "mode": "main",
+        "tier": "light",
+        "hz": 120,
+        "iterations": 2048
+      },
+      {
+        "mode": "arv",
+        "tier": "heavy",
+        "hz": 120,
+        "iterations": 12288
+      }
+    ]
+  ],
+  "repeats": 3,
+  "smoke": false
+}
