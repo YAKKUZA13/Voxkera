@@ -1,0 +1,499 @@
+{
+  "experiment": "H03",
+  "git": "0ffb62e5ecd9889cfc1bc134ccf5d020e8d74b04",
+  "sourceSha256": {
+    "build.mjs": "a94f8b95ec8f6a09a613f1b9d78657f2797141b94e550c670bffa1030ccf8981",
+    "index.html": "18fe83005b48e33741b89dce065e5b5cd6ffba0e4bf419f975d070ed4ec08071",
+    "measure.mjs": "b0b3e2a235940142cd701af4ca46d58363cb9bb26fe35df76358522cd0196621",
+    "package-lock.json": "faf70cbeb44b56ad13b3a4c460f346c45521ef6b7280c40d716b3fc84a229391",
+    "package.json": "7f1b8f23c0e73f199dc1cf46bed4d64c6b3b45482743420867f511a5aa62b7d3",
+    "src/arv-job.js": "7c920ecadf02818400536ae3cb70af2cb7d573bddd5d5d6e48a76f7b550cb6c1",
+    "src/arv.js": "b1ff4019015f2cacf02b3e5dee3aad600112dd3920d05956a068f3147b94f44e",
+    "src/kernel.js": "829dad5d4b966e7390f8e805985840d7091da1f596f2e22a88924e777a579c3f",
+    "src/native-worker.js": "968d380b28b06e3fed88d1c1977fe026529368c0e57515a4a74c68985d1e9107",
+    "src/native.js": "f2077c5c52aba6b8d58041946d5431896b25e9e5568df84ce988861e401b4eff",
+    "src/page.js": "14b8c4c2f704c43ce68618354b8881a543e03a76dd4d52730affd5e6c50c1589",
+    "src/reference.js": "1c7656c59302ca7e78e24670d548fbab148ebfad7c3532bfea7e98f7ff8c9ecc"
+  },
+  "buildSha256": "35d796b0a19352aa9fe6572e336b730dfaded53cc5af802856ab29dd1dc80975",
+  "packages": {
+    "@arv/threads": {
+      "version": "0.2.0",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    }
+  },
+  "timestamp": "2026-12-01T10:20:50.337Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "gpu": [
+      "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "Intel(R) Graphics",
+      "Microsoft Basic Render Driver"
+    ]
+  },
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "processor": {
+    "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 24
+  },
+  "logicalCpus": 24,
+  "availableParallelism": 24,
+  "memoryBytes": 33687650304,
+  "powerPlanGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+  "smoke": false,
+  "repetitions": 7,
+  "requests": 24,
+  "freshRequests": 5,
+  "seed": 42,
+  "orderSeed": 20261201,
+  "watchMs": 60000,
+  "threshold": {
+    "speedup": 1.1,
+    "winningBlocks": 6,
+    "consecutiveSizes": 2
+  },
+  "fixedItems": 64,
+  "fixedGrain": 1024,
+  "grains": [
+    0,
+    1,
+    4,
+    16,
+    32,
+    64,
+    96,
+    128,
+    192,
+    256,
+    384,
+    512,
+    768,
+    1024,
+    1536,
+    2048,
+    3072,
+    4096,
+    6144,
+    8192,
+    12288,
+    16384,
+    32768,
+    65536
+  ],
+  "batchSizes": [
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "modes": [
+    {
+      "backend": "seq",
+      "workers": 0
+    },
+    {
+      "backend": "native",
+      "workers": 1
+    },
+    {
+      "backend": "native",
+      "workers": 2
+    },
+    {
+      "backend": "native",
+      "workers": 4
+    },
+    {
+      "backend": "native",
+      "workers": 8
+    },
+    {
+      "backend": "arv",
+      "workers": 1
+    },
+    {
+      "backend": "arv",
+      "workers": 2
+    },
+    {
+      "backend": "arv",
+      "workers": 4
+    },
+    {
+      "backend": "arv",
+      "workers": 8
+    },
+    {
+      "backend": "fresh",
+      "workers": 1
+    },
+    {
+      "backend": "fresh",
+      "workers": 4
+    }
+  ],
+  "matrix": [
+    {
+      "items": 64,
+      "grain": 0,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 1,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 4,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 16,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 32,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 64,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 96,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 128,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 192,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 256,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 384,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 512,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 768,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 1536,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 2048,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 3072,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 4096,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 6144,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 8192,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 12288,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 16384,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 32768,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 65536,
+      "skewed": false
+    },
+    {
+      "items": 8,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 16,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 32,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 128,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 256,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 512,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 1024,
+      "grain": 1024,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 0,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 1,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 4,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 16,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 32,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 64,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 96,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 128,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 192,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 256,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 384,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 512,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 768,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 1024,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 1536,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 2048,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 3072,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 4096,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 6144,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 8192,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 12288,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 16384,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 32768,
+      "skewed": true
+    },
+    {
+      "items": 64,
+      "grain": 65536,
+      "skewed": true
+    },
+    {
+      "items": 8,
+      "grain": 1024,
+      "skewed": true
+    },
+    {
+      "items": 16,
+      "grain": 1024,
+      "skewed": true
+    },
+    {
+      "items": 32,
+      "grain": 1024,
+      "skewed": true
+    },
+    {
+      "items": 128,
+      "grain": 1024,
+      "skewed": true
+    },
+    {
+      "items": 256,
+      "grain": 1024,
+      "skewed": true
+    },
+    {
+      "items": 512,
+      "grain": 1024,
+      "skewed": true
+    },
+    {
+      "items": 1024,
+      "grain": 1024,
+      "skewed": true
+    }
+  ],
+  "cold": {
+    "items": 64,
+    "grain": 64,
+    "skewed": false
+  },
+  "freshCases": [
+    {
+      "items": 64,
+      "grain": 64,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 65536,
+      "skewed": false
+    }
+  ],
+  "warm": [
+    {
+      "items": 64,
+      "grain": 8192,
+      "skewed": false
+    },
+    {
+      "items": 64,
+      "grain": 8192,
+      "skewed": true
+    }
+  ],
+  "warmRequests": 6,
+  "timingColumns": [
+    "e2eMs",
+    "dispatchMs",
+    "kernelSpanMs",
+    "joinMs",
+    "sumKernelMs",
+    "usedWorkers",
+    "spawnMs"
+  ]
+}
