@@ -1,0 +1,1206 @@
+{
+  "experiment": "H05",
+  "git": "0ffb62e5ecd9889cfc1bc134ccf5d020e8d74b04",
+  "sourceSha256": {
+    "build.mjs": "2d74fffecc6a8fc44ed4fe275167af4064a292a3a2e8f76c98ba04698777a1f0",
+    "cache-info.ps1": "203e776863ed655ac7321446638b28bf9148b44373b43b7e8020c980a7d310a1",
+    "index.html": "878e205de26f2d8ee604fa76e09523eb360d05bc808e023d708152f5b5881c73",
+    "measure.mjs": "b5ec9144eb5446941cbcd8008ef5cb8204ce858fe94842312346ca0e87c11916",
+    "package-lock.json": "2825ad65344d230cd230d7162f6dc63df799a7df1970105d14c96e94724aa539",
+    "package.json": "5f3b7aca50563b7d767b75b4f0a3bf1be6e418d2327b661f10c6d1f548f076e3",
+    "src/fixtures.js": "d167e14174233c8b5277670059597d4782aa266add8ce1d93f5efa3035f6d988",
+    "src/kernel.js": "1085318cce07e6afc9e0260205a52c149cb70e384a549d08541e3835339e8ef4",
+    "src/page.js": "a1aab334ea0715af9ad1507204256042f4b5700b6ae15336f9a8d771eaff1f11",
+    "src/worker.js": "b08cdfdf59b9d0f91ebe1c43282cb98037d4378fc8ed42f37d8df44729de1155"
+  },
+  "buildSha256": "c93b3d3aaee09460060392f0432406aaa656199daba4c1badb778ba4cec91486",
+  "packages": {
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    }
+  },
+  "timestamp": "2026-12-01T11:00:54.051Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "gpu": [
+      "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "Intel(R) Graphics",
+      "Microsoft Basic Render Driver"
+    ]
+  },
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "processor": {
+    "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 24
+  },
+  "logicalCpus": 24,
+  "availableParallelism": 24,
+  "memoryBytes": 33687650304,
+  "powerPlanGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+  "cache": {
+    "lineBytes": 64,
+    "assumed": false,
+    "descriptors": [
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      },
+      {
+        "level": 3,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 37748736,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 4194304,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 4194304,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 4194304,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 4194304,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 32768,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 8,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      },
+      {
+        "level": 1,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 49152,
+        "type": 2
+      },
+      {
+        "level": 1,
+        "associativity": 16,
+        "lineBytes": 64,
+        "cacheBytes": 65536,
+        "type": 1
+      },
+      {
+        "level": 2,
+        "associativity": 12,
+        "lineBytes": 64,
+        "cacheBytes": 3145728,
+        "type": 0
+      }
+    ]
+  },
+  "smoke": false,
+  "repetitions": 7,
+  "seed": 42,
+  "orderSeed": 20261201,
+  "watchMs": 90000,
+  "threshold": {
+    "speedup": 1.1,
+    "winningBlocks": 6
+  },
+  "workerCounts": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "matrix": [
+    {
+      "kind": "layout",
+      "bytes": 1048576,
+      "samples": [
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "aos",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "aos",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "aos",
+          "order": "random",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "soa",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "soa",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 64,
+          "layout": "soa",
+          "order": "random",
+          "operation": "full"
+        }
+      ]
+    },
+    {
+      "kind": "layout",
+      "bytes": 16777216,
+      "samples": [
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "aos",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "aos",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "aos",
+          "order": "random",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "soa",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "soa",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 16777216,
+          "steps": 4,
+          "layout": "soa",
+          "order": "random",
+          "operation": "full"
+        }
+      ]
+    },
+    {
+      "kind": "layout",
+      "bytes": 67108864,
+      "samples": [
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "aos",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "aos",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "aos",
+          "order": "random",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "soa",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "soa",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 67108864,
+          "steps": 1,
+          "layout": "soa",
+          "order": "random",
+          "operation": "full"
+        }
+      ]
+    },
+    {
+      "kind": "layout",
+      "bytes": 134217728,
+      "samples": [
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "aos",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "aos",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "aos",
+          "order": "random",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "soa",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "soa",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 134217728,
+          "steps": 1,
+          "layout": "soa",
+          "order": "random",
+          "operation": "full"
+        }
+      ]
+    },
+    {
+      "kind": "counter",
+      "bytes": 1024,
+      "samples": [
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 250000,
+          "atomic": false,
+          "placement": "compact"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 250000,
+          "atomic": false,
+          "placement": "compact-shifted"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 250000,
+          "atomic": false,
+          "placement": "padded"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 250000,
+          "atomic": true,
+          "placement": "compact"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 250000,
+          "atomic": true,
+          "placement": "compact-shifted"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 250000,
+          "atomic": true,
+          "placement": "padded"
+        }
+      ]
+    },
+    {
+      "kind": "array",
+      "bytes": 1048576,
+      "samples": [
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 8,
+          "atomic": false,
+          "placement": "contiguous"
+        },
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 8,
+          "atomic": false,
+          "placement": "interleaved"
+        },
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 8,
+          "atomic": true,
+          "placement": "contiguous"
+        },
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 8,
+          "atomic": true,
+          "placement": "interleaved"
+        }
+      ]
+    },
+    {
+      "kind": "array",
+      "bytes": 16777216,
+      "samples": [
+        {
+          "kind": "array",
+          "bytes": 16777216,
+          "steps": 1,
+          "atomic": false,
+          "placement": "contiguous"
+        },
+        {
+          "kind": "array",
+          "bytes": 16777216,
+          "steps": 1,
+          "atomic": false,
+          "placement": "interleaved"
+        },
+        {
+          "kind": "array",
+          "bytes": 16777216,
+          "steps": 1,
+          "atomic": true,
+          "placement": "contiguous"
+        },
+        {
+          "kind": "array",
+          "bytes": 16777216,
+          "steps": 1,
+          "atomic": true,
+          "placement": "interleaved"
+        }
+      ]
+    }
+  ],
+  "warm": [
+    {
+      "kind": "layout",
+      "bytes": 1048576,
+      "samples": [
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "aos",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "aos",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "aos",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "aos",
+          "order": "random",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "soa",
+          "order": "sequential",
+          "operation": "full"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "soa",
+          "order": "random",
+          "operation": "field"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "soa",
+          "order": "random",
+          "operation": "particle"
+        },
+        {
+          "kind": "layout",
+          "bytes": 1048576,
+          "steps": 8,
+          "layout": "soa",
+          "order": "random",
+          "operation": "full"
+        }
+      ]
+    },
+    {
+      "kind": "counter",
+      "bytes": 1024,
+      "samples": [
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 20000,
+          "atomic": false,
+          "placement": "compact"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 20000,
+          "atomic": false,
+          "placement": "compact-shifted"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 20000,
+          "atomic": false,
+          "placement": "padded"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 20000,
+          "atomic": true,
+          "placement": "compact"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 20000,
+          "atomic": true,
+          "placement": "compact-shifted"
+        },
+        {
+          "kind": "counter",
+          "bytes": 1024,
+          "steps": 20000,
+          "atomic": true,
+          "placement": "padded"
+        }
+      ]
+    },
+    {
+      "kind": "array",
+      "bytes": 1048576,
+      "samples": [
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 1,
+          "atomic": false,
+          "placement": "contiguous"
+        },
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 1,
+          "atomic": false,
+          "placement": "interleaved"
+        },
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 1,
+          "atomic": true,
+          "placement": "contiguous"
+        },
+        {
+          "kind": "array",
+          "bytes": 1048576,
+          "steps": 1,
+          "atomic": true,
+          "placement": "interleaved"
+        }
+      ]
+    }
+  ]
+}
