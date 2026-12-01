@@ -1,0 +1,111 @@
+{
+  "experiment": "H07",
+  "git": "0ffb62e5ecd9889cfc1bc134ccf5d020e8d74b04",
+  "sourceSha256": {
+    "../h01/consumer/chrome_memory.py": "5ae0652faf1bdd1ce0e8fbcbf55ed9ffd39944c464bf479036d929393e3c7ffb",
+    "build.mjs": "c2bb31a5d3eb161838842ff1fd351f7c0828db3fb6b8034be023d53ac6cee0f4",
+    "index.html": "31613142cce0db1a7f55f5b725abd04aa827e74150b50f0322e01b509a035b3b",
+    "measure.mjs": "1b18cef9e671ff9884984c380d38c931792409d7eedc7b6dcae91eacc2a6d9e6",
+    "package-lock.json": "1ee08655e407f72d36c833613bfd9ab5fe600d48a434fbcc26e9e60af042ba5f",
+    "package.json": "7417c88295c9ab964b6203d214d25a8e8f0732adcdea94f089d71ec36d8ddbc3",
+    "src/driver.ts": "1f8e5450725e8d013d32cf12e35bf6e6aabdbb963144056dca7929f43bc97779",
+    "src/heap-probe.d.mts": "884592298be26610aa89aad6cadeafbf7c67d1a7e0c8c58c918629e4ef79c33a",
+    "src/heap-probe.mjs": "16e842e60ee69548372dcf0f4fd7ca144f162b839553d6aa3db01291eccee9c8",
+    "src/page.ts": "ba80c938af57783f41503ca37ca5c5002d6c194d60c454c08a6a88996aaa0dff",
+    "src/work.ts": "f2a5a47184efdf5c8ffd6a8262b9f71ebad59b1dd458164291d6e7de345829f5",
+    "telemetry.mjs": "8acbe9c6c90036d79a876dedec77b07fbd79e70711662f5b8ef6dc24beaac8f2",
+    "tsconfig.json": "df9bfaf51e7e098136c887f6819f1a6737f21dd98562510a50c25411c92fd207"
+  },
+  "buildSha256": "6563f351c927e597ed7f86da4e3de91de228505bff0474035dffa18b1f21dbb6",
+  "packages": {
+    "@arv/threads": {
+      "version": "0.2.0",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "@arv/threads-check": {
+      "version": "0.2.0",
+      "integrity": "sha512-PKXfbRkVHIKONZg6M/pAmjDVD1VyzZuCz4A9xfVzBeN8xtWyltkdwQ2+nyzC+gbeBVrcDwO3i7yUyOR3iNY0xQ=="
+    },
+    "typescript": {
+      "version": "7.1.0-dev.20261011.1",
+      "integrity": "sha512-Oestzc61TT5cqxAyVxRsbL+pmMF8pzPlsnLcbCqAWqvC0eYQcp8EJrLWatIgjdUh4RiL79avUCHfM8hdkv07xg=="
+    },
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    }
+  },
+  "timestamp": "2026-12-01T12:09:26.264Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "gpu": [
+      "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "Intel(R) Graphics",
+      "Microsoft Basic Render Driver"
+    ]
+  },
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "processor": {
+    "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 24
+  },
+  "logicalCpus": 24,
+  "memoryBytes": 33687650304,
+  "powerPlanGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+  "smoke": false,
+  "seconds": 3600,
+  "profiles": [
+    {
+      "name": "acyclic",
+      "build": "telemetry",
+      "cyclic": false,
+      "periodic": false,
+      "seconds": 3600
+    },
+    {
+      "name": "cycles",
+      "build": "telemetry",
+      "cyclic": true,
+      "periodic": true,
+      "seconds": 3600
+    },
+    {
+      "name": "cycles-off",
+      "build": "telemetry",
+      "cyclic": true,
+      "periodic": false,
+      "seconds": 60
+    },
+    {
+      "name": "stock-control",
+      "build": "stock",
+      "cyclic": false,
+      "periodic": false,
+      "seconds": 60
+    }
+  ],
+  "checkpoints": [
+    60,
+    600,
+    3600
+  ],
+  "pulseMs": 200,
+  "pulseCounts": [
+    64,
+    128,
+    256
+  ],
+  "sampleMs": 5000,
+  "sweepMs": 5000,
+  "watchdogMs": 25000,
+  "growthLimit": {
+    "bytes": 131072,
+    "fraction": 0.05,
+    "slopeBytesPerMinute": 8192
+  }
+}
