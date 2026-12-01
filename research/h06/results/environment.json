@@ -1,0 +1,5028 @@
+{
+  "experiment": "H06",
+  "git": "0ffb62e5ecd9889cfc1bc134ccf5d020e8d74b04",
+  "sourceSha256": {
+    "build.mjs": "a8f31c7105210629d0d2fb631bee167f8c02a4eb4efb81b2e8e1bf4a8f67bd9b",
+    "index.html": "0908604e30ecd04c065673b9331922899ff79ebd974b6b285381a8fb1c0f7f28",
+    "measure.mjs": "a63c52017b7c888c9096373493ba95a41904367ba9c0dd9c0ba7fbdfb356f984",
+    "package-lock.json": "745fcbdd18f9fdba8e37114d4d826560ec0c651d739cb82ca4ff866d66797e96",
+    "package.json": "19b8e1c39514bfe10949cb59d2ecf44aa8b1a51c4fd967a7b711e7b3c0891a83",
+    "src/arv-kernel.ts": "ea6eaba566b50e978c5c336947662b0a85e169ee587ab1293b136266f24069ad",
+    "src/manual.ts": "f1cde405a654c9e4072aa9c9b7b85018c58892466d8b9ff79b808968710a6ec2",
+    "src/model.ts": "4126c2e178b77d6afe87bd32433428218ef29e0f145d3a7e5be19e57109fcee6",
+    "src/opaque.d.mts": "9648c607c9390a09c8e5c829e09085bada45f16c08d9d08ba8473210c1b44e9e",
+    "src/opaque.mjs": "0e1d379f7f8cbdd42e14ed07dd566be4994d63cf264d4d66907e178dffd07719",
+    "src/page.ts": "a131b86cabd0d0d66419e0ec65feda0890a5e81bf9bb45667d381e4c9bd130b0",
+    "src/raw.d.mts": "f21563b992f05c9f8619105677891dae6d01aba3d8b994f5aadc3e1ab0bb449e",
+    "src/raw.mjs": "97e509230432d6c58e16c3335f8d96d7b23bfa486ae90c78ade5662fea818bf1",
+    "src/reference.ts": "471c97b22cf21dfd9cb54d017143282536f69a2efe7e79eac47390339d181e56",
+    "tsconfig.json": "df9bfaf51e7e098136c887f6819f1a6737f21dd98562510a50c25411c92fd207"
+  },
+  "buildSha256": "44f6a4851ccd71f7ea4be61e2d82c8e95cc5cf74fe8813ff090eacac6628e133",
+  "packages": {
+    "@arv/threads": {
+      "version": "0.2.0",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "@arv/threads-check": {
+      "version": "0.2.0",
+      "integrity": "sha512-PKXfbRkVHIKONZg6M/pAmjDVD1VyzZuCz4A9xfVzBeN8xtWyltkdwQ2+nyzC+gbeBVrcDwO3i7yUyOR3iNY0xQ=="
+    },
+    "typescript": {
+      "version": "7.1.0-dev.20261011.1",
+      "integrity": "sha512-Oestzc61TT5cqxAyVxRsbL+pmMF8pzPlsnLcbCqAWqvC0eYQcp8EJrLWatIgjdUh4RiL79avUCHfM8hdkv07xg=="
+    },
+    "oxc-transform": {
+      "version": "0.153.0",
+      "integrity": "sha512-QNLqPkK0IeFF8QWB5KwieTLOZAo6v2hEHrXtmgPEINznmNy/nRi/fce/rm51RPKHPBkrEsxhePwYjGKp6wvfHQ=="
+    },
+    "@oxc-transform/binding-wasm32-wasi": {
+      "version": "0.153.0",
+      "integrity": "sha512-8rH/MWrNZgIGytjI+RNXgRdsCNm4iU8VLBfy0rVyoI0d+hEeEgTMv5dNCYZkAPTsL36sO4yKI6z82PRi+2Qy9A=="
+    },
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    }
+  },
+  "timestamp": "2026-12-01T11:22:09.789Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "gpu": [
+      "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "Intel(R) Graphics",
+      "Microsoft Basic Render Driver"
+    ]
+  },
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "processor": {
+    "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 24
+  },
+  "logicalCpus": 24,
+  "availableParallelism": 24,
+  "memoryBytes": 33687650304,
+  "powerPlanGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+  "smoke": false,
+  "repetitions": 7,
+  "trials": 3,
+  "seed": 42,
+  "orderSeed": 20261201,
+  "watchMs": 90000,
+  "threshold": {
+    "speedup": 1.1,
+    "winningBlocks": 6
+  },
+  "modes": [
+    "compiled",
+    "erased",
+    "typed"
+  ],
+  "workloads": [
+    "read",
+    "write",
+    "walk",
+    "nested",
+    "typed-call",
+    "boxed-call",
+    "numbers",
+    "numeric"
+  ],
+  "sizes": [
+    [
+      16,
+      8192
+    ],
+    [
+      1024,
+      128
+    ],
+    [
+      65536,
+      2
+    ]
+  ],
+  "maxCount": 65536,
+  "matrix": [
+    {
+      "workload": "read",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "read",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "read",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    },
+    {
+      "workload": "write",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "write",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "write",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    },
+    {
+      "workload": "walk",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "walk",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "walk",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    },
+    {
+      "workload": "nested",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "nested",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "nested",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    },
+    {
+      "workload": "typed-call",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "typed-call",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "typed-call",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    },
+    {
+      "workload": "boxed-call",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "boxed-call",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "boxed-call",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    },
+    {
+      "workload": "numbers",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "numbers",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "numbers",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    },
+    {
+      "workload": "numeric",
+      "count": 16,
+      "passes": 8192,
+      "seed": 42
+    },
+    {
+      "workload": "numeric",
+      "count": 1024,
+      "passes": 128,
+      "seed": 42
+    },
+    {
+      "workload": "numeric",
+      "count": 65536,
+      "passes": 2,
+      "seed": 42
+    }
+  ],
+  "warm": [
+    {
+      "workload": "read",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    },
+    {
+      "workload": "write",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    },
+    {
+      "workload": "walk",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    },
+    {
+      "workload": "nested",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    },
+    {
+      "workload": "typed-call",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    },
+    {
+      "workload": "boxed-call",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    },
+    {
+      "workload": "numbers",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    },
+    {
+      "workload": "numeric",
+      "count": 1024,
+      "passes": 8,
+      "seed": 42
+    }
+  ],
+  "warmTrials": 3,
+  "gates": [
+    [
+      {
+        "workload": "read",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "read",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "read",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "read",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "read",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "read",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "read",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "read",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "read",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "read",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "read",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "read",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      },
+      {
+        "workload": "write",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "write",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "write",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "write",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "write",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "write",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "write",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "write",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "write",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "write",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "write",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "write",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      },
+      {
+        "workload": "walk",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "walk",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "walk",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "walk",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "walk",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "walk",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "walk",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "walk",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "walk",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "walk",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "walk",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "walk",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      },
+      {
+        "workload": "nested",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "nested",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "nested",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "nested",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "nested",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "nested",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "nested",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "nested",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "nested",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "nested",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "nested",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "nested",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      },
+      {
+        "workload": "typed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "typed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "typed-call",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "typed-call",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "typed-call",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "typed-call",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "typed-call",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "typed-call",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "typed-call",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "typed-call",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      },
+      {
+        "workload": "numbers",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numbers",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numbers",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numbers",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numbers",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "numbers",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "numbers",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "numbers",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "numbers",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "numbers",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "numbers",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "numbers",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      },
+      {
+        "workload": "numeric",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numeric",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numeric",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numeric",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numeric",
+        "gate": 4,
+        "count": 50,
+        "passes": 3,
+        "seed": 1742610489
+      },
+      {
+        "workload": "numeric",
+        "gate": 5,
+        "count": 54,
+        "passes": 4,
+        "seed": -1402778751
+      },
+      {
+        "workload": "numeric",
+        "gate": 6,
+        "count": 9,
+        "passes": 2,
+        "seed": 289363370
+      },
+      {
+        "workload": "numeric",
+        "gate": 7,
+        "count": 16,
+        "passes": 5,
+        "seed": 812711559
+      },
+      {
+        "workload": "numeric",
+        "gate": 8,
+        "count": 56,
+        "passes": 5,
+        "seed": 2024632337
+      },
+      {
+        "workload": "numeric",
+        "gate": 9,
+        "count": 7,
+        "passes": 3,
+        "seed": 1954645322
+      },
+      {
+        "workload": "numeric",
+        "gate": 10,
+        "count": 31,
+        "passes": 6,
+        "seed": 1141693142
+      },
+      {
+        "workload": "numeric",
+        "gate": 11,
+        "count": 30,
+        "passes": 5,
+        "seed": -1866410552
+      }
+    ],
+    [
+      {
+        "workload": "read",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "read",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "read",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "read",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "read",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "read",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "read",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "read",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "read",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "read",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "read",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "read",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      },
+      {
+        "workload": "write",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "write",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "write",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "write",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "write",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "write",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "write",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "write",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "write",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "write",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "write",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "write",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      },
+      {
+        "workload": "walk",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "walk",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "walk",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "walk",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "walk",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "walk",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "walk",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "walk",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "walk",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "walk",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "walk",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "walk",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      },
+      {
+        "workload": "nested",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "nested",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "nested",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "nested",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "nested",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "nested",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "nested",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "nested",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "nested",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "nested",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "nested",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "nested",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      },
+      {
+        "workload": "typed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "typed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "typed-call",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "typed-call",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "typed-call",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "typed-call",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "typed-call",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "typed-call",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "typed-call",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "typed-call",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      },
+      {
+        "workload": "numbers",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numbers",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numbers",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numbers",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numbers",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "numbers",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "numbers",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "numbers",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "numbers",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "numbers",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "numbers",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "numbers",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      },
+      {
+        "workload": "numeric",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numeric",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numeric",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numeric",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numeric",
+        "gate": 4,
+        "count": 27,
+        "passes": 2,
+        "seed": -107668451
+      },
+      {
+        "workload": "numeric",
+        "gate": 5,
+        "count": 23,
+        "passes": 2,
+        "seed": -193344849
+      },
+      {
+        "workload": "numeric",
+        "gate": 6,
+        "count": 26,
+        "passes": 3,
+        "seed": -424322886
+      },
+      {
+        "workload": "numeric",
+        "gate": 7,
+        "count": 12,
+        "passes": 2,
+        "seed": -1479481538
+      },
+      {
+        "workload": "numeric",
+        "gate": 8,
+        "count": 6,
+        "passes": 2,
+        "seed": -1554696263
+      },
+      {
+        "workload": "numeric",
+        "gate": 9,
+        "count": 41,
+        "passes": 7,
+        "seed": 589611675
+      },
+      {
+        "workload": "numeric",
+        "gate": 10,
+        "count": 33,
+        "passes": 7,
+        "seed": -1037858482
+      },
+      {
+        "workload": "numeric",
+        "gate": 11,
+        "count": 44,
+        "passes": 6,
+        "seed": -1912720656
+      }
+    ],
+    [
+      {
+        "workload": "read",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "read",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "read",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "read",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "read",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "read",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "read",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "read",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "read",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "read",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "read",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "read",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      },
+      {
+        "workload": "write",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "write",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "write",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "write",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "write",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "write",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "write",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "write",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "write",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "write",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "write",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "write",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      },
+      {
+        "workload": "walk",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "walk",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "walk",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "walk",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "walk",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "walk",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "walk",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "walk",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "walk",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "walk",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "walk",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "walk",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      },
+      {
+        "workload": "nested",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "nested",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "nested",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "nested",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "nested",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "nested",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "nested",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "nested",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "nested",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "nested",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "nested",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "nested",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      },
+      {
+        "workload": "typed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "typed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "typed-call",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "typed-call",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "typed-call",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "typed-call",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "typed-call",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "typed-call",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "typed-call",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "typed-call",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      },
+      {
+        "workload": "numbers",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numbers",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numbers",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numbers",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numbers",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "numbers",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "numbers",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "numbers",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "numbers",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "numbers",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "numbers",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "numbers",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      },
+      {
+        "workload": "numeric",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numeric",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numeric",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numeric",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numeric",
+        "gate": 4,
+        "count": 3,
+        "passes": 2,
+        "seed": -2113273512
+      },
+      {
+        "workload": "numeric",
+        "gate": 5,
+        "count": 9,
+        "passes": 3,
+        "seed": 1481603318
+      },
+      {
+        "workload": "numeric",
+        "gate": 6,
+        "count": 31,
+        "passes": 2,
+        "seed": -2083169451
+      },
+      {
+        "workload": "numeric",
+        "gate": 7,
+        "count": 11,
+        "passes": 8,
+        "seed": -1158745997
+      },
+      {
+        "workload": "numeric",
+        "gate": 8,
+        "count": 36,
+        "passes": 8,
+        "seed": -1879184427
+      },
+      {
+        "workload": "numeric",
+        "gate": 9,
+        "count": 23,
+        "passes": 6,
+        "seed": 440473680
+      },
+      {
+        "workload": "numeric",
+        "gate": 10,
+        "count": 22,
+        "passes": 6,
+        "seed": 884090289
+      },
+      {
+        "workload": "numeric",
+        "gate": 11,
+        "count": 20,
+        "passes": 8,
+        "seed": 1287262561
+      }
+    ],
+    [
+      {
+        "workload": "read",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "read",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "read",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "read",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "read",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "read",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "read",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "read",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "read",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "read",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "read",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "read",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      },
+      {
+        "workload": "write",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "write",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "write",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "write",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "write",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "write",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "write",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "write",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "write",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "write",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "write",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "write",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      },
+      {
+        "workload": "walk",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "walk",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "walk",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "walk",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "walk",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "walk",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "walk",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "walk",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "walk",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "walk",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "walk",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "walk",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      },
+      {
+        "workload": "nested",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "nested",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "nested",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "nested",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "nested",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "nested",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "nested",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "nested",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "nested",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "nested",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "nested",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "nested",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      },
+      {
+        "workload": "typed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "typed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "typed-call",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "typed-call",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "typed-call",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "typed-call",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "typed-call",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "typed-call",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "typed-call",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "typed-call",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      },
+      {
+        "workload": "numbers",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numbers",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numbers",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numbers",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numbers",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "numbers",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "numbers",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "numbers",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "numbers",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "numbers",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "numbers",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "numbers",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      },
+      {
+        "workload": "numeric",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numeric",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numeric",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numeric",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numeric",
+        "gate": 4,
+        "count": 13,
+        "passes": 7,
+        "seed": -2102342770
+      },
+      {
+        "workload": "numeric",
+        "gate": 5,
+        "count": 47,
+        "passes": 1,
+        "seed": 1447233986
+      },
+      {
+        "workload": "numeric",
+        "gate": 6,
+        "count": 32,
+        "passes": 7,
+        "seed": 111672079
+      },
+      {
+        "workload": "numeric",
+        "gate": 7,
+        "count": 45,
+        "passes": 8,
+        "seed": -1025216973
+      },
+      {
+        "workload": "numeric",
+        "gate": 8,
+        "count": 35,
+        "passes": 8,
+        "seed": -1920900269
+      },
+      {
+        "workload": "numeric",
+        "gate": 9,
+        "count": 39,
+        "passes": 1,
+        "seed": 300184488
+      },
+      {
+        "workload": "numeric",
+        "gate": 10,
+        "count": 33,
+        "passes": 6,
+        "seed": -751185873
+      },
+      {
+        "workload": "numeric",
+        "gate": 11,
+        "count": 18,
+        "passes": 3,
+        "seed": 1704862262
+      }
+    ],
+    [
+      {
+        "workload": "read",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "read",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "read",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "read",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "read",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "read",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "read",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "read",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "read",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "read",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "read",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "read",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      },
+      {
+        "workload": "write",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "write",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "write",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "write",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "write",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "write",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "write",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "write",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "write",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "write",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "write",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "write",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      },
+      {
+        "workload": "walk",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "walk",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "walk",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "walk",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "walk",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "walk",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "walk",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "walk",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "walk",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "walk",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "walk",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "walk",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      },
+      {
+        "workload": "nested",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "nested",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "nested",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "nested",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "nested",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "nested",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "nested",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "nested",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "nested",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "nested",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "nested",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "nested",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      },
+      {
+        "workload": "typed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "typed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "typed-call",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "typed-call",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "typed-call",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "typed-call",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "typed-call",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "typed-call",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "typed-call",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "typed-call",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      },
+      {
+        "workload": "numbers",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numbers",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numbers",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numbers",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numbers",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "numbers",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "numbers",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "numbers",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "numbers",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "numbers",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "numbers",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "numbers",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      },
+      {
+        "workload": "numeric",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numeric",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numeric",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numeric",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numeric",
+        "gate": 4,
+        "count": 55,
+        "passes": 6,
+        "seed": -269266418
+      },
+      {
+        "workload": "numeric",
+        "gate": 5,
+        "count": 56,
+        "passes": 1,
+        "seed": -440676958
+      },
+      {
+        "workload": "numeric",
+        "gate": 6,
+        "count": 6,
+        "passes": 7,
+        "seed": 499258471
+      },
+      {
+        "workload": "numeric",
+        "gate": 7,
+        "count": 1,
+        "passes": 7,
+        "seed": 1530369853
+      },
+      {
+        "workload": "numeric",
+        "gate": 8,
+        "count": 54,
+        "passes": 5,
+        "seed": 169772054
+      },
+      {
+        "workload": "numeric",
+        "gate": 9,
+        "count": 25,
+        "passes": 2,
+        "seed": -765535280
+      },
+      {
+        "workload": "numeric",
+        "gate": 10,
+        "count": 3,
+        "passes": 6,
+        "seed": 62949187
+      },
+      {
+        "workload": "numeric",
+        "gate": 11,
+        "count": 56,
+        "passes": 7,
+        "seed": 1590422294
+      }
+    ],
+    [
+      {
+        "workload": "read",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "read",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "read",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "read",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "read",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "read",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "read",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "read",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "read",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "read",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "read",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "read",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      },
+      {
+        "workload": "write",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "write",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "write",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "write",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "write",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "write",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "write",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "write",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "write",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "write",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "write",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "write",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      },
+      {
+        "workload": "walk",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "walk",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "walk",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "walk",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "walk",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "walk",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "walk",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "walk",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "walk",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "walk",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "walk",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "walk",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      },
+      {
+        "workload": "nested",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "nested",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "nested",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "nested",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "nested",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "nested",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "nested",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "nested",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "nested",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "nested",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "nested",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "nested",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      },
+      {
+        "workload": "typed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "typed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "typed-call",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "typed-call",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "typed-call",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "typed-call",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "typed-call",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "typed-call",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "typed-call",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "typed-call",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      },
+      {
+        "workload": "numbers",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numbers",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numbers",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numbers",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numbers",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "numbers",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "numbers",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "numbers",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "numbers",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "numbers",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "numbers",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "numbers",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      },
+      {
+        "workload": "numeric",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numeric",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numeric",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numeric",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numeric",
+        "gate": 4,
+        "count": 30,
+        "passes": 6,
+        "seed": -1213369318
+      },
+      {
+        "workload": "numeric",
+        "gate": 5,
+        "count": 46,
+        "passes": 4,
+        "seed": 1592321711
+      },
+      {
+        "workload": "numeric",
+        "gate": 6,
+        "count": 18,
+        "passes": 5,
+        "seed": -807757405
+      },
+      {
+        "workload": "numeric",
+        "gate": 7,
+        "count": 21,
+        "passes": 6,
+        "seed": -1810671853
+      },
+      {
+        "workload": "numeric",
+        "gate": 8,
+        "count": 12,
+        "passes": 8,
+        "seed": 1897346469
+      },
+      {
+        "workload": "numeric",
+        "gate": 9,
+        "count": 53,
+        "passes": 8,
+        "seed": -1530605967
+      },
+      {
+        "workload": "numeric",
+        "gate": 10,
+        "count": 53,
+        "passes": 2,
+        "seed": 2038142475
+      },
+      {
+        "workload": "numeric",
+        "gate": 11,
+        "count": 23,
+        "passes": 6,
+        "seed": -935219264
+      }
+    ],
+    [
+      {
+        "workload": "read",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "read",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "read",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "read",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "read",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "read",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "read",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "read",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "read",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "read",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "read",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "read",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      },
+      {
+        "workload": "write",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "write",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "write",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "write",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "write",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "write",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "write",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "write",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "write",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "write",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "write",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "write",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      },
+      {
+        "workload": "walk",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "walk",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "walk",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "walk",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "walk",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "walk",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "walk",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "walk",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "walk",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "walk",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "walk",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "walk",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      },
+      {
+        "workload": "nested",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "nested",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "nested",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "nested",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "nested",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "nested",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "nested",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "nested",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "nested",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "nested",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "nested",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "nested",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      },
+      {
+        "workload": "typed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "typed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "typed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "typed-call",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "typed-call",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "typed-call",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "typed-call",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "typed-call",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "typed-call",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "typed-call",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "typed-call",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "boxed-call",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      },
+      {
+        "workload": "numbers",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numbers",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numbers",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numbers",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numbers",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "numbers",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "numbers",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "numbers",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "numbers",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "numbers",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "numbers",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "numbers",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      },
+      {
+        "workload": "numeric",
+        "gate": 0,
+        "count": 0,
+        "passes": 3,
+        "seed": -1
+      },
+      {
+        "workload": "numeric",
+        "gate": 1,
+        "count": 7,
+        "passes": 0,
+        "seed": 1
+      },
+      {
+        "workload": "numeric",
+        "gate": 2,
+        "count": 1,
+        "passes": 1,
+        "seed": -1024
+      },
+      {
+        "workload": "numeric",
+        "gate": 3,
+        "count": 32,
+        "passes": 5,
+        "seed": 1023
+      },
+      {
+        "workload": "numeric",
+        "gate": 4,
+        "count": 6,
+        "passes": 5,
+        "seed": -1908498609
+      },
+      {
+        "workload": "numeric",
+        "gate": 5,
+        "count": 37,
+        "passes": 1,
+        "seed": 1619480742
+      },
+      {
+        "workload": "numeric",
+        "gate": 6,
+        "count": 16,
+        "passes": 4,
+        "seed": 905307161
+      },
+      {
+        "workload": "numeric",
+        "gate": 7,
+        "count": 35,
+        "passes": 8,
+        "seed": -53507051
+      },
+      {
+        "workload": "numeric",
+        "gate": 8,
+        "count": 20,
+        "passes": 3,
+        "seed": -1636798891
+      },
+      {
+        "workload": "numeric",
+        "gate": 9,
+        "count": 9,
+        "passes": 6,
+        "seed": -397958231
+      },
+      {
+        "workload": "numeric",
+        "gate": 10,
+        "count": 49,
+        "passes": 3,
+        "seed": -1649892381
+      },
+      {
+        "workload": "numeric",
+        "gate": 11,
+        "count": 42,
+        "passes": 2,
+        "seed": -447500464
+      }
+    ]
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "buildTrials": [
+    {
+      "compileMs": 190.88359999999997,
+      "compiledEmitMs": 61.60250000000002,
+      "erasedEmitMs": 26.55540000000002
+    },
+    {
+      "compileMs": 143.52549999999997,
+      "compiledEmitMs": 20.807199999999966,
+      "erasedEmitMs": 21.451000000000022
+    },
+    {
+      "compileMs": 130.16919999999993,
+      "compiledEmitMs": 22.648000000000025,
+      "erasedEmitMs": 19.606799999999907
+    },
+    {
+      "compileMs": 140.74299999999994,
+      "compiledEmitMs": 17.96140000000014,
+      "erasedEmitMs": 19.097300000000132
+    },
+    {
+      "compileMs": 133.17720000000008,
+      "compiledEmitMs": 21.86590000000001,
+      "erasedEmitMs": 18.368399999999838
+    }
+  ],
+  "inspections": {
+    "compiled": {
+      "emitMs": 21.86590000000001,
+      "assets": {
+        "index.html": {
+          "bytes": 193,
+          "gzipBytes": 154,
+          "sha256": "0908604e30ecd04c065673b9331922899ff79ebd974b6b285381a8fb1c0f7f28"
+        },
+        "src/arv-kernel.js": {
+          "bytes": 5897,
+          "gzipBytes": 1365,
+          "sha256": "517c45038f540b56528f5cfd371554b475fa480b32fa0a00dd4ead32a7de8a0f"
+        },
+        "src/manual.js": {
+          "bytes": 1739,
+          "gzipBytes": 488,
+          "sha256": "cd74f27eb930ad7093c2d931e2c039217fbcf2962c8eb467bb7143c7131c4ef0"
+        },
+        "src/model.js": {
+          "bytes": 430,
+          "gzipBytes": 164,
+          "sha256": "8e5c2b4d144ce641bd84779ab63049a2b00704b52e219718ff5152697a8cde37"
+        },
+        "src/opaque.mjs": {
+          "bytes": 160,
+          "gzipBytes": 148,
+          "sha256": "0e1d379f7f8cbdd42e14ed07dd566be4994d63cf264d4d66907e178dffd07719"
+        },
+        "src/page.js": {
+          "bytes": 1944,
+          "gzipBytes": 830,
+          "sha256": "a120f76466ec90ac818613bfffd15de3ab40e86d182a615b038a625cc2a32fb3"
+        },
+        "src/raw.mjs": {
+          "bytes": 1083,
+          "gzipBytes": 500,
+          "sha256": "97e509230432d6c58e16c3335f8d96d7b23bfa486ae90c78ade5662fea818bf1"
+        },
+        "src/reference.js": {
+          "bytes": 2642,
+          "gzipBytes": 926,
+          "sha256": "9552ffea159c28f10399ea457af452dbdac1f689c3cd1801edc134b6a733b01c"
+        },
+        "runtime/browser.js": {
+          "bytes": 9038,
+          "gzipBytes": 3333,
+          "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0"
+        },
+        "runtime/chan.js": {
+          "bytes": 15363,
+          "gzipBytes": 4845,
+          "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278"
+        },
+        "runtime/heap.js": {
+          "bytes": 584,
+          "gzipBytes": 365,
+          "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3"
+        },
+        "runtime/maps.js": {
+          "bytes": 25228,
+          "gzipBytes": 7227,
+          "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e"
+        },
+        "runtime/own.js": {
+          "bytes": 71772,
+          "gzipBytes": 21642,
+          "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c"
+        },
+        "runtime/runtime.js": {
+          "bytes": 86456,
+          "gzipBytes": 26433,
+          "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4"
+        },
+        "runtime/threads-worker.js": {
+          "bytes": 2565,
+          "gzipBytes": 1096,
+          "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205"
+        },
+        "runtime/threads.js": {
+          "bytes": 2442,
+          "gzipBytes": 958,
+          "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93"
+        },
+        "runtime/modules.js": {
+          "bytes": 81,
+          "gzipBytes": 86,
+          "sha256": "54ff79679bf07025858c0a9b1d9ddd1d793078babd2c7b87b309cd007f1be451"
+        }
+      },
+      "kernels": {
+        "readFields": {
+          "floats": true,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": true,
+          "body": "export function readFields(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += __F64[(((i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 24 : __outOfBounds[i]) >> 3) + 1];\n  }\n  return result;\n}"
+        },
+        "writeFields": {
+          "floats": true,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": true,
+          "body": "export function writeFields(rows                  , count        , passes        , seed        ) {\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) __F64[(((i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 24 : __outOfBounds[i]) >> 3) + 1] = ((i + pass + seed) & 1023) / 8;\n  }\n  return 0;\n}"
+        },
+        "walkRows": {
+          "floats": true,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": true,
+          "body": "export function walkRows(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) {\n      const row = (i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 24 : __outOfBounds[i];\n      __F64[(row >> 3) + 1] += __F64[(row >> 3) + 2];\n      result += __F64[(row >> 3) + 1];\n    }\n  }\n  return result;\n}"
+        },
+        "readNested": {
+          "floats": true,
+          "boxing": false,
+          "quiescent": true,
+          "bounds": true,
+          "body": "export function readNested(links                   , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++)\n{ result += __F64[(__I32[(((i >>> 0) === i && i < __I32[(links + 4) >> 2] ? links + 16 + i * 16 : __outOfBounds[i]) >> 2) + 2]  >> 3) + 1];\n__quiescent();\n}\n__quiescent();\n  }\n  return result;\n}"
+        },
+        "applyTyped": {
+          "floats": true,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "function applyTyped(row     ) {\n  __F64[(row >> 3) + 1] += __F64[(row >> 3) + 2];\n  return __F64[(row >> 3) + 1];\n}"
+        },
+        "callTyped": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": true,
+          "body": "export function callTyped(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += applyTyped((i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 24 : __outOfBounds[i]);\n  }\n  return result;\n}"
+        },
+        "callBoxed": {
+          "floats": false,
+          "boxing": true,
+          "quiescent": false,
+          "bounds": true,
+          "body": "export function callBoxed(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += applyOpaque(__box((i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 24 : __outOfBounds[i]));\n  }\n  return result;\n}"
+        },
+        "readNumbers": {
+          "floats": true,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": true,
+          "body": "export function readNumbers(numbers                     , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += (i >>> 0) === i && i < __I32[(numbers + 4) >> 2] ? __F64[((numbers + 16) >> 3) + i] : __outOfBounds[i];\n  }\n  return result;\n}"
+        }
+      }
+    },
+    "erased": {
+      "emitMs": 18.368399999999838,
+      "assets": {
+        "index.html": {
+          "bytes": 193,
+          "gzipBytes": 154,
+          "sha256": "0908604e30ecd04c065673b9331922899ff79ebd974b6b285381a8fb1c0f7f28"
+        },
+        "src/arv-kernel.js": {
+          "bytes": 3987,
+          "gzipBytes": 1044,
+          "sha256": "c9098bcb39c2fac82af4355e504cc40997ff77e13084a200459306c08f80ab6b"
+        },
+        "src/manual.js": {
+          "bytes": 1739,
+          "gzipBytes": 488,
+          "sha256": "cd74f27eb930ad7093c2d931e2c039217fbcf2962c8eb467bb7143c7131c4ef0"
+        },
+        "src/model.js": {
+          "bytes": 430,
+          "gzipBytes": 164,
+          "sha256": "8e5c2b4d144ce641bd84779ab63049a2b00704b52e219718ff5152697a8cde37"
+        },
+        "src/opaque.mjs": {
+          "bytes": 160,
+          "gzipBytes": 148,
+          "sha256": "0e1d379f7f8cbdd42e14ed07dd566be4994d63cf264d4d66907e178dffd07719"
+        },
+        "src/page.js": {
+          "bytes": 1944,
+          "gzipBytes": 830,
+          "sha256": "a120f76466ec90ac818613bfffd15de3ab40e86d182a615b038a625cc2a32fb3"
+        },
+        "src/raw.mjs": {
+          "bytes": 1083,
+          "gzipBytes": 500,
+          "sha256": "97e509230432d6c58e16c3335f8d96d7b23bfa486ae90c78ade5662fea818bf1"
+        },
+        "src/reference.js": {
+          "bytes": 2642,
+          "gzipBytes": 926,
+          "sha256": "9552ffea159c28f10399ea457af452dbdac1f689c3cd1801edc134b6a733b01c"
+        },
+        "runtime/browser.js": {
+          "bytes": 9038,
+          "gzipBytes": 3333,
+          "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0"
+        },
+        "runtime/chan.js": {
+          "bytes": 15363,
+          "gzipBytes": 4845,
+          "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278"
+        },
+        "runtime/heap.js": {
+          "bytes": 584,
+          "gzipBytes": 365,
+          "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3"
+        },
+        "runtime/maps.js": {
+          "bytes": 25228,
+          "gzipBytes": 7227,
+          "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e"
+        },
+        "runtime/own.js": {
+          "bytes": 71772,
+          "gzipBytes": 21642,
+          "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c"
+        },
+        "runtime/runtime.js": {
+          "bytes": 86456,
+          "gzipBytes": 26433,
+          "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4"
+        },
+        "runtime/threads-worker.js": {
+          "bytes": 2565,
+          "gzipBytes": 1096,
+          "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205"
+        },
+        "runtime/threads.js": {
+          "bytes": 2442,
+          "gzipBytes": 958,
+          "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93"
+        },
+        "runtime/modules.js": {
+          "bytes": 81,
+          "gzipBytes": 86,
+          "sha256": "54ff79679bf07025858c0a9b1d9ddd1d793078babd2c7b87b309cd007f1be451"
+        }
+      },
+      "kernels": {
+        "readFields": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "export function readFields(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += rows[i].value;\n  }\n  return result;\n}"
+        },
+        "writeFields": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "export function writeFields(rows                  , count        , passes        , seed        ) {\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) rows[i].value = ((i + pass + seed) & 1023) / 8;\n  }\n  return 0;\n}"
+        },
+        "walkRows": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "export function walkRows(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) {\n      const row = rows[i];\n      row.value += row.step;\n      result += row.value;\n    }\n  }\n  return result;\n}"
+        },
+        "readNested": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "export function readNested(links                   , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += links[i].child .value;\n  }\n  return result;\n}"
+        },
+        "applyTyped": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "function applyTyped(row     ) {\n  row.value += row.step;\n  return row.value;\n}"
+        },
+        "callTyped": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "export function callTyped(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += applyTyped(rows[i]);\n  }\n  return result;\n}"
+        },
+        "callBoxed": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "export function callBoxed(rows                  , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += applyOpaque(rows[i]);\n  }\n  return result;\n}"
+        },
+        "readNumbers": {
+          "floats": false,
+          "boxing": false,
+          "quiescent": false,
+          "bounds": false,
+          "body": "export function readNumbers(numbers                     , count        , passes        ) {\n  let result = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) result += numbers[i];\n  }\n  return result;\n}"
+        }
+      }
+    }
+  }
+}
