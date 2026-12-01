@@ -1,0 +1,203 @@
+{
+  "compileMs": 251.7908,
+  "inspections": {
+    "compiled": {
+      "directAccess": true,
+      "propertyAccess": false,
+      "boxing": false,
+      "emittedKernel": "export function arvKernel(\n  data                       , gateOffset        , lo        , hi        ,\n  steps        , kernel        , workers        ,\n) {\n  if (workers > 1) waitForWorkers(heapView(gateOffset), workers);\n  const started = performance.now();\n  if (kernel === 'field') {\n    for (let step = 0; step < steps; step++) {\n      for (let i = lo; i < hi; i++) {\n        const particle = (i >>> 0) === i && i < __I32[(data + 4) >> 2] ? data + 16 + i * 40 : __outOfBounds[i];\n        __F64[(particle >> 3) + 1] += __F64[(particle >> 3) + 3] * DT;\n      }\n    }\n  } else {\n    for (let step = 0; step < steps; step++) {\n      for (let i = lo; i < hi; i++) {\n        const particle = (i >>> 0) === i && i < __I32[(data + 4) >> 2] ? data + 16 + i * 40 : __outOfBounds[i];\n        __F64[(particle >> 3) + 1] += __F64[(particle >> 3) + 3] * DT;\n        __F64[(particle >> 3) + 2] += __F64[(particle >> 3) + 4] * DT;\n      }\n    }\n  }\n  return rangeResult(id, lo, hi, started);\n}",
+      "emitMs": 62.157599999999945,
+      "assets": {
+        "index.html": {
+          "bytes": 193,
+          "gzipBytes": 154,
+          "sha256": "506624562108f6cb0566f0d0b4ed31f4531583519cca3f0a9e588ee4a7a77c6a"
+        },
+        "src/arv-kernel.js": {
+          "bytes": 1546,
+          "gzipBytes": 580,
+          "sha256": "d2802d78aa70ac31e12c55524ea1ce6165a6b565813554cf7c3aa971bd19c3a0"
+        },
+        "src/arv-layout.mjs": {
+          "bytes": 1444,
+          "gzipBytes": 700,
+          "sha256": "0bbdebe61577bfbf61216cc0e68a335d8cd6e753f3a4bd396bbc78e575d0e865"
+        },
+        "src/arv.js": {
+          "bytes": 3200,
+          "gzipBytes": 1106,
+          "sha256": "2db6a154e8ee88ce00bd6849c5b7c6e527f5f82ca953e06be1cd37b5adc0f039"
+        },
+        "src/model.js": {
+          "bytes": 2467,
+          "gzipBytes": 876,
+          "sha256": "55e8ae4ce305a5f1c6da935b037c41845ec02a3549703acd9b43c513240ee4ca"
+        },
+        "src/page.js": {
+          "bytes": 4348,
+          "gzipBytes": 1589,
+          "sha256": "1b88b311802f5b6319fada0f3a1ccff7c35fb8002b701815cb5d994870acc9fe"
+        },
+        "src/sab-kernel.js": {
+          "bytes": 822,
+          "gzipBytes": 348,
+          "sha256": "6014123eb2ba042a519eddcad2a3663fb9dea1cd2283e755f09b1aca81a80dfe"
+        },
+        "src/sab-worker.js": {
+          "bytes": 537,
+          "gzipBytes": 237,
+          "sha256": "d339b572034ee5bf6addd2a4fc3b1d22a99a59ccb4be96342b3b8904c941a8a1"
+        },
+        "src/sab.js": {
+          "bytes": 2111,
+          "gzipBytes": 858,
+          "sha256": "012dca69a115b9df724890d971e509780ef5abc441099e8e59d956f9e8032cba"
+        },
+        "runtime/browser.js": {
+          "bytes": 9038,
+          "gzipBytes": 3333,
+          "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0"
+        },
+        "runtime/chan.js": {
+          "bytes": 15363,
+          "gzipBytes": 4845,
+          "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278"
+        },
+        "runtime/heap.js": {
+          "bytes": 584,
+          "gzipBytes": 365,
+          "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3"
+        },
+        "runtime/maps.js": {
+          "bytes": 25228,
+          "gzipBytes": 7227,
+          "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e"
+        },
+        "runtime/own.js": {
+          "bytes": 71772,
+          "gzipBytes": 21642,
+          "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c"
+        },
+        "runtime/runtime.js": {
+          "bytes": 86456,
+          "gzipBytes": 26433,
+          "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4"
+        },
+        "runtime/threads-worker.js": {
+          "bytes": 2565,
+          "gzipBytes": 1096,
+          "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205"
+        },
+        "runtime/threads.js": {
+          "bytes": 2442,
+          "gzipBytes": 958,
+          "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93"
+        },
+        "runtime/modules.js": {
+          "bytes": 128,
+          "gzipBytes": 91,
+          "sha256": "e49dd3c80d472303f9b9fc609dede5c6a91059ff116fc8d81ce0f7a465f3937f"
+        }
+      }
+    },
+    "erased": {
+      "directAccess": false,
+      "propertyAccess": true,
+      "boxing": false,
+      "emittedKernel": "export function arvKernel(\n  data                       , gateOffset        , lo        , hi        ,\n  steps        , kernel        , workers        ,\n) {\n  if (workers > 1) waitForWorkers(heapView(gateOffset), workers);\n  const started = performance.now();\n  if (kernel === 'field') {\n    for (let step = 0; step < steps; step++) {\n      for (let i = lo; i < hi; i++) {\n        const particle = data[i];\n        particle.x += particle.vx * DT;\n      }\n    }\n  } else {\n    for (let step = 0; step < steps; step++) {\n      for (let i = lo; i < hi; i++) {\n        const particle = data[i];\n        particle.x += particle.vx * DT;\n        particle.y += particle.vy * DT;\n      }\n    }\n  }\n  return rangeResult(id, lo, hi, started);\n}",
+      "emitMs": 26.07770000000005,
+      "assets": {
+        "index.html": {
+          "bytes": 193,
+          "gzipBytes": 154,
+          "sha256": "506624562108f6cb0566f0d0b4ed31f4531583519cca3f0a9e588ee4a7a77c6a"
+        },
+        "src/arv-kernel.js": {
+          "bytes": 1249,
+          "gzipBytes": 506,
+          "sha256": "d429ef6ccee21275b9892a7877d0ff2fd520dd4aec58445369a4a25a501669eb"
+        },
+        "src/arv-layout.mjs": {
+          "bytes": 1444,
+          "gzipBytes": 700,
+          "sha256": "0bbdebe61577bfbf61216cc0e68a335d8cd6e753f3a4bd396bbc78e575d0e865"
+        },
+        "src/arv.js": {
+          "bytes": 2153,
+          "gzipBytes": 884,
+          "sha256": "aafab3083a2fb18731b1037d14cb4380cac9f3af2b3f7107b91908c27bca2d6b"
+        },
+        "src/model.js": {
+          "bytes": 2467,
+          "gzipBytes": 876,
+          "sha256": "55e8ae4ce305a5f1c6da935b037c41845ec02a3549703acd9b43c513240ee4ca"
+        },
+        "src/page.js": {
+          "bytes": 4348,
+          "gzipBytes": 1589,
+          "sha256": "1b88b311802f5b6319fada0f3a1ccff7c35fb8002b701815cb5d994870acc9fe"
+        },
+        "src/sab-kernel.js": {
+          "bytes": 822,
+          "gzipBytes": 348,
+          "sha256": "6014123eb2ba042a519eddcad2a3663fb9dea1cd2283e755f09b1aca81a80dfe"
+        },
+        "src/sab-worker.js": {
+          "bytes": 537,
+          "gzipBytes": 237,
+          "sha256": "d339b572034ee5bf6addd2a4fc3b1d22a99a59ccb4be96342b3b8904c941a8a1"
+        },
+        "src/sab.js": {
+          "bytes": 2111,
+          "gzipBytes": 858,
+          "sha256": "012dca69a115b9df724890d971e509780ef5abc441099e8e59d956f9e8032cba"
+        },
+        "runtime/browser.js": {
+          "bytes": 9038,
+          "gzipBytes": 3333,
+          "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0"
+        },
+        "runtime/chan.js": {
+          "bytes": 15363,
+          "gzipBytes": 4845,
+          "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278"
+        },
+        "runtime/heap.js": {
+          "bytes": 584,
+          "gzipBytes": 365,
+          "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3"
+        },
+        "runtime/maps.js": {
+          "bytes": 25228,
+          "gzipBytes": 7227,
+          "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e"
+        },
+        "runtime/own.js": {
+          "bytes": 71772,
+          "gzipBytes": 21642,
+          "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c"
+        },
+        "runtime/runtime.js": {
+          "bytes": 86456,
+          "gzipBytes": 26433,
+          "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4"
+        },
+        "runtime/threads-worker.js": {
+          "bytes": 2565,
+          "gzipBytes": 1096,
+          "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205"
+        },
+        "runtime/threads.js": {
+          "bytes": 2442,
+          "gzipBytes": 958,
+          "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93"
+        },
+        "runtime/modules.js": {
+          "bytes": 128,
+          "gzipBytes": 91,
+          "sha256": "e49dd3c80d472303f9b9fc609dede5c6a91059ff116fc8d81ce0f7a465f3937f"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "experiment": "H02",
+  "git": "0ffb62e5ecd9889cfc1bc134ccf5d020e8d74b04",
+  "sourceSha256": {
+    "build.mjs": "9d5a0365ca2f87f41dcc3ce82be98962c9b0440bf2dcda011f03e3e6d57ad67a",
+    "index.html": "506624562108f6cb0566f0d0b4ed31f4531583519cca3f0a9e588ee4a7a77c6a",
+    "measure.mjs": "deb866bcfb7bf4f6bc0e2c897a3a9347e30549102d9044fc25cb0057472e8ff1",
+    "package-lock.json": "8c9cce8a9fd47c4306aac56b67e30af8aa66c1afaad4c79ef8fdf8b4a80a299f",
+    "package.json": "a20193fd1a9831f423bc8b80333c68f750020a570193459c44e34bf2ead33bff",
+    "src/arv-kernel.ts": "f4411b2fa57a879e2ce4ef96a8386c31f8ede052ad6872138362260834e894a9",
+    "src/arv-layout.d.mts": "b8f512f4c34ea3f73f4f752a4931e84e10e18a6aaab8457c57952eba0e40dded",
+    "src/arv-layout.mjs": "0bbdebe61577bfbf61216cc0e68a335d8cd6e753f3a4bd396bbc78e575d0e865",
+    "src/arv.ts": "27a7d87a14a0ef7d11341da05f53c5fdd5dbb683af18fc38f6ddb6e809fb0266",
+    "src/model.ts": "1a2b5fc38f10abe94ea7b5374305759b12cd33764ddd2fcbc1c665597a64785d",
+    "src/page.ts": "969a77d76fc1c630cb4880cb28e0c514b5a039cbeb1a2dd248106a8075e613f8",
+    "src/sab-kernel.ts": "c912116fb7224800fb6e241429d3eb82765a9ce766ba691af8ad15b4afc1523a",
+    "src/sab-worker.ts": "aeed177cb063ccb0ac271d057c7d5694d290deed725a0a6901adceaeeb8949a5",
+    "src/sab.ts": "850b3e53382e06e0b991cce67e0424c4579d49d2c89cd3284774c3a4929ddbe9",
+    "tsconfig.json": "df9bfaf51e7e098136c887f6819f1a6737f21dd98562510a50c25411c92fd207"
+  },
+  "buildSha256": "57ab64b3538b3cc8b7b0b9264e74e277c6b2ddd46cc63e593ce58d461ed469ca",
+  "upstream": {
+    "repository": "https://github.com/arv/threads",
+    "referenceCommit": "ae84d84ac729d1cd6eaf7ec3f0e61d8408403f4b",
+    "packageGitHead": null
+  },
+  "packages": {
+    "@arv/threads": {
+      "version": "0.2.0",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "@arv/threads-check": {
+      "version": "0.2.0",
+      "integrity": "sha512-PKXfbRkVHIKONZg6M/pAmjDVD1VyzZuCz4A9xfVzBeN8xtWyltkdwQ2+nyzC+gbeBVrcDwO3i7yUyOR3iNY0xQ=="
+    },
+    "typescript": {
+      "version": "7.1.0-dev.20261011.1",
+      "integrity": "sha512-Oestzc61TT5cqxAyVxRsbL+pmMF8pzPlsnLcbCqAWqvC0eYQcp8EJrLWatIgjdUh4RiL79avUCHfM8hdkv07xg=="
+    },
+    "oxc-transform": {
+      "version": "0.153.0",
+      "integrity": "sha512-QNLqPkK0IeFF8QWB5KwieTLOZAo6v2hEHrXtmgPEINznmNy/nRi/fce/rm51RPKHPBkrEsxhePwYjGKp6wvfHQ=="
+    },
+    "@oxc-transform/binding-wasm32-wasi": {
+      "version": "0.153.0",
+      "integrity": "sha512-8rH/MWrNZgIGytjI+RNXgRdsCNm4iU8VLBfy0rVyoI0d+hEeEgTMv5dNCYZkAPTsL36sO4yKI6z82PRi+2Qy9A=="
+    },
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    }
+  },
+  "timestamp": "2026-12-01T09:00:45.459Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "gpu": [
+      {
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070 Ti Laptop GPU"
+      },
+      {
+        "vendorString": "",
+        "deviceString": "Intel(R) Graphics"
+      },
+      {
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver"
+      }
+    ]
+  },
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "processor": {
+    "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 24
+  },
+  "logicalCpus": 24,
+  "availableParallelism": 24,
+  "memoryBytes": 33687650304,
+  "powerPlanGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+  "smoke": false,
+  "repeats": 7,
+  "backends": [
+    "sab",
+    "compiled",
+    "erased"
+  ],
+  "workers": [
+    0,
+    1,
+    2,
+    4,
+    8
+  ],
+  "sizes": [
+    [
+      1000,
+      512
+    ],
+    [
+      10000,
+      96
+    ],
+    [
+      100000,
+      12
+    ],
+    [
+      1000000,
+      2
+    ]
+  ],
+  "workloads": [
+    "field",
+    "particles"
+  ],
+  "cold": {
+    "size": 1000,
+    "steps": 4,
+    "kernel": "particles"
+  },
+  "warmSteps": 8,
+  "maxAttempts": 3,
+  "shuffleSeed": 20261201,
+  "seed": 42,
+  "tolerance": 1.2,
+  "watchMs": 60000
+}
