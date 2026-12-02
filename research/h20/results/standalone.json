@@ -1,0 +1,392 @@
+{
+  "browser": "158.0.4370.45",
+  "node": "v26.13.0",
+  "rows": [
+    {
+      "repeat": false,
+      "status": {
+        "stringsWritten": 10240,
+        "sharedHeap": {
+          "heapBytes": 163872,
+          "allocated": 10306,
+          "freed": 10305,
+          "pending": 0
+        }
+      },
+      "snapshot": {
+        "bytes": 5327452,
+        "sha256": "408023eb2d9d8fb2c87e4d66fbbdcc954f5c891720b5df274bfee62cd2fb2de8",
+        "targetType": "worker"
+      },
+      "file": "research/h20/artifacts/standalone-verified/unique-gc.heapsnapshot",
+      "strAddr": {
+        "id": 52807,
+        "type": "object",
+        "name": "Map",
+        "shallowBytes": 16,
+        "retainedBytes": 1449156,
+        "table": {
+          "id": 52809,
+          "type": "array",
+          "name": "",
+          "shallowBytes": 229396,
+          "retainedBytes": 1449140
+        },
+        "tableValueEdges": 20482,
+        "directMarkerEdges": 10240,
+        "tupleMarkerEdges": 0,
+        "distinctMarkerNodes": 10240,
+        "markerShallowBytes": 942080,
+        "retainingPath": [
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 3,
+              "type": "synthetic",
+              "name": "(GC roots)",
+              "shallowBytes": 0,
+              "retainedBytes": 271121529
+            }
+          },
+          {
+            "type": "element",
+            "name": "30",
+            "target": {
+              "id": 117911,
+              "type": "synthetic",
+              "name": "C++ CrossThreadPersistent roots",
+              "shallowBytes": 0,
+              "retainedBytes": 64
+            }
+          },
+          {
+            "type": "internal",
+            "name": "blink::WorkerThread::WorkerThread(WorkerReportingProxy &, scoped_refptr<base::SingleThreadTaskRunner>)@..\\..\\third_party\\blink\\renderer\\core\\workers\\worker_thread.cc:484",
+            "target": {
+              "id": 57869,
+              "type": "native",
+              "name": "DedicatedWorkerGlobalScope / http://127.0.0.1:60672/runtime/threads-worker.js",
+              "shallowBytes": 3232,
+              "retainedBytes": 28252
+            }
+          },
+          {
+            "type": "element",
+            "name": "9",
+            "target": {
+              "id": 272,
+              "type": "native",
+              "name": "JSModuleScript",
+              "shallowBytes": 432,
+              "retainedBytes": 432
+            }
+          },
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 92,
+              "type": "native",
+              "name": "Modulator",
+              "shallowBytes": 64,
+              "retainedBytes": 9792
+            }
+          },
+          {
+            "type": "element",
+            "name": "4",
+            "target": {
+              "id": 250,
+              "type": "native",
+              "name": "blink::ModuleRecordResolverImpl",
+              "shallowBytes": 72,
+              "retainedBytes": 528
+            }
+          },
+          {
+            "type": "element",
+            "name": "2",
+            "target": {
+              "id": 252,
+              "type": "native",
+              "name": "blink::HeapHashTableBacking<blink::HashTable<cppgc::internal::BasicMember<blink::BoxedV8Module, cppgc::internal::StrongMemberTag, ",
+              "shallowBytes": 264,
+              "retainedBytes": 456
+            }
+          },
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 112,
+              "type": "native",
+              "name": "blink::BoxedV8Module",
+              "shallowBytes": 24,
+              "retainedBytes": 24
+            }
+          },
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 54039,
+              "type": "native",
+              "name": "system / SourceTextModule",
+              "shallowBytes": 76,
+              "retainedBytes": 16828
+            }
+          },
+          {
+            "type": "hidden",
+            "name": "5",
+            "target": {
+              "id": 53237,
+              "type": "object",
+              "name": "Generator",
+              "shallowBytes": 84,
+              "retainedBytes": 4636
+            }
+          },
+          {
+            "type": "internal",
+            "name": "context",
+            "target": {
+              "id": 52735,
+              "type": "object",
+              "name": "system / Context / scope @52733",
+              "shallowBytes": 712,
+              "retainedBytes": 1640600
+            }
+          },
+          {
+            "type": "context",
+            "name": "strAddr",
+            "target": {
+              "id": 52807,
+              "type": "object",
+              "name": "Map",
+              "shallowBytes": 16,
+              "retainedBytes": 1449156
+            }
+          },
+          {
+            "type": "internal",
+            "name": "table",
+            "target": {
+              "id": 52809,
+              "type": "array",
+              "name": "",
+              "shallowBytes": 229396,
+              "retainedBytes": 1449140
+            }
+          },
+          {
+            "type": "internal",
+            "name": "8198",
+            "target": {
+              "id": 16729,
+              "type": "string",
+              "name": "h20:0000000000uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+              "shallowBytes": 92,
+              "retainedBytes": 92
+            }
+          }
+        ]
+      }
+    },
+    {
+      "repeat": true,
+      "status": {
+        "stringsWritten": 10240,
+        "sharedHeap": {
+          "heapBytes": 163872,
+          "allocated": 10306,
+          "freed": 10305,
+          "pending": 0
+        }
+      },
+      "snapshot": {
+        "bytes": 2524721,
+        "sha256": "8eee8c0c882555979ea5aece0076bb82f396511baad7d688b1b20c8c35604cd9",
+        "targetType": "worker"
+      },
+      "file": "research/h20/artifacts/standalone-verified/repeat-gc.heapsnapshot",
+      "strAddr": {
+        "id": 45855,
+        "type": "object",
+        "name": "Map",
+        "shallowBytes": 16,
+        "retainedBytes": 156,
+        "table": {
+          "id": 45857,
+          "type": "array",
+          "name": "",
+          "shallowBytes": 76,
+          "retainedBytes": 140
+        },
+        "tableValueEdges": 4,
+        "directMarkerEdges": 1,
+        "tupleMarkerEdges": 0,
+        "distinctMarkerNodes": 1,
+        "markerShallowBytes": 92,
+        "retainingPath": [
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 3,
+              "type": "synthetic",
+              "name": "(GC roots)",
+              "shallowBytes": 0,
+              "retainedBytes": 269510277
+            }
+          },
+          {
+            "type": "element",
+            "name": "30",
+            "target": {
+              "id": 56453,
+              "type": "synthetic",
+              "name": "C++ CrossThreadPersistent roots",
+              "shallowBytes": 0,
+              "retainedBytes": 64
+            }
+          },
+          {
+            "type": "internal",
+            "name": "blink::WorkerThread::WorkerThread(WorkerReportingProxy &, scoped_refptr<base::SingleThreadTaskRunner>)@..\\..\\third_party\\blink\\renderer\\core\\workers\\worker_thread.cc:484",
+            "target": {
+              "id": 34243,
+              "type": "native",
+              "name": "DedicatedWorkerGlobalScope / http://127.0.0.1:60672/runtime/threads-worker.js",
+              "shallowBytes": 3232,
+              "retainedBytes": 28252
+            }
+          },
+          {
+            "type": "element",
+            "name": "9",
+            "target": {
+              "id": 272,
+              "type": "native",
+              "name": "JSModuleScript",
+              "shallowBytes": 432,
+              "retainedBytes": 432
+            }
+          },
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 92,
+              "type": "native",
+              "name": "Modulator",
+              "shallowBytes": 64,
+              "retainedBytes": 9792
+            }
+          },
+          {
+            "type": "element",
+            "name": "4",
+            "target": {
+              "id": 250,
+              "type": "native",
+              "name": "blink::ModuleRecordResolverImpl",
+              "shallowBytes": 72,
+              "retainedBytes": 528
+            }
+          },
+          {
+            "type": "element",
+            "name": "2",
+            "target": {
+              "id": 252,
+              "type": "native",
+              "name": "blink::HeapHashTableBacking<blink::HashTable<cppgc::internal::BasicMember<blink::BoxedV8Module, cppgc::internal::StrongMemberTag, ",
+              "shallowBytes": 264,
+              "retainedBytes": 456
+            }
+          },
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 112,
+              "type": "native",
+              "name": "blink::BoxedV8Module",
+              "shallowBytes": 24,
+              "retainedBytes": 24
+            }
+          },
+          {
+            "type": "element",
+            "name": "1",
+            "target": {
+              "id": 46881,
+              "type": "native",
+              "name": "system / SourceTextModule",
+              "shallowBytes": 76,
+              "retainedBytes": 16828
+            }
+          },
+          {
+            "type": "hidden",
+            "name": "5",
+            "target": {
+              "id": 46227,
+              "type": "object",
+              "name": "Generator",
+              "shallowBytes": 84,
+              "retainedBytes": 4636
+            }
+          },
+          {
+            "type": "internal",
+            "name": "context",
+            "target": {
+              "id": 45581,
+              "type": "object",
+              "name": "system / Context / scope @45579",
+              "shallowBytes": 712,
+              "retainedBytes": 140400
+            }
+          },
+          {
+            "type": "context",
+            "name": "strAddr",
+            "target": {
+              "id": 45855,
+              "type": "object",
+              "name": "Map",
+              "shallowBytes": 16,
+              "retainedBytes": 156
+            }
+          },
+          {
+            "type": "internal",
+            "name": "table",
+            "target": {
+              "id": 45857,
+              "type": "array",
+              "name": "",
+              "shallowBytes": 76,
+              "retainedBytes": 140
+            }
+          },
+          {
+            "type": "internal",
+            "name": "8",
+            "target": {
+              "id": 16443,
+              "type": "string",
+              "name": "h20:0000000000uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu",
+              "shallowBytes": 92,
+              "retainedBytes": 92
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
