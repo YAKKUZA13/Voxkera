@@ -1,0 +1,1271 @@
+{
+  "experiment": "H15",
+  "seconds": 45,
+  "modes": [
+    "stock",
+    "telemetry",
+    "native",
+    "idle",
+    "dispatch-only",
+    "bounded-notes"
+  ],
+  "minimumFreeSystemBytes": 6665404416,
+  "profiles": {
+    "stock": {
+      "steadySharedHeap": {
+        "liveBlocks": {
+          "minimum": 673,
+          "maximum": 673,
+          "median": 673.0
+        },
+        "frontierBytes": {
+          "minimum": 3359456,
+          "maximum": 3425008,
+          "median": 3425008.0
+        },
+        "pending": {
+          "minimum": 0,
+          "maximum": 0,
+          "median": 0.0
+        }
+      },
+      "browserCpuSeconds": 0.94877,
+      "p95DispatchLatenessMs": 15.056060000000434,
+      "batchesDispatchedAfterNextSlot": 0,
+      "baseline": {
+        "elapsedMs": 0.0852999999997337,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 539615232,
+        "rendererPrivateBytes": 327479296,
+        "rendererWorkingSetBytes": 103141376,
+        "renderers": {
+          "40752": {
+            "privateBytes": 19767296,
+            "workingSetBytes": 36069376
+          },
+          "38508": {
+            "privateBytes": 307712000,
+            "workingSetBytes": 67072000
+          }
+        },
+        "pageV8UsedBytes": 2239196,
+        "workerV8UsedBytes": 981832,
+        "pageV8TotalBytes": 3444736,
+        "workerV8TotalBytes": 2097152,
+        "pageV8BackingBytes": 303821,
+        "workerV8BackingBytes": 556140,
+        "workers": 2,
+        "stats": {
+          "frontierBytes": 81936,
+          "allocated": 1,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "final": {
+        "elapsedMs": 45006.5547,
+        "round": 225,
+        "entries": 71850,
+        "payloadBytes": 1563225600,
+        "browserPrivateBytes": 553246720,
+        "rendererPrivateBytes": 362012672,
+        "rendererWorkingSetBytes": 147038208,
+        "renderers": {
+          "40752": {
+            "privateBytes": 19701760,
+            "workingSetBytes": 36069376
+          },
+          "38508": {
+            "privateBytes": 342310912,
+            "workingSetBytes": 110968832
+          }
+        },
+        "pageV8UsedBytes": 2735304,
+        "workerV8UsedBytes": 18377212,
+        "pageV8TotalBytes": 5017600,
+        "workerV8TotalBytes": 23060480,
+        "pageV8BackingBytes": 303832,
+        "workerV8BackingBytes": 871440,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 3425008,
+          "allocated": 217964,
+          "freed": 217291,
+          "pending": 0,
+          "liveBlocks": 673,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "samples": 9,
+      "checkpointSamples": {
+        "45": {
+          "elapsedMs": 45006.5547,
+          "round": 225,
+          "entries": 71850,
+          "payloadBytes": 1563225600,
+          "browserPrivateBytes": 553246720,
+          "rendererPrivateBytes": 362012672,
+          "rendererWorkingSetBytes": 147038208,
+          "renderers": {
+            "40752": {
+              "privateBytes": 19701760,
+              "workingSetBytes": 36069376
+            },
+            "38508": {
+              "privateBytes": 342310912,
+              "workingSetBytes": 110968832
+            }
+          },
+          "pageV8UsedBytes": 2735304,
+          "workerV8UsedBytes": 18377212,
+          "pageV8TotalBytes": 5017600,
+          "workerV8TotalBytes": 23060480,
+          "pageV8BackingBytes": 303832,
+          "workerV8BackingBytes": 871440,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3425008,
+            "allocated": 217964,
+            "freed": 217291,
+            "pending": 0,
+            "liveBlocks": 673,
+            "successfulAllocations": null,
+            "liveBlockBytes": null,
+            "reservedBytes": 268435456
+          }
+        }
+      },
+      "steadySinceMs": 10000,
+      "steadyStart": {
+        "elapsedMs": 10014.330399999999,
+        "round": 50,
+        "entries": 15740,
+        "payloadBytes": 342440960,
+        "browserPrivateBytes": 548716544,
+        "rendererPrivateBytes": 349192192,
+        "rendererWorkingSetBytes": 131661824,
+        "renderers": {
+          "40752": {
+            "privateBytes": 19767296,
+            "workingSetBytes": 36102144
+          },
+          "38508": {
+            "privateBytes": 329424896,
+            "workingSetBytes": 95559680
+          }
+        },
+        "pageV8UsedBytes": 3192124,
+        "workerV8UsedBytes": 7730916,
+        "pageV8TotalBytes": 4493312,
+        "workerV8TotalBytes": 12845056,
+        "pageV8BackingBytes": 303832,
+        "workerV8BackingBytes": 871440,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 3359456,
+          "allocated": 47773,
+          "freed": 47100,
+          "pending": 0,
+          "liveBlocks": 673,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "slopes": {
+        "browserPrivateBytes": {
+          "bytesPerMinute": 6539407.9768192135,
+          "bytesPerMillionEntries": 68381665.67132704
+        },
+        "rendererPrivateBytes": {
+          "bytesPerMinute": 25333009.68350336,
+          "bytesPerMillionEntries": 266144383.60306972
+        },
+        "rendererWorkingSetBytes": {
+          "bytesPerMinute": 27964227.152385022,
+          "bytesPerMillionEntries": 291850688.9352819
+        },
+        "pageV8UsedBytes": {
+          "bytesPerMinute": -261377.7825656128,
+          "bytesPerMillionEntries": -2727766.1795407096
+        },
+        "workerV8UsedBytes": {
+          "bytesPerMinute": 17886587.109650247,
+          "bytesPerMillionEntries": 186674906.05427974
+        },
+        "workerV8TotalBytes": {
+          "bytesPerMinute": 18206370.096030533,
+          "bytesPerMillionEntries": 188943519.21138653
+        },
+        "workerV8BackingBytes": {
+          "bytesPerMinute": 0.0,
+          "bytesPerMillionEntries": 0.0
+        }
+      },
+      "pilotDelta": {
+        "rendererPrivateBytes": 11843584.0,
+        "pageV8UsedBytes": -243756.0,
+        "workerV8UsedBytes": 8926350.0
+      },
+      "lifecycle": {},
+      "maxDispatchLatenessMs": 29.719499999999243,
+      "medianRoundTripMs": 1.0600000000558794,
+      "privateRendererSamples": 9,
+      "workingSetRendererSamples": 9,
+      "activeWorkerCountSamples": {
+        "3": 9
+      },
+      "workerV8Available": 29,
+      "workerV8Expected": 29,
+      "pageV8Available": 10,
+      "pageV8Expected": 10
+    },
+    "telemetry": {
+      "steadySharedHeap": {
+        "liveBlocks": {
+          "minimum": 673,
+          "maximum": 673,
+          "median": 673.0
+        },
+        "liveBlockBytes": {
+          "minimum": 2580256,
+          "maximum": 2710816,
+          "median": 2703136.0,
+          "perMinute": 0.0
+        },
+        "frontierBytes": {
+          "minimum": 3359456,
+          "maximum": 3425008,
+          "median": 3425008.0
+        },
+        "pending": {
+          "minimum": 0,
+          "maximum": 0,
+          "median": 0.0
+        }
+      },
+      "browserCpuSeconds": 0.957634,
+      "p95DispatchLatenessMs": 15.240920000000916,
+      "batchesDispatchedAfterNextSlot": 0,
+      "baseline": {
+        "elapsedMs": 0.0852999999997337,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 536072192,
+        "rendererPrivateBytes": 324689920,
+        "rendererWorkingSetBytes": 100388864,
+        "renderers": {
+          "11380": {
+            "privateBytes": 16965632,
+            "workingSetBytes": 33280000
+          },
+          "25240": {
+            "privateBytes": 307724288,
+            "workingSetBytes": 67108864
+          }
+        },
+        "pageV8UsedBytes": 2239284,
+        "workerV8UsedBytes": 982144,
+        "pageV8TotalBytes": 3444736,
+        "workerV8TotalBytes": 2097152,
+        "pageV8BackingBytes": 304203,
+        "workerV8BackingBytes": 556840,
+        "workers": 2,
+        "stats": {
+          "frontierBytes": 81936,
+          "allocated": 1,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": 1,
+          "liveBlockBytes": 1824,
+          "reservedBytes": 268435456
+        }
+      },
+      "final": {
+        "elapsedMs": 45006.5547,
+        "round": 225,
+        "entries": 71850,
+        "payloadBytes": 1563225600,
+        "browserPrivateBytes": 549646336,
+        "rendererPrivateBytes": 359649280,
+        "rendererWorkingSetBytes": 144314368,
+        "renderers": {
+          "11380": {
+            "privateBytes": 16900096,
+            "workingSetBytes": 33280000
+          },
+          "25240": {
+            "privateBytes": 342749184,
+            "workingSetBytes": 111034368
+          }
+        },
+        "pageV8UsedBytes": 2795016,
+        "workerV8UsedBytes": 18953744,
+        "pageV8TotalBytes": 5017600,
+        "workerV8TotalBytes": 23584768,
+        "pageV8BackingBytes": 304214,
+        "workerV8BackingBytes": 872514,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 3425008,
+          "allocated": 217953,
+          "freed": 217280,
+          "pending": 0,
+          "liveBlocks": 673,
+          "successfulAllocations": 217953,
+          "liveBlockBytes": 2703136,
+          "reservedBytes": 268435456
+        }
+      },
+      "samples": 9,
+      "checkpointSamples": {
+        "45": {
+          "elapsedMs": 45006.5547,
+          "round": 225,
+          "entries": 71850,
+          "payloadBytes": 1563225600,
+          "browserPrivateBytes": 549646336,
+          "rendererPrivateBytes": 359649280,
+          "rendererWorkingSetBytes": 144314368,
+          "renderers": {
+            "11380": {
+              "privateBytes": 16900096,
+              "workingSetBytes": 33280000
+            },
+            "25240": {
+              "privateBytes": 342749184,
+              "workingSetBytes": 111034368
+            }
+          },
+          "pageV8UsedBytes": 2795016,
+          "workerV8UsedBytes": 18953744,
+          "pageV8TotalBytes": 5017600,
+          "workerV8TotalBytes": 23584768,
+          "pageV8BackingBytes": 304214,
+          "workerV8BackingBytes": 872514,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3425008,
+            "allocated": 217953,
+            "freed": 217280,
+            "pending": 0,
+            "liveBlocks": 673,
+            "successfulAllocations": 217953,
+            "liveBlockBytes": 2703136,
+            "reservedBytes": 268435456
+          }
+        }
+      },
+      "steadySinceMs": 10000,
+      "steadyStart": {
+        "elapsedMs": 10014.330399999999,
+        "round": 50,
+        "entries": 15740,
+        "payloadBytes": 342440960,
+        "browserPrivateBytes": 544067584,
+        "rendererPrivateBytes": 345763840,
+        "rendererWorkingSetBytes": 128331776,
+        "renderers": {
+          "11380": {
+            "privateBytes": 16965632,
+            "workingSetBytes": 33312768
+          },
+          "25240": {
+            "privateBytes": 328798208,
+            "workingSetBytes": 95019008
+          }
+        },
+        "pageV8UsedBytes": 3005412,
+        "workerV8UsedBytes": 7869644,
+        "pageV8TotalBytes": 4231168,
+        "workerV8TotalBytes": 12320768,
+        "pageV8BackingBytes": 304214,
+        "workerV8BackingBytes": 872514,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 3359456,
+          "allocated": 47772,
+          "freed": 47099,
+          "pending": 0,
+          "liveBlocks": 673,
+          "successfulAllocations": 47772,
+          "liveBlockBytes": 2710816,
+          "reservedBytes": 268435456
+        }
+      },
+      "slopes": {
+        "browserPrivateBytes": {
+          "bytesPerMinute": 228784.41962818903,
+          "bytesPerMillionEntries": 2464787.395404766
+        },
+        "rendererPrivateBytes": {
+          "bytesPerMinute": 21298349.18825896,
+          "bytesPerMillionEntries": 221577431.45786372
+        },
+        "rendererWorkingSetBytes": {
+          "bytesPerMinute": 24165103.08889246,
+          "bytesPerMillionEntries": 251448188.06119928
+        },
+        "pageV8UsedBytes": {
+          "bytesPerMinute": -62642.51562044742,
+          "bytesPerMillionEntries": -651448.5400393916
+        },
+        "workerV8UsedBytes": {
+          "bytesPerMinute": 18753439.723354932,
+          "bytesPerMillionEntries": 195827585.07336253
+        },
+        "workerV8TotalBytes": {
+          "bytesPerMinute": 18669508.95053679,
+          "bytesPerMillionEntries": 195049272.06407607
+        },
+        "workerV8BackingBytes": {
+          "bytesPerMinute": 0.0,
+          "bytesPerMillionEntries": 0.0
+        }
+      },
+      "pilotDelta": {
+        "rendererPrivateBytes": 10311680.0,
+        "pageV8UsedBytes": -77476.0,
+        "workerV8UsedBytes": 8967222.0
+      },
+      "lifecycle": {},
+      "maxDispatchLatenessMs": 29.91280000000006,
+      "medianRoundTripMs": 1.0749999997206032,
+      "privateRendererSamples": 9,
+      "workingSetRendererSamples": 9,
+      "activeWorkerCountSamples": {
+        "3": 9
+      },
+      "workerV8Available": 29,
+      "workerV8Expected": 29,
+      "pageV8Available": 10,
+      "pageV8Expected": 10
+    },
+    "native": {
+      "steadySharedHeap": null,
+      "browserCpuSeconds": 0.8948789999999999,
+      "p95DispatchLatenessMs": 15.371459999999207,
+      "batchesDispatchedAfterNextSlot": 0,
+      "baseline": {
+        "elapsedMs": 0.0852999999997337,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 262279168,
+        "rendererPrivateBytes": 50700288,
+        "rendererWorkingSetBytes": 95068160,
+        "renderers": {
+          "39416": {
+            "privateBytes": 16969728,
+            "workingSetBytes": 33280000
+          },
+          "548": {
+            "privateBytes": 33730560,
+            "workingSetBytes": 61788160
+          }
+        },
+        "pageV8UsedBytes": 1264596,
+        "workerV8UsedBytes": 670424,
+        "pageV8TotalBytes": 2134016,
+        "workerV8TotalBytes": 2097152,
+        "pageV8BackingBytes": 2376,
+        "workerV8BackingBytes": 5904,
+        "workers": 2,
+        "stats": null
+      },
+      "final": {
+        "elapsedMs": 45006.5547,
+        "round": 225,
+        "entries": 71850,
+        "payloadBytes": 1563225600,
+        "browserPrivateBytes": 283246592,
+        "rendererPrivateBytes": 93204480,
+        "rendererWorkingSetBytes": 123559936,
+        "renderers": {
+          "39416": {
+            "privateBytes": 16900096,
+            "workingSetBytes": 33275904
+          },
+          "548": {
+            "privateBytes": 76304384,
+            "workingSetBytes": 90284032
+          }
+        },
+        "pageV8UsedBytes": 2069908,
+        "workerV8UsedBytes": 1411024,
+        "pageV8TotalBytes": 3182592,
+        "workerV8TotalBytes": 2883584,
+        "pageV8BackingBytes": 2376,
+        "workerV8BackingBytes": 29251344,
+        "workers": 2,
+        "stats": null
+      },
+      "samples": 9,
+      "checkpointSamples": {
+        "45": {
+          "elapsedMs": 45006.5547,
+          "round": 225,
+          "entries": 71850,
+          "payloadBytes": 1563225600,
+          "browserPrivateBytes": 283246592,
+          "rendererPrivateBytes": 93204480,
+          "rendererWorkingSetBytes": 123559936,
+          "renderers": {
+            "39416": {
+              "privateBytes": 16900096,
+              "workingSetBytes": 33275904
+            },
+            "548": {
+              "privateBytes": 76304384,
+              "workingSetBytes": 90284032
+            }
+          },
+          "pageV8UsedBytes": 2069908,
+          "workerV8UsedBytes": 1411024,
+          "pageV8TotalBytes": 3182592,
+          "workerV8TotalBytes": 2883584,
+          "pageV8BackingBytes": 2376,
+          "workerV8BackingBytes": 29251344,
+          "workers": 2,
+          "stats": null
+        }
+      },
+      "steadySinceMs": 10000,
+      "steadyStart": {
+        "elapsedMs": 10014.330399999999,
+        "round": 50,
+        "entries": 15740,
+        "payloadBytes": 342440960,
+        "browserPrivateBytes": 269815808,
+        "rendererPrivateBytes": 71241728,
+        "rendererWorkingSetBytes": 107405312,
+        "renderers": {
+          "39416": {
+            "privateBytes": 16969728,
+            "workingSetBytes": 33312768
+          },
+          "548": {
+            "privateBytes": 54272000,
+            "workingSetBytes": 74092544
+          }
+        },
+        "pageV8UsedBytes": 1722196,
+        "workerV8UsedBytes": 1203896,
+        "pageV8TotalBytes": 2920448,
+        "workerV8TotalBytes": 4718592,
+        "pageV8BackingBytes": 2376,
+        "workerV8BackingBytes": 11634960,
+        "workers": 2,
+        "stats": null
+      },
+      "slopes": {
+        "browserPrivateBytes": {
+          "bytesPerMinute": 2354104.202213389,
+          "bytesPerMillionEntries": 25034402.548865587
+        },
+        "rendererPrivateBytes": {
+          "bytesPerMinute": 5590841.02969934,
+          "bytesPerMillionEntries": 58318830.89770356
+        },
+        "rendererWorkingSetBytes": {
+          "bytesPerMinute": 25106073.24579461,
+          "bytesPerMillionEntries": 261036509.3114802
+        },
+        "pageV8UsedBytes": {
+          "bytesPerMinute": 680468.7241824116,
+          "bytesPerMillionEntries": 7112090.560694069
+        },
+        "workerV8UsedBytes": {
+          "bytesPerMinute": -137579.7373496913,
+          "bytesPerMillionEntries": -1435908.1419624218
+        },
+        "workerV8TotalBytes": {
+          "bytesPerMinute": -4719678.147684239,
+          "bytesPerMillionEntries": -49081284.99499492
+        },
+        "workerV8BackingBytes": {
+          "bytesPerMinute": -3493687.1412678943,
+          "bytesPerMillionEntries": -36470647.18162839
+        }
+      },
+      "pilotDelta": {
+        "rendererPrivateBytes": 7823360.0,
+        "pageV8UsedBytes": 131722.0,
+        "workerV8UsedBytes": -92738.0
+      },
+      "lifecycle": {},
+      "maxDispatchLatenessMs": 29.958300000000236,
+      "medianRoundTripMs": 0.7999999998137355,
+      "privateRendererSamples": 9,
+      "workingSetRendererSamples": 9,
+      "activeWorkerCountSamples": {
+        "2": 9
+      },
+      "workerV8Available": 20,
+      "workerV8Expected": 20,
+      "pageV8Available": 10,
+      "pageV8Expected": 10
+    },
+    "idle": {
+      "steadySharedHeap": {
+        "liveBlocks": {
+          "minimum": 1,
+          "maximum": 1,
+          "median": 1.0
+        },
+        "frontierBytes": {
+          "minimum": 81936,
+          "maximum": 81936,
+          "median": 81936.0
+        },
+        "pending": {
+          "minimum": 0,
+          "maximum": 0,
+          "median": 0.0
+        }
+      },
+      "browserCpuSeconds": 0.13350399999999996,
+      "p95DispatchLatenessMs": null,
+      "batchesDispatchedAfterNextSlot": 0,
+      "baseline": {
+        "elapsedMs": 0.0852999999997337,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 537907200,
+        "rendererPrivateBytes": 322150400,
+        "rendererWorkingSetBytes": 97591296,
+        "renderers": {
+          "12704": {
+            "privateBytes": 16986112,
+            "workingSetBytes": 33275904
+          },
+          "1788": {
+            "privateBytes": 305164288,
+            "workingSetBytes": 64315392
+          }
+        },
+        "pageV8UsedBytes": 2244644,
+        "workerV8UsedBytes": 981832,
+        "pageV8TotalBytes": 3706880,
+        "workerV8TotalBytes": 2097152,
+        "pageV8BackingBytes": 303806,
+        "workerV8BackingBytes": 556126,
+        "workers": 2,
+        "stats": {
+          "frontierBytes": 81936,
+          "allocated": 1,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "final": {
+        "elapsedMs": 45006.5547,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 513667072,
+        "rendererPrivateBytes": 323428352,
+        "rendererWorkingSetBytes": 98267136,
+        "renderers": {
+          "12704": {
+            "privateBytes": 16904192,
+            "workingSetBytes": 33263616
+          },
+          "1788": {
+            "privateBytes": 306524160,
+            "workingSetBytes": 65003520
+          }
+        },
+        "pageV8UsedBytes": 1635232,
+        "workerV8UsedBytes": 1023800,
+        "pageV8TotalBytes": 3969024,
+        "workerV8TotalBytes": 3145728,
+        "pageV8BackingBytes": 303806,
+        "workerV8BackingBytes": 556126,
+        "workers": 2,
+        "stats": {
+          "frontierBytes": 81936,
+          "allocated": 1,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "samples": 9,
+      "checkpointSamples": {
+        "45": {
+          "elapsedMs": 45006.5547,
+          "round": 0,
+          "entries": 0,
+          "payloadBytes": 0,
+          "browserPrivateBytes": 513667072,
+          "rendererPrivateBytes": 323428352,
+          "rendererWorkingSetBytes": 98267136,
+          "renderers": {
+            "12704": {
+              "privateBytes": 16904192,
+              "workingSetBytes": 33263616
+            },
+            "1788": {
+              "privateBytes": 306524160,
+              "workingSetBytes": 65003520
+            }
+          },
+          "pageV8UsedBytes": 1635232,
+          "workerV8UsedBytes": 1023800,
+          "pageV8TotalBytes": 3969024,
+          "workerV8TotalBytes": 3145728,
+          "pageV8BackingBytes": 303806,
+          "workerV8BackingBytes": 556126,
+          "workers": 2,
+          "stats": {
+            "frontierBytes": 81936,
+            "allocated": 1,
+            "freed": 0,
+            "pending": 0,
+            "liveBlocks": 1,
+            "successfulAllocations": null,
+            "liveBlockBytes": null,
+            "reservedBytes": 268435456
+          }
+        }
+      },
+      "steadySinceMs": 10000,
+      "steadyStart": {
+        "elapsedMs": 10014.330399999999,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 521752576,
+        "rendererPrivateBytes": 323235840,
+        "rendererWorkingSetBytes": 98119680,
+        "renderers": {
+          "12704": {
+            "privateBytes": 16969728,
+            "workingSetBytes": 33296384
+          },
+          "1788": {
+            "privateBytes": 306266112,
+            "workingSetBytes": 64823296
+          }
+        },
+        "pageV8UsedBytes": 1559080,
+        "workerV8UsedBytes": 996464,
+        "pageV8TotalBytes": 3706880,
+        "workerV8TotalBytes": 3145728,
+        "pageV8BackingBytes": 303806,
+        "workerV8BackingBytes": 556126,
+        "workers": 2,
+        "stats": {
+          "frontierBytes": 81936,
+          "allocated": 1,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "slopes": {
+        "browserPrivateBytes": {
+          "bytesPerMinute": -16168093.619790934,
+          "bytesPerMillionEntries": null
+        },
+        "rendererPrivateBytes": {
+          "bytesPerMinute": 366255.4129028522,
+          "bytesPerMillionEntries": null
+        },
+        "rendererWorkingSetBytes": {
+          "bytesPerMinute": 249313.14439031552,
+          "bytesPerMillionEntries": null
+        },
+        "pageV8UsedBytes": {
+          "bytesPerMinute": 131530.12690768013,
+          "bytesPerMillionEntries": null
+        },
+        "workerV8UsedBytes": {
+          "bytesPerMinute": 0.0,
+          "bytesPerMillionEntries": null
+        },
+        "workerV8TotalBytes": {
+          "bytesPerMinute": 0.0,
+          "bytesPerMillionEntries": null
+        },
+        "workerV8BackingBytes": {
+          "bytesPerMinute": 0.0,
+          "bytesPerMillionEntries": null
+        }
+      },
+      "pilotDelta": {
+        "rendererPrivateBytes": 184320.0,
+        "pageV8UsedBytes": 66228.0,
+        "workerV8UsedBytes": 27336.0
+      },
+      "lifecycle": {},
+      "maxDispatchLatenessMs": null,
+      "medianRoundTripMs": null,
+      "privateRendererSamples": 9,
+      "workingSetRendererSamples": 9,
+      "activeWorkerCountSamples": {
+        "2": 9
+      },
+      "workerV8Available": 20,
+      "workerV8Expected": 20,
+      "pageV8Available": 10,
+      "pageV8Expected": 10
+    },
+    "dispatch-only": {
+      "steadySharedHeap": {
+        "liveBlocks": {
+          "minimum": 1,
+          "maximum": 1,
+          "median": 1.0
+        },
+        "frontierBytes": {
+          "minimum": 278544,
+          "maximum": 278544,
+          "median": 278544.0
+        },
+        "pending": {
+          "minimum": 0,
+          "maximum": 0,
+          "median": 0.0
+        }
+      },
+      "browserCpuSeconds": 0.4339249999999998,
+      "p95DispatchLatenessMs": 15.419400000000314,
+      "batchesDispatchedAfterNextSlot": 0,
+      "baseline": {
+        "elapsedMs": 0.0852999999997337,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 538566656,
+        "rendererPrivateBytes": 321916928,
+        "rendererWorkingSetBytes": 97558528,
+        "renderers": {
+          "41704": {
+            "privateBytes": 16990208,
+            "workingSetBytes": 33271808
+          },
+          "40048": {
+            "privateBytes": 304926720,
+            "workingSetBytes": 64286720
+          }
+        },
+        "pageV8UsedBytes": 2246140,
+        "workerV8UsedBytes": 981832,
+        "pageV8TotalBytes": 3444736,
+        "workerV8TotalBytes": 2097152,
+        "pageV8BackingBytes": 303941,
+        "workerV8BackingBytes": 556252,
+        "workers": 2,
+        "stats": {
+          "frontierBytes": 81936,
+          "allocated": 1,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "final": {
+        "elapsedMs": 45006.5547,
+        "round": 225,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 525303808,
+        "rendererPrivateBytes": 335151104,
+        "rendererWorkingSetBytes": 114159616,
+        "renderers": {
+          "41704": {
+            "privateBytes": 16908288,
+            "workingSetBytes": 33259520
+          },
+          "40048": {
+            "privateBytes": 318242816,
+            "workingSetBytes": 80900096
+          }
+        },
+        "pageV8UsedBytes": 2176436,
+        "workerV8UsedBytes": 3597036,
+        "pageV8TotalBytes": 3706880,
+        "workerV8TotalBytes": 8388608,
+        "pageV8BackingBytes": 303952,
+        "workerV8BackingBytes": 871656,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 278544,
+          "allocated": 2049,
+          "freed": 2048,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "samples": 9,
+      "checkpointSamples": {
+        "45": {
+          "elapsedMs": 45006.5547,
+          "round": 225,
+          "entries": 0,
+          "payloadBytes": 0,
+          "browserPrivateBytes": 525303808,
+          "rendererPrivateBytes": 335151104,
+          "rendererWorkingSetBytes": 114159616,
+          "renderers": {
+            "41704": {
+              "privateBytes": 16908288,
+              "workingSetBytes": 33259520
+            },
+            "40048": {
+              "privateBytes": 318242816,
+              "workingSetBytes": 80900096
+            }
+          },
+          "pageV8UsedBytes": 2176436,
+          "workerV8UsedBytes": 3597036,
+          "pageV8TotalBytes": 3706880,
+          "workerV8TotalBytes": 8388608,
+          "pageV8BackingBytes": 303952,
+          "workerV8BackingBytes": 871656,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 278544,
+            "allocated": 2049,
+            "freed": 2048,
+            "pending": 0,
+            "liveBlocks": 1,
+            "successfulAllocations": null,
+            "liveBlockBytes": null,
+            "reservedBytes": 268435456
+          }
+        }
+      },
+      "steadySinceMs": 10000,
+      "steadyStart": {
+        "elapsedMs": 10014.330399999999,
+        "round": 50,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 530616320,
+        "rendererPrivateBytes": 331665408,
+        "rendererWorkingSetBytes": 106811392,
+        "renderers": {
+          "41704": {
+            "privateBytes": 16973824,
+            "workingSetBytes": 33292288
+          },
+          "40048": {
+            "privateBytes": 314691584,
+            "workingSetBytes": 73519104
+          }
+        },
+        "pageV8UsedBytes": 1947732,
+        "workerV8UsedBytes": 2484332,
+        "pageV8TotalBytes": 3706880,
+        "workerV8TotalBytes": 6291456,
+        "pageV8BackingBytes": 303952,
+        "workerV8BackingBytes": 871656,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 278544,
+          "allocated": 464,
+          "freed": 463,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "slopes": {
+        "browserPrivateBytes": {
+          "bytesPerMinute": -12455687.87779402,
+          "bytesPerMillionEntries": null
+        },
+        "rendererPrivateBytes": {
+          "bytesPerMinute": 5388284.6234284695,
+          "bytesPerMillionEntries": null
+        },
+        "rendererWorkingSetBytes": {
+          "bytesPerMinute": 13962622.977650043,
+          "bytesPerMillionEntries": null
+        },
+        "pageV8UsedBytes": {
+          "bytesPerMinute": 642668.1883229173,
+          "bytesPerMillionEntries": null
+        },
+        "workerV8UsedBytes": {
+          "bytesPerMinute": 1917502.6259596772,
+          "bytesPerMillionEntries": null
+        },
+        "workerV8TotalBytes": {
+          "bytesPerMinute": 3146479.6578204683,
+          "bytesPerMillionEntries": null
+        },
+        "workerV8BackingBytes": {
+          "bytesPerMinute": 0.0,
+          "bytesPerMillionEntries": null
+        }
+      },
+      "pilotDelta": {
+        "rendererPrivateBytes": 2684928.0,
+        "pageV8UsedBytes": 171110.0,
+        "workerV8UsedBytes": 955734.0
+      },
+      "lifecycle": {},
+      "maxDispatchLatenessMs": 29.992299999999886,
+      "medianRoundTripMs": 0.2949999999254942,
+      "privateRendererSamples": 9,
+      "workingSetRendererSamples": 9,
+      "activeWorkerCountSamples": {
+        "3": 9
+      },
+      "workerV8Available": 29,
+      "workerV8Expected": 29,
+      "pageV8Available": 10,
+      "pageV8Expected": 10
+    },
+    "bounded-notes": {
+      "steadySharedHeap": {
+        "liveBlocks": {
+          "minimum": 453,
+          "maximum": 453,
+          "median": 453.0
+        },
+        "frontierBytes": {
+          "minimum": 3359456,
+          "maximum": 3425008,
+          "median": 3425008.0
+        },
+        "pending": {
+          "minimum": 0,
+          "maximum": 0,
+          "median": 0.0
+        }
+      },
+      "browserCpuSeconds": 1.4188239999999999,
+      "p95DispatchLatenessMs": 15.454319999997097,
+      "batchesDispatchedAfterNextSlot": 0,
+      "baseline": {
+        "elapsedMs": 0.0852999999997337,
+        "round": 0,
+        "entries": 0,
+        "payloadBytes": 0,
+        "browserPrivateBytes": 478978048,
+        "rendererPrivateBytes": 324665344,
+        "rendererWorkingSetBytes": 100311040,
+        "renderers": {
+          "40524": {
+            "privateBytes": 16990208,
+            "workingSetBytes": 33304576
+          },
+          "31756": {
+            "privateBytes": 307675136,
+            "workingSetBytes": 67006464
+          }
+        },
+        "pageV8UsedBytes": 2239200,
+        "workerV8UsedBytes": 981832,
+        "pageV8TotalBytes": 3444736,
+        "workerV8TotalBytes": 2097152,
+        "pageV8BackingBytes": 303953,
+        "workerV8BackingBytes": 556252,
+        "workers": 2,
+        "stats": {
+          "frontierBytes": 81936,
+          "allocated": 1,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "final": {
+        "elapsedMs": 45006.5547,
+        "round": 225,
+        "entries": 71850,
+        "payloadBytes": 1563225600,
+        "browserPrivateBytes": 535494656,
+        "rendererPrivateBytes": 345083904,
+        "rendererWorkingSetBytes": 129810432,
+        "renderers": {
+          "40524": {
+            "privateBytes": 16900096,
+            "workingSetBytes": 33284096
+          },
+          "31756": {
+            "privateBytes": 328183808,
+            "workingSetBytes": 96526336
+          }
+        },
+        "pageV8UsedBytes": 2819392,
+        "workerV8UsedBytes": 6447200,
+        "pageV8TotalBytes": 3969024,
+        "workerV8TotalBytes": 11796480,
+        "pageV8BackingBytes": 303964,
+        "workerV8BackingBytes": 871692,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 3425008,
+          "allocated": 213713,
+          "freed": 213260,
+          "pending": 0,
+          "liveBlocks": 453,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "samples": 9,
+      "checkpointSamples": {
+        "45": {
+          "elapsedMs": 45006.5547,
+          "round": 225,
+          "entries": 71850,
+          "payloadBytes": 1563225600,
+          "browserPrivateBytes": 535494656,
+          "rendererPrivateBytes": 345083904,
+          "rendererWorkingSetBytes": 129810432,
+          "renderers": {
+            "40524": {
+              "privateBytes": 16900096,
+              "workingSetBytes": 33284096
+            },
+            "31756": {
+              "privateBytes": 328183808,
+              "workingSetBytes": 96526336
+            }
+          },
+          "pageV8UsedBytes": 2819392,
+          "workerV8UsedBytes": 6447200,
+          "pageV8TotalBytes": 3969024,
+          "workerV8TotalBytes": 11796480,
+          "pageV8BackingBytes": 303964,
+          "workerV8BackingBytes": 871692,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3425008,
+            "allocated": 213713,
+            "freed": 213260,
+            "pending": 0,
+            "liveBlocks": 453,
+            "successfulAllocations": null,
+            "liveBlockBytes": null,
+            "reservedBytes": 268435456
+          }
+        }
+      },
+      "steadySinceMs": 10000,
+      "steadyStart": {
+        "elapsedMs": 10014.330399999999,
+        "round": 50,
+        "entries": 15740,
+        "payloadBytes": 342440960,
+        "browserPrivateBytes": 555032576,
+        "rendererPrivateBytes": 346009600,
+        "rendererWorkingSetBytes": 126947328,
+        "renderers": {
+          "40524": {
+            "privateBytes": 16969728,
+            "workingSetBytes": 33320960
+          },
+          "31756": {
+            "privateBytes": 329039872,
+            "workingSetBytes": 93626368
+          }
+        },
+        "pageV8UsedBytes": 2850684,
+        "workerV8UsedBytes": 4096104,
+        "pageV8TotalBytes": 4493312,
+        "workerV8TotalBytes": 9699328,
+        "pageV8BackingBytes": 303964,
+        "workerV8BackingBytes": 871692,
+        "workers": 3,
+        "stats": {
+          "frontierBytes": 3359456,
+          "allocated": 46778,
+          "freed": 46325,
+          "pending": 0,
+          "liveBlocks": 453,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "slopes": {
+        "browserPrivateBytes": {
+          "bytesPerMinute": -24895891.03768696,
+          "bytesPerMillionEntries": -258990446.66282237
+        },
+        "rendererPrivateBytes": {
+          "bytesPerMinute": 686652.7503346332,
+          "bytesPerMillionEntries": 7165166.144615837
+        },
+        "rendererWorkingSetBytes": {
+          "bytesPerMinute": 6688381.968624217,
+          "bytesPerMillionEntries": 69777369.51983298
+        },
+        "pageV8UsedBytes": {
+          "bytesPerMinute": 221052.3201271848,
+          "bytesPerMillionEntries": 2301392.625855259
+        },
+        "workerV8UsedBytes": {
+          "bytesPerMinute": 4125695.094914755,
+          "bytesPerMillionEntries": 42914121.97883235
+        },
+        "workerV8TotalBytes": {
+          "bytesPerMinute": 4195061.098741578,
+          "bytesPerMillionEntries": 43781878.91440501
+        },
+        "workerV8BackingBytes": {
+          "bytesPerMinute": 0.0,
+          "bytesPerMillionEntries": 0.0
+        }
+      },
+      "pilotDelta": {
+        "rendererPrivateBytes": 403456.0,
+        "pageV8UsedBytes": 151618.0,
+        "workerV8UsedBytes": 2400224.0
+      },
+      "lifecycle": {},
+      "maxDispatchLatenessMs": 30.024900000000343,
+      "medianRoundTripMs": 0.9950000001117587,
+      "privateRendererSamples": 9,
+      "workingSetRendererSamples": 9,
+      "activeWorkerCountSamples": {
+        "3": 9
+      },
+      "workerV8Available": 29,
+      "workerV8Expected": 29,
+      "pageV8Available": 10,
+      "pageV8Expected": 10
+    }
+  }
+}

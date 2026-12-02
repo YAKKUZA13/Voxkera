@@ -1,0 +1,167 @@
+{
+  "sources": {
+    "../h07/tsconfig.json": "df9bfaf51e7e098136c887f6819f1a6737f21dd98562510a50c25411c92fd207",
+    "../h07/src/driver.ts": "1f8e5450725e8d013d32cf12e35bf6e6aabdbb963144056dca7929f43bc97779",
+    "../h07/src/heap-probe.d.mts": "884592298be26610aa89aad6cadeafbf7c67d1a7e0c8c58c918629e4ef79c33a",
+    "../h07/src/heap-probe.mjs": "16e842e60ee69548372dcf0f4fd7ca144f162b839553d6aa3db01291eccee9c8",
+    "../h07/src/page.ts": "ba80c938af57783f41503ca37ca5c5002d6c194d60c454c08a6a88996aaa0dff",
+    "../h07/src/work.ts": "f2a5a47184efdf5c8ffd6a8262b9f71ebad59b1dd458164291d6e7de345829f5",
+    "../h07/telemetry.mjs": "8acbe9c6c90036d79a876dedec77b07fbd79e70711662f5b8ef6dc24beaac8f2",
+    "src/bridge.mjs": "1ea34aa9bd8faaf8ec37e575c62d24e0063ddb95071c11d22a330f37ddda7242",
+    "src/native-worker.mjs": "19e762281614b5e8d0bae4a193ba2d99a906478e00ed8a44cbbc7c77e2835e54",
+    "node_modules/@arv/threads/dist/runtime.ts": "3bf54fcf686ae9dcd740f04d47a2a8f0322c06fe7c0943358168965510b1d19f"
+  },
+  "files": {
+    "index.html": {
+      "sha256": "49fd9dc474c1ac6b4cc6630d797d95624e59108c7ec8a9776261f9b3e8380845",
+      "bytes": 91
+    },
+    "src/heap-probe.mjs": {
+      "sha256": "16e842e60ee69548372dcf0f4fd7ca144f162b839553d6aa3db01291eccee9c8",
+      "bytes": 529
+    },
+    "src/bridge.mjs": {
+      "sha256": "1ea34aa9bd8faaf8ec37e575c62d24e0063ddb95071c11d22a330f37ddda7242",
+      "bytes": 2037
+    },
+    "src/native-worker.mjs": {
+      "sha256": "19e762281614b5e8d0bae4a193ba2d99a906478e00ed8a44cbbc7c77e2835e54",
+      "bytes": 2909
+    },
+    "src/work.js": {
+      "sha256": "a1a9417de99b5be385b33a700b55f52abf284f8e3bcc42afdc2b3daac518ae0b",
+      "bytes": 11751
+    },
+    "src/driver.js": {
+      "sha256": "6e64a1ff4831a9b418d997f5f76310edd5d3dda238708fb2ce5e8d194d8432a0",
+      "bytes": 3124
+    },
+    "src/page.js": {
+      "sha256": "fade1c56817af541ff597ffde2a315e9b75484dc36897d032b6e582a51c3f459",
+      "bytes": 766
+    },
+    "runtime/modules.js": {
+      "sha256": "aa3395dd74e533d44145184576f0b10426449df91f7d767008cbd40417570785",
+      "bytes": 122
+    },
+    "runtime/browser.js": {
+      "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0",
+      "bytes": 9038
+    },
+    "runtime/chan.js": {
+      "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278",
+      "bytes": 15363
+    },
+    "runtime/heap.js": {
+      "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3",
+      "bytes": 584
+    },
+    "runtime/maps.js": {
+      "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e",
+      "bytes": 25228
+    },
+    "runtime/own.js": {
+      "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c",
+      "bytes": 71772
+    },
+    "runtime/runtime.js": {
+      "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4",
+      "bytes": 86456
+    },
+    "runtime/threads-worker.js": {
+      "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205",
+      "bytes": 2565
+    },
+    "runtime/threads.js": {
+      "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93",
+      "bytes": 2442
+    }
+  },
+  "variants": {
+    "bounded-notes": {
+      "file": "src/work.js",
+      "sha256": "4b548cd17ae87264cdec933cc1e0ef1dc86e24789ade0cf22fd1aacda7d72b78"
+    },
+    "telemetry": {
+      "file": "runtime/runtime.js",
+      "sha256": "2ec84126837be3f81f0264e3e4fdea0841a5b7934291f839ecb4f05331ec6530"
+    }
+  },
+  "h07Matches": {
+    "src/work.js": {
+      "original": "a1a9417de99b5be385b33a700b55f52abf284f8e3bcc42afdc2b3daac518ae0b",
+      "rebuilt": "a1a9417de99b5be385b33a700b55f52abf284f8e3bcc42afdc2b3daac518ae0b",
+      "equal": true
+    },
+    "src/driver.js": {
+      "original": "6e64a1ff4831a9b418d997f5f76310edd5d3dda238708fb2ce5e8d194d8432a0",
+      "rebuilt": "6e64a1ff4831a9b418d997f5f76310edd5d3dda238708fb2ce5e8d194d8432a0",
+      "equal": true
+    },
+    "src/page.js": {
+      "original": "fade1c56817af541ff597ffde2a315e9b75484dc36897d032b6e582a51c3f459",
+      "rebuilt": "fade1c56817af541ff597ffde2a315e9b75484dc36897d032b6e582a51c3f459",
+      "equal": true
+    },
+    "runtime/modules.js": {
+      "original": "aa3395dd74e533d44145184576f0b10426449df91f7d767008cbd40417570785",
+      "rebuilt": "aa3395dd74e533d44145184576f0b10426449df91f7d767008cbd40417570785",
+      "equal": true
+    },
+    "runtime/browser.js": {
+      "original": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0",
+      "rebuilt": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0",
+      "equal": true
+    },
+    "runtime/chan.js": {
+      "original": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278",
+      "rebuilt": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278",
+      "equal": true
+    },
+    "runtime/heap.js": {
+      "original": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3",
+      "rebuilt": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3",
+      "equal": true
+    },
+    "runtime/maps.js": {
+      "original": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e",
+      "rebuilt": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e",
+      "equal": true
+    },
+    "runtime/own.js": {
+      "original": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c",
+      "rebuilt": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c",
+      "equal": true
+    },
+    "runtime/runtime.js": {
+      "original": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4",
+      "rebuilt": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4",
+      "equal": true
+    },
+    "runtime/threads-worker.js": {
+      "original": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205",
+      "rebuilt": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205",
+      "equal": true
+    },
+    "runtime/threads.js": {
+      "original": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93",
+      "rebuilt": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93",
+      "equal": true
+    }
+  },
+  "helpers": {
+    "F64": "__F64",
+    "I32": "__I32",
+    "newSharedArray": "__newSharedArray",
+    "newStruct": "__newStruct",
+    "outOfBounds": "__outOfBounds",
+    "quiescent": "__quiescent",
+    "register": "__register",
+    "release": "__release",
+    "retain": "__retain",
+    "sharedStruct": "__sharedStruct",
+    "store": "__store",
+    "storeStr": "__storeStr",
+    "strAt": "__strAt"
+  }
+}
