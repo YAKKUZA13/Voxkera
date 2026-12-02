@@ -1,0 +1,221 @@
+{
+  "experiment": "H15",
+  "timestamp": "2026-12-02T10:55:57.756Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "logicalCpus": 24,
+  "memoryBytes": 33687650304,
+  "freeMemoryAtStart": 7204585472,
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true
+  },
+  "modes": [
+    "stock",
+    "telemetry",
+    "native",
+    "bounded-notes"
+  ],
+  "pulseMs": 200,
+  "seconds": 3600,
+  "sampleMs": 15000,
+  "checkpoints": [
+    60,
+    600,
+    3600
+  ],
+  "rounds": 18000,
+  "batchSizes": [
+    64,
+    128,
+    256
+  ],
+  "pilot": false,
+  "smoke": false,
+  "freeMemoryWarning": 1610612736,
+  "freeMemoryLimit": 805306368,
+  "sourceSha256": {
+    "../h01/consumer/chrome_memory.py": "5ae0652faf1bdd1ce0e8fbcbf55ed9ffd39944c464bf479036d929393e3c7ffb",
+    "build.mjs": "66b4147c420c0e9f9f5b3fc51c7f8d4469b4a9d344aff164cdf4c8175375af37",
+    "measure.mjs": "eb2782becca97d6285e0c585eda7edf468254e3f357b08ab83b9e76901efa784",
+    "package-lock.json": "661631846b98c2d3cd335c6f7244abd796d5cf5074f69e7b467b763daefbb79f",
+    "package.json": "2b116e6508d320652a69b50238f6297b1762e110b7d6b19af0818cedfde0d2d5",
+    "probes.mjs": "a07af181231494c2467b1539b5a6dc7a8616f3eeb90c8484e7868f0ca03b3526",
+    "src/bridge.mjs": "1ea34aa9bd8faaf8ec37e575c62d24e0063ddb95071c11d22a330f37ddda7242",
+    "src/native-worker.mjs": "19e762281614b5e8d0bae4a193ba2d99a906478e00ed8a44cbbc7c77e2835e54"
+  },
+  "buildSha256": "b6877a29a5bdf108c5b72fd2afbba15f92bcd34ce78b24c49266e869eaaaa033",
+  "processInfoAtOpen": {
+    "stock": [
+      {
+        "type": "browser",
+        "id": 15524,
+        "cpuTime": 0.846677
+      },
+      {
+        "type": "renderer",
+        "id": 30728,
+        "cpuTime": 0.032982
+      },
+      {
+        "type": "renderer",
+        "id": 3080,
+        "cpuTime": 0.091407
+      },
+      {
+        "type": "GPU",
+        "id": 35712,
+        "cpuTime": 0.518257
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 38084,
+        "cpuTime": 0.173321
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 36660,
+        "cpuTime": 0.049625
+      },
+      {
+        "type": "entity_extraction_service.mojom.Extractor",
+        "id": 38904,
+        "cpuTime": 0.016035
+      },
+      {
+        "type": "winrt_app_id.mojom.WinrtAppIdService",
+        "id": 13008,
+        "cpuTime": 0.076566
+      }
+    ],
+    "telemetry": [
+      {
+        "type": "browser",
+        "id": 33444,
+        "cpuTime": 0.864291
+      },
+      {
+        "type": "renderer",
+        "id": 8328,
+        "cpuTime": 0.030876
+      },
+      {
+        "type": "renderer",
+        "id": 38224,
+        "cpuTime": 0.09229
+      },
+      {
+        "type": "GPU",
+        "id": 31756,
+        "cpuTime": 0.551741
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 28100,
+        "cpuTime": 0.150915
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 10368,
+        "cpuTime": 0.051376
+      },
+      {
+        "type": "entity_extraction_service.mojom.Extractor",
+        "id": 13984,
+        "cpuTime": 0.016336
+      },
+      {
+        "type": "winrt_app_id.mojom.WinrtAppIdService",
+        "id": 33896,
+        "cpuTime": 0.076954
+      }
+    ],
+    "native": [
+      {
+        "type": "browser",
+        "id": 3852,
+        "cpuTime": 0.840608
+      },
+      {
+        "type": "renderer",
+        "id": 40460,
+        "cpuTime": 0.030779
+      },
+      {
+        "type": "renderer",
+        "id": 32940,
+        "cpuTime": 0.067888
+      },
+      {
+        "type": "GPU",
+        "id": 33272,
+        "cpuTime": 0.495535
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 37080,
+        "cpuTime": 0.143325
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 12456,
+        "cpuTime": 0.048483
+      },
+      {
+        "type": "entity_extraction_service.mojom.Extractor",
+        "id": 28376,
+        "cpuTime": 0.016623
+      },
+      {
+        "type": "winrt_app_id.mojom.WinrtAppIdService",
+        "id": 40408,
+        "cpuTime": 0.073217
+      }
+    ],
+    "bounded-notes": [
+      {
+        "type": "browser",
+        "id": 37596,
+        "cpuTime": 0.842236
+      },
+      {
+        "type": "renderer",
+        "id": 41320,
+        "cpuTime": 0.03277
+      },
+      {
+        "type": "renderer",
+        "id": 32508,
+        "cpuTime": 0.094854
+      },
+      {
+        "type": "GPU",
+        "id": 4256,
+        "cpuTime": 0.211264
+      },
+      {
+        "type": "network.mojom.NetworkService",
+        "id": 39716,
+        "cpuTime": 0.148187
+      },
+      {
+        "type": "storage.mojom.StorageService",
+        "id": 40932,
+        "cpuTime": 0.05187
+      },
+      {
+        "type": "entity_extraction_service.mojom.Extractor",
+        "id": 12428,
+        "cpuTime": 0.016535
+      }
+    ]
+  },
+  "poolReadyMs": {
+    "stock": 17.574999999254942,
+    "telemetry": 19.440000000409782,
+    "native": 10.589999999850988,
+    "bounded-notes": 26.240000000223517
+  }
+}
