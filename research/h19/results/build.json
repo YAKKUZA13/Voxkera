@@ -1,0 +1,292 @@
+{
+  "node": "v26.13.0",
+  "packages": {
+    "node_modules/@arv/structs": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/@arv/structs/-/structs-0.2.0.tgz",
+      "integrity": "sha512-TpBaZ19IHC1SxXwM9Yn28FQu2p7NNPGSlMx2VYdX5CVMaBXuKkY4nSXtTdCySaFNtEBKSJQsQRqi7dVS3EVPlw=="
+    },
+    "node_modules/@arv/structs-compiler": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/@arv/structs-compiler/-/structs-compiler-0.2.0.tgz",
+      "integrity": "sha512-y8nMKehf8K+X8RBPIBgWBlnyfntCpRanD4Ued0G/KCfjXT2HStX54qLKjn70BfeGz+KYGQ/o8b2gU4qszlcEwQ=="
+    },
+    "node_modules/@arv/threads": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/@arv/threads/-/threads-0.2.0.tgz",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "node_modules/@arv/threads-check": {
+      "version": "0.2.0",
+      "resolved": "https://registry.npmjs.org/@arv/threads-check/-/threads-check-0.2.0.tgz",
+      "integrity": "sha512-PKXfbRkVHIKONZg6M/pAmjDVD1VyzZuCz4A9xfVzBeN8xtWyltkdwQ2+nyzC+gbeBVrcDwO3i7yUyOR3iNY0xQ=="
+    },
+    "node_modules/@oxc-transform/binding-wasm32-wasi": {
+      "version": "0.153.0",
+      "resolved": "https://registry.npmjs.org/@oxc-transform/binding-wasm32-wasi/-/binding-wasm32-wasi-0.153.0.tgz",
+      "integrity": "sha512-8rH/MWrNZgIGytjI+RNXgRdsCNm4iU8VLBfy0rVyoI0d+hEeEgTMv5dNCYZkAPTsL36sO4yKI6z82PRi+2Qy9A=="
+    },
+    "node_modules/oxc-transform": {
+      "version": "0.153.0",
+      "resolved": "https://registry.npmjs.org/oxc-transform/-/oxc-transform-0.153.0.tgz",
+      "integrity": "sha512-QNLqPkK0IeFF8QWB5KwieTLOZAo6v2hEHrXtmgPEINznmNy/nRi/fce/rm51RPKHPBkrEsxhePwYjGKp6wvfHQ=="
+    },
+    "node_modules/playwright": {
+      "version": "1.56.1",
+      "resolved": "https://registry.npmjs.org/playwright/-/playwright-1.56.1.tgz",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    },
+    "node_modules/typescript": {
+      "version": "7.1.0-dev.20261011.1",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-7.1.0-dev.20261011.1.tgz",
+      "integrity": "sha512-Oestzc61TT5cqxAyVxRsbL+pmMF8pzPlsnLcbCqAWqvC0eYQcp8EJrLWatIgjdUh4RiL79avUCHfM8hdkv07xg=="
+    }
+  },
+  "build": {
+    "structs": {
+      "command": "compile(tsconfig.structs.json), fast and type checking enabled",
+      "compileMs": 71.8474
+    },
+    "arv": {
+      "command": "compile(tsconfig.arv.json, { check: true, types: true }), keyRegistration and stripTypeScriptTypes",
+      "compileMs": 94.17080000000001
+    }
+  },
+  "kernels": {
+    "structs": {
+      "read": "export function read(rows, count, passes) {\n\tconst $a5_$struct = $struct.addrArray(rows);\n\tconst { I32: $I_$struct, F64: $F_$struct } = $struct.views();\n\tlet $v_$struct;\n\tlet total = 0;\n\tfor (let pass = 0; pass < passes; pass++) {\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst $a4_$struct = $struct.elem($a5_$struct, i, $L0_$struct), row = $a4_$struct < 0 ? rows[i] : undefined;\n\t\t\ttotal += $a4_$struct < 0 ? $struct.getAt(row, $a4_$struct, $L0_$struct, 0) : $F_$struct[($a4_$struct >> 3) + 3];\n\t\t}\n\t}\n\treturn total;\n}",
+      "write": "export function write(rows, count, passes, seed) {\n\tconst $a7_$struct = $struct.addrArray(rows);\n\tconst { I32: $I_$struct, F64: $F_$struct } = $struct.views();\n\tlet $v_$struct;\n\tfor (let pass = 0; pass < passes; pass++) {\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst $a6_$struct = $struct.elem($a7_$struct, i, $L0_$struct), row = $a6_$struct < 0 ? rows[i] : undefined;\n\t\t\t$v_$struct = (i + pass + seed & 1023) / 8, $a6_$struct < 0 || typeof $v_$struct !== \"number\" ? $struct.setAt(row, $a6_$struct, $L0_$struct, 0, $v_$struct) : $F_$struct[($a6_$struct >> 3) + 3] = $v_$struct;\n\t\t}\n\t}\n\treturn 0;\n}",
+      "walk": "export function walk(rows, count, passes) {\n\tconst $a9_$struct = $struct.addrArray(rows);\n\tconst { I32: $I_$struct, F64: $F_$struct } = $struct.views();\n\tlet $v_$struct;\n\tlet $t0_$struct;\n\tlet total = 0;\n\tfor (let pass = 0; pass < passes; pass++) {\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst $a8_$struct = $struct.elem($a9_$struct, i, $L0_$struct), row = $a8_$struct < 0 ? rows[i] : undefined;\n\t\t\t$t0_$struct = ($a8_$struct < 0 ? $struct.getAt(row, $a8_$struct, $L0_$struct, 0) : $F_$struct[($a8_$struct >> 3) + 3]) + ($a8_$struct < 0 ? $struct.getAt(row, $a8_$struct, $L0_$struct, 2) : $F_$struct[($a8_$struct >> 3) + 7]), $a8_$struct < 0 || typeof $t0_$struct !== \"number\" ? $struct.setAt(row, $a8_$struct, $L0_$struct, 0, $t0_$struct) : $F_$struct[($a8_$struct >> 3) + 3] = $t0_$struct;\n\t\t\ttotal += $a8_$struct < 0 ? $struct.getAt(row, $a8_$struct, $L0_$struct, 0) : $F_$struct[($a8_$struct >> 3) + 3];\n\t\t}\n\t}\n\treturn total;\n}",
+      "position": "export function position(rows, count, passes) {\n\tconst $a11_$struct = $struct.addrArray(rows);\n\tconst { I32: $I_$struct, F64: $F_$struct } = $struct.views();\n\tlet $v_$struct;\n\tlet $t1_$struct, $t2_$struct;\n\tfor (let pass = 0; pass < passes; pass++) {\n\t\tfor (let i = 0; i < count; i++) {\n\t\t\tconst $a10_$struct = $struct.elem($a11_$struct, i, $L0_$struct), row = $a10_$struct < 0 ? rows[i] : undefined;\n\t\t\t$t1_$struct = ($a10_$struct < 0 ? $struct.getAt(row, $a10_$struct, $L0_$struct, 0) : $F_$struct[($a10_$struct >> 3) + 3]) + ($a10_$struct < 0 ? $struct.getAt(row, $a10_$struct, $L0_$struct, 2) : $F_$struct[($a10_$struct >> 3) + 7]) * (1 / 64), $a10_$struct < 0 || typeof $t1_$struct !== \"number\" ? $struct.setAt(row, $a10_$struct, $L0_$struct, 0, $t1_$struct) : $F_$struct[($a10_$struct >> 3) + 3] = $t1_$struct;\n\t\t\t$t2_$struct = ($a10_$struct < 0 ? $struct.getAt(row, $a10_$struct, $L0_$struct, 1) : $F_$struct[($a10_$struct >> 3) + 5]) + ($a10_$struct < 0 ? $struct.getAt(row, $a10_$struct, $L0_$struct, 3) : $F_$struct[($a10_$struct >> 3) + 9]) * (1 / 64), $a10_$struct < 0 || typeof $t2_$struct !== \"number\" ? $struct.setAt(row, $a10_$struct, $L0_$struct, 1, $t2_$struct) : $F_$struct[($a10_$struct >> 3) + 5] = $t2_$struct;\n\t\t}\n\t}\n\treturn 0;\n}"
+    },
+    "arv": {
+      "read": "export function read(rows      , count        , passes        ) {\n  let total = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) {\n      const row = (i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 40 : __outOfBounds[i];\n      total += __F64[(row >> 3) + 1];\n    }\n  }\n  return total;\n}",
+      "write": "export function write(rows      , count        , passes        , seed        ) {\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) {\n      const row = (i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 40 : __outOfBounds[i];\n      __F64[(row >> 3) + 1] = ((i + pass + seed) & 1023) / 8;\n    }\n  }\n  return 0;\n}",
+      "walk": "export function walk(rows      , count        , passes        ) {\n  let total = 0;\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) {\n      const row = (i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 40 : __outOfBounds[i];\n      __F64[(row >> 3) + 1] += __F64[(row >> 3) + 3];\n      total += __F64[(row >> 3) + 1];\n    }\n  }\n  return total;\n}",
+      "position": "export function position(rows      , count        , passes        ) {\n  for (let pass = 0; pass < passes; pass++) {\n    for (let i = 0; i < count; i++) {\n      const row = (i >>> 0) === i && i < __I32[(rows + 4) >> 2] ? rows + 16 + i * 40 : __outOfBounds[i];\n      __F64[(row >> 3) + 1] += __F64[(row >> 3) + 3] * (1 / 64);\n      __F64[(row >> 3) + 2] += __F64[(row >> 3) + 4] * (1 / 64);\n    }\n  }\n  return 0;\n}"
+    }
+  },
+  "footprints": {
+    "objects": {
+      "source": {
+        "bytes": 1859,
+        "gzipBytes": 471,
+        "sha256": "6e7fd8aa10a49da53ca960c9fb229f9bc8d25a32b59933e807b55732bd23835a",
+        "sourceLines": 74,
+        "nonblankLines": 67
+      },
+      "entry": {
+        "bytes": 1859,
+        "gzipBytes": 440,
+        "sha256": "6b08bcbaac442d6e7d28f9d4dbb4d24381181d6dccedd8c470ef86bc13adc8e1"
+      },
+      "runtimeFiles": [],
+      "runtimeBytes": 0,
+      "runtimeGzipBytes": 0
+    },
+    "typed": {
+      "source": {
+        "bytes": 1305,
+        "gzipBytes": 357,
+        "sha256": "45246a351236bf641efad14a8c1eefccd3062aadc517f39a409638cccc952204",
+        "sourceLines": 49,
+        "nonblankLines": 43
+      },
+      "entry": {
+        "bytes": 1305,
+        "gzipBytes": 350,
+        "sha256": "bedad4d65a291f5873f95d73a2d2f2865527d729865785a57ae86792c09340a1"
+      },
+      "runtimeFiles": [],
+      "runtimeBytes": 0,
+      "runtimeGzipBytes": 0
+    },
+    "structs": {
+      "source": {
+        "bytes": 1913,
+        "gzipBytes": 489,
+        "sha256": "e246271f3e42a2d82939aa5f6c1c967eb050dc66bf04358d05d925bbdddefd5d",
+        "sourceLines": 82,
+        "nonblankLines": 73
+      },
+      "entry": {
+        "bytes": 6241,
+        "gzipBytes": 1132,
+        "sha256": "79aa310a3f40b6eb6ff2f0b7e696ce78072ad63914687378d48a5e25d627ae59"
+      },
+      "runtimeFiles": [
+        "runtime/structs/atomics.js",
+        "runtime/structs/emit.js",
+        "runtime/structs/gc.js",
+        "runtime/structs/heap.js",
+        "runtime/structs/index.js",
+        "runtime/structs/shared.js",
+        "runtime/structs/structs.js",
+        "runtime/structs/sync.js"
+      ],
+      "runtimeBytes": 75792,
+      "runtimeGzipBytes": 24325
+    },
+    "arv": {
+      "source": {
+        "bytes": 1874,
+        "gzipBytes": 499,
+        "sha256": "605874e1dd5cba9f8135413801458b52d5ccdf94f90f82d9cb2a8d0c8013d499",
+        "sourceLines": 75,
+        "nonblankLines": 67
+      },
+      "entry": {
+        "bytes": 2811,
+        "gzipBytes": 650,
+        "sha256": "8a8e091ac20443786c78c00cc1218b6115676a1c583900da06d5fca4c118b324"
+      },
+      "runtimeFiles": [
+        "runtime/threads/chan.js",
+        "runtime/threads/heap.js",
+        "runtime/threads/maps.js",
+        "runtime/threads/own.js",
+        "runtime/threads/runtime.js",
+        "runtime/threads/threads.js"
+      ],
+      "runtimeBytes": 201845,
+      "runtimeGzipBytes": 61470
+    }
+  },
+  "files": {
+    "index.html": {
+      "bytes": 160,
+      "gzipBytes": 144,
+      "sha256": "263a356c8004a9844a029ef28dbf0ec5883c12ffd08abf93424b9e17b044c596"
+    },
+    "src/objects.js": {
+      "bytes": 1859,
+      "gzipBytes": 440,
+      "sha256": "6b08bcbaac442d6e7d28f9d4dbb4d24381181d6dccedd8c470ef86bc13adc8e1"
+    },
+    "src/typed.js": {
+      "bytes": 1305,
+      "gzipBytes": 350,
+      "sha256": "bedad4d65a291f5873f95d73a2d2f2865527d729865785a57ae86792c09340a1"
+    },
+    "src/structs.js": {
+      "bytes": 6241,
+      "gzipBytes": 1132,
+      "sha256": "79aa310a3f40b6eb6ff2f0b7e696ce78072ad63914687378d48a5e25d627ae59"
+    },
+    "src/arv.js": {
+      "bytes": 2811,
+      "gzipBytes": 650,
+      "sha256": "8a8e091ac20443786c78c00cc1218b6115676a1c583900da06d5fca4c118b324"
+    },
+    "runtime/threads/modules.js": {
+      "bytes": 65,
+      "gzipBytes": 77,
+      "sha256": "016e8adb56fc6ed229f576d6cb07b68cc513cdca17d0684431e99b7dd7516b7a"
+    },
+    "runtime/threads/browser.js": {
+      "bytes": 9038,
+      "gzipBytes": 3333,
+      "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0"
+    },
+    "runtime/threads/chan.js": {
+      "bytes": 15363,
+      "gzipBytes": 4845,
+      "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278"
+    },
+    "runtime/threads/heap.js": {
+      "bytes": 584,
+      "gzipBytes": 365,
+      "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3"
+    },
+    "runtime/threads/maps.js": {
+      "bytes": 25228,
+      "gzipBytes": 7227,
+      "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e"
+    },
+    "runtime/threads/own.js": {
+      "bytes": 71772,
+      "gzipBytes": 21642,
+      "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c"
+    },
+    "runtime/threads/runtime.js": {
+      "bytes": 86456,
+      "gzipBytes": 26433,
+      "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4"
+    },
+    "runtime/threads/threads-worker.js": {
+      "bytes": 2565,
+      "gzipBytes": 1096,
+      "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205"
+    },
+    "runtime/threads/threads.js": {
+      "bytes": 2442,
+      "gzipBytes": 958,
+      "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93"
+    },
+    "runtime/structs/agent-worker.js": {
+      "bytes": 2369,
+      "gzipBytes": 1106,
+      "sha256": "98a87fa6a96726ce78a6dc989a0ab7b0eb3d14ff12d038cc02cb0f220db896df"
+    },
+    "runtime/structs/agent.js": {
+      "bytes": 10474,
+      "gzipBytes": 3373,
+      "sha256": "ecf6d9d25a5ae507288dfcca774e070d1b425001b24b7676b5fedc7b519388c3"
+    },
+    "runtime/structs/atomics.js": {
+      "bytes": 3930,
+      "gzipBytes": 1297,
+      "sha256": "8ec3792310513c3b1a8932756836ae2c50783fa5408a20d8aa184c36922c69a4"
+    },
+    "runtime/structs/emit.js": {
+      "bytes": 4759,
+      "gzipBytes": 1724,
+      "sha256": "969ad1aa4c0ae62d69b105ad6ac44c23cd9fec41ae6c296c63a1c62ab76c7395"
+    },
+    "runtime/structs/gc.js": {
+      "bytes": 18877,
+      "gzipBytes": 5982,
+      "sha256": "b6f5a6e9ab3a51e13d29f0713a9c3f945d05de5ac68c813092003c92cdfe133d"
+    },
+    "runtime/structs/heap.js": {
+      "bytes": 14812,
+      "gzipBytes": 5018,
+      "sha256": "2ae9cc5ab13d8a09dab4a23be5e0a83ff052e95af66e25644dbd3b70cf3efdb1"
+    },
+    "runtime/structs/index.js": {
+      "bytes": 982,
+      "gzipBytes": 465,
+      "sha256": "99b14fd1237f48695a7006d00c4d4e681b8840acb003635d27c72f67bbc0b740"
+    },
+    "runtime/structs/shared.js": {
+      "bytes": 15811,
+      "gzipBytes": 4774,
+      "sha256": "751a883169f6cecc24c477a11572ff7a3d3f581f4e27b332e563894feb1edf1d"
+    },
+    "runtime/structs/structs.js": {
+      "bytes": 8908,
+      "gzipBytes": 2769,
+      "sha256": "f14f29161f41267050e9ee1ed65b8b850cd1adcd7a937a8e11cb06a5374ccd30"
+    },
+    "runtime/structs/sync.js": {
+      "bytes": 7713,
+      "gzipBytes": 2296,
+      "sha256": "9aa6e4c26e49ee4597beb4436504fc36fbe1b384eb226c6c25e30e4bc5d50f29"
+    },
+    "src/page.mjs": {
+      "bytes": 2599,
+      "gzipBytes": 952,
+      "sha256": "9d6525e69324577079474f63ae593a3ae52057ddea9a9c39a7518a9899fbead9"
+    },
+    "src/model.mjs": {
+      "bytes": 3130,
+      "gzipBytes": 1159,
+      "sha256": "e1d8b63ebf2ed25c71176313f047076041c8316dbdbbfb6ade455f4287e3ea70"
+    },
+    "src/layout.mjs": {
+      "bytes": 3943,
+      "gzipBytes": 1375,
+      "sha256": "1fcb85416d2b49f64862be98d9feb2efc4e33ad64cda8587ca29ba18f79310b2"
+    }
+  }
+}
