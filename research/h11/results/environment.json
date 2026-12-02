@@ -1,0 +1,787 @@
+{
+  "experiment": "H11",
+  "timestamp": "2026-12-02T10:27:45.531Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "logicalCpus": 24,
+  "memoryBytes": 33687650304,
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "product": "Edg/158.0.4370.45",
+    "headless": true
+  },
+  "packages": {
+    "@arv/threads": "0.2.0",
+    "@arv/threads-check": "0.2.0",
+    "typescript": "7.1.0-dev.20261011.1",
+    "playwright": "1.56.1"
+  },
+  "sourceSha256": {
+    "build.mjs": "f30e83f587a9f0c1eea75f308d5649510e06126108436f2dd98b5d7fc3a68f57",
+    "check.mjs": "ce5f40df11d6ee0f1b539229472c3aa83a06434b2116c041774142aa6e43b77b",
+    "index.html": "2c19662fd0145c50ee212e21e9f434eafeb040181fe8ecf4b12d83c456934ef6",
+    "measure.mjs": "e907d8cddbab4958a58d7ca372442cf0fea87f832a87caf6880e813b384982f2",
+    "package-lock.json": "dc6ad73e2947348cb3d2e0fed7cb6a015730f5379543cb50fe9c0f805b794744",
+    "package.json": "965d71a7e1cdb706a586cb08a6be26bbbdb44f14a12cf5cd9d033d5f2456695e",
+    "src/arv-job.ts": "243e797bdd40a5e899961cf4eef22c954055e534af1ad7319c25068563432c4b",
+    "src/mesh.d.mts": "e46cb37b1dd2a59daa1bf2854e2c926518c199d2dcba178ab849726277ba958a",
+    "src/mesh.mjs": "97ff91dd83fe1236df11343c57e6f9299f976f5e2db55b6137b9c6464f4cc00e",
+    "src/native-worker.mjs": "69a2e8cc999fbb47a246dd150b0912e73daab84e153859f2481840f0fe0d7ee8",
+    "src/page.mjs": "5e743496ee3a298e908f44f913674256e362d334438cf49912169229518c533a",
+    "src/world.mjs": "e68adb821ff3c0952891d2f87dcfe4ec3503e1886f4af507a069fbdb299ccfd4",
+    "tsconfig.json": "e157c17a6ae5df4b2ce39c20034e205b9e91ebef4cbb810f6e3969fe444e1080"
+  },
+  "buildSha256": "69310a4e5513e1bcb8c414e1fc055211e9d481af2e87dbe8eefefb4fae6934eb",
+  "modes": [
+    "seq",
+    "transfer",
+    "arv"
+  ],
+  "workers": 4,
+  "configurations": [
+    {
+      "side": 16,
+      "fixture": "mixed",
+      "count": 1,
+      "workload": "load"
+    },
+    {
+      "side": 16,
+      "fixture": "mixed",
+      "count": 2,
+      "workload": "load"
+    },
+    {
+      "side": 16,
+      "fixture": "mixed",
+      "count": 4,
+      "workload": "load"
+    },
+    {
+      "side": 16,
+      "fixture": "mixed",
+      "count": 8,
+      "workload": "load"
+    },
+    {
+      "side": 16,
+      "fixture": "empty",
+      "count": 4,
+      "workload": "load"
+    },
+    {
+      "side": 16,
+      "fixture": "solid",
+      "count": 4,
+      "workload": "load"
+    },
+    {
+      "side": 16,
+      "fixture": "mixed",
+      "count": 2,
+      "workload": "edit"
+    },
+    {
+      "side": 32,
+      "fixture": "mixed",
+      "count": 1,
+      "workload": "load"
+    },
+    {
+      "side": 32,
+      "fixture": "mixed",
+      "count": 2,
+      "workload": "load"
+    },
+    {
+      "side": 32,
+      "fixture": "mixed",
+      "count": 4,
+      "workload": "load"
+    },
+    {
+      "side": 32,
+      "fixture": "mixed",
+      "count": 8,
+      "workload": "load"
+    },
+    {
+      "side": 32,
+      "fixture": "empty",
+      "count": 4,
+      "workload": "load"
+    },
+    {
+      "side": 32,
+      "fixture": "solid",
+      "count": 4,
+      "workload": "load"
+    },
+    {
+      "side": 32,
+      "fixture": "mixed",
+      "count": 2,
+      "workload": "edit"
+    }
+  ],
+  "order": [
+    {
+      "modes": [
+        "transfer",
+        "seq",
+        "arv"
+      ],
+      "cases": [
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        }
+      ]
+    },
+    {
+      "modes": [
+        "seq",
+        "transfer",
+        "arv"
+      ],
+      "cases": [
+        {
+          "side": 32,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        }
+      ]
+    },
+    {
+      "modes": [
+        "seq",
+        "arv",
+        "transfer"
+      ],
+      "cases": [
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        }
+      ]
+    },
+    {
+      "modes": [
+        "arv",
+        "transfer",
+        "seq"
+      ],
+      "cases": [
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        }
+      ]
+    },
+    {
+      "modes": [
+        "transfer",
+        "arv",
+        "seq"
+      ],
+      "cases": [
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 32,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        }
+      ]
+    },
+    {
+      "modes": [
+        "arv",
+        "seq",
+        "transfer"
+      ],
+      "cases": [
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        }
+      ]
+    },
+    {
+      "modes": [
+        "arv",
+        "seq",
+        "transfer"
+      ],
+      "cases": [
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "edit"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 8,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 2,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 1,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "solid",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 32,
+          "fixture": "empty",
+          "count": 4,
+          "workload": "load"
+        },
+        {
+          "side": 16,
+          "fixture": "mixed",
+          "count": 4,
+          "workload": "load"
+        }
+      ]
+    }
+  ],
+  "blocks": 7,
+  "samples": 16,
+  "warmup": 2,
+  "smoke": false,
+  "engineBase": "85f8afd4f209953fa3a0d7784c59bd049734bf7c"
+}
