@@ -1,0 +1,91 @@
+{
+  "helpers": {
+    "F64": "__F64",
+    "I32": "__I32",
+    "capture": "__capture",
+    "countedRef": "__countedRef",
+    "newSharedArray": "__newSharedArray",
+    "outOfBounds": "__outOfBounds",
+    "register": "__register",
+    "release": "__release"
+  },
+  "workerEntry": "splineRange",
+  "files": {
+    "index.html": {
+      "sha256": "34aae0effc05d9f393777e868a63b0fab45ca7bb6fdcd670db0df1253b4ed2c5",
+      "bytes": 169
+    },
+    "src/arv.js": {
+      "sha256": "e47b5e1458d32c8d3c3ce8ff4c0d05db31509779edd9ca6cd8e52c1a3e61f3d7",
+      "bytes": 4853
+    },
+    "src/kernel.js": {
+      "sha256": "e98bf0dcf244d06c71f76f202ff30601c5c1a7477c8bedb1cb13060c38c409dd",
+      "bytes": 1492
+    },
+    "src/cpu.mjs": {
+      "sha256": "e78c822bc271ba828fd53e2e95d000ece562ebe47544b931d71817f65cfec6a8",
+      "bytes": 3038
+    },
+    "src/fixture.mjs": {
+      "sha256": "35390c527d6e88255ae6c838e4fea81e1abf7d3714eae6b40e9b9dae60e0e532",
+      "bytes": 1747
+    },
+    "src/gpu.mjs": {
+      "sha256": "bf81080e153980364657baf2ef89ae1f7215d89a8cb554e38d4013265c5f537a",
+      "bytes": 5364
+    },
+    "src/page.mjs": {
+      "sha256": "80f3e77a13d9d234eb566c5fa1972f0a6826755ad647e512dbfbd4e228129305",
+      "bytes": 2452
+    },
+    "src/reference.mjs": {
+      "sha256": "7847785ca55903e1394e32dc051fb326e139805a1f0b6b64268bd2f5dd0edf8c",
+      "bytes": 2127
+    },
+    "src/spline.wgsl": {
+      "sha256": "b855b894548e1ce6c9ea94e4a9a84db54a153a94a27b9fc4ef993c50bc47c8e1",
+      "bytes": 1395
+    },
+    "src/worker.mjs": {
+      "sha256": "44eb2d7b95c263e4ca44051717d7a337f3110f9fe5d6c8eadd07eb248f0f063d",
+      "bytes": 740
+    },
+    "runtime/browser.js": {
+      "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0",
+      "bytes": 9038
+    },
+    "runtime/chan.js": {
+      "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278",
+      "bytes": 15363
+    },
+    "runtime/heap.js": {
+      "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3",
+      "bytes": 584
+    },
+    "runtime/maps.js": {
+      "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e",
+      "bytes": 25228
+    },
+    "runtime/own.js": {
+      "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c",
+      "bytes": 71772
+    },
+    "runtime/runtime.js": {
+      "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4",
+      "bytes": 86456
+    },
+    "runtime/threads-worker.js": {
+      "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205",
+      "bytes": 2565
+    },
+    "runtime/threads.js": {
+      "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93",
+      "bytes": 2442
+    },
+    "runtime/modules.js": {
+      "sha256": "73a17145ddae6af0ea9e69d17b651943fb60f69e28839047df7db33edf8aca52",
+      "bytes": 67
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "experiment": "H13",
+  "timestamp": "2026-12-02T10:33:54.021Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "logicalCpus": 24,
+  "memoryBytes": 33687650304,
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 12120,
+        "subSysId": 1049104451,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.15.9191"
+      },
+      {
+        "vendorId": 32902,
+        "deviceId": 32103,
+        "subSysId": 1049104451,
+        "revision": 6,
+        "vendorString": "",
+        "deviceString": "Intel(R) Graphics",
+        "driverVendor": "",
+        "driverVersion": "32.0.101.8826"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)"
+  },
+  "packages": {
+    "@arv/threads": "0.2.0",
+    "@arv/threads-check": "0.2.0",
+    "typescript": "7.1.0-dev.20261011.1",
+    "playwright": "1.56.1"
+  },
+  "sourceSha256": {
+    "build.mjs": "80b64891b1d0fc50f1d24e160c179a0882e938a97bb0243ab57f28ef1beb56e3",
+    "index.html": "34aae0effc05d9f393777e868a63b0fab45ca7bb6fdcd670db0df1253b4ed2c5",
+    "measure.mjs": "cd39fbf1eb3c706c71c6a2072a9eb731e511472d423833fe1ecbcd38869f5bbf",
+    "package-lock.json": "0e61e94f345e8e132cd923e572c0adffca51b31789304a4519cae7220abbce9f",
+    "package.json": "d1e8e79854847306d5a5e7902dd1d5c82519eb12e176e49aecb952be83258e3c",
+    "src/arv.ts": "e47a5c659c4a112e0681281ef251d8a85ad0587dfe54db3c9cb8c2ee627bb491",
+    "src/cpu.mjs": "e78c822bc271ba828fd53e2e95d000ece562ebe47544b931d71817f65cfec6a8",
+    "src/fixture.mjs": "35390c527d6e88255ae6c838e4fea81e1abf7d3714eae6b40e9b9dae60e0e532",
+    "src/gpu.mjs": "bf81080e153980364657baf2ef89ae1f7215d89a8cb554e38d4013265c5f537a",
+    "src/kernel.ts": "77be7655467cb45d4b4ee285cf8c0796d441c0a644a146062fe61649c6551d98",
+    "src/page.mjs": "80f3e77a13d9d234eb566c5fa1972f0a6826755ad647e512dbfbd4e228129305",
+    "src/reference.mjs": "7847785ca55903e1394e32dc051fb326e139805a1f0b6b64268bd2f5dd0edf8c",
+    "src/spline.wgsl": "b855b894548e1ce6c9ea94e4a9a84db54a153a94a27b9fc4ef993c50bc47c8e1",
+    "src/worker.mjs": "44eb2d7b95c263e4ca44051717d7a337f3110f9fe5d6c8eadd07eb248f0f063d",
+    "tsconfig.json": "812bf9e058f2a5b3b3f7307561634b2896fabf718c94a4c3631b7a8f77973a3e"
+  },
+  "buildSha256": "6329b6830b9f793868118924685e5fd304af174e9e25f89c928e2325bf54ec2c",
+  "modes": [
+    "ts32",
+    "sab",
+    "arv",
+    "webgpu",
+    "ts64"
+  ],
+  "profiles": [
+    {
+      "id": "cubic",
+      "degree": 3,
+      "interior": [
+        0.125,
+        0.25,
+        0.375,
+        0.5,
+        0.625,
+        0.75,
+        0.875
+      ],
+      "seed": 2017
+    },
+    {
+      "id": "quintic-repeated",
+      "degree": 5,
+      "interior": [
+        0.125,
+        0.25,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.75,
+        0.875
+      ],
+      "seed": 7193
+    }
+  ],
+  "dimensions": 3,
+  "tolerances": {
+    "f32": {
+      "absolute": 0.000002,
+      "relative": 0.000003
+    },
+    "f64": {
+      "absolute": 2e-13,
+      "relative": 3e-13
+    }
+  },
+  "sizes": [
+    131072,
+    262144,
+    524288
+  ],
+  "coldSize": 64,
+  "order": [
+    {
+      "modes": [
+        "sab",
+        "webgpu",
+        "ts64",
+        "arv",
+        "ts32"
+      ],
+      "profiles": [
+        "quintic-repeated",
+        "cubic"
+      ],
+      "sizes": [
+        262144,
+        524288,
+        131072
+      ]
+    },
+    {
+      "modes": [
+        "ts32",
+        "webgpu",
+        "sab",
+        "ts64",
+        "arv"
+      ],
+      "profiles": [
+        "cubic",
+        "quintic-repeated"
+      ],
+      "sizes": [
+        262144,
+        524288,
+        131072
+      ]
+    },
+    {
+      "modes": [
+        "ts32",
+        "webgpu",
+        "ts64",
+        "sab",
+        "arv"
+      ],
+      "profiles": [
+        "quintic-repeated",
+        "cubic"
+      ],
+      "sizes": [
+        524288,
+        262144,
+        131072
+      ]
+    },
+    {
+      "modes": [
+        "sab",
+        "ts32",
+        "ts64",
+        "webgpu",
+        "arv"
+      ],
+      "profiles": [
+        "cubic",
+        "quintic-repeated"
+      ],
+      "sizes": [
+        262144,
+        524288,
+        131072
+      ]
+    },
+    {
+      "modes": [
+        "ts32",
+        "arv",
+        "webgpu",
+        "sab",
+        "ts64"
+      ],
+      "profiles": [
+        "cubic",
+        "quintic-repeated"
+      ],
+      "sizes": [
+        131072,
+        262144,
+        524288
+      ]
+    },
+    {
+      "modes": [
+        "sab",
+        "webgpu",
+        "arv",
+        "ts64",
+        "ts32"
+      ],
+      "profiles": [
+        "quintic-repeated",
+        "cubic"
+      ],
+      "sizes": [
+        524288,
+        262144,
+        131072
+      ]
+    },
+    {
+      "modes": [
+        "arv",
+        "ts64",
+        "webgpu",
+        "sab",
+        "ts32"
+      ],
+      "profiles": [
+        "cubic",
+        "quintic-repeated"
+      ],
+      "sizes": [
+        262144,
+        524288,
+        131072
+      ]
+    }
+  ],
+  "blocks": 7,
+  "sampleCount": 16,
+  "warmup": 6,
+  "lanes": 4,
+  "smoke": false
+}
