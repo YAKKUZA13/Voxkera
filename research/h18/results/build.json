@@ -1,0 +1,200 @@
+{
+  "h10BuildSha256": "de9365a1c26c40e39632b5144c3501a08db64f57c3d569565870d6553f17d72f",
+  "arvLowering": {
+    "helpers": {
+      "F64": "__F64",
+      "I32": "__I32",
+      "capture": "__capture",
+      "countedRef": "__countedRef",
+      "newSharedArray": "__newSharedArray",
+      "outOfBounds": "__outOfBounds",
+      "register": "__register",
+      "release": "__release",
+      "sharedStruct": "__sharedStruct"
+    },
+    "strideBytes": 56,
+    "fieldOffsetsBytes": [
+      8,
+      16,
+      24,
+      32,
+      40,
+      48
+    ]
+  },
+  "rust": "Builder: docker.io/library/rust@sha256:5b9332190bb3b9ece73b810cd1f1e9f06343b294ce184bcb067f0747d7d333ea (x86_64)\n\nrustc 1.93.0-nightly (b6d7ff3aa 2025-11-14)\nbinary: rustc\ncommit-hash: b6d7ff3aa71e48e2901b0900f8b5d98126b537ed\ncommit-date: 2025-11-14\nhost: x86_64-unknown-linux-gnu\nrelease: 1.93.0-nightly\nLLVM version: 21.1.5\ncargo 1.93.0-nightly (2d4fa1395 2025-11-12)\nwasm-bindgen 0.2.106\n\nBinding CLI SHA256: 3f3e7ae0c0a7448fcb00e9fc284477e0315ac0f1ff8328f32f6bf9ac7fe4b02c\nTarget: wasm32-unknown-unknown\nRust flags (threaded only): -C target-feature=+atomics,+bulk-memory -C link-arg=--shared-memory -C link-arg=--max-memory=1073741824 -C link-arg=--import-memory -C link-arg=--export=__wasm_init_tls -C link-arg=--export=__tls_size -C link-arg=--export=__tls_align -C link-arg=--export=__tls_base\nCargo: --locked --release, --features threaded -Z build-std=panic_abort,std for Rayon\nBinding: --target web\n\nh18 v0.1.0 (/tmp/h18)\n├── rayon v1.11.0\n│   ├── either v1.19.0\n│   ├── rayon-core v1.13.0\n│   │   ├── crossbeam-deque v0.8.8\n│   │   │   ├── crossbeam-epoch v0.9.21\n│   │   │   │   └── crossbeam-utils v0.8.23\n│   │   │   └── crossbeam-utils v0.8.23\n│   │   ├── crossbeam-utils v0.8.23\n│   │   └── wasm_sync v0.1.2\n│   │       ├── js-sys v0.3.83\n│   │       │   ├── once_cell v1.21.4\n│   │       │   └── wasm-bindgen v0.2.106\n│   │       │       ├── cfg-if v1.0.5\n│   │       │       ├── once_cell v1.21.4\n│   │       │       ├── wasm-bindgen-macro v0.2.106 (proc-macro)\n│   │       │       │   ├── quote v1.0.47\n│   │       │       │   │   └── proc-macro2 v1.0.107\n│   │       │       │   │       └── unicode-ident v1.0.27\n│   │       │       │   └── wasm-bindgen-macro-support v0.2.106\n│   │       │       │       ├── bumpalo v3.20.4\n│   │       │       │       ├── proc-macro2 v1.0.107 (*)\n│   │       │       │       ├── quote v1.0.47 (*)\n│   │       │       │       ├── syn v2.0.119\n│   │       │       │       │   ├── proc-macro2 v1.0.107 (*)\n│   │       │       │       │   ├── quote v1.0.47 (*)\n│   │       │       │       │   └── unicode-ident v1.0.27\n│   │       │       │       └── wasm-bindgen-shared v0.2.106\n│   │       │       │           └── unicode-ident v1.0.27\n│   │       │       └── wasm-bindgen-shared v0.2.106\n│   │       │           └── unicode-ident v1.0.27\n│   │       │       [build-dependencies]\n│   │       │       └── rustversion v1.0.23 (proc-macro)\n│   │       ├── wasm-bindgen v0.2.106 (*)\n│   │       └── web-sys v0.3.83\n│   │           ├── js-sys v0.3.83 (*)\n│   │           └── wasm-bindgen v0.2.106 (*)\n│   └── wasm_sync v0.1.2 (*)\n├── wasm-bindgen v0.2.106 (*)\n└── wasm-bindgen-rayon v1.3.0\n    ├── crossbeam-channel v0.5.17\n    │   └── crossbeam-utils v0.8.23\n    ├── js-sys v0.3.83 (*)\n    ├── rayon v1.11.0 (*)\n    └── wasm-bindgen v0.2.106 (*)\n",
+  "toolchainProbes": {
+    "date": "2026-12-02",
+    "windowsNative": {
+      "nightly": "nightly-2025-11-15",
+      "distribution": "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-gnu/rustup-init.exe",
+      "rustup": "1.29.3",
+      "bindingRelease": "https://github.com/wasm-bindgen/wasm-bindgen/releases/tag/0.2.106",
+      "bindingCliSha256": "2f5e333ccb015713acb78b37a98296c03629bd2ff0f5272a72752faa68d1ee38",
+      "probes": [
+        {
+          "command": "rustup run nightly-2025-11-15-x86_64-pc-windows-gnu rustc -Vv",
+          "status": "blocked",
+          "message": "error: command failed: 'rustc': Политика управления приложениями заблокировала этот файл. (os error 4551)"
+        },
+        {
+          "command": "rustup run nightly-2025-11-15-x86_64-pc-windows-msvc rustc -Vv",
+          "status": "blocked",
+          "message": "error: command failed: 'rustc': Политика управления приложениями заблокировала этот файл. (os error 4551)"
+        },
+        {
+          "command": "wasm-bindgen-0.2.106-x86_64-pc-windows-msvc/wasm-bindgen.exe -V",
+          "status": "blocked",
+          "message": "Сбой выполнения программы wasm-bindgen.exe: Политика управления приложениями заблокировала этот файл"
+        }
+      ]
+    },
+    "linuxDocker": {
+      "dockerServer": "linux/amd64",
+      "wslDistributions": [
+        "docker-desktop"
+      ],
+      "buildPurpose": "Build portable Wasm artifacts for the Windows Edge benchmark"
+    }
+  },
+  "sourceSha256": {
+    "measure.mjs": "75f9d21abbc6c3be26bdc38aed737170ce75132b5b698c40b8ff9d5631a30269",
+    "build-wasm.ps1": "c7e57c7edcb5c278a0c4fb48906849fb1d32727808866c9487f6ecf0e2ab15f1",
+    "build-wasm.sh": "64df9353b9fd43c35b3fd98cee3df174c024f38a006ad85451df5ac16b2de7c9",
+    "rust/Cargo.toml": "e110303f482132319fe548b9f07bda24b40ea2ca0f0f9f4d77c576cd7a8bf6cd",
+    "rust/Cargo.lock": "7913d9dd5a3cd32f58325a7d2c9b1bf74d6b73f35829130ac70a87a1cbba94af",
+    "rust/src/lib.rs": "338ef3de5ecd33211aa20e02cc34bd0f23995b3220dbabd14aebfb40890e96bb",
+    "src/ts.ts": "9621a13dccc3cb5f9f3308720c759f22d13ab3d7e475642093a8697cc010fb4f",
+    "src/rayon-worker.mjs": "17322e4c222b912bbd10cd29bbf353d8e41b40b06d3c2722a4dfe896409629f0",
+    "src/wasm.mjs": "0a5272e6f7bea09aa3d3d1c404e39094c2d7903704a21ad1e9e821e0426eaa1e",
+    "src/page.mjs": "91fc01bfc046552d060a83114f71405103128952a38f3c1bde13196efadb2dd3",
+    "toolchain-probes.json": "0c650e5c92587a9bde6c8315c052d7c8007e1376f9d050f24728c5df45cb69a9"
+  },
+  "files": {
+    "/h18.html": {
+      "sha256": "5ae730197ccdbda4c27a1580ba340e8e8c41c993452a63ad46424e69a2f0ad05",
+      "bytes": 106,
+      "gzipBytes": 109
+    },
+    "/h18/page.mjs": {
+      "sha256": "91fc01bfc046552d060a83114f71405103128952a38f3c1bde13196efadb2dd3",
+      "bytes": 2953,
+      "gzipBytes": 1158
+    },
+    "/h18/rayon-worker.mjs": {
+      "sha256": "17322e4c222b912bbd10cd29bbf353d8e41b40b06d3c2722a4dfe896409629f0",
+      "bytes": 505,
+      "gzipBytes": 280
+    },
+    "/h18/ts.js": {
+      "sha256": "e8b2e5b3e737c84cf9c17941a2bf77e8d5e1cc7bd4d66b6eb4b95b8bafcefaee",
+      "bytes": 1075,
+      "gzipBytes": 475
+    },
+    "/h18/wasm.mjs": {
+      "sha256": "0a5272e6f7bea09aa3d3d1c404e39094c2d7903704a21ad1e9e821e0426eaa1e",
+      "bytes": 3502,
+      "gzipBytes": 1265
+    },
+    "/runtime/browser.js": {
+      "sha256": "341c7db5cad05aa5faafb50e61b6c88bbfc928a71d2918ab6d98d2aa0cf91fc0",
+      "bytes": 9038,
+      "gzipBytes": 3333
+    },
+    "/runtime/chan.js": {
+      "sha256": "85544852963df750f467525737809ddec27b9e0b408626dd450c6ca9fda16278",
+      "bytes": 15363,
+      "gzipBytes": 4845
+    },
+    "/runtime/heap.js": {
+      "sha256": "e1c5d5cc9d12a7c02f946356d78d76eee9a85e1aec5438b2bbda15b2670171f3",
+      "bytes": 584,
+      "gzipBytes": 365
+    },
+    "/runtime/maps.js": {
+      "sha256": "aa9aaeb46b58da57c0822ef1ff9aa20694a3700acf61ad643e85e50f7a95778e",
+      "bytes": 25228,
+      "gzipBytes": 7227
+    },
+    "/runtime/modules.js": {
+      "sha256": "73a17145ddae6af0ea9e69d17b651943fb60f69e28839047df7db33edf8aca52",
+      "bytes": 67,
+      "gzipBytes": 79
+    },
+    "/runtime/own.js": {
+      "sha256": "a2987d7c4c5f7a4562d7cc488a593aedaed75e6deb901e63250fd73b74eb933c",
+      "bytes": 71772,
+      "gzipBytes": 21642
+    },
+    "/runtime/runtime.js": {
+      "sha256": "2b79abc12bb9ab6ee0cf18005be0d9710965063ec06aae402f772886d088ecf4",
+      "bytes": 86456,
+      "gzipBytes": 26433
+    },
+    "/runtime/threads-worker.js": {
+      "sha256": "e94b4dd216ac79a8079211c90a4ff62b55b3d8d2aa7db01ad8d522ea7df0c205",
+      "bytes": 2565,
+      "gzipBytes": 1096
+    },
+    "/runtime/threads.js": {
+      "sha256": "96ec2e9493f203a7567b1a588b47f07e3d7d82736a7fa14d4bff9d3982dc8a93",
+      "bytes": 2442,
+      "gzipBytes": 958
+    },
+    "/src/arv.js": {
+      "sha256": "cfea54e665518768d4c185918682a9a633491bb4c1dcd60ee1afb4ef1f26db02",
+      "bytes": 2471,
+      "gzipBytes": 880
+    },
+    "/src/page.mjs": {
+      "sha256": "b47dc895298ecea50b0993b0b09116331eb2caef0c554fb09810fc843ac9cb50",
+      "bytes": 2412,
+      "gzipBytes": 963
+    },
+    "/src/reference.mjs": {
+      "sha256": "ccc44f80da754c6b4adc5d588c0f1107d4fecfb49c31269005ae89751d7f1734",
+      "bytes": 1167,
+      "gzipBytes": 506
+    },
+    "/src/sab-worker.js": {
+      "sha256": "dd60bfe13de32610c453851e1dc00b3ecdeaf3539067dd36387644c9cf1b6df9",
+      "bytes": 1723,
+      "gzipBytes": 594
+    },
+    "/src/sab.js": {
+      "sha256": "e6436b1ac3672f8e24a6fe32e572ce2e0b836962427df4bd99b9108aab75a56d",
+      "bytes": 2560,
+      "gzipBytes": 947
+    },
+    "/src/work.js": {
+      "sha256": "a42518058514af607cd5aff7976730cbd243e949c131aaa2ccb9d9051dcdbf4a",
+      "bytes": 900,
+      "gzipBytes": 328
+    },
+    "/wasm/rayon/h18_bg.wasm": {
+      "sha256": "b722c9375d0dc958179f937773148c5835ad8a96bdb4a96eb76a7367cfc9f510",
+      "bytes": 138408,
+      "gzipBytes": 48483
+    },
+    "/wasm/rayon/h18.js": {
+      "sha256": "92b54dd5edb61d84a1c1cdda5b80741007891434763866ac1cc4d1fbc5a7d6dd",
+      "bytes": 11484,
+      "gzipBytes": 2871
+    },
+    "/wasm/rayon/snippets/wasm-bindgen-rayon-38edf6e439f6d70d/src/workerHelpers.no-bundler.js": {
+      "sha256": "9801503f464f848c6c7405462fca9a5c721556904c5fee5ee0afcb0887ea1b7f",
+      "bytes": 2947,
+      "gzipBytes": 1453
+    },
+    "/wasm/wasm/h18_bg.wasm": {
+      "sha256": "cd30d681da32536a0c5e8c6159dfa135ba9844d8b74058276eee415690402379",
+      "bytes": 19222,
+      "gzipBytes": 8956
+    },
+    "/wasm/wasm/h18.js": {
+      "sha256": "d8382c939d5287b6d3e424deda34f4b51c88e363884b69c8b3c0cf2fe05c3226",
+      "bytes": 6459,
+      "gzipBytes": 1813
+    }
+  }
+}
