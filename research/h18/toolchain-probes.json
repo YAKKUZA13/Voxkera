@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-02",
+  "windowsNative": {
+    "nightly": "nightly-2025-11-15",
+    "distribution": "https://static.rust-lang.org/rustup/dist/x86_64-pc-windows-gnu/rustup-init.exe",
+    "rustup": "1.29.3",
+    "bindingRelease": "https://github.com/wasm-bindgen/wasm-bindgen/releases/tag/0.2.106",
+    "bindingCliSha256": "2f5e333ccb015713acb78b37a98296c03629bd2ff0f5272a72752faa68d1ee38",
+    "probes": [
+      {
+        "command": "rustup run nightly-2025-11-15-x86_64-pc-windows-gnu rustc -Vv",
+        "status": "blocked",
+        "message": "error: command failed: 'rustc': Политика управления приложениями заблокировала этот файл. (os error 4551)"
+      },
+      {
+        "command": "rustup run nightly-2025-11-15-x86_64-pc-windows-msvc rustc -Vv",
+        "status": "blocked",
+        "message": "error: command failed: 'rustc': Политика управления приложениями заблокировала этот файл. (os error 4551)"
+      },
+      {
+        "command": "wasm-bindgen-0.2.106-x86_64-pc-windows-msvc/wasm-bindgen.exe -V",
+        "status": "blocked",
+        "message": "Сбой выполнения программы wasm-bindgen.exe: Политика управления приложениями заблокировала этот файл"
+      }
+    ]
+  },
+  "linuxDocker": {
+    "dockerServer": "linux/amd64",
+    "wslDistributions": ["docker-desktop"],
+    "buildPurpose": "Build portable Wasm artifacts for the Windows Edge benchmark"
+  }
+}
