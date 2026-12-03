@@ -10,8 +10,13 @@ import '@babylonjs/core/Culling/ray.js';
 import { createVoxelStage, collectRigMeshes } from '@voxkera/voxel-babylon';
 import { loadAssetFamily, MAX_ASSET_BYTES } from './asset-family.js';
 import { RelayGame, cellLocations, relay } from './game-state.js';
+import { createReplayTrace } from './replay-trace.js';
 import './style.css';
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id)! as T;
+const query = new URLSearchParams(location.search);
+const trace = query.get('replay-trace') === '1' ? createReplayTrace() : undefined;
+const startupTask = trace?.start('startup');
+if (trace) Object.assign(window, { __relayTrace: { drain: trace.drain } });
 const canvas = get<HTMLCanvasElement>('game'), engine = new Engine(canvas, true, { preserveDrawingBuffer: true });
 const scene = new Scene(engine), camera = new ArcRotateCamera('arena-camera', Math.PI / 4, .85, 24, Vector3.Zero(), scene);
 camera.attachControl(canvas, true); camera.lowerBetaLimit = .45; camera.upperBetaLimit = 1.3;
@@ -39,6 +44,25 @@ let viewBase = 19, capturing = false;
 let lastPick: {mesh:string|null;x?:number;z?:number} | undefined;
 const controller = new AbortController(), keys = new Set<string>();
 const notice = (message: string) => { get('notice').textContent = message; };
+let pendingReadyRender: number | undefined;
+const pendingInputs: number[] = [];
+function resourceCounts() {
+  return {
+    meshes: scene.meshes.length, nodes: scene.transformNodes.length,
+    materials: scene.materials.length, geometries: scene.geometries.length,
+    instances: family?.template.liveInstances ?? 0, coreInstances: coreFamily?.template.liveInstances ?? 0,
+  };
+}
+function accept(task: number | undefined) {
+  if (!trace || task === undefined || !family) return;
+  if (pendingReadyRender !== undefined) trace.mark(pendingReadyRender, 'superseded');
+  trace.mark(task, 'accepted', { hash: family.hash, ...resourceCounts() });
+  pendingReadyRender = task;
+}
+function recordFailure(task: number | undefined, current: boolean, error: unknown) {
+  if (current) get('load-error').textContent = String(error);
+  trace?.mark(task, current ? 'failed' : 'cancelled');
+}
 function round() {
   actors.forEach(a => a.dispose()); cores.forEach(c => c?.dispose());
   game = new RelayGame(); gesture = 0; animationTime = 0; currentClip = ''; keys.clear();
@@ -63,13 +87,23 @@ function interact() {
   gesture = .8; currentClip = 'alert'; actors[0]!.play('alert', { fadeSeconds: .08 }); update(); canvas.focus();
 }
 get<HTMLButtonElement>('interact').onclick = interact;
-get<HTMLButtonElement>('restart').onclick = get<HTMLButtonElement>('play-again').onclick = () => { round(); canvas.focus(); };
+function restart() {
+  const task = trace?.start('restart');
+  round();
+  if (actors.length) accept(task);
+  else trace?.mark(task, 'cancelled');
+}
+get<HTMLButtonElement>('restart').onclick = get<HTMLButtonElement>('play-again').onclick = () => { restart(); canvas.focus(); };
+const gameKeys = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE','KeyR']);
 const keyDown = (event: KeyboardEvent) => {
   if (event.target instanceof Element && event.target.closest('input,button,select,textarea')) return;
-  if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE','KeyR'].includes(event.code)) event.preventDefault();
+  if (gameKeys.has(event.code)) {
+    event.preventDefault();
+    if (trace && !event.repeat && actors.length) pendingInputs.push(trace.start('input', { code: event.code }));
+  }
   keys.add(event.code);
   if (!event.repeat && ['Space','KeyE'].includes(event.code)) interact();
-  if (!event.repeat && event.code === 'KeyR') round();
+  if (!event.repeat && event.code === 'KeyR') restart();
 };
 const keyUp = (event: KeyboardEvent) => { keys.delete(event.code); }, blur = () => keys.clear();
 window.addEventListener('keydown', keyDown); window.addEventListener('keyup', keyUp); window.addEventListener('blur', blur);
@@ -103,36 +137,63 @@ const observer = scene.onBeforeRenderObservable.add(() => {
   cores.forEach((core,i) => { if (core && i !== game.carrying) core.root.rotation.y += dt * .6; });
 });
 const resize = () => { engine.resize(); viewBase = Math.max(19, 21 / Math.max(.3, engine.getRenderWidth()/engine.getRenderHeight())); stage.setViewHeight(viewBase * camera.radius / 24); };
-window.addEventListener('resize', resize); resize(); engine.runRenderLoop(() => scene.render());
-async function load(bytes: Uint8Array) {
+window.addEventListener('resize', resize); resize();
+engine.runRenderLoop(trace ? () => {
+  const start = performance.now();
+  scene.render();
+  const end = trace.frame(start);
+  for (const task of pendingInputs) trace.mark(task, 'input-rendered', {}, end);
+  pendingInputs.length = 0;
+  if (pendingReadyRender !== undefined && scene.isReady()) {
+    trace.mark(pendingReadyRender, 'ready-render', {}, end);
+    pendingReadyRender = undefined;
+  }
+} : () => scene.render());
+async function load(bytes: Uint8Array, task: number | undefined) {
   const ticket = ++epoch; get('load-error').textContent = '';
   try {
-    const next = await loadAssetFamily(scene, bytes, { clips: ['scan','flap','alert'], sockets: ['chest-effect'] }, controller.signal);
-    if (disposed || ticket !== epoch) { next.dispose(); return; }
+    const next = await loadAssetFamily(scene, bytes, { clips: ['scan','flap','alert'], sockets: ['chest-effect'] }, controller.signal,
+      trace ? phase => trace.mark(task, phase) : undefined);
+    if (disposed || ticket !== epoch) { next.dispose(); trace?.mark(task, 'cancelled'); return; }
     actors.forEach(a => a.dispose()); actors = []; cores.forEach(c => c?.dispose()); cores = []; family?.dispose(); family = next;
     get('asset-name').textContent = next.recipe.id; get('asset-hash').textContent = next.hash; document.body.dataset.gameReady = next.hash;
-    round(); canvas.focus();
-  } catch (e) { if (!disposed && ticket === epoch) get('load-error').textContent = String(e); }
+    round(); canvas.focus(); accept(task);
+  } catch (e) { recordFailure(task, !disposed && ticket === epoch, e); }
 }
 const file = get<HTMLInputElement>('asset-import');
 file.onchange = async () => { const selected = file.files?.[0]; file.value = ''; if (!selected) return;
   const ticket = ++epoch;
-  try { if (selected.size > MAX_ASSET_BYTES) throw new Error('Asset exceeds 1 MB'); const bytes = new Uint8Array(await selected.arrayBuffer()); if (!disposed && ticket === epoch) await load(bytes); }
-  catch (e) { if (!disposed && ticket === epoch) get('load-error').textContent = String(e); }
+  const task = trace?.start('import', { bytes: selected.size });
+  try {
+    if (selected.size > MAX_ASSET_BYTES) throw new Error('Asset exceeds 1 MB');
+    const bytes = new Uint8Array(await selected.arrayBuffer());
+    if (disposed || ticket !== epoch) { trace?.mark(task, 'cancelled'); return; }
+    trace?.mark(task, 'file-read');
+    await load(bytes, task);
+  } catch (e) { recordFailure(task, !disposed && ticket === epoch, e); }
 };
 async function fetchBytes(url: string) { const r = await fetch(url, {signal:controller.signal}); if (!r.ok) throw new Error(`Asset HTTP ${r.status}`); return new Uint8Array(await r.arrayBuffer()); }
 void (async () => { try {
   const [core, owl] = await Promise.all([fetchBytes('/assets/cell.json'), fetchBytes('/assets/studio-owl.json')]);
-  coreFamily = await loadAssetFamily(scene, core, {clips:[],sockets:['anchor']}, controller.signal); await load(owl);
-} catch(e) { if (!disposed) get('load-error').textContent = String(e); } finally { if (!disposed) file.disabled = false; } })();
+  trace?.mark(startupTask, 'assets-fetched', { coreBytes: core.length, courierBytes: owl.length });
+  coreFamily = await loadAssetFamily(scene, core, {clips:[],sockets:['anchor']}, controller.signal,
+    trace ? phase => trace.mark(startupTask, `core-${phase}`) : undefined);
+  await load(owl, startupTask);
+} catch(e) { recordFailure(startupTask, !disposed, e); } finally { if (!disposed) file.disabled = false; } })();
 function dispose() {
-  if (disposed) return; disposed = true; epoch++; controller.abort();
+  if (disposed) return;
+  const task = trace?.start('dispose', resourceCounts());
+  disposed = true; epoch++; controller.abort();
   window.removeEventListener('resize', resize); window.removeEventListener('keydown', keyDown); window.removeEventListener('keyup', keyUp); window.removeEventListener('blur', blur);
   scene.onPointerObservable.remove(pointer); scene.onBeforeRenderObservable.remove(observer); engine.stopRenderLoop();
   actors.forEach(a => a.dispose()); cores.forEach(c => c?.dispose()); family?.dispose(); coreFamily?.dispose(); stage.dispose(); scene.dispose(); engine.dispose();
+  trace?.mark(pendingReadyRender, 'cancelled');
+  for (const input of pendingInputs) trace?.mark(input, 'cancelled');
+  trace?.mark(task, 'disposed', resourceCounts());
+  trace?.stop();
 }
 window.addEventListener('pagehide', dispose, {once:true});
-if (new URLSearchParams(location.search).get('game-test') === '1') Object.assign(window, { __relay: {
+if (query.get('game-test') === '1') Object.assign(window, { __relay: {
   state() {
     const point = actors[0]?.sockets.get('chest-effect'), anchor = game.carrying === null ? undefined : cores[game.carrying]?.sockets.get('anchor'); point?.computeWorldMatrix(true); anchor?.computeWorldMatrix(true);
     const a = actors[0] && collectRigMeshes(actors[0].root), b = actors[1] && collectRigMeshes(actors[1].root);
