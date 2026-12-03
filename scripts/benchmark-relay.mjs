@@ -14,6 +14,8 @@ const { values } = parseArgs({ options: {
   smoke: { type: 'boolean' },
   models: { type: 'boolean' },
   terrain: { type: 'boolean' },
+  diagnostics: { type: 'boolean' },
+  angle: { type: 'string' },
   channel: { type: 'string' },
   browser: { type: 'string' },
   software: { type: 'boolean' },
@@ -30,6 +32,7 @@ function positiveInt(option, fallback) {
   return Number(value);
 }
 assert.ok(!(values.models && values.terrain), 'Select a single benchmark scenario');
+assert.ok(!values.diagnostics || values.terrain, '--diagnostics requires the terrain benchmark');
 const settings = {
   blocks: positiveInt('blocks', values.smoke ? 1 : 7),
   viewport: { width: 1280, height: 800 },
@@ -38,7 +41,7 @@ if (values.terrain) {
   const terrainCases = ['empty', 'solid', 'checkerboard', 'mixed'].map(fixture => ({ fixture, side: 16 }));
   if (!values.smoke) terrainCases.push({ fixture: 'mixed', side: 32 });
   Object.assign(settings, {
-    terrainCases, seed: 417, checkEachEdit: Boolean(values.smoke),
+    terrainCases, seed: 417, checkEachEdit: Boolean(values.smoke), diagnostics: Boolean(values.diagnostics),
     motionSteps: values.smoke ? { walk: 10, sprint: 4, teleport: 4, oscillate: 6 } : { walk: 36, sprint: 12, teleport: 6, oscillate: 18 },
     brushSteps: values.smoke ? 5 : 10,
   });
@@ -51,7 +54,9 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const browsers = { chromium, firefox, webkit };
 const browserName = values.browser ?? 'chromium';
 assert.ok(Object.hasOwn(browsers, browserName), 'Use --browser=chromium, firefox, or webkit');
-assert.ok(browserName === 'chromium' || (!values.channel && !values.software), '--channel and --software require Chromium');
+assert.ok(browserName === 'chromium' || (!values.channel && !values.software && !values.angle && !values.diagnostics),
+  '--channel, --software, --angle and --diagnostics require Chromium');
+assert.ok(!values.angle || (['gl', 'd3d11'].includes(values.angle) && !values.software), 'Use --angle=gl or --angle=d3d11 without --software');
 const scenario = values.terrain ? 'terrain' : values.models ? 'models' : 'relay';
 const { label, directory, asset } = {
   terrain: { label: 'Voxkera terrain', directory: 'terrain' },
@@ -232,7 +237,7 @@ const server = await preview({
 });
 let browser;
 try {
-  const args = values.software ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
+  const args = values.software ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : values.angle ? [`--use-angle=${values.angle}`] : [];
   browser = await browsers[browserName].launch({ channel: values.channel, headless: true, args,
     ...(browserName === 'firefox' ? { firefoxUserPrefs: { 'webgl.force-enabled': true } } : {}) });
   let renderer;

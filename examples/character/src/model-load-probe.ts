@@ -1,44 +1,9 @@
 import type { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
 import type { Scene } from '@babylonjs/core/scene.js';
+import { createGpuTimer } from '../../benchmark-support/gpu-timer.js';
 
 type Frame = { start: number; intervalMs?: number; sceneMs: number };
 type Input = { at: number; handledAt: number; renderedAt?: number };
-type TimerExtension = { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number };
-
-function gpuTimers(scene: Scene) {
-  const gl = scene.getEngine().getRenderingCanvas()?.getContext('webgl2');
-  const ext = gl?.getExtension('EXT_disjoint_timer_query_webgl2') as TimerExtension | null | undefined;
-  const samples: { start: number; gpuMs: number }[] = [];
-  if (!gl || !ext) return { before() {}, after() {}, stop() {}, samples, supported: false, disjoint: 0, unresolved: 0 };
-  const pending: { start: number; query: WebGLQuery }[] = [];
-  let active: WebGLQuery | null = null, disjoint = 0, unresolved = 0;
-  function clear() {
-    for (const { query } of pending.splice(0)) gl!.deleteQuery(query);
-  }
-  return {
-    supported: true, samples,
-    get disjoint() { return disjoint; },
-    get unresolved() { return unresolved; },
-    before() {
-      if (gl.getParameter(ext.GPU_DISJOINT_EXT)) { disjoint += pending.length; clear(); return; }
-      while (pending.length && gl.getQueryParameter(pending[0]!.query, gl.QUERY_RESULT_AVAILABLE)) {
-        const { start, query } = pending.shift()!;
-        samples.push({ start, gpuMs: gl.getQueryParameter(query, gl.QUERY_RESULT) / 1e6 });
-        gl.deleteQuery(query);
-      }
-      if (pending.length >= 8) return;
-      active = gl.createQuery();
-      if (active) gl.beginQuery(ext.TIME_ELAPSED_EXT, active);
-    },
-    after(start: number) {
-      if (!active) return;
-      gl.endQuery(ext.TIME_ELAPSED_EXT);
-      pending.push({ start, query: active });
-      active = null;
-    },
-    stop() { unresolved = pending.length; clear(); },
-  };
-}
 
 export function createModelLoadProbe(scene: Scene, camera: ArcRotateCamera) {
   let previousFrame: number | undefined, frameStart = 0;
@@ -77,7 +42,7 @@ export function createModelLoadProbe(scene: Scene, camera: ArcRotateCamera) {
       ? new PerformanceObserver(entries => collect(entries.getEntries())) : undefined;
     observer?.observe({ type: 'longtask' });
     return { alpha: camera.alpha, input: undefined as Input | undefined, frames: [] as Frame[],
-      longTasks, observer, collect, gpu: gpuTimers(scene) };
+      longTasks, observer, collect, gpu: createGpuTimer(scene.getEngine().getRenderingCanvas()) };
   }
   function stop() {
     if (!run) return;
