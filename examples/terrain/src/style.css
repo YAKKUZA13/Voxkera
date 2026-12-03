@@ -1,0 +1,27 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #191f25;
+  color: #eef4fa;
+}
+
+body {
+  margin: 0;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  padding: .75rem 1rem;
+}
+
+h1 { margin: 0; font-size: 1.2rem; }
+#terrain-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+button, select { font: inherit; padding: .35rem .55rem; }
+output { color: #b6c8d7; }
+canvas { width: 100%; height: 100%; display: block; touch-action: none; }

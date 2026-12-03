@@ -31,7 +31,7 @@
   ],
   "scripts": {
     "build:pkgs": "node scripts/build.mjs",
-    "build": "npm run build:pkgs && npm --workspace @voxkera/example-character run build && npm --workspace @voxkera/example-asset-game run build",
+    "build": "npm run build:pkgs && npm --workspace @voxkera/example-character run build && npm --workspace @voxkera/example-asset-game run build && npm --workspace @voxkera/example-terrain run build",
     "typecheck": "node scripts/build.mjs --typecheck",
     "check:boundaries": "node scripts/check-boundaries.mjs",
     "test": "node scripts/test.mjs",
@@ -49,6 +49,7 @@
     "benchmark:streaming": "node research/e6/run.mjs",
     "benchmark:relay": "node scripts/benchmark-relay.mjs",
     "benchmark:models": "node scripts/benchmark-relay.mjs --models",
+    "benchmark:terrain": "node scripts/benchmark-relay.mjs --terrain",
     "release:prepare": "node scripts/prepare-release.mjs",
     "smoke:release": "node scripts/smoke-release.mjs",
     "smoke:arpg": "node scripts/smoke-arpg-consumer.mjs"

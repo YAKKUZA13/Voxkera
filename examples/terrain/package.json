@@ -1,0 +1,15 @@
+{
+  "name": "@voxkera/example-terrain",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@babylonjs/core": "7.54.3",
+    "@voxkera/voxel-babylon": "0.2.0",
+    "@voxkera/voxel-core": "0.2.0"
+  }
+}

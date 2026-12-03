@@ -24,6 +24,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run benchmark:relay -- --smoke --software
       - run: npm run benchmark:models -- --smoke --software
+      - run: npm run benchmark:terrain -- --smoke --software
       - run: npm run smoke:browser
       - uses: actions/upload-artifact@v6
         if: always()

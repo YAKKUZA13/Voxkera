@@ -1,0 +1,227 @@
+import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
+import { Engine } from '@babylonjs/core/Engines/engine.js';
+import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
+import { Color4 } from '@babylonjs/core/Maths/math.color.js';
+import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
+import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
+import { Scene } from '@babylonjs/core/scene.js';
+import { applyGreedyGeometry } from '@voxkera/voxel-babylon';
+import type { GreedyGeometry } from '@voxkera/voxel-core';
+import { meshChunk } from './mesh.js';
+import { chunkIds, makeWorld, type Fixture, type Point, type World } from './world.js';
+import './style.css';
+
+type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
+type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[] };
+
+const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
+const engine = new Engine(canvas, true);
+const scene = new Scene(engine);
+scene.clearColor = new Color4(.09, .14, .2, 1);
+const camera = new ArcRotateCamera('terrain-camera', -Math.PI / 2, .95, 22, Vector3.Zero(), scene);
+camera.attachControl(canvas, true);
+const light = new HemisphericLight('terrain-sky', new Vector3(.3, 1, -.4), scene);
+light.groundColor.set(.29, .31, .35);
+const material = new StandardMaterial('terrain', scene);
+material.specularColor.setAll(0);
+const status = document.querySelector<HTMLOutputElement>('#terrain-status')!;
+const published = new Map<number, { mesh: Mesh | undefined; geometry: GreedyGeometry }>();
+const activeIds = new Map<Mesh, number>();
+let world: World, previousFrame: number | undefined, task = 0, generation = 0;
+let waiter: { ready: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
+
+const resources = () => ({ meshes: scene.meshes.length, geometries: scene.geometries.length });
+const resize = () => engine.resize();
+window.addEventListener('resize', resize);
+engine.runRenderLoop(() => {
+  const start = performance.now();
+  scene.render();
+  const end = performance.now();
+  const intervalMs = previousFrame === undefined ? undefined : start - previousFrame;
+  previousFrame = start;
+  if (!waiter || (waiter.ready && !scene.isReady())) return;
+  const active = scene.getActiveMeshes();
+  const visible: number[] = [];
+  for (let i = 0; i < active.length; i++) {
+    const mesh = active.data[i];
+    if (mesh instanceof Mesh && activeIds.has(mesh)) visible.push(activeIds.get(mesh)!);
+  }
+  visible.sort((a, b) => a - b);
+  const current = waiter;
+  waiter = undefined;
+  clearTimeout(current.timeout);
+  current.resolve({ start, end, intervalMs, visible, position: camera.position.asArray(), target: camera.target.asArray() });
+});
+
+function frame(ready = false) {
+  if (waiter) throw new Error('Already waiting for a terrain frame');
+  return new Promise<Frame>((resolve, reject) => {
+    const timeout = window.setTimeout(() => {
+      waiter = undefined;
+      reject(new Error('Terrain frame timeout'));
+    }, 20_000);
+    waiter = { ready, resolve, reject, timeout };
+  });
+}
+
+function remove(mesh: Mesh | undefined) {
+  if (!mesh) return;
+  activeIds.delete(mesh);
+  mesh.dispose();
+}
+
+function clear() {
+  for (const { mesh } of published.values()) remove(mesh);
+  published.clear();
+  return resources();
+}
+
+function pose(x: number, z: number) {
+  camera.setTarget(new Vector3(x, world.side * .45, z), false, false, true);
+}
+
+function publish(ids: readonly number[]) {
+  const next = new Map<number, { mesh: Mesh | undefined; geometry: GreedyGeometry }>();
+  const traces = [];
+  try {
+    for (const id of ids) {
+      const { geometry, trace } = meshChunk(world, id);
+      const mesh = trace.quads ? new Mesh(`terrain:${id}`, scene) : undefined;
+      next.set(id, { mesh, geometry });
+      if (mesh) {
+        mesh.material = material;
+        mesh.isPickable = false;
+        applyGreedyGeometry(mesh, geometry);
+      }
+      const submittedAt = performance.now();
+      const indexBuffer = mesh?.geometry?.getIndexBuffer();
+      if (mesh && (!indexBuffer || mesh.getTotalIndices() !== geometry.indices.length ||
+        mesh.getTotalVertices() !== geometry.positions.length / 3)) throw new Error('Incomplete Babylon terrain upload');
+      const indicesBytes = geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
+      const outputBytes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length) + indicesBytes;
+      traces.push({ taskId: ++task, generation, ...trace, submittedAt, outputBytes, triangles: geometry.indices.length / 3 });
+    }
+  } catch (error) {
+    for (const { mesh } of next.values()) remove(mesh);
+    throw error;
+  }
+  for (const [id, entry] of next) {
+    remove(published.get(id)?.mesh);
+    published.set(id, entry);
+    if (entry.mesh) activeIds.set(entry.mesh, id);
+  }
+  return traces;
+}
+
+async function reset(fixture: Fixture, side: 16 | 32 = 16, seed = 417) {
+  await frame();
+  const startedAt = performance.now();
+  clear();
+  generation++;
+  world = makeWorld(side, fixture, seed);
+  const worldReadyAt = performance.now();
+  camera.alpha = -Math.PI / 2;
+  camera.beta = .95;
+  camera.radius = side * 1.28;
+  camera.lowerRadiusLimit = side * .25;
+  camera.upperRadiusLimit = side * 4;
+  pose(side * .5, side * .72);
+  const chunks = publish(chunkIds);
+  const acceptedAt = performance.now();
+  const rendered = await frame(true);
+  status.textContent = `${fixture} · ${resources().meshes} chunks · ${chunks.reduce((total, chunk) => total + chunk.quads, 0).toLocaleString('en')} quads`;
+  return { fixture, side, seed, generation, startedAt, worldReadyAt, acceptedAt, rendered, chunks, resources: resources() };
+}
+
+async function move(motion: Motion, steps: number) {
+  const startX = world.side * .5, endX = world.width - startX;
+  const depth = world.side * .72;
+  const seam = world.side - .5;
+  const framePath = [];
+  pose(motion === 'oscillate' ? seam - world.side * .45 : startX, depth);
+  await frame();
+  const startedAt = performance.now();
+  for (let step = 1; step <= steps; step++) {
+    const t = step / steps;
+    switch (motion) {
+      case 'walk':
+      case 'sprint':
+        pose(startX + t * (endX - startX), depth + t * world.side * .34);
+        break;
+      case 'teleport':
+        pose(step % 2 ? endX : startX, step % 2 ? depth + world.side * .34 : depth);
+        break;
+      case 'oscillate':
+        pose(seam + (step % 2 ? 1 : -1) * world.side * .45, depth);
+        break;
+    }
+    framePath.push(await frame());
+  }
+  return { motion, startedAt, frames: framePath };
+}
+
+async function brush(steps: number, verifyEach = false) {
+  const side = world.side;
+  pose(side - .5, side - .5);
+  await frame();
+  const samples = [];
+  for (let index = 0; index < steps; index++) {
+    const step = world.epoch;
+    const x = side - 1, y = (side >> 1) + (step % 3) - 1, z = side - 3 + (step % 5);
+    const points: Point[] = [[x, y, z], [x + 1, y, z], [x, y, z + 1]];
+    const startedAt = performance.now();
+    const { edits, dirty } = world.brush(points);
+    const chunks = publish(dirty);
+    const acceptedAt = performance.now();
+    const rendered = await frame(true);
+    const audit = verifyEach ? await inspect() : undefined;
+    samples.push({ step: index + 1, generation, epoch: world.epoch, startedAt, edits, dirty, chunks, acceptedAt, rendered, resources: resources(), audit });
+  }
+  status.textContent = `Seam edits · ${world.epoch} brush strokes`;
+  return samples;
+}
+
+async function inspect() {
+  const { auditSurface } = await import('./audit.js');
+  const binary = new Uint8Array(await crypto.subtle.digest('SHA-256', world.cells));
+  const contentHash = [...binary].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const audit = auditSurface(world, new Map([...published].map(([id, entry]) => [id, entry.geometry])));
+  return { contentHash, epoch: world.epoch, ...audit, resources: resources() };
+}
+
+window.addEventListener('pagehide', () => {
+  window.removeEventListener('resize', resize);
+  if (waiter) {
+    clearTimeout(waiter.timeout);
+    waiter.reject(new Error('Terrain page disposed'));
+    waiter = undefined;
+  }
+  engine.stopRenderLoop();
+  clear();
+  scene.dispose();
+  engine.dispose();
+}, { once: true });
+
+const controls = document.querySelector<HTMLElement>('#terrain-controls')!;
+const fixture = document.querySelector<HTMLSelectElement>('#fixture')!;
+async function interact(action: () => Promise<unknown>) {
+  const inputs = controls.querySelectorAll<HTMLButtonElement | HTMLSelectElement>('button,select');
+  inputs.forEach(input => { input.disabled = true; });
+  try { await action(); }
+  catch (error) { status.textContent = String(error); }
+  finally { inputs.forEach(input => { input.disabled = false; }); }
+}
+fixture.onchange = () => { void interact(() => reset(fixture.value as Fixture)); };
+const steps: Record<Motion, number> = { walk: 36, sprint: 12, teleport: 6, oscillate: 18 };
+controls.querySelectorAll<HTMLButtonElement>('[data-motion]').forEach(button => {
+  const motion = button.dataset.motion as Motion;
+  button.onclick = () => { void interact(() => move(motion, steps[motion])); };
+});
+document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => { void interact(() => brush(1)); };
+
+if (new URLSearchParams(location.search).get('terrain-benchmark') === '1') {
+  Object.assign(window, { __voxkeraTerrain: { reset, move, brush, inspect, clear, timeOrigin: performance.timeOrigin } });
+} else {
+  void interact(() => reset('mixed'));
+}

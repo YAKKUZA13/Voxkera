@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { root, names, run, removeOwned } from './lib.mjs';
 const check=process.argv.includes('--typecheck');
-for (const name of [...names,...(check?['example-character','example-asset-game']:[])]) {
+for (const name of [...names,...(check?['example-character','example-asset-game','example-terrain']:[])]) {
   const dir=path.join(root,name.startsWith('example-')?`examples/${name.slice(8)}`:`packages/${name}`);
   const dist=path.join(dir,'dist');
   if (!check && fs.existsSync(dist)) removeOwned(dist,dir);

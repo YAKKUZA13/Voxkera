@@ -1,0 +1,1343 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-03T10:40:37.579Z",
+  "commitAtRun": "e361f7f96a59beffec8c1520a391bb354096c644",
+  "sourceHash": "cab2c8700bad75ac9c2d5a9f9b36fa1459266f32985f7cb79512965005a07ba3",
+  "sourceDirty": true,
+  "files": {
+    "assets/audit-himUIp-R.js": "405f79b0d7940543d8132c02907d6825ddc9c061403baa7c9aab45e074cbe675",
+    "assets/basisTextureLoader-BOaOjhT_.js": "d7c9a85ef2b5c3d5b4037eaf0ac0cb067ceb4a6f35c61d01f463e05822f70095",
+    "assets/clipPlaneFragment-C8R92T9c.js": "607d8cccbecedcfcb0c3ffee7a302cadda7fc36c73377fb2db14b18dbb5cb679",
+    "assets/clipPlaneVertex-D-fr4zSj.js": "a1a9d616934005914c2df4c238076b4d5548017f9c48c47ecc5adfdd714b1673",
+    "assets/color.fragment-BjQyq9KG.js": "0bfa626dadb1bdc12f6fde1d741f3c7ee0847385ef1e15c5e5bbdb3c92a6b7a5",
+    "assets/color.fragment-BSohYwru.js": "ea1211cb821b2179f54db6f6bc40b5ab61bc4fe7c6d535bf04e9313eb31f82dc",
+    "assets/color.vertex-BRo-lW2O.js": "89b61f1ab1a561d39919430830770e2318fbff6ecca3dc21344f0ff084d9267f",
+    "assets/color.vertex-COM5v-kT.js": "1c6c663c8c9fae7ee209fb703eb8660106b52d376869172b2c48a69e6dbfd55b",
+    "assets/cubemapToSphericalPolynomial-BU7erHnG.js": "5d3f47230bec0135d00bd9908835fc475547fa071cf693b725b3eaf92d6af2af",
+    "assets/dds-D3TEV7WT.js": "8e92f4f61863aa8e207813999112c7c07dc1c4d6b830f4c6111e97e7c1e143e3",
+    "assets/ddsTextureLoader-D4NJ2l1Q.js": "4b553fb0db91f1a8f7d473b9bca7e516fe4d693551b2ece39f5656585b7df5ae",
+    "assets/default.fragment-BrJ2ML49.js": "30de0d8b1fa36696f236d9b1362c734246da828e9e6e5baca36e67e038138c53",
+    "assets/default.fragment-c7-Zjv2P.js": "5b2035f42afc9597215d1a761721c0c09c24a1229e48e97cd873297192630cb8",
+    "assets/default.vertex-Bja-rH4h.js": "af1924231366154c38a117932e850145e10484115b963eff4d32baca69c3abc9",
+    "assets/default.vertex-CQvq9vr7.js": "fbe40b7b1b8aac774fd7e43f4e492c64d9313c7517b164c4e2fd4a7c0a837e92",
+    "assets/dumpTools-kYzMKqlj.js": "cb018d82b9c64fa4101853c8719976678ecc18a202e7b21a6b8d9f1470524448",
+    "assets/envTextureLoader-DGBR1BW7.js": "b5b3d7926a4eee41702d7aac6c0ebc79fcc7a2887c1b319ae4aa0374983eb74f",
+    "assets/exrTextureLoader-eyxMXMkF.js": "057e3e201c4c44987bcf97a1f18bd621bceca908e4afb26435980d516a65f800",
+    "assets/fogFragment-C8_SOqlj.js": "688eb12da0ff75b2200559f93bb78a88cad3ea56fc87da9a2e3607ec75e23dcc",
+    "assets/fogFragment-DG_i4M6q.js": "cf36d56b997784a2604f7910a3c7820d09e42ddafab23e6cd8ad73d78efe11fb",
+    "assets/glowBlurPostProcess.fragment-Ck8a3dUN.js": "62f86f6b315a4da4b7019b490bc5c5881ead5804f3422df70d6aa94a7b9c06d9",
+    "assets/glowBlurPostProcess.fragment-YVlXAtbs.js": "62cbe682b359f77f43e2479304924c7f50e873631e77a1ac6d01c0bd43545f59",
+    "assets/glowMapGeneration.fragment-Bw-bhTfZ.js": "35526d788667661d3922c296c3c9680f3338a0ad75e2d34489fa60bc0316aaa8",
+    "assets/glowMapGeneration.fragment-tqyorQK6.js": "5f6f5ff1b123fc2f4ed54dc921c0277012f40af1550b012cc3dcba49ea98cae2",
+    "assets/glowMapGeneration.vertex-Bq6PHLUz.js": "7da8eace4b6ba4c9898102f4ad44d7a8c66679fb67c5712cdc09a32b63fd2653",
+    "assets/glowMapGeneration.vertex-f-T0krm9.js": "53307d946cb85454ee0edb6b554ed3a8752eee2746e6fe5facd928c875e1e081",
+    "assets/glowMapMerge.fragment-CmcRTJjh.js": "b01c3413605986488039f07d218750a6e740570a3793fb6710086e523dc4c343",
+    "assets/glowMapMerge.fragment-XUEhndZN.js": "a97c404d3d0adbc1b939e5cf687c96c9531257f033c5d2670be82c2d39753fba",
+    "assets/glowMapMerge.vertex-C4LUAKgg.js": "e928b5f53a1c4251f51bec915e403d9d2c74a12323ec1589fd261032200dc9ba",
+    "assets/glowMapMerge.vertex-DhXinkA_.js": "b90d4269444a70833e9a9328c5c3285fd403886a7366f4d2205f9ef0b8437a8e",
+    "assets/hdrTextureLoader-DzBvxL3j.js": "698e68e5858bd78222e34edfd2cb2cd9ad5c805d6ab3c2be4ac2170274b5af2a",
+    "assets/helperFunctions-DC-CnkNU.js": "4351e0c2804444ebbaea11abdf523ae7f7eaab11f787f4badf957668c07508a6",
+    "assets/helperFunctions-DDOmdckq.js": "0e5af9013051027aca94f8226da22c68a873eb72c904611a20f77893d903ff4d",
+    "assets/iesTextureLoader-5VZ7cABj.js": "c9ae93f6b28a137615c2d748a33464300b97ce0e2cae30bd33309f23cced818c",
+    "assets/index-CgLueFt4.css": "9097512344aee598e4561f5961afcc19441d6b94627a9ce9200ee61e24265517",
+    "assets/index-D9dUguOZ.js": "54fcfbccd7feef897b1f1f7242dad9846d9948ceaf7300c1ec31fc02b1b5438a",
+    "assets/kernelBlur.fragment-DK1GCumD.js": "c501f2e1ddd32c7096d7894552d5e077909a19d327faa3d9cd7a2af66d09d30c",
+    "assets/kernelBlur.fragment-DQ-GrDel.js": "182ec5c15fff8b6dea101b3187b975f3263e479901aa02e0164c2ed48f0c85bb",
+    "assets/kernelBlur.vertex-BLrcPQZ0.js": "27ac1bd71f0f96ee12f460c09b415c2ca635e4c9eeb1880fa4ac06a4d07e8ae8",
+    "assets/kernelBlur.vertex-DEXVh7xp.js": "d1998aaee39852e490497be1af9701a3069d8359344f240895fc08b672ccf3f1",
+    "assets/kernelBlurVaryingDeclaration-CyZaR5mX.js": "378e0cc6622bb1594bf4086e1ed3dbdb67489ead4755fad923bb732bd8b8b37e",
+    "assets/kernelBlurVaryingDeclaration-DdJqi2Px.js": "da4c263d618b3472e11b89bf2794df881e9c93e7fb187e48c5d47a2fba300b84",
+    "assets/ktxTextureLoader-BzPf1gAl.js": "43ce1eee99c0fca6a4dcaf5035550a513f81b99aa439ae46607cb092f73ff402",
+    "assets/logDepthDeclaration-Cwd8g46y.js": "c047727831f40d3cc9d9b3443c8fe1358effc37b4c2c4cfeeac8cb259f8c8b0a",
+    "assets/logDepthDeclaration-ZvyDCeBT.js": "35f8461e4478baefe5e08234856568aec305b7df9ccbc4f381dc482e165fe1ed",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/morphTargetsVertex-B6Z-cJXA.js": "82a0eefdd80225632fd3003000900ca699559551018c29c7e86971157e722279",
+    "assets/pass.fragment-slHXgRfW.js": "4fdd13b1e2343f3474188eb8f2b128bb6b380580bcf02883001eca4a7cb32906",
+    "assets/passCube.fragment-BW99bnw9.js": "4f62be718a1f49a1780c1049d6fa5d53b5ead43bc1a226bd84daf91d25de123e",
+    "assets/passCube.fragment-Cg97vodg.js": "e1b5ba11639c62c6b0ba591ee9ef282d60f9684a89fa3bf6a05d52ca0e8432c5",
+    "assets/postprocess.vertex-4vld6R3k.js": "f366462885004158f87766789f75dccc6f80e7d8f6eeb4dcf1a26709a197c0f4",
+    "assets/rgbdDecode.fragment-BmWJmit2.js": "b5f3f114197cc6a83b1cd3189033e59d5b65e537266136ee7a1594332c9136d4",
+    "assets/rgbdDecode.fragment-BWdwABlV.js": "ac71678bdb57be5b1c9a34c082bcac616c9cef468db498c48fcd0b99f4ce48ba",
+    "assets/tgaTextureLoader-Ic-3MndM.js": "d44347cdfe343dc19dc3a85110414b874b4443cb48d43982fa488355cf5ebc7c",
+    "assets/vertexColorMixing-Br8ybS5u.js": "502b51f39ec987795338c283554f3784384b33753be4ae404e977961f337b91b",
+    "assets/vertexColorMixing-pCL18V3Q.js": "1796dc5e255164e692889cea51e8fea495903a76e29cfee252a5d92eae5c13c3",
+    "index.html": "01fccc049b450122f75b05c54c32b85192a0c33193406cf465c8a65a42dce8cc"
+  },
+  "settings": {
+    "blocks": 7,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "terrainCases": [
+      {
+        "fixture": "empty",
+        "side": 16
+      },
+      {
+        "fixture": "solid",
+        "side": 16
+      },
+      {
+        "fixture": "checkerboard",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 32
+      }
+    ],
+    "seed": 417,
+    "checkEachEdit": false,
+    "motionSteps": {
+      "walk": 36,
+      "sprint": 12,
+      "teleport": 6,
+      "oscillate": 18
+    },
+    "brushSteps": 10
+  },
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "browser": "chromium",
+    "browserVersion": "158.0.4370.45",
+    "channel": "msedge",
+    "args": [],
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)",
+    "glVendor": "Google Inc. (NVIDIA)"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "empty-16.initial.acceptedMs": {
+      "n": 7,
+      "p50": 2.1000000089406967,
+      "p95": 3,
+      "p99": 3
+    },
+    "empty-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 17.299999997019768,
+      "p99": 17.299999997019768
+    },
+    "empty-16.initial.frameIntervalMs": {
+      "n": 7,
+      "p50": 16.80000001192093,
+      "p95": 17,
+      "p99": 17
+    },
+    "empty-16.initial.prepareMs": {
+      "n": 7,
+      "p50": 0.699999988079071,
+      "p95": 1.2000000029802322,
+      "p99": 1.2000000029802322
+    },
+    "empty-16.initial.meshMs": {
+      "n": 7,
+      "p50": 0.20000000298023224,
+      "p95": 0.29999999701976776,
+      "p99": 0.29999999701976776
+    },
+    "empty-16.initial.clipMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.19999998807907104,
+      "p99": 0.19999998807907104
+    },
+    "empty-16.initial.submitMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "solid-16.initial.acceptedMs": {
+      "n": 7,
+      "p50": 60.80000001192093,
+      "p95": 65.09999999403954,
+      "p99": 65.09999999403954
+    },
+    "solid-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 85.8999999910593,
+      "p95": 102.90000000596046,
+      "p99": 102.90000000596046
+    },
+    "solid-16.initial.frameIntervalMs": {
+      "n": 7,
+      "p50": 16.400000005960464,
+      "p95": 16.80000001192093,
+      "p99": 16.80000001192093
+    },
+    "solid-16.initial.prepareMs": {
+      "n": 7,
+      "p50": 1.2000000029802322,
+      "p95": 1.4000000208616257,
+      "p99": 1.4000000208616257
+    },
+    "solid-16.initial.meshMs": {
+      "n": 7,
+      "p50": 54.50000001490116,
+      "p95": 58.49999998509884,
+      "p99": 58.49999998509884
+    },
+    "solid-16.initial.clipMs": {
+      "n": 7,
+      "p50": 0.10000000894069672,
+      "p95": 0.20000001788139343,
+      "p99": 0.20000001788139343
+    },
+    "solid-16.initial.submitMs": {
+      "n": 7,
+      "p50": 4.599999979138374,
+      "p95": 5.199999988079071,
+      "p99": 5.199999988079071
+    },
+    "checkerboard-16.initial.acceptedMs": {
+      "n": 7,
+      "p50": 348.40000000596046,
+      "p95": 370.5,
+      "p99": 370.5
+    },
+    "checkerboard-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 356,
+      "p95": 384.19999998807907,
+      "p99": 384.19999998807907
+    },
+    "checkerboard-16.initial.frameIntervalMs": {
+      "n": 7,
+      "p50": 11.799999997019768,
+      "p95": 15.399999991059303,
+      "p99": 15.399999991059303
+    },
+    "checkerboard-16.initial.prepareMs": {
+      "n": 7,
+      "p50": 0.4000000059604645,
+      "p95": 0.5000000298023224,
+      "p99": 0.5000000298023224
+    },
+    "checkerboard-16.initial.meshMs": {
+      "n": 7,
+      "p50": 281.40000000596046,
+      "p95": 297.10000002384186,
+      "p99": 297.10000002384186
+    },
+    "checkerboard-16.initial.clipMs": {
+      "n": 7,
+      "p50": 33.70000001788139,
+      "p95": 37.8999999910593,
+      "p99": 37.8999999910593
+    },
+    "checkerboard-16.initial.submitMs": {
+      "n": 7,
+      "p50": 31.599999949336052,
+      "p95": 34.099999994039536,
+      "p99": 34.099999994039536
+    },
+    "mixed-16.initial.acceptedMs": {
+      "n": 7,
+      "p50": 44.79999999701977,
+      "p95": 46.6000000089407,
+      "p99": 46.6000000089407
+    },
+    "mixed-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 50.900000005960464,
+      "p95": 67.1000000089407,
+      "p99": 67.1000000089407
+    },
+    "mixed-16.initial.frameIntervalMs": {
+      "n": 7,
+      "p50": 9.400000005960464,
+      "p95": 16.69999998807907,
+      "p99": 16.69999998807907
+    },
+    "mixed-16.initial.prepareMs": {
+      "n": 7,
+      "p50": 0.4999999701976776,
+      "p95": 0.6000000089406967,
+      "p99": 0.6000000089406967
+    },
+    "mixed-16.initial.meshMs": {
+      "n": 7,
+      "p50": 39.80000001192093,
+      "p95": 41.80000001192093,
+      "p99": 41.80000001192093
+    },
+    "mixed-16.initial.clipMs": {
+      "n": 7,
+      "p50": 0.9999999701976776,
+      "p95": 1.4000000059604645,
+      "p99": 1.4000000059604645
+    },
+    "mixed-16.initial.submitMs": {
+      "n": 7,
+      "p50": 2.0999999940395355,
+      "p95": 3.7000000029802322,
+      "p99": 3.7000000029802322
+    },
+    "mixed-16.walk.frameIntervalMs": {
+      "n": 252,
+      "p50": 16.700000002980232,
+      "p95": 16.80000001192093,
+      "p99": 16.900000005960464
+    },
+    "mixed-16.walk.renderCallMs": {
+      "n": 252,
+      "p50": 0.3999999910593033,
+      "p95": 0.5999999940395355,
+      "p99": 0.7000000029802322
+    },
+    "mixed-16.sprint.frameIntervalMs": {
+      "n": 84,
+      "p50": 16.700000002980232,
+      "p95": 16.799999997019768,
+      "p99": 16.900000005960464
+    },
+    "mixed-16.sprint.renderCallMs": {
+      "n": 84,
+      "p50": 0.29999999701976776,
+      "p95": 0.5,
+      "p99": 0.6000000089406967
+    },
+    "mixed-16.teleport.frameIntervalMs": {
+      "n": 42,
+      "p50": 16.700000002980232,
+      "p95": 16.799999997019768,
+      "p99": 16.80000001192093
+    },
+    "mixed-16.teleport.renderCallMs": {
+      "n": 42,
+      "p50": 0.29999999701976776,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "mixed-16.oscillate.frameIntervalMs": {
+      "n": 126,
+      "p50": 16.700000002980232,
+      "p95": 16.899999991059303,
+      "p99": 17
+    },
+    "mixed-16.oscillate.renderCallMs": {
+      "n": 126,
+      "p50": 0.30000001192092896,
+      "p95": 0.6000000089406967,
+      "p99": 0.800000011920929
+    },
+    "mixed-16.brush.acceptedMs": {
+      "n": 70,
+      "p50": 19.5,
+      "p95": 21.900000005960464,
+      "p99": 24.100000008940697
+    },
+    "mixed-16.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 20.099999994039536,
+      "p95": 22.5,
+      "p99": 24.700000002980232
+    },
+    "mixed-16.brush.frameIntervalMs": {
+      "n": 70,
+      "p50": 20.099999994039536,
+      "p95": 22.400000005960464,
+      "p99": 24.600000008940697
+    },
+    "mixed-16.brush.prepareMs": {
+      "n": 70,
+      "p50": 0.19999998807907104,
+      "p95": 0.30000001192092896,
+      "p99": 0.40000002086162567
+    },
+    "mixed-16.brush.meshMs": {
+      "n": 70,
+      "p50": 17.5,
+      "p95": 20.099999994039536,
+      "p99": 21.399999991059303
+    },
+    "mixed-16.brush.clipMs": {
+      "n": 70,
+      "p50": 0.4000000059604645,
+      "p95": 1.2000000029802322,
+      "p99": 1.2999999970197678
+    },
+    "mixed-16.brush.submitMs": {
+      "n": 70,
+      "p50": 0.800000011920929,
+      "p95": 1.2000000178813934,
+      "p99": 1.300000011920929
+    },
+    "mixed-32.initial.acceptedMs": {
+      "n": 7,
+      "p50": 299.09999999403954,
+      "p95": 337.80000001192093,
+      "p99": 337.80000001192093
+    },
+    "mixed-32.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 317.5,
+      "p95": 350.90000000596046,
+      "p99": 350.90000000596046
+    },
+    "mixed-32.initial.frameIntervalMs": {
+      "n": 7,
+      "p50": 14.5,
+      "p95": 16.5,
+      "p99": 16.5
+    },
+    "mixed-32.initial.prepareMs": {
+      "n": 7,
+      "p50": 2.4000000208616257,
+      "p95": 2.499999985098839,
+      "p99": 2.499999985098839
+    },
+    "mixed-32.initial.meshMs": {
+      "n": 7,
+      "p50": 272.59999999403954,
+      "p95": 307.40000000596046,
+      "p99": 307.40000000596046
+    },
+    "mixed-32.initial.clipMs": {
+      "n": 7,
+      "p50": 11.900000005960464,
+      "p95": 13.300000011920929,
+      "p99": 13.300000011920929
+    },
+    "mixed-32.initial.submitMs": {
+      "n": 7,
+      "p50": 10.599999979138374,
+      "p95": 11,
+      "p99": 11
+    },
+    "mixed-32.walk.frameIntervalMs": {
+      "n": 252,
+      "p50": 16.700000002980232,
+      "p95": 16.80000001192093,
+      "p99": 16.900000005960464
+    },
+    "mixed-32.walk.renderCallMs": {
+      "n": 252,
+      "p50": 0.20000000298023224,
+      "p95": 0.4000000059604645,
+      "p99": 0.5
+    },
+    "mixed-32.sprint.frameIntervalMs": {
+      "n": 84,
+      "p50": 16.700000002980232,
+      "p95": 16.80000001192093,
+      "p99": 17
+    },
+    "mixed-32.sprint.renderCallMs": {
+      "n": 84,
+      "p50": 0.20000000298023224,
+      "p95": 0.30000001192092896,
+      "p99": 0.4000000059604645
+    },
+    "mixed-32.teleport.frameIntervalMs": {
+      "n": 42,
+      "p50": 16.69999998807907,
+      "p95": 16.799999997019768,
+      "p99": 16.80000001192093
+    },
+    "mixed-32.teleport.renderCallMs": {
+      "n": 42,
+      "p50": 0.20000000298023224,
+      "p95": 0.29999999701976776,
+      "p99": 0.3999999910593033
+    },
+    "mixed-32.oscillate.frameIntervalMs": {
+      "n": 126,
+      "p50": 16.700000002980232,
+      "p95": 16.80000001192093,
+      "p99": 16.900000005960464
+    },
+    "mixed-32.oscillate.renderCallMs": {
+      "n": 126,
+      "p50": 0.20000000298023224,
+      "p95": 0.3999999910593033,
+      "p99": 0.4000000059604645
+    },
+    "mixed-32.brush.acceptedMs": {
+      "n": 70,
+      "p50": 133.40000000596046,
+      "p95": 152,
+      "p99": 160.40000000596046
+    },
+    "mixed-32.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 133.90000000596046,
+      "p95": 152.79999999701977,
+      "p99": 161.1000000089407
+    },
+    "mixed-32.brush.frameIntervalMs": {
+      "n": 70,
+      "p50": 133.90000000596046,
+      "p95": 152.79999999701977,
+      "p99": 161.29999999701977
+    },
+    "mixed-32.brush.prepareMs": {
+      "n": 70,
+      "p50": 1.0999999940395355,
+      "p95": 1.6000000089406967,
+      "p99": 1.7999999970197678
+    },
+    "mixed-32.brush.meshMs": {
+      "n": 70,
+      "p50": 120.1000000089407,
+      "p95": 139.20000000298023,
+      "p99": 147.29999999701977
+    },
+    "mixed-32.brush.clipMs": {
+      "n": 70,
+      "p50": 5.799999997019768,
+      "p95": 6.9000000059604645,
+      "p99": 7.5999999940395355
+    },
+    "mixed-32.brush.submitMs": {
+      "n": 70,
+      "p50": 4.399999991059303,
+      "p95": 5.4000000059604645,
+      "p99": 5.899999976158142
+    }
+  }
+}

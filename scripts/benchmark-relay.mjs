@@ -13,6 +13,7 @@ import { root, walk } from './lib.mjs';
 const { values } = parseArgs({ options: {
   smoke: { type: 'boolean' },
   models: { type: 'boolean' },
+  terrain: { type: 'boolean' },
   channel: { type: 'string' },
   browser: { type: 'string' },
   software: { type: 'boolean' },
@@ -28,30 +29,46 @@ function positiveInt(option, fallback) {
   assert.ok(Number.isSafeInteger(Number(value)), `--${option} is too large`);
   return Number(value);
 }
+assert.ok(!(values.models && values.terrain), 'Select a single benchmark scenario');
 const settings = {
   blocks: positiveInt('blocks', values.smoke ? 1 : 7),
-  imports: positiveInt('imports', values.smoke ? 2 : 16),
   viewport: { width: 1280, height: 800 },
-  ...(values.models
-    ? { batchRepeats: positiveInt('repeats', values.smoke ? 1 : 8) }
-    : { restarts: positiveInt('restarts', values.smoke ? 2 : 8), idleFrames: values.smoke ? 6 : 60 }),
 };
+if (values.terrain) {
+  const terrainCases = ['empty', 'solid', 'checkerboard', 'mixed'].map(fixture => ({ fixture, side: 16 }));
+  if (!values.smoke) terrainCases.push({ fixture: 'mixed', side: 32 });
+  Object.assign(settings, {
+    terrainCases, seed: 417, checkEachEdit: Boolean(values.smoke),
+    motionSteps: values.smoke ? { walk: 10, sprint: 4, teleport: 4, oscillate: 6 } : { walk: 36, sprint: 12, teleport: 6, oscillate: 18 },
+    brushSteps: values.smoke ? 5 : 10,
+  });
+} else {
+  settings.imports = positiveInt('imports', values.smoke ? 2 : 16);
+  if (values.models) settings.batchRepeats = positiveInt('repeats', values.smoke ? 1 : 8);
+  else Object.assign(settings, { restarts: positiveInt('restarts', values.smoke ? 2 : 8), idleFrames: values.smoke ? 6 : 60 });
+}
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const browsers = { chromium, firefox, webkit };
 const browserName = values.browser ?? 'chromium';
 assert.ok(Object.hasOwn(browsers, browserName), 'Use --browser=chromium, firefox, or webkit');
 assert.ok(browserName === 'chromium' || (!values.channel && !values.software), '--channel and --software require Chromium');
-const label = values.models ? 'Voxkera models' : 'Copper Relay';
-const app = path.join(root, values.models ? 'examples/character' : 'examples/asset-game');
+const scenario = values.terrain ? 'terrain' : values.models ? 'models' : 'relay';
+const { label, directory, asset } = {
+  terrain: { label: 'Voxkera terrain', directory: 'terrain' },
+  models: { label: 'Voxkera models', directory: 'character', asset: 'characters/black-gold-knight.json' },
+  relay: { label: 'Copper Relay', directory: 'asset-game', asset: 'assets/studio-owl.json' },
+}[scenario];
+const app = path.join(root, 'examples', directory);
 const dist = path.join(app, 'dist');
-const assetBytes = readFileSync(path.join(dist, values.models ? 'characters/black-gold-knight.json' : 'assets/studio-owl.json'));
-const assetHash = sha256(assetBytes);
+const assetBytes = asset ? readFileSync(path.join(dist, asset)) : undefined;
+const assetHash = assetBytes ? sha256(assetBytes) : undefined;
 const modelReplay = values.models ? await import('./benchmark-models.mjs') : undefined;
 const models = modelReplay?.modelFixtures(assetBytes);
+const terrainReplay = values.terrain ? await import('./benchmark-terrain.mjs') : undefined;
 const files = Object.fromEntries(walk(dist).map(file => [
   path.relative(dist, file).split(path.sep).join('/'), sha256(readFileSync(file)),
 ]));
-const artifacts = path.resolve(root, values.output ?? (models ? 'artifacts/optimization/models' : 'artifacts/optimization/relay'));
+const artifacts = path.resolve(root, values.output ?? `artifacts/optimization/${scenario}`);
 mkdirSync(artifacts, { recursive: true });
 const output = mkdtempSync(path.join(artifacts, 'run-'));
 const rawPath = path.join(output, 'trace.ndjson');
@@ -228,9 +245,9 @@ try {
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   const record = row => appendFileSync(rawPath, JSON.stringify(row) + '\n');
   for (let block = 1; block <= settings.blocks; block++) {
-    blocks.push(models
-      ? await modelReplay.replayModels(browser, origin, block, settings, models, sample, record)
-      : await replay(browser, `${origin}/?game-test=1&replay-trace=1`, block));
+    if (terrainReplay) blocks.push(await terrainReplay.replayTerrain(browser, origin, block, settings, sample, record, output));
+    else if (models) blocks.push(await modelReplay.replayModels(browser, origin, block, settings, models, sample, record));
+    else blocks.push(await replay(browser, `${origin}/?game-test=1&replay-trace=1`, block));
     console.log(`${label} block ${block}/${settings.blocks} passed`);
   }
   const metrics = Object.fromEntries([...totals].map(([name, values]) => {

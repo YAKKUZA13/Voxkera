@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Voxkera Terrain</title>
+  </head>
+  <body>
+    <header>
+      <h1>Voxkera Terrain</h1>
+      <div id="terrain-controls">
+        <label>World
+          <select id="fixture">
+            <option value="mixed">Mixed</option>
+            <option value="empty">Empty</option>
+            <option value="solid">Solid</option>
+            <option value="checkerboard">Checkerboard</option>
+          </select>
+        </label>
+        <button data-motion="walk">Walk</button>
+        <button data-motion="sprint">Sprint</button>
+        <button data-motion="teleport">Teleport</button>
+        <button data-motion="oscillate">Oscillate</button>
+        <button id="brush">Edit seam</button>
+      </div>
+      <output id="terrain-status" role="status"></output>
+    </header>
+    <canvas id="terrain" tabindex="0" aria-label="Voxel terrain viewport"></canvas>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
