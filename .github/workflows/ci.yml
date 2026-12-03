@@ -22,6 +22,7 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run ci
       - run: npx playwright install --with-deps chromium
+      - run: npm run benchmark:relay -- --smoke --software
       - run: npm run smoke:browser
       - uses: actions/upload-artifact@v6
         if: always()

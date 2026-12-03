@@ -47,6 +47,7 @@
     "author:character": "node --import tsx scripts/export-character-authoring.ts",
     "asset": "node scripts/ai-native/cli.mjs",
     "benchmark:streaming": "node research/e6/run.mjs",
+    "benchmark:relay": "node scripts/benchmark-relay.mjs",
     "release:prepare": "node scripts/prepare-release.mjs",
     "smoke:release": "node scripts/smoke-release.mjs",
     "smoke:arpg": "node scripts/smoke-arpg-consumer.mjs"
