@@ -1,16 +1,17 @@
 import type { prepareChunk } from './mesh.js';
-import { unpackMesh, type TerrainGeometry } from './mesh-payload.js';
-import { MAX_INPUT_BYTES, MAX_JOBS, maxQuads, type Reply, type Request } from './meshing-protocol.js';
+import { readMeshBuffers, type TerrainMesh } from './mesh-buffers.js';
+import { unpackMesh } from './mesh-payload.js';
+import { MAX_INPUT_BYTES, MAX_JOBS, MAX_OUTPUT_BYTES, maxQuads, type Reply, type Request, type TransferFormat } from './meshing-protocol.js';
 
 export type Prepared = ReturnType<typeof prepareChunk>;
 type Work = Extract<Reply, { type: 'mesh' }>['work'];
-export type MeshResult = { geometry: TerrainGeometry; work: Work; packMs: number; materializeMs: number;
+export type MeshResult = { geometry: TerrainMesh; work: Work; packMs: number; materializeMs: number;
   dispatchAt: number; receivedAt: number; outputTransferBytes: number; pendingChunks: number; pendingBytes: number };
 type Pending = { id: number; job: Prepared; resolve: (value: MeshResult) => void; reject: (error: Error) => void;
   dispatchAt?: number; pendingChunks?: number; pendingBytes?: number };
 type Slot = { worker: Worker; ready: boolean; work?: Pending; deadline?: ReturnType<typeof setTimeout> };
 
-export function createMeshingPool(count: 2 | 4) {
+export function createMeshingPool(count: 2 | 4, format: TransferFormat) {
   const slots: Slot[] = [], waiting: Pending[] = [];
   let nextId = 0, admittedBytes = 0, queuedBytes = 0, admitted = 0;
   let closed = false, fault: Error | undefined;
@@ -47,7 +48,7 @@ export function createMeshingPool(count: 2 | 4) {
       request.dispatchAt = performance.now();
       slot.work = request;
       slot.deadline = setTimeout(() => close(new Error(`Terrain worker task ${request.id} timed out`)), 30_000);
-      const message: Request = { type: 'mesh', id: request.id, input: request.job.input };
+      const message: Request = { type: 'mesh', id: request.id, input: request.job.input, format };
       try {
         const buffer = message.input.halo.buffer;
         slot.worker.postMessage(message, [buffer]);
@@ -79,7 +80,9 @@ export function createMeshingPool(count: 2 | 4) {
     clearTimeout(slot.deadline);
     const receivedAt = performance.now();
     try {
-      const geometry = unpackMesh(reply.buffer, maxQuads(request.job.input.side));
+      if (reply.buffer.byteLength > MAX_OUTPUT_BYTES) throw new Error('Terrain worker output byte limit exceeded');
+      const limit = maxQuads(request.job.input.side, format);
+      const geometry = format === 'legacy' ? unpackMesh(reply.buffer, limit) : readMeshBuffers(reply.buffer, limit);
       request.resolve({ geometry, work: reply.work, packMs: reply.packMs, materializeMs: performance.now() - receivedAt,
         dispatchAt: request.dispatchAt!, receivedAt, outputTransferBytes: reply.buffer.byteLength,
         pendingChunks: request.pendingChunks!, pendingBytes: request.pendingBytes! });

@@ -6,23 +6,23 @@ import { Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
-import { applyGreedyGeometry } from '@voxkera/voxel-babylon';
 import { createTerrainDiagnostics } from './diagnostics.js';
 import { createTerrainMesher } from './meshing-backend.js';
-import type { TerrainGeometry } from './mesh-payload.js';
+import type { TerrainMesh } from './mesh-buffers.js';
+import { uploadTerrainMesh } from './mesh-upload.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
 type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[] };
-type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainGeometry; geometryBytes: number };
+type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number };
 
 const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
 const requested = query.get('mesh-backend');
-const mesher = createTerrainMesher(requested === 'transfer' || requested === 'scalar-sliced' ? requested : 'scalar',
+const mesher = createTerrainMesher(requested === 'transfer' || requested === 'scalar-sliced' || requested === 'transfer-packed' ? requested : 'scalar',
   query.get('mesh-workers') === '2' ? 2 : 4);
 scene.clearColor = new Color4(.09, .14, .2, 1);
 const camera = new ArcRotateCamera('terrain-camera', -Math.PI / 2, .95, 22, Vector3.Zero(), scene);
@@ -117,7 +117,7 @@ async function publish(ids: readonly number[]) {
       if (mesh) {
         mesh.material = material;
         mesh.isPickable = false;
-        applyGreedyGeometry(mesh, geometry);
+        uploadTerrainMesh(mesh, geometry);
         if (diagnostics) mesh.onAfterRenderObservable.add(() => { drawnChunks.add(mesh); });
       }
       const submittedAt = performance.now();
@@ -127,7 +127,8 @@ async function publish(ids: readonly number[]) {
       const indicesBytes = geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
       const outputBytes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length) + indicesBytes;
       entry.geometryBytes = outputBytes;
-      traces.push({ taskId: ++task, generation, ...trace, submittedAt, submitStartedAt, outputBytes, triangles: geometry.indices.length / 3 });
+      traces.push({ taskId: ++task, generation, ...trace, submittedAt, submitStartedAt, outputBytes,
+        indexBytes: indexBuffer ? (indexBuffer.is32Bits ? 4 : 2) : 0, triangles: geometry.indices.length / 3 });
     }
   } catch (error) {
     for (const { mesh } of next.values()) remove(mesh);

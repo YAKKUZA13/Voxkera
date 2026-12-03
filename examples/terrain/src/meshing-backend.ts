@@ -2,7 +2,7 @@ import { meshChunk, prepareChunk } from './mesh.js';
 import { createMeshingPool, type MeshResult, type Prepared } from './meshing-pool.js';
 import type { World } from './world.js';
 
-export type TerrainBackend = 'scalar' | 'scalar-sliced' | 'transfer';
+export type TerrainBackend = 'scalar' | 'scalar-sliced' | 'transfer' | 'transfer-packed';
 
 export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
   let pool: ReturnType<typeof createMeshingPool> | undefined;
@@ -14,8 +14,8 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
       const enqueuedAt = performance.now();
       const jobs = ids.map(id => prepareChunk(world, id));
       let output: MeshResult[];
-      if (backend === 'transfer' && (!pool || pool.closed)) {
-        pool = createMeshingPool(workers);
+      if (isTransfer(backend) && (!pool || pool.closed)) {
+        pool = createMeshingPool(workers, backend === 'transfer' ? 'legacy' : 'packed');
         try {
           startupMs = await pool.ready;
         } catch (error) {
@@ -24,7 +24,7 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
           pool = undefined;
         }
       }
-      if (backend === 'transfer') output = await pool!.submit(jobs);
+      if (isTransfer(backend)) output = await pool!.submit(jobs);
       else output = await scalar(jobs, backend === 'scalar-sliced' ? yieldFrame : undefined);
       return output.map((result, index) => {
         const { geometry, work, dispatchAt, receivedAt, packMs, materializeMs, outputTransferBytes,
@@ -38,6 +38,10 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
       });
     },
   };
+}
+
+function isTransfer(backend: TerrainBackend) {
+  return backend === 'transfer' || backend === 'transfer-packed';
 }
 
 async function scalar(jobs: readonly Prepared[], yieldFrame?: () => Promise<unknown>) {
