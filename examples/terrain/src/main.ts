@@ -7,15 +7,15 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { applyGreedyGeometry } from '@voxkera/voxel-babylon';
-import type { GreedyGeometry } from '@voxkera/voxel-core';
 import { createTerrainDiagnostics } from './diagnostics.js';
 import { meshChunk } from './mesh.js';
+import type { TerrainGeometry } from './mesh-payload.js';
 import { chunkIds, makeWorld, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
 type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[] };
-type ChunkResource = { mesh: Mesh | undefined; geometry: GreedyGeometry; geometryBytes: number };
+type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainGeometry; geometryBytes: number };
 
 const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
@@ -226,11 +226,12 @@ async function brush(steps: number, verifyEach = false) {
 }
 
 async function inspect() {
-  const { auditSurface } = await import('./audit.js');
+  const { auditSurface, fingerprintMeshes } = await import('./audit.js');
   const binary = new Uint8Array(await crypto.subtle.digest('SHA-256', world.cells));
   const contentHash = [...binary].map(byte => byte.toString(16).padStart(2, '0')).join('');
-  const audit = auditSurface(world, new Map([...published].map(([id, entry]) => [id, entry.geometry])));
-  return { contentHash, epoch: world.epoch, ...audit, resources: resources() };
+  const meshes = new Map([...published].map(([id, entry]) => [id, entry.geometry]));
+  const audit = auditSurface(world, meshes);
+  return { contentHash, meshHashes: await fingerprintMeshes(meshes), epoch: world.epoch, ...audit, resources: resources() };
 }
 
 window.addEventListener('pagehide', () => {
