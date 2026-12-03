@@ -16,7 +16,7 @@ function checkRender(rendered, activeChunks) {
 
 function measureBuild(name, attempt, sample) {
   assert.ok(attempt.rendered.start >= attempt.acceptedAt && attempt.acceptedAt >= attempt.startedAt);
-  const stages = { prepareMs: 0, meshMs: 0, clipMs: 0, submitMs: 0 };
+  const stages = { prepareMs: 0, meshMs: 0, clipMs: 0, submitMs: 0, packMs: 0, materializeMs: 0, transferBytes: 0 };
   for (const chunk of attempt.chunks) {
     assert.ok(chunk.startedAt >= attempt.startedAt && chunk.submittedAt <= attempt.acceptedAt);
     assert.equal(chunk.triangles, chunk.quads * 2);
@@ -26,6 +26,9 @@ function measureBuild(name, attempt, sample) {
       meshMs: chunk.times.meshMs,
       clipMs: chunk.times.clipMs,
       submitMs: chunk.submittedAt - chunk.submitStartedAt,
+      packMs: chunk.times.packMs,
+      materializeMs: chunk.times.materializeMs,
+      transferBytes: chunk.outputTransferBytes,
     })) {
       assert.ok(value >= 0);
       stages[phase] += value;
@@ -39,6 +42,10 @@ function measureBuild(name, attempt, sample) {
 
 function audited(label, audit) {
   assert.match(audit.contentHash, /^[a-f\d]{64}$/);
+  certify(label, audit);
+}
+
+function certify(label, audit) {
   const recorded = certified.get(label);
   if (recorded) assert.deepEqual(audit, recorded, `Non-deterministic terrain for ${label}`);
   else certified.set(label, audit);
@@ -108,6 +115,7 @@ function measureTelemetry(telemetry, expectedBytes, work, sample) {
     const { label, start, end } = item;
     const frames = telemetry.frames.filter(frame => frame.start >= start && frame.start <= end);
     assert.ok(frames.length > 0, `No diagnostic frames in ${label}`);
+    sample(`${label}.maxFrameGapMs`, Math.max(...frames.map(frame => frame.intervalMs ?? 0)));
     sample(`${label}.missed60HzSlots`, frames.reduce((total, frame) =>
       total + Math.max(0, Math.round((frame.intervalMs ?? 0) * 60 / 1000) - 1), 0));
     for (const frame of frames) {
@@ -128,7 +136,7 @@ function measureTelemetry(telemetry, expectedBytes, work, sample) {
   };
 }
 
-export async function replayTerrain(browser, origin, block, settings, sample, record, output) {
+export async function replayTerrain(browser, origin, block, settings, sample, record, output, backend = 'scalar') {
   const context = await browser.newContext({ viewport: settings.viewport, deviceScaleFactor: 1 });
   let memory;
   try {
@@ -136,7 +144,12 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     page.on('requestfailed', request => errors.push(`${request.url()}: ${request.failure().errorText}`));
-    await page.goto(`${origin}/?terrain-benchmark=1${settings.diagnostics ? '&terrain-diagnostics=1' : ''}`, { waitUntil: 'domcontentloaded' });
+    const url = new URL(origin);
+    url.searchParams.set('terrain-benchmark', '1');
+    url.searchParams.set('mesh-backend', backend);
+    url.searchParams.set('mesh-workers', String(settings.workers ?? 4));
+    if (settings.diagnostics) url.searchParams.set('terrain-diagnostics', '1');
+    await page.goto(url.href, { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => window.__voxkeraTerrain !== undefined);
     const timeOrigin = await page.evaluate(() => window.__voxkeraTerrain.timeOrigin);
     const write = event => record({ block, timeOrigin, ...event });
@@ -155,9 +168,10 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       memory = await createBrowserMemoryProbe(browser, page);
       await snapshot('start');
     }
-    const capture = (label, attempt) => {
+    const account = attempt => { expectedBytes += attempt.chunks.reduce((total, chunk) => total + chunk.outputBytes, 0); };
+    const capture = (label, attempt, countBytes = true) => {
       if (!settings.diagnostics) return;
-      expectedBytes += attempt.chunks.reduce((total, chunk) => total + chunk.outputBytes, 0);
+      if (countBytes) account(attempt);
       work.push({ label, start: attempt.startedAt, end: attempt.rendered.start });
       measureDiagnostics(label, attempt, sample);
     };
@@ -167,6 +181,11 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       const name = `${fixture}-${side}`;
       const start = await page.evaluate(({ fixture, side, seed }) => window.__voxkeraTerrain.reset(fixture, side, seed),
         { fixture, side, seed: settings.seed });
+      assert.equal(start.mesher.backend, backend, JSON.stringify(start.mesher));
+      if (backend === 'transfer') assert.equal(start.mesher.workers, settings.workers);
+      if (settings.compareMeshing && backend === 'transfer' && cases.length === 0) {
+        sample('pool.coldStartupMs', start.mesher.startupMs);
+      }
       const before = await page.evaluate(() => window.__voxkeraTerrain.inspect());
       audited(name, before);
       const active = start.chunks.filter(chunk => chunk.quads).map(chunk => chunk.chunk);
@@ -187,7 +206,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       const stats = { ...settingsCase, ...before };
 
       if (fixture === 'mixed') {
-        if (block === 1 && side === 16) await page.screenshot({ path: path.join(output, 'terrain-mixed.png') });
+        if (block === 1 && side === 16 && backend === 'scalar') await page.screenshot({ path: path.join(output, 'terrain-mixed.png') });
         const average = {};
         for (const motion of motions) {
           const steps = settings.motionSteps[motion];
@@ -197,8 +216,8 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
           write({ operation: 'motion', fixture, side, ...tour });
         }
         assert.ok(average.sprint > average.walk, 'The sprint did not move farther per frame');
-        const edits = await page.evaluate(({ steps, verify }) => window.__voxkeraTerrain.brush(steps, verify),
-          { steps: settings.brushSteps, verify: settings.checkEachEdit });
+        const edits = await page.evaluate(({ steps, verify, compare }) => window.__voxkeraTerrain.brush(steps, verify, compare),
+          { steps: settings.brushSteps, verify: settings.checkEachEdit, compare: Boolean(settings.compareMeshing) });
         assert.equal(edits.length, settings.brushSteps);
         assert.ok(edits.some(edit => edit.dirty.length === 4), 'The brush never tested a diagonal halo dependency');
         assert.ok(edits.some(edit => edit.dirty.length === 2), 'The brush never tested a simple seam');
@@ -214,6 +233,14 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
           }
           measureBuild(`${name}.brush`, edit, sample);
           capture(`${name}.brush`, edit);
+          if (settings.compareMeshing) {
+            const label = `${name}.brush-${edit.dirty.length}`;
+            measureBuild(label, edit, sample);
+            capture(label, edit, false);
+            assert.deepEqual(Object.keys(edit.meshHashes).map(Number), edit.dirty);
+            assert.ok(Object.values(edit.meshHashes).every(hash => /^[a-f\d]{64}$/.test(hash)));
+            certify(`${name}.edit-${edit.step}`, edit.meshHashes);
+          }
           write({ operation: 'brush', fixture, side, ...edit });
         }
         const after = await page.evaluate(() => window.__voxkeraTerrain.inspect());
@@ -231,16 +258,110 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       write({ operation: 'dispose', fixture, side, ...disposed });
       cases.push(stats);
     }
+    if (settings.compareMeshing) {
+      for (const { fixture, side } of settings.batchProfiles) {
+        for (const count of settings.batchSizes) {
+          const label = `batch-${fixture}-${side}-${count}`;
+          const setup = await page.evaluate(({ fixture, side, seed, count }) => window.__voxkeraTerrain.reset(fixture, side, seed, count),
+            { fixture, side, seed: settings.seed, count });
+          assert.equal(setup.mesher.backend, backend, JSON.stringify(setup.mesher));
+          assert.equal(setup.chunks.length, count);
+          account(setup);
+          const attempt = await page.evaluate(() => window.__voxkeraTerrain.rebuild());
+          assert.equal(attempt.chunks.length, count);
+          assert.ok(attempt.chunks.every(chunk => chunk.backend === backend));
+          const active = attempt.chunks.filter(chunk => chunk.quads).map(chunk => chunk.chunk);
+          assert.equal(active.length, fixture === 'empty' ? 0 : count);
+          checkRender(attempt.rendered, active);
+          assert.equal(attempt.rendered.visible.length > 0, fixture !== 'empty');
+          measureBuild(label, attempt, sample);
+          capture(label, attempt);
+          const audit = await page.evaluate(() => window.__voxkeraTerrain.inspect());
+          audited(label, audit);
+          write({ operation: 'batch', fixture, side, count, ...attempt, audit });
+          assert.deepEqual(await page.evaluate(() => window.__voxkeraTerrain.clear()), { meshes: 0, geometries: 0 });
+        }
+      }
+    }
     if (!settings.diagnostics) return { block, cases };
     await snapshot('cleared');
     assert.deepEqual(memorySamples.at(-1).terrain, { meshes: 0, geometries: 0, geometryBytes: 0 });
     const telemetry = await page.evaluate(() => window.__voxkeraTerrain.telemetry(true));
     const gpu = measureTelemetry(telemetry, expectedBytes, work, sample);
     assert.ok(telemetry.frames.some(frame => frame.drawCalls > 0));
+    assert.deepEqual(errors, []);
     write({ operation: 'diagnostics', ...telemetry, expectedBytes, inputDuringBuild });
     return { block, cases, diagnostic: { memory: memorySamples, gpu, inputDuringBuild, expectedBytes } };
   } finally {
     try { await memory?.close(); }
     finally { await context.close(); }
   }
+}
+
+const orders = [
+  ['scalar', 'transfer', 'scalar-sliced'],
+  ['transfer', 'scalar-sliced', 'scalar'],
+  ['scalar-sliced', 'scalar', 'transfer'],
+  ['transfer', 'scalar', 'scalar-sliced'],
+  ['scalar', 'scalar-sliced', 'transfer'],
+  ['scalar-sliced', 'transfer', 'scalar'],
+];
+
+const quantile = (sorted, p) => sorted[Math.ceil(sorted.length * p) - 1];
+function summarize(values) {
+  const sorted = [...values].sort((a, b) => a - b);
+  return { n: sorted.length, p50: quantile(sorted, .5), p95: quantile(sorted, .95), p99: quantile(sorted, .99) };
+}
+
+async function checkFallback(browser, origin) {
+  const page = await browser.newPage();
+  try {
+    await page.route('**/meshing-worker-*.js', route => route.abort());
+    await page.goto(`${origin}/?terrain-benchmark=1&mesh-backend=transfer`);
+    await page.waitForFunction(() => window.__voxkeraTerrain);
+    const result = await page.evaluate(async () => {
+      const terrain = window.__voxkeraTerrain;
+      const result = await terrain.reset('mixed');
+      return { status: result.mesher, meshHashes: (await terrain.inspect()).meshHashes, isolated: crossOriginIsolated };
+    });
+    assert.equal(result.isolated, false);
+    assert.equal(result.status.backend, 'scalar');
+    assert.ok(result.status.fallback);
+    certify('mixed-16-fallback', result.meshHashes);
+    assert.deepEqual(result.meshHashes, certified.get('mixed-16').meshHashes);
+    return result.status;
+  } finally { await page.context().close(); }
+}
+
+export async function replayMeshingComparison(browser, origin, block, settings, sample, record, output) {
+  const order = orders[(block - 1) % orders.length];
+  const modes = {};
+  for (const backend of order) {
+    const local = new Map();
+    const track = (name, value) => {
+      sample(`${backend}.${name}`, value);
+      if (!/\.(readyRenderMs|inputToFrameMs|maxFrameGapMs|frameIntervalMs|coldStartupMs)$/.test(name)) return;
+      if (!local.has(name)) local.set(name, []);
+      local.get(name).push(value);
+    };
+    const result = await replayTerrain(browser, origin, block, settings, track, row => record({ backend, ...row }), output, backend);
+    modes[backend] = { ...result, timings: Object.fromEntries([...local].map(([key, values]) => [key, summarize(values)])) };
+    console.log(`Terrain comparison block ${block}: ${backend} passed exact mesh checks`);
+  }
+  const fallback = settings.smoke && block === 1 ? await checkFallback(browser, origin) : undefined;
+  return { block, order, modes, fallback };
+}
+
+export function summarizeMeshingComparisons(blocks) {
+  const keys = Object.keys(blocks[0].modes.scalar.timings).filter(key => key.includes('.brush') || key.startsWith('batch-'));
+  return Object.fromEntries(['transfer', 'scalar-sliced'].map(backend => [backend, Object.fromEntries(keys.map(key => {
+    const field = key.endsWith('.readyRenderMs') ? 'p50' : 'p95';
+    const matched = blocks.map(block => [block.modes.scalar.timings[key]?.[field], block.modes[backend].timings[key]?.[field]])
+      .filter(([scalar, candidate]) => scalar > 0 && candidate > 0);
+    const ratios = matched.map(([scalar, candidate]) => scalar / candidate).sort((a, b) => a - b);
+    const wins = ratios.filter(ratio => ratio > 1).length;
+    const medianSpeedup = quantile(ratios, .5);
+    return [key, { statistic: field, n: ratios.length, wins, medianSpeedup, minSpeedup: ratios[0], maxSpeedup: ratios.at(-1),
+      practicalWin: ratios.length === 7 && wins >= 6 && medianSpeedup >= 1.10 }];
+  }))]));
 }

@@ -51,6 +51,7 @@
     "benchmark:models": "node scripts/benchmark-relay.mjs --models",
     "benchmark:terrain": "node scripts/benchmark-relay.mjs --terrain",
     "benchmark:diagnostics": "node scripts/benchmark-relay.mjs --terrain --diagnostics",
+    "benchmark:meshing": "node scripts/benchmark-relay.mjs --terrain --diagnostics --compare-meshing",
     "benchmark:soak": "node scripts/soak-relay.mjs",
     "release:prepare": "node scripts/prepare-release.mjs",
     "smoke:release": "node scripts/smoke-release.mjs",

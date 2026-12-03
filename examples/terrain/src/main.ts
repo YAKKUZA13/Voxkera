@@ -10,7 +10,7 @@ import { applyGreedyGeometry } from '@voxkera/voxel-babylon';
 import { createTerrainDiagnostics } from './diagnostics.js';
 import { createTerrainMesher } from './meshing-backend.js';
 import type { TerrainGeometry } from './mesh-payload.js';
-import { chunkIds, makeWorld, type Fixture, type Point, type World } from './world.js';
+import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
@@ -145,11 +145,11 @@ async function publish(ids: readonly number[]) {
   return traces;
 }
 
-async function reset(fixture: Fixture, side: 16 | 32 = 16, seed = 417) {
+async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count = chunkIds.length) {
   await frame();
   const startedAt = performance.now();
   clear();
-  world = makeWorld(side, fixture, seed);
+  world = makeWorld(side, fixture, seed, count);
   const worldReadyAt = performance.now();
   camera.alpha = -Math.PI / 2;
   camera.beta = .95;
@@ -157,12 +157,21 @@ async function reset(fixture: Fixture, side: 16 | 32 = 16, seed = 417) {
   camera.lowerRadiusLimit = side * .25;
   camera.upperRadiusLimit = side * 4;
   pose(side * .5, side * .72);
-  const chunks = await publish(chunkIds);
+  const chunks = await publish(world.ids);
   const acceptedAt = performance.now();
   const rendered = await frame(true);
   status.textContent = `${fixture} · ${resources().meshes} chunks · ${chunks.reduce((total, chunk) => total + chunk.quads, 0).toLocaleString('en')} quads`;
   return { fixture, side, seed, generation, startedAt, worldReadyAt, acceptedAt, rendered, chunks, resources: resources(),
     firstVisible: publication?.first, mesher: mesher.status() };
+}
+
+async function rebuild() {
+  await frame();
+  const startedAt = performance.now();
+  const chunks = await publish(world.ids);
+  const acceptedAt = performance.now();
+  const rendered = await frame(true);
+  return { startedAt, chunks, acceptedAt, rendered, firstVisible: publication?.first };
 }
 
 async function move(motion: Motion, steps: number) {
@@ -192,7 +201,7 @@ async function move(motion: Motion, steps: number) {
   return { motion, startedAt, frames: framePath };
 }
 
-async function brush(steps: number, verifyEach = false) {
+async function brush(steps: number, verifyEach = false, compare = false) {
   const side = world.side;
   pose(side - .5, side - .5);
   await frame();
@@ -220,11 +229,18 @@ async function brush(steps: number, verifyEach = false) {
       if (!diagnostics?.readInput()) await frame();
     }
     const audit = verifyEach ? await inspect() : undefined;
+    const meshHashes = compare ? await hashChunks(dirty) : undefined;
     samples.push({ step: index + 1, generation, epoch: world.epoch, startedAt, edits, dirty, chunks, acceptedAt, rendered,
-      resources: resources(), audit, replacedChunks, input: diagnostics?.readInput(), firstVisible: publication?.first });
+      resources: resources(), audit, meshHashes, replacedChunks, input: diagnostics?.readInput(), firstVisible: publication?.first });
+    if (compare) await frame();
   }
   status.textContent = `Seam edits · ${world.epoch} brush strokes`;
   return samples;
+}
+
+async function hashChunks(ids: readonly number[]) {
+  const { fingerprintMeshes } = await import('./audit.js');
+  return fingerprintMeshes(ids.map(id => [id, published.get(id)!.geometry] as const));
 }
 
 async function inspect() {
@@ -269,7 +285,7 @@ document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => { void inte
 
 if (query.get('terrain-benchmark') === '1') {
   Object.assign(window, { __voxkeraTerrain: {
-    reset, move, brush, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
+    reset, rebuild, move, brush, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
     memoryState() {
       return { ...resources(), geometryBytes: [...published.values()].reduce((total, entry) => total + entry.geometryBytes, 0) };
     },
