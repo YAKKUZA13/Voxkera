@@ -10,6 +10,8 @@ import type { CharacterBounds, CharacterGeometryMetadata, CharacterTemplate, Cha
 
 const vector = (values: number[]): CharacterVector => Object.freeze([...values]) as unknown as CharacterVector;
 const bounds = (min: number[], max: number[]): CharacterBounds => Object.freeze({ min: vector(min), max: vector(max) });
+const templateTiming = Symbol.for('@voxkera/voxel-babylon/character-template-timing');
+type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number; submitMs: number };
 
 /** Geometry/material owner. Closing spawning never invalidates live instances. */
 export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharacterAsset, options: CharacterTemplateOptions = {}): CharacterTemplate {
@@ -21,7 +23,11 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
   if (options.targetHeight !== undefined && normalization !== 'height') throw new Error('targetHeight requires height normalization');
   if (options.unitsPerVoxel !== undefined && normalization !== 'none') throw new Error('unitsPerVoxel requires no normalization');
   for (const value of [options.targetHeight, options.unitsPerVoxel]) if (value !== undefined && (!Number.isFinite(value) || value <= 0)) throw new Error('Character scale/height must be positive and finite');
+  const recordTiming = (scene.metadata as { [templateTiming]?: (timing: TemplateTiming) => void } | null)?.[templateTiming];
+  const timing = recordTiming && { cloneMs: 0, meshingMs: 0, partitionMs: 0, submitMs: 0 };
+  let step = timing ? performance.now() : 0;
   const asset = structuredClone(input);
+  if (timing) timing.cloneMs = performance.now() - step;
   const paletteIds = Object.freeze(asset.recipe.palette.map(entry => entry.id));
   let sharedOverrides = snapshotCharacterOverrides(options.materials ?? {}, asset.recipe.palette);
   const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
@@ -53,13 +59,18 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
   const masters = new Map<string, Mesh>();
   try {
     for (const part of partsWithGeometry) {
-      const geometry = computeGreedyGeometry(part.voxels, false), partition = partitionVoxelMaterials(geometry);
+      if (timing) step = performance.now();
+      const geometry = computeGreedyGeometry(part.voxels, false);
+      if (timing) { const now = performance.now(); timing.meshingMs += now - step; step = now; }
+      const partition = partitionVoxelMaterials(geometry);
+      if (timing) { const now = performance.now(); timing.partitionMs += now - step; step = now; }
       const mesh = new Mesh(`character-template:${part.name}`, scene);
       masters.set(part.name, mesh);
       applyGreedyGeometry(mesh, { ...geometry, indices: partition.indices });
       mesh.useVertexColors = true; mesh.material = surfaces.multi; mesh.isPickable = false; mesh.setEnabled(false);
       mesh.releaseSubMeshes();
       for (const range of partition.ranges) new SubMesh(range.material, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
+      if (timing) timing.submitMs += performance.now() - step;
     }
   } catch (error) { masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose(); throw error; }
   let references = 0, closed = false, released = false;
@@ -69,6 +80,7 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
   };
   const close = () => { closed = true; release(); };
   const observer = scene.onDisposeObservable.addOnce(close);
+  if (timing) recordTiming?.(timing);
   return {
     metadata, paletteIds,
     get liveInstances() { return references; },

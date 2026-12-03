@@ -38,3 +38,6 @@ window.addEventListener('pagehide',dispose,{once:true});
 if (query.get('studio-test') === '1') {
   Object.assign(window, { __voxkeraStudio: () => lab?.diagnostics?.() });
 }
+if (query.get('model-benchmark') === 'import') {
+  Object.assign(window, { __voxkeraModelFingerprint: () => lab?.modelFingerprint?.() });
+}

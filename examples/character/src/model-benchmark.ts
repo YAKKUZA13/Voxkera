@@ -4,7 +4,10 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { Scene } from '@babylonjs/core/scene.js';
 import { collectRigMeshes, createCharacterAssetTemplate, type CharacterInstance, type CharacterTemplate } from '@voxkera/voxel-babylon';
 import { readChatRecipe } from './chat-io.js';
-import { modelGeometryStats } from './model-geometry-stats.js';
+import { modelFingerprint, modelGeometryStats } from './model-geometry-stats.js';
+import { createModelLoadProbe } from './model-load-probe.js';
+const templateTiming = Symbol.for('@voxkera/voxel-babylon/character-template-timing');
+type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number; submitMs: number };
 
 function firstReadyRender(scene: Scene) {
   return new Promise<number>((resolve, reject) => {
@@ -27,6 +30,7 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
   camera.beta = Math.PI / 2;
   camera.radius = 9;
   void scene.defaultMaterial;
+  const probe = createModelLoadProbe(scene, camera);
   const resources = () => ({
     meshes: scene.meshes.length, geometries: scene.geometries.length,
     materials: scene.materials.length, multiMaterials: scene.multiMaterials.length, nodes: scene.transformNodes.length,
@@ -45,13 +49,19 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
     async setSources(texts: string[]) {
       sources = await Promise.all(texts.map(identify));
     },
-    async run(count: number, mode: 'shared' | 'unique') {
+    async run(count: number, mode: 'shared' | 'unique', verify: boolean) {
+      // Run the workload as an ordinary page task so the browser can observe long tasks.
+      await new Promise(resolve => setTimeout(resolve, 0));
       const inputs = sources.slice(0, mode === 'shared' ? 1 : count);
       const baseline = resources();
       const templates: CharacterTemplate[] = [], instances: CharacterInstance[] = [];
+      probe.start();
       const startedAt = performance.now();
       let result, disposeStartedAt: number, disposedAt: number;
       try {
+        const driveInput = (window as Window & { __voxkeraDriveInput?: () => Promise<void> }).__voxkeraDriveInput;
+        if (!driveInput) throw new Error('Model batch requires a trusted input driver');
+        const input = driveInput();
         const compiled = inputs.map(source => {
           const startedAt = performance.now();
           const result = readChatRecipe(source.text);
@@ -64,9 +74,17 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
         });
         const compiledAt = performance.now();
         const jobs = compiled.map(({ asset, trace }) => {
+          let timing: TemplateTiming | undefined;
+          scene.metadata ??= {};
+          scene.metadata[templateTiming] = (sample: TemplateTiming) => { timing = sample; };
           const templateStartedAt = performance.now();
-          templates.push(createCharacterAssetTemplate(scene, asset));
-          return { ...trace, templateStartedAt, templateCreatedAt: performance.now() };
+          try {
+            templates.push(createCharacterAssetTemplate(scene, asset));
+            if (!timing) throw new Error('Missing template timings');
+            return { ...trace, templateStartedAt, templateCreatedAt: performance.now(), timing };
+          } finally {
+            delete scene.metadata[templateTiming];
+          }
         });
         const templatesReadyAt = performance.now();
         const columns = Math.ceil(Math.sqrt(count)), rows = Math.ceil(count / columns);
@@ -81,6 +99,9 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
         const modelMeshes = instances.map(actor => collectRigMeshes(actor.root));
         const active = scene.getActiveMeshes();
         const visible = new Set(active.data.slice(0, active.length));
+        await input;
+        const load = await probe.finish();
+        const fingerprints = verify ? await Promise.all((mode === 'shared' ? modelMeshes.slice(0, 1) : modelMeshes).map(modelFingerprint)) : undefined;
         result = {
           count, mode, startedAt, compiledAt, templatesReadyAt, acceptedAt, readyRenderAt, jobs,
           models: modelMeshes.map((meshes, index) => ({
@@ -88,9 +109,10 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
             ...modelGeometryStats(meshes),
           })),
           output: modelGeometryStats(modelMeshes.flat()), resources: resources(),
-          liveInstances: templates.map(template => template.liveInstances), baseline,
+          liveInstances: templates.map(template => template.liveInstances), baseline, load, fingerprints,
         };
       } finally {
+        probe.stop();
         disposeStartedAt = performance.now();
         instances.forEach(instance => instance.dispose());
         templates.forEach(template => template.dispose());

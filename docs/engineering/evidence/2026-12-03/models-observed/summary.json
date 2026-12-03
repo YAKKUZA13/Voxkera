@@ -1,0 +1,1325 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-03T10:26:04.933Z",
+  "commitAtRun": "e0cfdab4ccbdc43c6775c1fe2642fa5d597c25d7",
+  "sourceHash": "e2a2f54909b548d61b6f9d77d0b1014ada306b8ec57159e3b882d1f2c8f852da",
+  "sourceDirty": true,
+  "files": {
+    "assets/basisTextureLoader-ClQ_scwj.js": "efb2595b72696fd0f6969d0573b696e275d8e4ac8d2755ba4dc4c57a131815e3",
+    "assets/clipPlaneFragment-BatcWncf.js": "989b9960d55d15689b03dda48e3cfa9e81349e19319297f2a38f409c4de2c1be",
+    "assets/clipPlaneVertex-8H1_myaE.js": "322506d527e3297558d60acbe7689ff733229107414d15b4e6fa60ffe72602e1",
+    "assets/color.fragment-0UNUBew9.js": "e56e5ff7d94a492f2ec40722884d7bb975e9d83c185170c6d56645c76e56dc6e",
+    "assets/color.fragment-BV0IhlSI.js": "f7f8b10992f4b1b437552e65fc4dad01869c66efb49dbd493d21542fbd6dd88f",
+    "assets/color.vertex-Bbi18-RZ.js": "8b1fd2fe2730fafc415d931a7ed48f25796c19217fcf9997b80c5575c558b3b4",
+    "assets/color.vertex-BoIn3Cz-.js": "5ca45588d78fdd51285ef2559bad9f8a598a4b46c4053952f8bef36f8836df55",
+    "assets/cubemapToSphericalPolynomial-q8VNBrOh.js": "266c0bddd2411c954b85debbbb9e76d03b1092686e773f0f1e6ef3f6292e684b",
+    "assets/dds-BcipoRgV.js": "d1500d421b99f854fb44462aec33202f6874ab6da07485113af41ed6447c76b0",
+    "assets/ddsTextureLoader-D0mTn1U6.js": "77dfb8c25428d685447dbc4e5f157c4729d803057eb226fcfe1c255c2a11a468",
+    "assets/default.fragment-Ch7QNnr0.js": "275aec7a237eb22760fe106d53a0cce01d05fcb3a6ba062cd2bcd1649ed1ad29",
+    "assets/default.fragment-gM0B49n2.js": "c7144e893fb8ed48e42ee7636c7b77ce6a58d43f1db0fc13ef13fa2ca62730bb",
+    "assets/default.vertex-B3NsoXkp.js": "8e9ad03220a2c9e9c5aa5d47421bdd5c7bb9e718add24a63813b90dcc9af976f",
+    "assets/default.vertex-roGfA1m-.js": "d2cd5a8fdb521ef279e9ceec523549aea8d3e74ddf5f4da0eb8c26ab4b647c45",
+    "assets/depth.fragment-BYFL3z_7.js": "b3b605f1e48a28f1a9883727140535229e503867361df1e97fb5c93fff8de846",
+    "assets/depth.vertex-CJV5az5b.js": "e34b3a89668f47181eeb514f3b922fd421ff8d71d79914df498d79b5e0d2da55",
+    "assets/depthBoxBlur.fragment-B8CKvJpD.js": "8ce02798e91bf7f90c5a540c4b0db9c482bafbcb44d3be2849247a5ac747eb33",
+    "assets/depthBoxBlur.fragment-CMf9tK8R.js": "b4ac4a277424fb0bcfce652ea937bc8c6157b603ec1a96a1d8f25eb589e30d64",
+    "assets/dumpTools-BtYoZ2Ha.js": "4581353e6cc3b65660c4e904093a805151e47fd3a22e4f0594a1acaa8d6ed361",
+    "assets/envTextureLoader-CbiQE5l0.js": "80b4a471c0bcbb0b11b14e3003b81156a024b563f97c0e1cd0e7a7af0ca6c060",
+    "assets/exrTextureLoader-CDzu1S02.js": "e6a699b6bbc55bffebb709c9c6bce18d798e1be1503e9b3bea5024d8ace4a08c",
+    "assets/fogFragment-_2mQVs9g.js": "43cc8602cb21e5572400122fedcd28232a99b3cb07049adbdbbd3ffde9a80145",
+    "assets/fogFragment-CLnbwR2J.js": "c8bc8530e11392aa3c245303f9bfa59a0b38faa62a5dd8a34f687a4147059a72",
+    "assets/glowBlurPostProcess.fragment-BukrTB9e.js": "e06e13cacc460892bd1f8c564f76731b89a78587fd38116e045b9565fffb4cce",
+    "assets/glowBlurPostProcess.fragment-lqW-dds-.js": "007feda666ca30b1dd106961389e575bbde8046622999f8dfeab54f2dcf1b32a",
+    "assets/glowMapGeneration.fragment-DblA_BRU.js": "9e0018ad779340da8f881b66389061c6d1fe50cde441993348cf66a8c43f9e1b",
+    "assets/glowMapGeneration.fragment-DRrOutTu.js": "4be3e38c0611f4b3a469c7e5b9b112e028c2c7e6b1a5adf74076371bdd525f2a",
+    "assets/glowMapGeneration.vertex-5ZLMj7PF.js": "142125eb448841e7be6dfab3457613f908af132ba9ae39622983f46f480351ff",
+    "assets/glowMapGeneration.vertex-Dx5eiWn_.js": "c7598c344af98e4361abe4efa0c8e2d1be8b599a7f57c1616a0797877df23872",
+    "assets/glowMapMerge.fragment-BpZfCEQr.js": "4d7df510ae9a28acd6ffefe9b9c572a53214db31f7e49b05570d0a663f36280f",
+    "assets/glowMapMerge.fragment-CIwOza8B.js": "4503b9367173e050ccb336d22ff9ee847f96d6e181d25037036719c96207941d",
+    "assets/glowMapMerge.vertex-BhUblpBk.js": "ac7112c16e12d3918351c80b63ef4fa9d04a1042e3df79ddc2a24a5356677cf8",
+    "assets/glowMapMerge.vertex-CCxyPfvT.js": "d8b725b9647f08e9d8b2ffb43b9e6a96be7c3ceb8baa74773e8f045376eaba70",
+    "assets/hdrTextureLoader-DNqpBgZx.js": "2fe688fe3ee6234412e87e0f37cddbbbde210cffd453313cbf1c83ce7fd5a4da",
+    "assets/helperFunctions-B2A0YC90.js": "4619ebefa54a3594946c1e3fdc6fc3dc28a5ce71f9b579c364ce0a8bebae3816",
+    "assets/helperFunctions-CH0SWnhT.js": "3e19fafda389f8c072d298151507ddd8846f5194a08ef2b3f3aceee4c8178b46",
+    "assets/iesTextureLoader-CbPskuoT.js": "6ddc5501411709b8b7d260665637caecd641cb30d1370eb6ff2b1841c823cc56",
+    "assets/index-DE_HMoAv.js": "7187e4f4d9eb038258d1dbbb07a2aaa0b19d348537c504755b00fdbc20802cfa",
+    "assets/index-peuigbjX.css": "aaeb8e7a89c3754b1d3b55a64839ad515677c9a915084aef8922914d6b7f1262",
+    "assets/instancesDeclaration-BwaCbh3c.js": "9a766c78180bf1730e653b563a51e918442fe2d6c98738a156e14577d064417f",
+    "assets/kernelBlur.fragment-Bsf1H_RD.js": "e8dd1f5bf4f22b07a9953f09ee6c9d9f1fa76381fa774f5338b5471151a02c28",
+    "assets/kernelBlur.fragment-Cgxl6fLE.js": "8fd3ab302f348ea9251afb7bb0ec3be823969c4d8d0e7c76c1394496e0ec20d8",
+    "assets/kernelBlur.vertex-DCVY8Poq.js": "68118ed84384a5588a92ec610bc600d00587404e6eb3b92904fcce679f849467",
+    "assets/kernelBlur.vertex-nQXlhn0y.js": "ae592c4d0c6efd44d03f1704956b74892603386bd3ecfe49eaed36ce42bf7956",
+    "assets/kernelBlurVaryingDeclaration-91KmZAnJ.js": "f5c4959e1c248b83d8d42f6c3dbff912f4f648e22fee1b4bd5743bac27a4321b",
+    "assets/kernelBlurVaryingDeclaration-B9dlhwQz.js": "9d6585689d11dbb1a39b963c42efdb0191c2dd857190aff1627430caa9c4e390",
+    "assets/ktxTextureLoader-D_4PiH8J.js": "47132d0a96b342e5b90426051990e9b10ed49bd544571e1d623b4bc8f781584b",
+    "assets/logDepthDeclaration-DbpVW5Xt.js": "53f588f9a1ffbf941daa549540dc3b9246de74bb46c68f9a9e12245ef3285953",
+    "assets/logDepthDeclaration-Do99lCix.js": "de2aede5077be9676321ac44ea97b316c9f87803e90b4f190dcb802eb8888bbe",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshUboDeclaration-7pLWfdFr.js": "8ee1ce925d94d40a78ed2b9332ecdd5125490b12ac4b3910dea1dfa74334c554",
+    "assets/meshUboDeclaration-D3NwlC2n.js": "77cfc6446a8c8d3b717e66d5983ed54402643022ab728a3f8c7a8b08d35ddc61",
+    "assets/model-benchmark-hjuLXAkD.js": "6b447a356d9203cd03b88bf8e7376271badbdb92f02b7e800f88f8117480c268",
+    "assets/morphTargetsVertex-CP4ZES4F.js": "8fbbab5675b8a5271bacaa88e1319a19d8304bde7d0d6546318d284719472460",
+    "assets/packingFunctions-KpiyG8Ta.js": "687234298732eddafda7d7230ee602c53c32331932ca28361e6ce49a1c5dbad2",
+    "assets/pass.fragment-DZQHkBal.js": "1a7b85ac57f555f091848772885720279d5ef8e8ac828d7c6c793f07b287a967",
+    "assets/passCube.fragment-MdOP0dBI.js": "206df43e6b4ee551338d6b0a71929a689f1bf25dcb7b3ae7a609ea2209b1181e",
+    "assets/passCube.fragment-xiggcR7h.js": "9631deb8a368e102f0d4269a2f2633cdb3a9ccc93493af6ae77e5980fe09a725",
+    "assets/postprocess.vertex-zQ0tqdwi.js": "b63f3cf4c081b9919a0d455a9aeca14e9c34377ee9596bab7c2ac71388bc483b",
+    "assets/rgbdDecode.fragment-Ce3dKlvH.js": "abe1fa0370f1dc9a10ce54ca2b8977d853ede9374a4f3d018036a9bd764299dd",
+    "assets/rgbdDecode.fragment-D65j9oG_.js": "db2f6933ac2c845e78e47777b6204316ca7761f3f666e5faba0795ed1b130ecc",
+    "assets/shadowMap.fragment-BsEYc275.js": "fbb5a7b06b5fc6bce3cfaa9e029cd66ff96c5d14097daf34a28715c975066b64",
+    "assets/shadowMap.fragment-CeJptyCO.js": "56d19a8d67422ff5e15831914ce56f8674be22765aba811314a51e9198080202",
+    "assets/shadowMap.vertex-BCtIjOfX.js": "d469d8c0732a86120e3a1ef7c305caba169d44a4b14db3b5f8b1d58fafbbfa80",
+    "assets/shadowMap.vertex-CnnuWwJD.js": "ccebe6b61f999427df8ce9d5fdf579a65f5190fe2d4ec2411bbcdf9a41d8dce6",
+    "assets/shadowMapFragmentSoftTransparentShadow-C29ydKr7.js": "b0b6bce27bf23fb7cab6bfa59b48c84d0ff3834e468bdac26183084355f58de7",
+    "assets/shadowMapFragmentSoftTransparentShadow-C88rOW9u.js": "3ea2c71be33d747cbc520d784840fc7986f253aa45370e52662af3c1a5821e0e",
+    "assets/tgaTextureLoader-DC6PfPZm.js": "d73e7966fba1c68b177fb5dc1ff00397106bd25eb9fcf5e58bc0f087b402a416",
+    "assets/vertexColorMixing-DH3l56dC.js": "583352efd0e51165704cf018c0a192422d2246ca8a6ebe82d32c2e8b6dbae847",
+    "assets/vertexColorMixing-Dns48n3x.js": "be2e6836d8cb9b01d2b7f1827fe099338c66a59377e1164a5a6e44f8334a8c40",
+    "characters/black-gold-knight.json": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "characters/copper-owl.json": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096",
+    "characters/lantern-beetle.json": "22fb775fdc09ec065f72607ade212dc5b806ee6c11e0bac5fc7c43d5cc5b0934",
+    "characters/rune-sword.json": "ac494fd67147b95b3bbcf2cce821a919898609281581e3c25805f1deb89420be",
+    "characters/warden.json": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+    "index.html": "07c7ebb2856096f966804b878c5e5b34901e7ff228c1ab67a2a3eafbc9c9a3f3"
+  },
+  "assetHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+  "settings": {
+    "blocks": 7,
+    "imports": 16,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "batchRepeats": 8
+  },
+  "canonicalAssetHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "browser": "chromium",
+    "browserVersion": "158.0.4370.45",
+    "channel": "msedge",
+    "args": [],
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)",
+    "glVendor": "Google Inc. (NVIDIA)"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "knight-import-first.fileReadMs": {
+      "n": 7,
+      "p50": 2.5,
+      "p95": 4.600000008940697,
+      "p99": 4.600000008940697
+    },
+    "knight-import-first.compiledMs": {
+      "n": 7,
+      "p50": 18.80000001192093,
+      "p95": 21.5,
+      "p99": 21.5
+    },
+    "knight-import-first.mountedMs": {
+      "n": 7,
+      "p50": 145.20000000298023,
+      "p95": 153.69999998807907,
+      "p99": 153.69999998807907
+    },
+    "knight-import-first.acceptedMs": {
+      "n": 7,
+      "p50": 146.29999999701977,
+      "p95": 154.79999999701977,
+      "p99": 154.79999999701977
+    },
+    "knight-import-first.readyRenderMs": {
+      "n": 7,
+      "p50": 169.70000000298023,
+      "p95": 178.29999999701977,
+      "p99": 178.29999999701977
+    },
+    "knight-import-repeated.fileReadMs": {
+      "n": 105,
+      "p50": 2.800000011920929,
+      "p95": 5.399999991059303,
+      "p99": 6.200000002980232
+    },
+    "knight-import-repeated.compiledMs": {
+      "n": 105,
+      "p50": 10.599999994039536,
+      "p95": 15.200000002980232,
+      "p99": 17.600000008940697
+    },
+    "knight-import-repeated.mountedMs": {
+      "n": 105,
+      "p50": 115.70000000298023,
+      "p95": 131.79999999701977,
+      "p99": 140.40000000596046
+    },
+    "knight-import-repeated.acceptedMs": {
+      "n": 105,
+      "p50": 116.40000000596046,
+      "p95": 132.5,
+      "p99": 141.20000000298023
+    },
+    "knight-import-repeated.readyRenderMs": {
+      "n": 105,
+      "p50": 134.69999998807907,
+      "p95": 157.20000000298023,
+      "p99": 167.29999999701977
+    },
+    "batch-shared-1.compiledMs": {
+      "n": 56,
+      "p50": 6.299999997019768,
+      "p95": 12,
+      "p99": 14.400000005960464
+    },
+    "batch-shared-1.templatesReadyMs": {
+      "n": 56,
+      "p50": 101.90000000596046,
+      "p95": 135.40000000596046,
+      "p99": 152.59999999403954
+    },
+    "batch-shared-1.acceptedMs": {
+      "n": 56,
+      "p50": 105,
+      "p95": 138.40000000596046,
+      "p99": 158.5
+    },
+    "batch-shared-1.readyRenderMs": {
+      "n": 56,
+      "p50": 117.79999999701977,
+      "p95": 166.90000000596046,
+      "p99": 181
+    },
+    "batch-shared-1.templateBuildMs": {
+      "n": 56,
+      "p50": 96,
+      "p95": 128.5,
+      "p99": 141.40000000596046
+    },
+    "batch-shared-1.instantiateMs": {
+      "n": 56,
+      "p50": 2.9000000059604645,
+      "p95": 4.4000000059604645,
+      "p99": 7
+    },
+    "batch-shared-1.disposeMs": {
+      "n": 56,
+      "p50": 0.20000000298023224,
+      "p95": 0.6000000089406967,
+      "p99": 0.8999999910593033
+    },
+    "batch-shared-1.cloneMs": {
+      "n": 56,
+      "p50": 22.700000002980232,
+      "p95": 27.599999994039536,
+      "p99": 32.8999999910593
+    },
+    "batch-shared-1.meshingMs": {
+      "n": 56,
+      "p50": 69.20000000298023,
+      "p95": 98.29999999701977,
+      "p99": 103.00000002980232
+    },
+    "batch-shared-1.partitionMs": {
+      "n": 56,
+      "p50": 0.19999998807907104,
+      "p95": 0.5000000149011612,
+      "p99": 0.7000000029802322
+    },
+    "batch-shared-1.submitMs": {
+      "n": 56,
+      "p50": 2.5,
+      "p95": 5.100000008940697,
+      "p99": 5.499999955296516
+    },
+    "batch-shared-1.inputToRenderMs": {
+      "n": 56,
+      "p50": 105.90000000596046,
+      "p95": 139,
+      "p99": 163.8999999910593
+    },
+    "batch-shared-1.queuedInputToRenderMs": {
+      "n": 56,
+      "p50": 105.90000000596046,
+      "p95": 139,
+      "p99": 163.8999999910593
+    },
+    "batch-shared-1.maxFrameGapMs": {
+      "n": 56,
+      "p50": 108.79999999701977,
+      "p95": 141.90000000596046,
+      "p99": 166.1000000089407
+    },
+    "batch-shared-1.missed60HzSlots": {
+      "n": 56,
+      "p50": 6,
+      "p95": 8,
+      "p99": 9
+    },
+    "batch-shared-1.sceneRenderMs": {
+      "n": 280,
+      "p50": 0.29999999701976776,
+      "p95": 1,
+      "p99": 3.199999988079071
+    },
+    "batch-shared-1.gpuFrameMs": {
+      "n": 224,
+      "p50": 0.000096,
+      "p95": 3.749728,
+      "p99": 8.74656
+    },
+    "batch-shared-1.longTasks": {
+      "n": 56,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "batch-shared-1.longTaskMs": {
+      "n": 56,
+      "p50": 105,
+      "p95": 138,
+      "p99": 158
+    },
+    "batch-unique-1.compiledMs": {
+      "n": 56,
+      "p50": 6.5,
+      "p95": 11.300000011920929,
+      "p99": 12.700000002980232
+    },
+    "batch-unique-1.templatesReadyMs": {
+      "n": 56,
+      "p50": 100.79999999701977,
+      "p95": 119.30000001192093,
+      "p99": 139.29999999701977
+    },
+    "batch-unique-1.acceptedMs": {
+      "n": 56,
+      "p50": 104.09999999403954,
+      "p95": 122.1000000089407,
+      "p99": 144.5
+    },
+    "batch-unique-1.readyRenderMs": {
+      "n": 56,
+      "p50": 117,
+      "p95": 140.70000000298023,
+      "p99": 174.79999999701977
+    },
+    "batch-unique-1.templateBuildMs": {
+      "n": 56,
+      "p50": 94.3999999910593,
+      "p95": 110,
+      "p99": 127.90000000596046
+    },
+    "batch-unique-1.instantiateMs": {
+      "n": 56,
+      "p50": 2.9000000059604645,
+      "p95": 4.200000002980232,
+      "p99": 5.200000002980232
+    },
+    "batch-unique-1.disposeMs": {
+      "n": 56,
+      "p50": 0.20000000298023224,
+      "p95": 0.5,
+      "p99": 1.1000000089406967
+    },
+    "batch-unique-1.cloneMs": {
+      "n": 56,
+      "p50": 22.099999994039536,
+      "p95": 25.200000002980232,
+      "p99": 28
+    },
+    "batch-unique-1.meshingMs": {
+      "n": 56,
+      "p50": 68.5,
+      "p95": 85.59999999403954,
+      "p99": 97.70000000298023
+    },
+    "batch-unique-1.partitionMs": {
+      "n": 56,
+      "p50": 0.20000000298023224,
+      "p95": 0.3999999910593033,
+      "p99": 0.5
+    },
+    "batch-unique-1.submitMs": {
+      "n": 56,
+      "p50": 2.600000038743019,
+      "p95": 5.100000008940697,
+      "p99": 6.100000023841858
+    },
+    "batch-unique-1.inputToRenderMs": {
+      "n": 56,
+      "p50": 104.8999999910593,
+      "p95": 122.5,
+      "p99": 149.80000001192093
+    },
+    "batch-unique-1.queuedInputToRenderMs": {
+      "n": 56,
+      "p50": 104.8999999910593,
+      "p95": 122.5,
+      "p99": 149.80000001192093
+    },
+    "batch-unique-1.maxFrameGapMs": {
+      "n": 56,
+      "p50": 109.09999999403954,
+      "p95": 128,
+      "p99": 158.1000000089407
+    },
+    "batch-unique-1.missed60HzSlots": {
+      "n": 56,
+      "p50": 6,
+      "p95": 7,
+      "p99": 8
+    },
+    "batch-unique-1.sceneRenderMs": {
+      "n": 280,
+      "p50": 0.29999999701976776,
+      "p95": 1,
+      "p99": 2.9000000059604645
+    },
+    "batch-unique-1.gpuFrameMs": {
+      "n": 224,
+      "p50": 0.000032,
+      "p95": 3.728224,
+      "p99": 5.198976
+    },
+    "batch-unique-1.longTasks": {
+      "n": 56,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "batch-unique-1.longTaskMs": {
+      "n": 56,
+      "p50": 104,
+      "p95": 122,
+      "p99": 144
+    },
+    "batch-shared-4.compiledMs": {
+      "n": 56,
+      "p50": 6.4000000059604645,
+      "p95": 12.400000005960464,
+      "p99": 13.600000008940697
+    },
+    "batch-shared-4.templatesReadyMs": {
+      "n": 56,
+      "p50": 102.20000000298023,
+      "p95": 135.6000000089407,
+      "p99": 139.79999999701977
+    },
+    "batch-shared-4.acceptedMs": {
+      "n": 56,
+      "p50": 113.30000001192093,
+      "p95": 147.59999999403954,
+      "p99": 154.29999999701977
+    },
+    "batch-shared-4.readyRenderMs": {
+      "n": 56,
+      "p50": 131.20000000298023,
+      "p95": 164.70000000298023,
+      "p99": 194.40000000596046
+    },
+    "batch-shared-4.templateBuildMs": {
+      "n": 56,
+      "p50": 95.6000000089407,
+      "p95": 123.20000000298023,
+      "p99": 131.79999999701977
+    },
+    "batch-shared-4.instantiateMs": {
+      "n": 56,
+      "p50": 10.600000008940697,
+      "p95": 14.5,
+      "p99": 16.099999994039536
+    },
+    "batch-shared-4.disposeMs": {
+      "n": 56,
+      "p50": 0.30000001192092896,
+      "p95": 0.7999999970197678,
+      "p99": 3
+    },
+    "batch-shared-4.cloneMs": {
+      "n": 56,
+      "p50": 21.69999998807907,
+      "p95": 26.399999991059303,
+      "p99": 29.400000005960464
+    },
+    "batch-shared-4.meshingMs": {
+      "n": 56,
+      "p50": 68.10000003874302,
+      "p95": 91.6000000089407,
+      "p99": 103.8999999910593
+    },
+    "batch-shared-4.partitionMs": {
+      "n": 56,
+      "p50": 0.19999998807907104,
+      "p95": 0.40000002086162567,
+      "p99": 1.699999988079071
+    },
+    "batch-shared-4.submitMs": {
+      "n": 56,
+      "p50": 2.5000000447034836,
+      "p95": 4.299999937415123,
+      "p99": 5.899999991059303
+    },
+    "batch-shared-4.inputToRenderMs": {
+      "n": 56,
+      "p50": 115.70000000298023,
+      "p95": 149.59999999403954,
+      "p99": 164.90000000596046
+    },
+    "batch-shared-4.queuedInputToRenderMs": {
+      "n": 56,
+      "p50": 115.70000000298023,
+      "p95": 149.59999999403954,
+      "p99": 164.90000000596046
+    },
+    "batch-shared-4.maxFrameGapMs": {
+      "n": 56,
+      "p50": 116.09999999403954,
+      "p95": 151.1000000089407,
+      "p99": 165.6000000089407
+    },
+    "batch-shared-4.missed60HzSlots": {
+      "n": 56,
+      "p50": 6,
+      "p95": 8,
+      "p99": 9
+    },
+    "batch-shared-4.sceneRenderMs": {
+      "n": 280,
+      "p50": 0.7000000029802322,
+      "p95": 3.4000000059604645,
+      "p99": 4.9000000059604645
+    },
+    "batch-shared-4.gpuFrameMs": {
+      "n": 223,
+      "p50": 0.000032,
+      "p95": 4.151552,
+      "p99": 6.394624
+    },
+    "batch-shared-4.longTasks": {
+      "n": 56,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "batch-shared-4.longTaskMs": {
+      "n": 56,
+      "p50": 113,
+      "p95": 147,
+      "p99": 154
+    },
+    "batch-unique-4.compiledMs": {
+      "n": 56,
+      "p50": 24.700000002980232,
+      "p95": 39.20000000298023,
+      "p99": 46.20000000298023
+    },
+    "batch-unique-4.templatesReadyMs": {
+      "n": 56,
+      "p50": 401.79999999701977,
+      "p95": 472.90000000596046,
+      "p99": 493.79999999701977
+    },
+    "batch-unique-4.acceptedMs": {
+      "n": 56,
+      "p50": 412.70000000298023,
+      "p95": 484.90000000596046,
+      "p99": 504.20000000298023
+    },
+    "batch-unique-4.readyRenderMs": {
+      "n": 56,
+      "p50": 433.40000000596046,
+      "p95": 510.3999999910593,
+      "p99": 535.5999999940395
+    },
+    "batch-unique-4.templateBuildMs": {
+      "n": 56,
+      "p50": 377.40000000596046,
+      "p95": 448.5,
+      "p99": 457.09999999403954
+    },
+    "batch-unique-4.instantiateMs": {
+      "n": 56,
+      "p50": 11,
+      "p95": 14.899999991059303,
+      "p99": 16.100000008940697
+    },
+    "batch-unique-4.disposeMs": {
+      "n": 56,
+      "p50": 0.7000000029802322,
+      "p95": 1.4000000059604645,
+      "p99": 1.7999999970197678
+    },
+    "batch-unique-4.cloneMs": {
+      "n": 56,
+      "p50": 88.7999999821186,
+      "p95": 100.2999999821186,
+      "p99": 105.2999999821186
+    },
+    "batch-unique-4.meshingMs": {
+      "n": 56,
+      "p50": 272.8999999910593,
+      "p95": 334.50000001490116,
+      "p99": 338.50000001490116
+    },
+    "batch-unique-4.partitionMs": {
+      "n": 56,
+      "p50": 0.7000000029802322,
+      "p95": 1.899999976158142,
+      "p99": 6.899999991059303
+    },
+    "batch-unique-4.submitMs": {
+      "n": 56,
+      "p50": 10.799999997019768,
+      "p95": 16.200000032782555,
+      "p99": 17.099999994039536
+    },
+    "batch-unique-4.inputToRenderMs": {
+      "n": 56,
+      "p50": 415.19999998807907,
+      "p95": 487.20000000298023,
+      "p99": 509.70000000298023
+    },
+    "batch-unique-4.queuedInputToRenderMs": {
+      "n": 56,
+      "p50": 415.19999998807907,
+      "p95": 487.20000000298023,
+      "p99": 509.70000000298023
+    },
+    "batch-unique-4.maxFrameGapMs": {
+      "n": 56,
+      "p50": 416.09999999403954,
+      "p95": 489.19999998807907,
+      "p99": 510.6000000089407
+    },
+    "batch-unique-4.missed60HzSlots": {
+      "n": 56,
+      "p50": 24,
+      "p95": 28,
+      "p99": 30
+    },
+    "batch-unique-4.sceneRenderMs": {
+      "n": 280,
+      "p50": 0.7999999970197678,
+      "p95": 3.5,
+      "p99": 5.0999999940395355
+    },
+    "batch-unique-4.gpuFrameMs": {
+      "n": 223,
+      "p50": 0,
+      "p95": 7.904288,
+      "p99": 10.178816
+    },
+    "batch-unique-4.longTasks": {
+      "n": 56,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "batch-unique-4.longTaskMs": {
+      "n": 56,
+      "p50": 412,
+      "p95": 485,
+      "p99": 505
+    },
+    "batch-shared-16.compiledMs": {
+      "n": 56,
+      "p50": 6.399999991059303,
+      "p95": 11,
+      "p99": 12
+    },
+    "batch-shared-16.templatesReadyMs": {
+      "n": 56,
+      "p50": 103,
+      "p95": 129.40000000596046,
+      "p99": 138.1000000089407
+    },
+    "batch-shared-16.acceptedMs": {
+      "n": 56,
+      "p50": 148.19999998807907,
+      "p95": 180,
+      "p99": 189.40000000596046
+    },
+    "batch-shared-16.readyRenderMs": {
+      "n": 56,
+      "p50": 177.1000000089407,
+      "p95": 227.6000000089407,
+      "p99": 233.6000000089407
+    },
+    "batch-shared-16.templateBuildMs": {
+      "n": 56,
+      "p50": 96,
+      "p95": 120.09999999403954,
+      "p99": 130.40000000596046
+    },
+    "batch-shared-16.instantiateMs": {
+      "n": 56,
+      "p50": 47.1000000089407,
+      "p95": 56,
+      "p99": 57.1000000089407
+    },
+    "batch-shared-16.disposeMs": {
+      "n": 56,
+      "p50": 0.8999999910593033,
+      "p95": 2.1000000089406967,
+      "p99": 2.6000000089406967
+    },
+    "batch-shared-16.cloneMs": {
+      "n": 56,
+      "p50": 22.5,
+      "p95": 28.400000005960464,
+      "p99": 31.5
+    },
+    "batch-shared-16.meshingMs": {
+      "n": 56,
+      "p50": 69.09999996423721,
+      "p95": 87.99999997019768,
+      "p99": 93.79999996721745
+    },
+    "batch-shared-16.partitionMs": {
+      "n": 56,
+      "p50": 0.20000000298023224,
+      "p95": 0.5000000149011612,
+      "p99": 0.9000000208616257
+    },
+    "batch-shared-16.submitMs": {
+      "n": 56,
+      "p50": 2.400000035762787,
+      "p95": 4.0999999940395355,
+      "p99": 6.300000011920929
+    },
+    "batch-shared-16.inputToRenderMs": {
+      "n": 56,
+      "p50": 160.29999999701977,
+      "p95": 200.5,
+      "p99": 203.20000000298023
+    },
+    "batch-shared-16.queuedInputToRenderMs": {
+      "n": 56,
+      "p50": 160.29999999701977,
+      "p95": 200.5,
+      "p99": 203.20000000298023
+    },
+    "batch-shared-16.maxFrameGapMs": {
+      "n": 56,
+      "p50": 156.59999999403954,
+      "p95": 190.5,
+      "p99": 200.20000000298023
+    },
+    "batch-shared-16.missed60HzSlots": {
+      "n": 56,
+      "p50": 8,
+      "p95": 10,
+      "p99": 11
+    },
+    "batch-shared-16.sceneRenderMs": {
+      "n": 280,
+      "p50": 2,
+      "p95": 12.200000002980232,
+      "p99": 15
+    },
+    "batch-shared-16.gpuFrameMs": {
+      "n": 224,
+      "p50": 0,
+      "p95": 3.900608,
+      "p99": 7.5408
+    },
+    "batch-shared-16.longTasks": {
+      "n": 56,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "batch-shared-16.longTaskMs": {
+      "n": 56,
+      "p50": 148,
+      "p95": 180,
+      "p99": 190
+    },
+    "batch-unique-16.compiledMs": {
+      "n": 56,
+      "p50": 111.40000000596046,
+      "p95": 148,
+      "p99": 152.79999999701977
+    },
+    "batch-unique-16.templatesReadyMs": {
+      "n": 56,
+      "p50": 1629.300000011921,
+      "p95": 1821.7999999970198,
+      "p99": 1983.5
+    },
+    "batch-unique-16.acceptedMs": {
+      "n": 56,
+      "p50": 1680.2000000029802,
+      "p95": 1893.7999999970198,
+      "p99": 2036.8999999910593
+    },
+    "batch-unique-16.readyRenderMs": {
+      "n": 56,
+      "p50": 1720.1000000089407,
+      "p95": 1959,
+      "p99": 2088.199999988079
+    },
+    "batch-unique-16.templateBuildMs": {
+      "n": 56,
+      "p50": 1522.7000000029802,
+      "p95": 1692,
+      "p99": 1856.300000011921
+    },
+    "batch-unique-16.instantiateMs": {
+      "n": 56,
+      "p50": 48.8999999910593,
+      "p95": 57.599999994039536,
+      "p99": 72
+    },
+    "batch-unique-16.disposeMs": {
+      "n": 56,
+      "p50": 2.9000000059604645,
+      "p95": 5.5,
+      "p99": 6.5
+    },
+    "batch-unique-16.cloneMs": {
+      "n": 56,
+      "p50": 356.79999999701977,
+      "p95": 384.9999999552965,
+      "p99": 400.29999999701977
+    },
+    "batch-unique-16.meshingMs": {
+      "n": 56,
+      "p50": 1099.299999922514,
+      "p95": 1251.5000000447035,
+      "p99": 1351.9000000208616
+    },
+    "batch-unique-16.partitionMs": {
+      "n": 56,
+      "p50": 3.200000047683716,
+      "p95": 5.299999982118607,
+      "p99": 6.10000005364418
+    },
+    "batch-unique-16.submitMs": {
+      "n": 56,
+      "p50": 41.69999994337559,
+      "p95": 55.69999985396862,
+      "p99": 85.80000004172325
+    },
+    "batch-unique-16.inputToRenderMs": {
+      "n": 56,
+      "p50": 1690.300000011921,
+      "p95": 1914.300000011921,
+      "p99": 2048.2999999970198
+    },
+    "batch-unique-16.queuedInputToRenderMs": {
+      "n": 56,
+      "p50": 1690.300000011921,
+      "p95": 1914.300000011921,
+      "p99": 2048.2999999970198
+    },
+    "batch-unique-16.maxFrameGapMs": {
+      "n": 56,
+      "p50": 1688.0999999940395,
+      "p95": 1906.5999999940395,
+      "p99": 2042.5
+    },
+    "batch-unique-16.missed60HzSlots": {
+      "n": 56,
+      "p50": 100,
+      "p95": 114,
+      "p99": 122
+    },
+    "batch-unique-16.sceneRenderMs": {
+      "n": 280,
+      "p50": 2.5999999940395355,
+      "p95": 14.099999994039536,
+      "p99": 17.200000002980232
+    },
+    "batch-unique-16.gpuFrameMs": {
+      "n": 192,
+      "p50": 0,
+      "p95": 20.96912,
+      "p99": 27.743424
+    },
+    "batch-unique-16.longTasks": {
+      "n": 56,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "batch-unique-16.longTaskMs": {
+      "n": 56,
+      "p50": 1680,
+      "p95": 1893,
+      "p99": 2036
+    }
+  }
+}

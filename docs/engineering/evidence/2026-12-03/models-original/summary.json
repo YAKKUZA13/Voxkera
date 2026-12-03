@@ -1,0 +1,860 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-03T10:09:00.923Z",
+  "commitAtRun": "b1b38a6ba3e97041840bedc14f724a59da2f63d0",
+  "files": {
+    "assets/basisTextureLoader-DMJOlHcK.js": "1fe12b08800236ed5d4cad702476bfa524f3ac2a7d3af7ecadd25fef059b8845",
+    "assets/clipPlaneFragment-D7SleJA8.js": "a42089c802db689ac7e2fdd8f2587d2f36f5eb12528b5cf7570fe861980ec0e7",
+    "assets/clipPlaneVertex-BDGIBf4e.js": "0a52aa33bd51db47bf60a6d5665a4d3d3ad6793b3762dbebc98f9e28e4254262",
+    "assets/color.fragment-6CsRFBco.js": "7eecdf543256cf6d9133ad5899f7246ffb126ba3d9465dadf5d61f8b0eb36dc7",
+    "assets/color.fragment-BxaDEsYV.js": "c8aac9783acd0652878ab45884abeb0457b5e3fce1393f74a853ea9b14ccc6f0",
+    "assets/color.vertex-ByE2qQnw.js": "a4559568da8f36e4da9bdafdf8187db98ac93890f10edeb5a94464c970385ff7",
+    "assets/color.vertex-CKlVtoZ4.js": "93346471a23b2859f4b3e277d8c4c220e01d4be22f452938d2aa9f69b53b3b12",
+    "assets/cubemapToSphericalPolynomial-1YixzWYj.js": "0dbaf9b29e6b9638273602d6ae835dea2ee31edc6696f9ed2ae8e82ff28ac0e3",
+    "assets/dds-qbxZmKfx.js": "74b0d1f2e437689b3add9d4946c734b57c51dc8be39116d3a2965f44df0e71de",
+    "assets/ddsTextureLoader-BSg7GKti.js": "1e37a2bfe7fbc24c8f1c098bf3349ef6a862e04c33187318ceaf43af43f66842",
+    "assets/default.fragment-Cw4DKVuH.js": "8471ca9c4ca2da724dfd5b4eae7a3a188c85fec88cff4360341d6215d10cbc19",
+    "assets/default.fragment-IwLSGmcp.js": "fc739119aab06fe76e9c989c4170e9c864bf3dbca0e61d0fdaacc52fa23ba5bd",
+    "assets/default.vertex-7AsDdt5J.js": "0fad9caeec674a9029cbd51fbc23e1d0ad4a12fe486c7503637e7c7da6a630f9",
+    "assets/default.vertex-DOZ-HcBV.js": "079997d67b063ce0026fe44a7d85c18a66a2a9db37ea94500334716ce74b3538",
+    "assets/depth.fragment-rxOdy1lT.js": "b19c27294411179c4dd578efee003bba1229bf99cb9ba7319da1de3e2d83297a",
+    "assets/depth.vertex-Dmzsxtri.js": "f010e0f4e8cad1a52c93b02da69f993027786d369973389c210a3518adf1e378",
+    "assets/depthBoxBlur.fragment-0JwBrwFN.js": "bc6a2f8d8d554af39a5e2c5c0b4b59523e68187c420feaf996e83f35ba1bfd49",
+    "assets/depthBoxBlur.fragment-BrzVWFE0.js": "fb813cd227457680e388d6356e5d1e9239f27016a229e5966b931119375ceb9f",
+    "assets/dumpTools-pp4EjaFW.js": "4fb0eabbd78ce76f8ea516cdcc5bcc770a18b75ec267d5354c12babbb365588b",
+    "assets/envTextureLoader-C3F7KdA1.js": "0decad638a955974330910e21330c613018fba9231c53682ee53c7c8f960f167",
+    "assets/exrTextureLoader-gwOWEAEi.js": "c620ed9db07a8aa904176ec379397ce7693c8c86e88f3327f8ebbc6fa91456ec",
+    "assets/fogFragment--m2aY2vO.js": "f7ab5efa7029d3e69577618ca2207c8698f0c9a366619cfbfde71cbb6f7f0e91",
+    "assets/fogFragment-YTcSvCt0.js": "f39a2e836ea7b2d49eee0d6e0789194c0cefdbf8258cd7a3b3f613159af0a702",
+    "assets/glowBlurPostProcess.fragment-CR1otMEf.js": "a1fe226d166c1e1bb42257d2323f428fdeadbdd35630dd0b78268faae00cd24f",
+    "assets/glowBlurPostProcess.fragment-tvVSQOIs.js": "e6a32762a45a2fdb89deee73615732f8e103785a2c637068a46ff69ef56e99fb",
+    "assets/glowMapGeneration.fragment-Cj57SYHx.js": "7d83a8a594b26d75245d3b1da8dffb74e8070ccf4546aea8f26a7b702f92f434",
+    "assets/glowMapGeneration.fragment-CNXpHTKT.js": "f4610fefe1a4c84e656a3b41d9c08eef5a0a51bb661281009ace6e1350c3e0f0",
+    "assets/glowMapGeneration.vertex-DHbz4iEE.js": "211acce805e313f86d26f60eafd59cee97a2eb77f38b090205cd66e29a167e9b",
+    "assets/glowMapGeneration.vertex-DyuT45bD.js": "2a3f34571c329087b092c5a0ddcf219d4b3757c33683bacc6872bb0be3261774",
+    "assets/glowMapMerge.fragment-BTg0zJw7.js": "65efc434333b5a9983030346957451dff40196d6f9e37e68868da46247f78fa6",
+    "assets/glowMapMerge.fragment-DRCp1Jkr.js": "b679c51e9611b1e39be5a25873e0d39a25a3dec5c83f6c499924dfbb5f661119",
+    "assets/glowMapMerge.vertex-2jVG628j.js": "e252bec4d2f2fac00e01e0c933b6d648dcf3933f3c6bb44dd5b59890117846cb",
+    "assets/glowMapMerge.vertex-DG8wxjuA.js": "33657199509cd3bfe7c95cbc0e71124c2ea7ae3772b82d0ed09ff126046005f1",
+    "assets/hdrTextureLoader-BWHfKmgq.js": "6c583a41d272ede2e5a0ca1e53b76a5a528f1cfe6ee540991ec0bc43342ad22c",
+    "assets/helperFunctions-BNhc1MAR.js": "04b1b4ad6319fdb07e4fde628f4f0a0df689b4ac4bb2462323292db0c43710b0",
+    "assets/helperFunctions-XQrFiitT.js": "ee4889f9619aa81b7977e2193400cef9e637919f56d0ac4f6e085cfacd44c325",
+    "assets/iesTextureLoader-Cez3d9wN.js": "9338062837811e9c22562d2e526fc7933e5a0e833b590c38349e53439f989777",
+    "assets/index-Cj27Ncxc.js": "d6ba834e027ebbcac58200cd2c359d1c5f4f581642fe958a2b7c526cc41a97ee",
+    "assets/index-peuigbjX.css": "aaeb8e7a89c3754b1d3b55a64839ad515677c9a915084aef8922914d6b7f1262",
+    "assets/instancesDeclaration-B0Sl_8H3.js": "475875eaa31655562bf7a24e70a02e4127d95f82fc4ea8cf3a636a8c9aa87ed7",
+    "assets/kernelBlur.fragment-C3_TDnnk.js": "adb65ca1dd15322ce3fcf6eac33b87ac517955d013405c800e9ead0ca4f1ba30",
+    "assets/kernelBlur.fragment-CGoNPdQH.js": "1532485460ac421521e3083f1f40a5678e6f267fe376d70423965bde1e841e09",
+    "assets/kernelBlur.vertex-CCWYSTc-.js": "66b7465cbbaa91fd6fd16f395b49b82443a030c03d2b4e29969aefd9d6874624",
+    "assets/kernelBlur.vertex-DQSSLptF.js": "7c82cff530da87ce129eac3111e7f951f2b9e8558983289cf397cae8bbb21134",
+    "assets/kernelBlurVaryingDeclaration-72ip2l3K.js": "a50bed4bbec44c49c363acc621340fd0d8ba75e8535350966e577e9a5cf2b7ca",
+    "assets/kernelBlurVaryingDeclaration-BpY4DDdj.js": "002a69e0decb281ba972fee7d83c26e560572b8a455237af79d23d0858e89974",
+    "assets/ktxTextureLoader-DaxIsuiu.js": "708b7c0cf2e5a3bfabea6bb5af757e7525b89bad0864de25ff7350ef805f4d60",
+    "assets/logDepthDeclaration-BBjM9e8F.js": "c6c1b116c82c6b117783e05f27ebc60594c67b4c403046aa3f774d64b693f2a4",
+    "assets/logDepthDeclaration-DG6gWzeV.js": "31cc89a782937e6af3f4a2714bc6bb73033f192a894fd10a9bb75ecc76318c6c",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshUboDeclaration-bK-c4wJL.js": "4665bb5d7fda1b4a61e072fddb2434e9bd9b3bb701e9eb805c20539ce4267a0b",
+    "assets/meshUboDeclaration-CBrN5rwf.js": "ab7251efd79b73dff834ac2d51b7fb5d50628d3fa5397dc7e648fee9fd171bcb",
+    "assets/model-benchmark-CRmehOUu.js": "e3bcda717491fe1520afa84bc8c02f82c15ac098032e32f14f87eb4bb8ab4ae5",
+    "assets/morphTargetsVertex-UkHBwGub.js": "9c8e67f7c389c48286e692313e8bd94ecd160f6b075f51c535cd8c9493f30668",
+    "assets/packingFunctions-C7UoEaHm.js": "75d3ce555509d63b4c267ec7ff724ada2e2092a5da2e0f7d94eeb1f3fedc4c55",
+    "assets/pass.fragment-D6ZyuKkA.js": "b9eb7e87c2e4c536151a0f7d7f7f145362af3a5771ce986087b4753cc70e8bac",
+    "assets/passCube.fragment-CLy-msj_.js": "5dacbb881b3a5fcabcd851171b71a10313f215508f2ddfe6b1148c681a63cbf2",
+    "assets/passCube.fragment-DRHgrWO0.js": "afc481b8854423ec1cd7b1d19eb929bb60d1d55493828b633fd8bbc56c3c04a0",
+    "assets/postprocess.vertex-B0crGrNu.js": "e820ddff0e15a5dfafa66da00e40281cf119dc0217a0cf058f24b48acb00d4f8",
+    "assets/rgbdDecode.fragment-BjLknOtx.js": "ea0a65c1d84567d7b0ef6aec2d554ca6139e6528cfe297fa7a56eb754dc97dfe",
+    "assets/rgbdDecode.fragment-Cqjky7MT.js": "9760c00fc085173ed1868c249045d4fa7b564d9796160341afdd30d3915b6419",
+    "assets/shadowMap.fragment-BmeI-61v.js": "7251f8ee357d70247455bf84c8a8ab9e426d540b4f33102e10d64a0850a593e5",
+    "assets/shadowMap.fragment-COHtPp1n.js": "14abda7ab9a13b617778b2a249f0dda6f1e5c43565c82bbb9f47c8fb1e230529",
+    "assets/shadowMap.vertex-BERmsvtC.js": "8e02c0017cb3e80508efd83e31b678a786a0682b33b745299656ba33e64849a0",
+    "assets/shadowMap.vertex-BMbVd9sg.js": "4fe0246ab0b3a611e22efb46813b64ce2b8c59845636a5803d38c9c4c4eb06a1",
+    "assets/shadowMapFragmentSoftTransparentShadow-cxZA4lCm.js": "7c276861fd4ee3bf775f33969c9c6376725d59d49ef2d908ab6973fcce600d2a",
+    "assets/shadowMapFragmentSoftTransparentShadow-DxGzfr2v.js": "617d9c36e66ef9d6ed3406553ec125365789aa42739a24c5a14e5007d7a4058b",
+    "assets/tgaTextureLoader-rKtTj4U_.js": "b8cea069ae5be5b6b5360a5da3829cffc9646f3ace906643963db7f91d173202",
+    "assets/vertexColorMixing-B1yEUAaJ.js": "12c7d94512d7b4c201aab5cab74b40e7e05970bbf96da24e17797618cb66cc6f",
+    "assets/vertexColorMixing-DluCzpV7.js": "a2cd63e9dbf54a51d8459aa7b849380531727c6a4009653d485f376c7c32f9a7",
+    "characters/black-gold-knight.json": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "characters/copper-owl.json": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096",
+    "characters/lantern-beetle.json": "22fb775fdc09ec065f72607ade212dc5b806ee6c11e0bac5fc7c43d5cc5b0934",
+    "characters/rune-sword.json": "ac494fd67147b95b3bbcf2cce821a919898609281581e3c25805f1deb89420be",
+    "characters/warden.json": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+    "index.html": "51b43f93cf4749f17090b1a6f6b30c1f1a374ce62b86ceb4d5db17c66e991d81"
+  },
+  "assetHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+  "settings": {
+    "blocks": 7,
+    "imports": 16,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "batchRepeats": 8
+  },
+  "canonicalAssetHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "chromium": "158.0.4370.45",
+    "channel": "msedge",
+    "args": [],
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)",
+    "glVendor": "Google Inc. (NVIDIA)"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "imports": 16,
+      "batchRepeats": 8,
+      "cases": [
+        {
+          "mode": "shared",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 1,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "shared",
+          "count": 4,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 4,
+          "inputBytes": 87020,
+          "voxels": 160572,
+          "geometries": 72,
+          "vertices": 75792,
+          "triangles": 37896,
+          "geometryBytes": 3259056
+        },
+        {
+          "mode": "shared",
+          "count": 16,
+          "inputBytes": 21755,
+          "voxels": 40143,
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764
+        },
+        {
+          "mode": "unique",
+          "count": 16,
+          "inputBytes": 348079,
+          "voxels": 642288,
+          "geometries": 288,
+          "vertices": 303168,
+          "triangles": 151584,
+          "geometryBytes": 13036224
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "knight-import.fileReadMs": {
+      "n": 112,
+      "p50": 2.7000000029802322,
+      "p95": 5.5,
+      "p99": 6.5
+    },
+    "knight-import.compiledMs": {
+      "n": 112,
+      "p50": 10.700000002980232,
+      "p95": 17.400000005960464,
+      "p99": 18.900000005960464
+    },
+    "knight-import.mountedMs": {
+      "n": 112,
+      "p50": 114.1000000089407,
+      "p95": 136.6000000089407,
+      "p99": 144.40000000596046
+    },
+    "knight-import.acceptedMs": {
+      "n": 112,
+      "p50": 114.80000001192093,
+      "p95": 137.80000001192093,
+      "p99": 145.5
+    },
+    "knight-import.readyRenderMs": {
+      "n": 112,
+      "p50": 134.30000001192093,
+      "p95": 159.5,
+      "p99": 169.40000000596046
+    },
+    "batch-shared-1.compiledMs": {
+      "n": 56,
+      "p50": 7.4000000059604645,
+      "p95": 11.699999988079071,
+      "p99": 12.899999991059303
+    },
+    "batch-shared-1.templatesReadyMs": {
+      "n": 56,
+      "p50": 104.79999999701977,
+      "p95": 137.69999998807907,
+      "p99": 148.29999999701977
+    },
+    "batch-shared-1.acceptedMs": {
+      "n": 56,
+      "p50": 107.5,
+      "p95": 142.19999998807907,
+      "p99": 151.29999999701977
+    },
+    "batch-shared-1.readyRenderMs": {
+      "n": 56,
+      "p50": 122,
+      "p95": 168.59999999403954,
+      "p99": 181.59999999403954
+    },
+    "batch-shared-1.templateBuildMs": {
+      "n": 56,
+      "p50": 97.59999999403954,
+      "p95": 124.79999999701977,
+      "p99": 141.29999999701977
+    },
+    "batch-shared-1.instantiateMs": {
+      "n": 56,
+      "p50": 2.8999999910593033,
+      "p95": 4.299999997019768,
+      "p99": 6.899999991059303
+    },
+    "batch-shared-1.disposeMs": {
+      "n": 56,
+      "p50": 0.20000000298023224,
+      "p95": 0.5,
+      "p99": 1.0999999940395355
+    },
+    "batch-unique-1.compiledMs": {
+      "n": 56,
+      "p50": 7.200000002980232,
+      "p95": 11.300000011920929,
+      "p99": 12
+    },
+    "batch-unique-1.templatesReadyMs": {
+      "n": 56,
+      "p50": 102.90000000596046,
+      "p95": 127.29999999701977,
+      "p99": 150.20000000298023
+    },
+    "batch-unique-1.acceptedMs": {
+      "n": 56,
+      "p50": 105.70000000298023,
+      "p95": 130.5,
+      "p99": 153.5
+    },
+    "batch-unique-1.readyRenderMs": {
+      "n": 56,
+      "p50": 115.59999999403954,
+      "p95": 155.3999999910593,
+      "p99": 172.5
+    },
+    "batch-unique-1.templateBuildMs": {
+      "n": 56,
+      "p50": 94.69999998807907,
+      "p95": 116.5,
+      "p99": 143.70000000298023
+    },
+    "batch-unique-1.instantiateMs": {
+      "n": 56,
+      "p50": 2.8999999910593033,
+      "p95": 4.199999988079071,
+      "p99": 4.799999997019768
+    },
+    "batch-unique-1.disposeMs": {
+      "n": 56,
+      "p50": 0.20000000298023224,
+      "p95": 0.3999999910593033,
+      "p99": 1
+    },
+    "batch-shared-4.compiledMs": {
+      "n": 56,
+      "p50": 6.199999988079071,
+      "p95": 10.5,
+      "p99": 12.5
+    },
+    "batch-shared-4.templatesReadyMs": {
+      "n": 56,
+      "p50": 102.90000000596046,
+      "p95": 117.59999999403954,
+      "p99": 127
+    },
+    "batch-shared-4.acceptedMs": {
+      "n": 56,
+      "p50": 114.6000000089407,
+      "p95": 132.09999999403954,
+      "p99": 141.5
+    },
+    "batch-shared-4.readyRenderMs": {
+      "n": 56,
+      "p50": 129.8999999910593,
+      "p95": 157.09999999403954,
+      "p99": 174.80000001192093
+    },
+    "batch-shared-4.templateBuildMs": {
+      "n": 56,
+      "p50": 95.29999999701977,
+      "p95": 110.3999999910593,
+      "p99": 116.09999999403954
+    },
+    "batch-shared-4.instantiateMs": {
+      "n": 56,
+      "p50": 11.599999994039536,
+      "p95": 14.5,
+      "p99": 25.299999997019768
+    },
+    "batch-shared-4.disposeMs": {
+      "n": 56,
+      "p50": 0.29999999701976776,
+      "p95": 0.6000000089406967,
+      "p99": 1.2000000029802322
+    },
+    "batch-unique-4.compiledMs": {
+      "n": 56,
+      "p50": 25.5,
+      "p95": 36.70000000298023,
+      "p99": 41.6000000089407
+    },
+    "batch-unique-4.templatesReadyMs": {
+      "n": 56,
+      "p50": 404.29999999701977,
+      "p95": 464.40000000596046,
+      "p99": 489.29999999701977
+    },
+    "batch-unique-4.acceptedMs": {
+      "n": 56,
+      "p50": 414.29999999701977,
+      "p95": 475.70000000298023,
+      "p99": 503.29999999701977
+    },
+    "batch-unique-4.readyRenderMs": {
+      "n": 56,
+      "p50": 433.40000000596046,
+      "p95": 501,
+      "p99": 532.7999999970198
+    },
+    "batch-unique-4.templateBuildMs": {
+      "n": 56,
+      "p50": 377.20000000298023,
+      "p95": 440,
+      "p99": 460.3999999910593
+    },
+    "batch-unique-4.instantiateMs": {
+      "n": 56,
+      "p50": 11,
+      "p95": 14.300000011920929,
+      "p99": 16.399999991059303
+    },
+    "batch-unique-4.disposeMs": {
+      "n": 56,
+      "p50": 0.5,
+      "p95": 1,
+      "p99": 2
+    },
+    "batch-shared-16.compiledMs": {
+      "n": 56,
+      "p50": 6.899999991059303,
+      "p95": 10.799999997019768,
+      "p99": 13.200000002980232
+    },
+    "batch-shared-16.templatesReadyMs": {
+      "n": 56,
+      "p50": 106.20000000298023,
+      "p95": 134.29999999701977,
+      "p99": 152.20000000298023
+    },
+    "batch-shared-16.acceptedMs": {
+      "n": 56,
+      "p50": 154.20000000298023,
+      "p95": 185.40000000596046,
+      "p99": 206.59999999403954
+    },
+    "batch-shared-16.readyRenderMs": {
+      "n": 56,
+      "p50": 183.20000000298023,
+      "p95": 226.79999999701977,
+      "p99": 251.5
+    },
+    "batch-shared-16.templateBuildMs": {
+      "n": 56,
+      "p50": 99.29999999701977,
+      "p95": 128.29999999701977,
+      "p99": 139
+    },
+    "batch-shared-16.instantiateMs": {
+      "n": 56,
+      "p50": 47.8999999910593,
+      "p95": 56,
+      "p99": 61.6000000089407
+    },
+    "batch-shared-16.disposeMs": {
+      "n": 56,
+      "p50": 1,
+      "p95": 1.7000000029802322,
+      "p99": 2.7999999970197678
+    },
+    "batch-unique-16.compiledMs": {
+      "n": 56,
+      "p50": 112.79999999701977,
+      "p95": 160.5,
+      "p99": 183.8999999910593
+    },
+    "batch-unique-16.templatesReadyMs": {
+      "n": 56,
+      "p50": 1603.2000000029802,
+      "p95": 1814.7999999970198,
+      "p99": 1818.0999999940395
+    },
+    "batch-unique-16.acceptedMs": {
+      "n": 56,
+      "p50": 1651.7000000029802,
+      "p95": 1865.2999999970198,
+      "p99": 1875.5999999940395
+    },
+    "batch-unique-16.readyRenderMs": {
+      "n": 56,
+      "p50": 1701,
+      "p95": 1906.5999999940395,
+      "p99": 1919.7999999970198
+    },
+    "batch-unique-16.templateBuildMs": {
+      "n": 56,
+      "p50": 1489.8999999910593,
+      "p95": 1679.7999999970198,
+      "p99": 1711.8999999910593
+    },
+    "batch-unique-16.instantiateMs": {
+      "n": 56,
+      "p50": 48.099999994039536,
+      "p95": 55.900000005960464,
+      "p99": 57.5
+    },
+    "batch-unique-16.disposeMs": {
+      "n": 56,
+      "p50": 3,
+      "p95": 5.0999999940395355,
+      "p99": 6.4000000059604645
+    }
+  }
+}

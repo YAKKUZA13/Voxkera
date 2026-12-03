@@ -24,7 +24,7 @@ import { createStudioWorkspace } from './studio-workspace.js';
 import { createStructureInspector } from './structure-inspector.js';
 import type { SelectionRemap } from './structure-edits.js';
 import { createTopologyInspector } from './topology-inspector.js';
-import { modelGeometryStats } from './model-geometry-stats.js';
+import { modelFingerprint, modelGeometryStats } from './model-geometry-stats.js';
 
 interface ImportTrace {
   bytes: number;
@@ -470,7 +470,10 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   }
   workspace = createStudioWorkspace(document.querySelector<HTMLElement>('#editor-inspector')!);
   loadFixture('warden');
-  return { diagnostics() {
+  return { modelFingerprint() {
+    if (!measureImports || !rig) throw new Error('Model fingerprint requires an imported model');
+    return modelFingerprint(collectRigMeshes(rig.root).filter(mesh => !socketMarkers.includes(mesh)));
+  }, diagnostics() {
     const socket = rig?.sockets.get(socketSelect.value), anchor = equipment?.sockets.get('grip');
     socket?.computeWorldMatrix(true); anchor?.computeWorldMatrix(true);
     return {

@@ -1,0 +1,177 @@
+[
+  {
+    "profile": "firefox",
+    "scenario": "relay",
+    "recordedAt": "2026-12-03T10:27:16.551Z",
+    "sourceHash": "e2a2f54909b548d61b6f9d77d0b1014ada306b8ec57159e3b882d1f2c8f852da",
+    "environment": {
+      "node": "v26.13.0",
+      "os": "Windows 11 Pro",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "channel": "playwright",
+      "args": []
+    },
+    "settings": {
+      "blocks": 1,
+      "imports": 2,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "restarts": 2,
+      "idleFrames": 6
+    },
+    "assetHash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "result": "pass"
+  },
+  {
+    "profile": "firefox",
+    "scenario": "models",
+    "recordedAt": "2026-12-03T10:27:24.587Z",
+    "sourceHash": "e2a2f54909b548d61b6f9d77d0b1014ada306b8ec57159e3b882d1f2c8f852da",
+    "environment": {
+      "node": "v26.13.0",
+      "os": "Windows 11 Pro",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+      "browser": "firefox",
+      "browserVersion": "142.0.1",
+      "channel": "playwright",
+      "args": []
+    },
+    "settings": {
+      "blocks": 1,
+      "imports": 2,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "batchRepeats": 1
+    },
+    "assetHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "result": "pass"
+  },
+  {
+    "profile": "webkit",
+    "scenario": "relay",
+    "recordedAt": "2026-12-03T10:27:16.790Z",
+    "sourceHash": "e2a2f54909b548d61b6f9d77d0b1014ada306b8ec57159e3b882d1f2c8f852da",
+    "environment": {
+      "node": "v26.13.0",
+      "os": "Windows 11 Pro",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+      "browser": "webkit",
+      "browserVersion": "26.0",
+      "channel": "playwright",
+      "args": []
+    },
+    "settings": {
+      "blocks": 1,
+      "imports": 2,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "restarts": 2,
+      "idleFrames": 6
+    },
+    "assetHash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "result": "pass"
+  },
+  {
+    "profile": "webkit",
+    "scenario": "models",
+    "recordedAt": "2026-12-03T10:27:24.345Z",
+    "sourceHash": "e2a2f54909b548d61b6f9d77d0b1014ada306b8ec57159e3b882d1f2c8f852da",
+    "environment": {
+      "node": "v26.13.0",
+      "os": "Windows 11 Pro",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+      "browser": "webkit",
+      "browserVersion": "26.0",
+      "channel": "playwright",
+      "args": []
+    },
+    "settings": {
+      "blocks": 1,
+      "imports": 2,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "batchRepeats": 1
+    },
+    "assetHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "result": "pass"
+  },
+  {
+    "profile": "edge-swiftshader",
+    "scenario": "relay",
+    "recordedAt": "2026-12-03T10:27:44.102Z",
+    "sourceHash": "e2a2f54909b548d61b6f9d77d0b1014ada306b8ec57159e3b882d1f2c8f852da",
+    "environment": {
+      "node": "v26.13.0",
+      "os": "Windows 11 Pro",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+      "browser": "chromium",
+      "browserVersion": "158.0.4370.45",
+      "channel": "msedge",
+      "args": [
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader"
+      ],
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "glVendor": "Google Inc. (Google)"
+    },
+    "settings": {
+      "blocks": 1,
+      "imports": 2,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "restarts": 2,
+      "idleFrames": 6
+    },
+    "assetHash": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "result": "pass"
+  },
+  {
+    "profile": "edge-swiftshader",
+    "scenario": "models",
+    "recordedAt": "2026-12-03T10:27:50.106Z",
+    "sourceHash": "e2a2f54909b548d61b6f9d77d0b1014ada306b8ec57159e3b882d1f2c8f852da",
+    "environment": {
+      "node": "v26.13.0",
+      "os": "Windows 11 Pro",
+      "arch": "x64",
+      "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+      "browser": "chromium",
+      "browserVersion": "158.0.4370.45",
+      "channel": "msedge",
+      "args": [
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader"
+      ],
+      "glRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+      "glVendor": "Google Inc. (Google)"
+    },
+    "settings": {
+      "blocks": 1,
+      "imports": 2,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "batchRepeats": 1
+    },
+    "assetHash": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "result": "pass"
+  }
+]

@@ -99,7 +99,7 @@ const keyDown = (event: KeyboardEvent) => {
   if (event.target instanceof Element && event.target.closest('input,button,select,textarea')) return;
   if (gameKeys.has(event.code)) {
     event.preventDefault();
-    if (trace && !event.repeat && actors.length) pendingInputs.push(trace.start('input', { code: event.code }));
+    if (trace && !event.repeat && actors.length) pendingInputs.push(trace.start('input', { code: event.code, eventAt: event.timeStamp }));
   }
   keys.add(event.code);
   if (!event.repeat && ['Space','KeyE'].includes(event.code)) interact();

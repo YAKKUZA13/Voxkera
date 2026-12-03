@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
-import { chromium } from 'playwright';
+import { chromium, firefox, webkit } from 'playwright';
 import { preview } from 'vite';
 import { root, walk } from './lib.mjs';
 
@@ -14,6 +14,7 @@ const { values } = parseArgs({ options: {
   smoke: { type: 'boolean' },
   models: { type: 'boolean' },
   channel: { type: 'string' },
+  browser: { type: 'string' },
   software: { type: 'boolean' },
   blocks: { type: 'string' },
   imports: { type: 'string' },
@@ -36,6 +37,10 @@ const settings = {
     : { restarts: positiveInt('restarts', values.smoke ? 2 : 8), idleFrames: values.smoke ? 6 : 60 }),
 };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+const browsers = { chromium, firefox, webkit };
+const browserName = values.browser ?? 'chromium';
+assert.ok(Object.hasOwn(browsers, browserName), 'Use --browser=chromium, firefox, or webkit');
+assert.ok(browserName === 'chromium' || (!values.channel && !values.software), '--channel and --software require Chromium');
 const label = values.models ? 'Voxkera models' : 'Copper Relay';
 const app = path.join(root, values.models ? 'examples/character' : 'examples/asset-game');
 const dist = path.join(app, 'dist');
@@ -148,6 +153,10 @@ async function replay(browser, url, block) {
       await page.locator('#asset-import').setInputFiles(fixture);
       const attempt = await waitForTask('import', phases.import, task);
       await checkScene(attempt.accepted, resources);
+      const gaps = events.filter(event => event.phase === 'frame' && event.intervalMs !== undefined &&
+        event.at >= attempt.start.at && event.at <= attempt['ready-render'].at).map(event => event.intervalMs);
+      assert.ok(gaps.length, 'Import should include a render loop sample');
+      sample('import.maxFrameGapMs', Math.max(...gaps));
       task = attempt.start.task;
     }
     for (let i = 0; i < settings.restarts; i++) {
@@ -161,6 +170,7 @@ async function replay(browser, url, block) {
         const input = await waitForTask('input', phases.input, restart.start.task);
         task = input.start.task;
         assert.equal(input.start.code, 'ArrowUp');
+        sample('input.eventToRenderMs', input['input-rendered'].at - input.start.eventAt);
         const moved = await getState();
         assert.ok(Math.hypot(moved.position.x - state.position.x, moved.position.z - state.position.z) > 0);
         assert.deepEqual(moved.camera, state.camera, 'Movement input must preserve camera orientation');
@@ -193,6 +203,12 @@ async function replay(browser, url, block) {
 }
 
 const commitAtRun = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
+const sourcePaths = ['packages', 'examples', 'scripts', 'package.json', 'package-lock.json'];
+const git = args => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
+const sourceFiles = git(['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...sourcePaths])
+  .split('\0').filter(Boolean).sort();
+const sourceHash = sha256(sourceFiles.map(file => `${file}\0${sha256(readFileSync(path.join(root, file)))}\n`).join(''));
+const sourceDirty = Boolean(git(['status', '--porcelain', '--untracked-files=all', '--', ...sourcePaths]).trim());
 const server = await preview({
   root: app, configFile: false, logLevel: 'silent',
   preview: { host: '127.0.0.1', port: 0, strictPort: true, open: false },
@@ -200,10 +216,15 @@ const server = await preview({
 let browser;
 try {
   const args = values.software ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [];
-  browser = await chromium.launch({ channel: values.channel, headless: true, args });
-  const devtools = await browser.newBrowserCDPSession();
-  const { gpu } = await devtools.send('SystemInfo.getInfo');
-  await devtools.detach();
+  browser = await browsers[browserName].launch({ channel: values.channel, headless: true, args,
+    ...(browserName === 'firefox' ? { firefoxUserPrefs: { 'webgl.force-enabled': true } } : {}) });
+  let renderer;
+  if (browserName === 'chromium') {
+    const devtools = await browser.newBrowserCDPSession();
+    const { gpu } = await devtools.send('SystemInfo.getInfo');
+    await devtools.detach();
+    renderer = { glRenderer: gpu.auxAttributes?.glRenderer, glVendor: gpu.auxAttributes?.glVendor };
+  }
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   const record = row => appendFileSync(rawPath, JSON.stringify(row) + '\n');
   for (let block = 1; block <= settings.blocks; block++) {
@@ -218,12 +239,11 @@ try {
     return [name, { n: values.length, p50: percentile(.5), p95: percentile(.95), p99: percentile(.99) }];
   }));
   const summary = {
-    schemaVersion: 1, recordedAt: new Date().toISOString(), commitAtRun, files, assetHash, settings,
+    schemaVersion: 2, recordedAt: new Date().toISOString(), commitAtRun, sourceHash, sourceDirty, files, assetHash, settings,
     ...(models ? { canonicalAssetHash: models.canonicalHash } : {}),
     environment: {
       node: process.version, os: os.version(), arch: os.arch(), cpu: os.cpus()[0]?.model,
-      chromium: browser.version(), channel: values.channel ?? 'playwright', args,
-      glRenderer: gpu.auxAttributes?.glRenderer, glVendor: gpu.auxAttributes?.glVendor,
+      browser: browserName, browserVersion: browser.version(), channel: values.channel ?? 'playwright', args, ...renderer,
     },
     blocks, metrics,
   };
