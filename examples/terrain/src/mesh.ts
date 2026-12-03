@@ -34,23 +34,27 @@ export function clipChunk(mesh: GreedyGeometry, origin: Point, side: number) {
   return output;
 }
 
-export function meshChunk(world: World, id: number) {
+export function prepareChunk(world: World, id: number) {
   const startedAt = performance.now();
-  const { origin, side, halo } = world.prepare(id);
+  const input = world.prepare(id);
+  return { input, chunk: id, coordinate: [input.origin[0] / input.side, 0, input.origin[2] / input.side],
+    epoch: world.epoch, revision: world.versions[id], inputBytes: input.halo.byteLength, startedAt, haloMs: performance.now() - startedAt };
+}
+
+export type ChunkInput = ReturnType<World['prepare']>;
+
+export function meshChunk({ origin, side, halo }: ChunkInput) {
+  const startedAt = performance.now();
   const voxels: Voxel[] = [];
   let offset = 0;
   for (let z = -1; z <= side; z++) for (let y = -1; y <= side; y++) for (let x = -1; x <= side; x++) {
     const material = halo[offset++];
     if (material) voxels.push({ x: origin[0] + x, y, z: origin[2] + z, sx: 1, sy: 1, sz: 1, material, color: colors[material] });
   }
-  const preparedAt = performance.now();
+  const unpackedAt = performance.now();
   const greedy = computeGreedyGeometry(voxels, false);
   const meshedAt = performance.now();
   const geometry = clipChunk(greedy, origin, side);
-  const clippedAt = performance.now();
-  return { geometry, trace: {
-    chunk: id, coordinate: [origin[0] / side, 0, origin[2] / side], epoch: world.epoch, revision: world.versions[id],
-    inputBytes: halo.byteLength, inputVoxels: voxels.length, quads: geometry.materialIds.length,
-    startedAt, preparedAt, meshedAt, clippedAt,
-  } };
+  return { geometry, work: { inputVoxels: voxels.length, voxelMs: unpackedAt - startedAt,
+    meshMs: meshedAt - unpackedAt, clipMs: performance.now() - meshedAt } };
 }

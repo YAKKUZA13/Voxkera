@@ -8,7 +8,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { applyGreedyGeometry } from '@voxkera/voxel-babylon';
 import { createTerrainDiagnostics } from './diagnostics.js';
-import { meshChunk } from './mesh.js';
+import { createTerrainMesher } from './meshing-backend.js';
 import type { TerrainGeometry } from './mesh-payload.js';
 import { chunkIds, makeWorld, type Fixture, type Point, type World } from './world.js';
 import './style.css';
@@ -21,6 +21,9 @@ const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
+const requested = query.get('mesh-backend');
+const mesher = createTerrainMesher(requested === 'transfer' || requested === 'scalar-sliced' ? requested : 'scalar',
+  query.get('mesh-workers') === '2' ? 2 : 4);
 scene.clearColor = new Color4(.09, .14, .2, 1);
 const camera = new ArcRotateCamera('terrain-camera', -Math.PI / 2, .95, 22, Vector3.Zero(), scene);
 const diagnostics = query.get('terrain-benchmark') === '1' && query.get('terrain-diagnostics') === '1'
@@ -87,6 +90,7 @@ function remove(mesh: Mesh | undefined) {
 }
 
 function clear() {
+  generation++;
   publication = undefined;
   for (const { mesh } of published.values()) remove(mesh);
   published.clear();
@@ -97,13 +101,16 @@ function pose(x: number, z: number) {
   camera.setTarget(new Vector3(x, world.side * .45, z), false, false, true);
 }
 
-function publish(ids: readonly number[]) {
+async function publish(ids: readonly number[]) {
+  const version = generation, editedAt = world.epoch;
+  const results = await mesher.build(world, ids, () => frame());
+  if (version !== generation || editedAt !== world.epoch) throw new DOMException('Terrain build was superseded', 'AbortError');
   const next = new Map<number, ChunkResource>();
   const traces = [];
-  const enqueuedAt = diagnostics ? performance.now() : undefined;
   try {
-    for (const id of ids) {
-      const { geometry, trace } = meshChunk(world, id);
+    for (const { geometry, trace } of results) {
+      const id = trace.chunk;
+      const submitStartedAt = performance.now();
       const mesh = trace.quads ? new Mesh(`terrain:${id}`, scene) : undefined;
       const entry = { mesh, geometry, geometryBytes: 0 };
       next.set(id, entry);
@@ -120,11 +127,7 @@ function publish(ids: readonly number[]) {
       const indicesBytes = geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
       const outputBytes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length) + indicesBytes;
       entry.geometryBytes = outputBytes;
-      const pendingChunks: number = ids.length - traces.length;
-      const queue = enqueuedAt === undefined ? undefined : {
-        enqueuedAt, waitMs: trace.startedAt - enqueuedAt, pendingChunks, pendingBytes: pendingChunks * trace.inputBytes,
-      };
-      traces.push({ taskId: ++task, generation, ...trace, queue, submittedAt, outputBytes, triangles: geometry.indices.length / 3 });
+      traces.push({ taskId: ++task, generation, ...trace, submittedAt, submitStartedAt, outputBytes, triangles: geometry.indices.length / 3 });
     }
   } catch (error) {
     for (const { mesh } of next.values()) remove(mesh);
@@ -146,7 +149,6 @@ async function reset(fixture: Fixture, side: 16 | 32 = 16, seed = 417) {
   await frame();
   const startedAt = performance.now();
   clear();
-  generation++;
   world = makeWorld(side, fixture, seed);
   const worldReadyAt = performance.now();
   camera.alpha = -Math.PI / 2;
@@ -155,12 +157,12 @@ async function reset(fixture: Fixture, side: 16 | 32 = 16, seed = 417) {
   camera.lowerRadiusLimit = side * .25;
   camera.upperRadiusLimit = side * 4;
   pose(side * .5, side * .72);
-  const chunks = publish(chunkIds);
+  const chunks = await publish(chunkIds);
   const acceptedAt = performance.now();
   const rendered = await frame(true);
   status.textContent = `${fixture} · ${resources().meshes} chunks · ${chunks.reduce((total, chunk) => total + chunk.quads, 0).toLocaleString('en')} quads`;
   return { fixture, side, seed, generation, startedAt, worldReadyAt, acceptedAt, rendered, chunks, resources: resources(),
-    firstVisible: publication?.first };
+    firstVisible: publication?.first, mesher: mesher.status() };
 }
 
 async function move(motion: Motion, steps: number) {
@@ -210,7 +212,7 @@ async function brush(steps: number, verifyEach = false) {
     const dispatchedInput = driveInput && driveInput();
     const { edits, dirty } = world.brush(points);
     const replacedChunks = dirty.filter(id => published.get(id)?.mesh).length;
-    const chunks = publish(dirty);
+    const chunks = await publish(dirty);
     const acceptedAt = performance.now();
     const rendered = await frame(true);
     if (dispatchedInput) {
@@ -242,6 +244,7 @@ window.addEventListener('pagehide', () => {
     waiter = undefined;
   }
   engine.stopRenderLoop();
+  mesher.close();
   clear();
   scene.dispose();
   engine.dispose();
@@ -266,7 +269,7 @@ document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => { void inte
 
 if (query.get('terrain-benchmark') === '1') {
   Object.assign(window, { __voxkeraTerrain: {
-    reset, move, brush, inspect, clear, timeOrigin: performance.timeOrigin,
+    reset, move, brush, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
     memoryState() {
       return { ...resources(), geometryBytes: [...published.values()].reduce((total, entry) => total + entry.geometryBytes, 0) };
     },

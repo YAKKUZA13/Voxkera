@@ -22,10 +22,10 @@ function measureBuild(name, attempt, sample) {
     assert.equal(chunk.triangles, chunk.quads * 2);
     assert.equal(chunk.outputBytes === 0, chunk.quads === 0);
     for (const [phase, value] of Object.entries({
-      prepareMs: chunk.preparedAt - chunk.startedAt,
-      meshMs: chunk.meshedAt - chunk.preparedAt,
-      clipMs: chunk.clippedAt - chunk.meshedAt,
-      submitMs: chunk.submittedAt - chunk.clippedAt,
+      prepareMs: chunk.times.haloMs + chunk.times.voxelMs,
+      meshMs: chunk.times.meshMs,
+      clipMs: chunk.times.clipMs,
+      submitMs: chunk.submittedAt - chunk.submitStartedAt,
     })) {
       assert.ok(value >= 0);
       stages[phase] += value;
