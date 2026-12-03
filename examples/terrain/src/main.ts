@@ -7,6 +7,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { createTerrainDiagnostics } from './diagnostics.js';
+import { createDirtyMeshing } from './dirty-meshing.js';
 import { createTerrainMesher, parseTerrainBackend } from './meshing-backend.js';
 import type { TerrainMesh } from './mesh-buffers.js';
 import { uploadTerrainMesh } from './mesh-upload.js';
@@ -39,6 +40,8 @@ const drawnChunks = new Set<Mesh>();
 type Publication = { meshes: Set<Mesh>; first?: { start: number; end: number; chunks: number[] } };
 let publication: Publication | undefined;
 let world: World, previousFrame: number | undefined, task = 0, generation = 0;
+type BuildResult = Awaited<ReturnType<typeof mesher.build>>[number];
+let updates: ReturnType<typeof createDirtyMeshing<BuildResult, ReturnType<typeof submitMeshes>[number]>> | undefined;
 let waiter: { ready: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
 
 const resources = () => ({ meshes: scene.meshes.length, geometries: scene.geometries.length });
@@ -90,6 +93,8 @@ function remove(mesh: Mesh | undefined) {
 
 function clear() {
   generation++;
+  updates?.close();
+  updates = undefined;
   publication = undefined;
   for (const { mesh } of published.values()) remove(mesh);
   published.clear();
@@ -100,10 +105,7 @@ function pose(x: number, z: number) {
   camera.setTarget(new Vector3(x, world.side * .45, z), false, false, true);
 }
 
-async function publish(ids: readonly number[]) {
-  const version = generation, editedAt = world.epoch;
-  const results = await mesher.build(world, ids, () => frame());
-  if (version !== generation || editedAt !== world.epoch) throw new DOMException('Terrain build was superseded', 'AbortError');
+function submitMeshes(results: BuildResult[]) {
   const next = new Map<number, ChunkResource>();
   const traces = [];
   try {
@@ -145,6 +147,13 @@ async function publish(ids: readonly number[]) {
   return traces;
 }
 
+function terrainUpdates() {
+  const current = world;
+  return updates ??= createDirtyMeshing(flush => { requestAnimationFrame(flush); },
+    ids => mesher.build(current, ids, () => new Promise(resolve => requestAnimationFrame(resolve))),
+    current.isCurrent, submitMeshes);
+}
+
 async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count = chunkIds.length) {
   await frame();
   const startedAt = performance.now();
@@ -157,7 +166,7 @@ async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count =
   camera.lowerRadiusLimit = side * .25;
   camera.upperRadiusLimit = side * 4;
   pose(side * .5, side * .72);
-  const chunks = await publish(world.ids);
+  const chunks = await terrainUpdates().enqueue(world.ids);
   const acceptedAt = performance.now();
   const rendered = await frame(true);
   status.textContent = `${fixture} · ${resources().meshes} chunks · ${chunks.reduce((total, chunk) => total + chunk.quads, 0).toLocaleString('en')} quads`;
@@ -168,7 +177,7 @@ async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count =
 async function rebuild() {
   await frame();
   const startedAt = performance.now();
-  const chunks = await publish(world.ids);
+  const chunks = await terrainUpdates().enqueue(world.ids);
   const acceptedAt = performance.now();
   const rendered = await frame(true);
   return { startedAt, chunks, acceptedAt, rendered, firstVisible: publication?.first };
@@ -201,15 +210,19 @@ async function move(motion: Motion, steps: number) {
   return { motion, startedAt, frames: framePath };
 }
 
+function seamPoints(step: number): Point[] {
+  const side = world.side;
+  const x = side - 1, y = (side >> 1) + (step % 3) - 1, z = side - 3 + (step % 5);
+  return [[x, y, z], [x + 1, y, z], [x, y, z + 1]];
+}
+
 async function brush(steps: number, verifyEach = false, compare = false) {
   const side = world.side;
   pose(side - .5, side - .5);
   await frame();
   const samples = [];
   for (let index = 0; index < steps; index++) {
-    const step = world.epoch;
-    const x = side - 1, y = (side >> 1) + (step % 3) - 1, z = side - 3 + (step % 5);
-    const points: Point[] = [[x, y, z], [x + 1, y, z], [x, y, z + 1]];
+    const points = seamPoints(world.epoch);
     const driveInput = diagnostics && (window as Window & { __voxkeraTerrainDriveInput?: () => Promise<void> }).__voxkeraTerrainDriveInput;
     if (driveInput) {
       // Yield through a regular page task so the browser can observe long tasks.
@@ -221,7 +234,7 @@ async function brush(steps: number, verifyEach = false, compare = false) {
     const dispatchedInput = driveInput && driveInput();
     const { edits, dirty } = world.brush(points);
     const replacedChunks = dirty.filter(id => published.get(id)?.mesh).length;
-    const chunks = await publish(dirty);
+    const chunks = await terrainUpdates().enqueue(dirty);
     const acceptedAt = performance.now();
     const rendered = await frame(true);
     if (dispatchedInput) {
@@ -281,11 +294,21 @@ controls.querySelectorAll<HTMLButtonElement>('[data-motion]').forEach(button => 
   const motion = button.dataset.motion as Motion;
   button.onclick = () => { void interact(() => move(motion, steps[motion])); };
 });
-document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => { void interact(() => brush(1)); };
+document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => {
+  if (!world) return;
+  pose(world.side - .5, world.side - .5);
+  const { dirty } = world.brush(seamPoints(world.epoch));
+  void terrainUpdates().enqueue(dirty).then(() => {
+    status.textContent = `Seam edits · ${world.epoch} brush strokes`;
+  }, error => {
+    if (error?.name !== 'AbortError') status.textContent = String(error);
+  });
+};
 
 if (query.get('terrain-benchmark') === '1') {
   Object.assign(window, { __voxkeraTerrain: {
     reset, rebuild, move, brush, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
+    updateStatus: () => updates?.status(),
     memoryState() {
       return { ...resources(), geometryBytes: [...published.values()].reduce((total, entry) => total + entry.geometryBytes, 0) };
     },

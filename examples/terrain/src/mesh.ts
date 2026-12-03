@@ -47,7 +47,8 @@ export function prepareChunk(world: World, id: number) {
   const startedAt = performance.now();
   const input = world.prepare(id);
   return { input, chunk: id, coordinate: [input.origin[0] / input.side, 0, input.origin[2] / input.side],
-    epoch: world.epoch, revision: world.versions[id], inputBytes: input.halo.byteLength, startedAt, haloMs: performance.now() - startedAt };
+    epoch: world.epoch, revision: world.versions[id], dependencies: world.meshVersion(id),
+    inputBytes: input.halo.byteLength, startedAt, haloMs: performance.now() - startedAt };
 }
 
 export type ChunkInput = ReturnType<World['prepare']>;
