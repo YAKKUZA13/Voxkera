@@ -26,6 +26,7 @@ jobs:
       - run: npm run benchmark:models -- --smoke --software
       - run: npm run benchmark:diagnostics -- --smoke --software
       - run: npm run benchmark:meshing -- --smoke --software --workers=2
+      - run: npm run benchmark:buffers -- --smoke --software --workers=2
       - run: npm run benchmark:soak -- --smoke --software
       - run: npm run smoke:browser
       - uses: actions/upload-artifact@v6

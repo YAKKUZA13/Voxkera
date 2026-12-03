@@ -7,7 +7,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { createTerrainDiagnostics } from './diagnostics.js';
-import { createTerrainMesher } from './meshing-backend.js';
+import { createTerrainMesher, parseTerrainBackend } from './meshing-backend.js';
 import type { TerrainMesh } from './mesh-buffers.js';
 import { uploadTerrainMesh } from './mesh-upload.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
@@ -21,8 +21,7 @@ const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
-const requested = query.get('mesh-backend');
-const mesher = createTerrainMesher(requested === 'transfer' || requested === 'scalar-sliced' || requested === 'transfer-packed' ? requested : 'scalar',
+const mesher = createTerrainMesher(parseTerrainBackend(query.get('mesh-backend')),
   query.get('mesh-workers') === '2' ? 2 : 4);
 scene.clearColor = new Color4(.09, .14, .2, 1);
 const camera = new ArcRotateCamera('terrain-camera', -Math.PI / 2, .95, 22, Vector3.Zero(), scene);

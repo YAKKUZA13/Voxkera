@@ -6,7 +6,8 @@ import { MAX_INPUT_BYTES, MAX_JOBS, MAX_OUTPUT_BYTES, maxQuads, type Reply, type
 export type Prepared = ReturnType<typeof prepareChunk>;
 type Work = Extract<Reply, { type: 'mesh' }>['work'];
 export type MeshResult = { geometry: TerrainMesh; work: Work; packMs: number; materializeMs: number;
-  dispatchAt: number; receivedAt: number; outputTransferBytes: number; pendingChunks: number; pendingBytes: number };
+  dispatchAt: number; receivedAt: number; outputTransferBytes: number; pendingChunks: number; pendingBytes: number;
+  writer?: Extract<Reply, { type: 'mesh' }>['writer'] & { receiverCopiedBytes: number } };
 type Pending = { id: number; job: Prepared; resolve: (value: MeshResult) => void; reject: (error: Error) => void;
   dispatchAt?: number; pendingChunks?: number; pendingBytes?: number };
 type Slot = { worker: Worker; ready: boolean; work?: Pending; deadline?: ReturnType<typeof setTimeout> };
@@ -85,6 +86,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat) {
       const geometry = format === 'legacy' ? unpackMesh(reply.buffer, limit) : readMeshBuffers(reply.buffer, limit);
       request.resolve({ geometry, work: reply.work, packMs: reply.packMs, materializeMs: performance.now() - receivedAt,
         dispatchAt: request.dispatchAt!, receivedAt, outputTransferBytes: reply.buffer.byteLength,
+        writer: { ...reply.writer, receiverCopiedBytes: format === 'legacy' ? reply.buffer.byteLength : 0 },
         pendingChunks: request.pendingChunks!, pendingBytes: request.pendingBytes! });
     } catch (error) {
       close(new Error('Terrain worker returned an invalid mesh', { cause: error }));

@@ -1,0 +1,3531 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-03T12:56:20.612Z",
+  "commitAtRun": "e33053decdb2202d965c53fc840dd8bee9aa4567",
+  "sourceHash": "12ca1c8abda11c91c1060d5f773b645d5df78ad8107c09cdb4beaffe07f13941",
+  "sourceDirty": true,
+  "settings": {
+    "blocks": 7,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "terrainCases": [
+      {
+        "fixture": "empty",
+        "side": 16
+      },
+      {
+        "fixture": "solid",
+        "side": 16
+      },
+      {
+        "fixture": "checkerboard",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 32
+      }
+    ],
+    "seed": 417,
+    "checkEachEdit": false,
+    "diagnostics": true,
+    "motionSteps": {
+      "walk": 36,
+      "sprint": 12,
+      "teleport": 6,
+      "oscillate": 18
+    },
+    "brushSteps": 10,
+    "workers": 4,
+    "compareMeshing": false,
+    "compareBuffers": true,
+    "smoke": false,
+    "batchSizes": [
+      1,
+      4
+    ],
+    "batchProfiles": [
+      {
+        "fixture": "mixed",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 32
+      }
+    ]
+  },
+  "paired": {
+    "transfer-packed": {
+      "memory.start.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9983124397299904,
+        "minSpeedup": 0.9427134912775196,
+        "maxSpeedup": 1.0510343717298558,
+        "practicalWin": false
+      },
+      "memory.start.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9992184447049629,
+        "minSpeedup": 0.958212793314047,
+        "maxSpeedup": 1.0024549461585672,
+        "practicalWin": false
+      },
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9970059886477503,
+        "minSpeedup": 0.9970059877568008,
+        "maxSpeedup": 1.0029940117970566,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9999999991130262,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9937499994412065,
+        "minSpeedup": 0.9813664607310764,
+        "maxSpeedup": 1.006369426370736,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.99399399390396,
+        "maxSpeedup": 1.006042296613819,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9999999991130262,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9814814816688532,
+        "minSpeedup": 0.9748427678437593,
+        "maxSpeedup": 1.0128205130164518,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940298506573065,
+        "maxSpeedup": 1.0059880240402557,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476194013527,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9937888202436921,
+        "minSpeedup": 0.9812500001862645,
+        "maxSpeedup": 1.006369426370736,
+        "practicalWin": false
+      },
+      "memory.mixed-16-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.404565063341497,
+        "minSpeedup": 1.2890864101061406,
+        "maxSpeedup": 1.8448979078023113,
+        "practicalWin": true
+      },
+      "memory.mixed-16-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3435506104765655,
+        "minSpeedup": 1.1779882910182107,
+        "maxSpeedup": 1.5012145373632486,
+        "practicalWin": true
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.0540000000596046,
+        "minSpeedup": 1.0059999999403955,
+        "maxSpeedup": 1.24,
+        "practicalWin": false
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.4311377237601306,
+        "minSpeedup": 1.3712574851421437,
+        "maxSpeedup": 2.0179640716746245,
+        "practicalWin": true
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9938271599430679,
+        "minSpeedup": 0.9813664588972465,
+        "maxSpeedup": 1.0062111797505593,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9440000000596046,
+        "maxSpeedup": 1.1313131313131313,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.1437125742892817,
+        "minSpeedup": 0.9940119755136018,
+        "maxSpeedup": 1.4311377237601306,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9937888193239028,
+        "minSpeedup": 0.9440993794166151,
+        "maxSpeedup": 1.032258064516129,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1084337350659361,
+        "minSpeedup": 1.0479041917414371,
+        "maxSpeedup": 1.3519999998807908,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3915662652008383,
+        "minSpeedup": 1.2994011975513602,
+        "maxSpeedup": 2.0179640716746245,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9938271599430679,
+        "minSpeedup": 0.9813664588972465,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "memory.mixed-32-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.188702191556427,
+        "minSpeedup": 1.0720226980624197,
+        "maxSpeedup": 1.2773655168664546,
+        "practicalWin": true
+      },
+      "memory.mixed-32-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.344775994076381,
+        "minSpeedup": 1.2581990366317792,
+        "maxSpeedup": 1.3708105089394973,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0029850744489412,
+        "minSpeedup": 0.9910714282190148,
+        "maxSpeedup": 1.0059880244890698,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 0.9999999991130262,
+        "maxSpeedup": 1.0060240969263015,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970149251062479,
+        "maxSpeedup": 1.01201201219208,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9940476194013527,
+        "minSpeedup": 0.9820359274330903,
+        "maxSpeedup": 1.0182926827384595,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0019999998807907,
+        "minSpeedup": 0.9980079682457513,
+        "maxSpeedup": 1.0080000001192093,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9940119764058868,
+        "minSpeedup": 0.7604790419589119,
+        "maxSpeedup": 1.0120481929549425,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.001497005675457,
+        "minSpeedup": 0.9940387480490736,
+        "maxSpeedup": 1.0477611940743319,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9101796398423069,
+        "minSpeedup": 0.736526946455081,
+        "maxSpeedup": 0.9940476194013527,
+        "practicalWin": false
+      },
+      "memory.cleared.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1167111695679388,
+        "minSpeedup": 1.0399928671011252,
+        "maxSpeedup": 1.2165861577762038,
+        "practicalWin": true
+      },
+      "memory.cleared.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3224559349007596,
+        "minSpeedup": 1.2581990366317792,
+        "maxSpeedup": 1.3708105089394973,
+        "practicalWin": true
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.994082839709738,
+        "maxSpeedup": 1.0118343196987984,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9999999991130262,
+        "minSpeedup": 0.994082839709738,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000008869738,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.017857142667077,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3976608186777784,
+        "minSpeedup": 1.3529411764705883,
+        "maxSpeedup": 1.9823529413517784,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.196428571111795,
+        "minSpeedup": 1.1058823536424076,
+        "maxSpeedup": 1.405882352415253,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.4508670527898624,
+        "minSpeedup": 1.3550295856736012,
+        "maxSpeedup": 1.9823529413517784,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476194013527,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9940476194013527,
+        "minSpeedup": 0.9823529413517784,
+        "maxSpeedup": 1.0119760480805113,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 0.9881656811724924,
+        "maxSpeedup": 1.233532934446975,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.2023809517051627,
+        "minSpeedup": 1.06547619101999,
+        "maxSpeedup": 1.319526627740666,
+        "practicalWin": true
+      }
+    },
+    "transfer-exact": {
+      "memory.start.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9935321868817532,
+        "minSpeedup": 0.9489089941458222,
+        "maxSpeedup": 1.0288241074353095,
+        "practicalWin": false
+      },
+      "memory.start.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9983852107578373,
+        "minSpeedup": 0.9620919243986255,
+        "maxSpeedup": 1.0067035361153007,
+        "practicalWin": false
+      },
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.003003002824279,
+        "minSpeedup": 0.9970059882016077,
+        "maxSpeedup": 1.0060422957107265,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476194013527,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.99999999906282,
+        "minSpeedup": 0.9937106912639491,
+        "maxSpeedup": 1.0189873406260923,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0030120480129687,
+        "minSpeedup": 0.99399399390396,
+        "maxSpeedup": 1.003030302849683,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476185196584,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9937106912639491,
+        "minSpeedup": 0.9872611463094098,
+        "maxSpeedup": 1.0460526317659857,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.003003002824279,
+        "minSpeedup": 0.9970059882016077,
+        "maxSpeedup": 1.006042296613819,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9940476194013527,
+        "minSpeedup": 0.9881656803012016,
+        "maxSpeedup": 1.0059523814856213,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9874213834650781,
+        "maxSpeedup": 1.0189873406260923,
+        "practicalWin": false
+      },
+      "memory.mixed-16-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8640968689546464,
+        "minSpeedup": 1.6893045649606004,
+        "maxSpeedup": 2.4503855656210227,
+        "practicalWin": true
+      },
+      "memory.mixed-16-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.4793681425907454,
+        "minSpeedup": 1.3223036278177858,
+        "maxSpeedup": 1.8188115913747682,
+        "practicalWin": true
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.0540000000596046,
+        "minSpeedup": 1.0079999998211862,
+        "maxSpeedup": 1.2424849697914673,
+        "practicalWin": false
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3735632185827538,
+        "minSpeedup": 1.255434781878074,
+        "maxSpeedup": 1.9940828414679717,
+        "practicalWin": true
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9642857146341683,
+        "maxSpeedup": 1.006249999627471,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.002012072314558,
+        "minSpeedup": 0.9440000000596046,
+        "maxSpeedup": 1.4409221900779745,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0730337068116842,
+        "minSpeedup": 0.8829787240197967,
+        "maxSpeedup": 1.4011976052552624,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 6,
+        "medianSpeedup": 1.006289308741945,
+        "minSpeedup": 0.9440993794166151,
+        "maxSpeedup": 1.0125000001862645,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1040000000596046,
+        "minSpeedup": 1.05,
+        "maxSpeedup": 1.3547094185564095,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.387878788240028,
+        "minSpeedup": 1.2994011975513602,
+        "maxSpeedup": 1.9940828414679717,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9937888202436921,
+        "minSpeedup": 0.9523809525498997,
+        "maxSpeedup": 1.006249999627471,
+        "practicalWin": false
+      },
+      "memory.mixed-32-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.117872164670381,
+        "minSpeedup": 1.0489547789936071,
+        "maxSpeedup": 1.1777103904566186,
+        "practicalWin": true
+      },
+      "memory.mixed-32-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.281371389967911,
+        "minSpeedup": 1.2041103783853,
+        "maxSpeedup": 1.3462455486099436,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970059877568008,
+        "maxSpeedup": 1.0059880240429273,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000008922851,
+        "minSpeedup": 0.9940119764058868,
+        "maxSpeedup": 1.0120481929549425,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970149251062479,
+        "maxSpeedup": 1.0089820362874622,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9940119764058868,
+        "minSpeedup": 0.9761904758314629,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0019999998807907,
+        "minSpeedup": 0.9980079679495067,
+        "maxSpeedup": 1.0040080160925065,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9940119755136018,
+        "minSpeedup": 0.7604790419589119,
+        "maxSpeedup": 1.012048192046467,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0014992502853832,
+        "minSpeedup": 0.9985029941011377,
+        "maxSpeedup": 1.0508982036843137,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9101796406544466,
+        "minSpeedup": 0.736526946455081,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "memory.cleared.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.0906667111029644,
+        "minSpeedup": 1.0479776529012024,
+        "maxSpeedup": 1.2672314464053318,
+        "practicalWin": false
+      },
+      "memory.cleared.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.2620200701392157,
+        "minSpeedup": 1.1884944318836101,
+        "maxSpeedup": 1.3299035224132985,
+        "practicalWin": true
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000008869738,
+        "minSpeedup": 0.994082839709738,
+        "maxSpeedup": 1.0178571435698898,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.994082839709738,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000008869738,
+        "minSpeedup": 0.994082839709738,
+        "maxSpeedup": 1.0178571435698898,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3735632185827538,
+        "minSpeedup": 1.292134830595312,
+        "maxSpeedup": 1.9257142858845846,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 6,
+        "medianSpeedup": 1.1902173904328834,
+        "minSpeedup": 0.9946808513800326,
+        "maxSpeedup": 1.3928571425720442,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.4764705887612175,
+        "minSpeedup": 1.2994350280297955,
+        "maxSpeedup": 1.9257142858845846,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000008922851,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476185143788,
+        "maxSpeedup": 1.0059523814856213,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 6,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.2261904758525815,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.174418605638395,
+        "minSpeedup": 1.0529411768212038,
+        "maxSpeedup": 1.327380952439028,
+        "practicalWin": true
+      }
+    },
+    "transfer-grow": {
+      "memory.start.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0028121484814398,
+        "minSpeedup": 0.9411362080766599,
+        "maxSpeedup": 1.0498512503015196,
+        "practicalWin": false
+      },
+      "memory.start.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9998884675440554,
+        "minSpeedup": 0.9630642221507452,
+        "maxSpeedup": 1.0060291408474293,
+        "practicalWin": false
+      },
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940298511021173,
+        "maxSpeedup": 1.0029940122445349,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9882352939423393,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9875000007450581,
+        "minSpeedup": 0.9467455617962697,
+        "maxSpeedup": 1.006249999627471,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9969969967282388,
+        "minSpeedup": 0.99399399390396,
+        "maxSpeedup": 1.0030120480129687,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 0.9940476194013527,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9874999998137355,
+        "minSpeedup": 0.9349112420974711,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9970149251062479,
+        "minSpeedup": 0.9970059882016077,
+        "maxSpeedup": 1.0090090089162875,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9940476194013527,
+        "minSpeedup": 0.9882352939423393,
+        "maxSpeedup": 1.0119760480805113,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000009431114,
+        "minSpeedup": 0.9812500001862645,
+        "maxSpeedup": 1.0125786155977419,
+        "practicalWin": false
+      },
+      "memory.mixed-16-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.877973172639569,
+        "minSpeedup": 1.6859517698322688,
+        "maxSpeedup": 2.1512029004653073,
+        "practicalWin": true
+      },
+      "memory.mixed-16-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.4169614422515344,
+        "minSpeedup": 1.2715747486996523,
+        "maxSpeedup": 1.7839585743403295,
+        "practicalWin": true
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.0540000000596046,
+        "minSpeedup": 1.0079999998211862,
+        "maxSpeedup": 1.24,
+        "practicalWin": false
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3630952386918336,
+        "minSpeedup": 1.2833333330021963,
+        "maxSpeedup": 1.9047619050997995,
+        "practicalWin": true
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9938271608572147,
+        "minSpeedup": 0.9813664588972465,
+        "maxSpeedup": 1.0062500005587935,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0020040078963446,
+        "minSpeedup": 0.9559118235928368,
+        "maxSpeedup": 1.4733727811068273,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.1369047607432485,
+        "minSpeedup": 0.9273743010341874,
+        "maxSpeedup": 1.4096385529190454,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9937499994412065,
+        "minSpeedup": 0.9440993785428152,
+        "maxSpeedup": 1.0188679243337928,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1062124247772884,
+        "minSpeedup": 1.05,
+        "maxSpeedup": 1.3547094185564095,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.38323353233037,
+        "minSpeedup": 1.2994011975513602,
+        "maxSpeedup": 2.0179640716746245,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9756097566294287,
+        "maxSpeedup": 1.0125786155977419,
+        "practicalWin": false
+      },
+      "memory.mixed-32-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.064839587054316,
+        "minSpeedup": 0.8847593315320724,
+        "maxSpeedup": 1.2483385187503453,
+        "practicalWin": false
+      },
+      "memory.mixed-32-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1847841303617426,
+        "minSpeedup": 1.1203128758964622,
+        "maxSpeedup": 1.3616899935841076,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0029850744489412,
+        "minSpeedup": 0.9940476194013527,
+        "maxSpeedup": 1.0060060056458702,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0060240960232334,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.0120481929549425,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0029940122445349,
+        "minSpeedup": 0.9970149251062479,
+        "maxSpeedup": 1.01201201219208,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9879518070450575,
+        "maxSpeedup": 1.012048192046467,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9999999997025716,
+        "maxSpeedup": 1.0059880241907508,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 0.7604790419589119,
+        "maxSpeedup": 1.018404907795989,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.998507462553124,
+        "minSpeedup": 0.9970104633338952,
+        "maxSpeedup": 1.0493273542111472,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.915662650213063,
+        "minSpeedup": 0.7321428570953407,
+        "maxSpeedup": 1.0000000008922851,
+        "practicalWin": false
+      },
+      "memory.cleared.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0045688463128484,
+        "minSpeedup": 0.8328927336080977,
+        "maxSpeedup": 1.249519808413774,
+        "practicalWin": false
+      },
+      "memory.cleared.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1491260077244532,
+        "minSpeedup": 1.0680688312815363,
+        "maxSpeedup": 1.3616899935841076,
+        "practicalWin": true
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9940828405862462,
+        "minSpeedup": 0.9825581397111752,
+        "maxSpeedup": 1.0118343205909586,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9999999991130262,
+        "minSpeedup": 0.9767441857040026,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9882352939423393,
+        "maxSpeedup": 1.0118343205909586,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3944444449411497,
+        "minSpeedup": 1.313186812480533,
+        "maxSpeedup": 1.8934911235925393,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.196428572172996,
+        "minSpeedup": 1.0502793299251831,
+        "maxSpeedup": 1.3846153848188598,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.4764705887612175,
+        "minSpeedup": 1.3450292390628364,
+        "maxSpeedup": 1.9823529413517784,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476194013527,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476185196584,
+        "maxSpeedup": 1.0180722889673608,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 0.9882352939423393,
+        "maxSpeedup": 1.233532934446975,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1952662719441356,
+        "minSpeedup": 1.06547619101999,
+        "maxSpeedup": 1.2916666670731964,
+        "practicalWin": true
+      }
+    },
+    "transfer-scratch": {
+      "memory.start.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9990349819059108,
+        "minSpeedup": 0.9523119182054021,
+        "maxSpeedup": 1.051118982450491,
+        "practicalWin": false
+      },
+      "memory.start.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.998941445205861,
+        "minSpeedup": 0.9948826343308488,
+        "maxSpeedup": 1.0058045431712899,
+        "practicalWin": false
+      },
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9970059886477503,
+        "minSpeedup": 0.9940298506573065,
+        "maxSpeedup": 1.00600600609604,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9999999991130262,
+        "minSpeedup": 0.9709302325631765,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9937499994412065,
+        "minSpeedup": 0.9754601223292271,
+        "maxSpeedup": 1.012820512049003,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9999999995525177,
+        "minSpeedup": 0.9910179641586805,
+        "maxSpeedup": 1.0030211474051771,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476194013527,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9874999998137355,
+        "minSpeedup": 0.96875,
+        "maxSpeedup": 1.012820512049003,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940298506573065,
+        "maxSpeedup": 1.0120481929495349,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.994082839709738,
+        "minSpeedup": 0.9709302325631765,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9937499994412065,
+        "maxSpeedup": 1.0126582280391112,
+        "practicalWin": false
+      },
+      "memory.mixed-16-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.864203723076482,
+        "minSpeedup": 1.4483124420816467,
+        "maxSpeedup": 2.3494896127948546,
+        "practicalWin": true
+      },
+      "memory.mixed-16-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.4450427308205305,
+        "minSpeedup": 1.2566350388634913,
+        "maxSpeedup": 1.7695471948865613,
+        "practicalWin": true
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.0540000000596046,
+        "minSpeedup": 1.0079999998211862,
+        "maxSpeedup": 1.24,
+        "practicalWin": false
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.366863905695873,
+        "minSpeedup": 1.2245989315806856,
+        "maxSpeedup": 1.994082839709738,
+        "practicalWin": true
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.006249999627471,
+        "minSpeedup": 0.9813664598055384,
+        "maxSpeedup": 1.0125000001862645,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9440000000596046,
+        "maxSpeedup": 1.12,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.1235294114140904,
+        "minSpeedup": 0.9880952379157315,
+        "maxSpeedup": 1.4011976040049945,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000009491186,
+        "minSpeedup": 0.9440993794166151,
+        "maxSpeedup": 1.0188679252886554,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1062124247772884,
+        "minSpeedup": 1.0521042082911618,
+        "maxSpeedup": 1.3519999998807908,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.385542167928451,
+        "minSpeedup": 1.2245989315806856,
+        "maxSpeedup": 1.994082839709738,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9813664598055384,
+        "maxSpeedup": 1.0189873425302225,
+        "practicalWin": false
+      },
+      "memory.mixed-32-edited.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1078245470416748,
+        "minSpeedup": 1.0127008739780097,
+        "maxSpeedup": 1.1805427060610947,
+        "practicalWin": true
+      },
+      "memory.mixed-32-edited.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3127663148891977,
+        "minSpeedup": 1.15487432111569,
+        "maxSpeedup": 1.3816586146316978,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0029940117970566,
+        "minSpeedup": 0.9940298506573065,
+        "maxSpeedup": 1.0120481925007048,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 0.9707602339334166,
+        "maxSpeedup": 1.012048192046467,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970149251062479,
+        "maxSpeedup": 1.009036144940622,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9820359274330903,
+        "maxSpeedup": 1.0059880235941132,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9960238567993622,
+        "maxSpeedup": 1.0080000001192093,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9940119755136018,
+        "minSpeedup": 0.7696969698775898,
+        "maxSpeedup": 1.0060240960232334,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9985052320007214,
+        "minSpeedup": 0.9940564635083268,
+        "maxSpeedup": 1.0508982036843137,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9101796406544466,
+        "minSpeedup": 0.736526945797889,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "memory.cleared.rendererPrivateBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0493832114737915,
+        "minSpeedup": 0.9338410724137189,
+        "maxSpeedup": 1.2727916076929482,
+        "practicalWin": false
+      },
+      "memory.cleared.residentPeakBytes": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.2946741204935155,
+        "minSpeedup": 1.1028773603346496,
+        "maxSpeedup": 1.3466983656183589,
+        "practicalWin": true
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.994082839709738,
+        "minSpeedup": 0.9767441865703491,
+        "maxSpeedup": 1.0178571435698898,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940828405862462,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.994082839709738,
+        "minSpeedup": 0.9767441865703491,
+        "maxSpeedup": 1.0178571435698898,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3567567572400376,
+        "minSpeedup": 1.2245989315806856,
+        "maxSpeedup": 1.9593023254151778,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.196428572172996,
+        "minSpeedup": 1.1065088765013724,
+        "maxSpeedup": 1.3928571425720442,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.410714284890667,
+        "minSpeedup": 1.2245989315806856,
+        "maxSpeedup": 1.9593023254151778,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000008922851,
+        "minSpeedup": 0.9824561396629196,
+        "maxSpeedup": 1.0060240960232334,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000008922851,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.0060240951255732,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0059880235941132,
+        "minSpeedup": 0.9940476185196584,
+        "maxSpeedup": 1.2261904758525815,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.2023809527716434,
+        "minSpeedup": 1.0529411768212038,
+        "maxSpeedup": 1.3273809512616759,
+        "practicalWin": true
+      }
+    }
+  },
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "browser": "chromium",
+    "browserVersion": "158.0.4370.45",
+    "channel": "msedge",
+    "args": [],
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)",
+    "glVendor": "Google Inc. (NVIDIA)"
+  },
+  "runOrder": [
+    [
+      "transfer",
+      "transfer-packed",
+      "transfer-exact",
+      "transfer-grow",
+      "transfer-scratch"
+    ],
+    [
+      "transfer-packed",
+      "transfer-exact",
+      "transfer-grow",
+      "transfer-scratch",
+      "transfer"
+    ],
+    [
+      "transfer-exact",
+      "transfer-grow",
+      "transfer-scratch",
+      "transfer",
+      "transfer-packed"
+    ],
+    [
+      "transfer-grow",
+      "transfer-scratch",
+      "transfer",
+      "transfer-packed",
+      "transfer-exact"
+    ],
+    [
+      "transfer-scratch",
+      "transfer",
+      "transfer-packed",
+      "transfer-exact",
+      "transfer-grow"
+    ],
+    [
+      "transfer-scratch",
+      "transfer-grow",
+      "transfer-exact",
+      "transfer-packed",
+      "transfer"
+    ],
+    [
+      "transfer-grow",
+      "transfer-exact",
+      "transfer-packed",
+      "transfer",
+      "transfer-scratch"
+    ]
+  ],
+  "metrics": {
+    "transfer.mixed-32.brush-4.acceptedMs": {
+      "n": 42,
+      "p50": 55.599999994039536,
+      "p95": 72,
+      "p99": 82.5
+    },
+    "transfer.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 56,
+      "p95": 72.5,
+      "p99": 83.20000000298023
+    },
+    "transfer.mixed-32.brush-4.frameIntervalMs": {
+      "n": 42,
+      "p50": 21.700000002980232,
+      "p95": 30.600000008940697,
+      "p99": 33.70000000298023
+    },
+    "transfer.mixed-32.brush-4.prepareMs": {
+      "n": 42,
+      "p50": 2.0999999791383743,
+      "p95": 2.80000002682209,
+      "p99": 3.0999999940395355
+    },
+    "transfer.mixed-32.brush-4.meshMs": {
+      "n": 42,
+      "p50": 133.6000000089407,
+      "p95": 184.49999998509884,
+      "p99": 221.40000000596046
+    },
+    "transfer.mixed-32.brush-4.clipMs": {
+      "n": 42,
+      "p50": 9.200000017881393,
+      "p95": 12.800000011920929,
+      "p99": 19.900000005960464
+    },
+    "transfer.mixed-32.brush-4.submitMs": {
+      "n": 42,
+      "p50": 5.0999999940395355,
+      "p95": 5.999999985098839,
+      "p99": 6.600000008940697
+    },
+    "transfer.mixed-32.brush-4.packMs": {
+      "n": 42,
+      "p50": 2.5,
+      "p95": 4.199999988079071,
+      "p99": 5.100000008940697
+    },
+    "transfer.mixed-32.brush-4.materializeMs": {
+      "n": 42,
+      "p50": 15,
+      "p95": 17.899999991059303,
+      "p99": 20.600000008940697
+    },
+    "transfer.mixed-32.brush-4.transferBytes": {
+      "n": 42,
+      "p50": 7653856,
+      "p95": 7662504,
+      "p99": 7662504
+    },
+    "transfer.mixed-32.brush-4.writer.allocatedBytes": {
+      "n": 42,
+      "p50": 7653856,
+      "p95": 7662504,
+      "p99": 7662504
+    },
+    "transfer.mixed-32.brush-4.writer.copiedBytes": {
+      "n": 42,
+      "p50": 7653856,
+      "p95": 7662504,
+      "p99": 7662504
+    },
+    "transfer.mixed-32.brush-4.writer.receiverCopiedBytes": {
+      "n": 42,
+      "p50": 7653856,
+      "p95": 7662504,
+      "p99": 7662504
+    },
+    "transfer.mixed-32.brush-4.writer.maxWorkerScratchBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer.mixed-32.brush-4.peakPendingChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer.mixed-32.brush-4.peakPendingBytes": {
+      "n": 42,
+      "p50": 157216,
+      "p95": 157216,
+      "p99": 157216
+    },
+    "transfer.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.7000000029802322,
+      "p95": 0.9000000059604645,
+      "p99": 1
+    },
+    "transfer.mixed-32.brush-4.chunksPerSecond": {
+      "n": 42,
+      "p50": 71.94244603159684,
+      "p95": 79.52286280421498,
+      "p99": 82.81573499475797
+    },
+    "transfer.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 56,
+      "p95": 72.5,
+      "p99": 83.20000000298023
+    },
+    "transfer.mixed-32.brush-4.replacedChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.099999994039536,
+      "p99": 16.100000008940697
+    },
+    "transfer.mixed-32.brush-4.queuedInputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.099999994039536,
+      "p99": 16.100000008940697
+    },
+    "transfer.memory.mixed-32-edited.rendererPrivateBytes": {
+      "n": 7,
+      "p50": 555487232,
+      "p95": 588521472,
+      "p99": 588521472
+    },
+    "transfer.memory.mixed-32-edited.residentPeakBytes": {
+      "n": 7,
+      "p50": 704151552,
+      "p95": 721580032,
+      "p99": 721580032
+    },
+    "transfer.memory.mixed-32-edited.pageHeapBytes": {
+      "n": 7,
+      "p50": 40207160,
+      "p95": 75686856,
+      "p99": 75686856
+    },
+    "transfer.memory.mixed-32-edited.pageBackingBytes": {
+      "n": 7,
+      "p50": 16237841,
+      "p95": 45663854,
+      "p99": 45663854
+    },
+    "transfer.batch-mixed-16-1.acceptedMs": {
+      "n": 7,
+      "p50": 5.100000008940697,
+      "p95": 5.799999997019768,
+      "p99": 5.799999997019768
+    },
+    "transfer.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 33.5,
+      "p95": 33.6000000089407,
+      "p99": 33.6000000089407
+    },
+    "transfer.batch-mixed-16-1.frameIntervalMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.799999997019768,
+      "p99": 16.799999997019768
+    },
+    "transfer.batch-mixed-16-1.prepareMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer.batch-mixed-16-1.meshMs": {
+      "n": 7,
+      "p50": 3.9000000059604645,
+      "p95": 4.5,
+      "p99": 4.5
+    },
+    "transfer.batch-mixed-16-1.clipMs": {
+      "n": 7,
+      "p50": 0.20000000298023224,
+      "p95": 0.4000000059604645,
+      "p99": 0.4000000059604645
+    },
+    "transfer.batch-mixed-16-1.submitMs": {
+      "n": 7,
+      "p50": 0.3999999910593033,
+      "p95": 0.4000000059604645,
+      "p99": 0.4000000059604645
+    },
+    "transfer.batch-mixed-16-1.packMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer.batch-mixed-16-1.materializeMs": {
+      "n": 7,
+      "p50": 0.29999999701976776,
+      "p95": 0.4000000059604645,
+      "p99": 0.4000000059604645
+    },
+    "transfer.batch-mixed-16-1.transferBytes": {
+      "n": 7,
+      "p50": 194392,
+      "p95": 194392,
+      "p99": 194392
+    },
+    "transfer.batch-mixed-16-1.writer.allocatedBytes": {
+      "n": 7,
+      "p50": 194392,
+      "p95": 194392,
+      "p99": 194392
+    },
+    "transfer.batch-mixed-16-1.writer.copiedBytes": {
+      "n": 7,
+      "p50": 194392,
+      "p95": 194392,
+      "p99": 194392
+    },
+    "transfer.batch-mixed-16-1.writer.receiverCopiedBytes": {
+      "n": 7,
+      "p50": 194392,
+      "p95": 194392,
+      "p99": 194392
+    },
+    "transfer.batch-mixed-16-1.writer.maxWorkerScratchBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer.batch-mixed-16-1.peakPendingChunks": {
+      "n": 7,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer.batch-mixed-16-1.peakPendingBytes": {
+      "n": 7,
+      "p50": 5832,
+      "p95": 5832,
+      "p99": 5832
+    },
+    "transfer.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer.batch-mixed-16-1.chunksPerSecond": {
+      "n": 7,
+      "p50": 196.07843102880827,
+      "p95": 212.76595731189533,
+      "p99": 212.76595731189533
+    },
+    "transfer.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 33.5,
+      "p95": 33.6000000089407,
+      "p99": 33.6000000089407
+    },
+    "transfer.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 22.599999994039536,
+      "p95": 30.600000008940697,
+      "p99": 33.70000000298023
+    },
+    "transfer.mixed-32.brush-4.missed60HzSlots": {
+      "n": 42,
+      "p50": 0,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer.mixed-32.brush-4.drawCalls": {
+      "n": 132,
+      "p50": 6,
+      "p95": 6,
+      "p99": 6
+    },
+    "transfer.mixed-32.brush-4.renderCpuMs": {
+      "n": 132,
+      "p50": 0.29999999701976776,
+      "p95": 0.5,
+      "p99": 0.5999999940395355
+    },
+    "transfer.mixed-32.brush-4.uploadBytesPerFrame": {
+      "n": 132,
+      "p50": 0,
+      "p95": 3505188,
+      "p99": 3505188
+    },
+    "transfer.mixed-32.brush-4.positiveGpuFrameMs": {
+      "n": 132,
+      "p50": 1.882304,
+      "p95": 4.2704,
+      "p99": 9.072896
+    },
+    "transfer.mixed-32.brush-4.overlappingLongTasks": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.799999997019768,
+      "p99": 16.799999997019768
+    },
+    "transfer.batch-mixed-16-1.missed60HzSlots": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer.batch-mixed-16-1.drawCalls": {
+      "n": 14,
+      "p50": 0,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer.batch-mixed-16-1.renderCpuMs": {
+      "n": 14,
+      "p50": 0.3999999910593033,
+      "p95": 2.7999999970197678,
+      "p99": 2.7999999970197678
+    },
+    "transfer.batch-mixed-16-1.uploadBytesPerFrame": {
+      "n": 14,
+      "p50": 0,
+      "p95": 88924,
+      "p99": 88924
+    },
+    "transfer.batch-mixed-16-1.positiveGpuFrameMs": {
+      "n": 14,
+      "p50": 0.235552,
+      "p95": 2.92048,
+      "p99": 2.92048
+    },
+    "transfer.batch-mixed-16-1.overlappingLongTasks": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.mixed-32.brush-4.acceptedMs": {
+      "n": 42,
+      "p50": 43.099999994039536,
+      "p95": 48.29999999701977,
+      "p99": 54.3999999910593
+    },
+    "transfer-packed.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.29999999701977,
+      "p99": 66.79999999701977
+    },
+    "transfer-packed.mixed-32.brush-4.frameIntervalMs": {
+      "n": 42,
+      "p50": 16.5,
+      "p95": 16.700000002980232,
+      "p99": 16.700000002980232
+    },
+    "transfer-packed.mixed-32.brush-4.prepareMs": {
+      "n": 42,
+      "p50": 2.0000000447034836,
+      "p95": 3,
+      "p99": 3.0999999940395355
+    },
+    "transfer-packed.mixed-32.brush-4.meshMs": {
+      "n": 42,
+      "p50": 130.10000002384186,
+      "p95": 152.70000000298023,
+      "p99": 160.2000000178814
+    },
+    "transfer-packed.mixed-32.brush-4.clipMs": {
+      "n": 42,
+      "p50": 8.299999982118607,
+      "p95": 11,
+      "p99": 12.499999985098839
+    },
+    "transfer-packed.mixed-32.brush-4.submitMs": {
+      "n": 42,
+      "p50": 3,
+      "p95": 3.7999999970197678,
+      "p99": 4.0999999940395355
+    },
+    "transfer-packed.mixed-32.brush-4.packMs": {
+      "n": 42,
+      "p50": 1.600000023841858,
+      "p95": 2.1000000089406967,
+      "p99": 2.2000000178813934
+    },
+    "transfer-packed.mixed-32.brush-4.materializeMs": {
+      "n": 42,
+      "p50": 0.29999999701976776,
+      "p95": 0.5,
+      "p99": 0.6000000089406967
+    },
+    "transfer-packed.mixed-32.brush-4.transferBytes": {
+      "n": 42,
+      "p50": 3542200,
+      "p95": 3546202,
+      "p99": 3546202
+    },
+    "transfer-packed.mixed-32.brush-4.writer.allocatedBytes": {
+      "n": 42,
+      "p50": 3542200,
+      "p95": 3546202,
+      "p99": 3546202
+    },
+    "transfer-packed.mixed-32.brush-4.writer.copiedBytes": {
+      "n": 42,
+      "p50": 3541944,
+      "p95": 3545946,
+      "p99": 3545946
+    },
+    "transfer-packed.mixed-32.brush-4.writer.receiverCopiedBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.mixed-32.brush-4.writer.maxWorkerScratchBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.mixed-32.brush-4.peakPendingChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-packed.mixed-32.brush-4.peakPendingBytes": {
+      "n": 42,
+      "p50": 157216,
+      "p95": 157216,
+      "p99": 157216
+    },
+    "transfer-packed.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.7999999970197678,
+      "p95": 0.9000000059604645,
+      "p99": 1.0999999940395355
+    },
+    "transfer-packed.mixed-32.brush-4.chunksPerSecond": {
+      "n": 42,
+      "p50": 92.16589863649833,
+      "p95": 107.81671156431383,
+      "p99": 108.10810810810811
+    },
+    "transfer-packed.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.29999999701977,
+      "p99": 66.79999999701977
+    },
+    "transfer-packed.mixed-32.brush-4.replacedChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-packed.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.200000002980232,
+      "p99": 16.200000002980232
+    },
+    "transfer-packed.mixed-32.brush-4.queuedInputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.200000002980232,
+      "p99": 16.200000002980232
+    },
+    "transfer-packed.memory.mixed-32-edited.rendererPrivateBytes": {
+      "n": 7,
+      "p50": 487735296,
+      "p95": 506720256,
+      "p99": 506720256
+    },
+    "transfer-packed.memory.mixed-32-edited.residentPeakBytes": {
+      "n": 7,
+      "p50": 536580096,
+      "p95": 555659264,
+      "p99": 555659264
+    },
+    "transfer-packed.memory.mixed-32-edited.pageHeapBytes": {
+      "n": 7,
+      "p50": 6898988,
+      "p95": 11229044,
+      "p99": 11229044
+    },
+    "transfer-packed.memory.mixed-32-edited.pageBackingBytes": {
+      "n": 7,
+      "p50": 14232583,
+      "p95": 14232991,
+      "p99": 14232991
+    },
+    "transfer-packed.batch-mixed-16-1.acceptedMs": {
+      "n": 7,
+      "p50": 4.9000000059604645,
+      "p95": 6.200000002980232,
+      "p99": 6.200000002980232
+    },
+    "transfer-packed.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 33.400000005960464,
+      "p95": 33.6000000089407,
+      "p99": 33.6000000089407
+    },
+    "transfer-packed.batch-mixed-16-1.frameIntervalMs": {
+      "n": 7,
+      "p50": 16.599999994039536,
+      "p95": 16.80000001192093,
+      "p99": 16.80000001192093
+    },
+    "transfer-packed.batch-mixed-16-1.prepareMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-packed.batch-mixed-16-1.meshMs": {
+      "n": 7,
+      "p50": 4.0999999940395355,
+      "p95": 5,
+      "p99": 5
+    },
+    "transfer-packed.batch-mixed-16-1.clipMs": {
+      "n": 7,
+      "p50": 0.20000000298023224,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "transfer-packed.batch-mixed-16-1.submitMs": {
+      "n": 7,
+      "p50": 0.29999999701976776,
+      "p95": 0.3999999910593033,
+      "p99": 0.3999999910593033
+    },
+    "transfer-packed.batch-mixed-16-1.packMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-packed.batch-mixed-16-1.materializeMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-packed.batch-mixed-16-1.transferBytes": {
+      "n": 7,
+      "p50": 90022,
+      "p95": 90022,
+      "p99": 90022
+    },
+    "transfer-packed.batch-mixed-16-1.writer.allocatedBytes": {
+      "n": 7,
+      "p50": 90022,
+      "p95": 90022,
+      "p99": 90022
+    },
+    "transfer-packed.batch-mixed-16-1.writer.copiedBytes": {
+      "n": 7,
+      "p50": 89958,
+      "p95": 89958,
+      "p99": 89958
+    },
+    "transfer-packed.batch-mixed-16-1.writer.receiverCopiedBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.batch-mixed-16-1.writer.maxWorkerScratchBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.batch-mixed-16-1.peakPendingChunks": {
+      "n": 7,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-packed.batch-mixed-16-1.peakPendingBytes": {
+      "n": 7,
+      "p50": 5832,
+      "p95": 5832,
+      "p99": 5832
+    },
+    "transfer-packed.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-packed.batch-mixed-16-1.chunksPerSecond": {
+      "n": 7,
+      "p50": 204.08163240481198,
+      "p95": 238.09523792629068,
+      "p99": 238.09523792629068
+    },
+    "transfer-packed.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 33.400000005960464,
+      "p95": 33.6000000089407,
+      "p99": 33.6000000089407
+    },
+    "transfer-packed.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.80000001192093,
+      "p95": 17.099999994039536,
+      "p99": 17.299999997019768
+    },
+    "transfer-packed.mixed-32.brush-4.missed60HzSlots": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.mixed-32.brush-4.drawCalls": {
+      "n": 127,
+      "p50": 6,
+      "p95": 6,
+      "p99": 6
+    },
+    "transfer-packed.mixed-32.brush-4.renderCpuMs": {
+      "n": 127,
+      "p50": 0.29999999701976776,
+      "p95": 0.4000000059604645,
+      "p99": 0.5
+    },
+    "transfer-packed.mixed-32.brush-4.uploadBytesPerFrame": {
+      "n": 127,
+      "p50": 0,
+      "p95": 3505188,
+      "p99": 3505188
+    },
+    "transfer-packed.mixed-32.brush-4.positiveGpuFrameMs": {
+      "n": 127,
+      "p50": 0.906816,
+      "p95": 4.019552,
+      "p99": 5.221792
+    },
+    "transfer-packed.mixed-32.brush-4.overlappingLongTasks": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.80000001192093,
+      "p99": 16.80000001192093
+    },
+    "transfer-packed.batch-mixed-16-1.missed60HzSlots": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-packed.batch-mixed-16-1.drawCalls": {
+      "n": 15,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-packed.batch-mixed-16-1.renderCpuMs": {
+      "n": 15,
+      "p50": 0.29999999701976776,
+      "p95": 2.8999999910593033,
+      "p99": 2.8999999910593033
+    },
+    "transfer-packed.batch-mixed-16-1.uploadBytesPerFrame": {
+      "n": 15,
+      "p50": 0,
+      "p95": 88924,
+      "p99": 88924
+    },
+    "transfer-packed.batch-mixed-16-1.positiveGpuFrameMs": {
+      "n": 15,
+      "p50": 0.130848,
+      "p95": 7.017376,
+      "p99": 7.017376
+    },
+    "transfer-packed.batch-mixed-16-1.overlappingLongTasks": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.mixed-32.brush-4.acceptedMs": {
+      "n": 42,
+      "p50": 40.900000005960464,
+      "p95": 46.70000000298023,
+      "p99": 49.70000000298023
+    },
+    "transfer-exact.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.29999999701977,
+      "p99": 50.599999994039536
+    },
+    "transfer-exact.mixed-32.brush-4.frameIntervalMs": {
+      "n": 42,
+      "p50": 16.5,
+      "p95": 16.700000002980232,
+      "p99": 17
+    },
+    "transfer-exact.mixed-32.brush-4.prepareMs": {
+      "n": 42,
+      "p50": 2.000000014901161,
+      "p95": 2.7000000029802322,
+      "p99": 2.9000000059604645
+    },
+    "transfer-exact.mixed-32.brush-4.meshMs": {
+      "n": 42,
+      "p50": 132.49999998509884,
+      "p95": 154.2999999821186,
+      "p99": 159.80000001192093
+    },
+    "transfer-exact.mixed-32.brush-4.clipMs": {
+      "n": 42,
+      "p50": 2.4000000059604645,
+      "p95": 4.5999999940395355,
+      "p99": 7.100000008940697
+    },
+    "transfer-exact.mixed-32.brush-4.submitMs": {
+      "n": 42,
+      "p50": 2.800000011920929,
+      "p95": 3.5,
+      "p99": 3.7999999970197678
+    },
+    "transfer-exact.mixed-32.brush-4.packMs": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.mixed-32.brush-4.materializeMs": {
+      "n": 42,
+      "p50": 0.30000001192092896,
+      "p95": 0.6000000089406967,
+      "p99": 0.699999988079071
+    },
+    "transfer-exact.mixed-32.brush-4.transferBytes": {
+      "n": 42,
+      "p50": 3542200,
+      "p95": 3546202,
+      "p99": 3546202
+    },
+    "transfer-exact.mixed-32.brush-4.writer.allocatedBytes": {
+      "n": 42,
+      "p50": 3542200,
+      "p95": 3546202,
+      "p99": 3546202
+    },
+    "transfer-exact.mixed-32.brush-4.writer.copiedBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.mixed-32.brush-4.writer.receiverCopiedBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.mixed-32.brush-4.writer.maxWorkerScratchBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.mixed-32.brush-4.peakPendingChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-exact.mixed-32.brush-4.peakPendingBytes": {
+      "n": 42,
+      "p50": 157216,
+      "p95": 157216,
+      "p99": 157216
+    },
+    "transfer-exact.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.7000000029802322,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-exact.mixed-32.brush-4.chunksPerSecond": {
+      "n": 42,
+      "p50": 97.32360098735022,
+      "p95": 106.9518716833215,
+      "p99": 108.69565218271572
+    },
+    "transfer-exact.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.29999999701977,
+      "p99": 50.599999994039536
+    },
+    "transfer-exact.mixed-32.brush-4.replacedChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-exact.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.899999991059303,
+      "p95": 16.099999994039536,
+      "p99": 16.799999997019768
+    },
+    "transfer-exact.mixed-32.brush-4.queuedInputToFrameMs": {
+      "n": 42,
+      "p50": 15.899999991059303,
+      "p95": 16.099999994039536,
+      "p99": 16.799999997019768
+    },
+    "transfer-exact.memory.mixed-32-edited.rendererPrivateBytes": {
+      "n": 7,
+      "p50": 491606016,
+      "p95": 556601344,
+      "p99": 556601344
+    },
+    "transfer-exact.memory.mixed-32-edited.residentPeakBytes": {
+      "n": 7,
+      "p50": 535994368,
+      "p95": 575778816,
+      "p99": 575778816
+    },
+    "transfer-exact.memory.mixed-32-edited.pageHeapBytes": {
+      "n": 7,
+      "p50": 7328236,
+      "p95": 11696420,
+      "p99": 11696420
+    },
+    "transfer-exact.memory.mixed-32-edited.pageBackingBytes": {
+      "n": 7,
+      "p50": 14232579,
+      "p95": 17778909,
+      "p99": 17778909
+    },
+    "transfer-exact.batch-mixed-16-1.acceptedMs": {
+      "n": 7,
+      "p50": 4.9000000059604645,
+      "p95": 6.100000008940697,
+      "p99": 6.100000008940697
+    },
+    "transfer-exact.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 33.5,
+      "p95": 33.6000000089407,
+      "p99": 33.6000000089407
+    },
+    "transfer-exact.batch-mixed-16-1.frameIntervalMs": {
+      "n": 7,
+      "p50": 16.69999998807907,
+      "p95": 16.700000002980232,
+      "p99": 16.700000002980232
+    },
+    "transfer-exact.batch-mixed-16-1.prepareMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.19999998807907104,
+      "p99": 0.19999998807907104
+    },
+    "transfer-exact.batch-mixed-16-1.meshMs": {
+      "n": 7,
+      "p50": 4.100000008940697,
+      "p95": 5.200000002980232,
+      "p99": 5.200000002980232
+    },
+    "transfer-exact.batch-mixed-16-1.clipMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-exact.batch-mixed-16-1.submitMs": {
+      "n": 7,
+      "p50": 0.29999999701976776,
+      "p95": 0.30000001192092896,
+      "p99": 0.30000001192092896
+    },
+    "transfer-exact.batch-mixed-16-1.packMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.batch-mixed-16-1.materializeMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-exact.batch-mixed-16-1.transferBytes": {
+      "n": 7,
+      "p50": 90022,
+      "p95": 90022,
+      "p99": 90022
+    },
+    "transfer-exact.batch-mixed-16-1.writer.allocatedBytes": {
+      "n": 7,
+      "p50": 90022,
+      "p95": 90022,
+      "p99": 90022
+    },
+    "transfer-exact.batch-mixed-16-1.writer.copiedBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.batch-mixed-16-1.writer.receiverCopiedBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.batch-mixed-16-1.writer.maxWorkerScratchBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.batch-mixed-16-1.peakPendingChunks": {
+      "n": 7,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-exact.batch-mixed-16-1.peakPendingBytes": {
+      "n": 7,
+      "p50": 5832,
+      "p95": 5832,
+      "p99": 5832
+    },
+    "transfer-exact.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.09999999403953552,
+      "p99": 0.09999999403953552
+    },
+    "transfer-exact.batch-mixed-16-1.chunksPerSecond": {
+      "n": 7,
+      "p50": 204.08163240481198,
+      "p95": 238.0952387710277,
+      "p99": 238.0952387710277
+    },
+    "transfer-exact.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 33.5,
+      "p95": 33.6000000089407,
+      "p99": 33.6000000089407
+    },
+    "transfer-exact.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.799999997019768,
+      "p95": 17.19999998807907,
+      "p99": 17.700000002980232
+    },
+    "transfer-exact.mixed-32.brush-4.missed60HzSlots": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.mixed-32.brush-4.drawCalls": {
+      "n": 126,
+      "p50": 6,
+      "p95": 6,
+      "p99": 6
+    },
+    "transfer-exact.mixed-32.brush-4.renderCpuMs": {
+      "n": 126,
+      "p50": 0.29999999701976776,
+      "p95": 0.4000000059604645,
+      "p99": 0.5
+    },
+    "transfer-exact.mixed-32.brush-4.uploadBytesPerFrame": {
+      "n": 126,
+      "p50": 0,
+      "p95": 3505188,
+      "p99": 3505188
+    },
+    "transfer-exact.mixed-32.brush-4.positiveGpuFrameMs": {
+      "n": 126,
+      "p50": 0.844448,
+      "p95": 3.82352,
+      "p99": 4.322272
+    },
+    "transfer-exact.mixed-32.brush-4.overlappingLongTasks": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.799999997019768,
+      "p99": 16.799999997019768
+    },
+    "transfer-exact.batch-mixed-16-1.missed60HzSlots": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-exact.batch-mixed-16-1.drawCalls": {
+      "n": 14,
+      "p50": 0,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-exact.batch-mixed-16-1.renderCpuMs": {
+      "n": 14,
+      "p50": 0.30000001192092896,
+      "p95": 2.8999999910593033,
+      "p99": 2.8999999910593033
+    },
+    "transfer-exact.batch-mixed-16-1.uploadBytesPerFrame": {
+      "n": 14,
+      "p50": 0,
+      "p95": 88924,
+      "p99": 88924
+    },
+    "transfer-exact.batch-mixed-16-1.positiveGpuFrameMs": {
+      "n": 14,
+      "p50": 0.194272,
+      "p95": 3.597376,
+      "p99": 3.597376
+    },
+    "transfer-exact.batch-mixed-16-1.overlappingLongTasks": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.mixed-32.brush-4.acceptedMs": {
+      "n": 42,
+      "p50": 42.79999999701977,
+      "p95": 48.400000005960464,
+      "p99": 49
+    },
+    "transfer-grow.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.20000000298023,
+      "p99": 50.29999999701977
+    },
+    "transfer-grow.mixed-32.brush-4.frameIntervalMs": {
+      "n": 42,
+      "p50": 16.599999994039536,
+      "p95": 16.700000002980232,
+      "p99": 16.900000005960464
+    },
+    "transfer-grow.mixed-32.brush-4.prepareMs": {
+      "n": 42,
+      "p50": 1.6000000089406967,
+      "p95": 2.6000000089406967,
+      "p99": 3.19999997317791
+    },
+    "transfer-grow.mixed-32.brush-4.meshMs": {
+      "n": 42,
+      "p50": 134.4000000357628,
+      "p95": 155.09999997913837,
+      "p99": 161.49999998509884
+    },
+    "transfer-grow.mixed-32.brush-4.clipMs": {
+      "n": 42,
+      "p50": 4,
+      "p95": 6.100000008940697,
+      "p99": 10.799999997019768
+    },
+    "transfer-grow.mixed-32.brush-4.submitMs": {
+      "n": 42,
+      "p50": 2.9000000059604645,
+      "p95": 3.6000000089406967,
+      "p99": 3.7999999970197678
+    },
+    "transfer-grow.mixed-32.brush-4.packMs": {
+      "n": 42,
+      "p50": 1.2999999970197678,
+      "p95": 1.7999999672174454,
+      "p99": 1.7999999970197678
+    },
+    "transfer-grow.mixed-32.brush-4.materializeMs": {
+      "n": 42,
+      "p50": 0.30000001192092896,
+      "p95": 0.5000000298023224,
+      "p99": 0.5999999940395355
+    },
+    "transfer-grow.mixed-32.brush-4.transferBytes": {
+      "n": 42,
+      "p50": 3542200,
+      "p95": 3546202,
+      "p99": 3546202
+    },
+    "transfer-grow.mixed-32.brush-4.writer.allocatedBytes": {
+      "n": 42,
+      "p50": 15636664,
+      "p95": 15640666,
+      "p99": 15640666
+    },
+    "transfer-grow.mixed-32.brush-4.writer.copiedBytes": {
+      "n": 42,
+      "p50": 9541560,
+      "p95": 9545562,
+      "p99": 9545562
+    },
+    "transfer-grow.mixed-32.brush-4.writer.receiverCopiedBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.mixed-32.brush-4.writer.maxWorkerScratchBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.mixed-32.brush-4.peakPendingChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-grow.mixed-32.brush-4.peakPendingBytes": {
+      "n": 42,
+      "p50": 157216,
+      "p95": 157216,
+      "p99": 157216
+    },
+    "transfer-grow.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.7000000029802322,
+      "p95": 0.9000000059604645,
+      "p99": 1
+    },
+    "transfer-grow.mixed-32.brush-4.chunksPerSecond": {
+      "n": 42,
+      "p50": 93.45794393174127,
+      "p95": 103.8961038961039,
+      "p99": 105.54089712252267
+    },
+    "transfer-grow.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.20000000298023,
+      "p99": 50.29999999701977
+    },
+    "transfer-grow.mixed-32.brush-4.replacedChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-grow.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.200000002980232,
+      "p99": 16.399999991059303
+    },
+    "transfer-grow.mixed-32.brush-4.queuedInputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.200000002980232,
+      "p99": 16.399999991059303
+    },
+    "transfer-grow.memory.mixed-32-edited.rendererPrivateBytes": {
+      "n": 7,
+      "p50": 552685568,
+      "p95": 613969920,
+      "p99": 613969920
+    },
+    "transfer-grow.memory.mixed-32-edited.residentPeakBytes": {
+      "n": 7,
+      "p50": 585170944,
+      "p95": 629960704,
+      "p99": 629960704
+    },
+    "transfer-grow.memory.mixed-32-edited.pageHeapBytes": {
+      "n": 7,
+      "p50": 7042328,
+      "p95": 10537932,
+      "p99": 10537932
+    },
+    "transfer-grow.memory.mixed-32-edited.pageBackingBytes": {
+      "n": 7,
+      "p50": 17778909,
+      "p95": 17779186,
+      "p99": 17779186
+    },
+    "transfer-grow.batch-mixed-16-1.acceptedMs": {
+      "n": 7,
+      "p50": 4.9000000059604645,
+      "p95": 6,
+      "p99": 6
+    },
+    "transfer-grow.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 33.400000005960464,
+      "p95": 33.599999994039536,
+      "p99": 33.599999994039536
+    },
+    "transfer-grow.batch-mixed-16-1.frameIntervalMs": {
+      "n": 7,
+      "p50": 16.600000008940697,
+      "p95": 16.799999997019768,
+      "p99": 16.799999997019768
+    },
+    "transfer-grow.batch-mixed-16-1.prepareMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.20000000298023224,
+      "p99": 0.20000000298023224
+    },
+    "transfer-grow.batch-mixed-16-1.meshMs": {
+      "n": 7,
+      "p50": 4.100000008940697,
+      "p95": 4.700000002980232,
+      "p99": 4.700000002980232
+    },
+    "transfer-grow.batch-mixed-16-1.clipMs": {
+      "n": 7,
+      "p50": 0.10000000894069672,
+      "p95": 0.29999999701976776,
+      "p99": 0.29999999701976776
+    },
+    "transfer-grow.batch-mixed-16-1.submitMs": {
+      "n": 7,
+      "p50": 0.29999999701976776,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "transfer-grow.batch-mixed-16-1.packMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.20000000298023224,
+      "p99": 0.20000000298023224
+    },
+    "transfer-grow.batch-mixed-16-1.materializeMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.09999999403953552,
+      "p99": 0.09999999403953552
+    },
+    "transfer-grow.batch-mixed-16-1.transferBytes": {
+      "n": 7,
+      "p50": 90022,
+      "p95": 90022,
+      "p99": 90022
+    },
+    "transfer-grow.batch-mixed-16-1.writer.allocatedBytes": {
+      "n": 7,
+      "p50": 447142,
+      "p95": 447142,
+      "p99": 447142
+    },
+    "transfer-grow.batch-mixed-16-1.writer.copiedBytes": {
+      "n": 7,
+      "p50": 256614,
+      "p95": 256614,
+      "p99": 256614
+    },
+    "transfer-grow.batch-mixed-16-1.writer.receiverCopiedBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.batch-mixed-16-1.writer.maxWorkerScratchBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.batch-mixed-16-1.peakPendingChunks": {
+      "n": 7,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-grow.batch-mixed-16-1.peakPendingBytes": {
+      "n": 7,
+      "p50": 5832,
+      "p95": 5832,
+      "p99": 5832
+    },
+    "transfer-grow.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.20000000298023224,
+      "p99": 0.20000000298023224
+    },
+    "transfer-grow.batch-mixed-16-1.chunksPerSecond": {
+      "n": 7,
+      "p50": 204.08163240481198,
+      "p95": 212.76595798646125,
+      "p99": 212.76595798646125
+    },
+    "transfer-grow.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 33.400000005960464,
+      "p95": 33.599999994039536,
+      "p99": 33.599999994039536
+    },
+    "transfer-grow.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.80000001192093,
+      "p95": 17,
+      "p99": 17.100000008940697
+    },
+    "transfer-grow.mixed-32.brush-4.missed60HzSlots": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.mixed-32.brush-4.drawCalls": {
+      "n": 126,
+      "p50": 6,
+      "p95": 6,
+      "p99": 6
+    },
+    "transfer-grow.mixed-32.brush-4.renderCpuMs": {
+      "n": 126,
+      "p50": 0.29999999701976776,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "transfer-grow.mixed-32.brush-4.uploadBytesPerFrame": {
+      "n": 126,
+      "p50": 0,
+      "p95": 3505188,
+      "p99": 3505188
+    },
+    "transfer-grow.mixed-32.brush-4.positiveGpuFrameMs": {
+      "n": 126,
+      "p50": 1.690784,
+      "p95": 4.566464,
+      "p99": 5.430112
+    },
+    "transfer-grow.mixed-32.brush-4.overlappingLongTasks": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.799999997019768,
+      "p99": 16.799999997019768
+    },
+    "transfer-grow.batch-mixed-16-1.missed60HzSlots": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-grow.batch-mixed-16-1.drawCalls": {
+      "n": 14,
+      "p50": 0,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-grow.batch-mixed-16-1.renderCpuMs": {
+      "n": 14,
+      "p50": 0.29999999701976776,
+      "p95": 3.2999999970197678,
+      "p99": 3.2999999970197678
+    },
+    "transfer-grow.batch-mixed-16-1.uploadBytesPerFrame": {
+      "n": 14,
+      "p50": 0,
+      "p95": 88924,
+      "p99": 88924
+    },
+    "transfer-grow.batch-mixed-16-1.positiveGpuFrameMs": {
+      "n": 14,
+      "p50": 0.260416,
+      "p95": 4.508928,
+      "p99": 4.508928
+    },
+    "transfer-grow.batch-mixed-16-1.overlappingLongTasks": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-scratch.mixed-32.brush-4.acceptedMs": {
+      "n": 42,
+      "p50": 41.599999994039536,
+      "p95": 47.69999998807907,
+      "p99": 51.599999994039536
+    },
+    "transfer-scratch.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.29999999701977,
+      "p99": 52
+    },
+    "transfer-scratch.mixed-32.brush-4.frameIntervalMs": {
+      "n": 42,
+      "p50": 16.599999994039536,
+      "p95": 16.700000002980232,
+      "p99": 18.69999998807907
+    },
+    "transfer-scratch.mixed-32.brush-4.prepareMs": {
+      "n": 42,
+      "p50": 1.9999999850988388,
+      "p95": 3.100000023841858,
+      "p99": 3.7000000029802322
+    },
+    "transfer-scratch.mixed-32.brush-4.meshMs": {
+      "n": 42,
+      "p50": 133.1000000089407,
+      "p95": 150.40000002086163,
+      "p99": 164.8999999910593
+    },
+    "transfer-scratch.mixed-32.brush-4.clipMs": {
+      "n": 42,
+      "p50": 1,
+      "p95": 3.3999999910593033,
+      "p99": 3.999999985098839
+    },
+    "transfer-scratch.mixed-32.brush-4.submitMs": {
+      "n": 42,
+      "p50": 2.7000000029802322,
+      "p95": 3.5999999940395355,
+      "p99": 4.799999997019768
+    },
+    "transfer-scratch.mixed-32.brush-4.packMs": {
+      "n": 42,
+      "p50": 1.2000000178813934,
+      "p95": 1.5000000149011612,
+      "p99": 1.800000011920929
+    },
+    "transfer-scratch.mixed-32.brush-4.materializeMs": {
+      "n": 42,
+      "p50": 0.29999999701976776,
+      "p95": 0.6000000089406967,
+      "p99": 0.800000011920929
+    },
+    "transfer-scratch.mixed-32.brush-4.transferBytes": {
+      "n": 42,
+      "p50": 3542200,
+      "p95": 3546202,
+      "p99": 3546202
+    },
+    "transfer-scratch.mixed-32.brush-4.writer.allocatedBytes": {
+      "n": 42,
+      "p50": 3542200,
+      "p95": 3546202,
+      "p99": 3546202
+    },
+    "transfer-scratch.mixed-32.brush-4.writer.copiedBytes": {
+      "n": 42,
+      "p50": 3541944,
+      "p95": 3545946,
+      "p99": 3545946
+    },
+    "transfer-scratch.mixed-32.brush-4.writer.receiverCopiedBytes": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-scratch.mixed-32.brush-4.writer.maxWorkerScratchBytes": {
+      "n": 42,
+      "p50": 3047424,
+      "p95": 3047424,
+      "p99": 3047424
+    },
+    "transfer-scratch.mixed-32.brush-4.peakPendingChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-scratch.mixed-32.brush-4.peakPendingBytes": {
+      "n": 42,
+      "p50": 157216,
+      "p95": 157216,
+      "p99": 157216
+    },
+    "transfer-scratch.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.7000000029802322,
+      "p95": 1,
+      "p99": 1.1000000089406967
+    },
+    "transfer-scratch.mixed-32.brush-4.chunksPerSecond": {
+      "n": 42,
+      "p50": 96.1538461331807,
+      "p95": 106.95187164070902,
+      "p99": 108.69565218271572
+    },
+    "transfer-scratch.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 50,
+      "p95": 50.29999999701977,
+      "p99": 52
+    },
+    "transfer-scratch.mixed-32.brush-4.replacedChunks": {
+      "n": 42,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-scratch.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.100000008940697,
+      "p99": 16.19999998807907
+    },
+    "transfer-scratch.mixed-32.brush-4.queuedInputToFrameMs": {
+      "n": 42,
+      "p50": 15.799999997019768,
+      "p95": 16.100000008940697,
+      "p99": 16.19999998807907
+    },
+    "transfer-scratch.memory.mixed-32-edited.rendererPrivateBytes": {
+      "n": 7,
+      "p50": 492199936,
+      "p95": 581140480,
+      "p99": 581140480
+    },
+    "transfer-scratch.memory.mixed-32-edited.residentPeakBytes": {
+      "n": 7,
+      "p50": 537047040,
+      "p95": 600326144,
+      "p99": 600326144
+    },
+    "transfer-scratch.memory.mixed-32-edited.pageHeapBytes": {
+      "n": 7,
+      "p50": 6007804,
+      "p95": 10623400,
+      "p99": 10623400
+    },
+    "transfer-scratch.memory.mixed-32-edited.pageBackingBytes": {
+      "n": 7,
+      "p50": 14232711,
+      "p95": 21325587,
+      "p99": 21325587
+    },
+    "transfer-scratch.batch-mixed-16-1.acceptedMs": {
+      "n": 7,
+      "p50": 4.9000000059604645,
+      "p95": 6,
+      "p99": 6
+    },
+    "transfer-scratch.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 33.400000005960464,
+      "p95": 33.70000000298023,
+      "p99": 33.70000000298023
+    },
+    "transfer-scratch.batch-mixed-16-1.frameIntervalMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 17.100000008940697,
+      "p99": 17.100000008940697
+    },
+    "transfer-scratch.batch-mixed-16-1.prepareMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.20000001788139343,
+      "p99": 0.20000001788139343
+    },
+    "transfer-scratch.batch-mixed-16-1.meshMs": {
+      "n": 7,
+      "p50": 4.200000002980232,
+      "p95": 5.200000002980232,
+      "p99": 5.200000002980232
+    },
+    "transfer-scratch.batch-mixed-16-1.clipMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-scratch.batch-mixed-16-1.submitMs": {
+      "n": 7,
+      "p50": 0.29999999701976776,
+      "p95": 0.4000000059604645,
+      "p99": 0.4000000059604645
+    },
+    "transfer-scratch.batch-mixed-16-1.packMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.20000000298023224,
+      "p99": 0.20000000298023224
+    },
+    "transfer-scratch.batch-mixed-16-1.materializeMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.09999999403953552,
+      "p99": 0.09999999403953552
+    },
+    "transfer-scratch.batch-mixed-16-1.transferBytes": {
+      "n": 7,
+      "p50": 90022,
+      "p95": 90022,
+      "p99": 90022
+    },
+    "transfer-scratch.batch-mixed-16-1.writer.allocatedBytes": {
+      "n": 7,
+      "p50": 90022,
+      "p95": 90022,
+      "p99": 90022
+    },
+    "transfer-scratch.batch-mixed-16-1.writer.copiedBytes": {
+      "n": 7,
+      "p50": 89958,
+      "p95": 89958,
+      "p99": 89958
+    },
+    "transfer-scratch.batch-mixed-16-1.writer.receiverCopiedBytes": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-scratch.batch-mixed-16-1.writer.maxWorkerScratchBytes": {
+      "n": 7,
+      "p50": 3047424,
+      "p95": 3047424,
+      "p99": 3047424
+    },
+    "transfer-scratch.batch-mixed-16-1.peakPendingChunks": {
+      "n": 7,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-scratch.batch-mixed-16-1.peakPendingBytes": {
+      "n": 7,
+      "p50": 5832,
+      "p95": 5832,
+      "p99": 5832
+    },
+    "transfer-scratch.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.09999999403953552,
+      "p95": 0.10000000894069672,
+      "p99": 0.10000000894069672
+    },
+    "transfer-scratch.batch-mixed-16-1.chunksPerSecond": {
+      "n": 7,
+      "p50": 204.08163240481198,
+      "p95": 232.55813969606447,
+      "p99": 232.55813969606447
+    },
+    "transfer-scratch.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 33.400000005960464,
+      "p95": 33.70000000298023,
+      "p99": 33.70000000298023
+    },
+    "transfer-scratch.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.799999997019768,
+      "p95": 18,
+      "p99": 18.69999998807907
+    },
+    "transfer-scratch.mixed-32.brush-4.missed60HzSlots": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-scratch.mixed-32.brush-4.drawCalls": {
+      "n": 126,
+      "p50": 6,
+      "p95": 6,
+      "p99": 6
+    },
+    "transfer-scratch.mixed-32.brush-4.renderCpuMs": {
+      "n": 126,
+      "p50": 0.29999999701976776,
+      "p95": 0.4000000059604645,
+      "p99": 0.5
+    },
+    "transfer-scratch.mixed-32.brush-4.uploadBytesPerFrame": {
+      "n": 126,
+      "p50": 0,
+      "p95": 3505188,
+      "p99": 3505188
+    },
+    "transfer-scratch.mixed-32.brush-4.positiveGpuFrameMs": {
+      "n": 126,
+      "p50": 0.989984,
+      "p95": 4.606368,
+      "p99": 5.382304
+    },
+    "transfer-scratch.mixed-32.brush-4.overlappingLongTasks": {
+      "n": 42,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-scratch.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 17.100000008940697,
+      "p99": 17.100000008940697
+    },
+    "transfer-scratch.batch-mixed-16-1.missed60HzSlots": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "transfer-scratch.batch-mixed-16-1.drawCalls": {
+      "n": 14,
+      "p50": 0,
+      "p95": 1,
+      "p99": 1
+    },
+    "transfer-scratch.batch-mixed-16-1.renderCpuMs": {
+      "n": 14,
+      "p50": 0.3999999910593033,
+      "p95": 4,
+      "p99": 4
+    },
+    "transfer-scratch.batch-mixed-16-1.uploadBytesPerFrame": {
+      "n": 14,
+      "p50": 0,
+      "p95": 88924,
+      "p99": 88924
+    },
+    "transfer-scratch.batch-mixed-16-1.positiveGpuFrameMs": {
+      "n": 14,
+      "p50": 0.344096,
+      "p95": 3.468992,
+      "p99": 3.468992
+    },
+    "transfer-scratch.batch-mixed-16-1.overlappingLongTasks": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    }
+  },
+  "gc": {
+    "transfer": {
+      "strokes": 20,
+      "count": 145,
+      "totalMs": 140.583,
+      "majorGC": 22
+    },
+    "transfer-packed": {
+      "strokes": 20,
+      "count": 139,
+      "totalMs": 115.686,
+      "majorGC": 24
+    },
+    "transfer-exact": {
+      "strokes": 20,
+      "count": 142,
+      "totalMs": 127.107,
+      "majorGC": 26
+    },
+    "transfer-grow": {
+      "strokes": 20,
+      "count": 149,
+      "totalMs": 133.143,
+      "majorGC": 30
+    },
+    "transfer-scratch": {
+      "strokes": 20,
+      "count": 139,
+      "totalMs": 122.811,
+      "majorGC": 24
+    }
+  },
+  "goldenSha256": {
+    "golden-mixed-16-initial.png": "1dbf09cdc1260672a1eacfd7b9daaa091f133675effd41163f10f7eebf9b97e5",
+    "golden-mixed-16-edited.png": "1ecb39180ebbbc4a9d6887ba25869f218357669a4b07ddba85e5741be2f2bfc9",
+    "golden-mixed-32-initial.png": "b4140ccd18a8398b66b861ffbc785d0b8ea0735963c47cd939e011cbb2e33b0a",
+    "golden-mixed-32-edited.png": "4e8600fa3420e0a6948d32ec6c5027912776797093982d7819d01adb8a213ded"
+  }
+}

@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createBrowserMemoryProbe } from './browser-memory.mjs';
 
 const expectedChunks = Array.from({ length: 8 }, (_, id) => id);
 const motions = ['walk', 'sprint', 'teleport', 'oscillate'];
 const certified = new Map();
+const goldenHashes = new Map();
 const distance = (a, b) => Math.hypot(...a.map((value, dimension) => value - b[dimension]));
 
 function checkRender(rendered, activeChunks) {
@@ -17,6 +20,7 @@ function checkRender(rendered, activeChunks) {
 function measureBuild(name, attempt, sample) {
   assert.ok(attempt.rendered.start >= attempt.acceptedAt && attempt.acceptedAt >= attempt.startedAt);
   const stages = { prepareMs: 0, meshMs: 0, clipMs: 0, submitMs: 0, packMs: 0, materializeMs: 0, transferBytes: 0 };
+  const writer = { allocatedBytes: 0, copiedBytes: 0, receiverCopiedBytes: 0, maxWorkerScratchBytes: 0 };
   for (const chunk of attempt.chunks) {
     assert.ok(chunk.startedAt >= attempt.startedAt && chunk.submittedAt <= attempt.acceptedAt);
     assert.equal(chunk.triangles, chunk.quads * 2);
@@ -33,11 +37,20 @@ function measureBuild(name, attempt, sample) {
       assert.ok(value >= 0);
       stages[phase] += value;
     }
+    if (chunk.writer) {
+      writer.allocatedBytes += chunk.writer.allocatedBytes;
+      writer.copiedBytes += chunk.writer.copiedBytes;
+      writer.receiverCopiedBytes += chunk.writer.receiverCopiedBytes;
+      writer.maxWorkerScratchBytes = Math.max(writer.maxWorkerScratchBytes, chunk.writer.scratchBytes);
+    }
   }
   sample(`${name}.acceptedMs`, attempt.acceptedAt - attempt.startedAt);
   sample(`${name}.readyRenderMs`, attempt.rendered.end - attempt.startedAt);
   sample(`${name}.frameIntervalMs`, attempt.rendered.intervalMs);
   for (const [stage, value] of Object.entries(stages)) sample(`${name}.${stage}`, value);
+  if (attempt.chunks.some(chunk => chunk.writer)) {
+    for (const [metric, value] of Object.entries(writer)) sample(`${name}.writer.${metric}`, value);
+  }
 }
 
 function audited(label, audit) {
@@ -154,6 +167,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
     const timeOrigin = await page.evaluate(() => window.__voxkeraTerrain.timeOrigin);
     const write = event => record({ block, timeOrigin, ...event });
     const work = [], memorySamples = [];
+    const compare = settings.compareMeshing || settings.compareBuffers;
     let expectedBytes = 0;
     const inputDuringBuild = { total: 0, queued: 0 };
     const snapshot = async label => {
@@ -161,7 +175,27 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       const terrain = await page.evaluate(() => window.__voxkeraTerrain.memoryState());
       const result = { label, terrain, ...(await memory.snapshot()) };
       memorySamples.push(result);
+      if (settings.compareBuffers) {
+        const processes = result.processes.filter(process => process.type === 'renderer');
+        const privateBytes = processes.flatMap(process => Number.isFinite(process.privateBytes) ? [process.privateBytes] : []);
+        const peakResident = processes.flatMap(process => Number.isFinite(process.peakResidentBytes) ? [process.peakResidentBytes] : []);
+        if (privateBytes.length) sample(`memory.${label}.rendererPrivateBytes`, privateBytes.reduce((sum, value) => sum + value, 0));
+        if (peakResident.length) sample(`memory.${label}.residentPeakBytes`, Math.max(...peakResident));
+        sample(`memory.${label}.pageHeapBytes`, result.heap.usedSize);
+        if (result.heap.backingStorageSize !== undefined) sample(`memory.${label}.pageBackingBytes`, result.heap.backingStorageSize);
+      }
       write({ operation: 'memory', ...result });
+    };
+    const golden = async label => {
+      if (!settings.compareBuffers || block !== 1) return;
+      const pixels = await page.locator('#terrain').screenshot();
+      const sha256 = createHash('sha256').update(pixels).digest('hex');
+      if (goldenHashes.has(label)) assert.equal(sha256, goldenHashes.get(label), `Different pixels in ${label}`);
+      else {
+        goldenHashes.set(label, sha256);
+        writeFileSync(path.join(output, `golden-${label}.png`), pixels);
+      }
+      write({ operation: 'golden', label, sha256 });
     };
     if (settings.diagnostics) {
       await page.exposeBinding('__voxkeraTerrainDriveInput', ({ page }) => page.keyboard.press('KeyD'));
@@ -182,8 +216,8 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       const start = await page.evaluate(({ fixture, side, seed }) => window.__voxkeraTerrain.reset(fixture, side, seed),
         { fixture, side, seed: settings.seed });
       assert.equal(start.mesher.backend, backend, JSON.stringify(start.mesher));
-      if (backend === 'transfer') assert.equal(start.mesher.workers, settings.workers);
-      if (settings.compareMeshing && backend === 'transfer' && cases.length === 0) {
+      if (backend.startsWith('transfer')) assert.equal(start.mesher.workers, settings.workers);
+      if (compare && backend.startsWith('transfer') && cases.length === 0) {
         sample('pool.coldStartupMs', start.mesher.startupMs);
       }
       const before = await page.evaluate(() => window.__voxkeraTerrain.inspect());
@@ -206,6 +240,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       const stats = { ...settingsCase, ...before };
 
       if (fixture === 'mixed') {
+        await golden(`${name}-initial`);
         if (block === 1 && side === 16 && backend === 'scalar') await page.screenshot({ path: path.join(output, 'terrain-mixed.png') });
         const average = {};
         for (const motion of motions) {
@@ -217,7 +252,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
         }
         assert.ok(average.sprint > average.walk, 'The sprint did not move farther per frame');
         const edits = await page.evaluate(({ steps, verify, compare }) => window.__voxkeraTerrain.brush(steps, verify, compare),
-          { steps: settings.brushSteps, verify: settings.checkEachEdit, compare: Boolean(settings.compareMeshing) });
+          { steps: settings.brushSteps, verify: settings.checkEachEdit, compare: Boolean(compare) });
         assert.equal(edits.length, settings.brushSteps);
         assert.ok(edits.some(edit => edit.dirty.length === 4), 'The brush never tested a diagonal halo dependency');
         assert.ok(edits.some(edit => edit.dirty.length === 2), 'The brush never tested a simple seam');
@@ -233,7 +268,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
           }
           measureBuild(`${name}.brush`, edit, sample);
           capture(`${name}.brush`, edit);
-          if (settings.compareMeshing) {
+          if (compare) {
             const label = `${name}.brush-${edit.dirty.length}`;
             measureBuild(label, edit, sample);
             capture(label, edit, false);
@@ -250,6 +285,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
         stats.afterBrush = after;
         write({ operation: 'audit-after-brush', fixture, side, ...after });
         await snapshot(`${name}-edited`);
+        await golden(`${name}-edited`);
       }
 
       const disposed = await page.evaluate(() => window.__voxkeraTerrain.clear());
@@ -258,7 +294,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       write({ operation: 'dispose', fixture, side, ...disposed });
       cases.push(stats);
     }
-    if (settings.compareMeshing) {
+    if (compare) {
       for (const { fixture, side } of settings.batchProfiles) {
         for (const count of settings.batchSizes) {
           const label = `batch-${fixture}-${side}-${count}`;
@@ -333,14 +369,63 @@ async function checkFallback(browser, origin) {
   } finally { await page.context().close(); }
 }
 
+async function checkIndexWidths(browser, origin) {
+  const page = await browser.newPage();
+  try {
+    await page.goto(`${origin}/?terrain-benchmark=1&mesh-backend=transfer-exact`);
+    await page.waitForFunction(() => window.__voxkeraTerrain);
+    for (const [side, width] of [[16, 2], [32, 4]]) {
+      const { chunks, mesher } = await page.evaluate(side => window.__voxkeraTerrain.reset('checkerboard', side, 417, 1), side);
+      assert.equal(mesher.backend, 'transfer-exact');
+      assert.equal(chunks[0].indexBytes, width);
+    }
+  } finally { await page.context().close(); }
+}
+
+async function gcControl(browser, origin, backend, workers) {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  let session;
+  try {
+    await page.goto(`${origin}/?terrain-benchmark=1&mesh-backend=${backend}&mesh-workers=${workers}`);
+    await page.waitForFunction(() => window.__voxkeraTerrain);
+    const warm = await page.evaluate(() => window.__voxkeraTerrain.reset('mixed', 32, 417));
+    assert.equal(warm.mesher.backend, backend);
+    session = await page.context().newCDPSession(page);
+    const events = [];
+    session.on('Tracing.dataCollected', ({ value }) => {
+      for (const event of value) {
+        if (event.ph === 'X' && (event.name === 'MinorGC' || event.name === 'MajorGC')) {
+          events.push({ type: event.name, pid: event.pid, tid: event.tid, durationMs: event.dur / 1000 });
+        }
+      }
+    });
+    await session.send('Tracing.start', { categories: 'devtools.timeline', transferMode: 'ReportEvents' });
+    await page.evaluate(() => window.__voxkeraTerrain.brush(20));
+    const ended = new Promise((resolve, reject) => {
+      const timeout = setTimeout(() => reject(new Error('GC trace did not finish')), 15_000);
+      session.once('Tracing.tracingComplete', event => { clearTimeout(timeout); resolve(event); });
+    });
+    await session.send('Tracing.end');
+    const result = await ended;
+    assert.ok(!result.dataLossOccurred, 'GC trace data lost');
+    return { strokes: 20, count: events.length, totalMs: events.reduce((n, event) => n + event.durationMs, 0), events };
+  } finally {
+    try { await session?.detach(); }
+    finally { await page.context().close(); }
+  }
+}
+
 export async function replayMeshingComparison(browser, origin, block, settings, sample, record, output) {
-  const order = orders[(block - 1) % orders.length];
+  const bufferModes = ['transfer', 'transfer-packed', 'transfer-exact', 'transfer-grow', 'transfer-scratch'];
+  const offset = (block - 1) % bufferModes.length;
+  const rotation = block <= bufferModes.length ? bufferModes : [...bufferModes].reverse();
+  const order = settings.compareBuffers ? [...rotation.slice(offset), ...rotation.slice(0, offset)] : orders[(block - 1) % orders.length];
   const modes = {};
   for (const backend of order) {
     const local = new Map();
     const track = (name, value) => {
       sample(`${backend}.${name}`, value);
-      if (!/\.(readyRenderMs|inputToFrameMs|maxFrameGapMs|frameIntervalMs|coldStartupMs)$/.test(name)) return;
+      if (!/\.(readyRenderMs|inputToFrameMs|maxFrameGapMs|frameIntervalMs|coldStartupMs|rendererPrivateBytes|residentPeakBytes)$/.test(name)) return;
       if (!local.has(name)) local.set(name, []);
       local.get(name).push(value);
     };
@@ -349,14 +434,25 @@ export async function replayMeshingComparison(browser, origin, block, settings, 
     console.log(`Terrain comparison block ${block}: ${backend} passed exact mesh checks`);
   }
   const fallback = settings.smoke && block === 1 ? await checkFallback(browser, origin) : undefined;
-  return { block, order, modes, fallback };
+  if (settings.smoke && settings.compareBuffers && block === 1) await checkIndexWidths(browser, origin);
+  let gc;
+  if (settings.compareBuffers && !settings.smoke && block === settings.blocks) {
+    gc = {};
+    for (const backend of bufferModes) {
+      gc[backend] = await gcControl(browser, origin, backend, settings.workers);
+      record({ operation: 'gc-control', block, backend, ...gc[backend] });
+    }
+  }
+  return { block, order, modes, fallback, gc };
 }
 
-export function summarizeMeshingComparisons(blocks) {
-  const keys = Object.keys(blocks[0].modes.scalar.timings).filter(key => key.includes('.brush') || key.startsWith('batch-'));
-  return Object.fromEntries(['transfer', 'scalar-sliced'].map(backend => [backend, Object.fromEntries(keys.map(key => {
+export function summarizeMeshingComparisons(blocks, baseline) {
+  const keys = Object.keys(blocks[0].modes[baseline].timings)
+    .filter(key => key.includes('.brush') || key.startsWith('batch-') || key.startsWith('memory.'));
+  const candidates = Object.keys(blocks[0].modes).filter(mode => mode !== baseline);
+  return Object.fromEntries(candidates.map(backend => [backend, Object.fromEntries(keys.map(key => {
     const field = key.endsWith('.readyRenderMs') ? 'p50' : 'p95';
-    const matched = blocks.map(block => [block.modes.scalar.timings[key]?.[field], block.modes[backend].timings[key]?.[field]])
+    const matched = blocks.map(block => [block.modes[baseline].timings[key]?.[field], block.modes[backend].timings[key]?.[field]])
       .filter(([scalar, candidate]) => scalar > 0 && candidate > 0);
     const ratios = matched.map(([scalar, candidate]) => scalar / candidate).sort((a, b) => a - b);
     const wins = ratios.filter(ratio => ratio > 1).length;

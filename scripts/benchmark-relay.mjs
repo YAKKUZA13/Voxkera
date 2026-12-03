@@ -16,6 +16,7 @@ const { values } = parseArgs({ options: {
   terrain: { type: 'boolean' },
   diagnostics: { type: 'boolean' },
   'compare-meshing': { type: 'boolean' },
+  'compare-buffers': { type: 'boolean' },
   workers: { type: 'string' },
   angle: { type: 'string' },
   channel: { type: 'string' },
@@ -36,6 +37,8 @@ function positiveInt(option, fallback) {
 assert.ok(!(values.models && values.terrain), 'Select a single benchmark scenario');
 assert.ok(!values.diagnostics || values.terrain, '--diagnostics requires the terrain benchmark');
 assert.ok(!values['compare-meshing'] || (values.terrain && values.diagnostics), 'Meshing comparisons require terrain diagnostics');
+assert.ok(!values['compare-buffers'] || (values.terrain && values.diagnostics && !values['compare-meshing']),
+  'Buffer comparisons require terrain diagnostics and their own replay');
 const settings = {
   blocks: positiveInt('blocks', values.smoke ? 1 : 7),
   viewport: { width: 1280, height: 800 },
@@ -48,16 +51,22 @@ if (values.terrain) {
     motionSteps: values.smoke ? { walk: 10, sprint: 4, teleport: 4, oscillate: 6 } : { walk: 36, sprint: 12, teleport: 6, oscillate: 18 },
     brushSteps: values.smoke ? 5 : 10,
   });
-  if (values['compare-meshing']) {
+  if (values['compare-meshing'] || values['compare-buffers']) {
     settings.workers = positiveInt('workers', 4);
     assert.ok([2, 4].includes(settings.workers), 'Use --workers=2 or --workers=4');
-    settings.compareMeshing = true;
+    settings.compareMeshing = Boolean(values['compare-meshing']);
+    settings.compareBuffers = Boolean(values['compare-buffers']);
     settings.smoke = Boolean(values.smoke);
     settings.batchSizes = values.smoke ? [1, 4] : [1, 2, 3, 4, 8, 16];
     settings.batchProfiles = values.smoke ? [{ fixture: 'mixed', side: 16 }] : [
       { fixture: 'empty', side: 16 }, { fixture: 'mixed', side: 16 },
       { fixture: 'mixed', side: 32 }, { fixture: 'sparse', side: 64 },
     ];
+    if (settings.compareBuffers) {
+      settings.batchSizes = [1, 4];
+      settings.batchProfiles = values.smoke ? [{ fixture: 'mixed', side: 16 }]
+        : [{ fixture: 'mixed', side: 16 }, { fixture: 'mixed', side: 32 }];
+    }
   }
 } else {
   settings.imports = positiveInt('imports', values.smoke ? 2 : 16);
@@ -87,7 +96,8 @@ const terrainReplay = values.terrain ? await import('./benchmark-terrain.mjs') :
 const files = Object.fromEntries(walk(dist).map(file => [
   path.relative(dist, file).split(path.sep).join('/'), sha256(readFileSync(file)),
 ]));
-const artifacts = path.resolve(root, values.output ?? `artifacts/optimization/${settings.compareMeshing ? 'meshing' : scenario}`);
+const artifactScenario = settings.compareBuffers ? 'mesh-buffers' : settings.compareMeshing ? 'meshing' : scenario;
+const artifacts = path.resolve(root, values.output ?? `artifacts/optimization/${artifactScenario}`);
 mkdirSync(artifacts, { recursive: true });
 const output = mkdtempSync(path.join(artifacts, 'run-'));
 const rawPath = path.join(output, 'trace.ndjson');
@@ -264,7 +274,9 @@ try {
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   const record = row => appendFileSync(rawPath, JSON.stringify(row) + '\n');
   for (let block = 1; block <= settings.blocks; block++) {
-    if (settings.compareMeshing) blocks.push(await terrainReplay.replayMeshingComparison(browser, origin, block, settings, sample, record, output));
+    if (settings.compareMeshing || settings.compareBuffers) {
+      blocks.push(await terrainReplay.replayMeshingComparison(browser, origin, block, settings, sample, record, output));
+    }
     else if (terrainReplay) blocks.push(await terrainReplay.replayTerrain(browser, origin, block, settings, sample, record, output));
     else if (models) blocks.push(await modelReplay.replayModels(browser, origin, block, settings, models, sample, record));
     else blocks.push(await replay(browser, `${origin}/?game-test=1&replay-trace=1`, block));
@@ -278,7 +290,9 @@ try {
   const summary = {
     schemaVersion: 2, recordedAt: new Date().toISOString(), commitAtRun, sourceHash, sourceDirty, files, assetHash, settings,
     ...(models ? { canonicalAssetHash: models.canonicalHash } : {}),
-    ...(settings.compareMeshing ? { paired: terrainReplay.summarizeMeshingComparisons(blocks) } : {}),
+    ...(settings.compareMeshing || settings.compareBuffers ? {
+      paired: terrainReplay.summarizeMeshingComparisons(blocks, settings.compareBuffers ? 'transfer' : 'scalar'),
+    } : {}),
     environment: {
       node: process.version, os: os.version(), arch: os.arch(), cpu: os.cpus()[0]?.model,
       browser: browserName, browserVersion: browser.version(), channel: values.channel ?? 'playwright', args, ...renderer,

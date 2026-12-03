@@ -31,6 +31,7 @@ function layout(quads: number) {
 }
 
 export function meshBufferBytes(quads: number) { return layout(quads).bytes; }
+export function maxTypedQuads(bytes: number) { return Math.floor((bytes - HEADER_BYTES) / (40 * 4 + 6 * 4 + 2)); }
 
 function views(buffer: ArrayBuffer, quads: number, offsets: ReturnType<typeof layout>): MeshBuffers {
   const header = new Float32Array(buffer, 36, 6);
