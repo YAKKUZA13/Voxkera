@@ -18,11 +18,14 @@ scope.onmessage = ({ data: request }) => {
   }
   const { id, input, format } = request;
   try {
-    if (![16, 32, 64].includes(input.side) || input.halo.byteLength !== (input.side + 2) ** 3) {
+    if (![8, 16, 32, 64].includes(input.side) || input.halo.byteLength !== (input.side + 2) ** 3) {
       throw new Error('Invalid terrain halo');
     }
+    if (input.planes && (input.planes.length !== 3 || input.planes.some(planes =>
+      planes.some((plane, index) => !Number.isInteger(plane) || plane < 0 || plane > input.side ||
+        (index > 0 && plane <= planes[index - 1]))))) throw new Error('Invalid terrain mask planes');
     const limit = maxQuads(input.side, format);
-    if (format !== 'legacy' && format !== 'packed') {
+    if (!input.planes && format !== 'legacy' && format !== 'packed') {
       const { raw, ...timing } = greedyChunk(input);
       const { buffer, clipMs, packMs, accounting } = writeMesh(raw, input, format, limit);
       scope.postMessage({ type: 'mesh', id, buffer, work: { ...timing, clipMs }, packMs, writer: accounting }, [buffer]);

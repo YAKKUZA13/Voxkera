@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { auditSurface } from '../examples/terrain/src/audit.js';
 import { createDirtyMeshing } from '../examples/terrain/src/dirty-meshing.js';
 import { meshChunk, prepareChunk } from '../examples/terrain/src/mesh.js';
-import { makeWorld } from '../examples/terrain/src/world.js';
+import { packMeshBuffers } from '../examples/terrain/src/mesh-buffers.js';
+import { replaceMeshPlanes } from '../examples/terrain/src/mesh-planes.js';
+import { makeWorld, type Point } from '../examples/terrain/src/world.js';
 
 const world = makeWorld(16, 'empty', 417);
 const stamp = world.meshVersion(0);
@@ -67,3 +69,42 @@ builds[3].finish();
 await assert.rejects(closing, { name: 'AbortError' });
 assert.deepEqual(commits, [[0, 1, 4, 5], [3]], 'a closed world cannot publish an in-flight result');
 console.log('PASS terrain versions: exact halo invalidation, diagonal AO, atomic edits, per-tick deduplication and stale result rejection');
+
+const bricks = makeWorld(16, 'empty', 417, 1, { regionSide: 8 });
+const corner = bricks.paint([[7, 7, 7], [8, 8, 8]], 2);
+assert.deepEqual(corner.dirty, bricks.ids, 'the 3D corner touches all eight sampled brick halos');
+const brickAudit = auditSurface(bricks, new Map(bricks.ids.map(id => [id, meshChunk(bricks.prepare(id)).geometry])));
+assert.equal(brickAudit.unitFaces, 12);
+assert.equal(brickAudit.quads, 12);
+
+for (const fixture of ['empty', 'solid', 'mixed'] as const) {
+  const masked = makeWorld(16, fixture, 417, 8, { trackPlanes: true });
+  const geometries = new Map(masked.ids.map(id => [id, packMeshBuffers(meshChunk(masked.prepare(id)).geometry)]));
+  const edits: [Point[], number][] = [
+    [[[4, 15, 5]], 0], // split a rectangle beginning outside the patch
+    [[[4, 15, 5]], 1], // remerge the rectangle
+    [[[4, 15, 5]], 3], // split on material only
+    [[[15, 8, 15], [16, 9, 16], [15, 7, 16]], 0],
+    [[[15, 8, 15], [16, 9, 16], [15, 7, 16]], 2],
+    [[[16, 9, 16], [16, 8, 15]], 3],
+  ];
+  for (let start = 0; start < edits.length;) {
+    const end = start === 3 ? edits.length : start + 1;
+    const since = masked.epoch, dirty = new Set<number>();
+    for (const [points, material] of edits.slice(start, end)) {
+      for (const id of masked.paint(points, material).dirty) dirty.add(id);
+    }
+    for (const id of dirty) {
+      const planes = masked.dirtyPlanes(id, since);
+      assert.ok(planes);
+      const patch = meshChunk(prepareChunk(masked, id, planes).input).geometry;
+      const assembled = replaceMeshPlanes(geometries.get(id)!, patch, masked.origin(id), masked.regionSide, planes);
+      const existing = packMeshBuffers(meshChunk(masked.prepare(id)).geometry);
+      assert.deepEqual(assembled.buffer, existing.buffer, `${fixture}: masked job on region ${id} must be byte-identical`);
+      geometries.set(id, assembled);
+    }
+    start = end;
+  }
+  auditSurface(masked, geometries);
+}
+console.log('PASS terrain regions: 3D brick corners and byte-identical dirty planes after split, remerge, material and seam edits');

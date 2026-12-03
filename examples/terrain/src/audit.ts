@@ -49,7 +49,7 @@ export function auditSurface(world: World, meshes: ReadonlyMap<number, TerrainMe
       for (let cu = u0 + .5; cu < u1; cu++) for (let cv = v0 + .5; cv < v1; cv++) {
         const cell: Point = [0, 0, 0];
         cell[axis] = plane - sign * .5; cell[u] = cu; cell[v] = cv;
-        require(cell.every((value, dimension) => value >= origin[dimension] && value < origin[dimension] + world.side), 'face owned by a different chunk');
+        require(cell.every((value, dimension) => value >= origin[dimension] && value < origin[dimension] + world.regionSide), 'face owned by a different region');
         const front = [...cell] as Point;
         front[axis] += sign;
         require(material > 0 && world.read(...cell) === material && world.read(...front) === 0, 'hidden face or incorrect material');

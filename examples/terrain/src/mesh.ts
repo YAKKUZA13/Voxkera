@@ -1,5 +1,5 @@
 import { computeGreedyGeometry, type GreedyGeometry, type Voxel } from '@voxkera/voxel-core';
-import { colors, type Point, type World } from './world.js';
+import { colors, type MeshPlanes, type Point, type World } from './world.js';
 
 type VisitQuad = (quad: number, axis: number, u: number, v: number, plane: number, u0: number, u1: number, v0: number, v1: number) => void;
 
@@ -22,9 +22,20 @@ export function visitClippedQuads(mesh: GreedyGeometry, origin: Point, side: num
 }
 
 export function clipChunk(mesh: GreedyGeometry, origin: Point, side: number) {
-  const output = { positions: [] as number[], normals: [] as number[], colors: [] as number[],
+  const output = emptyGeometry();
+  appendClipped(mesh, origin, side, output);
+  return output;
+}
+
+function emptyGeometry() {
+  return { positions: [] as number[], normals: [] as number[], colors: [] as number[],
     indices: [] as number[], materialIds: [] as number[] };
+}
+
+function appendClipped(mesh: GreedyGeometry, origin: Point, side: number, output: ReturnType<typeof emptyGeometry>,
+  selectedAxis?: number, planes?: ReadonlySet<number>) {
   visitClippedQuads(mesh, origin, side, (quad, axis, u, v, plane, u0, u1, v0, v1) => {
+    if (planes && (axis !== selectedAxis || !planes.has(plane - origin[axis] + .5))) return;
     const position = quad * 12, color = quad * 16;
     const base = output.positions.length / 3;
     const point: Point = [0, 0, 0];
@@ -40,26 +51,32 @@ export function clipChunk(mesh: GreedyGeometry, origin: Point, side: number) {
     for (let i = 0; i < 6; i++) output.indices.push(base + mesh.indices[quad * 6 + i] - quad * 4);
     output.materialIds.push(mesh.materialIds![quad]);
   });
-  return output;
 }
 
-export function prepareChunk(world: World, id: number) {
+export function prepareChunk(world: World, id: number, planes?: MeshPlanes) {
   const startedAt = performance.now();
-  const input = world.prepare(id);
-  return { input, chunk: id, coordinate: [input.origin[0] / input.side, 0, input.origin[2] / input.side],
+  const input: ChunkInput = { ...world.prepare(id), ...(planes && { planes }) };
+  return { input, chunk: id, coordinate: input.origin.map(value => value / input.side),
     epoch: world.epoch, revision: world.versions[id], dependencies: world.meshVersion(id),
     inputBytes: input.halo.byteLength, startedAt, haloMs: performance.now() - startedAt };
 }
 
-export type ChunkInput = ReturnType<World['prepare']>;
+export type ChunkInput = ReturnType<World['prepare']> & { planes?: MeshPlanes };
 
-export function greedyChunk({ origin, side, halo }: ChunkInput) {
+export function greedyChunk({ origin, side, halo }: ChunkInput, slab?: { axis: number; low: number; high: number }) {
   const startedAt = performance.now();
   const voxels: Voxel[] = [];
-  let offset = 0;
-  for (let z = -1; z <= side; z++) for (let y = -1; y <= side; y++) for (let x = -1; x <= side; x++) {
-    const material = halo[offset++];
-    if (material) voxels.push({ x: origin[0] + x, y, z: origin[2] + z, sx: 1, sy: 1, sz: 1, material, color: colors[material] });
+  const low = [-1, -1, -1], high = [side, side, side], stride = side + 2;
+  if (slab) {
+    low[slab.axis] = slab.low;
+    high[slab.axis] = slab.high;
+  }
+  for (let z = low[2]; z <= high[2]; z++) for (let y = low[1]; y <= high[1]; y++) {
+    let offset = (z + 1) * stride ** 2 + (y + 1) * stride + low[0] + 1;
+    for (let x = low[0]; x <= high[0]; x++) {
+      const material = halo[offset++];
+      if (material) voxels.push({ x: origin[0] + x, y: origin[1] + y, z: origin[2] + z, sx: 1, sy: 1, sz: 1, material, color: colors[material] });
+    }
   }
   const unpackedAt = performance.now();
   const raw = computeGreedyGeometry(voxels, false);
@@ -67,6 +84,22 @@ export function greedyChunk({ origin, side, halo }: ChunkInput) {
 }
 
 export function meshChunk(input: ChunkInput) {
+  if (input.planes) {
+    const geometry = emptyGeometry();
+    const work = { inputVoxels: 0, voxelMs: 0, meshMs: 0, clipMs: 0 };
+    for (const [axis, planes] of input.planes.entries()) {
+      if (!planes.length) continue;
+      // The selected planes use only the two layers they separate, including tangent AO halo.
+      const { raw, inputVoxels, voxelMs, meshMs } = greedyChunk(input, { axis, low: planes[0] - 1, high: planes.at(-1)! });
+      work.inputVoxels += inputVoxels;
+      work.voxelMs += voxelMs;
+      work.meshMs += meshMs;
+      const startedAt = performance.now();
+      appendClipped(raw, input.origin, input.side, geometry, axis, new Set(planes));
+      work.clipMs += performance.now() - startedAt;
+    }
+    return { geometry, work };
+  }
   const { raw, ...work } = greedyChunk(input);
   const startedAt = performance.now();
   const geometry = clipChunk(raw, input.origin, input.side);

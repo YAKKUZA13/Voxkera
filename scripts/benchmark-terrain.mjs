@@ -446,6 +446,183 @@ export async function replayMeshingComparison(browser, origin, block, settings, 
   return { block, order, modes, fallback, gc };
 }
 
+const incrementalGoldens = new Map();
+
+function incrementalScenarios(fixture, side) {
+  if (fixture === 'solid') return [{
+    name: 'remerge', aim: [side * .5, side * .5], commands: index =>
+      [{ points: [[5, side - 1, 6]], material: [0, 1, 3, 1, 0, 1][index] }],
+  }];
+  const y = side >> 1;
+  return [
+    { name: 'local', aim: [12, 14], commands: index => [{ points: [[11 + index % 2, y + index % 3 - 1, 13]] }] },
+    { name: 'seam', aim: [side, side], commands: index => [{
+      points: [[side - 1, y + index % 3 - 1, side - 1], [side, y + index % 3 - 1, side - 1], [side - 1, y, side]],
+    }] },
+    { name: 'burst', aim: [side, side], commands: index => [
+      { points: [[side - 1, y, side - 1], [side, y, side]], material: index % 2 ? 3 : 0 },
+      { points: [[side - 1, y + 1, side - 1], [side, y + 1, side]] },
+      { points: [[side + 1, y, side - 1], [side * 2 + 5, y, 7]] },
+      { points: [[side - 1, y, side - 1], [side, y, side]], material: index % 2 ? 1 : 2 },
+    ] },
+  ];
+}
+
+async function incrementalGolden(page, output, label, mode, record) {
+  const screenshot = await page.locator('#terrain').screenshot();
+  const sha256 = createHash('sha256').update(screenshot).digest('hex');
+  if (mode === 'full') {
+    incrementalGoldens.set(label, screenshot);
+    writeFileSync(path.join(output, `golden-${label}.png`), screenshot);
+  }
+  const reference = incrementalGoldens.get(label);
+  const identical = reference.equals(screenshot);
+  let pixelDelta;
+  if (mode === 'brick' && !identical) {
+    pixelDelta = await page.evaluate(async images => {
+      async function rgba(base64) {
+        const bitmap = await createImageBitmap(new Blob([Uint8Array.from(atob(base64), c => c.charCodeAt(0))], { type: 'image/png' }));
+        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(bitmap, 0, 0);
+        const { data } = ctx.getImageData(0, 0, bitmap.width, bitmap.height);
+        bitmap.close();
+        return data;
+      }
+      const [a, b] = await Promise.all(images.map(rgba));
+      let changed = 0, aboveTwo = 0, max = 0;
+      for (let i = 0; i < a.length; i += 4) {
+        const delta = Math.max(Math.abs(a[i] - b[i]), Math.abs(a[i + 1] - b[i + 1]),
+          Math.abs(a[i + 2] - b[i + 2]), Math.abs(a[i + 3] - b[i + 3]));
+        if (delta) changed++;
+        if (delta > 2) aboveTwo++;
+        max = Math.max(max, delta);
+      }
+      return { changed, aboveTwo, max, total: a.length / 4 };
+    }, [reference.toString('base64'), screenshot.toString('base64')]);
+    assert.ok(pixelDelta.aboveTwo / pixelDelta.total < .002, `Brick image diverged in ${label}: ${JSON.stringify(pixelDelta)}`);
+    writeFileSync(path.join(output, `brick-${label}.png`), screenshot);
+  } else {
+    assert.ok(identical, `Different pixels in ${label} for ${mode}`);
+  }
+  record({ operation: 'golden', label, sha256, identical, pixelDelta });
+}
+
+async function replayIncremental(browser, origin, block, mode, settings, sample, record, output) {
+  const context = await browser.newContext({ viewport: settings.viewport, deviceScaleFactor: 1 });
+  try {
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    const url = new URL(origin);
+    url.search = new URLSearchParams({ 'terrain-benchmark': '1', 'terrain-diagnostics': '1',
+      'mesh-update': mode, 'mesh-backend': settings.backend, 'mesh-workers': String(settings.workers) });
+    await page.exposeBinding('__voxkeraTerrainDriveInput', ({ page }) => page.keyboard.press('KeyD'));
+    await page.goto(url.href);
+    await page.waitForFunction(() => window.__voxkeraTerrain);
+    const timeOrigin = await page.evaluate(() => window.__voxkeraTerrain.timeOrigin);
+    const write = row => record({ mode, block, timeOrigin, ...row });
+    const work = [];
+    let bytes = 0;
+    function measure(label, attempt) {
+      measureBuild(label, attempt, sample);
+      if (attempt.chunks.length) measureDiagnostics(label, attempt, sample);
+      const uploadBytes = attempt.chunks.reduce((sum, chunk) => sum + chunk.outputBytes, 0);
+      bytes += uploadBytes;
+      sample(`${label}.uploadBytes`, uploadBytes);
+      sample(`${label}.jobs`, attempt.chunks.length);
+      sample(`${label}.generatedQuads`, attempt.chunks.reduce((sum, chunk) => sum + chunk.generatedQuads, 0));
+      sample(`${label}.uploadedQuads`, attempt.chunks.reduce((sum, chunk) => sum + chunk.quads, 0));
+      sample(`${label}.mergeMs`, attempt.chunks.reduce((sum, chunk) => sum + chunk.mergeMs, 0));
+      sample(`${label}.residentMeshes`, attempt.resources.meshes);
+      work.push({ label, start: attempt.startedAt, end: attempt.rendered.start });
+    }
+    async function audit(label) {
+      const { meshHashes, quads, resources, ...surface } = await page.evaluate(() => window.__voxkeraTerrain.inspect());
+      certify(`incremental-surface.${label}`, surface);
+      if (mode !== 'brick') certify(`incremental-mesh.${label}`, { meshHashes, quads });
+      write({ operation: 'audit', label, ...surface, meshHashes, quads, resources });
+    }
+    for (const { fixture, side } of settings.terrainCases) {
+      const name = `${fixture}-${side}`;
+      const start = await page.evaluate(({ fixture, side, seed }) => window.__voxkeraTerrain.reset(fixture, side, seed),
+        { fixture, side, seed: settings.seed });
+      assert.equal(start.updateMode, mode);
+      assert.equal(start.mesher.backend, settings.backend);
+      measure(`${name}.initial`, start);
+      write({ operation: 'initial', label: name, ...start });
+      await audit(`${name}-initial`);
+      for (const { name: scenario, aim, commands } of incrementalScenarios(fixture, side)) {
+        const label = `${name}.brush-${scenario}`;
+        await page.evaluate(([x, z]) => window.__voxkeraTerrain.aim(x, z), aim);
+        let batches = await page.evaluate(() => window.__voxkeraTerrain.updateStatus().batches);
+        for (let index = 0; index < settings.brushSteps; index++) {
+          const edit = await page.evaluate(commands => window.__voxkeraTerrain.edit(commands), commands(index));
+          assert.ok(edit.edits.length > 0 && edit.input, `Edit and trusted input required in ${label}`);
+          assert.equal(edit.scheduler.batches, ++batches, 'One scheduled batch per tick');
+          assert.equal(edit.scheduler.discarded, 0);
+          assert.ok(edit.chunks.every(chunk => chunk.epoch === edit.epoch));
+          const regionSide = mode === 'brick' ? 8 : side;
+          const affected = start.chunks.filter(chunk => edit.edits.some(({ x, y, z }) => [x, y, z].every((cell, axis) => {
+            const origin = chunk.coordinate[axis] * regionSide;
+            return cell >= origin - 1 && cell <= origin + regionSide;
+          }))).map(chunk => chunk.chunk);
+          assert.deepEqual(edit.dirty, affected, 'Dirty regions must match sampled three-dimensional halos');
+          if (mode === 'full') assert.equal(edit.chunks.length, start.chunks.length);
+          else assert.deepEqual(edit.chunks.map(chunk => chunk.chunk), edit.dirty);
+          if (mode === 'mask') assert.ok(edit.chunks.every(chunk => chunk.planes?.some(planes => planes.length)));
+          if (scenario === 'burst') assert.ok(edit.scheduler.coalesced > 0);
+          measure(label, edit);
+          write({ operation: 'brush', label, ...edit });
+          if (settings.smoke) await audit(`${label}-${index + 1}`);
+        }
+        await audit(label);
+      }
+      if (block === 1) {
+        await page.evaluate((side) => window.__voxkeraTerrain.aim(side - .5, side - .5), side);
+        await incrementalGolden(page, output, name, mode, write);
+      }
+    }
+    const telemetry = await page.evaluate(() => window.__voxkeraTerrain.telemetry(true));
+    assert.ok(telemetry.frames.some(frame => frame.drawCalls > 0), 'No draw calls measured');
+    const gpu = measureTelemetry(telemetry, bytes, work, sample);
+    write({ operation: 'diagnostics', gpu, ...telemetry });
+    if (settings.smoke) {
+      const race = await page.evaluate(() => window.__voxkeraTerrain.race(
+        { points: [[15, 15, 15]] }, { points: [[15, 15, 15]] },
+      ));
+      assert.ok(race.scheduler.discarded > 0, 'Actual worker result was never superseded');
+      assert.ok(race.chunks.length && race.chunks.every(chunk => chunk.epoch === race.epoch));
+      write({ operation: 'race', ...race });
+      await audit('race');
+    }
+    assert.deepEqual(errors, []);
+    assert.deepEqual(await page.evaluate(() => window.__voxkeraTerrain.clear()), { meshes: 0, geometries: 0 });
+  } finally {
+    await context.close();
+  }
+}
+
+export async function replayIncrementalComparison(browser, origin, block, settings, sample, record, output) {
+  const modes = {}, order = ['full', 'chunk', 'brick', 'mask'];
+  const offset = (block - 1) % order.length;
+  if (block > order.length) order.reverse();
+  order.push(...order.splice(0, offset));
+  for (const mode of order) {
+    const local = new Map();
+    const track = (name, value) => {
+      sample(`${mode}.${name}`, value);
+      if (!/\.(readyRenderMs|inputToFrameMs|maxFrameGapMs|drawCalls|uploadBytes|jobs|generatedQuads|residentMeshes)$/.test(name)) return;
+      if (!local.has(name)) local.set(name, []);
+      local.get(name).push(value);
+    };
+    await replayIncremental(browser, origin, block, mode, settings, track, record, output);
+    modes[mode] = { timings: Object.fromEntries([...local].map(([key, values]) => [key, summarize(values)])) };
+    console.log(`Terrain incremental block ${block}: ${mode} passed surface and render checks`);
+  }
+  return { block, order, modes };
+}
+
 export function summarizeMeshingComparisons(blocks, baseline) {
   const keys = Object.keys(blocks[0].modes[baseline].timings)
     .filter(key => key.includes('.brush') || key.startsWith('batch-') || key.startsWith('memory.'));

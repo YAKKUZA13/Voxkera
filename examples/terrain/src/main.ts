@@ -10,18 +10,23 @@ import { createTerrainDiagnostics } from './diagnostics.js';
 import { createDirtyMeshing } from './dirty-meshing.js';
 import { createTerrainMesher, parseTerrainBackend } from './meshing-backend.js';
 import type { TerrainMesh } from './mesh-buffers.js';
+import { replaceMeshPlanes } from './mesh-planes.js';
 import { uploadTerrainMesh } from './mesh-upload.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
 type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[] };
-type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number };
+type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number; epoch: number };
+type EditCommand = { points: Point[]; material?: number };
 
 const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
+const requestedUpdate = query.get('mesh-update');
+const updateMode = requestedUpdate === 'full' || requestedUpdate === 'brick' || requestedUpdate === 'mask'
+  ? requestedUpdate : 'chunk';
 const mesher = createTerrainMesher(parseTerrainBackend(query.get('mesh-backend')),
   query.get('mesh-workers') === '2' ? 2 : 4);
 scene.clearColor = new Color4(.09, .14, .2, 1);
@@ -109,11 +114,18 @@ function submitMeshes(results: BuildResult[]) {
   const next = new Map<number, ChunkResource>();
   const traces = [];
   try {
-    for (const { geometry, trace } of results) {
+    for (const result of results) {
+      const { trace } = result;
       const id = trace.chunk;
       const submitStartedAt = performance.now();
-      const mesh = trace.quads ? new Mesh(`terrain:${id}`, scene) : undefined;
-      const entry = { mesh, geometry, geometryBytes: 0 };
+      const previous = published.get(id);
+      const geometry = trace.planes && previous
+        ? replaceMeshPlanes(previous.geometry, result.geometry, world.origin(id), world.regionSide, trace.planes)
+        : result.geometry;
+      const assembledAt = performance.now();
+      const quads = geometry.materialIds.length;
+      const mesh = quads ? new Mesh(`terrain:${id}`, scene) : undefined;
+      const entry = { mesh, geometry, geometryBytes: 0, epoch: trace.epoch };
       next.set(id, entry);
       if (mesh) {
         mesh.material = material;
@@ -128,7 +140,8 @@ function submitMeshes(results: BuildResult[]) {
       const indicesBytes = geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
       const outputBytes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length) + indicesBytes;
       entry.geometryBytes = outputBytes;
-      traces.push({ taskId: ++task, generation, ...trace, submittedAt, submitStartedAt, outputBytes,
+      traces.push({ taskId: ++task, generation, ...trace, quads, generatedQuads: trace.quads, mergeMs: assembledAt - submitStartedAt,
+        submittedAt, submitStartedAt, outputBytes,
         indexBytes: indexBuffer ? (indexBuffer.is32Bits ? 4 : 2) : 0, triangles: geometry.indices.length / 3 });
     }
   } catch (error) {
@@ -150,15 +163,22 @@ function submitMeshes(results: BuildResult[]) {
 function terrainUpdates() {
   const current = world;
   return updates ??= createDirtyMeshing(flush => { requestAnimationFrame(flush); },
-    ids => mesher.build(current, ids, () => new Promise(resolve => requestAnimationFrame(resolve))),
+    (ids, signal) => mesher.build(current, ids, () => new Promise(resolve => requestAnimationFrame(resolve)), signal, id => {
+      const previous = published.get(id);
+      return previous && current.dirtyPlanes(id, previous.epoch);
+    }),
     current.isCurrent, submitMeshes);
+}
+
+function updateIds(dirty: number[]) {
+  return updateMode === 'full' && dirty.length ? world.ids : dirty;
 }
 
 async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count = chunkIds.length) {
   await frame();
   const startedAt = performance.now();
   clear();
-  world = makeWorld(side, fixture, seed, count);
+  world = makeWorld(side, fixture, seed, count, { regionSide: updateMode === 'brick' ? 8 : side, trackPlanes: updateMode === 'mask' });
   const worldReadyAt = performance.now();
   camera.alpha = -Math.PI / 2;
   camera.beta = .95;
@@ -169,8 +189,8 @@ async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count =
   const chunks = await terrainUpdates().enqueue(world.ids);
   const acceptedAt = performance.now();
   const rendered = await frame(true);
-  status.textContent = `${fixture} · ${resources().meshes} chunks · ${chunks.reduce((total, chunk) => total + chunk.quads, 0).toLocaleString('en')} quads`;
-  return { fixture, side, seed, generation, startedAt, worldReadyAt, acceptedAt, rendered, chunks, resources: resources(),
+  status.textContent = `${fixture} · ${resources().meshes} meshes · ${chunks.reduce((total, chunk) => total + chunk.quads, 0).toLocaleString('en')} quads`;
+  return { fixture, side, seed, generation, startedAt, worldReadyAt, acceptedAt, rendered, chunks, resources: resources(), updateMode,
     firstVisible: publication?.first, mesher: mesher.status() };
 }
 
@@ -234,7 +254,7 @@ async function brush(steps: number, verifyEach = false, compare = false) {
     const dispatchedInput = driveInput && driveInput();
     const { edits, dirty } = world.brush(points);
     const replacedChunks = dirty.filter(id => published.get(id)?.mesh).length;
-    const chunks = await terrainUpdates().enqueue(dirty);
+    const chunks = await terrainUpdates().enqueue(updateIds(dirty));
     const acceptedAt = performance.now();
     const rendered = await frame(true);
     if (dispatchedInput) {
@@ -249,6 +269,32 @@ async function brush(steps: number, verifyEach = false, compare = false) {
   }
   status.textContent = `Seam edits · ${world.epoch} brush strokes`;
   return samples;
+}
+
+function enqueueEdit({ points, material }: EditCommand) {
+  const { edits, dirty } = material === undefined ? world.brush(points) : world.paint(points, material);
+  return { edits, dirty, updated: terrainUpdates().enqueue(updateIds(dirty)) };
+}
+
+async function edit(commands: EditCommand[]) {
+  await frame();
+  const driveInput = diagnostics && (window as Window & { __voxkeraTerrainDriveInput?: () => Promise<void> }).__voxkeraTerrainDriveInput;
+  if (driveInput) diagnostics?.armInput();
+  const startedAt = performance.now();
+  const dispatchedInput = driveInput?.();
+  const patches = commands.map(enqueueEdit);
+  const settled = await Promise.all(patches.map(patch => patch.updated));
+  const chunks = settled.at(-1) ?? [];
+  const acceptedAt = performance.now();
+  const rendered = await frame(true);
+  if (dispatchedInput) {
+    await dispatchedInput;
+    if (!diagnostics?.readInput()) await frame();
+  }
+  const dirty = [...new Set(patches.flatMap(patch => patch.dirty))].sort((a, b) => a - b);
+  return { startedAt, acceptedAt, rendered, epoch: world.epoch, chunks, dirty, edits: patches.flatMap(patch => patch.edits),
+    resources: resources(), input: diagnostics?.readInput(), firstVisible: chunks.length ? publication?.first : undefined,
+    scheduler: terrainUpdates().status() };
 }
 
 async function hashChunks(ids: readonly number[]) {
@@ -298,7 +344,7 @@ document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => {
   if (!world) return;
   pose(world.side - .5, world.side - .5);
   const { dirty } = world.brush(seamPoints(world.epoch));
-  void terrainUpdates().enqueue(dirty).then(() => {
+  void terrainUpdates().enqueue(updateIds(dirty)).then(() => {
     status.textContent = `Seam edits · ${world.epoch} brush strokes`;
   }, error => {
     if (error?.name !== 'AbortError') status.textContent = String(error);
@@ -307,8 +353,21 @@ document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => {
 
 if (query.get('terrain-benchmark') === '1') {
   Object.assign(window, { __voxkeraTerrain: {
-    reset, rebuild, move, brush, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
+    reset, rebuild, move, brush, edit, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
     updateStatus: () => updates?.status(),
+    async aim(x: number, z: number) {
+      camera.alpha = -Math.PI / 2;
+      pose(x, z);
+      return frame(true);
+    },
+    async race(first: EditCommand, second: EditCommand) {
+      const earlier = enqueueEdit(first).updated;
+      const later = await new Promise<ReturnType<typeof enqueueEdit>>(resolve => {
+        requestAnimationFrame(() => { resolve(enqueueEdit(second)); });
+      });
+      const [chunks] = await Promise.all([earlier, later.updated]);
+      return { chunks, epoch: world.epoch, scheduler: terrainUpdates().status() };
+    },
     memoryState() {
       return { ...resources(), geometryBytes: [...published.values()].reduce((total, entry) => total + entry.geometryBytes, 0) };
     },

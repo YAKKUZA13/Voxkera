@@ -4,11 +4,12 @@ type VersionedResult = { trace: { chunk: number; dependencies: MeshVersion } };
 
 export function createDirtyMeshing<Result extends VersionedResult, Published>(
   schedule: (flush: () => void) => void,
-  build: (ids: readonly number[]) => Promise<Result[]>,
+  build: (ids: readonly number[], signal: AbortSignal) => Promise<Result[]>,
   isCurrent: (id: number, version: MeshVersion) => boolean,
   publish: (results: Result[]) => Published[],
 ) {
   const pending = new Set<number>();
+  const controller = new AbortController();
   const waiters: { resolve: (value: Published[]) => void; reject: (error: unknown) => void }[] = [];
   let published: Published[] = [];
   let scheduled = false, running = false, closed = false, batches = 0, discarded = 0, coalesced = 0;
@@ -27,7 +28,7 @@ export function createDirtyMeshing<Result extends VersionedResult, Published>(
     pending.clear();
     batches++;
     try {
-      const results = await build(ids);
+      const results = await build(ids, controller.signal);
       if (closed) return;
       if (results.some(({ trace }) => !isCurrent(trace.chunk, trace.dependencies))) {
         // Publish the seam together. A stale input supersedes this entire batch.
@@ -68,6 +69,7 @@ export function createDirtyMeshing<Result extends VersionedResult, Published>(
     },
     close() {
       closed = true;
+      controller.abort();
       pending.clear();
       published = [];
       for (const waiter of waiters.splice(0)) waiter.reject(new DOMException('Terrain build was superseded', 'AbortError'));
