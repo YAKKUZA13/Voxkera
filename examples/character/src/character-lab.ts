@@ -24,6 +24,17 @@ import { createStudioWorkspace } from './studio-workspace.js';
 import { createStructureInspector } from './structure-inspector.js';
 import type { SelectionRemap } from './structure-edits.js';
 import { createTopologyInspector } from './topology-inspector.js';
+import { modelGeometryStats } from './model-geometry-stats.js';
+
+interface ImportTrace {
+  bytes: number;
+  startedAt: number;
+  fileReadAt?: number;
+  compiledAt?: number;
+  mountedAt?: number;
+  acceptedAt?: number;
+  readyRenderAt?: number;
+}
 
 /** Uses only public engine APIs; no RTS types, generators or animation drivers. */
 export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
@@ -67,7 +78,15 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   const play = document.querySelector<HTMLInputElement>('#character-play')!;
   const time = document.querySelector<HTMLInputElement>('#character-time')!;
   const review = document.querySelector<HTMLSelectElement>('#character-view')!;
-  const neutralReview = new URLSearchParams(location.search).get('review') === 'neutral-v1';
+  const query = new URLSearchParams(location.search);
+  const neutralReview = query.get('review') === 'neutral-v1';
+  const measureImports = query.get('model-benchmark') === 'import';
+  let importTrace: ImportTrace | undefined;
+  const importRenderObserver = measureImports ? scene.onAfterRenderObservable.add(() => {
+    if (importTrace?.acceptedAt !== undefined && importTrace.readyRenderAt === undefined && scene.isReady()) {
+      importTrace.readyRenderAt = performance.now();
+    }
+  }) : undefined;
   const stage = createVoxelStage(scene, camera, { viewHeight: 1.8, pixelHeight: 0, fillIntensity: .9 });
   scene.clearColor = new Color4(28/255, 28/255, 28/255, 1);
   // Face-forward neutral review lighting, not the darker environment default.
@@ -163,11 +182,12 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     projectPanel.refresh(project,dirty||busy,dirty);reference.setDisabled(busy);
     updateAttachment();
   }
-  async function rebuild(newProject=false): Promise<boolean> {
+  async function rebuild(newProject=false, trace?: ImportTrace): Promise<boolean> {
     const version = ++requestVersion;
     store?.cancelPending(); dirty = true; busy = true; inspect();
     errors.textContent = '';
     const result = readChatRecipe(textarea.value);
+    if (trace) trace.compiledAt = performance.now();
     if (!result.ok) {
       showIssues(errors, result.errors, navigate);
       validation.textContent = 'Rejected · previous preview preserved'; dirty = true; busy = false; inspect(); return false;
@@ -180,9 +200,12 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       if (disposed || version !== requestVersion) return false;
       const nextProject=newProject||!project?ReviewProject.create(next.snapshot):project;
       mountAsset(result.asset, false);
+      if (trace) trace.mountedAt = performance.now();
       if(nextProject===project)nextProject.syncSource(next.snapshot,'source','Validated source JSON draft');else{reference.reset();projectPanel.clearError();}
       if (next !== store) comparison.reset(next.snapshot);
-      store = next;project=nextProject; builtText = textarea.value; dirty = false; busy = false;inspect();return true;
+      store = next;project=nextProject; builtText = textarea.value; dirty = false; busy = false;inspect();
+      if (trace) trace.acceptedAt = performance.now();
+      return true;
     } catch (error) {
       if (!disposed && version === requestVersion) {
         busy = false;
@@ -299,6 +322,8 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   fileInput.onchange = async () => {
     const file = fileInput.files?.[0]; fileInput.value = '';
     if (!file) return;
+    const trace: ImportTrace | undefined = measureImports ? { bytes: file.size, startedAt: performance.now() } : undefined;
+    importTrace = trace;
     const version = ++requestVersion;
     store?.cancelPending(); busy = false; dirty = true; inspect();
     // UTF-8 uses at most four bytes per character; the loader enforces text size too.
@@ -308,7 +333,8 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     }
     try {
       const text = await file.text();
-      if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(true); }
+      if (trace) trace.fileReadAt = performance.now();
+      if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(true, trace); }
     } catch (error) { if (!disposed && version === requestVersion) errors.textContent = String(error); }
   };
   function changeClip() {
@@ -447,10 +473,18 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   return { diagnostics() {
     const socket = rig?.sockets.get(socketSelect.value), anchor = equipment?.sockets.get('grip');
     socket?.computeWorldMatrix(true); anchor?.computeWorldMatrix(true);
-    return { sourceHash: store?.snapshot.hash ?? null, socketPosition: socket?.getAbsolutePosition().asArray(), attachmentAnchor: anchor?.getAbsolutePosition().asArray(), lastEditMs };
+    return {
+      sourceHash: store?.snapshot.hash ?? null, socketPosition: socket?.getAbsolutePosition().asArray(),
+      attachmentAnchor: anchor?.getAbsolutePosition().asArray(), lastEditMs,
+      ...(importTrace?.readyRenderAt !== undefined && rig && asset ? { modelImport: {
+        ...importTrace, revision, id: asset.recipe.id, ...asset.metrics,
+        ...modelGeometryStats(collectRigMeshes(rig.root).filter(mesh => !socketMarkers.includes(mesh))),
+      } } : {}),
+    };
   }, dispose() {
     if (disposed) return;
     disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
+    importRenderObserver?.remove();
     scene.getEngine().onResizeObservable.remove(fitObserver);
     store?.cancelPending(); comparison.dispose(); animation.dispose(); topology.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;

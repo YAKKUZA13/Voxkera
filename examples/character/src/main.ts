@@ -13,12 +13,18 @@ const camera=new ArcRotateCamera('camera',Math.PI/4,1.1,5,Vector3.Zero(),scene);
 camera.attachControl(canvas,true);
 const status=document.querySelector<HTMLElement>('#status')!;
 let lab:ReturnType<typeof createCharacterLab>|undefined;
-const captureReview=new URLSearchParams(location.search).get('capture-review')==='1';
+const query=new URLSearchParams(location.search);
+const captureReview=query.get('capture-review')==='1';
+const modelBatch=query.get('model-benchmark')==='batch';
 function mount(){
  if(captureReview){document.body.dataset.captureReview='1';const host=createCaptureReview(scene,camera);lab=host;engine.resize();Object.assign(window,{__voxkeraReview:host});}
  else lab=createCharacterLab(scene,camera,(tri,vox,label)=>{status.textContent=`${label} · ${vox} voxels · ${tri} triangles`;},document.querySelector<HTMLElement>('#content')!);
 }
-mount();
+if(modelBatch) {
+  void import('./model-benchmark.js').then(({createModelBenchmark})=>{
+    if(!scene.isDisposed) Object.assign(window,{__voxkeraModelBatch:createModelBenchmark(scene,camera)});
+  });
+} else mount();
 const resize=()=>engine.resize();window.addEventListener('resize',resize);
 engine.runRenderLoop(()=>scene.render());
 let disposed=false;
@@ -29,6 +35,6 @@ Object.assign(window,{
   __voxkeraDispose:dispose,
 });
 window.addEventListener('pagehide',dispose,{once:true});
-if (new URLSearchParams(location.search).get('studio-test') === '1') {
+if (query.get('studio-test') === '1') {
   Object.assign(window, { __voxkeraStudio: () => lab?.diagnostics?.() });
 }

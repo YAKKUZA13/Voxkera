@@ -12,10 +12,12 @@ import { root, walk } from './lib.mjs';
 
 const { values } = parseArgs({ options: {
   smoke: { type: 'boolean' },
+  models: { type: 'boolean' },
   channel: { type: 'string' },
   software: { type: 'boolean' },
   blocks: { type: 'string' },
   imports: { type: 'string' },
+  repeats: { type: 'string' },
   restarts: { type: 'string' },
   output: { type: 'string' },
 } });
@@ -28,19 +30,23 @@ function positiveInt(option, fallback) {
 const settings = {
   blocks: positiveInt('blocks', values.smoke ? 1 : 7),
   imports: positiveInt('imports', values.smoke ? 2 : 16),
-  restarts: positiveInt('restarts', values.smoke ? 2 : 8),
   viewport: { width: 1280, height: 800 },
-  idleFrames: values.smoke ? 6 : 60,
+  ...(values.models
+    ? { batchRepeats: positiveInt('repeats', values.smoke ? 1 : 8) }
+    : { restarts: positiveInt('restarts', values.smoke ? 2 : 8), idleFrames: values.smoke ? 6 : 60 }),
 };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
-const app = path.join(root, 'examples/asset-game');
+const label = values.models ? 'Voxkera models' : 'Copper Relay';
+const app = path.join(root, values.models ? 'examples/character' : 'examples/asset-game');
 const dist = path.join(app, 'dist');
-const assetBytes = readFileSync(path.join(dist, 'assets/studio-owl.json'));
+const assetBytes = readFileSync(path.join(dist, values.models ? 'characters/black-gold-knight.json' : 'assets/studio-owl.json'));
 const assetHash = sha256(assetBytes);
+const modelReplay = values.models ? await import('./benchmark-models.mjs') : undefined;
+const models = modelReplay?.modelFixtures(assetBytes);
 const files = Object.fromEntries(walk(dist).map(file => [
   path.relative(dist, file).split(path.sep).join('/'), sha256(readFileSync(file)),
 ]));
-const artifacts = path.resolve(root, values.output ?? 'artifacts/optimization/relay');
+const artifacts = path.resolve(root, values.output ?? (models ? 'artifacts/optimization/models' : 'artifacts/optimization/relay'));
 mkdirSync(artifacts, { recursive: true });
 const output = mkdtempSync(path.join(artifacts, 'run-'));
 const rawPath = path.join(output, 'trace.ndjson');
@@ -198,10 +204,13 @@ try {
   const devtools = await browser.newBrowserCDPSession();
   const { gpu } = await devtools.send('SystemInfo.getInfo');
   await devtools.detach();
-  const url = `http://127.0.0.1:${server.httpServer.address().port}/?game-test=1&replay-trace=1`;
+  const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
+  const record = row => appendFileSync(rawPath, JSON.stringify(row) + '\n');
   for (let block = 1; block <= settings.blocks; block++) {
-    blocks.push(await replay(browser, url, block));
-    console.log(`Copper Relay block ${block}/${settings.blocks} passed`);
+    blocks.push(models
+      ? await modelReplay.replayModels(browser, origin, block, settings, models, sample, record)
+      : await replay(browser, `${origin}/?game-test=1&replay-trace=1`, block));
+    console.log(`${label} block ${block}/${settings.blocks} passed`);
   }
   const metrics = Object.fromEntries([...totals].map(([name, values]) => {
     values.sort((a, b) => a - b);
@@ -210,6 +219,7 @@ try {
   }));
   const summary = {
     schemaVersion: 1, recordedAt: new Date().toISOString(), commitAtRun, files, assetHash, settings,
+    ...(models ? { canonicalAssetHash: models.canonicalHash } : {}),
     environment: {
       node: process.version, os: os.version(), arch: os.arch(), cpu: os.cpus()[0]?.model,
       chromium: browser.version(), channel: values.channel ?? 'playwright', args,
@@ -218,7 +228,7 @@ try {
     blocks, metrics,
   };
   writeFileSync(path.join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n');
-  console.log(`Copper Relay replay passed. Evidence: ${output}`);
+  console.log(`${label} replay passed. Evidence: ${output}`);
 } catch (error) {
   console.error(`Partial evidence: ${output}`);
   throw error;
