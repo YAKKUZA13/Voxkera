@@ -1,0 +1,226 @@
+{
+  "operation": "recovery",
+  "block": 1,
+  "baseline": {
+    "0": "f262e11faa8e24bf8f27a3977a408e56c2ebcbd62898e2568e9e4650b4c2aecf"
+  },
+  "oneFailure": {
+    "hashes": {
+      "0": "f262e11faa8e24bf8f27a3977a408e56c2ebcbd62898e2568e9e4650b4c2aecf"
+    },
+    "stats": {
+      "peakJobs": 1,
+      "peakInputBytes": 39304,
+      "peakReservedOutputBytes": 18856000,
+      "scalar": 0,
+      "transfer": 3,
+      "workersStarted": 3,
+      "workersStopped": 1,
+      "workerHandlers": 6,
+      "abortListeners": 0,
+      "cancelledBefore": 0,
+      "cancelledQueued": 0,
+      "cancelledCompute": 0,
+      "faults": 1,
+      "replacements": 1,
+      "peakDecodeBytes": 854752,
+      "retries": 1,
+      "pool": {
+        "admitted": 0,
+        "admittedBytes": 0,
+        "waiting": 0,
+        "running": 0
+      },
+      "upload": {
+        "peakJobs": 1,
+        "peakBytes": 844864,
+        "oversized": 0,
+        "discardedMeshes": 0
+      },
+      "uploadBudget": {
+        "jobs": 32,
+        "bytes": 8388608
+      }
+    }
+  },
+  "exhausted": "Error: Uncaught Error: Injected terrain worker fault",
+  "twoFailures": {
+    "hashes": {
+      "0": "f262e11faa8e24bf8f27a3977a408e56c2ebcbd62898e2568e9e4650b4c2aecf"
+    },
+    "stats": {
+      "peakJobs": 1,
+      "peakInputBytes": 39304,
+      "peakReservedOutputBytes": 18856000,
+      "scalar": 0,
+      "transfer": 5,
+      "workersStarted": 5,
+      "workersStopped": 3,
+      "workerHandlers": 6,
+      "abortListeners": 0,
+      "cancelledBefore": 0,
+      "cancelledQueued": 0,
+      "cancelledCompute": 0,
+      "faults": 3,
+      "replacements": 3,
+      "peakDecodeBytes": 854752,
+      "retries": 2,
+      "pool": {
+        "admitted": 0,
+        "admittedBytes": 0,
+        "waiting": 0,
+        "running": 0
+      },
+      "upload": {
+        "peakJobs": 1,
+        "peakBytes": 844864,
+        "oversized": 0,
+        "discardedMeshes": 0
+      },
+      "uploadBudget": {
+        "jobs": 32,
+        "bytes": 8388608
+      }
+    }
+  },
+  "recovered": {
+    "0": "f262e11faa8e24bf8f27a3977a408e56c2ebcbd62898e2568e9e4650b4c2aecf"
+  },
+  "raced": {
+    "chunks": [
+      {
+        "taskId": 4,
+        "generation": 1,
+        "chunk": 0,
+        "coordinate": [
+          0,
+          0,
+          0
+        ],
+        "epoch": 2,
+        "revision": 3,
+        "dependencies": [
+          [
+            0,
+            3
+          ]
+        ],
+        "inputBytes": 39304,
+        "startedAt": 400,
+        "backend": "transfer-exact",
+        "dispatchAt": 400.1000000014901,
+        "receivedAt": 412.30000000074506,
+        "inputVoxels": 16332,
+        "quads": 4912,
+        "outputTransferBytes": 854752,
+        "writer": {
+          "allocatedBytes": 854752,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "receiverCopiedBytes": 0
+        },
+        "times": {
+          "haloMs": 0.10000000149011612,
+          "voxelMs": 1.3999999985098839,
+          "meshMs": 8.600000001490116,
+          "clipMs": 1.7999999970197678,
+          "packMs": 0,
+          "materializeMs": 0.19999999925494194
+        },
+        "queue": {
+          "enqueuedAt": 400,
+          "pendingChunks": 1,
+          "pendingBytes": 39304,
+          "priority": "visible-edit",
+          "waitMs": 0.10000000149011612
+        },
+        "generatedQuads": 4912,
+        "mergeMs": 0,
+        "submittedAt": 413.5,
+        "submitStartedAt": 412.6000000014901,
+        "outputBytes": 844864,
+        "indexBytes": 2,
+        "triangles": 9824
+      }
+    ],
+    "epoch": 2,
+    "scheduler": {
+      "batches": 6,
+      "discarded": 1,
+      "coalesced": 1,
+      "pending": 0,
+      "running": false
+    }
+  },
+  "stopped": {
+    "peakJobs": 1,
+    "peakInputBytes": 39304,
+    "peakReservedOutputBytes": 18856000,
+    "scalar": 0,
+    "transfer": 8,
+    "workersStarted": 6,
+    "workersStopped": 6,
+    "workerHandlers": 0,
+    "abortListeners": 0,
+    "cancelledBefore": 0,
+    "cancelledQueued": 0,
+    "cancelledCompute": 1,
+    "faults": 3,
+    "replacements": 4,
+    "peakDecodeBytes": 854752,
+    "retries": 2,
+    "pool": {
+      "admitted": 0,
+      "admittedBytes": 0,
+      "waiting": 0,
+      "running": 0
+    }
+  },
+  "upload": {
+    "aborted": "AbortError",
+    "cleared": {
+      "meshes": 0,
+      "geometries": 0,
+      "geometryBytes": 0
+    },
+    "stats": {
+      "peakJobs": 2,
+      "peakInputBytes": 2000,
+      "peakReservedOutputBytes": 601472,
+      "scalar": 0,
+      "transfer": 192,
+      "workersStarted": 2,
+      "workersStopped": 0,
+      "workerHandlers": 6,
+      "abortListeners": 0,
+      "cancelledBefore": 0,
+      "cancelledQueued": 0,
+      "cancelledCompute": 0,
+      "faults": 0,
+      "replacements": 0,
+      "peakDecodeBytes": 23728,
+      "retries": 0,
+      "pool": {
+        "admitted": 0,
+        "admittedBytes": 0,
+        "waiting": 0,
+        "running": 0
+      },
+      "upload": {
+        "peakJobs": 32,
+        "peakBytes": 434472,
+        "oversized": 0,
+        "discardedMeshes": 31
+      },
+      "uploadBudget": {
+        "jobs": 32,
+        "bytes": 8388608
+      }
+    },
+    "recovered": {
+      "meshes": 62,
+      "geometries": 62,
+      "geometryBytes": 839016
+    }
+  }
+}

@@ -1,0 +1,4350 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-04T13:52:34.856Z",
+  "commitAtRun": "fbd63d81760763efdbe93452152b12ed0fd1050a",
+  "sourceHash": "5bc19cbaa307d2c7de4dbc0edd91171eedf92abb516c69804beffb68631c90ce",
+  "sourceDirty": true,
+  "settings": {
+    "blocks": 7,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "terrainCases": [
+      {
+        "fixture": "empty",
+        "side": 16
+      },
+      {
+        "fixture": "solid",
+        "side": 16
+      },
+      {
+        "fixture": "checkerboard",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 32
+      }
+    ],
+    "seed": 417,
+    "checkEachEdit": false,
+    "diagnostics": true,
+    "motionSteps": {
+      "walk": 36,
+      "sprint": 12,
+      "teleport": 6,
+      "oscillate": 18
+    },
+    "brushSteps": 10,
+    "workers": 4,
+    "compareMeshing": false,
+    "compareBuffers": false,
+    "compareScheduler": true,
+    "smoke": false,
+    "batchSizes": [
+      1,
+      4,
+      8
+    ],
+    "batchProfiles": [
+      {
+        "fixture": "mixed",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 32
+      },
+      {
+        "fixture": "sparse",
+        "side": 64
+      }
+    ]
+  },
+  "paired": {
+    "transfer-exact": {
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9823529411326436,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.000000000234295,
+        "minSpeedup": 0.9937106917310655,
+        "maxSpeedup": 1.0063291137822854,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000001125466,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1.0060422960497262,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9881656802985929,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9936708859819366,
+        "maxSpeedup": 1.0063291140180632,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9823529411326436,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9875000000465661,
+        "maxSpeedup": 1.0063291142553334,
+        "practicalWin": false
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3063063062770788,
+        "minSpeedup": 1.2882882882147157,
+        "maxSpeedup": 1.3273273272752555,
+        "practicalWin": true
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8095238095766055,
+        "minSpeedup": 1.6726190476335665,
+        "maxSpeedup": 2.1005917156985094,
+        "practicalWin": true
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9937106917310655,
+        "maxSpeedup": 1.0126582278003489,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0000000001118705,
+        "minSpeedup": 0.9820359282098325,
+        "maxSpeedup": 1.0060240963632359,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1904761904233945,
+        "minSpeedup": 1.0535714287020987,
+        "maxSpeedup": 1.2603550292427605,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9875000000465661,
+        "maxSpeedup": 1.02564102578798,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3233532935614425,
+        "minSpeedup": 1.3113772455897952,
+        "maxSpeedup": 1.3892215569035924,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8095238095766055,
+        "minSpeedup": 1.672619048004459,
+        "maxSpeedup": 2.113095238001525,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9936708859819366,
+        "maxSpeedup": 1.018987341818412,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9980158729863952,
+        "maxSpeedup": 1.0060000000149012,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1.0120481929522387,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9980119283998283,
+        "minSpeedup": 0.9881188118516808,
+        "maxSpeedup": 1.0079681274604746,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9999999997769288,
+        "minSpeedup": 0.9707602339206767,
+        "maxSpeedup": 1.0120481927251197,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000000743572,
+        "minSpeedup": 0.9960238568734237,
+        "maxSpeedup": 1.0039999999850988,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9880952379183713,
+        "maxSpeedup": 1.018072289428358,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9920634920194954,
+        "maxSpeedup": 1.0040000000596045,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119761814799,
+        "maxSpeedup": 1.0060240964747675,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3293413172811168,
+        "minSpeedup": 1.0059642147264536,
+        "maxSpeedup": 1.3440643863530475,
+        "practicalWin": true
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9940119761814799,
+        "minSpeedup": 0.39759036136466924,
+        "maxSpeedup": 1.0060240967005345,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.67,
+        "minSpeedup": 1.6613545816682806,
+        "maxSpeedup": 1.9960079841209866,
+        "practicalWin": true
+      },
+      "batch-mixed-32-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9787234042047267,
+        "minSpeedup": 0.8732394365605984,
+        "maxSpeedup": 1.3759999999403953,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9980039919862846,
+        "maxSpeedup": 1.0099800399198628,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9999999997769288,
+        "minSpeedup": 0.9940119761814799,
+        "maxSpeedup": 1.018072288975472,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9980079681719859,
+        "minSpeedup": 0.9940357853471662,
+        "maxSpeedup": 1.0000000000743572,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.5903614457750211,
+        "minSpeedup": 0.5269461078525547,
+        "maxSpeedup": 0.6927710842751621,
+        "practicalWin": false
+      },
+      "batch-sparse-64-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.249999999986058,
+        "minSpeedup": 1.2466367712365236,
+        "maxSpeedup": 1.2522522522577955,
+        "practicalWin": true
+      },
+      "batch-sparse-64-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.964071856419665,
+        "minSpeedup": 0.8493975901505497,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9710982658971985,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9999999997769288,
+        "minSpeedup": 0.9710982658971985,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988235294161474,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8095238095766055,
+        "minSpeedup": 1.6726190476335665,
+        "maxSpeedup": 2.1005917156985094,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1904761904233945,
+        "minSpeedup": 1.0535714287020987,
+        "maxSpeedup": 1.2603550292427605,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8095238095766055,
+        "minSpeedup": 1.672619048004459,
+        "maxSpeedup": 2.113095238001525,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9999999997769288,
+        "minSpeedup": 0.9940476191809291,
+        "maxSpeedup": 1.0059523810408144,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9766081870058294,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.0059880238171843,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.6227544911795906,
+        "minSpeedup": 1.5714285712701832,
+        "maxSpeedup": 1.809523809354862,
+        "practicalWin": true
+      },
+      "batch-mixed-32-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 2.677725118294307,
+        "minSpeedup": 2.540178571274885,
+        "maxSpeedup": 2.808290155293399,
+        "practicalWin": true
+      },
+      "batch-sparse-64-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9940828403684235,
+        "minSpeedup": 0.9881656802985929,
+        "maxSpeedup": 1.0119760478601116,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.390532544501305,
+        "minSpeedup": 1.3113772457013309,
+        "maxSpeedup": 1.467065868328925,
+        "practicalWin": true
+      },
+      "batch-sparse-64-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 2.892215569035924,
+        "minSpeedup": 2.651933701439133,
+        "maxSpeedup": 3.100000000175308,
+        "practicalWin": true
+      }
+    },
+    "auto": {
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9999999998884643,
+        "minSpeedup": 0.9970059879795382,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9940828403684235,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.993710691963887,
+        "minSpeedup": 0.9875000000465661,
+        "maxSpeedup": 1.0062499998603016,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119760699442,
+        "maxSpeedup": 1.0030120482377216,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9940476189591856,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1.0059880238171843,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9936708859819366,
+        "minSpeedup": 0.9812499999534339,
+        "maxSpeedup": 1.0062499998603016,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9999999998884643,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9937499999068677,
+        "minSpeedup": 0.9875000000465661,
+        "maxSpeedup": 1.0063694266080154,
+        "practicalWin": false
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3063063062770788,
+        "minSpeedup": 1.2882882883588374,
+        "maxSpeedup": 1.327327327387126,
+        "practicalWin": true
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8095238095766055,
+        "minSpeedup": 1.6726190476335665,
+        "maxSpeedup": 2.113095238001525,
+        "practicalWin": true
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.999999999765705,
+        "minSpeedup": 0.9756097561862056,
+        "maxSpeedup": 1.0062893080346396,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9849849849853209,
+        "maxSpeedup": 1.0060240963632359,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1904761904233945,
+        "minSpeedup": 1.0535714287020987,
+        "maxSpeedup": 1.2678571426235203,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0062893080346396,
+        "minSpeedup": 0.9875000000465661,
+        "maxSpeedup": 1.0126582278003489,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3313253011750774,
+        "minSpeedup": 1.3113772455897952,
+        "maxSpeedup": 1.3892215567486446,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8165680474533632,
+        "minSpeedup": 1.672619048004459,
+        "maxSpeedup": 2.113095238001525,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.999999999765705,
+        "minSpeedup": 0.9695121953463329,
+        "maxSpeedup": 1.012578616303574,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.001992031902223,
+        "minSpeedup": 0.9980079680979247,
+        "maxSpeedup": 1.0060000000149012,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000002230713,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.0060240964761193,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940239043675396,
+        "maxSpeedup": 1.0019999999552964,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9940119761814799,
+        "minSpeedup": 0.982248520884839,
+        "maxSpeedup": 1.0060240962503524,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9960238567996567,
+        "maxSpeedup": 1.0019999999552964,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119759584085,
+        "maxSpeedup": 1.0180722891998872,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940357852735464,
+        "maxSpeedup": 1.0039999999850988,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000002230713,
+        "minSpeedup": 0.9940119761814799,
+        "maxSpeedup": 1.0120481929522387,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3266932270667986,
+        "minSpeedup": 1.0039840637302373,
+        "maxSpeedup": 1.3306772908712448,
+        "practicalWin": true
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.397590361275444,
+        "maxSpeedup": 1.0060240967005345,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.67,
+        "minSpeedup": 1.6633466135705037,
+        "maxSpeedup": 1.9920318725395254,
+        "practicalWin": true
+      },
+      "batch-mixed-32-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.867469879350437,
+        "minSpeedup": 0.612121211985747,
+        "maxSpeedup": 1.3129770990304164,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9980079680977769,
+        "minSpeedup": 0.9960159362697627,
+        "maxSpeedup": 1.0120000000298024,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9881656802985929,
+        "maxSpeedup": 1.0181818182269733,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9980079681719859,
+        "minSpeedup": 0.9960079839725692,
+        "maxSpeedup": 1.0040000000596045,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.5868263473761843,
+        "minSpeedup": 0.530120481925007,
+        "maxSpeedup": 0.6927710842751621,
+        "practicalWin": false
+      },
+      "batch-sparse-64-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.249999999986058,
+        "minSpeedup": 1.2481315395696593,
+        "maxSpeedup": 1.255639097744361,
+        "practicalWin": true
+      },
+      "batch-sparse-64-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.964071856419665,
+        "minSpeedup": 0.8392857143015531,
+        "maxSpeedup": 1.0060240964761193,
+        "practicalWin": false
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9940828403684235,
+        "minSpeedup": 0.988165680736847,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9940476191809291,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476191809291,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8095238095766055,
+        "minSpeedup": 1.6726190476335665,
+        "maxSpeedup": 2.113095238001525,
+        "practicalWin": true
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.1904761904233945,
+        "minSpeedup": 1.0535714287020987,
+        "maxSpeedup": 1.2678571426235203,
+        "practicalWin": true
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.8095238095766055,
+        "minSpeedup": 1.672619048004459,
+        "maxSpeedup": 2.113095238001525,
+        "practicalWin": true
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0059523810408144,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.9940476191809291,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9999999997782565,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0059880238171843,
+        "minSpeedup": 0.9940828403684235,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.6130952381123969,
+        "minSpeedup": 1.5714285712701832,
+        "maxSpeedup": 1.8095238097561122,
+        "practicalWin": true
+      },
+      "batch-mixed-32-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 3.0056818184788696,
+        "minSpeedup": 2.6485148515828363,
+        "maxSpeedup": 3.3869047626386273,
+        "practicalWin": true
+      },
+      "batch-sparse-64-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9881656802985929,
+        "maxSpeedup": 1.0119760478601116,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.3988095237474885,
+        "minSpeedup": 1.3035714289357214,
+        "maxSpeedup": 1.467065868328925,
+        "practicalWin": true
+      },
+      "batch-sparse-64-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 2.8095238093548622,
+        "minSpeedup": 2.7288135594789935,
+        "maxSpeedup": 3.1369047626386273,
+        "practicalWin": true
+      }
+    }
+  },
+  "pairedAgainstTransfer": {
+    "scalar": {
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988235294161474,
+        "maxSpeedup": 1.0179640719017031,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.999999999765705,
+        "minSpeedup": 0.993710691963887,
+        "maxSpeedup": 1.0063291140180632,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9999999998874535,
+        "minSpeedup": 0.9939939940165025,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.011976048083183,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9937106917310655,
+        "maxSpeedup": 1.0063694268468064,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988235294161474,
+        "maxSpeedup": 1.0179640719017031,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9937106914967705,
+        "maxSpeedup": 1.0126582278003489,
+        "practicalWin": false
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.7655172413964381,
+        "minSpeedup": 0.7533936651879272,
+        "maxSpeedup": 0.7762237762681053,
+        "practicalWin": false
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.5526315789312444,
+        "minSpeedup": 0.4760563380911317,
+        "maxSpeedup": 0.5978647686780844,
+        "practicalWin": false
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9875000000465661,
+        "maxSpeedup": 1.0063291140180632,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9999999998881294,
+        "minSpeedup": 0.9940119760699442,
+        "maxSpeedup": 1.0182926828582681,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.840000000037253,
+        "minSpeedup": 0.7934272302629001,
+        "maxSpeedup": 0.9491525422551618,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9749999998603016,
+        "maxSpeedup": 1.0126582278003489,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.7556561085126211,
+        "minSpeedup": 0.7198275861978989,
+        "maxSpeedup": 0.7625570775785784,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.5526315789312444,
+        "minSpeedup": 0.47323943664070584,
+        "maxSpeedup": 0.5978647685455117,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9813664595827769,
+        "maxSpeedup": 1.0063694268468064,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940357852735464,
+        "maxSpeedup": 1.0019880716001717,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9880952379183713,
+        "maxSpeedup": 1.0119760478601116,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.001992031902223,
+        "minSpeedup": 0.9920948616891788,
+        "maxSpeedup": 1.0120240481264136,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000002230713,
+        "minSpeedup": 0.9880952381401148,
+        "maxSpeedup": 1.030120481925007,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9999999999256429,
+        "minSpeedup": 0.9960159362697627,
+        "maxSpeedup": 1.0039920159533706,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9822485204478894,
+        "maxSpeedup": 1.0120481929522387,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9960159361958494,
+        "maxSpeedup": 1.0080000000447036,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119759597443,
+        "maxSpeedup": 1.0060240962503524,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.7522522522998728,
+        "minSpeedup": 0.7440119760284523,
+        "maxSpeedup": 0.9940711462305094,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0060240962503524,
+        "minSpeedup": 0.994011975736673,
+        "maxSpeedup": 2.5151515156646407,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.5988023952095808,
+        "minSpeedup": 0.5009999999776482,
+        "maxSpeedup": 0.6019184652296388,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0217391304875987,
+        "minSpeedup": 0.7267441860779923,
+        "maxSpeedup": 1.14516129040011,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9901185770753899,
+        "maxSpeedup": 1.0020000000298024,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000002230713,
+        "minSpeedup": 0.982248520884839,
+        "maxSpeedup": 1.0060240962503524,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0019960079393584,
+        "minSpeedup": 0.9999999999256429,
+        "maxSpeedup": 1.0059999999403955,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.6938775510436814,
+        "minSpeedup": 1.4434782609991406,
+        "maxSpeedup": 1.8977272724819347,
+        "practicalWin": true
+      },
+      "batch-sparse-64-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.8000000000089228,
+        "minSpeedup": 0.7985611510756019,
+        "maxSpeedup": 0.8021582734224278,
+        "practicalWin": false
+      },
+      "batch-sparse-64-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0372670806030617,
+        "minSpeedup": 1,
+        "maxSpeedup": 1.177304964831319,
+        "practicalWin": false
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988235294161474,
+        "maxSpeedup": 1.0297619047605848,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000002230713,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0297619047605848,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988235294161474,
+        "maxSpeedup": 1.0119047618598853,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.5526315789312444,
+        "minSpeedup": 0.4760563380911317,
+        "maxSpeedup": 0.5978647686780844,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.840000000037253,
+        "minSpeedup": 0.7934272302629001,
+        "maxSpeedup": 0.9491525422551618,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.5526315789312444,
+        "minSpeedup": 0.47323943664070584,
+        "maxSpeedup": 0.5978647685455117,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000002230713,
+        "minSpeedup": 0.9940828401492965,
+        "maxSpeedup": 1.0059880238171843,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0239520959432946,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476191809291,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.6162361623002465,
+        "minSpeedup": 0.5526315789989652,
+        "maxSpeedup": 0.636363636427777,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.37345132746000204,
+        "minSpeedup": 0.3560885609042503,
+        "maxSpeedup": 0.39367311074438044,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.005952380819071,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1.011976048083183,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.7191489361068035,
+        "minSpeedup": 0.681632653030814,
+        "maxSpeedup": 0.7625570775137211,
+        "practicalWin": false
+      },
+      "batch-sparse-64-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.3457556935610214,
+        "minSpeedup": 0.3225806451430481,
+        "maxSpeedup": 0.37708333336437744,
+        "practicalWin": false
+      }
+    },
+    "auto": {
+      "mixed-16.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.9999999998884643,
+        "minSpeedup": 0.9970059879795382,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988235294161474,
+        "maxSpeedup": 1.0059171598520078,
+        "practicalWin": false
+      },
+      "mixed-16.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9875776397961051,
+        "minSpeedup": 0.9875000000465661,
+        "maxSpeedup": 1.000000000234295,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9969879518744859,
+        "minSpeedup": 0.9939939940165025,
+        "maxSpeedup": 1.0030120482377216,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988165680736847,
+        "maxSpeedup": 1.0000000002204315,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.999999999765705,
+        "minSpeedup": 0.9813664595827769,
+        "maxSpeedup": 1,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9999999998884643,
+        "minSpeedup": 0.9970059879792043,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476191809291,
+        "maxSpeedup": 1.0059880238171843,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9937499999068677,
+        "minSpeedup": 0.9813664595784654,
+        "maxSpeedup": 1.0191082800613263,
+        "practicalWin": false
+      },
+      "mixed-32.brush.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000001118705,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-32.brush.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476191809291,
+        "maxSpeedup": 1.0059523810408144,
+        "practicalWin": false
+      },
+      "mixed-32.brush.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9937106917310655,
+        "minSpeedup": 0.9756097561862056,
+        "maxSpeedup": 1.0062893080346396,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9999999998881294,
+        "minSpeedup": 0.9969969971757212,
+        "maxSpeedup": 1.0030030029358135,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0059880238185201,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9811320751931966,
+        "maxSpeedup": 1.0126582278003489,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9970059880907399,
+        "maxSpeedup": 1.0060240962503524,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476191809291,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.inputToFrameMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9937106917310655,
+        "minSpeedup": 0.9634146342793084,
+        "maxSpeedup": 1.000000000234295,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9960159362697627,
+        "maxSpeedup": 1.0039999999850988,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9880952379183713,
+        "maxSpeedup": 1.018072288975472,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 5,
+        "medianSpeedup": 1.0019920318278663,
+        "minSpeedup": 0.9920948616891788,
+        "maxSpeedup": 1.0059760956324604,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9940119761814799,
+        "minSpeedup": 0.9881656805164156,
+        "maxSpeedup": 1.0239520959432946,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 0.999999999925791,
+        "minSpeedup": 0.9940357852735464,
+        "maxSpeedup": 1.0019999999552964,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119759584085,
+        "maxSpeedup": 1.0060240962503524,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9980039920604933,
+        "maxSpeedup": 1.0040000000596045,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119761814799,
+        "maxSpeedup": 1.0120481927278235,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 0.9980079680979247,
+        "minSpeedup": 0.9900398406373023,
+        "maxSpeedup": 1.0039920159530737,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119759597443,
+        "maxSpeedup": 1.0060240964761193,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000000743572,
+        "minSpeedup": 0.9960159362697627,
+        "maxSpeedup": 1.0020000000298024,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 0,
+        "medianSpeedup": 0.8924050633433686,
+        "minSpeedup": 0.6606060605157505,
+        "maxSpeedup": 0.9726027398238958,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000000742089,
+        "minSpeedup": 0.9940239043675396,
+        "maxSpeedup": 1.0039999999850988,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0000000002230713,
+        "minSpeedup": 0.9763313608176171,
+        "maxSpeedup": 1.0242424241521142,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.0019960079393584,
+        "minSpeedup": 0.9980079680977769,
+        "maxSpeedup": 1.0039999999850988,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940119761814799,
+        "maxSpeedup": 1.0120481927251197,
+        "practicalWin": false
+      },
+      "batch-sparse-64-8.readyRenderMs": {
+        "statistic": "p50",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 0.9999999999442322,
+        "minSpeedup": 0.9970059880351391,
+        "maxSpeedup": 1.0045112782066925,
+        "practicalWin": false
+      },
+      "batch-sparse-64-8.frameIntervalMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9880952383592184,
+        "maxSpeedup": 1.0060240964761193,
+        "practicalWin": false
+      },
+      "mixed-16.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988235294161474,
+        "maxSpeedup": 1.0297619047605848,
+        "practicalWin": false
+      },
+      "mixed-16.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988165680736847,
+        "maxSpeedup": 1.0297619047605848,
+        "practicalWin": false
+      },
+      "mixed-16.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9999999997782565,
+        "maxSpeedup": 1.0059880238171843,
+        "practicalWin": false
+      },
+      "mixed-32.brush.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9884393064019463,
+        "maxSpeedup": 1.0059523810408144,
+        "practicalWin": false
+      },
+      "mixed-32.brush-2.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 2,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.994082839928865,
+        "maxSpeedup": 1.0178571429006995,
+        "practicalWin": false
+      },
+      "mixed-32.brush-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9710982658971985,
+        "maxSpeedup": 1.0000000002217435,
+        "practicalWin": false
+      },
+      "batch-mixed-16-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476191809291,
+        "maxSpeedup": 1.0059880238185201,
+        "practicalWin": false
+      },
+      "batch-mixed-16-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.988165680736847,
+        "maxSpeedup": 1.0178571429006995,
+        "practicalWin": false
+      },
+      "batch-mixed-16-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-32-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940828403684235,
+        "maxSpeedup": 1.0059880238185201,
+        "practicalWin": false
+      },
+      "batch-mixed-32-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476189591856,
+        "maxSpeedup": 1.0059880240415915,
+        "practicalWin": false
+      },
+      "batch-mixed-32-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 7,
+        "medianSpeedup": 1.0852272729497607,
+        "minSpeedup": 1.0247524752484378,
+        "maxSpeedup": 1.3333333337029059,
+        "practicalWin": false
+      },
+      "batch-sparse-64-1.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 1,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9999999997769288,
+        "maxSpeedup": 1.0059523810421342,
+        "practicalWin": false
+      },
+      "batch-sparse-64-4.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 3,
+        "medianSpeedup": 1,
+        "minSpeedup": 0.9940476191796092,
+        "maxSpeedup": 1.0059880238171843,
+        "practicalWin": false
+      },
+      "batch-sparse-64-8.maxFrameGapMs": {
+        "statistic": "p95",
+        "n": 7,
+        "wins": 4,
+        "medianSpeedup": 1.005952380819071,
+        "minSpeedup": 0.9435028248563789,
+        "maxSpeedup": 1.0773809526607716,
+        "practicalWin": false
+      }
+    }
+  },
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "browser": "chromium",
+    "browserVersion": "158.0.4370.45",
+    "channel": "msedge",
+    "args": [],
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)",
+    "glVendor": "Google Inc. (NVIDIA)"
+  },
+  "metrics": {
+    "scalar.empty-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 33.399999998509884,
+      "p95": 33.400000002235174,
+      "p99": 33.400000002235174
+    },
+    "scalar.empty-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 1.6000000014901161,
+      "p95": 1.8999999985098839,
+      "p99": 2.100000001490116
+    },
+    "scalar.solid-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 68.5,
+      "p95": 69.69999999925494,
+      "p99": 69.69999999925494
+    },
+    "scalar.solid-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 7.699999999254942,
+      "p95": 11.5,
+      "p99": 12
+    },
+    "scalar.solid-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 68.5,
+      "p95": 69.69999999925494,
+      "p99": 69.69999999925494
+    },
+    "scalar.checkerboard-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 150.89999999850988,
+      "p95": 167.60000000149012,
+      "p99": 167.60000000149012
+    },
+    "scalar.checkerboard-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 37.5,
+      "p95": 78.30000000074506,
+      "p99": 83.70000000298023
+    },
+    "scalar.checkerboard-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 150.89999999850988,
+      "p95": 167.60000000149012,
+      "p99": 167.60000000149012
+    },
+    "scalar.mixed-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 50.400000002235174,
+      "p95": 50.5,
+      "p99": 50.5
+    },
+    "scalar.mixed-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 3,
+      "p95": 6.699999999254942,
+      "p99": 7.199999999254942
+    },
+    "scalar.mixed-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 50.400000002235174,
+      "p95": 50.5,
+      "p99": 50.5
+    },
+    "scalar.mixed-16.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.5,
+      "p99": 34
+    },
+    "scalar.mixed-16.brush.queueAgeMs": {
+      "n": 224,
+      "p50": 0.9000000022351742,
+      "p95": 2.699999999254942,
+      "p99": 2.800000000745058
+    },
+    "scalar.mixed-16.brush.firstDrawMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.5,
+      "p99": 34
+    },
+    "scalar.mixed-16.brush.inputToFrameMs": {
+      "n": 70,
+      "p50": 15.700000002980232,
+      "p95": 15.900000002235174,
+      "p99": 16.099999997764826
+    },
+    "scalar.mixed-16.brush-2.readyRenderMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "scalar.mixed-16.brush-2.queueAgeMs": {
+      "n": 56,
+      "p50": 0.19999999925494194,
+      "p95": 1.0999999977648258,
+      "p99": 1.300000000745058
+    },
+    "scalar.mixed-16.brush-2.firstDrawMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "scalar.mixed-16.brush-2.inputToFrameMs": {
+      "n": 28,
+      "p50": 15.600000001490116,
+      "p95": 15.900000002235174,
+      "p99": 16.099999997764826
+    },
+    "scalar.mixed-16.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 34
+    },
+    "scalar.mixed-16.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 1.199999999254942,
+      "p95": 2.7000000029802322,
+      "p99": 3.099999997764826
+    },
+    "scalar.mixed-16.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 34
+    },
+    "scalar.mixed-16.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.800000000745058,
+      "p95": 15.899999998509884,
+      "p99": 16
+    },
+    "scalar.mixed-32.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 89.40000000223517,
+      "p95": 100.19999999925494,
+      "p99": 100.19999999925494
+    },
+    "scalar.mixed-32.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 20.5,
+      "p95": 44.5,
+      "p99": 46.900000002235174
+    },
+    "scalar.mixed-32.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 89.40000000223517,
+      "p95": 100.19999999925494,
+      "p99": 100.19999999925494
+    },
+    "scalar.mixed-32.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 43.600000001490116,
+      "p95": 47.19999999925494,
+      "p99": 49.19999999925494
+    },
+    "scalar.mixed-32.brush.queueAgeMs": {
+      "n": 224,
+      "p50": 6.099999997764826,
+      "p95": 17.899999998509884,
+      "p99": 19.400000002235174
+    },
+    "scalar.mixed-32.brush.firstDrawMs": {
+      "n": 70,
+      "p50": 43.600000001490116,
+      "p95": 47.19999999925494,
+      "p99": 49.19999999925494
+    },
+    "scalar.mixed-32.brush.inputToFrameMs": {
+      "n": 70,
+      "p50": 15.600000001490116,
+      "p95": 16,
+      "p99": 16.100000001490116
+    },
+    "scalar.mixed-32.brush-2.readyRenderMs": {
+      "n": 28,
+      "p50": 33.399999998509884,
+      "p95": 37.5,
+      "p99": 38
+    },
+    "scalar.mixed-32.brush-2.queueAgeMs": {
+      "n": 56,
+      "p50": 0.30000000074505806,
+      "p95": 9.5,
+      "p99": 10.900000002235174
+    },
+    "scalar.mixed-32.brush-2.firstDrawMs": {
+      "n": 28,
+      "p50": 33.399999998509884,
+      "p95": 37.5,
+      "p99": 38
+    },
+    "scalar.mixed-32.brush-2.inputToFrameMs": {
+      "n": 28,
+      "p50": 15.699999999254942,
+      "p95": 16,
+      "p99": 16
+    },
+    "scalar.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 44.5,
+      "p95": 47.30000000074506,
+      "p99": 49.19999999925494
+    },
+    "scalar.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 10.300000000745058,
+      "p95": 18.099999997764826,
+      "p99": 20.899999998509884
+    },
+    "scalar.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 44.5,
+      "p95": 47.30000000074506,
+      "p99": 49.19999999925494
+    },
+    "scalar.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.600000001490116,
+      "p95": 15.900000002235174,
+      "p99": 16.100000001490116
+    },
+    "scalar.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "scalar.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.10000000149011612,
+      "p95": 0.10000000149011612,
+      "p99": 0.10000000149011612
+    },
+    "scalar.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "scalar.batch-mixed-16-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.599999997764826,
+      "p99": 50.599999997764826
+    },
+    "scalar.batch-mixed-16-4.queueAgeMs": {
+      "n": 28,
+      "p50": 1.199999999254942,
+      "p95": 2.600000001490116,
+      "p99": 2.699999999254942
+    },
+    "scalar.batch-mixed-16-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.599999997764826,
+      "p99": 50.599999997764826
+    },
+    "scalar.batch-mixed-16-8.readyRenderMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "scalar.batch-mixed-16-8.queueAgeMs": {
+      "n": 56,
+      "p50": 2.5,
+      "p95": 6.199999999254942,
+      "p99": 6.800000000745058
+    },
+    "scalar.batch-mixed-16-8.firstDrawMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "scalar.batch-mixed-32-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "scalar.batch-mixed-32-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.20000000298023224,
+      "p95": 0.30000000074505806,
+      "p99": 0.30000000074505806
+    },
+    "scalar.batch-mixed-32-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "scalar.batch-mixed-32-4.readyRenderMs": {
+      "n": 7,
+      "p50": 66.59999999776483,
+      "p95": 66.80000000074506,
+      "p99": 66.80000000074506
+    },
+    "scalar.batch-mixed-32-4.queueAgeMs": {
+      "n": 28,
+      "p50": 7.199999999254942,
+      "p95": 16.100000001490116,
+      "p99": 18.199999999254942
+    },
+    "scalar.batch-mixed-32-4.firstDrawMs": {
+      "n": 7,
+      "p50": 66.59999999776483,
+      "p95": 66.80000000074506,
+      "p99": 66.80000000074506
+    },
+    "scalar.batch-mixed-32-8.readyRenderMs": {
+      "n": 7,
+      "p50": 83.59999999776483,
+      "p95": 100,
+      "p99": 100
+    },
+    "scalar.batch-mixed-32-8.queueAgeMs": {
+      "n": 56,
+      "p50": 18,
+      "p95": 40.19999999925494,
+      "p99": 42
+    },
+    "scalar.batch-mixed-32-8.firstDrawMs": {
+      "n": 7,
+      "p50": 83.59999999776483,
+      "p95": 100,
+      "p99": 100
+    },
+    "scalar.batch-sparse-64-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.600000001490116,
+      "p99": 50.600000001490116
+    },
+    "scalar.batch-sparse-64-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.8000000007450581,
+      "p95": 1,
+      "p99": 1
+    },
+    "scalar.batch-sparse-64-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.600000001490116,
+      "p99": 50.600000001490116
+    },
+    "scalar.batch-sparse-64-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "scalar.batch-sparse-64-4.queueAgeMs": {
+      "n": 28,
+      "p50": 6.300000000745058,
+      "p95": 16.300000000745058,
+      "p99": 17.100000001490116
+    },
+    "scalar.batch-sparse-64-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "scalar.batch-sparse-64-8.readyRenderMs": {
+      "n": 7,
+      "p50": 83.5,
+      "p95": 83.5,
+      "p99": 83.5
+    },
+    "scalar.batch-sparse-64-8.queueAgeMs": {
+      "n": 56,
+      "p50": 17.599999997764826,
+      "p95": 38.099999997764826,
+      "p99": 40.099999997764826
+    },
+    "scalar.batch-sparse-64-8.firstDrawMs": {
+      "n": 7,
+      "p50": 83.5,
+      "p95": 83.5,
+      "p99": 83.5
+    },
+    "scalar.empty-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "scalar.solid-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17.799999997019768,
+      "p99": 17.799999997019768
+    },
+    "scalar.checkerboard-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 97.69999999925494,
+      "p95": 107.5,
+      "p99": 107.5
+    },
+    "scalar.mixed-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "scalar.mixed-16.walk.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 17.299999997019768,
+      "p99": 17.299999997019768
+    },
+    "scalar.mixed-16.sprint.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "scalar.mixed-16.teleport.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "scalar.mixed-16.oscillate.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 17.300000000745058,
+      "p99": 17.300000000745058
+    },
+    "scalar.mixed-16.brush.maxFrameGapMs": {
+      "n": 70,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 17
+    },
+    "scalar.mixed-16.brush-2.maxFrameGapMs": {
+      "n": 28,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "scalar.mixed-16.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 17
+    },
+    "scalar.mixed-32.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 59.70000000298023,
+      "p95": 64.19999999925494,
+      "p99": 64.19999999925494
+    },
+    "scalar.mixed-32.walk.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 17.900000002235174,
+      "p99": 17.900000002235174
+    },
+    "scalar.mixed-32.sprint.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "scalar.mixed-32.teleport.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "scalar.mixed-32.oscillate.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "scalar.mixed-32.brush.maxFrameGapMs": {
+      "n": 70,
+      "p50": 27.100000001490116,
+      "p95": 30.699999999254942,
+      "p99": 35.5
+    },
+    "scalar.mixed-32.brush-2.maxFrameGapMs": {
+      "n": 28,
+      "p50": 16.800000000745058,
+      "p95": 20.700000002980232,
+      "p99": 21.299999997019768
+    },
+    "scalar.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 28.100000001490116,
+      "p95": 32.600000001490116,
+      "p99": 35.5
+    },
+    "scalar.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "scalar.batch-mixed-16-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "scalar.batch-mixed-16-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "scalar.batch-mixed-32-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "scalar.batch-mixed-32-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 27.100000001490116,
+      "p95": 30.399999998509884,
+      "p99": 30.399999998509884
+    },
+    "scalar.batch-mixed-32-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 54.19999999925494,
+      "p95": 56.900000002235174,
+      "p99": 56.900000002235174
+    },
+    "scalar.batch-sparse-64-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "scalar.batch-sparse-64-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 23.5,
+      "p95": 24.5,
+      "p99": 24.5
+    },
+    "scalar.batch-sparse-64-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 48.30000000074506,
+      "p95": 52.70000000298023,
+      "p99": 52.70000000298023
+    },
+    "transfer-exact.empty-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 33.30000000074506,
+      "p95": 49.899999998509884,
+      "p99": 49.899999998509884
+    },
+    "transfer-exact.empty-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 13.699999999254942,
+      "p95": 16.699999999254942,
+      "p99": 17
+    },
+    "transfer-exact.solid-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 68.69999999925494,
+      "p95": 68.90000000223517,
+      "p99": 68.90000000223517
+    },
+    "transfer-exact.solid-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 0.8000000007450581,
+      "p95": 7.099999997764826,
+      "p99": 8.100000001490116
+    },
+    "transfer-exact.solid-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 68.69999999925494,
+      "p95": 68.90000000223517,
+      "p99": 68.90000000223517
+    },
+    "transfer-exact.checkerboard-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 117.19999999925494,
+      "p95": 117.40000000223517,
+      "p99": 117.40000000223517
+    },
+    "transfer-exact.checkerboard-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 0.5,
+      "p95": 21.699999999254942,
+      "p99": 22.199999999254942
+    },
+    "transfer-exact.checkerboard-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 117.19999999925494,
+      "p95": 117.40000000223517,
+      "p99": 117.40000000223517
+    },
+    "transfer-exact.mixed-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 50.399999998509884,
+      "p95": 50.599999997764826,
+      "p99": 50.599999997764826
+    },
+    "transfer-exact.mixed-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 0.30000000074505806,
+      "p95": 3.300000000745058,
+      "p99": 3.5
+    },
+    "transfer-exact.mixed-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 50.399999998509884,
+      "p95": 50.599999997764826,
+      "p99": 50.599999997764826
+    },
+    "transfer-exact.mixed-16.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 33.900000002235174
+    },
+    "transfer-exact.mixed-16.brush.queueAgeMs": {
+      "n": 224,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.30000000074505806
+    },
+    "transfer-exact.mixed-16.brush.firstDrawMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 33.900000002235174
+    },
+    "transfer-exact.mixed-16.brush.inputToFrameMs": {
+      "n": 70,
+      "p50": 15.699999999254942,
+      "p95": 15.900000002235174,
+      "p99": 16
+    },
+    "transfer-exact.mixed-16.brush-2.readyRenderMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "transfer-exact.mixed-16.brush-2.queueAgeMs": {
+      "n": 56,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.5
+    },
+    "transfer-exact.mixed-16.brush-2.firstDrawMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "transfer-exact.mixed-16.brush-2.inputToFrameMs": {
+      "n": 28,
+      "p50": 15.699999999254942,
+      "p95": 15.899999998509884,
+      "p99": 16
+    },
+    "transfer-exact.mixed-16.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.79999999701977,
+      "p99": 33.900000002235174
+    },
+    "transfer-exact.mixed-16.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.30000000074505806
+    },
+    "transfer-exact.mixed-16.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.79999999701977,
+      "p99": 33.900000002235174
+    },
+    "transfer-exact.mixed-16.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.699999999254942,
+      "p95": 15.900000002235174,
+      "p99": 16
+    },
+    "transfer-exact.mixed-32.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 66.90000000223517,
+      "p95": 67.19999999925494,
+      "p99": 67.19999999925494
+    },
+    "transfer-exact.mixed-32.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 0.7000000029802322,
+      "p95": 10.100000001490116,
+      "p99": 10.5
+    },
+    "transfer-exact.mixed-32.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 66.90000000223517,
+      "p95": 67.19999999925494,
+      "p99": 67.19999999925494
+    },
+    "transfer-exact.mixed-32.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.5,
+      "p99": 33.600000001490116
+    },
+    "transfer-exact.mixed-32.brush.queueAgeMs": {
+      "n": 224,
+      "p50": 0.3999999985098839,
+      "p95": 0.6999999992549419,
+      "p99": 0.8999999985098839
+    },
+    "transfer-exact.mixed-32.brush.firstDrawMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.5,
+      "p99": 33.600000001490116
+    },
+    "transfer-exact.mixed-32.brush.inputToFrameMs": {
+      "n": 70,
+      "p50": 15.699999999254942,
+      "p95": 15.900000002235174,
+      "p99": 16
+    },
+    "transfer-exact.mixed-32.brush-2.readyRenderMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "transfer-exact.mixed-32.brush-2.queueAgeMs": {
+      "n": 56,
+      "p50": 0.30000000074505806,
+      "p95": 0.5,
+      "p99": 0.6000000014901161
+    },
+    "transfer-exact.mixed-32.brush-2.firstDrawMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "transfer-exact.mixed-32.brush-2.inputToFrameMs": {
+      "n": 28,
+      "p50": 15.699999999254942,
+      "p95": 16,
+      "p99": 16
+    },
+    "transfer-exact.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.599999997764826,
+      "p99": 33.600000001490116
+    },
+    "transfer-exact.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.4000000022351742,
+      "p95": 0.6999999992549419,
+      "p99": 0.8999999985098839
+    },
+    "transfer-exact.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.599999997764826,
+      "p99": 33.600000001490116
+    },
+    "transfer-exact.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.699999999254942,
+      "p95": 15.800000000745058,
+      "p99": 15.900000002235174
+    },
+    "transfer-exact.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.400000002235174,
+      "p99": 50.400000002235174
+    },
+    "transfer-exact.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.10000000149011612,
+      "p99": 0.10000000149011612
+    },
+    "transfer-exact.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.400000002235174,
+      "p99": 50.400000002235174
+    },
+    "transfer-exact.batch-mixed-16-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.5,
+      "p99": 50.5
+    },
+    "transfer-exact.batch-mixed-16-4.queueAgeMs": {
+      "n": 28,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.4000000022351742
+    },
+    "transfer-exact.batch-mixed-16-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.5,
+      "p99": 50.5
+    },
+    "transfer-exact.batch-mixed-16-8.readyRenderMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.29999999701977,
+      "p99": 50.29999999701977
+    },
+    "transfer-exact.batch-mixed-16-8.queueAgeMs": {
+      "n": 56,
+      "p50": 0.30000000074505806,
+      "p95": 1.800000000745058,
+      "p99": 2.100000001490116
+    },
+    "transfer-exact.batch-mixed-16-8.firstDrawMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.29999999701977,
+      "p99": 50.29999999701977
+    },
+    "transfer-exact.batch-mixed-32-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.400000002235174,
+      "p99": 50.400000002235174
+    },
+    "transfer-exact.batch-mixed-32-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.30000000074505806
+    },
+    "transfer-exact.batch-mixed-32-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.400000002235174,
+      "p99": 50.400000002235174
+    },
+    "transfer-exact.batch-mixed-32-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "transfer-exact.batch-mixed-32-4.queueAgeMs": {
+      "n": 28,
+      "p50": 0.4000000022351742,
+      "p95": 0.6999999992549419,
+      "p99": 0.7999999970197678
+    },
+    "transfer-exact.batch-mixed-32-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "transfer-exact.batch-mixed-32-8.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "transfer-exact.batch-mixed-32-8.queueAgeMs": {
+      "n": 56,
+      "p50": 0.7999999970197678,
+      "p95": 8.099999997764826,
+      "p99": 10.399999998509884
+    },
+    "transfer-exact.batch-mixed-32-8.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "transfer-exact.batch-sparse-64-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "transfer-exact.batch-sparse-64-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.9000000022351742,
+      "p95": 1.300000000745058,
+      "p99": 1.300000000745058
+    },
+    "transfer-exact.batch-sparse-64-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "transfer-exact.batch-sparse-64-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.29999999701977,
+      "p99": 50.29999999701977
+    },
+    "transfer-exact.batch-sparse-64-4.queueAgeMs": {
+      "n": 28,
+      "p50": 1.7000000029802322,
+      "p95": 7.200000002980232,
+      "p99": 7.699999999254942
+    },
+    "transfer-exact.batch-sparse-64-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.29999999701977,
+      "p99": 50.29999999701977
+    },
+    "transfer-exact.batch-sparse-64-8.readyRenderMs": {
+      "n": 7,
+      "p50": 66.80000000074506,
+      "p95": 66.90000000223517,
+      "p99": 66.90000000223517
+    },
+    "transfer-exact.batch-sparse-64-8.queueAgeMs": {
+      "n": 56,
+      "p50": 7.400000002235174,
+      "p95": 18.800000000745058,
+      "p99": 19.899999998509884
+    },
+    "transfer-exact.batch-sparse-64-8.firstDrawMs": {
+      "n": 7,
+      "p50": 66.80000000074506,
+      "p95": 66.90000000223517,
+      "p99": 66.90000000223517
+    },
+    "transfer-exact.empty-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "transfer-exact.solid-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 19.900000002235174,
+      "p99": 19.900000002235174
+    },
+    "transfer-exact.checkerboard-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 17.400000002235174,
+      "p95": 19.800000000745058,
+      "p99": 19.800000000745058
+    },
+    "transfer-exact.mixed-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "transfer-exact.mixed-16.walk.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "transfer-exact.mixed-16.sprint.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17,
+      "p99": 17
+    },
+    "transfer-exact.mixed-16.teleport.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "transfer-exact.mixed-16.oscillate.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "transfer-exact.mixed-16.brush.maxFrameGapMs": {
+      "n": 70,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 17.300000000745058
+    },
+    "transfer-exact.mixed-16.brush-2.maxFrameGapMs": {
+      "n": 28,
+      "p50": 16.699999999254942,
+      "p95": 16.900000002235174,
+      "p99": 17.300000000745058
+    },
+    "transfer-exact.mixed-16.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 17
+    },
+    "transfer-exact.mixed-32.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 23.100000001490116,
+      "p99": 23.100000001490116
+    },
+    "transfer-exact.mixed-32.walk.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17,
+      "p99": 17
+    },
+    "transfer-exact.mixed-32.sprint.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "transfer-exact.mixed-32.teleport.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "transfer-exact.mixed-32.oscillate.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "transfer-exact.mixed-32.brush.maxFrameGapMs": {
+      "n": 70,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 17.100000001490116
+    },
+    "transfer-exact.mixed-32.brush-2.maxFrameGapMs": {
+      "n": 28,
+      "p50": 16.699999999254942,
+      "p95": 16.900000002235174,
+      "p99": 17.100000001490116
+    },
+    "transfer-exact.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.699999999254942,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "transfer-exact.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "transfer-exact.batch-mixed-16-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17.100000001490116,
+      "p99": 17.100000001490116
+    },
+    "transfer-exact.batch-mixed-16-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "transfer-exact.batch-mixed-32-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "transfer-exact.batch-mixed-32-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "transfer-exact.batch-mixed-32-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 20.199999999254942,
+      "p95": 22.400000002235174,
+      "p99": 22.400000002235174
+    },
+    "transfer-exact.batch-sparse-64-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "transfer-exact.batch-sparse-64-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "transfer-exact.batch-sparse-64-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 18.100000001490116,
+      "p99": 18.100000001490116
+    },
+    "auto.empty-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "auto.empty-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 1.6000000014901161,
+      "p95": 1.8999999985098839,
+      "p99": 2.100000001490116
+    },
+    "auto.solid-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 101.69999999925494,
+      "p95": 102.19999999925494,
+      "p99": 102.19999999925494
+    },
+    "auto.solid-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 20.5,
+      "p95": 33.30000000074506,
+      "p99": 33.5
+    },
+    "auto.solid-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 101.69999999925494,
+      "p95": 102.19999999925494,
+      "p99": 102.19999999925494
+    },
+    "auto.checkerboard-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 134,
+      "p95": 134.10000000149012,
+      "p99": 134.10000000149012
+    },
+    "auto.checkerboard-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 13.800000000745058,
+      "p95": 35.399999998509884,
+      "p99": 35.79999999701977
+    },
+    "auto.checkerboard-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 134,
+      "p95": 134.10000000149012,
+      "p99": 134.10000000149012
+    },
+    "auto.mixed-16.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 67.10000000149012,
+      "p95": 67.19999999925494,
+      "p99": 67.19999999925494
+    },
+    "auto.mixed-16.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 16.699999999254942,
+      "p95": 20.899999998509884,
+      "p99": 21.5
+    },
+    "auto.mixed-16.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 67.10000000149012,
+      "p95": 67.19999999925494,
+      "p99": 67.19999999925494
+    },
+    "auto.mixed-16.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 33.600000001490116
+    },
+    "auto.mixed-16.brush.queueAgeMs": {
+      "n": 224,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.5
+    },
+    "auto.mixed-16.brush.firstDrawMs": {
+      "n": 70,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 33.600000001490116
+    },
+    "auto.mixed-16.brush.inputToFrameMs": {
+      "n": 70,
+      "p50": 15.700000002980232,
+      "p95": 16,
+      "p99": 16.100000001490116
+    },
+    "auto.mixed-16.brush-2.readyRenderMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "auto.mixed-16.brush-2.queueAgeMs": {
+      "n": 56,
+      "p50": 0.19999999925494194,
+      "p95": 0.4000000022351742,
+      "p99": 2.199999999254942
+    },
+    "auto.mixed-16.brush-2.firstDrawMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "auto.mixed-16.brush-2.inputToFrameMs": {
+      "n": 28,
+      "p50": 15.699999999254942,
+      "p95": 16.099999997764826,
+      "p99": 16.100000001490116
+    },
+    "auto.mixed-16.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 33.400000002235174,
+      "p95": 33.600000001490116,
+      "p99": 33.600000001490116
+    },
+    "auto.mixed-16.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.5
+    },
+    "auto.mixed-16.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 33.400000002235174,
+      "p95": 33.600000001490116,
+      "p99": 33.600000001490116
+    },
+    "auto.mixed-16.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.700000002980232,
+      "p95": 16,
+      "p99": 16.099999997764826
+    },
+    "auto.mixed-32.initial.readyRenderMs": {
+      "n": 7,
+      "p50": 66.89999999850988,
+      "p95": 67.09999999776483,
+      "p99": 67.09999999776483
+    },
+    "auto.mixed-32.initial.queueAgeMs": {
+      "n": 56,
+      "p50": 0.8000000007450581,
+      "p95": 10.399999998509884,
+      "p99": 11
+    },
+    "auto.mixed-32.initial.firstDrawMs": {
+      "n": 7,
+      "p50": 66.89999999850988,
+      "p95": 67.09999999776483,
+      "p99": 67.09999999776483
+    },
+    "auto.mixed-32.brush.readyRenderMs": {
+      "n": 70,
+      "p50": 33.30000000074506,
+      "p95": 33.600000001490116,
+      "p99": 33.70000000298023
+    },
+    "auto.mixed-32.brush.queueAgeMs": {
+      "n": 224,
+      "p50": 0.3999999985098839,
+      "p95": 0.7000000029802322,
+      "p99": 0.9000000022351742
+    },
+    "auto.mixed-32.brush.firstDrawMs": {
+      "n": 70,
+      "p50": 33.30000000074506,
+      "p95": 33.600000001490116,
+      "p99": 33.70000000298023
+    },
+    "auto.mixed-32.brush.inputToFrameMs": {
+      "n": 70,
+      "p50": 15.699999999254942,
+      "p95": 16,
+      "p99": 16.399999998509884
+    },
+    "auto.mixed-32.brush-2.readyRenderMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "auto.mixed-32.brush-2.queueAgeMs": {
+      "n": 56,
+      "p50": 0.30000000074505806,
+      "p95": 0.4000000022351742,
+      "p99": 0.5
+    },
+    "auto.mixed-32.brush-2.firstDrawMs": {
+      "n": 28,
+      "p50": 33.30000000074506,
+      "p95": 33.5,
+      "p99": 33.5
+    },
+    "auto.mixed-32.brush-2.inputToFrameMs": {
+      "n": 28,
+      "p50": 15.800000000745058,
+      "p95": 16,
+      "p99": 16.100000001490116
+    },
+    "auto.mixed-32.brush-4.readyRenderMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 33.70000000298023
+    },
+    "auto.mixed-32.brush-4.queueAgeMs": {
+      "n": 168,
+      "p50": 0.5,
+      "p95": 0.8000000007450581,
+      "p99": 1
+    },
+    "auto.mixed-32.brush-4.firstDrawMs": {
+      "n": 42,
+      "p50": 33.399999998509884,
+      "p95": 33.600000001490116,
+      "p99": 33.70000000298023
+    },
+    "auto.mixed-32.brush-4.inputToFrameMs": {
+      "n": 42,
+      "p50": 15.699999999254942,
+      "p95": 15.900000002235174,
+      "p99": 16.399999998509884
+    },
+    "auto.batch-mixed-16-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "auto.batch-mixed-16-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0,
+      "p95": 0.09999999776482582,
+      "p99": 0.09999999776482582
+    },
+    "auto.batch-mixed-16-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "auto.batch-mixed-16-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.599999997764826,
+      "p99": 50.599999997764826
+    },
+    "auto.batch-mixed-16-4.queueAgeMs": {
+      "n": 28,
+      "p50": 0.19999999925494194,
+      "p95": 0.30000000074505806,
+      "p99": 0.30000000074505806
+    },
+    "auto.batch-mixed-16-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.599999997764826,
+      "p99": 50.599999997764826
+    },
+    "auto.batch-mixed-16-8.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "auto.batch-mixed-16-8.queueAgeMs": {
+      "n": 56,
+      "p50": 0.30000000074505806,
+      "p95": 1.4000000022351742,
+      "p99": 1.699999999254942
+    },
+    "auto.batch-mixed-16-8.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "auto.batch-mixed-32-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "auto.batch-mixed-32-1.queueAgeMs": {
+      "n": 7,
+      "p50": 0.20000000298023224,
+      "p95": 0.30000000074505806,
+      "p99": 0.30000000074505806
+    },
+    "auto.batch-mixed-32-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "auto.batch-mixed-32-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "auto.batch-mixed-32-4.queueAgeMs": {
+      "n": 28,
+      "p50": 0.5,
+      "p95": 0.7000000029802322,
+      "p99": 0.7999999970197678
+    },
+    "auto.batch-mixed-32-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.19999999925494,
+      "p95": 50.20000000298023,
+      "p99": 50.20000000298023
+    },
+    "auto.batch-mixed-32-8.readyRenderMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.19999999925494,
+      "p99": 50.19999999925494
+    },
+    "auto.batch-mixed-32-8.queueAgeMs": {
+      "n": 56,
+      "p50": 0.9000000022351742,
+      "p95": 6.400000002235174,
+      "p99": 7
+    },
+    "auto.batch-mixed-32-8.firstDrawMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.19999999925494,
+      "p99": 50.19999999925494
+    },
+    "auto.batch-sparse-64-1.readyRenderMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.19999999925494,
+      "p99": 50.19999999925494
+    },
+    "auto.batch-sparse-64-1.queueAgeMs": {
+      "n": 7,
+      "p50": 1,
+      "p95": 1.1000000014901161,
+      "p99": 1.1000000014901161
+    },
+    "auto.batch-sparse-64-1.firstDrawMs": {
+      "n": 7,
+      "p50": 50.099999997764826,
+      "p95": 50.19999999925494,
+      "p99": 50.19999999925494
+    },
+    "auto.batch-sparse-64-4.readyRenderMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "auto.batch-sparse-64-4.queueAgeMs": {
+      "n": 28,
+      "p50": 2.300000000745058,
+      "p95": 8.100000001490116,
+      "p99": 8.300000000745058
+    },
+    "auto.batch-sparse-64-4.firstDrawMs": {
+      "n": 7,
+      "p50": 50.100000001490116,
+      "p95": 50.30000000074506,
+      "p99": 50.30000000074506
+    },
+    "auto.batch-sparse-64-8.readyRenderMs": {
+      "n": 7,
+      "p50": 66.80000000074506,
+      "p95": 66.90000000223517,
+      "p99": 66.90000000223517
+    },
+    "auto.batch-sparse-64-8.queueAgeMs": {
+      "n": 56,
+      "p50": 7.800000000745058,
+      "p95": 19.300000000745058,
+      "p99": 20.199999999254942
+    },
+    "auto.batch-sparse-64-8.firstDrawMs": {
+      "n": 7,
+      "p50": 66.80000000074506,
+      "p95": 66.90000000223517,
+      "p99": 66.90000000223517
+    },
+    "auto.empty-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "auto.solid-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "auto.checkerboard-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 17.699999999254942,
+      "p95": 19.399999998509884,
+      "p99": 19.399999998509884
+    },
+    "auto.mixed-16.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "auto.mixed-16.walk.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 17.099999997764826,
+      "p99": 17.099999997764826
+    },
+    "auto.mixed-16.sprint.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17.300000000745058,
+      "p99": 17.300000000745058
+    },
+    "auto.mixed-16.teleport.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "auto.mixed-16.oscillate.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 17,
+      "p99": 17
+    },
+    "auto.mixed-16.brush.maxFrameGapMs": {
+      "n": 70,
+      "p50": 16.700000002980232,
+      "p95": 16.899999998509884,
+      "p99": 17
+    },
+    "auto.mixed-16.brush-2.maxFrameGapMs": {
+      "n": 28,
+      "p50": 16.700000002980232,
+      "p95": 16.899999998509884,
+      "p99": 17
+    },
+    "auto.mixed-16.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.700000002980232,
+      "p95": 16.800000000745058,
+      "p99": 16.899999998509884
+    },
+    "auto.mixed-32.initial.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17,
+      "p99": 17
+    },
+    "auto.mixed-32.walk.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.899999998509884,
+      "p95": 17.600000001490116,
+      "p99": 17.600000001490116
+    },
+    "auto.mixed-32.sprint.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17,
+      "p99": 17
+    },
+    "auto.mixed-32.teleport.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "auto.mixed-32.oscillate.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "auto.mixed-32.brush.maxFrameGapMs": {
+      "n": 70,
+      "p50": 16.700000002980232,
+      "p95": 16.800000000745058,
+      "p99": 17.300000000745058
+    },
+    "auto.mixed-32.brush-2.maxFrameGapMs": {
+      "n": 28,
+      "p50": 16.700000002980232,
+      "p95": 16.800000000745058,
+      "p99": 16.900000002235174
+    },
+    "auto.mixed-32.brush-4.maxFrameGapMs": {
+      "n": 42,
+      "p50": 16.700000002980232,
+      "p95": 16.800000000745058,
+      "p99": 17.300000000745058
+    },
+    "auto.batch-mixed-16-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "auto.batch-mixed-16-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "auto.batch-mixed-16-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "auto.batch-mixed-32-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.700000002980232,
+      "p95": 16.899999998509884,
+      "p99": 16.899999998509884
+    },
+    "auto.batch-mixed-32-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "auto.batch-mixed-32-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 17.800000000745058,
+      "p95": 20.199999999254942,
+      "p99": 20.199999999254942
+    },
+    "auto.batch-sparse-64-1.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.900000002235174,
+      "p99": 16.900000002235174
+    },
+    "auto.batch-sparse-64-4.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.799999997019768,
+      "p95": 16.800000000745058,
+      "p99": 16.800000000745058
+    },
+    "auto.batch-sparse-64-8.maxFrameGapMs": {
+      "n": 7,
+      "p50": 16.800000000745058,
+      "p95": 17.699999999254942,
+      "p99": 17.699999999254942
+    }
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "order": [
+        "scalar",
+        "transfer-exact",
+        "auto"
+      ],
+      "admission": {
+        "scalar": {
+          "peakJobs": 1,
+          "peakInputBytes": 287496,
+          "peakReservedOutputBytes": 67108864,
+          "scalar": 182,
+          "transfer": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "workerHandlers": 0,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 0,
+          "retries": 0,
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "transfer-exact": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 0,
+          "transfer": 182,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "auto": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 28,
+          "transfer": 154,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        }
+      }
+    },
+    {
+      "block": 2,
+      "order": [
+        "transfer-exact",
+        "auto",
+        "scalar"
+      ],
+      "admission": {
+        "transfer-exact": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 0,
+          "transfer": 182,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "auto": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 26,
+          "transfer": 156,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "scalar": {
+          "peakJobs": 1,
+          "peakInputBytes": 287496,
+          "peakReservedOutputBytes": 67108864,
+          "scalar": 182,
+          "transfer": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "workerHandlers": 0,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 0,
+          "retries": 0,
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        }
+      }
+    },
+    {
+      "block": 3,
+      "order": [
+        "auto",
+        "scalar",
+        "transfer-exact"
+      ],
+      "admission": {
+        "auto": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 26,
+          "transfer": 156,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "scalar": {
+          "peakJobs": 1,
+          "peakInputBytes": 287496,
+          "peakReservedOutputBytes": 67108864,
+          "scalar": 182,
+          "transfer": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "workerHandlers": 0,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 0,
+          "retries": 0,
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "transfer-exact": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 0,
+          "transfer": 182,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        }
+      }
+    },
+    {
+      "block": 4,
+      "order": [
+        "transfer-exact",
+        "scalar",
+        "auto"
+      ],
+      "admission": {
+        "transfer-exact": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 0,
+          "transfer": 182,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "scalar": {
+          "peakJobs": 1,
+          "peakInputBytes": 287496,
+          "peakReservedOutputBytes": 67108864,
+          "scalar": 182,
+          "transfer": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "workerHandlers": 0,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 0,
+          "retries": 0,
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "auto": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 26,
+          "transfer": 156,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        }
+      }
+    },
+    {
+      "block": 5,
+      "order": [
+        "scalar",
+        "auto",
+        "transfer-exact"
+      ],
+      "admission": {
+        "scalar": {
+          "peakJobs": 1,
+          "peakInputBytes": 287496,
+          "peakReservedOutputBytes": 67108864,
+          "scalar": 182,
+          "transfer": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "workerHandlers": 0,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 0,
+          "retries": 0,
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "auto": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 26,
+          "transfer": 156,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "transfer-exact": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 0,
+          "transfer": 182,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        }
+      }
+    },
+    {
+      "block": 6,
+      "order": [
+        "auto",
+        "transfer-exact",
+        "scalar"
+      ],
+      "admission": {
+        "auto": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 26,
+          "transfer": 156,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "transfer-exact": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 0,
+          "transfer": 182,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "scalar": {
+          "peakJobs": 1,
+          "peakInputBytes": 287496,
+          "peakReservedOutputBytes": 67108864,
+          "scalar": 182,
+          "transfer": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "workerHandlers": 0,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 0,
+          "retries": 0,
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        }
+      }
+    },
+    {
+      "block": 7,
+      "order": [
+        "scalar",
+        "transfer-exact",
+        "auto"
+      ],
+      "admission": {
+        "scalar": {
+          "peakJobs": 1,
+          "peakInputBytes": 287496,
+          "peakReservedOutputBytes": 67108864,
+          "scalar": 182,
+          "transfer": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "workerHandlers": 0,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 0,
+          "retries": 0,
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "transfer-exact": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 0,
+          "transfer": 182,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        },
+        "auto": {
+          "peakJobs": 4,
+          "peakInputBytes": 574992,
+          "peakReservedOutputBytes": 134217728,
+          "scalar": 28,
+          "transfer": 154,
+          "workersStarted": 4,
+          "workersStopped": 0,
+          "workerHandlers": 12,
+          "abortListeners": 0,
+          "cancelledBefore": 0,
+          "cancelledQueued": 0,
+          "cancelledCompute": 0,
+          "faults": 0,
+          "replacements": 0,
+          "peakDecodeBytes": 2138176,
+          "retries": 0,
+          "pool": {
+            "admitted": 0,
+            "admittedBytes": 0,
+            "waiting": 0,
+            "running": 0
+          },
+          "upload": {
+            "peakJobs": 8,
+            "peakBytes": 6961012,
+            "oversized": 0,
+            "discardedMeshes": 0
+          },
+          "uploadBudget": {
+            "jobs": 32,
+            "bytes": 8388608
+          }
+        }
+      }
+    }
+  ]
+}

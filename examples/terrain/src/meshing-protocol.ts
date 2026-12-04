@@ -21,6 +21,6 @@ export function reserveMeshBytes(side: number, format: TransferFormat) {
 }
 
 export type Request = { type: 'ping'; buffer: ArrayBuffer }
-  | { type: 'mesh'; id: number; input: ChunkInput; format: TransferFormat };
+  | { type: 'mesh'; id: number; input: ChunkInput; format: TransferFormat; crash?: boolean };
 export type Reply = { type: 'ready'; buffer: ArrayBuffer } | { type: 'error'; id: number; message: string }
   | { type: 'mesh'; id: number; buffer: ArrayBuffer; work: ReturnType<typeof meshChunk>['work']; packMs: number; writer: WriterAccounting };

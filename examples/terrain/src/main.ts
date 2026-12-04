@@ -51,8 +51,22 @@ type BuildResult = Awaited<ReturnType<typeof mesher.build>>[number];
 let updates: ReturnType<typeof createDirtyMeshing<BuildResult, Awaited<ReturnType<typeof submitMeshes>>[number]>> | undefined;
 let waiter: { ready: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
 const uploadBudget = { jobs: 32, bytes: 8 * 1024 * 1024 };
-const uploadStats = { peakJobs: 0, peakBytes: 0, oversized: 0 };
-const yieldFrame = () => new Promise<unknown>(resolve => requestAnimationFrame(resolve));
+const uploadStats = { peakJobs: 0, peakBytes: 0, oversized: 0, discardedMeshes: 0 };
+let cancelAtUploadBoundary = false;
+function yieldFrame(signal: AbortSignal) {
+  signal.throwIfAborted();
+  return new Promise<void>((resolve, reject) => {
+    const handle = requestAnimationFrame(() => {
+      signal.removeEventListener('abort', abort);
+      resolve();
+    });
+    const abort = () => {
+      cancelAnimationFrame(handle);
+      reject(signal.reason);
+    };
+    signal.addEventListener('abort', abort, { once: true });
+  });
+}
 
 const resources = () => ({ meshes: scene.meshes.length, geometries: scene.geometries.length });
 const resize = () => engine.resize();
@@ -120,7 +134,10 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
   const traces = [];
   let frameJobs = 0, frameBytes = 0;
   const discard = () => {
-    for (const { mesh } of next.values()) remove(mesh);
+    for (const { mesh } of next.values()) {
+      if (mesh) uploadStats.discardedMeshes++;
+      remove(mesh);
+    }
     next.clear();
   };
   function check() {
@@ -143,7 +160,11 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
       const attributes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length);
       const estimate = attributes + geometry.indices.length * (isMeshBuffers(geometry) ? geometry.indices.BYTES_PER_ELEMENT : 4);
       if (frameJobs && (frameJobs >= uploadBudget.jobs || frameBytes + estimate > uploadBudget.bytes)) {
-        await yieldFrame();
+        if (cancelAtUploadBoundary) {
+          cancelAtUploadBoundary = false;
+          clear();
+        }
+        await yieldFrame(signal);
         check();
         frameJobs = frameBytes = 0;
       }
@@ -213,7 +234,7 @@ function terrainPriorities(current: World, ids: readonly number[], edits: Readon
 function terrainUpdates() {
   const current = world;
   return updates ??= createDirtyMeshing(flush => { requestAnimationFrame(flush); },
-    (ids, signal, edits) => mesher.build(current, ids, yieldFrame, signal, id => {
+    (ids, signal, edits) => mesher.build(current, ids, () => yieldFrame(signal), signal, id => {
       const previous = published.get(id);
       return previous && current.dirtyPlanes(id, previous.epoch);
     }, terrainPriorities(current, ids, edits)),
@@ -406,6 +427,9 @@ if (query.get('terrain-benchmark') === '1') {
     reset, rebuild, move, brush, edit, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
     updateStatus: () => updates?.status(),
     admissionStatus: () => ({ ...mesher.status().window, upload: { ...uploadStats }, uploadBudget }),
+    injectWorkerFaults: (count: number) => mesher.injectFaults(count),
+    cancelNextUpload: () => { cancelAtUploadBoundary = true; },
+    closeWorkers: () => { mesher.close(); return mesher.status().window; },
     async aim(x: number, z: number) {
       camera.alpha = -Math.PI / 2;
       pose(x, z);

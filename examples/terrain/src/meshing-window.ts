@@ -14,14 +14,14 @@ export type WindowStats = { peakJobs: number; peakInputBytes: number; peakReserv
 
 /** Pending entries contain only plans. Halo and packet budgets are reserved before run opens one. */
 export async function runMeshingWindow<Plan extends WindowPlan, Result>(plans: readonly Plan[], limits: WindowLimits,
-  run: (plan: Plan, queue: QueueSample) => Promise<Result>, stats: WindowStats, signal?: AbortSignal, now = performance.now.bind(performance)) {
+  run: (plan: Plan, queue: QueueSample) => Promise<Result>, stats: WindowStats, signal?: AbortSignal,
+  now = () => performance.now(), enqueuedAt = now()) {
   signal?.throwIfAborted();
   for (const plan of plans) {
     if (plan.inputBytes > limits.inputBytes || plan.outputBytes > limits.outputBytes || limits.jobs < 1) {
       throw new RangeError('Terrain job exceeds its admission window');
     }
   }
-  const enqueuedAt = now();
   const pending = plans.map((plan, index) => ({ plan, index }));
   const results: Result[] = Array(plans.length);
   const active = new Set<Promise<void>>();

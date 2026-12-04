@@ -167,7 +167,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
     const timeOrigin = await page.evaluate(() => window.__voxkeraTerrain.timeOrigin);
     const write = event => record({ block, timeOrigin, ...event });
     const work = [], memorySamples = [];
-    const compare = settings.compareMeshing || settings.compareBuffers;
+    const compare = settings.compareMeshing || settings.compareBuffers || settings.compareScheduler;
     let expectedBytes = 0;
     const inputDuringBuild = { total: 0, queued: 0 };
     const snapshot = async label => {
@@ -187,7 +187,7 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
       write({ operation: 'memory', ...result });
     };
     const golden = async label => {
-      if (!settings.compareBuffers || block !== 1) return;
+      if ((!settings.compareBuffers && !settings.compareScheduler) || block !== 1) return;
       const pixels = await page.locator('#terrain').screenshot();
       const sha256 = createHash('sha256').update(pixels).digest('hex');
       if (goldenHashes.has(label)) assert.equal(sha256, goldenHashes.get(label), `Different pixels in ${label}`);
@@ -305,7 +305,8 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
           account(setup);
           const attempt = await page.evaluate(() => window.__voxkeraTerrain.rebuild());
           assert.equal(attempt.chunks.length, count);
-          assert.ok(attempt.chunks.every(chunk => chunk.backend === backend));
+          assert.ok(attempt.chunks.every(chunk => backend === 'auto' ? ['scalar', 'transfer-exact'].includes(chunk.backend)
+            : chunk.backend === backend));
           const active = attempt.chunks.filter(chunk => chunk.quads).map(chunk => chunk.chunk);
           assert.equal(active.length, fixture === 'empty' ? 0 : count);
           checkRender(attempt.rendered, active);
@@ -327,7 +328,17 @@ export async function replayTerrain(browser, origin, block, settings, sample, re
     assert.ok(telemetry.frames.some(frame => frame.drawCalls > 0));
     assert.deepEqual(errors, []);
     write({ operation: 'diagnostics', ...telemetry, expectedBytes, inputDuringBuild });
-    return { block, cases, diagnostic: { memory: memorySamples, gpu, inputDuringBuild, expectedBytes } };
+    const admission = settings.compareScheduler ? await page.evaluate(() => window.__voxkeraTerrain.admissionStatus()) : undefined;
+    if (admission) {
+      assert.ok(admission.peakJobs <= settings.workers && admission.peakInputBytes <= 8 * 1024 ** 2);
+      assert.ok(admission.peakReservedOutputBytes <= 128 * 1024 ** 2 && admission.peakDecodeBytes <= 64 * 1024 ** 2);
+      assert.ok(admission.upload.peakJobs <= admission.uploadBudget.jobs);
+      if (!admission.upload.oversized) assert.ok(admission.upload.peakBytes <= admission.uploadBudget.bytes);
+      assert.equal(admission.abortListeners, 0);
+      if (backend === 'auto') assert.ok(admission.scalar > 0 && admission.transfer > 0, 'Auto must exercise both backends');
+      write({ operation: 'admission', ...admission });
+    }
+    return { block, cases, diagnostic: { memory: memorySamples, gpu, inputDuringBuild, expectedBytes }, admission };
   } finally {
     try { await memory?.close(); }
     finally { await context.close(); }
@@ -382,6 +393,62 @@ async function checkIndexWidths(browser, origin) {
   } finally { await page.context().close(); }
 }
 
+async function checkSchedulerRecovery(browser, origin) {
+  const exact = origin + '/?terrain-benchmark=1&mesh-backend=transfer-exact&mesh-workers=2';
+  const page = await browser.newPage();
+  try {
+    await page.goto(exact);
+    await page.waitForFunction(() => window.__voxkeraTerrain);
+    const result = await page.evaluate(async () => {
+      const terrain = window.__voxkeraTerrain;
+      await terrain.reset('mixed', 32, 417, 1);
+      const baseline = (await terrain.inspect()).meshHashes;
+      terrain.injectWorkerFaults(1);
+      await terrain.rebuild();
+      const oneFailure = { hashes: (await terrain.inspect()).meshHashes, stats: terrain.admissionStatus() };
+      terrain.injectWorkerFaults(2);
+      const exhausted = await terrain.rebuild().then(() => null, error => String(error));
+      const twoFailures = { hashes: (await terrain.inspect()).meshHashes, stats: terrain.admissionStatus() };
+      await terrain.rebuild();
+      const recovered = (await terrain.inspect()).meshHashes;
+      const raced = await terrain.race({ points: [[15, 8, 15]] }, { points: [[15, 8, 15]] });
+      await terrain.inspect();
+      const stopped = await terrain.closeWorkers();
+      return { baseline, oneFailure, exhausted, twoFailures, recovered, raced, stopped };
+    });
+    assert.deepEqual(result.oneFailure.hashes, result.baseline);
+    assert.equal(result.oneFailure.stats.retries, 1);
+    assert.equal(result.oneFailure.stats.faults, 1);
+    assert.match(result.exhausted, /Injected terrain worker fault/);
+    assert.equal(result.twoFailures.stats.retries, 2, 'The same job gets one retry');
+    assert.equal(result.twoFailures.stats.faults, 3);
+    assert.deepEqual(result.twoFailures.hashes, result.baseline);
+    assert.deepEqual(result.recovered, result.baseline);
+    assert.ok(result.stopped.cancelledCompute > 0, 'A transferred job must be cancelled while in flight');
+    assert.ok(result.raced.scheduler.discarded > 0 && result.raced.chunks.every(chunk => chunk.epoch === result.raced.epoch));
+    assert.equal(result.stopped.workersStarted, result.stopped.workersStopped);
+    assert.equal(result.stopped.workerHandlers, 0);
+    assert.equal(result.stopped.abortListeners, 0);
+
+    await page.goto(exact + '&mesh-update=brick');
+    await page.waitForFunction(() => window.__voxkeraTerrain);
+    const upload = await page.evaluate(async () => {
+      const terrain = window.__voxkeraTerrain;
+      await terrain.reset('mixed', 16, 417);
+      terrain.cancelNextUpload();
+      const aborted = await terrain.rebuild().then(() => null, error => error.name);
+      const cleared = terrain.memoryState();
+      await terrain.rebuild();
+      await terrain.inspect();
+      return { aborted, cleared, stats: terrain.admissionStatus(), recovered: terrain.memoryState() };
+    });
+    assert.equal(upload.aborted, 'AbortError');
+    assert.deepEqual(upload.cleared, { meshes: 0, geometries: 0, geometryBytes: 0 });
+    assert.ok(upload.stats.upload.discardedMeshes > 0 && upload.recovered.meshes > 0);
+    return { ...result, upload };
+  } finally { await page.context().close(); }
+}
+
 async function gcControl(browser, origin, backend, workers) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   let session;
@@ -419,7 +486,9 @@ export async function replayMeshingComparison(browser, origin, block, settings, 
   const bufferModes = ['transfer', 'transfer-packed', 'transfer-exact', 'transfer-grow', 'transfer-scratch'];
   const offset = (block - 1) % bufferModes.length;
   const rotation = block <= bufferModes.length ? bufferModes : [...bufferModes].reverse();
-  const order = settings.compareBuffers ? [...rotation.slice(offset), ...rotation.slice(0, offset)] : orders[(block - 1) % orders.length];
+  const order = settings.compareBuffers ? [...rotation.slice(offset), ...rotation.slice(0, offset)]
+    : orders[(block - 1) % orders.length].map(mode => settings.compareScheduler ?
+      ({ scalar: 'scalar', transfer: 'transfer-exact', 'scalar-sliced': 'auto' })[mode] : mode);
   const modes = {};
   for (const backend of order) {
     const local = new Map();
@@ -434,6 +503,8 @@ export async function replayMeshingComparison(browser, origin, block, settings, 
     console.log(`Terrain comparison block ${block}: ${backend} passed exact mesh checks`);
   }
   const fallback = settings.smoke && block === 1 ? await checkFallback(browser, origin) : undefined;
+  const recovery = settings.compareScheduler && block === 1 ? await checkSchedulerRecovery(browser, origin) : undefined;
+  if (recovery) record({ operation: 'recovery', block, ...recovery });
   if (settings.smoke && settings.compareBuffers && block === 1) await checkIndexWidths(browser, origin);
   let gc;
   if (settings.compareBuffers && !settings.smoke && block === settings.blocks) {
@@ -443,7 +514,7 @@ export async function replayMeshingComparison(browser, origin, block, settings, 
       record({ operation: 'gc-control', block, backend, ...gc[backend] });
     }
   }
-  return { block, order, modes, fallback, gc };
+  return { block, order, modes, fallback, gc, recovery };
 }
 
 const incrementalGoldens = new Map();

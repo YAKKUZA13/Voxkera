@@ -16,6 +16,7 @@ scope.onmessage = ({ data: request }) => {
     scope.postMessage({ type: 'ready', buffer: request.buffer }, [request.buffer]);
     return;
   }
+  if (request.crash) throw new Error('Injected terrain worker fault');
   const { id, input, format } = request;
   try {
     if (![8, 16, 32, 64].includes(input.side) || input.halo.byteLength !== (input.side + 2) ** 3) {

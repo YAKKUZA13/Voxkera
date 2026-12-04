@@ -1,7 +1,7 @@
 import { meshBufferBytes } from './mesh-buffers.js';
 import { meshChunk, prepareChunk } from './mesh.js';
 import { createMeshingPolicy } from './meshing-policy.js';
-import { createMeshingPool, type MeshResult, type Prepared } from './meshing-pool.js';
+import { createMeshingPool, lifecycleStats, TerrainWorkerFault, type MeshResult, type Prepared } from './meshing-pool.js';
 import { MAX_INPUT_BYTES, MAX_JOBS, reserveMeshBytes, type TransferFormat } from './meshing-protocol.js';
 import { MAX_RESIDENT_PACKETS, runMeshingWindow, SupersededMesh,
   type MeshPriority, type QueueSample, type WindowStats } from './meshing-window.js';
@@ -27,27 +27,47 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
   const policy = createMeshingPolicy(globalThis.navigator?.hardwareConcurrency ?? 4);
   const windowStats: WindowStats = { peakJobs: 0, peakInputBytes: 0, peakReservedOutputBytes: 0 };
   const routes = { scalar: 0, transfer: 0 };
+  const lifecycle = lifecycleStats();
+  let closed = false, retries = 0, injectedFaults = 0;
 
-  async function getPool(format: TransferFormat) {
+  async function getPool(format: TransferFormat, signal?: AbortSignal) {
+    signal?.throwIfAborted();
+    if (closed) throw new DOMException('Terrain mesher closed', 'AbortError');
     if (!pool || pool.closed) {
-      const current = createMeshingPool(workers, format);
+      const current = createMeshingPool(workers, format, lifecycle);
       pool = current;
       opening = current.ready.then(ms => { startupMs = ms; }, error => {
+        pool = undefined;
+        if (closed || startupMs !== undefined) throw error;
         fallback = String(error);
         backend = 'scalar';
-        pool = undefined;
       });
     }
-    await opening;
+    if (!signal) await opening;
+    else {
+      let abort!: () => void;
+      const cancellation = new Promise((_, reject) => {
+        abort = () => reject(signal.reason);
+        signal.addEventListener('abort', abort, { once: true });
+        lifecycle.abortListeners++;
+      });
+      try { await Promise.race([opening, cancellation]); }
+      finally {
+        signal.removeEventListener('abort', abort);
+        lifecycle.abortListeners--;
+      }
+    }
     return pool;
   }
 
   return {
     status() { return { requested, backend, fallback, workers: pool?.size ?? 0, startupMs,
-      window: { ...windowStats, peakDecodeBytes: pool?.peakDecodeBytes ?? 0, ...routes } }; },
-    close() { pool?.close(); },
+      window: { ...windowStats, ...routes, ...lifecycle, retries, pool: pool?.status() } }; },
+    close() { closed = true; pool?.close(); },
+    injectFaults(count: number) { injectedFaults = count; },
     build(world: World, ids: readonly number[], yieldFrame: () => Promise<unknown>, signal?: AbortSignal,
       selectPlanes?: (id: number) => MeshPlanes | undefined, priorities?: ReadonlyMap<number, MeshPriority>) {
+      signal?.throwIfAborted();
       const enqueuedAt = performance.now(), epoch = world.epoch;
       const side = world.regionSide;
       const format = isTransfer(requested) ? transferFormats[requested] : 'exact';
@@ -65,6 +85,7 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
       });
       const batchMs = plans.reduce((sum, plan) => sum + plan.estimate.ms, 0);
       const execute = turn.then(async () => {
+        if (closed) throw new DOMException('Terrain mesher closed', 'AbortError');
         let lastScalarYield = performance.now(), scalarCount = 0;
         const run = async (plan: typeof plans[number], queue: QueueSample) => {
           signal?.throwIfAborted();
@@ -74,24 +95,34 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
               !!pool && !pool.closed && startupMs !== undefined, performance.now() - enqueuedAt, plan.priority())
               ? 'transfer-exact' : 'scalar';
           }
-          const workerPool = isTransfer(selected) ? await getPool(format) : undefined;
-          if (!workerPool && isTransfer(selected)) selected = 'scalar';
-          if (!workerPool && (selected === 'scalar-sliced' ? scalarCount > 0
-            : (requested === 'auto' || fallback) && performance.now() - lastScalarYield >= 4)) {
-            await yieldFrame();
-            lastScalarYield = performance.now();
-          }
-          signal?.throwIfAborted();
-          const job = plan.open();
-          let result;
-          if (workerPool) {
-            routes.transfer++;
-            [result] = await workerPool.submit([job]);
-          } else {
+          async function attempt() {
+            const workerPool = isTransfer(selected) ? await getPool(format, signal) : undefined;
+            if (!workerPool && isTransfer(selected)) selected = 'scalar';
+            if (!workerPool && (selected === 'scalar-sliced' ? scalarCount > 0
+              : (requested === 'auto' || fallback) && performance.now() - lastScalarYield >= 4)) {
+              await yieldFrame();
+              lastScalarYield = performance.now();
+            }
+            signal?.throwIfAborted();
+            const job = plan.open();
+            if (workerPool) {
+              routes.transfer++;
+              const crash = injectedFaults > 0;
+              if (crash) injectedFaults--;
+              const [result] = await workerPool.submit([job], signal, crash);
+              return { job, result };
+            }
             routes.scalar++;
             scalarCount++;
-            result = scalar(job, queue);
+            return { job, result: scalar(job) };
           }
+          const { job, result } = await attempt().catch(error => {
+            signal?.throwIfAborted();
+            if (!(error instanceof TerrainWorkerFault) || closed) throw error;
+            retries++;
+            // The first halo may be detached. The retry takes a fresh snapshot after checking the same versions.
+            return attempt();
+          });
           const { geometry, work, dispatchAt, receivedAt, packMs, materializeMs, outputTransferBytes, writer } = result;
           const { input, haloMs, ...trace } = job;
           if (requested === 'auto') policy.observe(plan.profile, work.voxelMs + work.meshMs + work.clipMs, meshBufferBytes(geometry.materialIds.length));
@@ -103,7 +134,7 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
         };
         const jobs = backend === 'scalar' || backend === 'scalar-sliced' ? 1 : Math.min(MAX_JOBS, workers);
         return runMeshingWindow(plans, { jobs, inputBytes: MAX_INPUT_BYTES, outputBytes: MAX_RESIDENT_PACKETS },
-          run, windowStats, signal, () => performance.now());
+          run, windowStats, signal, () => performance.now(), enqueuedAt);
       });
       turn = execute.then(() => {}, () => {});
       return execute;
@@ -115,9 +146,8 @@ function isTransfer(backend: TerrainBackend): backend is TransferBackend {
   return Object.hasOwn(transferFormats, backend);
 }
 
-function scalar(job: Prepared, queue: QueueSample): MeshResult {
+function scalar(job: Prepared): MeshResult {
   const dispatchAt = performance.now();
   const { geometry, work } = meshChunk(job.input);
-  return { geometry, work, dispatchAt, receivedAt: performance.now(), packMs: 0, materializeMs: 0,
-    outputTransferBytes: 0, pendingChunks: queue.pendingChunks, pendingBytes: queue.pendingBytes };
+  return { geometry, work, dispatchAt, receivedAt: performance.now(), packMs: 0, materializeMs: 0, outputTransferBytes: 0 };
 }

@@ -11,7 +11,7 @@ export function createDirtyMeshing<Result extends VersionedResult, Published>(
 ) {
   const pending = new Set<number>();
   const pendingEdits = new Set<number>();
-  const controller = new AbortController();
+  let active: { ids: ReadonlySet<number>; controller: AbortController } | undefined;
   const waiters: { resolve: (value: Published[]) => void; reject: (error: unknown) => void }[] = [];
   let published: Published[] = [];
   let scheduled = false, running = false, closed = false, batches = 0, discarded = 0, coalesced = 0;
@@ -31,9 +31,12 @@ export function createDirtyMeshing<Result extends VersionedResult, Published>(
     pending.clear();
     pendingEdits.clear();
     batches++;
+    const controller = new AbortController();
+    active = { ids: new Set(ids), controller };
     try {
       const results = await build(ids, controller.signal, edits);
       if (closed) return;
+      controller.signal.throwIfAborted();
       const current = () => results.every(({ trace }) => isCurrent(trace.chunk, trace.dependencies));
       if (!current()) throw new SupersededMesh();
       const submitted = publish(results, controller.signal, current);
@@ -50,6 +53,7 @@ export function createDirtyMeshing<Result extends VersionedResult, Published>(
         return;
       }
     } finally {
+      active = undefined;
       running = false;
     }
     if (pending.size) requestFlush();
@@ -64,6 +68,7 @@ export function createDirtyMeshing<Result extends VersionedResult, Published>(
     status() { return { batches, discarded, coalesced, pending: pending.size, running }; },
     enqueue(ids: readonly number[], edit = false) {
       if (closed) return Promise.reject(new DOMException('Terrain build was superseded', 'AbortError'));
+      if (edit && active && ids.some(id => active?.ids.has(id))) active.controller.abort(new SupersededMesh());
       for (const id of ids) {
         if (pending.has(id)) coalesced++;
         pending.add(id);
@@ -76,7 +81,7 @@ export function createDirtyMeshing<Result extends VersionedResult, Published>(
     },
     close() {
       closed = true;
-      controller.abort();
+      active?.controller.abort(new DOMException('Terrain build was superseded', 'AbortError'));
       pending.clear();
       pendingEdits.clear();
       published = [];
