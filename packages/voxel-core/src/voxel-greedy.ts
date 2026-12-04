@@ -1,4 +1,5 @@
-import { mapField, voxelBounds, type Cell, type CellLookup } from './greedy-field.js';
+import { mapField, voxelBounds, type Cell, type CellLookup, type VoxelBounds } from './greedy-field.js';
+import { hybridField } from './greedy-palette.js';
 import type { GreedyGeometry, Voxel } from './types.js';
 import { AO_FACTORS, FACE_TINT_BOTTOM, FACE_TINT_SIDE, FACE_TINT_TOP } from './voxel-helpers.js';
 
@@ -35,12 +36,12 @@ export function createGreedyScratch() {
 
 /** Unit voxels are rounded to cells. Later entries win at shared coordinates. */
 export function computeGreedyGeometry(voxels: Voxel[], flat: boolean): GreedyGeometry {
-  return meshGreedy(voxels, flat);
+  return meshGreedy(voxels, flat, { field: hybridField });
 }
 
 /** Internal entry point for matched storage experiments and phase measurements. */
 export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
-  field?: typeof mapField | ((voxels: readonly Voxel[], bounds: ReturnType<typeof voxelBounds>) => { get: CellLookup });
+  field?: (voxels: readonly Voxel[], bounds: VoxelBounds) => { get: CellLookup };
   scratch?: ReturnType<typeof createGreedyScratch>; profile?: GreedyProfile;
 } = {}): GreedyGeometry {
   const { profile } = options;
@@ -50,7 +51,7 @@ export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
   if (bounds.hasMaterials) output.materialIds = [];
   if (!voxels.length) return output;
   const field = (options.field ?? mapField)(voxels, bounds);
-  const sparse = bounds.volume > 128 ** 3 && bounds.volume > voxels.length * 16;
+  const sparse = bounds.volume > 4096 && bounds.volume > voxels.length * 16;
   if (profile) {
     profile.lookupMs += profile.now() - start;
     profile.sweep = sparse ? 'sparse' : 'dense';

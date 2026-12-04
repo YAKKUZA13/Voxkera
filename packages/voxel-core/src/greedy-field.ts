@@ -5,6 +5,15 @@ export type Cell = { color: RGB; material: number; mergeBase: number; accent: bo
 export type CellLookup = (x: number, y: number, z: number) => Cell | undefined;
 export type Coordinates = [number, number, number];
 
+function roundedCoordinate(value: number) {
+  const cell = Math.round(value) || 0;
+  // Both integer neighbours and half-integer vertices must be exactly representable.
+  if (!Number.isFinite(value) || Math.abs(cell) >= 2 ** 52) {
+    throw new RangeError('voxel coordinates must support exact half-integer vertices');
+  }
+  return cell;
+}
+
 export function voxelBounds(voxels: readonly Voxel[]) {
   const min: Coordinates = [Infinity, Infinity, Infinity], max: Coordinates = [-Infinity, -Infinity, -Infinity];
   let hasMaterials = false;
@@ -20,14 +29,7 @@ export function voxelBounds(voxels: readonly Voxel[]) {
       throw new Error('voxel material id must be an integer in [0, 65535]');
     }
     hasMaterials ||= voxel.material !== undefined;
-    const x = Math.round(voxel.x) || 0, y = Math.round(voxel.y) || 0, z = Math.round(voxel.z) || 0;
-    // Both integer neighbours and half-integer vertices must be exactly representable.
-    const limit = 2 ** 52 - 1;
-    for (const value of [voxel.x, voxel.y, voxel.z]) {
-      if (!Number.isFinite(value) || Math.abs(Math.round(value)) > limit) {
-        throw new RangeError('voxel coordinates must support exact half-integer vertices');
-      }
-    }
+    const x = roundedCoordinate(voxel.x), y = roundedCoordinate(voxel.y), z = roundedCoordinate(voxel.z);
     min[0] = Math.min(min[0], x); max[0] = Math.max(max[0], x);
     min[1] = Math.min(min[1], y); max[1] = Math.max(max[1], y);
     min[2] = Math.min(min[2], z); max[2] = Math.max(max[2], z);
@@ -48,5 +50,13 @@ export function mapField(voxels: readonly Voxel[]) {
   for (const { x, y, z, color, material } of voxels) {
     cells.set(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`, makeCell(color, material ?? 0));
   }
-  return { get: (x: number, y: number, z: number) => cells.get(`${x},${y},${z}`) };
+  return {
+    get: (x: number, y: number, z: number) => cells.get(`${x},${y},${z}`),
+    set(x: number, y: number, z: number, cell: Pick<Cell, 'color' | 'material'> | undefined) {
+      const key = `${x},${y},${z}`;
+      if (cell) cells.set(key, makeCell(cell.color, cell.material));
+      else cells.delete(key);
+    },
+    stats: () => ({ typedBytes: 0, buildTypedBytes: 0, typedAllocations: 0, entries: cells.size, idBytes: 0 }),
+  };
 }

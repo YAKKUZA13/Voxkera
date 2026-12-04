@@ -1,0 +1,2565 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-04T09:41:09.039Z",
+  "blocks": 7,
+  "repeats": 5,
+  "recipeDigests": {
+    "mixed-16": "df56efd280748cdd622ca2b89f3c60006e03db1b7760a2ac0e61dac05ccac025",
+    "mixed-32": "d5d92da7d6df12c864a42b8800f4da636bd859366f1d45295e7325d95bb010ad",
+    "solid-32": "a5ef3a5bf46afaf4fee6a5514696abbfebc49751dc043122844d5852ddffe911",
+    "checker-16": "300880ec9f87a38c60eeeefb7db57ec886bfe8ab8baf0f2560d523e096e40511",
+    "sparse-32": "2ee423e189ebed952cc74287ac8e7776e1e700a4de4d5ebf544206c79182cf90",
+    "masonry": "fb7c497d562d2bf4cb4cae7d4e4b4e93da7dd286d8540e66bfa6c66dcb5d6cb4"
+  },
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "arch": "x64"
+  },
+  "fixtures": {
+    "mixed-16": {
+      "voxels": 2052,
+      "bounds": [
+        16,
+        13,
+        16
+      ],
+      "volume": 3328,
+      "hash": "fa1ecf69e5f63c2d80df630446532c530b802f7566191e072810ddddc2e0a687",
+      "probes": 1026,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 2.93810000000002,
+            "p95": 3.4832000000000107
+          },
+          "buildMs": {
+            "p50": 0.25729999999998654,
+            "p95": 0.5660000000000309
+          },
+          "sequentialMs": {
+            "p50": 1.7942999999999927,
+            "p95": 2.61869999999999
+          },
+          "randomMs": {
+            "p50": 2.0482999999999834,
+            "p95": 3.3252000000000237
+          },
+          "updateMs": {
+            "p50": 0.36799999999993815,
+            "p95": 0.5401999999999987
+          },
+          "meshesPerSecond": 340.3560123889566,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 127.99463937621833,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 2052,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 88.17149999999992,
+            "count": 5,
+            "totalMs": 0.9640999999828637
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 0.7250999999999976,
+            "p95": 1.4902000000000157
+          },
+          "buildMs": {
+            "p50": 0.05789999999990414,
+            "p95": 0.25
+          },
+          "sequentialMs": {
+            "p50": 0.412900000000036,
+            "p95": 0.4372000000000753
+          },
+          "randomMs": {
+            "p50": 0.42210000000000036,
+            "p95": 0.4714000000000169
+          },
+          "updateMs": {
+            "p50": 0.2381999999998925,
+            "p95": 0.38149999999996
+          },
+          "meshesPerSecond": 1379.1201213625752,
+          "bytesPerVoxel": 1.6218323586744638,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.7342430149447694,
+            "observedArrayBufferBytesPerVoxel": 1.6218323586744638,
+            "typedBytes": 3328,
+            "buildTypedBytes": 11536,
+            "typedAllocations": 2,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.974429223744652,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 25.07619999999997,
+            "count": 1,
+            "totalMs": 0.20129999984055758
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 0.7241000000000213,
+            "p95": 0.9336999999999875
+          },
+          "buildMs": {
+            "p50": 0.06090000000006057,
+            "p95": 0.12249999999994543
+          },
+          "sequentialMs": {
+            "p50": 0.4001999999999839,
+            "p95": 0.48329999999998563
+          },
+          "randomMs": {
+            "p50": 0.40950000000003683,
+            "p95": 0.5188999999999169
+          },
+          "updateMs": {
+            "p50": 0.22400000000004638,
+            "p95": 0.35789999999997235
+          },
+          "meshesPerSecond": 1381.0247203424535,
+          "bytesPerVoxel": 1.8245614035087718,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 1.0474333983105915,
+            "observedArrayBufferBytesPerVoxel": 1.8245614035087718,
+            "typedBytes": 3744,
+            "buildTypedBytes": 11952,
+            "typedAllocations": 3,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.8460830704520927,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 22.697000000000116,
+            "count": 1,
+            "totalMs": 0.5674000000581145
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 2.2339000000000055,
+            "p95": 2.719500000000039
+          },
+          "buildMs": {
+            "p50": 0.14570000000003347,
+            "p95": 0.4741999999999962
+          },
+          "sequentialMs": {
+            "p50": 1.4762999999999238,
+            "p95": 1.752900000000011
+          },
+          "randomMs": {
+            "p50": 1.518199999999979,
+            "p95": 1.7463000000000193
+          },
+          "updateMs": {
+            "p50": 0.4741999999999962,
+            "p95": 0.6242000000000303
+          },
+          "meshesPerSecond": 447.64761179998993,
+          "bytesPerVoxel": 1.746588693957115,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.6461988304093568,
+            "observedArrayBufferBytesPerVoxel": 1.746588693957115,
+            "typedBytes": 3584,
+            "buildTypedBytes": 11792,
+            "typedAllocations": 8,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.2981357196121552,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 72.77850000000012,
+            "count": 4,
+            "totalMs": 0.8165000001899898
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 0.6848999999999705,
+            "p95": 0.953899999999976
+          },
+          "buildMs": {
+            "p50": 0.05570000000000164,
+            "p95": 0.08199999999999363
+          },
+          "sequentialMs": {
+            "p50": 0.37770000000000437,
+            "p95": 0.4117999999999711
+          },
+          "randomMs": {
+            "p50": 0.3813999999999851,
+            "p95": 0.43659999999999854
+          },
+          "updateMs": {
+            "p50": 0.23820000000000618,
+            "p95": 0.3894999999999982
+          },
+          "meshesPerSecond": 1460.067163089565,
+          "bytesPerVoxel": 2.02729044834308,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.9491552956465238,
+            "observedArrayBufferBytesPerVoxel": 1.9129304743339832,
+            "typedBytes": 4160,
+            "buildTypedBytes": 12368,
+            "typedAllocations": 3,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 4.3209008750539795,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 24.023799999999937,
+            "count": 1,
+            "totalMs": 0.4242000002413988
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 0.7261000000000877,
+            "p95": 0.9839000000000055
+          },
+          "buildMs": {
+            "p50": 0.05700000000001637,
+            "p95": 0.07900000000000773
+          },
+          "sequentialMs": {
+            "p50": 0.4057000000000244,
+            "p95": 0.45410000000003947
+          },
+          "randomMs": {
+            "p50": 0.41320000000001755,
+            "p95": 0.4615999999999758
+          },
+          "updateMs": {
+            "p50": 0.23239999999998417,
+            "p95": 0.26789999999999736
+          },
+          "meshesPerSecond": 1377.2207684890225,
+          "bytesPerVoxel": 1.6218323586744638,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.9670240415854451,
+            "observedArrayBufferBytesPerVoxel": 1.6218323586744638,
+            "typedBytes": 3328,
+            "buildTypedBytes": 11536,
+            "typedAllocations": 2,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 4.0436278557665055,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 23.205700000000206,
+            "count": 1,
+            "totalMs": 0.31540000019595027
+          }
+        }
+      }
+    },
+    "mixed-32": {
+      "voxels": 16332,
+      "bounds": [
+        32,
+        21,
+        32
+      ],
+      "volume": 21504,
+      "hash": "6bae3b76314fab169e0e3eb437df1c94f33c59cf7082138a5c5def39ded32468",
+      "probes": 1089,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 20.47699999999986,
+            "p95": 28.95600000000013
+          },
+          "buildMs": {
+            "p50": 1.6928000000002612,
+            "p95": 2.712500000000091
+          },
+          "sequentialMs": {
+            "p50": 2.8563999999996668,
+            "p95": 3.8317000000001826
+          },
+          "randomMs": {
+            "p50": 2.557199999999739,
+            "p95": 3.3930999999997766
+          },
+          "updateMs": {
+            "p50": 0.4455000000002656,
+            "p95": 0.759900000000016
+          },
+          "meshesPerSecond": 48.835278605264776,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 100.11315209404849,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 16332,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 645.6296000000002,
+            "count": 26,
+            "totalMs": 9.762500001117587
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 5.096199999999953,
+            "p95": 5.894599999999855
+          },
+          "buildMs": {
+            "p50": 0.4441999999999098,
+            "p95": 0.5632000000000517
+          },
+          "sequentialMs": {
+            "p50": 0.4411000000000058,
+            "p95": 0.5223999999998341
+          },
+          "randomMs": {
+            "p50": 0.4441999999999098,
+            "p95": 0.5442999999995664
+          },
+          "updateMs": {
+            "p50": 0.21669999999994616,
+            "p95": 0.33779999999978827
+          },
+          "meshesPerSecond": 196.22463796554476,
+          "bytesPerVoxel": 1.316678912564291,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.09429341170707813,
+            "observedArrayBufferBytesPerVoxel": 1.316678912564291,
+            "typedBytes": 21504,
+            "buildTypedBytes": 86832,
+            "typedAllocations": 2,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 4.045519662638005,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 161.6948000000002,
+            "count": 5,
+            "totalMs": 1.5793999992311
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 5.070500000000266,
+            "p95": 7.284400000000005
+          },
+          "buildMs": {
+            "p50": 0.471599999999853,
+            "p95": 0.998600000000124
+          },
+          "sequentialMs": {
+            "p50": 0.4614999999998872,
+            "p95": 0.5899999999999181
+          },
+          "randomMs": {
+            "p50": 0.4614000000001397,
+            "p95": 0.7729999999999109
+          },
+          "updateMs": {
+            "p50": 0.2199000000000524,
+            "p95": 0.47849999999994
+          },
+          "meshesPerSecond": 197.21920915096098,
+          "bytesPerVoxel": 1.4812637766348273,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.10702914523634582,
+            "observedArrayBufferBytesPerVoxel": 1.4812637766348273,
+            "typedBytes": 24192,
+            "buildTypedBytes": 89520,
+            "typedAllocations": 3,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 4.037944090872658,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 164.45670000000064,
+            "count": 5,
+            "totalMs": 1.5483999997377396
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 13.024900000000343,
+            "p95": 14.325599999999895
+          },
+          "buildMs": {
+            "p50": 1.0341000000000804,
+            "p95": 1.3642999999999574
+          },
+          "sequentialMs": {
+            "p50": 1.4551000000001295,
+            "p95": 1.7740000000001146
+          },
+          "randomMs": {
+            "p50": 1.4869000000001051,
+            "p95": 1.7696999999998297
+          },
+          "updateMs": {
+            "p50": 0.5282999999999447,
+            "p95": 0.7707000000000335
+          },
+          "meshesPerSecond": 76.77602131302149,
+          "bytesPerVoxel": 1.473426402155278,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.766348273328435,
+            "observedArrayBufferBytesPerVoxel": 1.473426402155278,
+            "typedBytes": 24064,
+            "buildTypedBytes": 89392,
+            "typedAllocations": 48,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.5708882802850608,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 406.6412,
+            "count": 24,
+            "totalMs": 4.575200000312179
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 4.718700000000126,
+            "p95": 5.570799999999963
+          },
+          "buildMs": {
+            "p50": 0.43280000000004293,
+            "p95": 0.5816999999999553
+          },
+          "sequentialMs": {
+            "p50": 0.3773999999998523,
+            "p95": 0.5124000000000706
+          },
+          "randomMs": {
+            "p50": 0.37969999999995707,
+            "p95": 0.6145000000001346
+          },
+          "updateMs": {
+            "p50": 0.20980000000008658,
+            "p95": 0.36760000000003856
+          },
+          "meshesPerSecond": 211.9227753406602,
+          "bytesPerVoxel": 2.0142052412441833,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.12000979671809944,
+            "observedArrayBufferBytesPerVoxel": 1.5106539309331375,
+            "typedBytes": 32896,
+            "buildTypedBytes": 98224,
+            "typedAllocations": 3,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 4.305433682078943,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 147.54569999999967,
+            "count": 5,
+            "totalMs": 1.594099999871105
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 4.908400000000029,
+            "p95": 6.0395000000003165
+          },
+          "buildMs": {
+            "p50": 0.4367000000002008,
+            "p95": 0.8188999999997577
+          },
+          "sequentialMs": {
+            "p50": 0.44140000000061264,
+            "p95": 0.50649999999996
+          },
+          "randomMs": {
+            "p50": 0.44630000000006476,
+            "p95": 0.5709999999999127
+          },
+          "updateMs": {
+            "p50": 0.21109999999998763,
+            "p95": 0.41340000000036525
+          },
+          "meshesPerSecond": 203.7323771493754,
+          "bytesPerVoxel": 1.316678912564291,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.09478324761204997,
+            "observedArrayBufferBytesPerVoxel": 1.316678912564291,
+            "typedBytes": 21504,
+            "buildTypedBytes": 86832,
+            "typedAllocations": 2,
+            "entries": 3,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 4.138356108836034,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 163.84389999999985,
+            "count": 5,
+            "totalMs": 1.6399000007659197
+          }
+        }
+      }
+    },
+    "solid-32": {
+      "voxels": 32768,
+      "bounds": [
+        32,
+        32,
+        32
+      ],
+      "volume": 32768,
+      "hash": "750714cf34eb50efc7fc225e778531c56f7460975b7750aaec468cb486386ead",
+      "probes": 1024,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 25.47439999999915,
+            "p95": 35.34969999999976
+          },
+          "buildMs": {
+            "p50": 3.8336000000008426,
+            "p95": 4.6163999999989755
+          },
+          "sequentialMs": {
+            "p50": 2.1574000000000524,
+            "p95": 2.6996999999992113
+          },
+          "randomMs": {
+            "p50": 1.9849999999996726,
+            "p95": 3.158300000000054
+          },
+          "updateMs": {
+            "p50": 0.40380000000004657,
+            "p95": 1.4756999999999607
+          },
+          "meshesPerSecond": 39.25509531137273,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 100.011962890625,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 32768,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 730.2183000000005,
+            "count": 29,
+            "totalMs": 9.442199999000877
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 4.561300000001211,
+            "p95": 5.19629999999961
+          },
+          "buildMs": {
+            "p50": 0.9264000000002852,
+            "p95": 1.3387000000002445
+          },
+          "sequentialMs": {
+            "p50": 0.3400000000001455,
+            "p95": 0.4171999999998661
+          },
+          "randomMs": {
+            "p50": 0.3392999999996391,
+            "p95": 0.40059999999903084
+          },
+          "updateMs": {
+            "p50": 0.2080999999998312,
+            "p95": 0.6320999999998094
+          },
+          "meshesPerSecond": 219.2357441956755,
+          "bytesPerVoxel": 1,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.04241943359375,
+            "observedArrayBufferBytesPerVoxel": 1,
+            "typedBytes": 32768,
+            "buildTypedBytes": 163840,
+            "typedAllocations": 2,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 5.745214047247549,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 136.64810000000034,
+            "count": 3,
+            "totalMs": 0.6222000000998378
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 4.66320000000087,
+            "p95": 5.221999999999753
+          },
+          "buildMs": {
+            "p50": 0.9688000000005559,
+            "p95": 1.2899999999999636
+          },
+          "sequentialMs": {
+            "p50": 0.35750000000007276,
+            "p95": 0.402299999999741
+          },
+          "randomMs": {
+            "p50": 0.3526000000001659,
+            "p95": 0.4050999999999476
+          },
+          "updateMs": {
+            "p50": 0.19679999999971187,
+            "p95": 0.28650000000016007
+          },
+          "meshesPerSecond": 214.44501629778122,
+          "bytesPerVoxel": 1.125,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.04962158203125,
+            "observedArrayBufferBytesPerVoxel": 1.125,
+            "typedBytes": 36864,
+            "buildTypedBytes": 167936,
+            "typedAllocations": 3,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 5.51819454873836,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 141.28839999999946,
+            "count": 3,
+            "totalMs": 0.5541999996639788
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 14.659700000000157,
+            "p95": 17.847799999999552
+          },
+          "buildMs": {
+            "p50": 2.3409000000010565,
+            "p95": 2.7861000000002605
+          },
+          "sequentialMs": {
+            "p50": 1.3132999999997992,
+            "p95": 1.4822000000003754
+          },
+          "randomMs": {
+            "p50": 1.4005000000006476,
+            "p95": 1.7071000000014465
+          },
+          "updateMs": {
+            "p50": 0.49939999999878637,
+            "p95": 0.6459999999988213
+          },
+          "meshesPerSecond": 68.2142199362872,
+          "bytesPerVoxel": 1,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.48199462890625,
+            "observedArrayBufferBytesPerVoxel": 1,
+            "typedBytes": 32768,
+            "buildTypedBytes": 163840,
+            "typedAllocations": 65,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.7401692222905745,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 443.4829000000009,
+            "count": 28,
+            "totalMs": 3.9236999987624586
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 4.097999999999956,
+            "p95": 4.4681000000000495
+          },
+          "buildMs": {
+            "p50": 0.8461999999999534,
+            "p95": 1.1657999999997628
+          },
+          "sequentialMs": {
+            "p50": 0.2875999999996566,
+            "p95": 0.31959999999980937
+          },
+          "randomMs": {
+            "p50": 0.2952999999997701,
+            "p95": 0.42809999999917636
+          },
+          "updateMs": {
+            "p50": 0.18659999999908905,
+            "p95": 0.28659999999945285
+          },
+          "meshesPerSecond": 244.0214738897049,
+          "bytesPerVoxel": 1.00390625,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.06781005859375,
+            "observedArrayBufferBytesPerVoxel": 1.00390625,
+            "typedBytes": 32896,
+            "buildTypedBytes": 163968,
+            "typedAllocations": 3,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 6.260202152597201,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 125.22969999999987,
+            "count": 3,
+            "totalMs": 0.5386000000871718
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 4.502300000000105,
+            "p95": 4.985500000000684
+          },
+          "buildMs": {
+            "p50": 0.9201999999995678,
+            "p95": 1.2807000000002517
+          },
+          "sequentialMs": {
+            "p50": 0.3392999999996391,
+            "p95": 0.37740000000030705
+          },
+          "randomMs": {
+            "p50": 0.3404000000009546,
+            "p95": 0.39499999999952706
+          },
+          "updateMs": {
+            "p50": 0.1926999999996042,
+            "p95": 0.23649999999906868
+          },
+          "meshesPerSecond": 222.10869999777375,
+          "bytesPerVoxel": 1,
+          "memory": {
+            "copies": 4,
+            "observedHeapBytesPerVoxel": 0.04351806640625,
+            "observedArrayBufferBytesPerVoxel": 1,
+            "typedBytes": 32768,
+            "buildTypedBytes": 163840,
+            "typedAllocations": 2,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 5.72918223151989,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 137.3766999999989,
+            "count": 3,
+            "totalMs": 0.6094999997876585
+          }
+        }
+      }
+    },
+    "checker-16": {
+      "voxels": 2048,
+      "bounds": [
+        16,
+        16,
+        16
+      ],
+      "volume": 4096,
+      "hash": "46cf48ec4816b234fcd476a728ec6af6e4831bd3642bd602405df49d4ad215e8",
+      "probes": 1024,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 12.247400000000198,
+            "p95": 16.442300000000614
+          },
+          "buildMs": {
+            "p50": 0.24140000000079453,
+            "p95": 0.43289999999979045
+          },
+          "sequentialMs": {
+            "p50": 2.00669999999991,
+            "p95": 2.792600000000675
+          },
+          "randomMs": {
+            "p50": 2.1283000000003085,
+            "p95": 2.805000000000291
+          },
+          "updateMs": {
+            "p50": 0.34790000000066357,
+            "p95": 0.5776000000005297
+          },
+          "meshesPerSecond": 81.64998285350228,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 100.16861979166667,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 2048,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 389.89979999999923,
+            "count": 17,
+            "totalMs": 4.72440000064671
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 5.493800000000192,
+            "p95": 6.794100000000981
+          },
+          "buildMs": {
+            "p50": 0.12190000000009604,
+            "p95": 0.1970999999994092
+          },
+          "sequentialMs": {
+            "p50": 0.3760999999994965,
+            "p95": 0.46340000000054715
+          },
+          "randomMs": {
+            "p50": 0.3778999999994994,
+            "p95": 0.500900000000911
+          },
+          "updateMs": {
+            "p50": 0.18760000000111177,
+            "p95": 0.327900000000227
+          },
+          "meshesPerSecond": 182.02337180093286,
+          "bytesPerVoxel": 2,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.6754557291666666,
+            "observedArrayBufferBytesPerVoxel": 2,
+            "typedBytes": 4096,
+            "buildTypedBytes": 12288,
+            "typedAllocations": 2,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 2.194911427579184,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 170.92579999999907,
+            "count": 13,
+            "totalMs": 5.331199999433011
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 5.145800000000236,
+            "p95": 6.220900000000256
+          },
+          "buildMs": {
+            "p50": 0.12360000000080618,
+            "p95": 0.17519999999967695
+          },
+          "sequentialMs": {
+            "p50": 0.38400000000001455,
+            "p95": 0.4598999999998341
+          },
+          "randomMs": {
+            "p50": 0.3883000000005268,
+            "p95": 0.7294000000001688
+          },
+          "updateMs": {
+            "p50": 0.1926000000003114,
+            "p95": 0.31339999999909196
+          },
+          "meshesPerSecond": 194.33324264447785,
+          "bytesPerVoxel": 2.25,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.7740885416666666,
+            "observedArrayBufferBytesPerVoxel": 2.25,
+            "typedBytes": 4608,
+            "buildTypedBytes": 12800,
+            "typedAllocations": 3,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 2.3846049205174245,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 171.38949999999932,
+            "count": 13,
+            "totalMs": 4.3231999995186925
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 10.05699999999888,
+            "p95": 12.985200000000987
+          },
+          "buildMs": {
+            "p50": 0.22149999999965075,
+            "p95": 0.30799999999908323
+          },
+          "sequentialMs": {
+            "p50": 1.4109000000007654,
+            "p95": 1.9382000000005064
+          },
+          "randomMs": {
+            "p50": 1.42909999999938,
+            "p95": 1.8813000000009197
+          },
+          "updateMs": {
+            "p50": 0.4673000000002503,
+            "p95": 0.7427999999999884
+          },
+          "meshesPerSecond": 99.4332305856728,
+          "bytesPerVoxel": 2,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 1.4596354166666667,
+            "observedArrayBufferBytesPerVoxel": 2,
+            "typedBytes": 4096,
+            "buildTypedBytes": 12288,
+            "typedAllocations": 9,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.2076022824315613,
+            "wins": 6
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 328.9998999999989,
+            "count": 16,
+            "totalMs": 4.707300000824034
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 5.018600000001243,
+            "p95": 6.111800000000585
+          },
+          "buildMs": {
+            "p50": 0.11449999999967986,
+            "p95": 0.18519999999989523
+          },
+          "sequentialMs": {
+            "p50": 0.3284000000003289,
+            "p95": 0.45529999999962456
+          },
+          "randomMs": {
+            "p50": 0.32929999999942083,
+            "p95": 0.45750000000043656
+          },
+          "updateMs": {
+            "p50": 0.18219999999928405,
+            "p95": 0.33210000000144646
+          },
+          "meshesPerSecond": 199.2587574223394,
+          "bytesPerVoxel": 2.03125,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.8896484375,
+            "observedArrayBufferBytesPerVoxel": 1.9166666666666667,
+            "typedBytes": 4160,
+            "buildTypedBytes": 12352,
+            "typedAllocations": 3,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 2.445044434702125,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 185.2482999999993,
+            "count": 13,
+            "totalMs": 5.517200001981109
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 5.302900000000591,
+            "p95": 6.009100000001126
+          },
+          "buildMs": {
+            "p50": 0.11620000000038999,
+            "p95": 0.14469999999892025
+          },
+          "sequentialMs": {
+            "p50": 0.3783999999996013,
+            "p95": 0.5166000000008353
+          },
+          "randomMs": {
+            "p50": 0.37810000000172295,
+            "p95": 0.42259999999987485
+          },
+          "updateMs": {
+            "p50": 0.1875,
+            "p95": 0.2742999999991298
+          },
+          "meshesPerSecond": 188.57606215464907,
+          "bytesPerVoxel": 2,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.6764322916666666,
+            "observedArrayBufferBytesPerVoxel": 2,
+            "typedBytes": 4096,
+            "buildTypedBytes": 12288,
+            "typedAllocations": 2,
+            "entries": 1,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 2.325896889338396,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 158.35970000000088,
+            "count": 13,
+            "totalMs": 3.472799999639392
+          }
+        }
+      }
+    },
+    "sparse-32": {
+      "voxels": 2400,
+      "bounds": [
+        32,
+        4,
+        32
+      ],
+      "volume": 4096,
+      "hash": "d2cfa74d81104f122b6b12789ab4d271505a53c8b23e51ec49d2fc66c69a73ee",
+      "probes": 1200,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 3.6617999999998574,
+            "p95": 4.6983000000000175
+          },
+          "buildMs": {
+            "p50": 0.2525000000005093,
+            "p95": 0.5698000000011234
+          },
+          "sequentialMs": {
+            "p50": 1.8734999999978754,
+            "p95": 2.520700000000943
+          },
+          "randomMs": {
+            "p50": 2.15270000000055,
+            "p95": 3.026799999999639
+          },
+          "updateMs": {
+            "p50": 0.368399999999383,
+            "p95": 0.6343000000015309
+          },
+          "meshesPerSecond": 273.08973728768336,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 119.9225,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 2400,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 136.9370999999992,
+            "count": 6,
+            "totalMs": 1.58769999910146
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 0.9753000000000611,
+            "p95": 1.3870000000006257
+          },
+          "buildMs": {
+            "p50": 0.06529999999838765,
+            "p95": 0.1396999999997206
+          },
+          "sequentialMs": {
+            "p50": 0.44800000000032014,
+            "p95": 0.5835999999999331
+          },
+          "randomMs": {
+            "p50": 0.4606000000021595,
+            "p95": 0.6641999999992549
+          },
+          "updateMs": {
+            "p50": 0.2286999999996624,
+            "p95": 0.3503999999993539
+          },
+          "meshesPerSecond": 1025.3255408591585,
+          "bytesPerVoxel": 1.7066666666666668,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.6573611111111112,
+            "observedArrayBufferBytesPerVoxel": 1.7066666666666668,
+            "typedBytes": 4096,
+            "buildTypedBytes": 13696,
+            "typedAllocations": 2,
+            "entries": 2,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.719766472061929,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 37.95630000000165,
+            "count": 1,
+            "totalMs": 0.2697000000625849
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 0.9897999999993772,
+            "p95": 1.1465000000007421
+          },
+          "buildMs": {
+            "p50": 0.07519999999931315,
+            "p95": 0.11109999999825959
+          },
+          "sequentialMs": {
+            "p50": 0.45350000000144064,
+            "p95": 0.5581999999994878
+          },
+          "randomMs": {
+            "p50": 0.4727999999995518,
+            "p95": 0.5779999999995198
+          },
+          "updateMs": {
+            "p50": 0.2341999999989639,
+            "p95": 0.30750000000080036
+          },
+          "meshesPerSecond": 1010.3051121445031,
+          "bytesPerVoxel": 1.92,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.6905555555555555,
+            "observedArrayBufferBytesPerVoxel": 1.92,
+            "typedBytes": 4608,
+            "buildTypedBytes": 14208,
+            "typedAllocations": 3,
+            "entries": 2,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.6772132330167304,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 35.94739999999729,
+            "count": 1,
+            "totalMs": 0.21960000041872263
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 2.994699999999284,
+            "p95": 3.7167000000008557
+          },
+          "buildMs": {
+            "p50": 0.17810000000099535,
+            "p95": 0.24459999999999127
+          },
+          "sequentialMs": {
+            "p50": 1.549699999999575,
+            "p95": 2.0826000000015483
+          },
+          "randomMs": {
+            "p50": 1.605599999998958,
+            "p95": 2.1837999999988824
+          },
+          "updateMs": {
+            "p50": 0.46669999999903666,
+            "p95": 0.7667000000001281
+          },
+          "meshesPerSecond": 333.92326443391295,
+          "bytesPerVoxel": 3.4133333333333336,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 2.055,
+            "observedArrayBufferBytesPerVoxel": 3.4133333333333336,
+            "typedBytes": 8192,
+            "buildTypedBytes": 17792,
+            "typedAllocations": 17,
+            "entries": 2,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.2075116740016967,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 100.1826000000001,
+            "count": 6,
+            "totalMs": 0.9833000004291534
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 0.9040999999997439,
+            "p95": 1.1075000000018917
+          },
+          "buildMs": {
+            "p50": 0.0684000000001106,
+            "p95": 0.12470000000030268
+          },
+          "sequentialMs": {
+            "p50": 0.38689999999951397,
+            "p95": 0.5504000000000815
+          },
+          "randomMs": {
+            "p50": 0.3989000000001397,
+            "p95": 0.49129999999968277
+          },
+          "updateMs": {
+            "p50": 0.2180000000007567,
+            "p95": 0.26090000000112923
+          },
+          "meshesPerSecond": 1106.0723371311617,
+          "bytesPerVoxel": 13.706666666666667,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.7554166666666666,
+            "observedArrayBufferBytesPerVoxel": 13.135555555555555,
+            "typedBytes": 32896,
+            "buildTypedBytes": 42496,
+            "typedAllocations": 3,
+            "entries": 2,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.9805094130664074,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 34.28780000000188,
+            "count": 1,
+            "totalMs": 0.2625000001862645
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 0.9747999999999593,
+            "p95": 1.180499999998574
+          },
+          "buildMs": {
+            "p50": 0.06819999999970605,
+            "p95": 0.10419999999976426
+          },
+          "sequentialMs": {
+            "p50": 0.43770000000040454,
+            "p95": 0.613099999998667
+          },
+          "randomMs": {
+            "p50": 0.45569999999861466,
+            "p95": 0.619699999999284
+          },
+          "updateMs": {
+            "p50": 0.22430000000167638,
+            "p95": 0.2857000000003609
+          },
+          "meshesPerSecond": 1025.8514567091115,
+          "bytesPerVoxel": 1.7066666666666668,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 0.6072222222222222,
+            "observedArrayBufferBytesPerVoxel": 1.7066666666666668,
+            "typedBytes": 4096,
+            "buildTypedBytes": 13696,
+            "typedAllocations": 2,
+            "entries": 2,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.712561507751947,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 33.34950000000026,
+            "count": 1,
+            "totalMs": 0.24120000004768372
+          }
+        }
+      }
+    },
+    "masonry": {
+      "voxels": 3277,
+      "bounds": [
+        48,
+        24,
+        4
+      ],
+      "volume": 4608,
+      "hash": "db4623bd89a46aae914f13a0ee279e59e606370c613bdfa39b11766c395ee750",
+      "probes": 1093,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 4.703699999998207,
+            "p95": 5.2458000000005995
+          },
+          "buildMs": {
+            "p50": 0.3155000000006112,
+            "p95": 0.46630000000004657
+          },
+          "sequentialMs": {
+            "p50": 1.7821999999978289,
+            "p95": 2.158500000001368
+          },
+          "randomMs": {
+            "p50": 1.9824999999982538,
+            "p95": 2.806700000001001
+          },
+          "updateMs": {
+            "p50": 0.34430000000065775,
+            "p95": 0.48800000000119326
+          },
+          "meshesPerSecond": 212.59859259739804,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 20,
+            "observedHeapBytesPerVoxel": 107.09673481843149,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 3277,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 142.46429999999964,
+            "count": 8,
+            "totalMs": 1.4947999995201826
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 1.514999999999418,
+            "p95": 1.7502000000022235
+          },
+          "buildMs": {
+            "p50": 0.28840000000127475,
+            "p95": 0.455999999998312
+          },
+          "sequentialMs": {
+            "p50": 0.4007999999994354,
+            "p95": 0.44570000000021537
+          },
+          "randomMs": {
+            "p50": 0.41309999999793945,
+            "p95": 0.5044999999990978
+          },
+          "updateMs": {
+            "p50": 0.21840000000156579,
+            "p95": 0.24500000000261934
+          },
+          "meshesPerSecond": 660.0660066009136,
+          "bytesPerVoxel": 1.4061641745498932,
+          "memory": {
+            "copies": 20,
+            "observedHeapBytesPerVoxel": 1.1232224595666769,
+            "observedArrayBufferBytesPerVoxel": 1.4061641745498932,
+            "typedBytes": 4608,
+            "buildTypedBytes": 17716,
+            "typedAllocations": 2,
+            "entries": 19,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.1087897227874604,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 46.577400000001944,
+            "count": 2,
+            "totalMs": 0.5698999995365739
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 1.5131000000001222,
+            "p95": 1.8378000000011525
+          },
+          "buildMs": {
+            "p50": 0.29499999999825377,
+            "p95": 0.36049999999886495
+          },
+          "sequentialMs": {
+            "p50": 0.4138999999995576,
+            "p95": 0.5103000000017346
+          },
+          "randomMs": {
+            "p50": 0.4228999999977532,
+            "p95": 0.4393999999992957
+          },
+          "updateMs": {
+            "p50": 0.222700000002078,
+            "p95": 0.26740000000063446
+          },
+          "meshesPerSecond": 660.8948516290524,
+          "bytesPerVoxel": 1.5819346963686298,
+          "memory": {
+            "copies": 20,
+            "observedHeapBytesPerVoxel": 1.1849862679279828,
+            "observedArrayBufferBytesPerVoxel": 1.5819346963686298,
+            "typedBytes": 5184,
+            "buildTypedBytes": 18292,
+            "typedAllocations": 3,
+            "entries": 19,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.1389457016574323,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 50.91029999999955,
+            "count": 2,
+            "totalMs": 0.4756999993696809
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 3.9840000000003783,
+            "p95": 4.526799999999639
+          },
+          "buildMs": {
+            "p50": 0.41999999999825377,
+            "p95": 0.5540999999975611
+          },
+          "sequentialMs": {
+            "p50": 1.42870000000039,
+            "p95": 1.7294000000001688
+          },
+          "randomMs": {
+            "p50": 1.5051999999996042,
+            "p95": 1.8022999999993772
+          },
+          "updateMs": {
+            "p50": 0.4768000000003667,
+            "p95": 0.8310999999994237
+          },
+          "meshesPerSecond": 251.00401606423318,
+          "bytesPerVoxel": 2.8123283490997864,
+          "memory": {
+            "copies": 20,
+            "observedHeapBytesPerVoxel": 2.4275862068965517,
+            "observedArrayBufferBytesPerVoxel": 2.8123283490997864,
+            "typedBytes": 9216,
+            "buildTypedBytes": 22324,
+            "typedAllocations": 19,
+            "entries": 19,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.1926019173034619,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 121.2648999999983,
+            "count": 8,
+            "totalMs": 1.4448999995365739
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 1.4668999999994412,
+            "p95": 1.9367999999994936
+          },
+          "buildMs": {
+            "p50": 0.34310000000186847,
+            "p95": 0.5469000000011874
+          },
+          "sequentialMs": {
+            "p50": 0.3544000000001688,
+            "p95": 0.47009999999863794
+          },
+          "randomMs": {
+            "p50": 0.3600000000005821,
+            "p95": 0.47920000000158325
+          },
+          "updateMs": {
+            "p50": 0.21150000000125146,
+            "p95": 0.32229999999981374
+          },
+          "meshesPerSecond": 681.7097279980782,
+          "bytesPerVoxel": 80.07323771742448,
+          "memory": {
+            "copies": 20,
+            "observedHeapBytesPerVoxel": 1.1992676228257553,
+            "observedArrayBufferBytesPerVoxel": 76.06957583155325,
+            "typedBytes": 262400,
+            "buildTypedBytes": 275508,
+            "typedAllocations": 3,
+            "entries": 19,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.1152394198260307,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 44.4442999999992,
+            "count": 2,
+            "totalMs": 0.42600000090897083
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 1.4683999999979278,
+            "p95": 1.721399999998539
+          },
+          "buildMs": {
+            "p50": 0.2904000000016822,
+            "p95": 0.3488999999972293
+          },
+          "sequentialMs": {
+            "p50": 0.4017999999996391,
+            "p95": 0.4132000000026892
+          },
+          "randomMs": {
+            "p50": 0.41159999999945285,
+            "p95": 0.4279000000024098
+          },
+          "updateMs": {
+            "p50": 0.21799999999711872,
+            "p95": 0.2746999999981199
+          },
+          "meshesPerSecond": 681.0133478625792,
+          "bytesPerVoxel": 1.4061641745498932,
+          "memory": {
+            "copies": 20,
+            "observedHeapBytesPerVoxel": 1.1239548367409216,
+            "observedArrayBufferBytesPerVoxel": 1.4061641745498932,
+            "typedBytes": 4608,
+            "buildTypedBytes": 17716,
+            "typedAllocations": 2,
+            "entries": 19,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 3.1960997485847775,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 46.475399999999354,
+            "count": 2,
+            "totalMs": 0.4180000005289912
+          }
+        }
+      }
+    },
+    "scattered-32": {
+      "voxels": 192,
+      "bounds": [
+        32,
+        26,
+        32
+      ],
+      "volume": 26624,
+      "hash": "5c3d98ae49d7eae9624451113743d99de7534c35282ee417f29540c3e036a223",
+      "probes": 192,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 1.2322999999996682,
+            "p95": 1.598199999996723
+          },
+          "buildMs": {
+            "p50": 0.016700000000128057,
+            "p95": 0.025499999999738066
+          },
+          "sequentialMs": {
+            "p50": 0.32300000000032014,
+            "p95": 0.3945000000021537
+          },
+          "randomMs": {
+            "p50": 0.3014000000002852,
+            "p95": 0.4059999999990396
+          },
+          "updateMs": {
+            "p50": 0.05760000000009313,
+            "p95": 0.07089999999880092
+          },
+          "meshesPerSecond": 811.4907084316069,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 111.03125,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 192,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 43.52390000000014,
+            "count": 3,
+            "totalMs": 0.9159999992698431
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 0.6298000000024331,
+            "p95": 0.8783999999977823
+          },
+          "buildMs": {
+            "p50": 0.03229999999894062,
+            "p95": 0.06179999999949359
+          },
+          "sequentialMs": {
+            "p50": 0.07080000000132713,
+            "p95": 0.09219999999913853
+          },
+          "randomMs": {
+            "p50": 0.07040000000051805,
+            "p95": 0.08280000000013388
+          },
+          "updateMs": {
+            "p50": 0.03680000000167638,
+            "p95": 0.05320000000210712
+          },
+          "meshesPerSecond": 1587.805652581989,
+          "bytesPerVoxel": 138.66666666666666,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 8.432291666666666,
+            "observedArrayBufferBytesPerVoxel": 132.88888888888889,
+            "typedBytes": 26624,
+            "buildTypedBytes": 27392,
+            "typedAllocations": 2,
+            "entries": 4,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.9904142973249817,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 24.14190000000235,
+            "count": 2,
+            "totalMs": 0.43290000036358833
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 0.6702999999979511,
+            "p95": 1.005700000001525
+          },
+          "buildMs": {
+            "p50": 0.03499999999985448,
+            "p95": 0.047200000000884756
+          },
+          "sequentialMs": {
+            "p50": 0.07149999999819556,
+            "p95": 0.09909999999945285
+          },
+          "randomMs": {
+            "p50": 0.06970000000001164,
+            "p95": 0.08260000000154832
+          },
+          "updateMs": {
+            "p50": 0.0385999999998603,
+            "p95": 0.05310000000099535
+          },
+          "meshesPerSecond": 1491.8693122528073,
+          "bytesPerVoxel": 156,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 6.239583333333333,
+            "observedArrayBufferBytesPerVoxel": 156,
+            "typedBytes": 29952,
+            "buildTypedBytes": 30720,
+            "typedAllocations": 3,
+            "entries": 4,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.922317733210908,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 20.733000000000175,
+            "count": 2,
+            "totalMs": 0.4978000009432435
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 1.2554999999993015,
+            "p95": 1.5829000000012456
+          },
+          "buildMs": {
+            "p50": 0.060199999999895226,
+            "p95": 0.10889999999926658
+          },
+          "sequentialMs": {
+            "p50": 0.26489999999830616,
+            "p95": 0.2937999999994645
+          },
+          "randomMs": {
+            "p50": 0.2625000000007276,
+            "p95": 0.34870000000228174
+          },
+          "updateMs": {
+            "p50": 0.09830000000147265,
+            "p95": 0.1518999999971129
+          },
+          "meshesPerSecond": 796.4954201517772,
+          "bytesPerVoxel": 170.66666666666666,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 83.50173611111111,
+            "observedArrayBufferBytesPerVoxel": 170.66666666666666,
+            "typedBytes": 32768,
+            "buildTypedBytes": 33536,
+            "typedAllocations": 65,
+            "entries": 4,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 0.9977652706528043,
+            "wins": 2
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 44.02700000000186,
+            "count": 3,
+            "totalMs": 0.7834000000730157
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 0.6173000000017055,
+            "p95": 0.8465999999971245
+          },
+          "buildMs": {
+            "p50": 0.03329999999914435,
+            "p95": 0.043600000000878936
+          },
+          "sequentialMs": {
+            "p50": 0.06379999999990105,
+            "p95": 0.07579999999870779
+          },
+          "randomMs": {
+            "p50": 0.06260000000111177,
+            "p95": 0.06759999999849242
+          },
+          "updateMs": {
+            "p50": 0.03570000000036089,
+            "p95": 0.04019999999945867
+          },
+          "meshesPerSecond": 1619.957881090616,
+          "bytesPerVoxel": 171.33333333333334,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 10.168402777777777,
+            "observedArrayBufferBytesPerVoxel": 164.19444444444443,
+            "typedBytes": 32896,
+            "buildTypedBytes": 33664,
+            "typedAllocations": 3,
+            "entries": 4,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 2.0144238649455435,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 23.971199999999953,
+            "count": 2,
+            "totalMs": 0.5299000004306436
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 1.2211000000024796,
+            "p95": 1.784299999999348
+          },
+          "buildMs": {
+            "p50": 0.017699999996693805,
+            "p95": 0.03290000000197324
+          },
+          "sequentialMs": {
+            "p50": 0.31899999999950523,
+            "p95": 0.36349999999947613
+          },
+          "randomMs": {
+            "p50": 0.3007999999972526,
+            "p95": 0.31309999999939464
+          },
+          "updateMs": {
+            "p50": 0.056300000000192085,
+            "p95": 0.07459999999991851
+          },
+          "meshesPerSecond": 818.9337482581028,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 111.13194444444444,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 192,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1.021697564222167,
+            "wins": 4
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 42.57880000000296,
+            "count": 3,
+            "totalMs": 0.6782000008970499
+          }
+        }
+      }
+    },
+    "distant": {
+      "voxels": 128,
+      "bounds": [
+        234881040,
+        4,
+        939524097
+      ],
+      "volume": 882705588033683500,
+      "hash": "ee883550615db941e194a9d3f0b273f5fdcab3f56c6097789b3efc63c85e2409",
+      "probes": 128,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 1.132499999999709,
+            "p95": 1.611400000001595
+          },
+          "buildMs": {
+            "p50": 0.02149999999892316,
+            "p95": 0.052100000000791624
+          },
+          "sequentialMs": {
+            "p50": 0.4870999999984633,
+            "p95": 0.7295999999987544
+          },
+          "randomMs": {
+            "p50": 0.49809999999706633,
+            "p95": 0.7159999999967113
+          },
+          "updateMs": {
+            "p50": 0.07700000000113505,
+            "p95": 0.12120000000140863
+          },
+          "meshesPerSecond": 883.0022075057457,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 102.40885416666667,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 128,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 42.8038000000015,
+            "count": 2,
+            "totalMs": 0.42089999932795763
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 1.0280999999995402,
+            "p95": 1.326100000002043
+          },
+          "buildMs": {
+            "p50": 0.03889999999955762,
+            "p95": 0.0437000000019907
+          },
+          "sequentialMs": {
+            "p50": 0.3723000000027241,
+            "p95": 0.45799999999871943
+          },
+          "randomMs": {
+            "p50": 0.3879000000015367,
+            "p95": 0.47850000000107684
+          },
+          "updateMs": {
+            "p50": 0.09969999999884749,
+            "p95": 0.13149999999950523
+          },
+          "meshesPerSecond": 972.6680284023415,
+          "bytesPerVoxel": 64,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 39.53125,
+            "observedArrayBufferBytesPerVoxel": 64,
+            "typedBytes": 8192,
+            "buildTypedBytes": 8704,
+            "typedAllocations": 17,
+            "entries": 4,
+            "idBytes": 1
+          },
+          "paired": {
+            "p50": 1.1033553025777394,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 35.884399999999005,
+            "count": 2,
+            "totalMs": 0.37419999949634075
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 1.1751000000003842,
+            "p95": 1.345500000003085
+          },
+          "buildMs": {
+            "p50": 0.021200000002863817,
+            "p95": 0.024600000000646105
+          },
+          "sequentialMs": {
+            "p50": 0.4897999999993772,
+            "p95": 0.610499999998865
+          },
+          "randomMs": {
+            "p50": 0.4969999999993888,
+            "p95": 0.6656999999977415
+          },
+          "updateMs": {
+            "p50": 0.07809999999881256,
+            "p95": 0.08329999999841675
+          },
+          "meshesPerSecond": 850.9914049865314,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 102.6875,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 128,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 0.9780472691839952,
+            "wins": 2
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 46.64090000000215,
+            "count": 2,
+            "totalMs": 0.518499999307096
+          }
+        }
+      }
+    },
+    "palette-1024": {
+      "voxels": 1024,
+      "bounds": [
+        16,
+        8,
+        8
+      ],
+      "volume": 1024,
+      "hash": "7a5e4d4dbc190acba7ed7db7207b0c185f8b1363bb5a4ec32c2c3964df298755",
+      "probes": 1024,
+      "modes": {
+        "map": {
+          "meshMs": {
+            "p50": 1,
+            "p95": 1.2450000000026193
+          },
+          "buildMs": {
+            "p50": 0.0885999999991327,
+            "p95": 0.13400000000183354
+          },
+          "sequentialMs": {
+            "p50": 1.495200000001205,
+            "p95": 1.905800000000454
+          },
+          "randomMs": {
+            "p50": 1.6701999999968393,
+            "p95": 2.1409999999996217
+          },
+          "updateMs": {
+            "p50": 0.31820000000152504,
+            "p95": 0.5003999999971711
+          },
+          "meshesPerSecond": 1000,
+          "bytesPerVoxel": 0,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 100.322265625,
+            "observedArrayBufferBytesPerVoxel": 0,
+            "typedBytes": 0,
+            "buildTypedBytes": 0,
+            "typedAllocations": 0,
+            "entries": 1024,
+            "idBytes": 0
+          },
+          "paired": {
+            "p50": 1,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 33.919200000000274,
+            "count": 2,
+            "totalMs": 0.35570000018924475
+          }
+        },
+        "dense": {
+          "meshMs": {
+            "p50": 0.6539999999986321,
+            "p95": 0.8557000000000698
+          },
+          "buildMs": {
+            "p50": 0.3484000000025844,
+            "p95": 0.4900999999990745
+          },
+          "sequentialMs": {
+            "p50": 0.36339999999836436,
+            "p95": 0.4146999999975378
+          },
+          "randomMs": {
+            "p50": 0.3749000000025262,
+            "p95": 0.4022000000004482
+          },
+          "updateMs": {
+            "p50": 0.377199999998993,
+            "p95": 0.5111000000033528
+          },
+          "meshesPerSecond": 1529.0519877707823,
+          "bytesPerVoxel": 2,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 111.44466145833333,
+            "observedArrayBufferBytesPerVoxel": 2,
+            "typedBytes": 2048,
+            "buildTypedBytes": 6144,
+            "typedAllocations": 2,
+            "entries": 1024,
+            "idBytes": 2
+          },
+          "paired": {
+            "p50": 1.541590214070832,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 25.16530000000057,
+            "count": 1,
+            "totalMs": 0.18670000042766333
+          }
+        },
+        "bitset": {
+          "meshMs": {
+            "p50": 0.6605999999992491,
+            "p95": 1.1196000000018103
+          },
+          "buildMs": {
+            "p50": 0.3467999999993481,
+            "p95": 0.6512000000002445
+          },
+          "sequentialMs": {
+            "p50": 0.37659999999959837,
+            "p95": 0.45750000000043656
+          },
+          "randomMs": {
+            "p50": 0.3868000000002212,
+            "p95": 0.48479999999835854
+          },
+          "updateMs": {
+            "p50": 0.37589999999909196,
+            "p95": 0.8175000000010186
+          },
+          "meshesPerSecond": 1513.7753557389292,
+          "bytesPerVoxel": 2.125,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 111.640625,
+            "observedArrayBufferBytesPerVoxel": 2.125,
+            "typedBytes": 2176,
+            "buildTypedBytes": 6272,
+            "typedAllocations": 3,
+            "entries": 1024,
+            "idBytes": 2
+          },
+          "paired": {
+            "p50": 1.53828051459378,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 25.93579999999929,
+            "count": 1,
+            "totalMs": 0.20710000023245811
+          }
+        },
+        "chunked": {
+          "meshMs": {
+            "p50": 1.1405999999988126,
+            "p95": 1.5859999999993306
+          },
+          "buildMs": {
+            "p50": 0.3930999999975029,
+            "p95": 0.5862999999990279
+          },
+          "sequentialMs": {
+            "p50": 1.2689999999965949,
+            "p95": 1.6326000000008207
+          },
+          "randomMs": {
+            "p50": 1.2991000000001804,
+            "p95": 1.5425000000032014
+          },
+          "updateMs": {
+            "p50": 0.6213999999999942,
+            "p95": 0.8228000000017346
+          },
+          "meshesPerSecond": 876.7315448018946,
+          "bytesPerVoxel": 2,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 111.7265625,
+            "observedArrayBufferBytesPerVoxel": 2,
+            "typedBytes": 2048,
+            "buildTypedBytes": 6144,
+            "typedAllocations": 3,
+            "entries": 1024,
+            "idBytes": 2
+          },
+          "paired": {
+            "p50": 0.8917873527011093,
+            "wins": 0
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 39.66200000000026,
+            "count": 2,
+            "totalMs": 0.5676999995484948
+          }
+        },
+        "morton": {
+          "meshMs": {
+            "p50": 0.6430000000000291,
+            "p95": 0.917700000001787
+          },
+          "buildMs": {
+            "p50": 0.352999999999156,
+            "p95": 0.5002999999996973
+          },
+          "sequentialMs": {
+            "p50": 0.33290000000124564,
+            "p95": 0.4320000000006985
+          },
+          "randomMs": {
+            "p50": 0.3518999999978405,
+            "p95": 0.4596000000019558
+          },
+          "updateMs": {
+            "p50": 0.3636000000005879,
+            "p95": 0.531700000003184
+          },
+          "meshesPerSecond": 1555.209953343631,
+          "bytesPerVoxel": 8.0625,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 107.28450520833333,
+            "observedArrayBufferBytesPerVoxel": 7.666666666666667,
+            "typedBytes": 8256,
+            "buildTypedBytes": 12352,
+            "typedAllocations": 3,
+            "entries": 1024,
+            "idBytes": 2
+          },
+          "paired": {
+            "p50": 1.5740889388407058,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 22.494300000002113,
+            "count": 1,
+            "totalMs": 0.17439999990165234
+          }
+        },
+        "hybrid": {
+          "meshMs": {
+            "p50": 0.6542000000008557,
+            "p95": 0.8726999999998952
+          },
+          "buildMs": {
+            "p50": 0.3522999999986496,
+            "p95": 0.4991999999983818
+          },
+          "sequentialMs": {
+            "p50": 0.36340000000200234,
+            "p95": 0.4477000000006228
+          },
+          "randomMs": {
+            "p50": 0.3739999999997963,
+            "p95": 0.47369999999864376
+          },
+          "updateMs": {
+            "p50": 0.37489999999888823,
+            "p95": 0.5804000000025553
+          },
+          "meshesPerSecond": 1528.5845307225497,
+          "bytesPerVoxel": 2,
+          "memory": {
+            "copies": 24,
+            "observedHeapBytesPerVoxel": 111.4453125,
+            "observedArrayBufferBytesPerVoxel": 2,
+            "typedBytes": 2048,
+            "buildTypedBytes": 6144,
+            "typedAllocations": 2,
+            "entries": 1024,
+            "idBytes": 2
+          },
+          "paired": {
+            "p50": 1.5500544916748464,
+            "wins": 7
+          },
+          "gc": {
+            "iterations": 30,
+            "elapsedMs": 23.76119999999719,
+            "count": 1,
+            "totalMs": 0.1773000005632639
+          }
+        }
+      }
+    }
+  },
+  "layouts": {
+    "16384": {
+      "4": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.08959999999933643,
+          "p95": 0.10829999999987194
+        },
+        "random": {
+          "p50": 0.23920000000362052,
+          "p95": 0.3179000000018277
+        }
+      },
+      "8": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.08989999999903375,
+          "p95": 0.10590000000229338
+        },
+        "random": {
+          "p50": 0.2411000000029162,
+          "p95": 0.32910000000265427
+        }
+      },
+      "16": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.0897000000004482,
+          "p95": 0.10570000000006985
+        },
+        "random": {
+          "p50": 0.24369999999908032,
+          "p95": 0.31230000000141445
+        }
+      },
+      "32": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.08980000000155997,
+          "p95": 0.10559999999895808
+        },
+        "random": {
+          "p50": 0.24360000000160653,
+          "p95": 0.3136000000013155
+        }
+      },
+      "64": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.0897000000004482,
+          "p95": 0.10679999999774736
+        },
+        "random": {
+          "p50": 0.24439999999958673,
+          "p95": 0.31490000000121654
+        }
+      },
+      "128": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.08980000000155997,
+          "p95": 0.1018999999978405
+        },
+        "random": {
+          "p50": 0.24620000000140863,
+          "p95": 0.32150000000183354
+        }
+      },
+      "aos": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.0897000000004482,
+          "p95": 0.09140000000115833
+        },
+        "random": {
+          "p50": 0.2379000000000815,
+          "p95": 0.27850000000034925
+        }
+      },
+      "soa": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 0.0900999999976193,
+          "p95": 0.11449999999967986
+        },
+        "random": {
+          "p50": 0.24430000000211294,
+          "p95": 0.3672999999980675
+        }
+      }
+    },
+    "262144": {
+      "4": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.5051000000021304,
+          "p95": 1.9399999999986903
+        },
+        "random": {
+          "p50": 5.3149000000012165,
+          "p95": 6.349300000001676
+        }
+      },
+      "8": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.486400000001595,
+          "p95": 1.796200000000681
+        },
+        "random": {
+          "p50": 5.369800000000396,
+          "p95": 6.819199999998091
+        }
+      },
+      "16": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.4570999999996275,
+          "p95": 1.8110999999989872
+        },
+        "random": {
+          "p50": 5.525499999999738,
+          "p95": 6.864799999999377
+        }
+      },
+      "32": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.444499999997788,
+          "p95": 1.790899999999965
+        },
+        "random": {
+          "p50": 5.488400000002002,
+          "p95": 6.8224000000009255
+        }
+      },
+      "64": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.4532999999973981,
+          "p95": 1.6895999999978812
+        },
+        "random": {
+          "p50": 5.766999999999825,
+          "p95": 7.8224000000009255
+        }
+      },
+      "128": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.4722000000001572,
+          "p95": 1.6731999999974505
+        },
+        "random": {
+          "p50": 5.495899999998073,
+          "p95": 7.1054000000003725
+        }
+      },
+      "aos": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.5185999999994237,
+          "p95": 2.0380000000004657
+        },
+        "random": {
+          "p50": 6.016700000000128,
+          "p95": 14.209300000002258
+        }
+      },
+      "soa": {
+        "bytesPerVoxel": 32,
+        "sequential": {
+          "p50": 1.453300000001036,
+          "p95": 2.027699999998731
+        },
+        "random": {
+          "p50": 10.536200000002282,
+          "p95": 12.581399999999121
+        }
+      }
+    }
+  }
+}

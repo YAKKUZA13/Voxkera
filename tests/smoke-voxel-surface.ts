@@ -5,6 +5,9 @@ import { MultiMaterial } from '@babylonjs/core/Materials/multiMaterial.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { computeGreedyGeometry, partitionVoxelMaterials, box3, type Voxel } from '@voxkera/voxel-core';
 import { buildVoxelMaterialMesh } from '@voxkera/voxel-babylon';
+import { mapField, voxelBounds } from '../packages/voxel-core/src/greedy-field.js';
+import { denseField, hybridField } from '../packages/voxel-core/src/greedy-palette.js';
+import { meshGreedy } from '../packages/voxel-core/src/voxel-greedy.js';
 
 // Reference fixture: slab, raised support and asymmetric overhangs, all the same albedo.
 const voxels: Voxel[] = [];
@@ -93,6 +96,36 @@ assert.deepEqual(computeGreedyGeometry([{ ...pair[0]!, x: -.4 }, { ...pair[1]!, 
   computeGreedyGeometry([{ ...pair[1]!, x: 0, material: 65535 }], false), 'fractional cells retain last-write semantics');
 assert.throws(() => computeGreedyGeometry([{ ...pair[0]!, x: Number.POSITIVE_INFINITY }], false), RangeError);
 console.log('PASS greedy bounds: empty input, negative and remote coordinates, rounding, 16-bit material values');
+
+const paletteVoxels: Voxel[] = Array.from({ length: 65536 }, (_, i) =>
+  ({ ...pair[0]!, x: (i % 256) - 128, z: (i >> 8) - 128, material: i }));
+for (const [size, width] of [[255, 1], [256, 2], [65535, 2], [65536, 4]]) {
+  const cells = paletteVoxels.slice(0, size);
+  const field = denseField(cells, voxelBounds(cells));
+  const { x, y, z } = cells.at(-1)!;
+  assert.equal(field.stats().idBytes, width);
+  assert.equal(field.get(x, y, z)?.material, size - 1);
+  assert.equal(field.get(x, y + 1, z), undefined);
+  if (size === 255) {
+    field.set(x, y, z, { color: pair[0]!.color, material: 65535 });
+    assert.equal(field.stats().idBytes, 2, 'new palette entry promotes an existing buffer');
+    assert.equal(field.get(x, y, z)?.material, 65535);
+    field.set(x, y, z, undefined);
+    assert.equal(field.get(x, y, z), undefined);
+  }
+}
+const signedZero: Voxel[] = [
+  { ...pair[0]!, color: [0, .4, .5], material: 0 },
+  { ...pair[1]!, x: 4, color: [-0, .4, .5], material: -0 },
+];
+for (const fixture of [voxels, paletteVoxels.slice(0, 340), signedZero]) {
+  const reference = meshGreedy(fixture, false, { field: mapField });
+  assert.deepEqual(meshGreedy(fixture, false, { field: hybridField }), reference);
+  assert.deepEqual(meshGreedy(fixture, false, {
+    field: (input, bounds) => denseField(input, bounds, { occupancy: true }),
+  }), reference);
+}
+console.log('PASS palette storage: Uint8/16/32 boundaries, widening on edits, exact color and geometry');
 
 const engine = new NullEngine(); const scene = new Scene(engine);
 // Babylon lazily allocates this scene-owned singleton while creating submeshes.
