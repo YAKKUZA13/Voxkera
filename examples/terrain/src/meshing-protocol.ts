@@ -1,5 +1,5 @@
 import type { ChunkInput, meshChunk } from './mesh.js';
-import { maxTypedQuads } from './mesh-buffers.js';
+import { maxTypedQuads, meshBufferBytes } from './mesh-buffers.js';
 import { wordsPerQuad } from './mesh-payload.js';
 import type { WriterAccounting } from './mesh-writers.js';
 
@@ -12,6 +12,12 @@ export function maxQuads(side: number, format: TransferFormat) {
   const budget = format === 'legacy' ? Math.floor(MAX_OUTPUT_BYTES / (Float64Array.BYTES_PER_ELEMENT * wordsPerQuad))
     : maxTypedQuads(MAX_OUTPUT_BYTES);
   return Math.min(side ** 3 * 6, budget);
+}
+
+export function reserveMeshBytes(side: number, format: TransferFormat) {
+  // One line contributes at most side + 1 unit faces on an axis, including its halo boundaries.
+  const faces = Math.min(maxQuads(side, format), 3 * side * side * (side + 1));
+  return format === 'legacy' ? faces * Float64Array.BYTES_PER_ELEMENT * wordsPerQuad : meshBufferBytes(faces);
 }
 
 export type Request = { type: 'ping'; buffer: ArrayBuffer }

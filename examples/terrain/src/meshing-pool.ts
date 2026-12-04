@@ -1,7 +1,7 @@
 import type { prepareChunk } from './mesh.js';
 import { readMeshBuffers, type TerrainMesh } from './mesh-buffers.js';
 import { unpackMesh } from './mesh-payload.js';
-import { MAX_INPUT_BYTES, MAX_JOBS, MAX_OUTPUT_BYTES, maxQuads, type Reply, type Request, type TransferFormat } from './meshing-protocol.js';
+import { MAX_INPUT_BYTES, MAX_JOBS, maxQuads, reserveMeshBytes, type Reply, type Request, type TransferFormat } from './meshing-protocol.js';
 
 export type Prepared = ReturnType<typeof prepareChunk>;
 type Work = Extract<Reply, { type: 'mesh' }>['work'];
@@ -16,6 +16,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat) {
   const slots: Slot[] = [], waiting: Pending[] = [];
   let nextId = 0, admittedBytes = 0, queuedBytes = 0, admitted = 0;
   let closed = false, fault: Error | undefined;
+  let peakDecodeBytes = 0;
   const initiatedAt = performance.now();
   let resolveReady!: (ms: number) => void, rejectReady!: (error: Error) => void;
   const ready = new Promise<number>((resolve, reject) => { resolveReady = resolve; rejectReady = reject; });
@@ -81,7 +82,8 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat) {
     clearTimeout(slot.deadline);
     const receivedAt = performance.now();
     try {
-      if (reply.buffer.byteLength > MAX_OUTPUT_BYTES) throw new Error('Terrain worker output byte limit exceeded');
+      if (reply.buffer.byteLength > reserveMeshBytes(request.job.input.side, format)) throw new Error('Terrain worker output byte limit exceeded');
+      peakDecodeBytes = Math.max(peakDecodeBytes, reply.buffer.byteLength);
       const limit = maxQuads(request.job.input.side, format);
       const geometry = format === 'legacy' ? unpackMesh(reply.buffer, limit) : readMeshBuffers(reply.buffer, limit);
       request.resolve({ geometry, work: reply.work, packMs: reply.packMs, materializeMs: performance.now() - receivedAt,
@@ -121,6 +123,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat) {
     ready,
     get closed() { return closed; },
     get size() { return slots.length; },
+    get peakDecodeBytes() { return peakDecodeBytes; },
     submit(jobs: readonly Prepared[]) {
       if (closed) throw fault;
       const bytes = jobs.reduce((sum, job) => sum + job.inputBytes, 0);

@@ -25,6 +25,13 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
   const inside = (x: number, y: number, z: number) => x >= 0 && y >= 0 && z >= 0 && x < width && y < side && z < depth;
   const index = (x: number, y: number, z: number) => x + width * (y + side * z);
   const read = (x: number, y: number, z: number) => inside(x, y, z) ? cells[index(x, y, z)] : 0;
+  const regionSide = options.regionSide ?? side;
+  if (!Number.isInteger(regionSide) || regionSide < 1 || side % regionSide !== 0) throw new RangeError('Invalid terrain region size');
+  const gridWidth = width / regionSide, gridHeight = side / regionSide, gridDepth = depth / regionSide;
+  const regionCoordinate = (value: number) => Math.floor(value / regionSide);
+  const regionId = (x: number, y: number, z: number) => x + gridWidth * (y + gridHeight * z);
+  const regionAt = (x: number, y: number, z: number) => regionId(regionCoordinate(x), regionCoordinate(y), regionCoordinate(z));
+  const occupiedCells = new Uint32Array(gridWidth * gridHeight * gridDepth);
   for (let z = 0; z < depth; z++) {
     for (let x = 0; x < width; x++) {
       if (Math.floor(x / side) + columns * Math.floor(z / side) >= count) continue;
@@ -40,15 +47,11 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
           if (!cavity) material = y === hill ? 2 : y > hill - 3 ? 3 : 1;
         }
         cells[index(x, y, z)] = material;
+        if (material) occupiedCells[regionAt(x, y, z)]++;
       }
     }
   }
 
-  const regionSide = options.regionSide ?? side;
-  if (!Number.isInteger(regionSide) || regionSide < 1 || side % regionSide !== 0) throw new RangeError('Invalid terrain region size');
-  const gridWidth = width / regionSide, gridHeight = side / regionSide, gridDepth = depth / regionSide;
-  const regionCoordinate = (value: number) => Math.floor(value / regionSide);
-  const regionId = (x: number, y: number, z: number) => x + gridWidth * (y + gridHeight * z);
   const origin = (id: number): Point => [(id % gridWidth) * regionSide, (Math.floor(id / gridWidth) % gridHeight) * regionSide,
     Math.floor(id / (gridWidth * gridHeight)) * regionSide];
   const chunkAt = (x: number, z: number) => Math.floor(x / side) + columns * Math.floor(z / side);
@@ -75,7 +78,6 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
     dependencies.set(id, sources);
     if (options.trackPlanes) planeVersions.set(id, new Float64Array(3 * planeStride));
   }
-  const regionAt = (x: number, y: number, z: number) => regionId(regionCoordinate(x), regionCoordinate(y), regionCoordinate(z));
   let epoch = 0;
   function apply(points: readonly Point[], material?: number) {
     if (material !== undefined && (!Number.isInteger(material) || material < 0 || material >= colors.length)) {
@@ -97,9 +99,10 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
     for (const id of owners) versions[id]++;
     epoch++;
     const dirty = new Set<number>();
-    for (const { x, y, z, to } of edits) {
+    for (const { x, y, z, from, to } of edits) {
       cells[index(x, y, z)] = to;
       const source = regionAt(x, y, z);
+      occupiedCells[source] += Number(Boolean(to)) - Number(Boolean(from));
       // A stamp changes only if this source's contribution to the sampled halo changed.
       for (let rz = regionCoordinate(Math.max(z - 1, 0)); rz <= regionCoordinate(Math.min(z + 1, depth - 1)); rz++) {
         for (let ry = regionCoordinate(Math.max(y - 1, 0)); ry <= regionCoordinate(Math.min(y + 1, side - 1)); ry++) {
@@ -126,6 +129,7 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
   return {
     side, regionSide, width, depth, seed, fixture, ids, read, cells, versions, origin,
     get epoch() { return epoch; },
+    occupancy(id: number) { return occupiedCells[id] / regionSide ** 3; },
     meshVersion(id: number): MeshVersion { return [...dependencies.get(id)!]; },
     isCurrent(id: number, version: MeshVersion) {
       const sources = dependencies.get(id)!;

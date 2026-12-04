@@ -1,17 +1,19 @@
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
 import { Engine } from '@babylonjs/core/Engines/engine.js';
+import { BoundingBox } from '@babylonjs/core/Culling/boundingBox.js';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { Color4 } from '@babylonjs/core/Maths/math.color.js';
-import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
+import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { createTerrainDiagnostics } from './diagnostics.js';
 import { createDirtyMeshing } from './dirty-meshing.js';
 import { createTerrainMesher, parseTerrainBackend } from './meshing-backend.js';
-import type { TerrainMesh } from './mesh-buffers.js';
+import { isMeshBuffers, type TerrainMesh } from './mesh-buffers.js';
 import { replaceMeshPlanes } from './mesh-planes.js';
 import { uploadTerrainMesh } from './mesh-upload.js';
+import { SupersededMesh, type MeshPriority } from './meshing-window.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
@@ -46,8 +48,11 @@ type Publication = { meshes: Set<Mesh>; first?: { start: number; end: number; ch
 let publication: Publication | undefined;
 let world: World, previousFrame: number | undefined, task = 0, generation = 0;
 type BuildResult = Awaited<ReturnType<typeof mesher.build>>[number];
-let updates: ReturnType<typeof createDirtyMeshing<BuildResult, ReturnType<typeof submitMeshes>[number]>> | undefined;
+let updates: ReturnType<typeof createDirtyMeshing<BuildResult, Awaited<ReturnType<typeof submitMeshes>>[number]>> | undefined;
 let waiter: { ready: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
+const uploadBudget = { jobs: 32, bytes: 8 * 1024 * 1024 };
+const uploadStats = { peakJobs: 0, peakBytes: 0, oversized: 0 };
+const yieldFrame = () => new Promise<unknown>(resolve => requestAnimationFrame(resolve));
 
 const resources = () => ({ meshes: scene.meshes.length, geometries: scene.geometries.length });
 const resize = () => engine.resize();
@@ -110,24 +115,44 @@ function pose(x: number, z: number) {
   camera.setTarget(new Vector3(x, world.side * .45, z), false, false, true);
 }
 
-function submitMeshes(results: BuildResult[]) {
+async function submitMeshes(results: BuildResult[], signal: AbortSignal, current: () => boolean) {
   const next = new Map<number, ChunkResource>();
   const traces = [];
+  let frameJobs = 0, frameBytes = 0;
+  const discard = () => {
+    for (const { mesh } of next.values()) remove(mesh);
+    next.clear();
+  };
+  function check() {
+    signal.throwIfAborted();
+    if (!current()) throw new SupersededMesh();
+  }
+  signal.addEventListener('abort', discard, { once: true });
   try {
+    check();
     for (const result of results) {
       const { trace } = result;
       const id = trace.chunk;
-      const submitStartedAt = performance.now();
+      const assemblyStartedAt = performance.now();
       const previous = published.get(id);
       const geometry = trace.planes && previous
         ? replaceMeshPlanes(previous.geometry, result.geometry, world.origin(id), world.regionSide, trace.planes)
         : result.geometry;
       const assembledAt = performance.now();
       const quads = geometry.materialIds.length;
+      const attributes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length);
+      const estimate = attributes + geometry.indices.length * (isMeshBuffers(geometry) ? geometry.indices.BYTES_PER_ELEMENT : 4);
+      if (frameJobs && (frameJobs >= uploadBudget.jobs || frameBytes + estimate > uploadBudget.bytes)) {
+        await yieldFrame();
+        check();
+        frameJobs = frameBytes = 0;
+      }
+      const submitStartedAt = performance.now();
       const mesh = quads ? new Mesh(`terrain:${id}`, scene) : undefined;
       const entry = { mesh, geometry, geometryBytes: 0, epoch: trace.epoch };
       next.set(id, entry);
       if (mesh) {
+        mesh.setEnabled(false);
         mesh.material = material;
         mesh.isPickable = false;
         uploadTerrainMesh(mesh, geometry);
@@ -138,35 +163,60 @@ function submitMeshes(results: BuildResult[]) {
       if (mesh && (!indexBuffer || mesh.getTotalIndices() !== geometry.indices.length ||
         mesh.getTotalVertices() !== geometry.positions.length / 3)) throw new Error('Incomplete Babylon terrain upload');
       const indicesBytes = geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
-      const outputBytes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length) + indicesBytes;
+      const outputBytes = attributes + indicesBytes;
       entry.geometryBytes = outputBytes;
-      traces.push({ taskId: ++task, generation, ...trace, quads, generatedQuads: trace.quads, mergeMs: assembledAt - submitStartedAt,
+      frameJobs++;
+      frameBytes += outputBytes;
+      uploadStats.peakJobs = Math.max(uploadStats.peakJobs, frameJobs);
+      uploadStats.peakBytes = Math.max(uploadStats.peakBytes, frameBytes);
+      if (outputBytes > uploadBudget.bytes) uploadStats.oversized++;
+      diagnostics?.submitted(outputBytes);
+      traces.push({ taskId: ++task, generation, ...trace, quads, generatedQuads: trace.quads, mergeMs: assembledAt - assemblyStartedAt,
         submittedAt, submitStartedAt, outputBytes,
         indexBytes: indexBuffer ? (indexBuffer.is32Bits ? 4 : 2) : 0, triangles: geometry.indices.length / 3 });
     }
+    check();
   } catch (error) {
-    for (const { mesh } of next.values()) remove(mesh);
+    discard();
     throw error;
+  } finally {
+    signal.removeEventListener('abort', discard);
   }
   for (const [id, entry] of next) {
     remove(published.get(id)?.mesh);
     published.set(id, entry);
-    if (entry.mesh) activeIds.set(entry.mesh, id);
+    if (entry.mesh) {
+      activeIds.set(entry.mesh, id);
+      entry.mesh.setEnabled(true);
+    }
   }
   if (diagnostics) {
-    diagnostics.submitted(traces.reduce((total, chunk) => total + chunk.outputBytes, 0));
     publication = { meshes: new Set([...next.values()].flatMap(({ mesh }) => mesh ? [mesh] : [])) };
   }
   return traces;
 }
 
+function terrainPriorities(current: World, ids: readonly number[], edits: ReadonlySet<number>) {
+  const priorities = new Map<number, MeshPriority>(), side = current.regionSide;
+  const target = camera.target, planes = scene.frustumPlanes;
+  for (const id of ids) {
+    const [x, y, z] = current.origin(id);
+    const box = new BoundingBox(new Vector3(x - .5, y - .5, z - .5), new Vector3(x + side - .5, y + side - .5, z + side - .5), Matrix.IdentityReadOnly);
+    const visible = planes?.length ? box.isInFrustum(planes) : Math.abs(x + side * .5 - target.x) <= current.side &&
+      Math.abs(z + side * .5 - target.z) <= current.side;
+    const near = Math.max(Math.abs(x + side * .5 - target.x), Math.abs(z + side * .5 - target.z)) <= current.side * 2;
+    priorities.set(id, visible ? (edits.has(id) ? 'visible-edit' : 'visible') : near ? 'prefetch' : 'background');
+  }
+  return priorities;
+}
+
 function terrainUpdates() {
   const current = world;
   return updates ??= createDirtyMeshing(flush => { requestAnimationFrame(flush); },
-    (ids, signal) => mesher.build(current, ids, () => new Promise(resolve => requestAnimationFrame(resolve)), signal, id => {
+    (ids, signal, edits) => mesher.build(current, ids, yieldFrame, signal, id => {
       const previous = published.get(id);
       return previous && current.dirtyPlanes(id, previous.epoch);
-    }),
+    }, terrainPriorities(current, ids, edits)),
     current.isCurrent, submitMeshes);
 }
 
@@ -254,7 +304,7 @@ async function brush(steps: number, verifyEach = false, compare = false) {
     const dispatchedInput = driveInput && driveInput();
     const { edits, dirty } = world.brush(points);
     const replacedChunks = dirty.filter(id => published.get(id)?.mesh).length;
-    const chunks = await terrainUpdates().enqueue(updateIds(dirty));
+    const chunks = await terrainUpdates().enqueue(updateIds(dirty), true);
     const acceptedAt = performance.now();
     const rendered = await frame(true);
     if (dispatchedInput) {
@@ -273,7 +323,7 @@ async function brush(steps: number, verifyEach = false, compare = false) {
 
 function enqueueEdit({ points, material }: EditCommand) {
   const { edits, dirty } = material === undefined ? world.brush(points) : world.paint(points, material);
-  return { edits, dirty, updated: terrainUpdates().enqueue(updateIds(dirty)) };
+  return { edits, dirty, updated: terrainUpdates().enqueue(updateIds(dirty), true) };
 }
 
 async function edit(commands: EditCommand[]) {
@@ -344,7 +394,7 @@ document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => {
   if (!world) return;
   pose(world.side - .5, world.side - .5);
   const { dirty } = world.brush(seamPoints(world.epoch));
-  void terrainUpdates().enqueue(updateIds(dirty)).then(() => {
+  void terrainUpdates().enqueue(updateIds(dirty), true).then(() => {
     status.textContent = `Seam edits · ${world.epoch} brush strokes`;
   }, error => {
     if (error?.name !== 'AbortError') status.textContent = String(error);
@@ -355,6 +405,7 @@ if (query.get('terrain-benchmark') === '1') {
   Object.assign(window, { __voxkeraTerrain: {
     reset, rebuild, move, brush, edit, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
     updateStatus: () => updates?.status(),
+    admissionStatus: () => ({ ...mesher.status().window, upload: { ...uploadStats }, uploadBudget }),
     async aim(x: number, z: number) {
       camera.alpha = -Math.PI / 2;
       pose(x, z);
