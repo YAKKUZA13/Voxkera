@@ -63,7 +63,8 @@ export function prepareChunk(world: World, id: number, planes?: MeshPlanes) {
 
 export type ChunkInput = ReturnType<World['prepare']> & { planes?: MeshPlanes };
 
-export function greedyChunk({ origin, side, halo }: ChunkInput, slab?: { axis: number; low: number; high: number }) {
+export function greedyChunk({ origin, side, halo }: ChunkInput, slab?: { axis: number; low: number; high: number },
+  compute = computeGreedyGeometry) {
   const startedAt = performance.now();
   const voxels: Voxel[] = [];
   const low = [-1, -1, -1], high = [side, side, side], stride = side + 2;
@@ -79,7 +80,7 @@ export function greedyChunk({ origin, side, halo }: ChunkInput, slab?: { axis: n
     }
   }
   const unpackedAt = performance.now();
-  const raw = computeGreedyGeometry(voxels, false);
+  const raw = compute(voxels, false);
   return { raw, inputVoxels: voxels.length, voxelMs: unpackedAt - startedAt, meshMs: performance.now() - unpackedAt };
 }
 

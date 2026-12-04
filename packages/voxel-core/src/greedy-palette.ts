@@ -2,6 +2,7 @@ import { makeCell, mapField, type Cell, type VoxelBounds } from './greedy-field.
 import type { RGB, Voxel } from './types.js';
 
 type PaletteIds = Uint8Array | Uint16Array | Uint32Array;
+export type DenseKernelInput = { cells: PaletteIds; metadata: Float64Array; size: VoxelBounds['size']; flat: boolean };
 type Addressing = { length: number; offset: (x: number, y: number, z: number) => number };
 
 export function paletteIds(length: number, maxId: number): PaletteIds {
@@ -68,6 +69,11 @@ export function denseField(voxels: readonly Voxel[], bounds: VoxelBounds,
   }
   return {
     get,
+    kernelInput(flat: boolean): DenseKernelInput {
+      // The exact 40-bit merge identity fits in f64. The low bit records accent.
+      return { cells: grid, metadata: Float64Array.from(cells, cell => cell ? cell.mergeBase + Number(cell.accent) : 0),
+        size: bounds.size, flat };
+    },
     set(x: number, y: number, z: number, cell: Pick<Cell, 'color' | 'material'> | undefined) {
       const slot = index(x, y, z);
       if (slot < 0) throw new RangeError('Voxel edit outside dense field');
@@ -88,5 +94,9 @@ export function denseField(voxels: readonly Voxel[], bounds: VoxelBounds,
 
 export function hybridField(voxels: readonly Voxel[], bounds: VoxelBounds) {
   // Limit cost for sparse or distant scenes while keeping common chunk and model volumes contiguous.
-  return bounds.volume <= 128 ** 3 && bounds.volume <= voxels.length * 8 ? denseField(voxels, bounds) : mapField(voxels);
+  return prefersDense(voxels.length, bounds) ? denseField(voxels, bounds) : mapField(voxels);
+}
+
+export function prefersDense(count: number, bounds: VoxelBounds) {
+  return bounds.volume <= 128 ** 3 && bounds.volume <= count * 8;
 }

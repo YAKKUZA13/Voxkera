@@ -48,7 +48,7 @@
 | Demo-01 | V03-01, V09, V13, V15 | Публичный сценарий runtime-редактирования с текущим и оптимизированным путём и диагностикой задержек. |
 | V17-01 | M0-06 | Поднять сохранённую [сводку E6-01](../../research/e6/results/summary-2026-11-04.json), затем повторить eager/lazy/predictive на аппаратном рендерере. Разнести этапы загрузки и проверить shared/unique, 50/500/5 000 instances, cold/warm, задержку и bandwidth/loss, teleport и отмену. |
 | V17-02 | V17-01, V07-02 | Отдельно проверить E6 cache, leases и compression. Проверить content identity, версии, квоты, integrity и fallback. Выбор политики обосновать first visible, transition p95 и памятью. |
-| V05 | V02-02, V04-01 | Прототип Rust/Wasm на реальном hotspot с тем же mesh oracle. Сравнить TS, Worker/Transfer, Wasm внутри worker, независимый пул, Rayon и отдельный SIMD с cold/warm и копированием. |
+| V05 | V02-02, V04-01 | [Rust/Wasm для масок и greedy-слияния](voxel-wasm.md). Сравнение TS, Worker/Transfer, Wasm, независимого пула, Rayon и SIMD с одним эталоном меша. |
 | V14 | V09, M0-06 | Сравнить WebGPU heightfields/маски/числовую геометрию с readback и resident output. Проверить WebGL fallback и device loss. |
 | V16 | M0-05 | Сохранить `SpatialHashXZ` за базовый режим. Проверить routed region queries, локальные индексы и halo на cluster/hot zones. Сверить brute force и затраты merge/dedup. Сохранить семантику picking при проверке DDA. |
 

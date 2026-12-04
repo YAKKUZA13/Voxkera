@@ -1,0 +1,23 @@
+{
+  "seed": 417,
+  "tests": {
+    "negativeCoordinates": true,
+    "accentThreshold": true,
+    "roundedColorCollision": true,
+    "paletteEntries": 512,
+    "materialLimit": 65535,
+    "simdWidth": 17
+  },
+  "results": [
+    {
+      "variant": "scalar",
+      "exactMeshes": 122,
+      "fallbackCases": 2
+    },
+    {
+      "variant": "simd",
+      "exactMeshes": 122,
+      "fallbackCases": 2
+    }
+  ]
+}

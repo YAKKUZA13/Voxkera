@@ -1,5 +1,5 @@
 import { mapField, voxelBounds, type Cell, type CellLookup, type VoxelBounds } from './greedy-field.js';
-import { hybridField } from './greedy-palette.js';
+import { denseField, hybridField, prefersDense, type DenseKernelInput } from './greedy-palette.js';
 import type { GreedyGeometry, Voxel } from './types.js';
 import { AO_FACTORS, FACE_TINT_BOTTOM, FACE_TINT_SIDE, FACE_TINT_TOP } from './voxel-helpers.js';
 
@@ -19,6 +19,7 @@ const vCorners = [0, 0, 1, 1];
 const defaultTriangles = [0, 1, 2, 0, 2, 3];
 const alternateTriangles = [0, 1, 3, 1, 2, 3];
 const maxScratchCells = 128 ** 2;
+const rectangleWords = 7;
 
 export function createGreedyScratch() {
   let scratch: Scratch | undefined;
@@ -42,6 +43,7 @@ export function computeGreedyGeometry(voxels: Voxel[], flat: boolean): GreedyGeo
 /** Internal entry point for matched storage experiments and phase measurements. */
 export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
   field?: (voxels: readonly Voxel[], bounds: VoxelBounds) => { get: CellLookup };
+  denseKernel?: (input: DenseKernelInput) => Uint32Array;
   scratch?: ReturnType<typeof createGreedyScratch>; profile?: GreedyProfile;
 } = {}): GreedyGeometry {
   const { profile } = options;
@@ -50,6 +52,16 @@ export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
   const output: Output = { positions: [], normals: [], colors: [], indices: [] };
   if (bounds.hasMaterials) output.materialIds = [];
   if (!voxels.length) return output;
+  if (options.denseKernel && prefersDense(voxels.length, bounds) && bounds.size.every(side => side <= 128)) {
+    const field = denseField(voxels, bounds);
+    const input = field.kernelInput(flat);
+    if (profile) profile.lookupMs += profile.now() - start;
+    const rectangles = options.denseKernel(input);
+    const emissionStart = profile?.now() ?? 0;
+    emitRectangles(rectangles, bounds, field.get, flat, output);
+    if (profile) profile.emissionMs += profile.now() - emissionStart;
+    return output;
+  }
   const field = (options.field ?? mapField)(voxels, bounds);
   const sparse = bounds.volume > 4096 && bounds.volume > voxels.length * 16;
   if (profile) {
@@ -70,6 +82,20 @@ export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
     }
   }
   return output;
+}
+
+function emitRectangles(rectangles: Uint32Array, bounds: VoxelBounds, get: CellLookup, flat: boolean, output: Output) {
+  if (rectangles.length % rectangleWords !== 0) throw new RangeError('Invalid greedy rectangle packet');
+  const sweeps = bounds.min.map((_, axis) => ({ axis, layer: 0, get: orient(get, axis), flat }));
+  for (let i = 0; i < rectangles.length; i += rectangleWords) {
+    const axis = rectangles[i]!, sweep = sweeps[axis];
+    if (!sweep) throw new RangeError('Invalid greedy rectangle axis');
+    const [u, v] = [(axis + 1) % 3, (axis + 2) % 3];
+    sweep.layer = bounds.min[axis]! + rectangles[i + 1]!;
+    const flags = rectangles[i + 6]!;
+    emitQuad(sweep, bounds.min[u]! + rectangles[i + 2]!, bounds.min[v]! + rectangles[i + 3]!,
+      rectangles[i + 4]!, rectangles[i + 5]!, flags & 1, flags >>> 1, output);
+  }
 }
 
 function orient(get: CellLookup, axis: number): PlaneLookup {
