@@ -82,7 +82,10 @@ engine.runRenderLoop(() => {
   diagnostics?.afterFrame(start, end, intervalMs);
   if (publication && !publication.first) {
     const chunks = [...drawnChunks].filter(mesh => publication?.meshes.has(mesh)).map(mesh => activeIds.get(mesh)!);
-    if (chunks.length) publication.first = { start, end, chunks: chunks.sort((a, b) => a - b) };
+    if (chunks.length) {
+      publication.first = { start, end, chunks: chunks.sort((a, b) => a - b) };
+      publication.meshes.clear();
+    }
   }
   if (!waiter || (waiter.ready && !scene.isReady())) return;
   const active = scene.getActiveMeshes();
@@ -112,6 +115,8 @@ function frame(ready = false) {
 function remove(mesh: Mesh | undefined) {
   if (!mesh) return;
   activeIds.delete(mesh);
+  drawnChunks.delete(mesh);
+  publication?.meshes.delete(mesh);
   mesh.dispose();
 }
 

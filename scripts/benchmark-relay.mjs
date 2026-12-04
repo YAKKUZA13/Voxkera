@@ -133,10 +133,10 @@ function sample(metric, value) {
 }
 
 const phases = {
-  startup: ['start', 'assets-fetched', 'core-decoded', 'core-validated', 'core-compiled',
-    'core-hashed', 'core-template-created', 'decoded', 'validated', 'compiled', 'hashed',
+  startup: ['start', 'assets-fetched', 'core-hashed', 'core-decoded', 'core-validated', 'core-compiled',
+    'core-template-created', 'hashed', 'decoded', 'validated', 'compiled',
     'template-created', 'accepted', 'ready-render'],
-  import: ['start', 'file-read', 'decoded', 'validated', 'compiled', 'hashed', 'template-created',
+  import: ['start', 'file-read', 'hashed', 'decoded', 'validated', 'compiled', 'template-created',
     'accepted', 'ready-render'],
   restart: ['start', 'accepted', 'ready-render'],
   input: ['start', 'input-rendered'],
@@ -248,7 +248,7 @@ async function replay(browser, url, block) {
     }
     if (values.smoke) {
       await page.locator('#asset-import').setInputFiles({ ...fixture, buffer: Buffer.from('{') });
-      const invalid = await waitForTask('import', ['start', 'file-read', 'decoded', 'failed'], task);
+      const invalid = await waitForTask('import', ['start', 'file-read', 'hashed', 'decoded', 'failed'], task);
       task = invalid.start.task;
       assert.ok(await page.locator('#load-error').textContent());
       const state = await getState();

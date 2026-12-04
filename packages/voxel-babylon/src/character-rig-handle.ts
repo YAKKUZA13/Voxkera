@@ -3,15 +3,19 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { CharacterAnimator, type CompiledCharacterAsset, type CharacterPartPose } from '@voxkera/voxel-core';
 import type { CharacterGeometryMetadata, CharacterInstance, CharacterMaterialOverrides } from './character-types.js';
 
-export function createCharacterRigHandle(asset: CompiledCharacterAsset, root: TransformNode,
+type RigDefinition = Pick<CompiledCharacterAsset['recipe'], 'clips' | 'sockets'> & {
+  parts: Omit<CompiledCharacterAsset['recipe']['parts'][number], 'shapes'>[];
+};
+
+export function createCharacterRigHandle(rig: RigDefinition, root: TransformNode,
   parts: Map<string, TransformNode>, metadata: CharacterGeometryMetadata,
   materials: { setMaterialOverrides(value: CharacterMaterialOverrides): void; clearMaterialOverrides(): void },
   release: () => void): CharacterInstance {
   const rest = new Map([...parts].map(([id, node]) => [id, node.position.clone()]));
-  const animator = new CharacterAnimator(asset.recipe.clips, asset.recipe.parts.map(part => part.id));
+  const animator = new CharacterAnimator(rig.clips, rig.parts.map(part => part.id));
   const sockets = new Map<string, TransformNode>();
-  for (const definition of asset.recipe.sockets) {
-    const part = asset.recipe.parts.find(part => part.id === definition.part)!;
+  for (const definition of rig.sockets) {
+    const part = rig.parts.find(part => part.id === definition.part)!;
     const socket = new TransformNode(`socket:${definition.id}`, root.getScene());
     socket.parent = parts.get(definition.part)!;
     socket.position.set(...definition.position.map((v, axis) => v - part.pivot[axis]!) as [number, number, number]);

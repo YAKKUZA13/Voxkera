@@ -26,12 +26,14 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
   const recordTiming = (scene.metadata as { [templateTiming]?: (timing: TemplateTiming) => void } | null)?.[templateTiming];
   const timing = recordTiming && { cloneMs: 0, meshingMs: 0, partitionMs: 0, submitMs: 0 };
   let step = timing ? performance.now() : 0;
-  const asset = structuredClone(input);
+  const { id, palette, clips, sockets } = input.recipe;
+  const rig = structuredClone({
+    id, palette, clips, sockets,
+    parts: input.recipe.parts.map(({ id, parent, pivot }) => ({ id, parent, pivot })),
+  });
   if (timing) timing.cloneMs = performance.now() - step;
-  const paletteIds = Object.freeze(asset.recipe.palette.map(entry => entry.id));
-  let sharedOverrides = snapshotCharacterOverrides(options.materials ?? {}, asset.recipe.palette);
+  const overrides = snapshotCharacterOverrides(options.materials ?? {}, rig.palette);
   const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
-  const definitions = new Map(asset.recipe.parts.map(part => [part.id, part]));
   const partsWithGeometry: CompiledCharacterAsset['character']['root'][] = [];
   const walk = (part: CompiledCharacterAsset['character']['root']) => {
     for (const voxel of part.voxels) [voxel.x, voxel.y, voxel.z].forEach((v, axis) => {
@@ -40,7 +42,7 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
     if (part.voxels.length) partsWithGeometry.push(part);
     part.children.forEach(walk);
   };
-  walk(asset.character.root);
+  walk(input.character.root);
   if (![...minimum, ...maximum].every(Number.isFinite)) throw new Error('Character template requires occupied finite geometry');
   const sourceSize = maximum.map((v, axis) => v - minimum[axis]!);
   const scale = normalization === 'height' ? (options.targetHeight ?? 1) / Math.max(1, sourceSize[1]!) : options.unitsPerVoxel ?? 1;
@@ -55,7 +57,7 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
     ground: vector([(localMin[0]! + localMax[0]!) / 2, localMin[1]!, (localMin[2]! + localMax[2]!) / 2]),
     unitsPerVoxel: scale,
   });
-  const surfaces = createCharacterSurfaces(scene, asset.recipe.id, asset.recipe.palette, sharedOverrides);
+  const surfaces = createCharacterSurfaces(scene, rig.id, rig.palette, overrides);
   const masters = new Map<string, Mesh>();
   try {
     for (const part of partsWithGeometry) {
@@ -73,35 +75,52 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
       if (timing) timing.submitMs += performance.now() - step;
     }
   } catch (error) { masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose(); throw error; }
+  try {
+    if (timing) recordTiming?.(timing);
+    return ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
+  } catch (error) {
+    masters.forEach(mesh => mesh.dispose(false, false));
+    surfaces.dispose();
+    throw error;
+  }
+}
+
+// Keep the runtime closure outside the compiler/upload frame. Only rig metadata and Babylon owners cross this boundary.
+function ownCharacterTemplate(scene: Scene, rig: Parameters<typeof createCharacterRigHandle>[0] &
+  Pick<CompiledCharacterAsset['recipe'], 'id' | 'palette'>, metadata: CharacterGeometryMetadata,
+  offset: number[], masters: Map<string, Mesh>, surfaces: CharacterSurfaces,
+  sharedOverrides: import('./character-types.js').CharacterMaterialOverrides): CharacterTemplate {
+  const paletteIds = Object.freeze(rig.palette.map(entry => entry.id));
+  const definitions = new Map(rig.parts.map(part => [part.id, part]));
+  const geometryCount = masters.size;
   let references = 0, closed = false, released = false;
   const release = () => {
     if (!closed || references || released) return;
-    released = true; masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose();
+    released = true; masters.forEach(mesh => mesh.dispose(false, false)); masters.clear(); surfaces.dispose();
   };
   const close = () => { closed = true; release(); };
   const observer = scene.onDisposeObservable.addOnce(close);
-  if (timing) recordTiming?.(timing);
   return {
     metadata, paletteIds,
     get liveInstances() { return references; },
-    get geometryCount() { return masters.size; },
+    get geometryCount() { return geometryCount; },
     setMaterialOverrides(overrides) {
       if (closed || scene.isDisposed) throw new Error('Character template has been disposed');
-      const next = snapshotCharacterOverrides(overrides, asset.recipe.palette);
-      applyCharacterSurfaces(surfaces, asset.recipe.palette, next); sharedOverrides = next;
+      const next = snapshotCharacterOverrides(overrides, rig.palette);
+      applyCharacterSurfaces(surfaces, rig.palette, next); sharedOverrides = next;
     },
     instantiate(instanceOptions = {}) {
       if (closed || scene.isDisposed) throw new Error('Character template has been disposed');
-      const overrides = instanceOptions.materials === undefined ? undefined : snapshotCharacterOverrides(instanceOptions.materials, asset.recipe.palette);
+      const overrides = instanceOptions.materials === undefined ? undefined : snapshotCharacterOverrides(instanceOptions.materials, rig.palette);
       let owned: CharacterSurfaces | undefined;
       const visuals: Mesh[] = [];
-      const root = new TransformNode(`${asset.recipe.id}:instance`, scene);
+      const root = new TransformNode(`${rig.id}:instance`, scene);
       let counted = false;
       try {
-        const norm = new TransformNode(`${asset.recipe.id}:normalized`, scene); norm.parent = root;
-        norm.scaling.setAll(scale); norm.position.set(...offset as [number, number, number]);
+        const norm = new TransformNode(`${rig.id}:normalized`, scene); norm.parent = root;
+        norm.scaling.setAll(metadata.unitsPerVoxel); norm.position.set(...offset as [number, number, number]);
         const parts = new Map<string, TransformNode>();
-        for (const definition of asset.recipe.parts) {
+        for (const definition of rig.parts) {
           const node = new TransformNode(definition.id, scene); node.parent = norm; parts.set(definition.id, node);
           const master = masters.get(definition.id);
           if (master) {
@@ -110,7 +129,7 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
             mesh.isPickable = false;
           }
         }
-        for (const definition of asset.recipe.parts) {
+        for (const definition of rig.parts) {
           const parent = definition.parent ? definitions.get(definition.parent) : undefined, node = parts.get(definition.id)!;
           node.parent = parent ? parts.get(parent.id)! : norm;
           node.position.set(...definition.pivot.map((v, i) => v - (parent?.pivot[i] ?? 0)) as [number, number, number]);
@@ -119,16 +138,16 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
           visuals.forEach(mesh => { mesh.material = surfaces.multi; }); owned?.dispose(); owned = undefined;
         };
         const setMaterialOverrides = (value: import('./character-types.js').CharacterMaterialOverrides) => {
-          const next = snapshotCharacterOverrides(value, asset.recipe.palette);
-          const combined = composeCharacterOverrides(sharedOverrides, next, asset.recipe.palette);
-          if (owned) { applyCharacterSurfaces(owned, asset.recipe.palette, combined); return; }
-          const replacement = createCharacterSurfaces(scene, `${asset.recipe.id}:instance`, asset.recipe.palette, combined);
+          const next = snapshotCharacterOverrides(value, rig.palette);
+          const combined = composeCharacterOverrides(sharedOverrides, next, rig.palette);
+          if (owned) { applyCharacterSurfaces(owned, rig.palette, combined); return; }
+          const replacement = createCharacterSurfaces(scene, `${rig.id}:instance`, rig.palette, combined);
           visuals.forEach(mesh => { mesh.material = replacement.multi; });
           owned = replacement;
         };
         if (overrides) setMaterialOverrides(overrides);
         references++; counted = true;
-        return createCharacterRigHandle(asset, root, parts, metadata, { setMaterialOverrides, clearMaterialOverrides }, () => {
+        return createCharacterRigHandle(rig, root, parts, metadata, { setMaterialOverrides, clearMaterialOverrides }, () => {
           owned?.dispose(); owned = undefined; references--; release();
         });
       } catch (error) {
