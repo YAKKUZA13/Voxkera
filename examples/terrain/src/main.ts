@@ -26,6 +26,7 @@ const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
+const visibilityCooldown = query.get('visibility-cooldown') === '2' ? 2 : 0;
 const requestedUpdate = query.get('mesh-update');
 const updateMode = requestedUpdate === 'full' || requestedUpdate === 'brick' || requestedUpdate === 'mask'
   ? requestedUpdate : 'chunk';
@@ -222,27 +223,41 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
   return traces;
 }
 
-function terrainPriorities(current: World, ids: readonly number[], edits: ReadonlySet<number>) {
-  const priorities = new Map<number, MeshPriority>(), side = current.regionSide;
-  const target = camera.target, planes = scene.frustumPlanes;
-  for (const id of ids) {
+function terrainPriorities(current: World) {
+  const side = current.regionSide;
+  const bounds = new Map(current.ids.map(id => {
     const [x, y, z] = current.origin(id);
-    const box = new BoundingBox(new Vector3(x - .5, y - .5, z - .5), new Vector3(x + side - .5, y + side - .5, z + side - .5), Matrix.IdentityReadOnly);
-    const visible = planes?.length ? box.isInFrustum(planes) : Math.abs(x + side * .5 - target.x) <= current.side &&
-      Math.abs(z + side * .5 - target.z) <= current.side;
-    const near = Math.max(Math.abs(x + side * .5 - target.x), Math.abs(z + side * .5 - target.z)) <= current.side * 2;
-    priorities.set(id, visible ? (edits.has(id) ? 'visible-edit' : 'visible') : near ? 'prefetch' : 'background');
-  }
-  return priorities;
+    const box = new BoundingBox(new Vector3(x - .5, y - .5, z - .5),
+      new Vector3(x + side - .5, y + side - .5, z + side - .5), Matrix.IdentityReadOnly);
+    const chunk = { x: x + side * .5, z: z + side * .5, box, frame: -1, lastVisible: -Infinity,
+      visible: false, near: false };
+    return [id, chunk] as const;
+  }));
+  return (id: number, edits: ReadonlySet<number>): MeshPriority => {
+    const chunk = bounds.get(id)!;
+    const frame = scene.getFrameId();
+    if (chunk.frame !== frame) {
+      const target = camera.target, planes = scene.frustumPlanes;
+      const distance = Math.max(Math.abs(chunk.x - target.x), Math.abs(chunk.z - target.z));
+      chunk.visible = planes?.length ? chunk.box.isInFrustum(planes) : distance <= current.side;
+      chunk.near = distance <= current.side * 2;
+      chunk.frame = frame;
+      if (chunk.visible) chunk.lastVisible = frame;
+    }
+    if (chunk.visible) return edits.has(id) ? 'visible-edit' : 'visible';
+    return chunk.near || frame - chunk.lastVisible <= visibilityCooldown ? 'prefetch' : 'background';
+  };
 }
 
 function terrainUpdates() {
+  if (updates) return updates;
   const current = world;
-  return updates ??= createDirtyMeshing(flush => { requestAnimationFrame(flush); },
+  const priority = terrainPriorities(current);
+  return updates = createDirtyMeshing(flush => { requestAnimationFrame(flush); },
     (ids, signal, edits) => mesher.build(current, ids, () => yieldFrame(signal), signal, id => {
       const previous = published.get(id);
       return previous && current.dirtyPlanes(id, previous.epoch);
-    }, terrainPriorities(current, ids, edits)),
+    }, id => priority(id, edits)),
     current.isCurrent, submitMeshes);
 }
 
@@ -434,7 +449,7 @@ if (query.get('terrain-benchmark') === '1') {
     admissionStatus: () => ({ ...mesher.status().window, upload: { ...uploadStats }, uploadBudget }),
     injectWorkerFaults: (count: number) => mesher.injectFaults(count),
     cancelNextUpload: () => { cancelAtUploadBoundary = true; },
-    closeWorkers: () => { mesher.close(); return mesher.status().window; },
+    closeWorkers: () => { mesher.stopWorkers(); return mesher.status().window; },
     async aim(x: number, z: number) {
       camera.alpha = -Math.PI / 2;
       pose(x, z);
@@ -450,6 +465,16 @@ if (query.get('terrain-benchmark') === '1') {
     },
     memoryState() {
       return { ...resources(), geometryBytes: [...published.values()].reduce((total, entry) => total + entry.geometryBytes, 0) };
+    },
+    cpuOwnership() {
+      let packetBytes = 0, arrayComponents = 0;
+      for (const { geometry } of published.values()) {
+        if (isMeshBuffers(geometry)) packetBytes += geometry.buffer.byteLength;
+        else arrayComponents += geometry.positions.length + geometry.normals.length + geometry.colors.length +
+          geometry.indices.length + geometry.materialIds.length;
+      }
+      return { worldVoxelBytes: world?.cells.byteLength ?? 0, published: published.size,
+        packetBytes, arrayComponents, activeIds: activeIds.size, diagnosticRefs: publication?.meshes.size ?? 0 };
     },
     async telemetry(finish = false) {
       if (finish && diagnostics) {

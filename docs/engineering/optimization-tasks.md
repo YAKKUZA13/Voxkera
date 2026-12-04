@@ -30,7 +30,7 @@
 | V06-01 | V01-02, V03-01 | [Допуск и приоритеты](terrain-scheduler.md#v06-01-допуск-и-приоритеты). Лимиты расчёта, декодирования и загрузки, aging и адаптивный выбор backend. |
 | V06-02 | V06-01 | [Отмена и восстановление](terrain-scheduler.md#v06-02-отмена-и-восстановление). Владение буфером, сбои воркеров, ограниченный повтор и освобождение обработчиков. |
 | V07-01 | M0-07 | [Владение и освобождение ресурсов](resource-lifecycle.md#v07-01--время-жизни). Раздельный lifetime recipe, voxel data, CPU mesh, template и GPU instance, с проверкой достижимости и освобождения на границе кадра. |
-| V07-02 | V07-01 | In-flight dedup по контенту и параметрам. Byte budget, pin visible и отмена при eviction. Проверить 100/1 000 циклов, restart, teleport, плохой hash, ошибки загрузки и восстановление контекста. |
+| V07-02 | V07-01 | [Leases, кеш и браузерные измерения](resource-lifecycle.md#v07-02--leases-кеш-и-память). In-flight dedup и лимит неактивных шаблонов, 100/1 000 циклов, restart, teleport, ошибки SHA-256 и загрузки, восстановление WebGL и пула воркеров. |
 | V08-01 | V06-01 | Измерить clone/transfer/SAB при одинаковом владении и материализации. Проверить local aggregation, per-producer FIFO, close/drain, cancellation и p99 очереди. При подтверждённом bottleneck сравнить batched messages, SPSC fan-in и MPSC. |
 | V04-01 | M0-05, V02-01 | [Профиль greedy-ядра](voxel-kernels.md#v04-01-профиль-ядра), scratch и проверка широкого диапазона координат и палитр. |
 | V04-02 | V04-01 | [Замеры хранилищ](voxel-kernels.md#v04-02-хранилище-ячеек), AoS/SoA/AoSoA, addressing, память, обновления, GC и детерминизм seed. |

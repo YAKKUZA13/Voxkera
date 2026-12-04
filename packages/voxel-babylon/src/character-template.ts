@@ -11,6 +11,7 @@ import type { CharacterBounds, CharacterGeometryMetadata, CharacterTemplate, Cha
 const vector = (values: number[]): CharacterVector => Object.freeze([...values]) as unknown as CharacterVector;
 const bounds = (min: number[], max: number[]): CharacterBounds => Object.freeze({ min: vector(min), max: vector(max) });
 const templateTiming = Symbol.for('@voxkera/voxel-babylon/character-template-timing');
+const geometryFootprint = Symbol.for('@voxkera/voxel-babylon/character-template-geometry-footprint');
 type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number; submitMs: number };
 
 /** Geometry/material owner. Closing spawning never invalidates live instances. */
@@ -59,6 +60,7 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
   });
   const surfaces = createCharacterSurfaces(scene, rig.id, rig.palette, overrides);
   const masters = new Map<string, Mesh>();
+  const footprint = { geometryBytes: 0, cpuComponents: 0 };
   try {
     for (const part of partsWithGeometry) {
       if (timing) step = performance.now();
@@ -69,6 +71,10 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
       const mesh = new Mesh(`character-template:${part.name}`, scene);
       masters.set(part.name, mesh);
       applyGreedyGeometry(mesh, { ...geometry, indices: partition.indices });
+      const vertices = geometry.positions.length + geometry.normals.length + geometry.colors.length;
+      const indices = partition.indices.length;
+      footprint.geometryBytes += 4 * vertices + (mesh.geometry?.getIndexBuffer()?.is32Bits ? 4 : 2) * indices;
+      footprint.cpuComponents += vertices + indices;
       mesh.useVertexColors = true; mesh.material = surfaces.multi; mesh.isPickable = false; mesh.setEnabled(false);
       mesh.releaseSubMeshes();
       for (const range of partition.ranges) new SubMesh(range.material, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
@@ -77,7 +83,8 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
   } catch (error) { masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose(); throw error; }
   try {
     if (timing) recordTiming?.(timing);
-    return ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
+    const template = ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
+    return Object.defineProperty(template, geometryFootprint, { value: Object.freeze(footprint) });
   } catch (error) {
     masters.forEach(mesh => mesh.dispose(false, false));
     surfaces.dispose();

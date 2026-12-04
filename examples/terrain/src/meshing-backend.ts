@@ -36,7 +36,8 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
     if (!pool || pool.closed) {
       const current = createMeshingPool(workers, format, lifecycle);
       pool = current;
-      opening = current.ready.then(ms => { startupMs = ms; }, error => {
+      opening = current.ready.then(ms => { if (pool === current) startupMs = ms; }, error => {
+        if (pool !== current) throw error;
         pool = undefined;
         if (closed || startupMs !== undefined) throw error;
         fallback = String(error);
@@ -62,11 +63,17 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
 
   return {
     status() { return { requested, backend, fallback, workers: pool?.size ?? 0, startupMs,
-      window: { ...windowStats, ...routes, ...lifecycle, retries, pool: pool?.status() } }; },
+      window: { ...windowStats, ...routes, ...lifecycle, retries, scratchBytes: pool?.scratchBytes ?? 0, pool: pool?.status() } }; },
     close() { closed = true; pool?.close(); },
+    stopWorkers() {
+      const current = pool;
+      pool = undefined;
+      opening = undefined;
+      current?.close();
+    },
     injectFaults(count: number) { injectedFaults = count; },
     build(world: World, ids: readonly number[], yieldFrame: () => Promise<unknown>, signal?: AbortSignal,
-      selectPlanes?: (id: number) => MeshPlanes | undefined, priorities?: ReadonlyMap<number, MeshPriority>) {
+      selectPlanes?: (id: number) => MeshPlanes | undefined, priority?: (id: number) => MeshPriority) {
       signal?.throwIfAborted();
       const enqueuedAt = performance.now(), epoch = world.epoch;
       const side = world.regionSide;
@@ -76,7 +83,7 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
         const profile = { side, density: world.occupancy(id), fixture: world.fixture, masked: !!planes };
         return {
           profile, estimate: policy.estimate(profile), inputBytes: (side + 2) ** 3, outputBytes: reserveMeshBytes(side, format),
-          priority: () => priorities?.get(id) ?? 'background',
+          priority: () => priority?.(id) ?? 'background',
           open() {
             if (!world.isCurrent(id, dependencies)) throw new SupersededMesh();
             return { ...prepareChunk(world, id, planes), epoch, revision, dependencies };
@@ -90,9 +97,10 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
         const run = async (plan: typeof plans[number], queue: QueueSample) => {
           signal?.throwIfAborted();
           let selected = backend;
+          const currentPriority = plan.priority();
           if (selected === 'auto') {
             selected = policy.transfer(plan.profile, plan.estimate.ms, plan.estimate.bytes, batchMs,
-              !!pool && !pool.closed && startupMs !== undefined, performance.now() - enqueuedAt, plan.priority())
+              !!pool && !pool.closed && startupMs !== undefined, performance.now() - enqueuedAt, currentPriority)
               ? 'transfer-exact' : 'scalar';
           }
           async function attempt() {
@@ -129,7 +137,7 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
           return { geometry, trace: { ...trace, planes: input.planes, backend: selected, dispatchAt, receivedAt, inputVoxels: work.inputVoxels,
             quads: geometry.materialIds.length, outputTransferBytes, writer,
             times: { haloMs, voxelMs: work.voxelMs, meshMs: work.meshMs, clipMs: work.clipMs, packMs, materializeMs },
-            queue: { ...queue, priority: plan.priority(), waitMs: dispatchAt - queue.enqueuedAt },
+            queue: { ...queue, priority: currentPriority, waitMs: dispatchAt - queue.enqueuedAt },
           } };
         };
         const jobs = backend === 'scalar' || backend === 'scalar-sliced' ? 1 : Math.min(MAX_JOBS, workers);

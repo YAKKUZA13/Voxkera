@@ -7,15 +7,14 @@ import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents.js';
 import '@babylonjs/core/Culling/ray.js';
-import { createVoxelStage, collectRigMeshes } from '@voxkera/voxel-babylon';
-import { loadAssetFamily, MAX_ASSET_BYTES } from './asset-family.js';
+import { createVoxelStage, collectRigMeshes, type CharacterTemplate } from '@voxkera/voxel-babylon';
+import { createAssetFamilies, MAX_ASSET_BYTES, type AssetLease } from './asset-family.js';
 import { RelayGame, cellLocations, relay } from './game-state.js';
 import { createReplayTrace } from './replay-trace.js';
 import './style.css';
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id)! as T;
 const query = new URLSearchParams(location.search);
 const trace = query.get('replay-trace') === '1' ? createReplayTrace() : undefined;
-const startupTask = trace?.start('startup');
 if (trace) Object.assign(window, { __relayTrace: { drain: trace.drain } });
 const canvas = get<HTMLCanvasElement>('game'), engine = new Engine(canvas, true, { preserveDrawingBuffer: true });
 const scene = new Scene(engine), camera = new ArcRotateCamera('arena-camera', Math.PI / 4, .85, 24, Vector3.Zero(), scene);
@@ -36,14 +35,17 @@ for (const z of [-7.4,7.4]) box('edge',0,.12,z,19,.24,.2,dark);
 const pad = MeshBuilder.CreateCylinder('relay-pad', { diameter: 2.5, height: .1, tessellation: 8 }, scene); pad.position.set(relay.x,.05,relay.z); pad.material = burgundy; pad.isPickable = false;
 const indicators = [-.6,0,.6].map(x => box('relay-charge',x,.16,relay.z-1,.35,.18,.25,dark));
 for (const location of cellLocations) box('cell-pad',location.x,.06,location.z,1.3,.12,1.3,gold);
-type Family = Awaited<ReturnType<typeof loadAssetFamily>>;
-type Actor = ReturnType<Family['template']['instantiate']>;
-let family: Family | undefined, coreFamily: Family | undefined, actors: Actor[] = [], cores: (Actor | undefined)[] = [];
-const retiredActors: Actor[] = [], retiredFamilies: Family[] = [];
-let game = new RelayGame(), disposed = false, epoch = 0, gesture = 0, currentClip = '', animationTime = 0;
+type Actor = ReturnType<CharacterTemplate['instantiate']>;
+let family: AssetLease | undefined, coreFamily: AssetLease | undefined, actors: Actor[] = [], cores: (Actor | undefined)[] = [];
+const retiredActors: Actor[] = [], retiredFamilies: AssetLease[] = [], retiredTemplates: CharacterTemplate[] = [];
+const families = createAssetFamilies(scene, template => retiredTemplates.push(template),
+  query.get('asset-cache') === 'lru' ? 4 * 1024 * 1024 : 0);
+let game = new RelayGame(), disposed = false, contextLost = false, epoch = 0, gesture = 0, currentClip = '', animationTime = 0;
 let viewBase = 19, capturing = false;
 let lastPick: {mesh:string|null;x?:number;z?:number} | undefined;
 const controller = new AbortController(), keys = new Set<string>();
+let importController: AbortController | undefined;
+const courierRoles = { clips: ['scan', 'flap', 'alert'], sockets: ['chest-effect'] };
 const notice = (message: string) => { get('notice').textContent = message; };
 let pendingReadyRender: number | undefined;
 let accepted = false;
@@ -61,7 +63,8 @@ function retireActor(actor: Actor) {
 }
 function releaseRetired() {
   for (const actor of retiredActors.splice(0)) actor.dispose();
-  for (const owner of retiredFamilies.splice(0)) owner.template.dispose();
+  for (const owner of retiredFamilies.splice(0)) owner.release();
+  for (const template of retiredTemplates.splice(0)) template.dispose();
 }
 function accept(task: number | undefined) {
   if (!trace || task === undefined || !family) return;
@@ -74,7 +77,7 @@ function recordFailure(task: number | undefined, current: boolean, error: unknow
   trace?.mark(task, current ? 'failed' : 'cancelled');
 }
 function round(next = family) {
-  if (!next || !coreFamily) return;
+  if (!next || !coreFamily || disposed || contextLost) return;
   const nextActors: Actor[] = [], nextCores: Actor[] = [];
   try {
     for (let i = 0; i < 3; i++) {
@@ -124,8 +127,11 @@ get<HTMLButtonElement>('interact').onclick = interact;
 function restart() {
   const task = trace?.start('restart');
   round();
-  if (actors.length) accept(task);
-  else trace?.mark(task, 'cancelled');
+  if (actors.length && !contextLost) accept(task);
+  else {
+    trace?.mark(task, 'cancelled');
+    if (!disposed && !contextLost) void bootstrap();
+  }
 }
 get<HTMLButtonElement>('restart').onclick = get<HTMLButtonElement>('play-again').onclick = () => { restart(); canvas.focus(); };
 const gameKeys = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE','KeyR']);
@@ -190,49 +196,83 @@ function render() {
   }
 }
 engine.runRenderLoop(render);
-async function load(bytes: Uint8Array, task: number | undefined) {
-  const ticket = ++epoch; get('load-error').textContent = '';
-  let next: Family | undefined;
+function beginImport() {
+  importController?.abort();
+  importController = new AbortController();
+  return { ticket: ++epoch, signal: importController.signal };
+}
+async function load(bytes: Uint8Array, task: number | undefined, { ticket, signal } = beginImport(), expectedHash?: string) {
+  get('load-error').textContent = '';
+  let next: AssetLease | undefined;
   try {
-    next = await loadAssetFamily(scene, bytes, { clips: ['scan','flap','alert'], sockets: ['chest-effect'] }, controller.signal,
-      trace ? phase => trace.mark(task, phase) : undefined);
-    if (disposed || ticket !== epoch) { trace?.mark(task, 'cancelled'); return; }
+    if (disposed || contextLost) throw new DOMException('Renderer is unavailable', 'AbortError');
+    next = await families.acquire(bytes, courierRoles, signal, trace ? phase => trace.mark(task, phase) : undefined, expectedHash);
+    if (disposed || contextLost || ticket !== epoch) { trace?.mark(task, 'cancelled'); return; }
     if (!coreFamily) throw new Error('Relay energy cell asset is unavailable');
     round(next);
     get('asset-name').textContent = next.name; get('asset-hash').textContent = next.hash; document.body.dataset.gameReady = next.hash;
     canvas.focus(); accept(task);
-  } catch (e) { recordFailure(task, !disposed && ticket === epoch, e); }
+  } catch (e) { recordFailure(task, !disposed && !contextLost && ticket === epoch, e); }
   finally {
     if (next && next !== family) {
-      if (disposed) next.template.dispose();
-      else retiredFamilies.push(next);
+      next.release();
+      if (disposed || contextLost) releaseRetired();
     }
   }
 }
 const file = get<HTMLInputElement>('asset-import');
 file.onchange = async () => { const selected = file.files?.[0]; file.value = ''; if (!selected) return;
-  const ticket = ++epoch;
+  const request = beginImport();
   const task = trace?.start('import', { bytes: selected.size });
   try {
     if (selected.size > MAX_ASSET_BYTES) throw new Error('Asset exceeds 1 MB');
     const bytes = new Uint8Array(await selected.arrayBuffer());
-    if (disposed || ticket !== epoch) { trace?.mark(task, 'cancelled'); return; }
+    if (disposed || request.signal.aborted) { trace?.mark(task, 'cancelled'); return; }
     trace?.mark(task, 'file-read');
-    await load(bytes, task);
-  } catch (e) { recordFailure(task, !disposed && ticket === epoch, e); }
+    await load(bytes, task, request);
+  } catch (e) { recordFailure(task, !disposed && !contextLost && request.ticket === epoch, e); }
 };
 async function fetchBytes(url: string) { const r = await fetch(url, {signal:controller.signal}); if (!r.ok) throw new Error(`Asset HTTP ${r.status}`); return new Uint8Array(await r.arrayBuffer()); }
-void (async () => { try {
-  const [core, owl] = await Promise.all([fetchBytes('/assets/cell.json'), fetchBytes('/assets/studio-owl.json')]);
-  trace?.mark(startupTask, 'assets-fetched', { coreBytes: core.length, courierBytes: owl.length });
-  coreFamily = await loadAssetFamily(scene, core, {clips:[],sockets:['anchor']}, controller.signal,
-    trace ? phase => trace.mark(startupTask, `core-${phase}`) : undefined);
-  await load(owl, startupTask);
-} catch(e) { recordFailure(startupTask, !disposed, e); } finally { if (!disposed) file.disabled = false; } })();
+let bootstrapping = false;
+async function bootstrap() {
+  if (bootstrapping || disposed || contextLost) return;
+  bootstrapping = true;
+  const task = trace?.start('startup');
+  const request = beginImport();
+  try {
+    const [core, owl] = await Promise.all([fetchBytes('/assets/cell.json'), fetchBytes('/assets/studio-owl.json')]);
+    trace?.mark(task, 'assets-fetched', { coreBytes: core.length, courierBytes: owl.length });
+    request.signal.throwIfAborted();
+    if (!coreFamily) {
+      const loaded = await families.acquire(core, { clips: [], sockets: ['anchor'] }, request.signal,
+        trace ? phase => trace.mark(task, `core-${phase}`) : undefined);
+      if (request.signal.aborted) { loaded.release(); throw request.signal.reason; }
+      coreFamily = loaded;
+    }
+    await load(owl, task, request);
+  } catch (error) {
+    recordFailure(task, !disposed && !contextLost && !request.signal.aborted, error);
+  } finally {
+    bootstrapping = false;
+    if (!disposed) file.disabled = false;
+    if (!family && request.signal.aborted && !contextLost && !disposed && request.ticket === epoch) void bootstrap();
+  }
+}
+void bootstrap();
+const lost = engine.onContextLostObservable.add(() => {
+  contextLost = true;
+  importController?.abort();
+  releaseRetired();
+});
+const restored = engine.onContextRestoredObservable.add(() => {
+  contextLost = false;
+  if (!family && !disposed) void bootstrap();
+});
 function dispose() {
   if (disposed) return;
   const task = trace?.start('dispose', resourceCounts());
-  disposed = true; epoch++; controller.abort();
+  disposed = true; epoch++; controller.abort(); importController?.abort();
+  engine.onContextLostObservable.remove(lost); engine.onContextRestoredObservable.remove(restored);
   window.removeEventListener('resize', resize); window.removeEventListener('keydown', keyDown); window.removeEventListener('keyup', keyUp); window.removeEventListener('blur', blur);
   scene.onPointerObservable.remove(pointer); scene.onBeforeRenderObservable.remove(observer); engine.stopRenderLoop();
   actors.forEach(retireActor);
@@ -240,6 +280,7 @@ function dispose() {
   if (family) retiredFamilies.push(family);
   if (coreFamily) retiredFamilies.push(coreFamily);
   actors = []; cores = []; family = coreFamily = undefined;
+  families.close();
   releaseRetired();
   stage.dispose(); scene.dispose(); engine.dispose();
   trace?.mark(pendingReadyRender, 'cancelled');
@@ -252,9 +293,11 @@ if (query.get('game-test') === '1') Object.assign(window, { __relay: {
   state() {
     const point = actors[0]?.sockets.get('chest-effect'), anchor = game.carrying === null ? undefined : cores[game.carrying]?.sockets.get('anchor'); point?.computeWorldMatrix(true); anchor?.computeWorldMatrix(true);
     const a = actors[0] && collectRigMeshes(actors[0].root), b = actors[1] && collectRigMeshes(actors[1].root);
-    return { sourceHash:family?.hash,position:{...game.position},carrying:game.carrying,delivered:[...game.delivered],won:game.won,instances:family?.template.liveInstances,geometryShared:a?.every((m,i)=>m.geometry===b?.[i]?.geometry),partCount:family?.partCount,frames:scene.getFrameId(),ready:!disposed && !retiredActors.length && !retiredFamilies.length && scene.isReady(),point:point?.getAbsolutePosition().asArray(),anchor:anchor?.getAbsolutePosition().asArray(),animationTime,clip:currentClip,npcHead:actors[1]?.parts.get('head')?.rotation.asArray(),playerHead:actors[0]?.parts.get('head')?.rotation.asArray(),meshes:scene.meshes.length,nodes:scene.transformNodes.length,materials:scene.materials.length,geometries:scene.geometries.length,camera:{alpha:camera.alpha,beta:camera.beta},lastPick };
+    return { sourceHash:family?.hash,position:{...game.position},carrying:game.carrying,delivered:[...game.delivered],won:game.won,instances:family?.template.liveInstances,geometryShared:a?.every((m,i)=>m.geometry===b?.[i]?.geometry),partCount:family?.partCount,frames:scene.getFrameId(),ready:!disposed && !contextLost && !retiredActors.length && !retiredFamilies.length && !retiredTemplates.length && scene.isReady(),point:point?.getAbsolutePosition().asArray(),anchor:anchor?.getAbsolutePosition().asArray(),animationTime,clip:currentClip,npcHead:actors[1]?.parts.get('head')?.rotation.asArray(),playerHead:actors[0]?.parts.get('head')?.rotation.asArray(),meshes:scene.meshes.length,nodes:scene.transformNodes.length,materials:scene.materials.length,geometries:scene.geometries.length,camera:{alpha:camera.alpha,beta:camera.beta},lastPick };
   },
   project(x:number,z:number) { const r=canvas.getBoundingClientRect(),p=Vector3.Project(new Vector3(x,0,z),Matrix.Identity(),scene.getTransformMatrix(),camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()));return{x:r.left+p.x*r.width/engine.getRenderWidth(),y:r.top+p.y*r.height/engine.getRenderHeight()}; },
   capture(size:number) { if (![64,128].includes(size)) throw new Error('Unsupported capture size'); const target=camera.target.clone(),height=camera.orthoTop!-camera.orthoBottom!; capturing=true;try{camera.target.set(game.position.x,1,game.position.z);stage.setViewHeight(3.5);engine.setSize(size,size);scene.render();return canvas.toDataURL('image/png');}finally{capturing=false;camera.target.copyFrom(target);engine.resize();stage.setViewHeight(height);} },
+  cache: () => ({ ...families.stats(), contextLost, retired: retiredActors.length + retiredFamilies.length + retiredTemplates.length }),
+  importBytes: (bytes: number[], expectedHash?: string) => load(new Uint8Array(bytes), undefined, undefined, expectedHash),
   dispose
 } });

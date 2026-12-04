@@ -13,7 +13,7 @@ export class TerrainWorkerFault extends Error {}
 type WorkerPort = Pick<Worker, 'onmessage' | 'onerror' | 'onmessageerror' | 'postMessage' | 'terminate'>;
 type Pending = { id: number; job: Prepared; crash: boolean; removeAbort?: () => void;
   resolve: (value: MeshResult) => void; reject: (error: unknown) => void; dispatchAt?: number; slot?: Slot };
-type Slot = { worker: WorkerPort; ready: boolean; work?: Pending; deadline?: ReturnType<typeof setTimeout> };
+type Slot = { worker: WorkerPort; ready: boolean; scratchBytes: number; work?: Pending; deadline?: ReturnType<typeof setTimeout> };
 
 export function lifecycleStats() {
   return { workersStarted: 0, workersStopped: 0, workerHandlers: 0, abortListeners: 0,
@@ -167,6 +167,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
       fail(slot, new TerrainWorkerFault('Terrain worker returned an invalid mesh', { cause }));
       return;
     }
+    if (!request.job.input.planes) slot.scratchBytes = reply.writer.scratchBytes;
     slot.work = undefined;
     release(request);
     request.resolve(result);
@@ -175,7 +176,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
 
   function startWorker() {
     const worker = createWorker();
-    const slot: Slot = { worker, ready: false };
+    const slot: Slot = { worker, ready: false, scratchBytes: 0 };
     slots.add(slot);
     stats.workersStarted++;
     worker.onmessage = (event: MessageEvent<Reply>) => receive(slot, event.data);
@@ -207,6 +208,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
     ready,
     get closed() { return closed; },
     get size() { return slots.size; },
+    get scratchBytes() { return [...slots].reduce((bytes, slot) => bytes + slot.scratchBytes, 0); },
     status() { return { admitted, admittedBytes, waiting: waiting.length, running: [...slots].filter(slot => slot.work).length }; },
     submit(jobs: readonly Prepared[], signal?: AbortSignal, crash = false) {
       if (signal?.aborted) {
