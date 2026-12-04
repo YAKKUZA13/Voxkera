@@ -1,205 +1,250 @@
-/**
- * Greedy meshing (research §12.2 — Lysenko 0fps).
- *
- * Multi-attribute greedy meshing: sweep 3 axes; for each pair of adjacent layers
- * build a 2D mask[u×v] of face keys (key = packed (colorQuant | normalSign));
- * greedy-merge the mask into maximal axis-aligned rectangles; emit quads (2 tris)
- * with vertex colors (baked per-face tint + per-vertex AO).
- */
-import type { RGB, Voxel, GreedyGeometry } from './types.js';
-import { FACE_TINT_TOP, FACE_TINT_SIDE, FACE_TINT_BOTTOM, AO_FACTORS, isAccentColor, colorKeyOf, vertexAO } from './voxel-helpers.js';
+import { mapField, voxelBounds, type Cell, type CellLookup } from './greedy-field.js';
+import type { GreedyGeometry, Voxel } from './types.js';
+import { AO_FACTORS, FACE_TINT_BOTTOM, FACE_TINT_SIDE, FACE_TINT_TOP } from './voxel-helpers.js';
 
-/**
- * Pure (no-Scene) greedy geometry: Voxel[] → {positions, indices, colors, normals}.
- *
- * Throws if any voxel has non-unit size (sx/sy/sz !== 1). The greedy algorithm
- * assumes unit cubes. Route non-unit voxels to the naive builder instead.
- */
-export function computeGreedyGeometry(voxels: Voxel[], flat: boolean): GreedyGeometry {
-  const positions: number[] = [];
-  const indices: number[] = [];
-  const colors: number[] = [];
-  const normals: number[] = [];
-  const materialIds: number[] | undefined = voxels.some(v => v.material !== undefined) ? [] : undefined;
-  const cellMaterials = new Map<string, number>();
+type PlaneLookup = (layer: number, u: number, v: number) => Cell | undefined;
+type Face = { key: number; levels: number };
+type Sweep = { axis: number; layer: number; get: PlaneLookup; flat: boolean };
+type Output = Omit<GreedyGeometry, 'materialIds'> & { materialIds?: number[] };
+type Scratch = { keys: Float64Array; levels: Uint8Array };
 
-  const cells = new Map<string, RGB>();
-  for (const v of voxels) {
-    // Phase 4.1: reject non-unit voxels — greedy algorithm assumes unit cubes.
-    if (v.sx !== 1 || v.sy !== 1 || v.sz !== 1) {
-      throw new Error(
-        `computeGreedyGeometry: non-unit voxel at (${v.x},${v.y},${v.z}) ` +
-        `size (${v.sx},${v.sy},${v.sz}). Use the naive builder for non-unit voxels.`
-      );
+export type GreedyProfile = {
+  now: () => number; lookupMs: number; maskMs: number; mergeMs: number; emissionMs: number;
+  scratchAllocations: number; scratchBytes: number; sweep: 'dense' | 'sparse';
+};
+
+const uCorners = [0, 1, 1, 0];
+const vCorners = [0, 0, 1, 1];
+const defaultTriangles = [0, 1, 2, 0, 2, 3];
+const alternateTriangles = [0, 1, 3, 1, 2, 3];
+const maxScratchCells = 128 ** 2;
+
+export function createGreedyScratch() {
+  let scratch: Scratch | undefined;
+  return (cells: number, profile?: GreedyProfile) => {
+    if (scratch && scratch.keys.length >= cells) return scratch;
+    const result = { keys: new Float64Array(cells), levels: new Uint8Array(cells) };
+    if (profile) {
+      profile.scratchAllocations += 2;
+      profile.scratchBytes += result.keys.byteLength + result.levels.byteLength;
     }
-    if (!Number.isInteger(v.material ?? 0) || (v.material ?? 0) < 0 || (v.material ?? 0) > 65535) {
-      throw new Error('voxel material id must be an integer in [0, 65535]');
-    }
-    const key = `${Math.round(v.x)},${Math.round(v.y)},${Math.round(v.z)}`;
-    cells.set(key, v.color);
-    if (materialIds) cellMaterials.set(key, v.material ?? 0);
-  }
-  if (cells.size === 0) return { positions, indices, colors, normals, ...(materialIds ? { materialIds } : {}) };
-
-  const colAt = (x: number, y: number, z: number): RGB | undefined => cells.get(`${x},${y},${z}`);
-
-  let bmin0 = Infinity, bmin1 = Infinity, bmin2 = Infinity;
-  let bmax0 = -Infinity, bmax1 = -Infinity, bmax2 = -Infinity;
-  for (const k of cells.keys()) {
-    const p = k.split(',');
-    const x = +p[0]!, y = +p[1]!, z = +p[2]!;
-    if (x < bmin0) bmin0 = x; if (x > bmax0) bmax0 = x;
-    if (y < bmin1) bmin1 = y; if (y > bmax1) bmax1 = y;
-    if (z < bmin2) bmin2 = z; if (z > bmax2) bmax2 = z;
-  }
-  const boundsMin = [bmin0, bmin1, bmin2];
-  const boundsMax = [bmax0, bmax1, bmax2];
-
-  for (let axis = 0; axis < 3; axis++) {
-    const u = (axis + 1) % 3;
-    const v = (axis + 2) % 3;
-    const minU = boundsMin[u]!, maxU = boundsMax[u]!;
-    const minV = boundsMin[v]!, maxV = boundsMax[v]!;
-    const uLen = maxU - minU + 1;
-    const vLen = maxV - minV + 1;
-    const mask = new Int32Array(uLen * vLen);
-    const mergeable = new Uint8Array(uLen * vLen);
-    const faceIds = new Map<string, number>();
-
-    for (let d = boundsMin[axis]!; d <= boundsMax[axis]! + 1; d++) {
-      for (let iu = 0; iu < uLen; iu++) {
-        for (let iv = 0; iv < vLen; iv++) {
-          const cu = minU + iu;
-          const cv = minV + iv;
-          const lo: [number, number, number] = [0, 0, 0];
-          lo[axis] = d - 1; lo[u] = cu; lo[v] = cv;
-          const hi: [number, number, number] = [0, 0, 0];
-          hi[axis] = d; hi[u] = cu; hi[v] = cv;
-          const loC = colAt(lo[0], lo[1], lo[2]);
-          const hiC = colAt(hi[0], hi[1], hi[2]);
-          let key = 0;
-          if (!!loC !== !!hiC) {
-            const sign = loC ? 1 : -1;
-            const own = loC ? lo : hi;
-            const color = (loC ?? hiC)!;
-            const levels = faceAO(cells, own, axis, u, v, sign, flat || isAccentColor(color));
-            const uniform = levels.every(level => level === levels[0]);
-            const material = cellMaterials.get(`${own[0]},${own[1]},${own[2]}`) ?? 0;
-            // Only constant-AO unit faces are merged. Nonconstant faces retain all
-            // four samples, so no contact shadow can disappear inside a large quad.
-            const signature = `${colorKeyOf(color)}:${material}:${levels[0]}`;
-            let id = faceIds.get(signature);
-            if (id === undefined) { id = faceIds.size + 1; faceIds.set(signature, id); }
-            key = id * 2 + (sign > 0 ? 1 : 0);
-            mergeable[iu * vLen + iv] = Number(uniform);
-          }
-          mask[iu * vLen + iv] = key;
-        }
-      }
-      for (let n = 0; n < mask.length; n++) {
-        const key = mask[n]!;
-        if (key === 0) continue;
-        const sign = (key & 1) === 1 ? 1 : -1;
-        const iu0 = Math.floor(n / vLen);
-        const iv0 = n % vLen;
-        let w = 1;
-        while (mergeable[n] && iv0 + w < vLen && mergeable[iu0 * vLen + iv0 + w] && mask[iu0 * vLen + iv0 + w] === key) w++;
-        let h = 1;
-        let canGrow = Boolean(mergeable[n]);
-        while (iu0 + h < uLen && canGrow) {
-          for (let k = 0; k < w; k++) {
-            if (!mergeable[(iu0 + h) * vLen + iv0 + k] || mask[(iu0 + h) * vLen + iv0 + k] !== key) { canGrow = false; break; }
-          }
-          if (canGrow) h++;
-        }
-        if (materialIds) {
-          const own = [0, 0, 0];
-          own[axis] = sign > 0 ? d - 1 : d; own[u] = minU + iu0; own[v] = minV + iv0;
-          materialIds.push(cellMaterials.get(`${own[0]},${own[1]},${own[2]}`) ?? 0);
-        }
-        emitGreedyQuad(
-          axis, u, v, d, minU, minV, iu0, iv0, w, h, sign,
-          colAt, cells, flat, positions, indices, colors, normals
-        );
-        for (let a = 0; a < h; a++) {
-          for (let b = 0; b < w; b++) mask[(iu0 + a) * vLen + iv0 + b] = 0;
-        }
-      }
-    }
-  }
-  return { positions, indices, colors, normals, ...(materialIds ? { materialIds } : {}) };
+    if (cells <= maxScratchCells) scratch = result;
+    return result;
+  };
 }
 
-function emitGreedyQuad(
-  axis: number, u: number, v: number, d: number,
-  minU: number, minV: number, iu0: number, iv0: number, w: number, h: number,
-  sign: number,
-  colAt: (x: number, y: number, z: number) => RGB | undefined,
-  cells: Map<string, RGB>,
-  flat: boolean,
-  positions: number[], indices: number[], colors: number[], normals: number[]
-): void {
-  const umin = minU + iu0 - 0.5;
-  const umax = minU + iu0 + h - 0.5;
-  const vmin = minV + iv0 - 0.5;
-  const vmax = minV + iv0 + w - 0.5;
-  const dAxis = d - 0.5;
-  const cu = [umin, umax, umax, umin];
-  const cv = [vmin, vmin, vmax, vmax];
-  const ownAxis = sign > 0 ? d - 1 : d;
-  const ownIU = [iu0, iu0 + h - 1, iu0 + h - 1, iu0];
-  const ownIV = [iv0, iv0, iv0 + w - 1, iv0 + w - 1];
-  const ownPos: [number, number, number] = [0, 0, 0];
-  ownPos[axis] = ownAxis; ownPos[u] = minU + ownIU[0]!; ownPos[v] = minV + ownIV[0]!;
-  const color = colAt(ownPos[0], ownPos[1], ownPos[2])!;
-  const accent = isAccentColor(color);
+/** Unit voxels are rounded to cells. Later entries win at shared coordinates. */
+export function computeGreedyGeometry(voxels: Voxel[], flat: boolean): GreedyGeometry {
+  return meshGreedy(voxels, flat);
+}
 
-  const baseIdx = positions.length / 3;
-  const brightness: number[] = [];
-  for (let c = 0; c < 4; c++) {
-    const pu = cu[c]!;
-    const pv = cv[c]!;
-    const p: [number, number, number] = [0, 0, 0];
-    p[axis] = dAxis; p[u] = pu; p[v] = pv;
-    positions.push(p[0], p[1], p[2]);
-    const nrm: [number, number, number] = [0, 0, 0];
-    nrm[axis] = sign;
-    normals.push(nrm[0], nrm[1], nrm[2]);
-    let t = FACE_TINT_TOP;
-    if (!accent) {
-      if (axis === 1 && sign > 0) t = FACE_TINT_TOP;
-      else if (axis === 1 && sign < 0) t = FACE_TINT_BOTTOM;
-      else t = FACE_TINT_SIDE;
-    }
-    let ao = 1.0;
-    if (!accent && !flat) {
-      const own: [number, number, number] = [0, 0, 0];
-      own[axis] = ownAxis; own[u] = minU + ownIU[c]!; own[v] = minV + ownIV[c]!;
-      const level = vertexAO(cells, own[0], own[1], own[2], nrm[0], nrm[1], nrm[2], p[0], p[1], p[2]);
-      ao = AO_FACTORS[level]!;
-    }
-    const b = t * ao;
-    brightness.push(b);
-    colors.push(color[0] * b, color[1] * b, color[2] * b, 1);
+/** Internal entry point for matched storage experiments and phase measurements. */
+export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
+  field?: typeof mapField | ((voxels: readonly Voxel[], bounds: ReturnType<typeof voxelBounds>) => { get: CellLookup });
+  scratch?: ReturnType<typeof createGreedyScratch>; profile?: GreedyProfile;
+} = {}): GreedyGeometry {
+  const { profile } = options;
+  const start = profile?.now() ?? 0;
+  const bounds = voxelBounds(voxels);
+  const output: Output = { positions: [], normals: [], colors: [], indices: [] };
+  if (bounds.hasMaterials) output.materialIds = [];
+  if (!voxels.length) return output;
+  const field = (options.field ?? mapField)(voxels, bounds);
+  const sparse = bounds.volume > 128 ** 3 && bounds.volume > voxels.length * 16;
+  if (profile) {
+    profile.lookupMs += profile.now() - start;
+    profile.sweep = sparse ? 'sparse' : 'dense';
   }
-  // Choose the diagonal from the actual interpolated brightness, not the
-  // integer AO levels (the level-to-brightness curve is nonlinear).
-  const corners = brightness[0]! + brightness[2]! > brightness[1]! + brightness[3]!
-    ? [0, 1, 3, 1, 2, 3] : [0, 1, 2, 0, 2, 3];
-  for (let triangle = 0; triangle < 6; triangle += 3) {
-    const a = baseIdx + corners[triangle]!;
-    const b = baseIdx + corners[triangle + 1]!;
-    const c = baseIdx + corners[triangle + 2]!;
+  const reserve = options.scratch ?? createGreedyScratch();
+  for (let axis = 0; axis < 3; axis++) {
+    const u = (axis + 1) % 3, v = (axis + 2) % 3;
+    const sweep = { axis, layer: 0, get: orient(field.get, axis), flat };
+    if (sparse) sparseSweep(voxels, sweep, u, v, output, profile);
+    else {
+      const { keys, levels } = reserve(bounds.size[u]! * bounds.size[v]!, profile);
+      for (let layer = bounds.min[axis]!; layer <= bounds.max[axis]! + 1; layer++) {
+        sweep.layer = layer;
+        densePlane(sweep, bounds.min[u]!, bounds.min[v]!, bounds.size[u]!, bounds.size[v]!, keys, levels, output, profile);
+      }
+    }
+  }
+  return output;
+}
+
+function orient(get: CellLookup, axis: number): PlaneLookup {
+  if (axis === 0) return get;
+  if (axis === 1) return (layer, u, v) => get(v, layer, u);
+  return (layer, u, v) => get(u, v, layer);
+}
+
+function shade(edgeU: boolean, edgeV: boolean, diagonal: boolean) {
+  return edgeU && edgeV ? 0 : 3 - Number(edgeU) - Number(edgeV) - Number(diagonal);
+}
+
+function faceLevels(get: PlaneLookup, layer: number, u: number, v: number) {
+  const left = get(layer, u - 1, v) !== undefined, right = get(layer, u + 1, v) !== undefined;
+  const down = get(layer, u, v - 1) !== undefined, up = get(layer, u, v + 1) !== undefined;
+  return shade(left, down, get(layer, u - 1, v - 1) !== undefined) |
+    shade(right, down, get(layer, u + 1, v - 1) !== undefined) << 2 |
+    shade(right, up, get(layer, u + 1, v + 1) !== undefined) << 4 |
+    shade(left, up, get(layer, u - 1, v + 1) !== undefined) << 6;
+}
+
+function densePlane(sweep: Sweep, minU: number, minV: number, sizeU: number, sizeV: number,
+  keys: Float64Array, levels: Uint8Array, output: Output, profile?: GreedyProfile) {
+  const { layer, get, flat } = sweep;
+  const maskStart = profile?.now() ?? 0;
+  let offset = 0;
+  for (let i = 0; i < sizeU; i++) {
+    const u = minU + i;
+    for (let j = 0; j < sizeV; j++, offset++) {
+      const v = minV + j;
+      const lo = get(layer - 1, u, v), hi = get(layer, u, v);
+      if (Boolean(lo) === Boolean(hi)) {
+        keys[offset] = 0;
+        continue;
+      }
+      const cell = (lo ?? hi)!;
+      const packed = flat || cell.accent ? 255 : faceLevels(get, lo ? layer : layer - 1, u, v);
+      levels[offset] = packed;
+      keys[offset] = cell.mergeBase + (packed & 3) * 2 + (lo ? 2 : 1);
+    }
+  }
+  const mergeStart = profile?.now() ?? 0;
+  let emissionMs = 0;
+  for (let start = 0; start < offset; start++) {
+    const key = keys[start]!;
+    if (!key) continue;
+    const packed = levels[start]!;
+    const u = Math.floor(start / sizeV), v = start % sizeV;
+    let width = 1, height = 1;
+    if (packed % 85 === 0) {
+      while (v + width < sizeV && keys[start + width] === key && levels[start + width] === packed) width++;
+      for (; u + height < sizeU; height++) {
+        const row = start + height * sizeV;
+        let matches = true;
+        for (let j = 0; j < width; j++) {
+          if (keys[row + j] !== key || levels[row + j] !== packed) { matches = false; break; }
+        }
+        if (!matches) break;
+      }
+    }
+    for (let i = 0; i < height; i++) {
+      const row = start + i * sizeV;
+      keys.fill(0, row, row + width);
+    }
+    const emissionStart = profile?.now() ?? 0;
+    emitQuad(sweep, minU + u, minV + v, height, width, key, packed, output);
+    if (profile) emissionMs += profile.now() - emissionStart;
+  }
+  if (profile) {
+    profile.maskMs += mergeStart - maskStart;
+    profile.mergeMs += Math.max(0, profile.now() - mergeStart - emissionMs);
+    profile.emissionMs += emissionMs;
+  }
+}
+
+function sparseSweep(voxels: readonly Voxel[], sweep: Sweep, ua: number, va: number, output: Output, profile?: GreedyProfile) {
+  // Only occupied faces enter mask rows. Numeric ordering matches the rectangular sweep.
+  const start = profile?.now() ?? 0;
+  const planes = new Map<number, Map<number, Map<number, Face>>>();
+  const { get, flat } = sweep;
+  for (const voxel of voxels) {
+    const point = [Math.round(voxel.x), Math.round(voxel.y), Math.round(voxel.z)];
+    const own = point[sweep.axis]!, u = point[ua]!, v = point[va]!;
+    const cell = get(own, u, v)!;
+    for (const sign of [-1, 1]) {
+      if (get(own + sign, u, v)) continue;
+      const layer = own + Number(sign > 0);
+      let rows = planes.get(layer);
+      if (!rows) { rows = new Map(); planes.set(layer, rows); }
+      let row = rows.get(u);
+      if (!row) { row = new Map(); rows.set(u, row); }
+      if (row.has(v)) continue;
+      const levels = flat || cell.accent ? 255 : faceLevels(get, own + sign, u, v);
+      row.set(v, { key: cell.mergeBase + (levels & 3) * 2 + (sign > 0 ? 2 : 1), levels });
+    }
+  }
+  const mergeStart = profile?.now() ?? 0;
+  let emissionMs = 0;
+  for (const layer of sortedKeys(planes)) {
+    sweep.layer = layer;
+    const rows = planes.get(layer)!;
+    for (const u of sortedKeys(rows)) {
+      const row = rows.get(u)!;
+      for (const v of sortedKeys(row)) {
+        const face = row.get(v);
+        if (!face) continue;
+        let width = 1, height = 1;
+        if (face.levels % 85 === 0) {
+          while (matches(row.get(v + width), face)) width++;
+          for (;;) {
+            const next = rows.get(u + height);
+            if (!next) break;
+            let j = 0;
+            while (j < width && matches(next.get(v + j), face)) j++;
+            if (j < width) break;
+            height++;
+          }
+        }
+        for (let i = 0; i < height; i++) {
+          const current = rows.get(u + i)!;
+          for (let j = 0; j < width; j++) current.delete(v + j);
+        }
+        const emissionStart = profile?.now() ?? 0;
+        emitQuad(sweep, u, v, height, width, face.key, face.levels, output);
+        if (profile) emissionMs += profile.now() - emissionStart;
+      }
+    }
+  }
+  if (profile) {
+    profile.maskMs += mergeStart - start;
+    profile.mergeMs += Math.max(0, profile.now() - mergeStart - emissionMs);
+    profile.emissionMs += emissionMs;
+  }
+}
+
+function sortedKeys(map: ReadonlyMap<number, unknown>) { return [...map.keys()].sort((a, b) => a - b); }
+function matches(candidate: Face | undefined, face: Face) {
+  return candidate?.key === face.key && candidate.levels === face.levels;
+}
+
+function pushPoint(output: number[], axis: number, layer: number, u: number, v: number) {
+  if (axis === 0) output.push(layer, u, v);
+  else if (axis === 1) output.push(v, layer, u);
+  else output.push(u, v, layer);
+}
+
+function emitQuad({ axis, layer, get, flat }: Sweep, u: number, v: number, h: number, w: number,
+  key: number, packed: number, { positions, indices, normals, colors, materialIds }: Output) {
+  const sign = key % 2 === 0 ? 1 : -1;
+  const own = sign > 0 ? layer - 1 : layer;
+  const front = own + sign;
+  const { color, accent, material } = get(own, u, v)!;
+  const tint = accent ? FACE_TINT_TOP : axis !== 1 ? FACE_TINT_SIDE : sign > 0 ? FACE_TINT_TOP : FACE_TINT_BOTTOM;
+  const base = positions.length / 3;
+  const brightness = [];
+  for (let corner = 0; corner < 4; corner++) {
+    const highU = uCorners[corner]!, highV = vCorners[corner]!;
+    pushPoint(positions, axis, layer - .5, (highU ? u + h : u) - .5, (highV ? v + w : v) - .5);
+    pushPoint(normals, axis, sign, 0, 0);
+    let ao = (packed >> (corner * 2)) & 3;
+    // At a merged corner, retain the first cell's accent/tint semantics even
+    // when other cells quantize to the same merge key across the accent threshold.
+    if (!flat && !accent && (h > 1 || w > 1)) {
+      const cu = u + (highU ? h - 1 : 0), cv = v + (highV ? w - 1 : 0);
+      const du = highU ? 1 : -1, dv = highV ? 1 : -1;
+      ao = shade(get(front, cu + du, cv) !== undefined, get(front, cu, cv + dv) !== undefined,
+        get(front, cu + du, cv + dv) !== undefined);
+    }
+    const factor = tint * AO_FACTORS[ao]!;
+    brightness.push(factor);
+    colors.push(color[0] * factor, color[1] * factor, color[2] * factor, 1);
+  }
+  materialIds?.push(material);
+  const corners = brightness[0]! + brightness[2]! > brightness[1]! + brightness[3]! ? alternateTriangles : defaultTriangles;
+  for (let i = 0; i < 6; i += 3) {
+    const a = base + corners[i]!, b = base + corners[i + 1]!, c = base + corners[i + 2]!;
     indices.push(a, sign > 0 ? b : c, sign > 0 ? c : b);
   }
-}
-
-function faceAO(cells: Map<string, RGB>, own: number[], axis: number, u: number, v: number,
-  sign: number, flat: boolean): number[] {
-  if (flat) return [3, 3, 3, 3];
-  const normal = [0, 0, 0]; normal[axis] = sign;
-  return [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map(([du, dv]) => {
-    const p = [...own]; p[axis] += sign * 0.5; p[u] += du!; p[v] += dv!;
-    return vertexAO(cells, own[0]!, own[1]!, own[2]!, normal[0]!, normal[1]!, normal[2]!, p[0]!, p[1]!, p[2]!);
-  });
 }

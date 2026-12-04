@@ -78,6 +78,22 @@ assert.deepEqual(pairGeometry, original, 'partition does not mutate core buffers
 assert.throws(() => computeGreedyGeometry([{ ...pair[0]!, material: -1 }], false));
 console.log('PASS material partition: shared occupancy, hidden interfaces, label separation, unchanged buffers');
 
+assert.deepEqual(computeGreedyGeometry([], false), { positions: [], normals: [], colors: [], indices: [] });
+const reach = 2 ** 52 - 1;
+const remote = computeGreedyGeometry([
+  { ...pair[0]!, x: -reach, y: -7, material: 65535 },
+  { ...pair[1]!, x: reach, y: 9, material: 32768 },
+], false);
+assert.equal(remote.indices.length / 6, 12, 'isolated voxels can be meshed across a wide, empty bounding volume');
+assert.equal(Math.min(...remote.positions), -reach - .5);
+assert.equal(Math.max(...remote.positions), reach + .5);
+assert.equal(remote.materialIds!.filter(id => id === 65535).length, 6);
+assert.equal(remote.materialIds!.filter(id => id === 32768).length, 6);
+assert.deepEqual(computeGreedyGeometry([{ ...pair[0]!, x: -.4 }, { ...pair[1]!, x: .4, material: 65535 }], false),
+  computeGreedyGeometry([{ ...pair[1]!, x: 0, material: 65535 }], false), 'fractional cells retain last-write semantics');
+assert.throws(() => computeGreedyGeometry([{ ...pair[0]!, x: Number.POSITIVE_INFINITY }], false), RangeError);
+console.log('PASS greedy bounds: empty input, negative and remote coordinates, rounding, 16-bit material values');
+
 const engine = new NullEngine(); const scene = new Scene(engine);
 // Babylon lazily allocates this scene-owned singleton while creating submeshes.
 // It outlives individual meshes; measure owned material disposal after warming it.

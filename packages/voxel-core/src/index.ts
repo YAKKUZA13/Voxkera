@@ -4,7 +4,7 @@ export * from './character-asset.js';
 export * from './character-animation.js';
 export * from './character-animator.js';
 export * from './voxel-helpers.js';
-export * from './voxel-greedy.js';
+export { computeGreedyGeometry } from './voxel-greedy.js';
 export * from './voxel-sdf.js';
 export * from './voxel-visualhull.js';
 export * from './voxel-solid-voxelization.js';
