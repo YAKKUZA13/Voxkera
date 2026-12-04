@@ -15,6 +15,7 @@
 | M0-05 | [Браузерный baseline terrain](terrain-baseline.md) на штатном mesher. Empty/solid/checkerboard/mixed, движение камеры, sprint/teleport/oscillation и серии правок шва. |
 | M0-06 | [Диагностика в Babylon/WebGL](terrain-diagnostics.md). CPU-стадии, первый draw, GPU timer queries, ввод, кадры, long tasks, очереди и память. |
 | M0-07 | [Длительный прогон Copper Relay](relay-soak.md). Gameplay, повторное создание и удаление экземпляров, замеры памяти и контрольный GC. Есть desktop и touch-эмуляция; приёмка SLO на реальных Android/iOS остаётся в G03. |
+| M0-R1 | [Повторный продуктовый baseline](product-baseline-r1.md). Copper Relay и батчи 1/4/16 на `d3cfcb6` и `623d1cc`, холодный и прогретый режимы, профили CPU и аллокаций. |
 
 ## M1–M4 — meshing, планирование, память данных
 
