@@ -11,10 +11,16 @@ import { createVoxelStage, collectRigMeshes, type CharacterTemplate } from '@vox
 import { createAssetFamilies, MAX_ASSET_BYTES, type AssetLease } from './asset-family.js';
 import { RelayGame, cellLocations, relay } from './game-state.js';
 import { createReplayTrace } from './replay-trace.js';
+import { FixedMovementKeys, FixedRelayFrames, interpolateRelayPose, type RelayInteraction } from './fixed-timestep.js';
+import { createTimestepTrace } from './timestep-trace.js';
 import './style.css';
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id)! as T;
 const query = new URLSearchParams(location.search);
 const trace = query.get('replay-trace') === '1' ? createReplayTrace() : undefined;
+const fixed = query.get('simulation') === 'fixed';
+const requestedRate = Number(query.get('frame-hz'));
+const frameInterval = query.get('game-test') === '1' && [30, 60, 120].includes(requestedRate) ? 1000 / requestedRate : 0;
+const timestepTrace = trace && frameInterval ? createTimestepTrace(trace) : undefined;
 if (trace) Object.assign(window, { __relayTrace: { drain: trace.drain } });
 const canvas = get<HTMLCanvasElement>('game'), engine = new Engine(canvas, true, { preserveDrawingBuffer: true });
 const scene = new Scene(engine), camera = new ArcRotateCamera('arena-camera', Math.PI / 4, .85, 24, Vector3.Zero(), scene);
@@ -43,9 +49,14 @@ const families = createAssetFamilies(scene, template => retiredTemplates.push(te
   query.get('asset-cache') === 'lru' ? 4 * 1024 * 1024 : 0,
   runtimeMode === 'worker-4' ? 4 : runtimeMode === 'worker-2' ? 2 : undefined);
 let game = new RelayGame(), disposed = false, contextLost = false, epoch = 0, gesture = 0, currentClip = '', animationTime = 0;
+let fixedFrames = fixed ? new FixedRelayFrames(game) : undefined;
+let renderedAt: number | undefined, deadline: number | undefined, elapsed = 0, variableTick = 0;
+let simulationFrame = { tick: 0, steps: 0, alpha: 0, droppedTicks: 0 };
 let viewBase = 19, capturing = false;
 let lastPick: {mesh:string|null;x?:number;z?:number} | undefined;
 const controller = new AbortController(), keys = new Set<string>();
+const fixedKeys = fixed ? new FixedMovementKeys() : undefined;
+const seconds = () => performance.now() / 1000;
 let importController: AbortController | undefined;
 const courierRoles = { clips: ['scan', 'flap', 'alert'], sockets: ['chest-effect'] };
 const notice = (message: string) => { get('notice').textContent = message; };
@@ -109,7 +120,10 @@ function round(next = family) {
   family = next;
   actors = nextActors;
   cores = nextCores;
-  game = new RelayGame(); gesture = 0; animationTime = 0; currentClip = ''; keys.clear();
+  game = new RelayGame(); fixedFrames = fixed ? new FixedRelayFrames(game) : undefined;
+  gesture = 0; animationTime = 0; currentClip = ''; keys.clear(); fixedKeys?.clear();
+  variableTick = 0; renderedAt = deadline = undefined;
+  timestepTrace?.reset();
   get('finish').hidden = true; notice('Choose a cell, move close, then interact.'); update();
 }
 function update() {
@@ -118,12 +132,20 @@ function update() {
   indicators.forEach((mesh, i) => { mesh.material = i < game.delivered.size ? gold : dark; });
   get('finish').hidden = !game.won;
 }
-function interact() {
-  if (!actors.length) return; const previous = game.carrying, action = game.interact();
+function showInteraction(action: RelayInteraction, previous: number | null) {
   if (action === 'pickup') { const core = cores[game.carrying!]!; actors[0]!.attach('chest-effect', core.root, 5, core.sockets.get('anchor')); notice('Cell secured. Return to the burgundy relay pad.'); }
   else if (action === 'deliver' || action === 'complete') { retireActor(cores[previous!]!); cores[previous!] = undefined; notice(action === 'complete' ? 'Signal restored.' : 'Cell delivered. Find the next one.'); }
   else notice(game.carrying !== null ? 'Move closer to the relay to deliver.' : 'Move closer to an energy cell.');
   gesture = .8; currentClip = 'alert'; actors[0]!.play('alert', { fadeSeconds: .08 }); update(); canvas.focus();
+}
+function interact() {
+  if (!actors.length) return;
+  if (fixedFrames) {
+    fixedFrames.queue({ kind: 'interact' }, seconds());
+    return;
+  }
+  const previous = game.carrying;
+  showInteraction(game.interact(), previous);
 }
 get<HTMLButtonElement>('interact').onclick = interact;
 function restart() {
@@ -136,40 +158,46 @@ function restart() {
   }
 }
 get<HTMLButtonElement>('restart').onclick = get<HTMLButtonElement>('play-again').onclick = () => { restart(); canvas.focus(); };
-const gameKeys = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space','KeyE','KeyR']);
+const moveKeys = new Set(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+const gameKeys = new Set([...moveKeys, 'Space','KeyE','KeyR']);
 const keyDown = (event: KeyboardEvent) => {
   if (event.target instanceof Element && event.target.closest('input,button,select,textarea')) return;
   if (gameKeys.has(event.code)) {
     event.preventDefault();
     if (trace && !event.repeat && actors.length) pendingInputs.push(trace.start('input', { code: event.code, eventAt: event.timeStamp }));
+    if (moveKeys.has(event.code) && !event.repeat && actors.length) {
+      fixedKeys?.set(event.code, true, seconds());
+      timestepTrace?.input(event, actors[0]!.root.position);
+    }
   }
   keys.add(event.code);
   if (!event.repeat && ['Space','KeyE'].includes(event.code)) interact();
   if (!event.repeat && event.code === 'KeyR') restart();
 };
-const keyUp = (event: KeyboardEvent) => { keys.delete(event.code); }, blur = () => keys.clear();
+const keyUp = (event: KeyboardEvent) => {
+  keys.delete(event.code);
+  if (moveKeys.has(event.code)) fixedKeys?.set(event.code, false, seconds());
+};
+const blur = () => { keys.clear(); fixedKeys?.clear(); timestepTrace?.reset(); };
 window.addEventListener('keydown', keyDown); window.addEventListener('keyup', keyUp); window.addEventListener('blur', blur);
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-move]')) {
   const code = ({up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD'} as Record<string,string>)[b.dataset.move!]!;
-  b.onpointerdown = e => { b.setPointerCapture(e.pointerId); keys.add(code); }; b.onpointerup = b.onpointercancel = () => { keys.delete(code); };
+  b.onpointerdown = e => {
+    b.setPointerCapture(e.pointerId); keys.add(code);
+    fixedKeys?.set(code, true, seconds());
+  };
+  b.onpointerup = b.onpointercancel = () => { keys.delete(code); fixedKeys?.set(code, false, seconds()); };
 }
 const pointer = scene.onPointerObservable.add(info => {
   lastPick = {mesh:`${info.type}:${info.pickInfo?.pickedMesh?.name??'none'}`,x:info.pickInfo?.pickedPoint?.x,z:info.pickInfo?.pickedPoint?.z};
   // Tap events also cover rapid double clicks; POINTERPICK alone suppresses the second order.
   if (![PointerEventTypes.POINTERTAP, PointerEventTypes.POINTERDOUBLETAP].includes(info.type) || !actors.length || info.pickInfo?.pickedMesh !== floor || !info.pickInfo.pickedPoint) return;
-  const p = info.pickInfo.pickedPoint; if (!game.order(p.x, p.z)) notice('That tile is blocked. Choose an open tile.'); canvas.focus();
+  const { x, z } = info.pickInfo.pickedPoint;
+  if (fixedFrames) fixedFrames.queue({ kind: 'order', x, z }, seconds());
+  else if (!game.order(x, z)) notice('That tile is blocked. Choose an open tile.');
+  canvas.focus();
 });
-const observer = scene.onBeforeRenderObservable.add(() => {
-  if (!capturing) stage.setViewHeight(viewBase * camera.radius / 24);
-  if (!actors.length) return;
-  const dt = Math.min(engine.getDeltaTime()/1000,.1), previous = { ...game.position };
-  const up = Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown'));
-  const right = Number(keys.has('KeyD') || keys.has('ArrowRight')) - Number(keys.has('KeyA') || keys.has('ArrowLeft'));
-  const forward = camera.target.subtract(camera.position); forward.y = 0; forward.normalize();
-  game.step(dt, forward.x * up + forward.z * right, forward.z * up - forward.x * right);
-  const dx = game.position.x - previous.x, dz = game.position.z - previous.z, moving = Math.hypot(dx,dz) > .0001;
-  actors[0]!.root.position.set(game.position.x,.9,game.position.z);
-  if (moving) actors[0]!.root.rotation.y = Math.atan2(dx,dz);
+function animate(dt: number, moving: boolean) {
   gesture = Math.max(0, gesture-dt); const clip = gesture > 0 ? 'alert' : moving ? 'flap' : 'scan';
   if (clip !== currentClip) { actors[0]!.play(clip, { fadeSeconds: .1 }); currentClip = clip; }
   const events = actors[0]!.advance(dt); animationTime += dt;
@@ -177,15 +205,61 @@ const observer = scene.onBeforeRenderObservable.add(() => {
   if (events.some(e => e.type === 'marker')) document.body.dataset.lastMarker = events.filter(e => e.type === 'marker').map(e => e.id).join(',');
   actors[1]!.advance(dt * .7); actors[2]!.advance(dt * 1.1);
   cores.forEach((core,i) => { if (core && i !== game.carrying) core.root.rotation.y += dt * .6; });
+}
+const observer = scene.onBeforeRenderObservable.add(() => {
+  if (!capturing) stage.setViewHeight(viewBase * camera.radius / 24);
+  if (!actors.length || (capturing && fixedFrames)) return;
+  const forward = camera.target.subtract(camera.position); forward.y = 0; forward.normalize();
+  const direction = (active: (key: string) => boolean) => {
+    const up = Number(active('KeyW') || active('ArrowUp')) - Number(active('KeyS') || active('ArrowDown'));
+    const right = Number(active('KeyD') || active('ArrowRight')) - Number(active('KeyA') || active('ArrowLeft'));
+    return { x: forward.x * up + forward.z * right, z: forward.z * up - forward.x * right };
+  };
+  if (fixedFrames && fixedKeys) {
+    const frame = fixedFrames.advance(renderedAt! / 1000, (_, at) => direction(fixedKeys.sample(at)), result => {
+      if (result.interaction !== undefined) showInteraction(result.interaction, result.previousCargo);
+      else if (!result.accepted) notice('That tile is blocked. Choose an open tile.');
+    }, ({ tick, at, dt, moving }) => {
+      if (moving) timestepTrace?.simulated(tick, at * 1000);
+      animate(dt, moving);
+    });
+    const { x, z, yaw } = interpolateRelayPose(frame);
+    actors[0]!.root.position.set(x, .9, z);
+    actors[0]!.root.rotation.y = yaw;
+    simulationFrame = frame;
+    return;
+  }
+  const dt = Math.min(frameInterval ? elapsed : engine.getDeltaTime()/1000, .1);
+  const previous = { ...game.position }, movement = direction(key => keys.has(key));
+  game.step(dt, movement.x, movement.z);
+  const dx = game.position.x - previous.x, dz = game.position.z - previous.z, moving = Math.hypot(dx,dz) > .0001;
+  actors[0]!.root.position.set(game.position.x,.9,game.position.z);
+  if (moving) {
+    actors[0]!.root.rotation.y = Math.atan2(dx,dz);
+    timestepTrace?.simulated(variableTick + 1, renderedAt!);
+  }
+  simulationFrame = { tick: ++variableTick, steps: 1, alpha: 0, droppedTicks: 0 };
+  animate(dt, moving);
 });
 const resize = () => { engine.resize(); viewBase = Math.max(19, 21 / Math.max(.3, engine.getRenderWidth()/engine.getRenderHeight())); stage.setViewHeight(viewBase * camera.radius / 24); };
 window.addEventListener('resize', resize); resize();
 function render() {
-  const start = trace ? performance.now() : 0;
+  const start = trace || fixed || frameInterval ? performance.now() : 0;
+  if (frameInterval) {
+    if (deadline !== undefined && start + .05 < deadline) return;
+    deadline = deadline === undefined || start - deadline >= frameInterval ? start + frameInterval : deadline + frameInterval;
+  }
+  elapsed = renderedAt === undefined ? 0 : (start - renderedAt) / 1000;
+  renderedAt = start;
   scene.render();
   releaseRetired();
   if (!trace) return;
   const end = trace.frame(start);
+  if (timestepTrace && actors.length) {
+    const { tick, steps, alpha, droppedTicks } = simulationFrame;
+    trace.mark(0, 'simulation-frame', { tick, steps, alpha, droppedTicks }, end);
+    timestepTrace.presented(actors[0]!.root.position, tick, end);
+  }
   for (const task of pendingInputs) trace.mark(task, 'input-rendered', {}, end);
   pendingInputs.length = 0;
   if (pendingReadyRender !== undefined && family && !accepted) {
@@ -263,11 +337,16 @@ async function bootstrap() {
 void bootstrap();
 const lost = engine.onContextLostObservable.add(() => {
   contextLost = true;
+  renderedAt = deadline = undefined;
+  fixedFrames?.resetClock();
+  blur();
   importController?.abort();
   releaseRetired();
 });
 const restored = engine.onContextRestoredObservable.add(() => {
   contextLost = false;
+  renderedAt = deadline = undefined;
+  fixedFrames?.resetClock();
   if (!family && !disposed) void bootstrap();
 });
 function dispose() {
@@ -286,6 +365,7 @@ function dispose() {
   releaseRetired();
   stage.dispose(); scene.dispose(); engine.dispose();
   trace?.mark(pendingReadyRender, 'cancelled');
+  timestepTrace?.reset();
   for (const input of pendingInputs) trace?.mark(input, 'cancelled');
   trace?.mark(task, 'disposed', resourceCounts());
   trace?.stop();

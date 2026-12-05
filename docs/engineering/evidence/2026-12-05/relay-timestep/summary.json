@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "head": "e6eb88672c757f2566d1a75fad30985f3ff88ee6",
+  "sourceSha256": "43b3232ba59112af239fb42cb188df944f312a6740fe1d0461947e42d5235d8e",
+  "build": {
+    "assets/basisTextureLoader-DoM0efEe.js": "b3b09c35cff0ea29d3039906e0c12a1cfd8ffc184db7e46e0b31c73804da4e56",
+    "assets/cell.json": "bca0a619452e80235a896c17252963e1f0d0bc361ad665be35f846328af013ad",
+    "assets/clipPlaneFragment-CyADdvfM.js": "8b7ee21d02ce4a5f84f474da7e0b6204bedbfadcdac7c378e673fafae7d43b43",
+    "assets/clipPlaneVertex-B1L0xj0Y.js": "3ffa912845cf22256e6ac7c32032568ad04e8e71c0ec0b6341ca0adcdc3bab17",
+    "assets/color.fragment-DgmZBzUq.js": "11cbc45afcbdc498fa0ba7ea92ec765ffd51d52e3a5249f974f32b1a0317f6ea",
+    "assets/color.fragment-e0hL8pE2.js": "56cd9f43955434351555d401e059d86b3f9dfadbcce5cafb21f385b8c8b5fdb3",
+    "assets/color.vertex-D2nZ_mfA.js": "a313e23ae0ffdc3ade7ef9be66bb0cd6c9876ab9914066f0a736c18755c9def1",
+    "assets/color.vertex-uazRwOZO.js": "c12dd36670d7a624a22c925e7ca9c09302f61b5f9f6a7b6a83eca2ed10ecbc48",
+    "assets/cubemapToSphericalPolynomial-DX3YI1Le.js": "6ee928f7cc5a17ca6f5e72dfa4d36ec3643b17ffcfac2bb52480a24f67947dc9",
+    "assets/dds-C8Gm3uao.js": "a35d77fad32b19f598ff67ec309a477b038d600b8f3335917950a12f97191e1c",
+    "assets/ddsTextureLoader-C_EAOWO2.js": "cd008eb8815799ac910ad64aa30d250fa0dd3877deb78b041dd9e52ed3dc1213",
+    "assets/default.fragment-CbpaBMqc.js": "dc37d311c4a46363a6d7ae5f7680395b1a557e3a1ade60ca41aa326e5b4a668e",
+    "assets/default.fragment-LhsN9Z2F.js": "638b3dee32d3727349cb2b8fbdb5ba4b67201ee88674e1b350c7ab239fcd1914",
+    "assets/default.vertex-Bx5bioMX.js": "719af01995c97c05dd8e26da81bf50169f89e48a2a26b50781dd7c638144a5a8",
+    "assets/default.vertex-FYk5kBTC.js": "4386fa5bcb3b0f36e9e16b7d0f8dfefdf258d909d2c48d99891621e06d09271d",
+    "assets/depth.fragment-DqvIbd7w.js": "4e342c0e39a1631081afa72b7a8cddee2e8916de4109748f0baf01dc7a7f282b",
+    "assets/depth.vertex-D6SjWQBh.js": "85f1ca9a56e9d48af8c50bc3fa48f8eb75ea0fcf143ab3d19fa994f4d1757e57",
+    "assets/depthBoxBlur.fragment-jqW6ZM6A.js": "08b8a65d69c042a50e69f77826eaea9fba6d0415d36ed18c93b0dfba1a501a90",
+    "assets/depthBoxBlur.fragment-NcSYDCbw.js": "2698a8b4606d33779b57d2feaa1e78c1042ce8320dee7be9635702a4038e8888",
+    "assets/dumpTools-DiHUiWR6.js": "ffe697260e058f94d6df3488373e98928d5405cbe2c06a9acbd22816a5ce4df3",
+    "assets/envTextureLoader-BHKrqZ-X.js": "fe9a84de27f7bf04c9a47e2a99dc27c4de9cd1110c7d8172f8fa98e0a9d2755d",
+    "assets/exrTextureLoader-Dapomiow.js": "f823439da3bef1e64d0d5e06be009d40affd878d2b68f432fcab48575f04d224",
+    "assets/fogFragment-Bj1i_MxI.js": "d2a49b9cbb7a979650d6724f107448aa390744902de1d33139bd9d0d2b840d1d",
+    "assets/fogFragment-Cft-tDA4.js": "d20fba13a5e820a00b1d0454ba75574c9b9122107a5a57449ead34be84181f27",
+    "assets/glowBlurPostProcess.fragment-BbWT74D4.js": "cd5f9c8980dc94318de584809fef53040a7bbc43450dc6db902e763d0ba0d224",
+    "assets/glowBlurPostProcess.fragment-CGK4Yz5h.js": "39636b11a94319d18aa576d6bdfcfcb67704d9d37ee99fab235ab8f1cd5c0fab",
+    "assets/glowMapGeneration.fragment-DBoEMDSc.js": "ee8934325379f17261b3d60422f7dc567c92033b76b7ea29e748333f82c77b78",
+    "assets/glowMapGeneration.fragment-xmdZ-6zn.js": "b3c00e9aa2e84296baef47ee58264057e9203dbbb92712b69b0410453c1905fd",
+    "assets/glowMapGeneration.vertex-CR7e1vB5.js": "9d6644650fc2bc9b76baf913afd1df949653d64ccd85e9dad9e62e21d1e5588c",
+    "assets/glowMapGeneration.vertex-RI3KwKXK.js": "ded2579292d4bd828176ae304de54862bbc7e348682249df602b228587dd2414",
+    "assets/glowMapMerge.fragment-DVQYko1A.js": "3660993d8f3377cf1f123defd5e5b585b20ea955e52b5baae818843259758e2c",
+    "assets/glowMapMerge.fragment-rB4jYO_Y.js": "f1b49624745fd5aac0f01932c5eed9e6aaa2c43bbdea7ca3e022dd562976c630",
+    "assets/glowMapMerge.vertex-DL4AClRm.js": "3b2a5d09880507b161fcd104cea3ae3d437b4ca9d5f1dcae8ed70733ac7908f9",
+    "assets/glowMapMerge.vertex-geD8cL_6.js": "2401f0e323958b2b2efa3e518c08fe8fe370481500ceafb4a7ae0f02d569a057",
+    "assets/hdrTextureLoader-C01YuVND.js": "36f1e54c0438f684248490a5da98b3f961602650c6543d9a6f47d286e6d6cf8e",
+    "assets/helperFunctions-D5X5n5e6.js": "98db2557500d099a140a949463ac4b7c770e87d1fa90012f6a05a08120192c59",
+    "assets/helperFunctions-HzoeUQiJ.js": "e3f06318d3c6589973116e36070c62b8b92de52295a2128deb36b75433c85d11",
+    "assets/iesTextureLoader-8yxQHl6m.js": "44bfcc458accb9ed5b68a97f796888c42076b8e42293a892b33af5aec0cad629",
+    "assets/index-Bi796kw0.js": "123fe393408c9252677db60edcb3632236c7c1a26be309b7126ae832b9fb159b",
+    "assets/index-w66TS_Pw.css": "81ff3227ab9807e95b7f24208bcceb4d4609769e967967427e8dce41d4a726a0",
+    "assets/instancesDeclaration-DyoiEDJU.js": "cc0672bcbab7a306f464e19764efa0d2fe2684211ada24ccfc146c4995e3d89d",
+    "assets/kernelBlur.fragment-DopML7Iu.js": "95a19de5a5fc560be809ba8f4d27da4eed34d688d0a92ed255d1cb678f0a6c5a",
+    "assets/kernelBlur.fragment-DVthyBBU.js": "9773a523982a11d3bd7194a5d161467216b8e6e192a81c2a9cec026cd74ab2f7",
+    "assets/kernelBlur.vertex-BWRdGewM.js": "d0b7b2932308d328e1eded7098b2bf8cf7c20973b9be47922a8a8949ddfb526c",
+    "assets/kernelBlur.vertex-CSkOyovK.js": "857c6dc195bb6dd14d299cfff97dc445837cda57830bf2bb9c0cddbbabf6d121",
+    "assets/kernelBlurVaryingDeclaration-BN2Vrha6.js": "1bedf2bf0f9c5849be393512051499e27c359740b4b14e1650183bf28e69ce21",
+    "assets/kernelBlurVaryingDeclaration-D7Ke2EP6.js": "0eecc0f41121e39a80fbb19920a0e54a6bcef1e8e7c86e29fe9eed952571ad4f",
+    "assets/ktxTextureLoader-4YIFmJ47.js": "e9a444988f34670e8fc9bf8d5b8b7b6cb9a21f8c25da5f01613f40b8a2d4379c",
+    "assets/logDepthDeclaration-BMDEAmpC.js": "42217a81e07ff2c65b96a7f9f9e2986bd47254a8d684bb1333343d21f7809bf0",
+    "assets/logDepthDeclaration-CoS3RLsn.js": "3615626fe5ef2d00e95e4fad96126cec7e049e10f4501066ec4565d53154e7e3",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshUboDeclaration-Bqa3qJR2.js": "2cb9d995fd2bca030f8b1baf453d8f18478946fa1f927d3405abd892f658c90d",
+    "assets/meshUboDeclaration-CxdNg_kb.js": "f78938657ccf6401652639de7e8da52afc1c81ee5c36d8a9e04b18fe231de6d0",
+    "assets/morphTargetsVertex-CGW9yX7M.js": "4de5181150cfe6ddcbc21bf67ddee963fcc5b0eeae9e6b53a5bcdf930f1aa91c",
+    "assets/packingFunctions-DmLeVFm2.js": "ae03ae4d78463835008e9974b4010c009f6e2574edb9b8e2416c3e13dfaf4578",
+    "assets/pass.fragment-BmDu7ghG.js": "31a10c6806e8409ec062c976f5bb8b701f9934bdfcfdb4292f3af74fce6496c7",
+    "assets/passCube.fragment-0DyCm23_.js": "ea834b890b380b4ea564714f59b4d17cc81cbeb64590cfbf452954e85e214e1a",
+    "assets/passCube.fragment-CCKkX_OE.js": "5c4ff9569246ebdc5e192ff60e3ed7c99ea014d7652621b34e61334e366d0c1a",
+    "assets/postprocess.vertex-AuDxzDtY.js": "e66d1f632db6f53fb0a649b132f457c24747d4ea0284a0d218169ac2deb174a6",
+    "assets/rgbdDecode.fragment-DUiUB_D6.js": "22fc4329557b1146b778c202c030e37696af5039e946ddbf88a097b03d26f9ec",
+    "assets/rgbdDecode.fragment-relBLTVj.js": "b72d9bea39024a7581fa6a4702dece87830de116bcad35854fffb4df7973082c",
+    "assets/runtime-model-worker-DmZfYUrP.js": "c82d9d0f77d26b06b062acf21696e6df0679c242f29964e44f0a6e2219e97043",
+    "assets/shadowMap.fragment-_sFPcBjE.js": "997c71b54e4bb0264b9d10f58fde40798d92c9897739d83f04e50d0b9f760a73",
+    "assets/shadowMap.fragment-CrU6vvog.js": "38f691de3904cbd2053d91a762784aa5bef2ad82a1caaf60e4dbea76595355a3",
+    "assets/shadowMap.vertex-DM8yIuCm.js": "6466c027571f29849e837050aac882d0b284b4f6e06a7f57c435473dde4079ab",
+    "assets/shadowMap.vertex-U4EMO-ig.js": "df685426931c7b518d3b6d16fa6be9d8eedbad632dd8e886cb7accfe9dfd6c14",
+    "assets/shadowMapFragmentSoftTransparentShadow-BfoT6FLH.js": "d45898cb64daf084578803bc72dd6336005d1833905d07475e0587e42dd89e51",
+    "assets/shadowMapFragmentSoftTransparentShadow-DvOq3Rb5.js": "ade049a87a3bb8073db081e04406a1ac476d1ad75dff626ecc049f9e7ae26e44",
+    "assets/studio-owl.json": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "assets/tgaTextureLoader-CdjSn4YL.js": "67d836288e0cd57ecb1d125f6a03f14f877087c1e4dd7537cd92735e00555e34",
+    "assets/vertexColorMixing-BZaNAjtm.js": "7fe41ce0ab9f2dc6a103f548258cb282ff90ac12622661e70f595fba425f1bb4",
+    "assets/vertexColorMixing-CJzh5Jfw.js": "458e388923e53576a5cb17cfa1bbc04b6e39652f596fbd8e1308978aaa0fd3a2",
+    "index.html": "0e429b977f644f76a2c02a0896deecf871b5ee8d8293747337ee0b7c49cdf62d"
+  },
+  "timestamp": "2026-12-05T19:48:29.964Z",
+  "environment": {
+    "browser": "158.0.4370.61",
+    "channel": "msedge",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+    "os": "Windows 10 Pro",
+    "node": "v24.13.0",
+    "renderer": "ANGLE (AMD, AMD Radeon(TM) 610M (0x0000164E) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": {
+      "width": 800,
+      "height": 500
+    },
+    "args": [
+      "--disable-frame-rate-limit",
+      "--disable-gpu-vsync",
+      "--use-angle=d3d11"
+    ]
+  },
+  "blocks": 7,
+  "probes": 16,
+  "cases": {
+    "30-variable": {
+      "frameIntervalMs": {
+        "n": 612,
+        "p50": 36.900000005960464,
+        "p95": 39,
+        "p99": 40.60000002384186,
+        "max": 45.099999994039536
+      },
+      "actualMedianHz": 27.100270998332515,
+      "frameCpuMs": {
+        "n": 612,
+        "p50": 1.7000000178813934,
+        "p95": 3.300000011920929,
+        "p99": 7.5,
+        "max": 9.900000005960464
+      },
+      "inputMs": {
+        "n": 112,
+        "p50": 19,
+        "p95": 35.900000005960464,
+        "p99": 40.099999994039536,
+        "max": 41.20000001788139
+      },
+      "handlerWaitMs": {
+        "n": 112,
+        "p50": 0.4000000059604645,
+        "p95": 1.300000011920929,
+        "p99": 2.7999999821186066,
+        "max": 3.5
+      },
+      "simulationWaitMs": {
+        "n": 112,
+        "p50": 17.400000005960464,
+        "p95": 34.19999998807907,
+        "p99": 36.099999994039536,
+        "max": 36.20000001788139
+      },
+      "presentationWaitMs": {
+        "n": 112,
+        "p50": 1.600000023841858,
+        "p95": 3.199999988079071,
+        "p99": 6.4000000059604645,
+        "max": 8.5
+      },
+      "droppedTicks": 0,
+      "longTasks": 0
+    },
+    "30-fixed": {
+      "frameIntervalMs": {
+        "n": 606,
+        "p50": 37,
+        "p95": 39,
+        "p99": 40,
+        "max": 42.599999994039536
+      },
+      "actualMedianHz": 27.027027027027028,
+      "frameCpuMs": {
+        "n": 606,
+        "p50": 1.600000023841858,
+        "p95": 3.2000000178813934,
+        "p99": 4.5,
+        "max": 9.299999982118607
+      },
+      "inputMs": {
+        "n": 112,
+        "p50": 25.5,
+        "p95": 48.400000005960464,
+        "p99": 51,
+        "max": 52.599999994039536
+      },
+      "handlerWaitMs": {
+        "n": 112,
+        "p50": 0.3999999761581421,
+        "p95": 1.2999999821186066,
+        "p99": 3.4000000059604645,
+        "max": 3.7000000178813934
+      },
+      "simulationWaitMs": {
+        "n": 112,
+        "p50": 22.900000005960464,
+        "p95": 45.099999994039536,
+        "p99": 48.80000001192093,
+        "max": 49.599999994039536
+      },
+      "presentationWaitMs": {
+        "n": 112,
+        "p50": 1.5999999940395355,
+        "p95": 3.2000000178813934,
+        "p99": 6.5999999940395355,
+        "max": 38.20000001788139
+      },
+      "droppedTicks": 0,
+      "longTasks": 0
+    },
+    "60-variable": {
+      "frameIntervalMs": {
+        "n": 1161,
+        "p50": 19,
+        "p95": 22.80000001192093,
+        "p99": 27.900000005960464,
+        "max": 29.30000001192093
+      },
+      "actualMedianHz": 52.63157894736842,
+      "frameCpuMs": {
+        "n": 1161,
+        "p50": 1.300000011920929,
+        "p95": 7,
+        "p99": 8.700000017881393,
+        "max": 10.200000017881393
+      },
+      "inputMs": {
+        "n": 112,
+        "p50": 13.100000023841858,
+        "p95": 21.30000001192093,
+        "p99": 32.5,
+        "max": 39.5
+      },
+      "handlerWaitMs": {
+        "n": 112,
+        "p50": 0.30000001192092896,
+        "p95": 3.7999999821186066,
+        "p99": 7.800000011920929,
+        "max": 11.699999988079071
+      },
+      "simulationWaitMs": {
+        "n": 112,
+        "p50": 10,
+        "p95": 18.100000023841858,
+        "p99": 18.30000001192093,
+        "max": 18.400000005960464
+      },
+      "presentationWaitMs": {
+        "n": 112,
+        "p50": 1.2000000178813934,
+        "p95": 7.0999999940395355,
+        "p99": 8.5,
+        "max": 9.600000023841858
+      },
+      "droppedTicks": 0,
+      "longTasks": 0
+    },
+    "60-fixed": {
+      "frameIntervalMs": {
+        "n": 1163,
+        "p50": 19,
+        "p95": 20.900000005960464,
+        "p99": 26.100000023841858,
+        "max": 31.19999998807907
+      },
+      "actualMedianHz": 52.63157894736842,
+      "frameCpuMs": {
+        "n": 1163,
+        "p50": 1.2999999821186066,
+        "p95": 4.9000000059604645,
+        "p99": 9.099999994039536,
+        "max": 10.799999982118607
+      },
+      "inputMs": {
+        "n": 112,
+        "p50": 20.900000005960464,
+        "p95": 34.79999998211861,
+        "p99": 38.70000001788139,
+        "max": 40.80000001192093
+      },
+      "handlerWaitMs": {
+        "n": 112,
+        "p50": 0.30000001192092896,
+        "p95": 1.5999999940395355,
+        "p99": 2.0999999940395355,
+        "max": 3.199999988079071
+      },
+      "simulationWaitMs": {
+        "n": 112,
+        "p50": 19,
+        "p95": 32.19999998807907,
+        "p99": 34.30000001192093,
+        "max": 35.400000005960464
+      },
+      "presentationWaitMs": {
+        "n": 112,
+        "p50": 1.2000000178813934,
+        "p95": 2.7999999821186066,
+        "p99": 7.5999999940395355,
+        "max": 7.700000017881393
+      },
+      "droppedTicks": 0,
+      "longTasks": 0
+    },
+    "120-variable": {
+      "frameIntervalMs": {
+        "n": 1047,
+        "p50": 19.099999994039536,
+        "p95": 20.69999998807907,
+        "p99": 22.099999994039536,
+        "max": 26.100000023841858
+      },
+      "actualMedianHz": 52.356020958746925,
+      "frameCpuMs": {
+        "n": 1047,
+        "p50": 1.2999999821186066,
+        "p95": 2.0999999940395355,
+        "p99": 6.699999988079071,
+        "max": 10.400000005960464
+      },
+      "inputMs": {
+        "n": 112,
+        "p50": 10.5,
+        "p95": 21.200000017881393,
+        "p99": 22.099999994039536,
+        "max": 25.900000005960464
+      },
+      "handlerWaitMs": {
+        "n": 112,
+        "p50": 0.30000001192092896,
+        "p95": 1.5,
+        "p99": 2.199999988079071,
+        "max": 7.699999988079071
+      },
+      "simulationWaitMs": {
+        "n": 112,
+        "p50": 8.299999982118607,
+        "p95": 18.100000023841858,
+        "p99": 18.600000023841858,
+        "max": 18.600000023841858
+      },
+      "presentationWaitMs": {
+        "n": 112,
+        "p50": 1.2000000178813934,
+        "p95": 1.9000000059604645,
+        "p99": 5.699999988079071,
+        "max": 10.300000011920929
+      },
+      "droppedTicks": 0,
+      "longTasks": 0
+    },
+    "120-fixed": {
+      "frameIntervalMs": {
+        "n": 1089,
+        "p50": 19.099999994039536,
+        "p95": 20.5,
+        "p99": 22,
+        "max": 26.099999994039536
+      },
+      "actualMedianHz": 52.356020958746925,
+      "frameCpuMs": {
+        "n": 1089,
+        "p50": 1.300000011920929,
+        "p95": 6.5999999940395355,
+        "p99": 8.599999994039536,
+        "max": 9.599999994039536
+      },
+      "inputMs": {
+        "n": 112,
+        "p50": 18.799999982118607,
+        "p95": 33,
+        "p99": 35.79999998211861,
+        "max": 38.400000005960464
+      },
+      "handlerWaitMs": {
+        "n": 112,
+        "p50": 0.30000001192092896,
+        "p95": 1.699999988079071,
+        "p99": 4,
+        "max": 5.200000017881393
+      },
+      "simulationWaitMs": {
+        "n": 112,
+        "p50": 17.099999994039536,
+        "p95": 30.30000001192093,
+        "p99": 32.69999998807907,
+        "max": 32.69999998807907
+      },
+      "presentationWaitMs": {
+        "n": 112,
+        "p50": 1.2000000178813934,
+        "p95": 3.4000000059604645,
+        "p99": 7.9000000059604645,
+        "max": 8.900000005960464
+      },
+      "droppedTicks": 0,
+      "longTasks": 0
+    }
+  },
+  "paired": {
+    "30": [
+      {
+        "block": 0,
+        "variableP95Ms": 41.20000001788139,
+        "fixedP95Ms": 50.5,
+        "deltaMs": 9.299999982118607
+      },
+      {
+        "block": 1,
+        "variableP95Ms": 38.30000001192093,
+        "fixedP95Ms": 47.19999998807907,
+        "deltaMs": 8.899999976158142
+      },
+      {
+        "block": 2,
+        "variableP95Ms": 40.099999994039536,
+        "fixedP95Ms": 41.400000005960464,
+        "deltaMs": 1.300000011920929
+      },
+      {
+        "block": 3,
+        "variableP95Ms": 35.099999994039536,
+        "fixedP95Ms": 51,
+        "deltaMs": 15.900000005960464
+      },
+      {
+        "block": 4,
+        "variableP95Ms": 35.80000001192093,
+        "fixedP95Ms": 52.599999994039536,
+        "deltaMs": 16.799999982118607
+      },
+      {
+        "block": 5,
+        "variableP95Ms": 34.29999998211861,
+        "fixedP95Ms": 43.20000001788139,
+        "deltaMs": 8.900000035762787
+      },
+      {
+        "block": 6,
+        "variableP95Ms": 38.099999994039536,
+        "fixedP95Ms": 39,
+        "deltaMs": 0.9000000059604645
+      }
+    ],
+    "60": [
+      {
+        "block": 0,
+        "variableP95Ms": 20.19999998807907,
+        "fixedP95Ms": 36.900000005960464,
+        "deltaMs": 16.700000017881393
+      },
+      {
+        "block": 1,
+        "variableP95Ms": 20.599999994039536,
+        "fixedP95Ms": 32.20000001788139,
+        "deltaMs": 11.600000023841858
+      },
+      {
+        "block": 2,
+        "variableP95Ms": 22.299999982118607,
+        "fixedP95Ms": 33.69999998807907,
+        "deltaMs": 11.400000005960464
+      },
+      {
+        "block": 3,
+        "variableP95Ms": 20.30000001192093,
+        "fixedP95Ms": 34.79999998211861,
+        "deltaMs": 14.499999970197678
+      },
+      {
+        "block": 4,
+        "variableP95Ms": 20.80000001192093,
+        "fixedP95Ms": 30.5,
+        "deltaMs": 9.699999988079071
+      },
+      {
+        "block": 5,
+        "variableP95Ms": 39.5,
+        "fixedP95Ms": 40.80000001192093,
+        "deltaMs": 1.300000011920929
+      },
+      {
+        "block": 6,
+        "variableP95Ms": 18.19999998807907,
+        "fixedP95Ms": 38.70000001788139,
+        "deltaMs": 20.500000029802322
+      }
+    ],
+    "120": [
+      {
+        "block": 0,
+        "variableP95Ms": 20.5,
+        "fixedP95Ms": 27.599999994039536,
+        "deltaMs": 7.0999999940395355
+      },
+      {
+        "block": 1,
+        "variableP95Ms": 22.099999994039536,
+        "fixedP95Ms": 33,
+        "deltaMs": 10.900000005960464
+      },
+      {
+        "block": 2,
+        "variableP95Ms": 21.80000001192093,
+        "fixedP95Ms": 35.79999998211861,
+        "deltaMs": 13.999999970197678
+      },
+      {
+        "block": 3,
+        "variableP95Ms": 25.900000005960464,
+        "fixedP95Ms": 34.30000001192093,
+        "deltaMs": 8.400000005960464
+      },
+      {
+        "block": 4,
+        "variableP95Ms": 17.5,
+        "fixedP95Ms": 31.599999994039536,
+        "deltaMs": 14.099999994039536
+      },
+      {
+        "block": 5,
+        "variableP95Ms": 20,
+        "fixedP95Ms": 31.30000001192093,
+        "deltaMs": 11.300000011920929
+      },
+      {
+        "block": 6,
+        "variableP95Ms": 21.400000005960464,
+        "fixedP95Ms": 38.400000005960464,
+        "deltaMs": 17
+      }
+    ]
+  },
+  "replay": {
+    "renderRates": [
+      30,
+      60,
+      120
+    ],
+    "jitter": [
+      8,
+      24,
+      13,
+      28,
+      12,
+      17
+    ],
+    "executedTicks": 1440,
+    "deliveries": 3,
+    "actions": [
+      [
+        35,
+        false,
+        "order"
+      ],
+      [
+        38,
+        true,
+        "order"
+      ],
+      [
+        300,
+        true,
+        "pickup"
+      ],
+      [
+        304,
+        true,
+        "order"
+      ],
+      [
+        548,
+        true,
+        "deliver"
+      ],
+      [
+        552,
+        true,
+        "order"
+      ],
+      [
+        736,
+        true,
+        "pickup"
+      ],
+      [
+        738,
+        true,
+        "order"
+      ],
+      [
+        924,
+        true,
+        "deliver"
+      ],
+      [
+        929,
+        true,
+        "order"
+      ],
+      [
+        1173,
+        true,
+        "pickup"
+      ],
+      [
+        1176,
+        true,
+        "order"
+      ],
+      [
+        1421,
+        true,
+        "complete"
+      ]
+    ],
+    "sha256": "7eab8b727c25cb5bc77ebf1606f5973ea70323c2551f8b2e7b6f23e740acec15",
+    "stall": {
+      "elapsedMs": 510,
+      "steps": 4,
+      "droppedTicks": 26,
+      "tapConsumedAtTick": 5
+    }
+  },
+  "gameplay": {
+    "won": true,
+    "deliveries": 3,
+    "attachmentError": [
+      0,
+      6.705522537231445e-8,
+      0
+    ],
+    "restart": true
+  }
+}
