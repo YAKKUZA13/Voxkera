@@ -1,0 +1,66 @@
+{
+  "caseId": "3a5063497189",
+  "mode": "webmcp",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 12443.133699999998,
+  "usage": {
+    "input_tokens": 63396,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 240,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "The incident shows redundant uploads of the same distinct payload volume. The upload call count returned to 1 in recovery. The trigger is undetermined because the windows omit per-call traces. The reported allocation count is 1 in all three windows.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "upload.calls",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "upload.calls",
+        "value": 12
+      }
+    ],
+    "verification": "Capture a per-upload browser trace with payload hashes and caller stacks during the replay, then identify which caller repeatedly submits the same payload."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

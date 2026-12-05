@@ -1,0 +1,66 @@
+{
+  "caseId": "1ad4342b867a",
+  "mode": "dom-json",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 14802.743099999996,
+  "usage": {
+    "input_tokens": 63408,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 287,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "The incident’s input-to-frame delay accumulated while input waited for its handler. The incident also recorded a long task. The observations omit task timing and attribution, so the specific task responsible for the wait is undetermined. Baseline and recovery report explicit zeros for input.longestTaskMs.",
+    "evidence": [
+      {
+        "window": "incident",
+        "field": "input.handlerWaitMs",
+        "value": 146.6
+      },
+      {
+        "window": "incident",
+        "field": "input.longestTaskMs",
+        "value": 147
+      }
+    ],
+    "verification": "Capture a browser performance trace during the same replay and check whether the long task spans the interval from input arrival to handler start. Inspect the task’s call stack to identify the work that delayed dispatch."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

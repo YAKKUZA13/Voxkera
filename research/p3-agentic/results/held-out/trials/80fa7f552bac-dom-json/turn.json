@@ -1,0 +1,66 @@
+{
+  "caseId": "80fa7f552bac",
+  "mode": "dom-json",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 16638.249899999995,
+  "usage": {
+    "input_tokens": 101674,
+    "cached_input_tokens": 71296,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 310,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "The incident showed a spike in buffer allocations for the same workload. Allocations returned to baseline in recovery. The windows record zero scheduling overtakes and zero meshes and geometries remaining after cleanup. They provide no allocation call sites or reuse telemetry, so the trigger for the extra allocations and their contribution to the slowdown are undetermined.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "allocation.buffers",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "allocation.buffers",
+        "value": 63
+      }
+    ],
+    "verification": "Repeat the same replay with an allocation trace that records each buffer's size and allocation stack, then check whether the extra allocations cluster at one call site."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

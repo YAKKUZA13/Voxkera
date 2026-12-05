@@ -60,10 +60,10 @@ export function createModelLoadProbe(scene: Scene, camera: ArcRotateCamera) {
   }
   return {
     start() { run = observe(); },
-    async finish() {
+    async finish(signal?: AbortSignal) {
       const deadline = performance.now() + 2_000;
       // Keep several loaded frames so timer queries can resolve naturally.
-      while (run && (!run.input?.renderedAt || run.frames.length < 5) && performance.now() < deadline) {
+      while (run && !signal?.aborted && (!run.input?.renderedAt || run.frames.length < 5) && performance.now() < deadline) {
         await new Promise(resolve => requestAnimationFrame(resolve));
       }
       return stop();

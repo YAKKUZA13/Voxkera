@@ -1,0 +1,9 @@
+body[data-model-diagnostics] #content { overflow: auto; }
+.model-diagnostics h2 { font-size: 17px; margin: 0 0 12px; }
+.model-diagnostics p { line-height: 1.4; }
+.model-diagnostics select { display: block; width: 100%; margin-top: 6px; }
+.model-diagnostics pre { white-space: pre-wrap; overflow-wrap: anywhere; tab-size: 2; }
+.model-diagnostics [hidden] { display: none; }
+@media (max-width: 700px) {
+  body[data-model-diagnostics] .asset-panel { display: block; position: absolute; z-index: 6; width: min(250px, 70vw); }
+}

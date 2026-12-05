@@ -1,0 +1,66 @@
+{
+  "caseId": "80fa7f552bac",
+  "mode": "webmcp",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 14449.925300000003,
+  "usage": {
+    "input_tokens": 63408,
+    "cached_input_tokens": 61312,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 254,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "Excess buffer allocation was the clearest incident-specific anomaly under the same workload. The windows do not show which code allocated the buffers or whether those allocations caused the slowdown. Allocation call stacks are absent from the returned observations. The zero in scheduling.overtakes is an observed count.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "allocation.buffers",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "allocation.buffers",
+        "value": 63
+      }
+    ],
+    "verification": "Capture a browser allocation profile with call stacks during a replay of the same workload and identify the call site responsible for the excess buffers."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

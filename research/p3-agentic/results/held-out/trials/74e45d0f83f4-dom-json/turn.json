@@ -1,0 +1,76 @@
+{
+  "caseId": "74e45d0f83f4",
+  "mode": "dom-json",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 20200.748300000007,
+  "usage": {
+    "input_tokens": 140011,
+    "cached_input_tokens": 124928,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 390,
+    "reasoning_output_tokens": 51
+  },
+  "answer": {
+    "cause": "The narrowest supported finding is transient publication backlog: publication occupancy and wait increased during the incident and returned near baseline afterward. The underlying trigger is undetermined. Upload and allocation measurements stayed unchanged; cleanup and scheduling counters explicitly report zero. Internal publication timing is missing, not zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "publication.peakCount",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "publication.peakCount",
+        "value": 10
+      },
+      {
+        "window": "incident",
+        "field": "publication.longestWaitMs",
+        "value": 107.7
+      },
+      {
+        "window": "recovery",
+        "field": "publication.longestWaitMs",
+        "value": 12.2
+      }
+    ],
+    "verification": "Repeat the same workload while recording per-job publication enqueue and completion timestamps; check whether delayed completions coincide with the publication backlog."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

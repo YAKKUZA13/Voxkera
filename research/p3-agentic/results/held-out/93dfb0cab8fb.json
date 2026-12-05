@@ -1,0 +1,293 @@
+{
+  "id": "93dfb0cab8fb",
+  "family": "resources",
+  "seed": 23,
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "reports": {
+    "incident": {
+      "version": 1,
+      "operationId": "93dfb0cab8fb-incident",
+      "clock": {
+        "source": "performance.timeOrigin",
+        "unit": "ms",
+        "timeOrigin": 1796483855051.7
+      },
+      "overview": {
+        "operationMs": 396.5,
+        "inputToFrameMs": 29.6,
+        "completedJobs": 22
+      },
+      "input": {
+        "handlerWaitMs": 29,
+        "longestTaskMs": 0
+      },
+      "ownership": {
+        "meshesAfterCleanup": 70,
+        "geometriesAfterCleanup": 35
+      },
+      "upload": {
+        "calls": 1,
+        "bytes": 98304,
+        "distinctPayloadBytes": 98304
+      },
+      "scheduling": {
+        "overtakes": 0,
+        "oldestWaitMs": 0
+      },
+      "allocation": {
+        "buffers": 1,
+        "bytes": 524288
+      },
+      "publication": {
+        "peakCount": 1,
+        "peakBytes": 196608,
+        "longestWaitMs": 9.9
+      }
+    },
+    "recovery": {
+      "version": 1,
+      "operationId": "93dfb0cab8fb-recovery",
+      "clock": {
+        "source": "performance.timeOrigin",
+        "unit": "ms",
+        "timeOrigin": 1796483855859.3
+      },
+      "overview": {
+        "operationMs": 400,
+        "inputToFrameMs": 31.2,
+        "completedJobs": 22
+      },
+      "input": {
+        "handlerWaitMs": 30.6,
+        "longestTaskMs": 0
+      },
+      "ownership": {
+        "meshesAfterCleanup": 0,
+        "geometriesAfterCleanup": 0
+      },
+      "upload": {
+        "calls": 1,
+        "bytes": 98304,
+        "distinctPayloadBytes": 98304
+      },
+      "scheduling": {
+        "overtakes": 0,
+        "oldestWaitMs": 0
+      },
+      "allocation": {
+        "buffers": 1,
+        "bytes": 524288
+      },
+      "publication": {
+        "peakCount": 1,
+        "peakBytes": 196608,
+        "longestWaitMs": 10
+      }
+    },
+    "baseline": {
+      "version": 1,
+      "operationId": "93dfb0cab8fb-baseline",
+      "clock": {
+        "source": "performance.timeOrigin",
+        "unit": "ms",
+        "timeOrigin": 1796483856663
+      },
+      "overview": {
+        "operationMs": 400.7,
+        "inputToFrameMs": 28.4,
+        "completedJobs": 22
+      },
+      "input": {
+        "handlerWaitMs": 27.8,
+        "longestTaskMs": 0
+      },
+      "ownership": {
+        "meshesAfterCleanup": 0,
+        "geometriesAfterCleanup": 0
+      },
+      "upload": {
+        "calls": 1,
+        "bytes": 98304,
+        "distinctPayloadBytes": 98304
+      },
+      "scheduling": {
+        "overtakes": 0,
+        "oldestWaitMs": 0
+      },
+      "allocation": {
+        "buffers": 1,
+        "bytes": 524288
+      },
+      "publication": {
+        "peakCount": 1,
+        "peakBytes": 196608,
+        "longestWaitMs": 10
+      }
+    }
+  },
+  "reference": {
+    "incident": {
+      "engineInput": {
+        "requestedPhase": "start",
+        "observedPhase": {
+          "status": "measured",
+          "value": "start"
+        },
+        "eventAt": {
+          "status": "measured",
+          "value": 322.59999999403954
+        },
+        "handledAt": {
+          "status": "measured",
+          "value": 351.59999999403954
+        },
+        "renderedAt": {
+          "status": "measured",
+          "value": 352.2000000178814
+        },
+        "handlerWaitMs": {
+          "status": "measured",
+          "value": 29
+        },
+        "inputToFrameMs": {
+          "status": "measured",
+          "value": 29.600000023841858
+        }
+      },
+      "longTasks": {
+        "status": "measured",
+        "value": []
+      },
+      "timeline": {
+        "startedAt": 321.59999999403954,
+        "acceptedAt": {
+          "status": "measured",
+          "value": 473.90000000596046
+        },
+        "readyAt": {
+          "status": "measured",
+          "value": 474.7000000178814
+        },
+        "settledAt": 476.40000000596046
+      },
+      "checksum": [
+        108,
+        35,
+        2260992,
+        3402,
+        308,
+        308
+      ],
+      "sceneRestored": true
+    },
+    "recovery": {
+      "engineInput": {
+        "requestedPhase": "start",
+        "observedPhase": {
+          "status": "measured",
+          "value": "start"
+        },
+        "eventAt": {
+          "status": "measured",
+          "value": 313.90000000596046
+        },
+        "handledAt": {
+          "status": "measured",
+          "value": 344.5
+        },
+        "renderedAt": {
+          "status": "measured",
+          "value": 345.10000002384186
+        },
+        "handlerWaitMs": {
+          "status": "measured",
+          "value": 30.599999994039536
+        },
+        "inputToFrameMs": {
+          "status": "measured",
+          "value": 31.200000017881393
+        }
+      },
+      "longTasks": {
+        "status": "measured",
+        "value": []
+      },
+      "timeline": {
+        "startedAt": 312.90000000596046,
+        "acceptedAt": {
+          "status": "measured",
+          "value": 467.60000002384186
+        },
+        "readyAt": {
+          "status": "measured",
+          "value": 467.90000000596046
+        },
+        "settledAt": 469.80000001192093
+      },
+      "checksum": [
+        108,
+        35,
+        2260992,
+        3402,
+        308,
+        308
+      ],
+      "sceneRestored": true
+    },
+    "baseline": {
+      "engineInput": {
+        "requestedPhase": "start",
+        "observedPhase": {
+          "status": "measured",
+          "value": "start"
+        },
+        "eventAt": {
+          "status": "measured",
+          "value": 225.2999999821186
+        },
+        "handledAt": {
+          "status": "measured",
+          "value": 253.09999999403954
+        },
+        "renderedAt": {
+          "status": "measured",
+          "value": 253.69999998807907
+        },
+        "handlerWaitMs": {
+          "status": "measured",
+          "value": 27.80000001192093
+        },
+        "inputToFrameMs": {
+          "status": "measured",
+          "value": 28.400000005960464
+        }
+      },
+      "longTasks": {
+        "status": "measured",
+        "value": []
+      },
+      "timeline": {
+        "startedAt": 224.09999999403954,
+        "acceptedAt": {
+          "status": "measured",
+          "value": 376.7999999821186
+        },
+        "readyAt": {
+          "status": "measured",
+          "value": 377.19999998807907
+        },
+        "settledAt": 378.7999999821186
+      },
+      "checksum": [
+        108,
+        35,
+        2260992,
+        3402,
+        308,
+        308
+      ],
+      "sceneRestored": true
+    }
+  }
+}

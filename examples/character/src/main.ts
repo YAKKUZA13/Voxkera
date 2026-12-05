@@ -26,8 +26,17 @@ if(instanceBenchmark) {
     if(!scene.isDisposed) Object.assign(window,{__voxkeraInstances:createInstanceBenchmark(scene,camera)});
   });
 } else if(modelBatch) {
-  void import('./model-benchmark.js').then(({createModelBenchmark})=>{
-    if(!scene.isDisposed) Object.assign(window,{__voxkeraModelBatch:createModelBenchmark(scene,camera)});
+  void import('./model-benchmark.js').then(async ({createModelBenchmark})=>{
+    const diagnosticsMode=query.get('model-diagnostics');
+    if(diagnosticsMode==='read'||diagnosticsMode==='1') {
+      const {mountModelDiagnostics}=await import('./model-diagnostics-host.js');
+      if(scene.isDisposed) return;
+      document.body.dataset.modelDiagnostics=diagnosticsMode;
+      const diagnostics=mountModelDiagnostics(document.querySelector<HTMLElement>('#content')!,diagnosticsMode==='1',query.get('webmcp')==='1',
+        observe=>createModelBenchmark(scene,camera,observe));
+      scene.onDisposeObservable.addOnce(diagnostics.dispose);
+      Object.assign(window,{__voxkeraModelBatch:diagnostics.benchmark,__voxkeraModelDiagnostics:diagnostics.tools});
+    } else if(!scene.isDisposed) Object.assign(window,{__voxkeraModelBatch:createModelBenchmark(scene,camera)});
   });
 } else mount();
 const resize=()=>engine.resize();window.addEventListener('resize',resize);

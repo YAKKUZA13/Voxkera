@@ -1,0 +1,76 @@
+{
+  "caseId": "dbf3023887bb",
+  "mode": "webmcp",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 42529.48709999997,
+  "usage": {
+    "input_tokens": 107459,
+    "cached_input_tokens": 74368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 419,
+    "reasoning_output_tokens": 73
+  },
+  "answer": {
+    "cause": "The incident is consistent with a long task blocking input handling: handler wait closely matches the 170 ms task, while baseline and recovery report no long task. The task’s identity and underlying trigger are undetermined; task attribution is missing, not zero. Upload, allocation, scheduling, cleanup, and publication observations show no corresponding increase.",
+    "evidence": [
+      {
+        "window": "incident",
+        "field": "input.longestTaskMs",
+        "value": 170
+      },
+      {
+        "window": "incident",
+        "field": "input.handlerWaitMs",
+        "value": 169
+      },
+      {
+        "window": "baseline",
+        "field": "input.longestTaskMs",
+        "value": 0
+      },
+      {
+        "window": "recovery",
+        "field": "input.longestTaskMs",
+        "value": 0
+      }
+    ],
+    "verification": "Capture a browser performance trace during the same replay and inspect the call stack of the long task overlapping the delayed input handler."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

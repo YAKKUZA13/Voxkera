@@ -1,0 +1,74 @@
+{
+  "caseId": "3a5063497189",
+  "mode": "dom",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 15914.480499999998,
+  "usage": {
+    "input_tokens": 138164,
+    "cached_input_tokens": 89472,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 314,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "Undetermined. The incident took less time overall than baseline, while input-to-frame latency was higher and the same number of jobs completed. The diagnostic output omits per-stage timings, so time spent in each stage is unknown.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "overview.inputToFrameMs",
+        "value": 29.6
+      },
+      {
+        "window": "incident",
+        "field": "overview.inputToFrameMs",
+        "value": 31.7
+      }
+    ],
+    "verification": "Capture a browser performance trace during a replay of the same workload and compare the input-to-frame interval in baseline and incident to identify which tasks account for the difference."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

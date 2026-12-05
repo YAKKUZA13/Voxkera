@@ -1,0 +1,66 @@
+{
+  "caseId": "1ad4342b867a",
+  "mode": "webmcp",
+  "model": "gpt-6.2-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 13173.2081,
+  "usage": {
+    "input_tokens": 51979,
+    "cached_input_tokens": 34048,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 257,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "The incident’s input lag is consistent with a long main-thread task delaying the input handler. The diagnostic reports the task duration but omits task timing and attribution, so the responsible callback is undetermined. The baseline and recovery long-task metrics are explicit zeros.",
+    "evidence": [
+      {
+        "window": "incident",
+        "field": "input.handlerWaitMs",
+        "value": 146.6
+      },
+      {
+        "window": "incident",
+        "field": "input.longestTaskMs",
+        "value": 147
+      }
+    ],
+    "verification": "Record a browser Performance trace of the same replay and check whether the long main-thread task overlaps the input event’s wait before handler dispatch. Inspect that task’s call stack to identify the callback."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

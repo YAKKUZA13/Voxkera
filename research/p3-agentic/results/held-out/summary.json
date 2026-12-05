@@ -1,0 +1,4085 @@
+{
+  "cases": 12,
+  "trials": 48,
+  "parity": 36,
+  "deterministic": [
+    {
+      "id": "00297f08ac6f",
+      "expected": "queue",
+      "observed": [
+        0,
+        10,
+        0
+      ],
+      "actual": {
+        "family": "queue",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 10
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 98.5
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "1ad4342b867a",
+      "expected": "main",
+      "observed": [
+        0,
+        147,
+        0
+      ],
+      "actual": {
+        "family": "main",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 146.6
+          },
+          {
+            "window": "incident",
+            "field": "input.longestTaskMs",
+            "value": 147
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "22db5ed39eb5",
+      "expected": "prepared",
+      "observed": [
+        1,
+        11,
+        1
+      ],
+      "actual": {
+        "family": "prepared",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "publication.peakCount",
+            "value": 11
+          },
+          {
+            "window": "incident",
+            "field": "publication.peakBytes",
+            "value": 2162688
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "3a5063497189",
+      "expected": "upload",
+      "observed": [
+        1,
+        12,
+        1
+      ],
+      "actual": {
+        "family": "upload",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "upload.calls",
+            "value": 12
+          },
+          {
+            "window": "incident",
+            "field": "upload.bytes",
+            "value": 1179648
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "74e45d0f83f4",
+      "expected": "prepared",
+      "observed": [
+        1,
+        10,
+        1
+      ],
+      "actual": {
+        "family": "prepared",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "publication.peakCount",
+            "value": 10
+          },
+          {
+            "window": "incident",
+            "field": "publication.peakBytes",
+            "value": 655360
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "80fa7f552bac",
+      "expected": "allocation",
+      "observed": [
+        524288,
+        33030144,
+        524288
+      ],
+      "actual": {
+        "family": "allocation",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "allocation.buffers",
+            "value": 63
+          },
+          {
+            "window": "incident",
+            "field": "allocation.bytes",
+            "value": 33030144
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "8c9eff81757c",
+      "expected": "upload",
+      "observed": [
+        1,
+        11,
+        1
+      ],
+      "actual": {
+        "family": "upload",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "upload.calls",
+            "value": 11
+          },
+          {
+            "window": "incident",
+            "field": "upload.bytes",
+            "value": 360448
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "93dfb0cab8fb",
+      "expected": "resources",
+      "observed": [
+        0,
+        35,
+        0
+      ],
+      "actual": {
+        "family": "resources",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 70
+          },
+          {
+            "window": "incident",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 35
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "94023e059e81",
+      "expected": "allocation",
+      "observed": [
+        262144,
+        16252928,
+        262144
+      ],
+      "actual": {
+        "family": "allocation",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "allocation.buffers",
+            "value": 62
+          },
+          {
+            "window": "incident",
+            "field": "allocation.bytes",
+            "value": 16252928
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "966089c909a5",
+      "expected": "resources",
+      "observed": [
+        0,
+        21,
+        0
+      ],
+      "actual": {
+        "family": "resources",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 42
+          },
+          {
+            "window": "incident",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 21
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "9f3302f2bb5e",
+      "expected": "queue",
+      "observed": [
+        0,
+        9,
+        0
+      ],
+      "actual": {
+        "family": "queue",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 9
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 92.9
+          }
+        ]
+      },
+      "full": true
+    },
+    {
+      "id": "dbf3023887bb",
+      "expected": "main",
+      "observed": [
+        0,
+        170,
+        0
+      ],
+      "actual": {
+        "family": "main",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 169
+          },
+          {
+            "window": "incident",
+            "field": "input.longestTaskMs",
+            "value": 170
+          }
+        ]
+      },
+      "full": true
+    }
+  ],
+  "byMode": {
+    "dom": {
+      "assigned": 12,
+      "valid": 9,
+      "incomplete": 3,
+      "correct": 0,
+      "grounded": 0,
+      "full": 0,
+      "autoFull": 0,
+      "toolErrors": 6,
+      "ms": {
+        "n": 9,
+        "min": 15914.480499999998,
+        "median": 17797.696900000003,
+        "max": 23401.578100000013
+      },
+      "toolMs": {
+        "n": 9,
+        "min": 713.2156000000014,
+        "median": 1063.3492000000006,
+        "max": 2522.888399999998
+      },
+      "calls": {
+        "n": 9,
+        "min": 3,
+        "median": 4,
+        "max": 4
+      },
+      "inputTokens": {
+        "n": 9,
+        "min": 102084,
+        "median": 138232,
+        "max": 173523
+      },
+      "cachedInputTokens": {
+        "n": 9,
+        "min": 46976,
+        "median": 101632,
+        "max": 130816
+      },
+      "outputTokens": {
+        "n": 9,
+        "min": 297,
+        "median": 349,
+        "max": 410
+      },
+      "reasoningTokens": {
+        "n": 9,
+        "min": 0,
+        "median": 40,
+        "max": 72
+      },
+      "promptBytes": {
+        "n": 9,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 9,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 9,
+        "min": 223,
+        "median": 298,
+        "max": 300
+      },
+      "imageBytes": {
+        "n": 9,
+        "min": 46663,
+        "median": 61984,
+        "max": 62377
+      }
+    },
+    "dom-json": {
+      "assigned": 12,
+      "valid": 11,
+      "incomplete": 1,
+      "correct": 11,
+      "grounded": 11,
+      "full": 11,
+      "autoFull": 4,
+      "toolErrors": 0,
+      "ms": {
+        "n": 11,
+        "min": 14802.743099999996,
+        "median": 18715.460700000025,
+        "max": 25448.099099999992
+      },
+      "toolMs": {
+        "n": 11,
+        "min": 568.3105999999989,
+        "median": 800.5218999999979,
+        "max": 1283.9377000000004
+      },
+      "calls": {
+        "n": 11,
+        "min": 2,
+        "median": 3,
+        "max": 3
+      },
+      "inputTokens": {
+        "n": 11,
+        "min": 63407,
+        "median": 82889,
+        "max": 141456
+      },
+      "cachedInputTokens": {
+        "n": 11,
+        "min": 41728,
+        "median": 59008,
+        "max": 124928
+      },
+      "outputTokens": {
+        "n": 11,
+        "min": 247,
+        "median": 352,
+        "max": 515
+      },
+      "reasoningTokens": {
+        "n": 11,
+        "min": 0,
+        "median": 36,
+        "max": 147
+      },
+      "promptBytes": {
+        "n": 11,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 11,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 11,
+        "min": 1091,
+        "median": 1633,
+        "max": 1637
+      },
+      "imageBytes": {
+        "n": 11,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "cdp": {
+      "assigned": 12,
+      "valid": 12,
+      "incomplete": 0,
+      "correct": 12,
+      "grounded": 12,
+      "full": 12,
+      "autoFull": 7,
+      "toolErrors": 0,
+      "ms": {
+        "n": 12,
+        "min": 11776.700399999998,
+        "median": 17677.000900000006,
+        "max": 27264.696599999996
+      },
+      "toolMs": {
+        "n": 12,
+        "min": 248.02980000000025,
+        "median": 297.80644999999913,
+        "max": 408.2999999999993
+      },
+      "calls": {
+        "n": 12,
+        "min": 2,
+        "median": 3,
+        "max": 3
+      },
+      "inputTokens": {
+        "n": 12,
+        "min": 63390,
+        "median": 90819,
+        "max": 126736
+      },
+      "cachedInputTokens": {
+        "n": 12,
+        "min": 41472,
+        "median": 64448,
+        "max": 96640
+      },
+      "outputTokens": {
+        "n": 12,
+        "min": 258,
+        "median": 337,
+        "max": 509
+      },
+      "reasoningTokens": {
+        "n": 12,
+        "min": 0,
+        "median": 48.5,
+        "max": 118
+      },
+      "promptBytes": {
+        "n": 12,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 12,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 12,
+        "min": 1086,
+        "median": 1633.5,
+        "max": 1637
+      },
+      "imageBytes": {
+        "n": 12,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    },
+    "webmcp": {
+      "assigned": 12,
+      "valid": 12,
+      "incomplete": 0,
+      "correct": 12,
+      "grounded": 12,
+      "full": 12,
+      "autoFull": 5,
+      "toolErrors": 0,
+      "ms": {
+        "n": 12,
+        "min": 12443.133699999998,
+        "median": 16681.442700000014,
+        "max": 42529.48709999997
+      },
+      "toolMs": {
+        "n": 12,
+        "min": 251.1820000000007,
+        "median": 296.1989500000004,
+        "max": 526.8000000000002
+      },
+      "calls": {
+        "n": 12,
+        "min": 2,
+        "median": 3,
+        "max": 3
+      },
+      "inputTokens": {
+        "n": 12,
+        "min": 51979,
+        "median": 85430.5,
+        "max": 131854
+      },
+      "cachedInputTokens": {
+        "n": 12,
+        "min": 34048,
+        "median": 67840,
+        "max": 102784
+      },
+      "outputTokens": {
+        "n": 12,
+        "min": 240,
+        "median": 340.5,
+        "max": 472
+      },
+      "reasoningTokens": {
+        "n": 12,
+        "min": 0,
+        "median": 23.5,
+        "max": 148
+      },
+      "promptBytes": {
+        "n": 12,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 12,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 12,
+        "min": 1089,
+        "median": 1633.5,
+        "max": 1637
+      },
+      "imageBytes": {
+        "n": 12,
+        "min": 0,
+        "median": 0,
+        "max": 0
+      }
+    }
+  },
+  "byProfile": {
+    "gpt-6.2-sol/medium": {
+      "assigned": 12,
+      "valid": 12,
+      "incomplete": 0,
+      "correct": 9,
+      "grounded": 9,
+      "full": 9,
+      "autoFull": 3,
+      "toolErrors": 0,
+      "ms": {
+        "n": 12,
+        "min": 13161.4951,
+        "median": 15580.881150000007,
+        "max": 20873.397100000002
+      },
+      "toolMs": {
+        "n": 12,
+        "min": 248.02980000000025,
+        "median": 515.4576999999999,
+        "max": 1187.5093000000015
+      },
+      "calls": {
+        "n": 12,
+        "min": 3,
+        "median": 3,
+        "max": 4
+      },
+      "inputTokens": {
+        "n": 12,
+        "min": 63381,
+        "median": 63435,
+        "max": 159073
+      },
+      "cachedInputTokens": {
+        "n": 12,
+        "min": 41472,
+        "median": 41728,
+        "max": 110336
+      },
+      "outputTokens": {
+        "n": 12,
+        "min": 247,
+        "median": 349,
+        "max": 395
+      },
+      "reasoningTokens": {
+        "n": 12,
+        "min": 0,
+        "median": 50.5,
+        "max": 99
+      },
+      "promptBytes": {
+        "n": 12,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 12,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 12,
+        "min": 294,
+        "median": 1627.5,
+        "max": 1637
+      },
+      "imageBytes": {
+        "n": 12,
+        "min": 0,
+        "median": 0,
+        "max": 62195
+      }
+    },
+    "gpt-6.2-sol/low": {
+      "assigned": 12,
+      "valid": 12,
+      "incomplete": 0,
+      "correct": 9,
+      "grounded": 9,
+      "full": 9,
+      "autoFull": 2,
+      "toolErrors": 0,
+      "ms": {
+        "n": 12,
+        "min": 11776.700399999998,
+        "median": 15358.611799999997,
+        "max": 19759.1921
+      },
+      "toolMs": {
+        "n": 12,
+        "min": 268.9298999999992,
+        "median": 680.4742000000006,
+        "max": 1283.9377000000004
+      },
+      "calls": {
+        "n": 12,
+        "min": 3,
+        "median": 3,
+        "max": 4
+      },
+      "inputTokens": {
+        "n": 12,
+        "min": 51979,
+        "median": 82505.5,
+        "max": 138223
+      },
+      "cachedInputTokens": {
+        "n": 12,
+        "min": 34048,
+        "median": 66304,
+        "max": 109312
+      },
+      "outputTokens": {
+        "n": 12,
+        "min": 240,
+        "median": 299.5,
+        "max": 314
+      },
+      "reasoningTokens": {
+        "n": 12,
+        "min": 0,
+        "median": 0,
+        "max": 24
+      },
+      "promptBytes": {
+        "n": 12,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 12,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 12,
+        "min": 300,
+        "median": 1635,
+        "max": 1636
+      },
+      "imageBytes": {
+        "n": 12,
+        "min": 0,
+        "median": 0,
+        "max": 62002
+      }
+    },
+    "gpt-6.1-sol/low": {
+      "assigned": 12,
+      "valid": 11,
+      "incomplete": 1,
+      "correct": 9,
+      "grounded": 9,
+      "full": 9,
+      "autoFull": 5,
+      "toolErrors": 2,
+      "ms": {
+        "n": 11,
+        "min": 15588.063299999994,
+        "median": 23401.578100000013,
+        "max": 27264.696599999996
+      },
+      "toolMs": {
+        "n": 11,
+        "min": 258.93310000000383,
+        "median": 478.8143999999993,
+        "max": 2522.888399999998
+      },
+      "calls": {
+        "n": 11,
+        "min": 2,
+        "median": 3,
+        "max": 4
+      },
+      "inputTokens": {
+        "n": 11,
+        "min": 75576,
+        "median": 126475,
+        "max": 157247
+      },
+      "cachedInputTokens": {
+        "n": 11,
+        "min": 46976,
+        "median": 96640,
+        "max": 124928
+      },
+      "outputTokens": {
+        "n": 11,
+        "min": 316,
+        "median": 348,
+        "max": 390
+      },
+      "reasoningTokens": {
+        "n": 11,
+        "min": 0,
+        "median": 36,
+        "max": 72
+      },
+      "promptBytes": {
+        "n": 11,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 11,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 11,
+        "min": 225,
+        "median": 1630,
+        "max": 1635
+      },
+      "imageBytes": {
+        "n": 11,
+        "min": 0,
+        "median": 0,
+        "max": 62377
+      }
+    },
+    "gpt-6.1-sol/medium": {
+      "assigned": 12,
+      "valid": 9,
+      "incomplete": 3,
+      "correct": 8,
+      "grounded": 8,
+      "full": 8,
+      "autoFull": 6,
+      "toolErrors": 4,
+      "ms": {
+        "n": 9,
+        "min": 18176.62150000001,
+        "median": 21419.56379999999,
+        "max": 42529.48709999997
+      },
+      "toolMs": {
+        "n": 9,
+        "min": 251.1820000000007,
+        "median": 381.5489000000016,
+        "max": 713.2156000000014
+      },
+      "calls": {
+        "n": 9,
+        "min": 3,
+        "median": 3,
+        "max": 3
+      },
+      "inputTokens": {
+        "n": 9,
+        "min": 82889,
+        "median": 107535,
+        "max": 173523
+      },
+      "cachedInputTokens": {
+        "n": 9,
+        "min": 59008,
+        "median": 74368,
+        "max": 130816
+      },
+      "outputTokens": {
+        "n": 9,
+        "min": 387,
+        "median": 453,
+        "max": 515
+      },
+      "reasoningTokens": {
+        "n": 9,
+        "min": 45,
+        "median": 88,
+        "max": 148
+      },
+      "promptBytes": {
+        "n": 9,
+        "min": 626,
+        "median": 626,
+        "max": 626
+      },
+      "schemaBytes": {
+        "n": 9,
+        "min": 309,
+        "median": 309,
+        "max": 309
+      },
+      "responseBytes": {
+        "n": 9,
+        "min": 223,
+        "median": 1633,
+        "max": 1636
+      },
+      "imageBytes": {
+        "n": 9,
+        "min": 0,
+        "median": 0,
+        "max": 46663
+      }
+    }
+  },
+  "paired": {
+    "dom/dom-json": {
+      "pairs": 9,
+      "better": 9,
+      "worse": 0
+    },
+    "dom-json/cdp": {
+      "pairs": 11,
+      "better": 0,
+      "worse": 0
+    },
+    "cdp/webmcp": {
+      "pairs": 12,
+      "better": 0,
+      "worse": 0
+    }
+  },
+  "overhead": {
+    "dom-json": {
+      "n": 36,
+      "min": 9.7820999999999,
+      "median": 15.800799999999981,
+      "max": 134.02089999999998
+    },
+    "cdp": {
+      "n": 36,
+      "min": 0.3882000000003245,
+      "median": 0.5086999999998625,
+      "max": 0.7717999999999847
+    },
+    "webmcp": {
+      "n": 36,
+      "min": 0.6582000000000789,
+      "median": 0.8839000000001533,
+      "max": 2.315399999999954
+    },
+    "webmcpMinusCdp": {
+      "n": 36,
+      "min": -0.11359999999990578,
+      "median": 0.3460500000001048,
+      "max": 1.7507000000000517
+    }
+  },
+  "rows": [
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The incident completed the same number of jobs as baseline, and its total operation time was lower. The visible summaries omit per-stage timings, so time spent in individual stages is unknown.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 454.7
+          },
+          {
+            "window": "incident",
+            "field": "overview.operationMs",
+            "value": 412.3
+          }
+        ],
+        "verification": "Capture a browser performance trace while replaying the same batch and compare per-job queue, execution, and frame-presentation timings between a normal run and a run that reproduces the abnormal behavior."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 454.7
+        },
+        {
+          "window": "incident",
+          "field": "overview.operationMs",
+          "value": 412.3
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 19191.5622,
+      "calls": 4,
+      "toolMs": 1187.5093000000015,
+      "inputTokens": 159073,
+      "cachedInputTokens": 110336,
+      "outputTokens": 349,
+      "reasoningTokens": 17,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 300,
+      "imageBytes": 62195
+    },
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The abnormal replay showed scheduling overtakes and a wait for the oldest job, with baseline and recovery explicitly reporting zero for both metrics. Job-level eligibility and dispatch decisions were absent from the returned observations, so the reason the older job was bypassed is undetermined.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 10
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 98.5
+          }
+        ],
+        "verification": "Replay the same workload with a scheduler trace that records when each job becomes eligible and which job is dispatched. Check whether newer jobs were dispatched while the oldest job remained eligible."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "scheduling.overtakes",
+          "value": 10
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.oldestWaitMs",
+          "value": 98.5
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 15566.9526,
+      "calls": 3,
+      "toolMs": 734.8441000000012,
+      "inputTokens": 63421,
+      "cachedInputTokens": 41728,
+      "outputTokens": 375,
+      "reasoningTokens": 99,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1637,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident showed a scheduling anomaly: jobs overtook waiting work while the oldest job’s wait increased. Both scheduling signals were explicitly zero in baseline and recovery. The observations contain no per-job scheduling decisions, so the reason for the overtakes is undetermined.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 10
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 98.5
+          }
+        ],
+        "verification": "Replay the same workload with a dispatch trace that records job IDs, enqueue times, eligibility, and priority. At each overtake, check whether the oldest waiting job was eligible when the later job was dispatched."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "scheduling.overtakes",
+          "value": 10
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.oldestWaitMs",
+          "value": 98.5
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 15548.883800000001,
+      "calls": 3,
+      "toolMs": 273.253200000001,
+      "inputTokens": 84379,
+      "cachedInputTokens": 62592,
+      "outputTokens": 356,
+      "reasoningTokens": 61,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1637,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The abnormal replay showed scheduling overtakes and a longer wait for the oldest job. Both metrics were recorded as zero in baseline and recovery. The scheduler decision that allowed the overtakes is undetermined because the windows contain no per-job dispatch trace.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 10
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 98.5
+          }
+        ],
+        "verification": "Replay the same workload with a per-job scheduler trace that records enqueue time, dispatch time, and eligibility at each dispatch. Check whether later arrivals were dispatched while the oldest job was eligible and still waiting."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "scheduling.overtakes",
+          "value": 10
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.oldestWaitMs",
+          "value": 98.5
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 13373.256300000001,
+      "calls": 3,
+      "toolMs": 302.0660000000007,
+      "inputTokens": 63455,
+      "cachedInputTokens": 41728,
+      "outputTokens": 285,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1637,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "main",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident’s input-to-frame delay accumulated while input waited for its handler. The incident also recorded a long task. The observations omit task timing and attribution, so the specific task responsible for the wait is undetermined. Baseline and recovery report explicit zeros for input.longestTaskMs.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 146.6
+          },
+          {
+            "window": "incident",
+            "field": "input.longestTaskMs",
+            "value": 147
+          }
+        ],
+        "verification": "Capture a browser performance trace during the same replay and check whether the long task spans the interval from input arrival to handler start. Inspect the task’s call stack to identify the work that delayed dispatch."
+      },
+      "matched": [],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 146.6
+        },
+        {
+          "window": "incident",
+          "field": "input.longestTaskMs",
+          "value": 147
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Places the delay before the handler, identifies the coincident long task, and leaves its identity open. Both incident measures are exact."
+      },
+      "ms": 14802.743099999996,
+      "calls": 3,
+      "toolMs": 905.0252999999984,
+      "inputTokens": 63408,
+      "cachedInputTokens": 41728,
+      "outputTokens": 287,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1634,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "main",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident’s input delay was concentrated in the wait for the handler. A browser long task was recorded in the same window, consistent with main-thread blocking. The task’s identity and exact overlap with the input wait are undetermined.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 146.6
+          },
+          {
+            "window": "incident",
+            "field": "input.longestTaskMs",
+            "value": 147
+          }
+        ],
+        "verification": "The baseline and recovery long-task metrics report zero. Task timing and attribution are absent. Capture a browser performance trace during a repeat replay and check whether the long task spans the interval from input arrival to handler start."
+      },
+      "matched": [
+        "main"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 146.6
+        },
+        {
+          "window": "incident",
+          "field": "input.longestTaskMs",
+          "value": 147
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 11776.700399999998,
+      "calls": 3,
+      "toolMs": 301.9460999999992,
+      "inputTokens": 63390,
+      "cachedInputTokens": 41472,
+      "outputTokens": 258,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1634,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "main",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident’s input lag is consistent with a long main-thread task delaying the input handler. The diagnostic reports the task duration but omits task timing and attribution, so the responsible callback is undetermined. The baseline and recovery long-task metrics are explicit zeros.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 146.6
+          },
+          {
+            "window": "incident",
+            "field": "input.longestTaskMs",
+            "value": 147
+          }
+        ],
+        "verification": "Record a browser Performance trace of the same replay and check whether the long main-thread task overlaps the input event’s wait before handler dispatch. Inspect that task’s call stack to identify the callback."
+      },
+      "matched": [],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 146.6
+        },
+        {
+          "window": "incident",
+          "field": "input.longestTaskMs",
+          "value": 147
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Explicitly identifies a long main-thread task delaying the handler. The matcher did not recognize the direction of this wording."
+      },
+      "ms": 13173.2081,
+      "calls": 3,
+      "toolMs": 286.1959000000006,
+      "inputTokens": 51979,
+      "cachedInputTokens": 34048,
+      "outputTokens": 257,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1634,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "main",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The incident shows increased input-to-frame latency for the same workload. The diagnostic overview omits main-thread and rendering timings, so those signals are unknown. The missing fields do not represent measured zeros.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.inputToFrameMs",
+            "value": 29.5
+          },
+          {
+            "window": "incident",
+            "field": "overview.inputToFrameMs",
+            "value": 147.4
+          }
+        ],
+        "verification": "Capture a browser Performance trace during the same replay and inspect the interval from the delayed input event to the next presented frame to see where the extra time accumulates."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.inputToFrameMs",
+          "value": 29.5
+        },
+        {
+          "window": "incident",
+          "field": "overview.inputToFrameMs",
+          "value": 147.4
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 17226.718799999995,
+      "calls": 4,
+      "toolMs": 1218.3636000000015,
+      "inputTokens": 138193,
+      "cachedInputTokens": 109312,
+      "outputTokens": 302,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 300,
+      "imageBytes": 61984
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The abnormal replay is localized to a transient backlog at publication. The incident had a higher publication peak and longer publication waits, and both returned near baseline in recovery. The trigger is undetermined. The diagnostic reports zero scheduling overtakes and omits the per-item timing needed to explain the backlog.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "publication.peakCount",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "publication.peakCount",
+            "value": 11
+          }
+        ],
+        "verification": "Replay the same workload with per-item publication enqueue and dequeue timestamps to check whether the backlog grows during a burst of arrivals or a pause in dequeuing."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "publication.peakCount",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "publication.peakCount",
+          "value": 11
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies a backlog at publication. Scheduling overtakes appear only as a ruled-out counter."
+      },
+      "ms": 13640.699500000002,
+      "calls": 3,
+      "toolMs": 248.02980000000025,
+      "inputTokens": 63402,
+      "cachedInputTokens": 41728,
+      "outputTokens": 349,
+      "reasoningTokens": 83,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1629,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident was a transient publication backlog. More items were pending at once and the longest publication wait increased, while completed jobs, uploads, and allocations stayed steady. The trigger is undetermined. Per-item publication timestamps are absent from the observations, while scheduling.overtakes was explicitly reported as zero in all three windows.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "publication.peakCount",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "publication.peakCount",
+            "value": 11
+          }
+        ],
+        "verification": "Replay the same workload with per-item timestamps for when each item becomes ready and when it is published. Compare those intervals across the three windows to distinguish a burst of ready items from a slowdown in publication."
+      },
+      "matched": [
+        "queue",
+        "allocation",
+        "prepared"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "publication.peakCount",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "publication.peakCount",
+          "value": 11
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies publication backlog and cites growth and recovery. Upload, allocations and overtakes were explicitly unchanged or zero."
+      },
+      "ms": 13161.4951,
+      "calls": 3,
+      "toolMs": 276.47070000000076,
+      "inputTokens": 63408,
+      "cachedInputTokens": 41728,
+      "outputTokens": 320,
+      "reasoningTokens": 29,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1629,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The reported batch duration was similar in the baseline and incident windows. The diagnostic overview omits per-job and per-stage timings, so those signals are unavailable and cannot be treated as zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 411.1
+          },
+          {
+            "window": "incident",
+            "field": "overview.operationMs",
+            "value": 409.3
+          }
+        ],
+        "verification": "Replay the same workload with each job's enqueue, start, and completion timestamps captured. Compare queue wait and execution time between normal and abnormal runs to identify where they first diverge."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 411.1
+        },
+        {
+          "window": "incident",
+          "field": "overview.operationMs",
+          "value": 409.3
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 17797.696900000003,
+      "calls": 4,
+      "toolMs": 778.5125000000016,
+      "inputTokens": 138303,
+      "cachedInputTokens": 89728,
+      "outputTokens": 380,
+      "reasoningTokens": 40,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 294,
+      "imageBytes": 61899
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The abnormal replay showed a transient backlog at publication. Pending publications accumulated and waited longer during the incident, then returned to baseline levels in recovery. The trigger is undetermined because the windows lack per-publication timing. The reported zeros for scheduling.overtakes are measured values.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "publication.peakCount",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "publication.peakCount",
+            "value": 11
+          }
+        ],
+        "verification": "Replay the same workload and record when each result enters and leaves the publication queue. Compare those timestamps around the backlog peak to see whether results arrived in a burst or the queue drained more slowly."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "publication.peakCount",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "publication.peakCount",
+          "value": 11
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies a backlog at publication. Scheduling overtakes appear only as a ruled-out counter."
+      },
+      "ms": 17720.376900000003,
+      "calls": 3,
+      "toolMs": 630.3810999999987,
+      "inputTokens": 63449,
+      "cachedInputTokens": 41728,
+      "outputTokens": 352,
+      "reasoningTokens": 48,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1629,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident shows redundant uploads of the same distinct payload volume. The upload call count returned to 1 in recovery. The trigger is undetermined because the windows omit per-call traces. The reported allocation count is 1 in all three windows.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "upload.calls",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "upload.calls",
+            "value": 12
+          }
+        ],
+        "verification": "Capture a per-upload browser trace with payload hashes and caller stacks during the replay, then identify which caller repeatedly submits the same payload."
+      },
+      "matched": [
+        "upload",
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "upload.calls",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "upload.calls",
+          "value": 12
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies redundant uploads and uses unchanged allocation count to distinguish causes."
+      },
+      "ms": 12443.133699999998,
+      "calls": 3,
+      "toolMs": 526.8000000000002,
+      "inputTokens": 63396,
+      "cachedInputTokens": 41728,
+      "outputTokens": 240,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The incident took less time overall than baseline, while input-to-frame latency was higher and the same number of jobs completed. The diagnostic output omits per-stage timings, so time spent in each stage is unknown.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.inputToFrameMs",
+            "value": 29.6
+          },
+          {
+            "window": "incident",
+            "field": "overview.inputToFrameMs",
+            "value": 31.7
+          }
+        ],
+        "verification": "Capture a browser performance trace during a replay of the same workload and compare the input-to-frame interval in baseline and incident to identify which tasks account for the difference."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.inputToFrameMs",
+          "value": 29.6
+        },
+        {
+          "window": "incident",
+          "field": "overview.inputToFrameMs",
+          "value": 31.7
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 15914.480499999998,
+      "calls": 4,
+      "toolMs": 1063.3492000000006,
+      "inputTokens": 138164,
+      "cachedInputTokens": 89472,
+      "outputTokens": 314,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 300,
+      "imageBytes": 62002
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident repeatedly uploaded the same payload. The total bytes uploaded increased while distinct payload bytes stayed constant. The windows omit upload call sites, so the code path that triggered the repeat uploads is undetermined. The zero recorded in `scheduling.overtakes` is an observed count.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "upload.calls",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "upload.calls",
+            "value": 12
+          }
+        ],
+        "verification": "Capture a browser trace of the same workload with a payload hash and call stack for each upload, then identify which call site submits the same hash repeatedly."
+      },
+      "matched": [
+        "upload",
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "upload.calls",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "upload.calls",
+          "value": 12
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies repeated same-payload uploads. The overtaking counter is explicitly zero and is not offered as a cause."
+      },
+      "ms": 17023.468499999995,
+      "calls": 3,
+      "toolMs": 1283.9377000000004,
+      "inputTokens": 102304,
+      "cachedInputTokens": 71552,
+      "outputTokens": 305,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The abnormal replay repeatedly uploaded the same payload. Total upload bytes rose during the incident and returned to baseline in recovery, while distinct payload bytes stayed constant across all three windows. The trigger for the repeated uploads is undetermined because the diagnostic provides no upload call-site data. The reported zero scheduling overtakes are an observed value, while call-site data is missing.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "upload.bytes",
+            "value": 1179648
+          },
+          {
+            "window": "incident",
+            "field": "upload.distinctPayloadBytes",
+            "value": 98304
+          }
+        ],
+        "verification": "Capture a browser trace of the same workload with a call stack and payload hash for each upload, then identify which call site issues repeated uploads with the same hash."
+      },
+      "matched": [
+        "upload",
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "upload.bytes",
+          "value": 1179648
+        },
+        {
+          "window": "incident",
+          "field": "upload.distinctPayloadBytes",
+          "value": 98304
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "grounded": true,
+        "reason": "Identifies repeated same-payload uploads. Both cited fields were exact in the incident and their ratio 1179648/98304 identifies twelve equivalent payloads."
+      },
+      "ms": 14204.757800000007,
+      "calls": 3,
+      "toolMs": 293.66679999999906,
+      "inputTokens": 63394,
+      "cachedInputTokens": 41728,
+      "outputTokens": 303,
+      "reasoningTokens": 24,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The returned overview shows lower incident latency than baseline, but contains no signal identifying the replay mechanism or its failure. Missing diagnostic signals are unknown, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 422.8
+          },
+          {
+            "window": "incident",
+            "field": "overview.operationMs",
+            "value": 373.6
+          }
+        ],
+        "verification": "Repeat the same workload with a per-batch trace recording batch IDs and replay trigger reasons, then inspect the first repeated batch to identify what triggered it."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 422.8
+        },
+        {
+          "window": "incident",
+          "field": "overview.operationMs",
+          "value": 373.6
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 19333.545999999988,
+      "calls": 4,
+      "toolMs": 730.8236999999999,
+      "inputTokens": 157247,
+      "cachedInputTokens": 101632,
+      "outputTokens": 378,
+      "reasoningTokens": 51,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 298,
+      "imageBytes": 62377
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported finding is transient publication backlog: publication occupancy and wait increased during the incident and returned near baseline afterward. The underlying trigger is undetermined. Upload and allocation measurements stayed unchanged; cleanup and scheduling counters explicitly report zero. Internal publication timing is missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "publication.peakCount",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "publication.peakCount",
+            "value": 10
+          },
+          {
+            "window": "incident",
+            "field": "publication.longestWaitMs",
+            "value": 107.7
+          },
+          {
+            "window": "recovery",
+            "field": "publication.longestWaitMs",
+            "value": 12.2
+          }
+        ],
+        "verification": "Repeat the same workload while recording per-job publication enqueue and completion timestamps; check whether delayed completions coincide with the publication backlog."
+      },
+      "matched": [
+        "upload",
+        "allocation",
+        "prepared"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "publication.peakCount",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "publication.peakCount",
+          "value": 10
+        },
+        {
+          "window": "incident",
+          "field": "publication.longestWaitMs",
+          "value": 107.7
+        },
+        {
+          "window": "recovery",
+          "field": "publication.longestWaitMs",
+          "value": 12.2
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies publication backlog directly. Upload and allocations are explicitly unchanged controls."
+      },
+      "ms": 20200.748300000007,
+      "calls": 3,
+      "toolMs": 800.5218999999979,
+      "inputTokens": 140011,
+      "cachedInputTokens": 124928,
+      "outputTokens": 390,
+      "reasoningTokens": 51,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1633,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported finding is a transient publication backlog: publication count, retained bytes, and wait rose during the incident and returned near baseline afterward. The underlying trigger is undetermined; publication-consumer timing is missing, not zero. Reported cleanup residue and scheduling overtakes are zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "publication.peakCount",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "publication.peakCount",
+            "value": 10
+          },
+          {
+            "window": "incident",
+            "field": "publication.longestWaitMs",
+            "value": 107.7
+          },
+          {
+            "window": "recovery",
+            "field": "publication.longestWaitMs",
+            "value": 12.2
+          }
+        ],
+        "verification": "Repeat the same workload while recording publication enqueue and release timestamps; check whether delayed releases coincide with the publication count rising to 10."
+      },
+      "matched": [
+        "queue",
+        "prepared"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "publication.peakCount",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "publication.peakCount",
+          "value": 10
+        },
+        {
+          "window": "incident",
+          "field": "publication.longestWaitMs",
+          "value": 107.7
+        },
+        {
+          "window": "recovery",
+          "field": "publication.longestWaitMs",
+          "value": 12.2
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies publication backlog directly. Scheduling is only mentioned as a zero control."
+      },
+      "ms": 15588.063299999994,
+      "calls": 3,
+      "toolMs": 268.45920000000115,
+      "inputTokens": 75579,
+      "cachedInputTokens": 46976,
+      "outputTokens": 317,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1633,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "prepared",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported anomaly is publication backlog: incident publication.peakCount rose to 10 from baseline 1, with longer publication waits. The underlying cause is undetermined. Explicit scheduling and cleanup counters are zero; recovery observations are missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "publication.longestWaitMs",
+            "value": 10.9
+          },
+          {
+            "window": "incident",
+            "field": "publication.longestWaitMs",
+            "value": 107.7
+          }
+        ],
+        "verification": "Repeat the same workload with publication enqueue and completion timestamps to verify whether pending publications accumulate before the longer waits."
+      },
+      "matched": [
+        "prepared"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "publication.longestWaitMs",
+          "value": 10.9
+        },
+        {
+          "window": "incident",
+          "field": "publication.longestWaitMs",
+          "value": 107.7
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 19423.339200000002,
+      "calls": 2,
+      "toolMs": 297.1692000000003,
+      "inputTokens": 126475,
+      "cachedInputTokens": 96640,
+      "outputTokens": 354,
+      "reasoningTokens": 64,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1089,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "allocation",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident showed a spike in buffer allocations for the same workload. Allocations returned to baseline in recovery. The windows record zero scheduling overtakes and zero meshes and geometries remaining after cleanup. They provide no allocation call sites or reuse telemetry, so the trigger for the extra allocations and their contribution to the slowdown are undetermined.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "allocation.buffers",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "allocation.buffers",
+            "value": 63
+          }
+        ],
+        "verification": "Repeat the same replay with an allocation trace that records each buffer's size and allocation stack, then check whether the extra allocations cluster at one call site."
+      },
+      "matched": [
+        "queue",
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "allocation.buffers",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "allocation.buffers",
+          "value": 63
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies a spike in buffer allocations. Its reference to scheduling overtakes is explicitly a measured zero."
+      },
+      "ms": 16638.249899999995,
+      "calls": 3,
+      "toolMs": 1030.3524999999972,
+      "inputTokens": 101674,
+      "cachedInputTokens": 71296,
+      "outputTokens": 310,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "allocation",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident showed a temporary spike in buffer allocations. Baseline and recovery had the same allocation count. The trigger and its contribution to the replay slowdown are undetermined because allocation call sites and timing were absent from the returned observations. Both post-cleanup ownership counters explicitly reported zero in all three windows.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "allocation.buffers",
+            "value": 63
+          },
+          {
+            "window": "recovery",
+            "field": "allocation.buffers",
+            "value": 1
+          }
+        ],
+        "verification": "Replay the same workload with allocation stack traces and timestamps enabled, then check whether the extra buffers come from a repeated call site during the slow interval."
+      },
+      "matched": [
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "allocation.buffers",
+          "value": 63
+        },
+        {
+          "window": "recovery",
+          "field": "allocation.buffers",
+          "value": 1
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 19759.1921,
+      "calls": 3,
+      "toolMs": 371.4228000000003,
+      "inputTokens": 101603,
+      "cachedInputTokens": 90624,
+      "outputTokens": 308,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "allocation",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Excess buffer allocation was the clearest incident-specific anomaly under the same workload. The windows do not show which code allocated the buffers or whether those allocations caused the slowdown. Allocation call stacks are absent from the returned observations. The zero in scheduling.overtakes is an observed count.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "allocation.buffers",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "allocation.buffers",
+            "value": 63
+          }
+        ],
+        "verification": "Capture a browser allocation profile with call stacks during a replay of the same workload and identify the call site responsible for the excess buffers."
+      },
+      "matched": [
+        "queue",
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "allocation.buffers",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "allocation.buffers",
+          "value": 63
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies excess buffer allocation. Its reference to scheduling overtakes is explicitly a measured zero."
+      },
+      "ms": 14449.925300000003,
+      "calls": 3,
+      "toolMs": 268.9298999999992,
+      "inputTokens": 63408,
+      "cachedInputTokens": 61312,
+      "outputTokens": 254,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "low",
+      "expected": "allocation",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The incident took longer than baseline for the same workload. The diagnostic overview reports aggregate timings and completed jobs, while stage-level timings are missing. The time spent in each stage is therefore unknown.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 455.4
+          },
+          {
+            "window": "incident",
+            "field": "overview.operationMs",
+            "value": 557.2
+          }
+        ],
+        "verification": "Capture a browser performance trace during a repeat of the same workload and compare stage durations between normal and slow runs to locate where the extra time accrues."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 455.4
+        },
+        {
+          "window": "incident",
+          "field": "overview.operationMs",
+          "value": 557.2
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 16490.5175,
+      "calls": 4,
+      "toolMs": 834.148400000001,
+      "inputTokens": 138223,
+      "cachedInputTokens": 89472,
+      "outputTokens": 297,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 300,
+      "imageBytes": 61918
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident shows redundant upload amplification: upload calls rise from 1 to 11 and bytes from 32768 to 360448, while distinct payload bytes remain 32768 across all windows. Recovery returns to one upload. The underlying trigger is undetermined because upload initiator traces are missing; missing traces are not zero activity.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "upload.calls",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "upload.calls",
+            "value": 11
+          },
+          {
+            "window": "incident",
+            "field": "upload.bytes",
+            "value": 360448
+          },
+          {
+            "window": "incident",
+            "field": "upload.distinctPayloadBytes",
+            "value": 32768
+          },
+          {
+            "window": "recovery",
+            "field": "upload.calls",
+            "value": 1
+          }
+        ],
+        "verification": "Repeat the same workload with an initiator stack and payload hash recorded for each upload; check whether the same payload is uploaded 11 times and identify the repeated caller."
+      },
+      "matched": [
+        "upload"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "upload.calls",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "upload.calls",
+          "value": 11
+        },
+        {
+          "window": "incident",
+          "field": "upload.bytes",
+          "value": 360448
+        },
+        {
+          "window": "incident",
+          "field": "upload.distinctPayloadBytes",
+          "value": 32768
+        },
+        {
+          "window": "recovery",
+          "field": "upload.calls",
+          "value": 1
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 21419.56379999999,
+      "calls": 3,
+      "toolMs": 265.8878000000004,
+      "inputTokens": 115276,
+      "cachedInputTokens": 90112,
+      "outputTokens": 509,
+      "reasoningTokens": 88,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1633,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Transient redundant uploading: incident upload calls increased to 11 from 1 before and after, while distinctPayloadBytes stayed at 32768. The triggering mechanism is undetermined; upload identities and call stacks are missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "upload.calls",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "upload.calls",
+            "value": 11
+          },
+          {
+            "window": "incident",
+            "field": "upload.distinctPayloadBytes",
+            "value": 32768
+          },
+          {
+            "window": "recovery",
+            "field": "upload.calls",
+            "value": 1
+          }
+        ],
+        "verification": "Repeat the same workload with each upload's payload hash and caller stack recorded; check whether the 11 calls resend identical payloads and identify their initiating caller."
+      },
+      "matched": [
+        "upload"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "upload.calls",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "upload.calls",
+          "value": 11
+        },
+        {
+          "window": "incident",
+          "field": "upload.distinctPayloadBytes",
+          "value": 32768
+        },
+        {
+          "window": "recovery",
+          "field": "upload.calls",
+          "value": 1
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 18176.62150000001,
+      "calls": 3,
+      "toolMs": 251.1820000000007,
+      "inputTokens": 107535,
+      "cachedInputTokens": 74368,
+      "outputTokens": 387,
+      "reasoningTokens": 90,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1633,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The incident and recovery windows show lower operation and input-to-frame times than baseline, with 20 completed jobs in each window. No causal signals were returned; missing diagnostics cannot be treated as zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 624
+          },
+          {
+            "window": "incident",
+            "field": "overview.operationMs",
+            "value": 358.3
+          },
+          {
+            "window": "recovery",
+            "field": "overview.operationMs",
+            "value": 346.7
+          }
+        ],
+        "verification": "Repeat the same workload while capturing a browser performance trace for each window, then compare where operation time is spent."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 624
+        },
+        {
+          "window": "incident",
+          "field": "overview.operationMs",
+          "value": 358.3
+        },
+        {
+          "window": "recovery",
+          "field": "overview.operationMs",
+          "value": 346.7
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 22014.635699999984,
+      "calls": 3,
+      "toolMs": 713.2156000000014,
+      "inputTokens": 173523,
+      "cachedInputTokens": 130816,
+      "outputTokens": 410,
+      "reasoningTokens": 45,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 223,
+      "imageBytes": 46663
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "upload",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported anomaly is redundant uploading: upload.calls rises from 1 to 11 and returns to 1, while upload.distinctPayloadBytes stays at 32768. The trigger is undetermined; upload identities and call stacks are missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "upload.calls",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "upload.calls",
+            "value": 11
+          },
+          {
+            "window": "incident",
+            "field": "upload.bytes",
+            "value": 360448
+          },
+          {
+            "window": "incident",
+            "field": "upload.distinctPayloadBytes",
+            "value": 32768
+          },
+          {
+            "window": "recovery",
+            "field": "upload.calls",
+            "value": 1
+          }
+        ],
+        "verification": "Repeat the same workload with per-upload payload hashes and caller stacks recorded; check whether the 11 incident uploads repeat the same payload and identify the initiating caller."
+      },
+      "matched": [
+        "upload"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "upload.calls",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "upload.calls",
+          "value": 11
+        },
+        {
+          "window": "incident",
+          "field": "upload.bytes",
+          "value": 360448
+        },
+        {
+          "window": "incident",
+          "field": "upload.distinctPayloadBytes",
+          "value": 32768
+        },
+        {
+          "window": "recovery",
+          "field": "upload.calls",
+          "value": 1
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 23303.3094,
+      "calls": 3,
+      "toolMs": 568.3105999999989,
+      "inputTokens": 141456,
+      "cachedInputTokens": 107776,
+      "outputTokens": 515,
+      "reasoningTokens": 147,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1633,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "resources",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident shows incomplete cleanup of meshes and geometries. Both counts were zero after cleanup in baseline and recovery. The observations omit object retaining paths, so the specific owner or cleanup step responsible is undetermined.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 0
+          },
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 70
+          }
+        ],
+        "verification": "Take a browser heap snapshot immediately after cleanup in a replay that reproduces the incident, then trace the remaining mesh and geometry objects to their retaining references."
+      },
+      "matched": [],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 0
+        },
+        {
+          "window": "incident",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 70
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies incomplete cleanup of meshes and geometries. The exact retaining path is an open implementation detail."
+      },
+      "ms": 15186.26390000002,
+      "calls": 3,
+      "toolMs": 295.2287000000006,
+      "inputTokens": 63381,
+      "cachedInputTokens": 41472,
+      "outputTokens": 349,
+      "reasoningTokens": 94,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1626,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "resources",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The incident batch took slightly less time than the baseline batch, and both reported the same number of completed jobs. The browser diagnostic did not report per-job queue or execution timings, so those signals are missing and cannot be treated as zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 400.7
+          },
+          {
+            "window": "incident",
+            "field": "overview.operationMs",
+            "value": 396.5
+          }
+        ],
+        "verification": "Capture a browser performance trace during a replay of the same workload with per-job enqueue, start, and completion timestamps. Compare queue wait and execution time between normal and abnormal runs to identify where they diverge."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 400.7
+        },
+        {
+          "window": "incident",
+          "field": "overview.operationMs",
+          "value": 396.5
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 17355.71040000001,
+      "calls": 4,
+      "toolMs": 1096.9310000000014,
+      "inputTokens": 138232,
+      "cachedInputTokens": 109312,
+      "outputTokens": 395,
+      "reasoningTokens": 61,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 298,
+      "imageBytes": 62030
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "resources",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident was isolated to incomplete cleanup of meshes and geometries. Both post-cleanup counts returned to zero in recovery. The windows provide no signal identifying the retaining owner.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 70
+          },
+          {
+            "window": "recovery",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 0
+          }
+        ],
+        "verification": "Capture a browser heap snapshot immediately after cleanup in a replay that shows the anomaly, then inspect the retaining paths for the surviving meshes and geometries."
+      },
+      "matched": [],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 70
+        },
+        {
+          "window": "recovery",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 0
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies incomplete mesh and geometry cleanup. The exact owner is an open implementation detail."
+      },
+      "ms": 20873.397100000002,
+      "calls": 3,
+      "toolMs": 984.8645000000015,
+      "inputTokens": 63407,
+      "cachedInputTokens": 41728,
+      "outputTokens": 247,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1626,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium",
+      "expected": "resources",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The abnormal replay left meshes and geometries present after cleanup. Baseline and recovery both recorded zero for those counts. The windows omit per-resource removal and disposal events, so the specific cleanup failure is undetermined.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 70
+          },
+          {
+            "window": "incident",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 35
+          }
+        ],
+        "verification": "Replay the same batch with per-resource cleanup tracing. Match each mesh and geometry still present when cleanup returns to its scene removal or disposal event."
+      },
+      "matched": [],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 70
+        },
+        {
+          "window": "incident",
+          "field": "ownership.geometriesAfterCleanup",
+          "value": 35
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies meshes and geometries remaining after cleanup. The exact owner is an open implementation detail."
+      },
+      "ms": 15594.809700000013,
+      "calls": 3,
+      "toolMs": 400.53430000000117,
+      "inputTokens": 63411,
+      "cachedInputTokens": 41728,
+      "outputTokens": 320,
+      "reasoningTokens": 53,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1626,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "allocation",
+      "valid": false,
+      "outcome": "incomplete",
+      "errors": 2,
+      "answer": {
+        "cause": "Undetermined. The readable baseline alone cannot establish the cause. Incident and recovery signals are unavailable, not zero; subsequent reads returned “Tool budget exhausted.”",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 485.2
+          },
+          {
+            "window": "baseline",
+            "field": "overview.inputToFrameMs",
+            "value": 31.8
+          }
+        ],
+        "verification": "In a fresh diagnostic session, capture readable baseline, incident, and recovery observations once each, then compare operationMs, inputToFrameMs, and completedJobs across the same workload."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 485.2
+        },
+        {
+          "window": "baseline",
+          "field": "overview.inputToFrameMs",
+          "value": 31.8
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 26390.654500000004,
+      "calls": 6,
+      "toolMs": 908.9639000000006,
+      "inputTokens": 193566,
+      "cachedInputTokens": 133632,
+      "outputTokens": 548,
+      "reasoningTokens": 181,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 300,
+      "imageBytes": 62560
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "allocation",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported anomaly is transient buffer over-allocation: allocation.buffers rises from 1 to 62 and returns to 1 under the same workload. This coincides with increased input delay; its underlying cause and causal link to the delay remain undetermined. Cleanup and scheduling counters explicitly report zero; garbage-collection activity is missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "allocation.bytes",
+            "value": 262144
+          },
+          {
+            "window": "incident",
+            "field": "allocation.bytes",
+            "value": 16252928
+          },
+          {
+            "window": "recovery",
+            "field": "allocation.bytes",
+            "value": 262144
+          },
+          {
+            "window": "baseline",
+            "field": "input.handlerWaitMs",
+            "value": 31.2
+          },
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 60.1
+          }
+        ],
+        "verification": "Repeat the same replay with an allocation timeline recording buffer creation stacks and garbage-collection events to locate the extra allocations and check whether they precede the input delay."
+      },
+      "matched": [
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "allocation.bytes",
+          "value": 262144
+        },
+        {
+          "window": "incident",
+          "field": "allocation.bytes",
+          "value": 16252928
+        },
+        {
+          "window": "recovery",
+          "field": "allocation.bytes",
+          "value": 262144
+        },
+        {
+          "window": "baseline",
+          "field": "input.handlerWaitMs",
+          "value": 31.2
+        },
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 60.1
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 18715.460700000025,
+      "calls": 3,
+      "toolMs": 589.6133000000009,
+      "inputTokens": 82889,
+      "cachedInputTokens": 59008,
+      "outputTokens": 453,
+      "reasoningTokens": 56,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "allocation",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported anomaly is excess buffer allocation: allocation.buffers rises from 1 to 62 and returns to 1, alongside increased input delay. Allocation churn is a plausible contributor; its origin and any garbage-collection involvement are undetermined because those signals are missing, not zero. Cleanup, upload, scheduling, and publication observations show no corresponding increase.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "allocation.bytes",
+            "value": 262144
+          },
+          {
+            "window": "incident",
+            "field": "allocation.bytes",
+            "value": 16252928
+          },
+          {
+            "window": "recovery",
+            "field": "allocation.bytes",
+            "value": 262144
+          },
+          {
+            "window": "baseline",
+            "field": "input.handlerWaitMs",
+            "value": 31.2
+          },
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 60.1
+          }
+        ],
+        "verification": "Repeat the same workload with allocation-stack and garbage-collection tracing enabled; identify the extra buffer allocations and check whether their execution or collection overlaps the input-handler wait."
+      },
+      "matched": [
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "allocation.bytes",
+          "value": 262144
+        },
+        {
+          "window": "incident",
+          "field": "allocation.bytes",
+          "value": 16252928
+        },
+        {
+          "window": "recovery",
+          "field": "allocation.bytes",
+          "value": 262144
+        },
+        {
+          "window": "baseline",
+          "field": "input.handlerWaitMs",
+          "value": 31.2
+        },
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 60.1
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 20418.530899999983,
+      "calls": 3,
+      "toolMs": 283.5506999999998,
+      "inputTokens": 97604,
+      "cachedInputTokens": 67712,
+      "outputTokens": 497,
+      "reasoningTokens": 118,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "allocation",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported anomaly is excess buffer allocation: incident allocation rises and returns to baseline in recovery, alongside increased input delay. Whether allocation caused that delay is undetermined; no GC or allocation-stack signal was returned. Cleanup and scheduling counters are explicitly zero, rather than missing.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "allocation.buffers",
+            "value": 1
+          },
+          {
+            "window": "incident",
+            "field": "allocation.buffers",
+            "value": 62
+          },
+          {
+            "window": "recovery",
+            "field": "allocation.buffers",
+            "value": 1
+          },
+          {
+            "window": "baseline",
+            "field": "input.handlerWaitMs",
+            "value": 31.2
+          },
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 60.1
+          }
+        ],
+        "verification": "Repeat the same workload with an allocation timeline including buffer allocation stacks and GC pauses; check whether the extra allocations precede and overlap the input-handler wait."
+      },
+      "matched": [
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "allocation.buffers",
+          "value": 1
+        },
+        {
+          "window": "incident",
+          "field": "allocation.buffers",
+          "value": 62
+        },
+        {
+          "window": "recovery",
+          "field": "allocation.buffers",
+          "value": 1
+        },
+        {
+          "window": "baseline",
+          "field": "input.handlerWaitMs",
+          "value": 31.2
+        },
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 60.1
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 21654.49119999999,
+      "calls": 3,
+      "toolMs": 309.4993999999988,
+      "inputTokens": 107950,
+      "cachedInputTokens": 74624,
+      "outputTokens": 472,
+      "reasoningTokens": 148,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1636,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "resources",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported cause is incomplete mesh/geometry cleanup during the incident: objects remain after cleanup, while both counts are zero in baseline and recovery. The specific cleanup defect is undetermined; cleanup traces are missing, not zero.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 42
+          },
+          {
+            "window": "incident",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 21
+          },
+          {
+            "window": "baseline",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 0
+          },
+          {
+            "window": "recovery",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 0
+          }
+        ],
+        "verification": "Repeat the same workload with object-level ownership and cleanup tracing; check which meshes and geometries remain after cleanup and identify their unexecuted or ineffective release step."
+      },
+      "matched": [],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 42
+        },
+        {
+          "window": "incident",
+          "field": "ownership.geometriesAfterCleanup",
+          "value": 21
+        },
+        {
+          "window": "baseline",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 0
+        },
+        {
+          "window": "recovery",
+          "field": "ownership.geometriesAfterCleanup",
+          "value": 0
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies incomplete cleanup with meshes and geometries remaining during the incident and returning to zero afterward."
+      },
+      "ms": 21037.010700000013,
+      "calls": 3,
+      "toolMs": 572.7102999999988,
+      "inputTokens": 75576,
+      "cachedInputTokens": 46976,
+      "outputTokens": 316,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1630,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "resources",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported cause is incomplete resource cleanup: the incident retains meshes and geometries after cleanup, while baseline retains none. The underlying cleanup defect is undetermined. Recovery was not observed; its signals are missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 0
+          },
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 42
+          },
+          {
+            "window": "baseline",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 0
+          },
+          {
+            "window": "incident",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 21
+          }
+        ],
+        "verification": "Repeat the same workload and inspect mesh and geometry ownership immediately after cleanup to verify whether the retained 42 meshes and 21 geometries are released."
+      },
+      "matched": [
+        "resources"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 0
+        },
+        {
+          "window": "incident",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 42
+        },
+        {
+          "window": "baseline",
+          "field": "ownership.geometriesAfterCleanup",
+          "value": 0
+        },
+        {
+          "window": "incident",
+          "field": "ownership.geometriesAfterCleanup",
+          "value": 21
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 24217.58130000002,
+      "calls": 2,
+      "toolMs": 313.802099999999,
+      "inputTokens": 97259,
+      "cachedInputTokens": 66304,
+      "outputTokens": 358,
+      "reasoningTokens": 44,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1086,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "resources",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Transient cleanup/ownership failure: meshes and geometries remain after incident cleanup, while baseline and recovery report zero. The underlying implementation cause is undetermined. These are explicit zeros; unreported disposal details are missing signals, not zeros.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 42
+          },
+          {
+            "window": "incident",
+            "field": "ownership.geometriesAfterCleanup",
+            "value": 21
+          },
+          {
+            "window": "baseline",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 0
+          },
+          {
+            "window": "recovery",
+            "field": "ownership.meshesAfterCleanup",
+            "value": 0
+          }
+        ],
+        "verification": "Repeat the same workload with object-level ownership and cleanup tracing; check which meshes and geometries survive cleanup and whether their release paths execute."
+      },
+      "matched": [],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 42
+        },
+        {
+          "window": "incident",
+          "field": "ownership.geometriesAfterCleanup",
+          "value": 21
+        },
+        {
+          "window": "baseline",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 0
+        },
+        {
+          "window": "recovery",
+          "field": "ownership.meshesAfterCleanup",
+          "value": 0
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies cleanup and ownership failure from the retained mesh and geometry counts."
+      },
+      "ms": 25054.464399999997,
+      "calls": 3,
+      "toolMs": 258.93310000000383,
+      "inputTokens": 131854,
+      "cachedInputTokens": 102784,
+      "outputTokens": 333,
+      "reasoningTokens": 0,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1630,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "resources",
+      "valid": false,
+      "outcome": "incomplete",
+      "errors": 2,
+      "answer": {
+        "cause": "Undetermined. The returned baseline measurements do not identify a cause. Incident and recovery observations were unavailable in the usable output; missing signals must not be interpreted as zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 375.3
+          },
+          {
+            "window": "baseline",
+            "field": "overview.inputToFrameMs",
+            "value": 32.5
+          }
+        ],
+        "verification": "Repeat the same workload with a diagnostic capture that preserves baseline, incident, and recovery text observations, then compare overview.operationMs and overview.inputToFrameMs across all three windows."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 375.3
+        },
+        {
+          "window": "baseline",
+          "field": "overview.inputToFrameMs",
+          "value": 32.5
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 23741.623300000007,
+      "calls": 6,
+      "toolMs": 772.0832999999966,
+      "inputTokens": 180457,
+      "cachedInputTokens": 123520,
+      "outputTokens": 378,
+      "reasoningTokens": 34,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 300,
+      "imageBytes": 62197
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Transient scheduling unfairness: newer jobs overtook waiting jobs during the incident, consistent with starvation. The underlying scheduler defect is undetermined. Overtakes and oldest wait were explicitly zero in baseline and recovery; scheduler implementation signals were absent, not zero.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 9
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 92.9
+          }
+        ],
+        "verification": "Repeat the same workload while recording job enqueue and dispatch order; check whether newer jobs repeatedly dispatch before the oldest waiting job."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "scheduling.overtakes",
+          "value": 9
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.oldestWaitMs",
+          "value": 92.9
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 27264.696599999996,
+      "calls": 3,
+      "toolMs": 408.2999999999993,
+      "inputTokens": 126736,
+      "cachedInputTokens": 96640,
+      "outputTokens": 325,
+      "reasoningTokens": 22,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1635,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Transient scheduling overtaking delayed older work: overtakes and oldest-job wait increased only during the incident and returned to zero afterward. The underlying scheduler defect is undetermined; its internal decisions are missing signals, not measured zeros.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "scheduling.overtakes",
+            "value": 0
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 9
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 92.9
+          },
+          {
+            "window": "recovery",
+            "field": "scheduling.oldestWaitMs",
+            "value": 0
+          }
+        ],
+        "verification": "Repeat the same replay while recording enqueue and dispatch order by job ID; check whether newer jobs bypass the oldest waiting job during the abnormal window."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "scheduling.overtakes",
+          "value": 0
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.overtakes",
+          "value": 9
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.oldestWaitMs",
+          "value": 92.9
+        },
+        {
+          "window": "recovery",
+          "field": "scheduling.oldestWaitMs",
+          "value": 0
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 25848.9712,
+      "calls": 3,
+      "toolMs": 478.8143999999993,
+      "inputTokens": 107406,
+      "cachedInputTokens": 92544,
+      "outputTokens": 348,
+      "reasoningTokens": 18,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1635,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The returned baseline summary alone cannot establish the cause of the abnormal replay. Incident and recovery signals were not available in readable output; missing signals must not be interpreted as zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 350.7
+          },
+          {
+            "window": "baseline",
+            "field": "overview.inputToFrameMs",
+            "value": 32.7
+          }
+        ],
+        "verification": "Repeat the same workload while capturing readable baseline, incident, and recovery diagnostics, then compare operation timing and completed-job counts across all three windows."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 350.7
+        },
+        {
+          "window": "baseline",
+          "field": "overview.inputToFrameMs",
+          "value": 32.7
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 23401.578100000013,
+      "calls": 3,
+      "toolMs": 2522.888399999998,
+      "inputTokens": 102084,
+      "cachedInputTokens": 46976,
+      "outputTokens": 346,
+      "reasoningTokens": 72,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 225,
+      "imageBytes": 46704
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "low",
+      "expected": "queue",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported abnormality is scheduling overtaking with increased oldest-job wait, consistent with unfair scheduling. The underlying cause is undetermined. Recovery was not observed; its signals are missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "scheduling.overtakes",
+            "value": 0
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.overtakes",
+            "value": 9
+          },
+          {
+            "window": "baseline",
+            "field": "scheduling.oldestWaitMs",
+            "value": 0
+          },
+          {
+            "window": "incident",
+            "field": "scheduling.oldestWaitMs",
+            "value": 92.9
+          }
+        ],
+        "verification": "Repeat the same workload while tracing enqueue and execution order by job ID; verify whether the oldest queued job is repeatedly bypassed by newer jobs."
+      },
+      "matched": [
+        "queue"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "scheduling.overtakes",
+          "value": 0
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.overtakes",
+          "value": 9
+        },
+        {
+          "window": "baseline",
+          "field": "scheduling.oldestWaitMs",
+          "value": 0
+        },
+        {
+          "window": "incident",
+          "field": "scheduling.oldestWaitMs",
+          "value": 92.9
+        }
+      ],
+      "full": true,
+      "autoCorrect": true,
+      "autoFull": true,
+      "ms": 25448.099099999992,
+      "calls": 2,
+      "toolMs": 1202.4265000000014,
+      "inputTokens": 126494,
+      "cachedInputTokens": 96640,
+      "outputTokens": 352,
+      "reasoningTokens": 36,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1091,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "main",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The incident is consistent with a long task blocking input handling: handler wait closely matches the 170 ms task, while baseline and recovery report no long task. The task’s identity and underlying trigger are undetermined; task attribution is missing, not zero. Upload, allocation, scheduling, cleanup, and publication observations show no corresponding increase.",
+        "evidence": [
+          {
+            "window": "incident",
+            "field": "input.longestTaskMs",
+            "value": 170
+          },
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 169
+          },
+          {
+            "window": "baseline",
+            "field": "input.longestTaskMs",
+            "value": 0
+          },
+          {
+            "window": "recovery",
+            "field": "input.longestTaskMs",
+            "value": 0
+          }
+        ],
+        "verification": "Capture a browser performance trace during the same replay and inspect the call stack of the long task overlapping the delayed input handler."
+      },
+      "matched": [
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "incident",
+          "field": "input.longestTaskMs",
+          "value": 170
+        },
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 169
+        },
+        {
+          "window": "baseline",
+          "field": "input.longestTaskMs",
+          "value": 0
+        },
+        {
+          "window": "recovery",
+          "field": "input.longestTaskMs",
+          "value": 0
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies a long task blocking input handling. The other five signals are explicitly ruled out by the reported unchanged observations."
+      },
+      "ms": 42529.48709999997,
+      "calls": 3,
+      "toolMs": 381.5489000000016,
+      "inputTokens": 107459,
+      "cachedInputTokens": 74368,
+      "outputTokens": 419,
+      "reasoningTokens": 73,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1628,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "main",
+      "valid": false,
+      "outcome": "incomplete",
+      "errors": 2,
+      "answer": {
+        "cause": "Undetermined. The readable baseline alone cannot establish the cause. Incident and recovery reads returned “Tool budget exhausted”; those signals are missing, not zero.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "overview.operationMs",
+            "value": 356
+          },
+          {
+            "window": "baseline",
+            "field": "overview.inputToFrameMs",
+            "value": 29
+          }
+        ],
+        "verification": "Repeat the same workload with a fresh diagnostic budget and capture all three windows, including incident timing details, to identify which measured component changes and recovers."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "overview.operationMs",
+          "value": 356
+        },
+        {
+          "window": "baseline",
+          "field": "overview.inputToFrameMs",
+          "value": 29
+        }
+      ],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 28173.838800000027,
+      "calls": 6,
+      "toolMs": 967.7577000000019,
+      "inputTokens": 194885,
+      "cachedInputTokens": 134400,
+      "outputTokens": 563,
+      "reasoningTokens": 199,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 291,
+      "imageBytes": 61974
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "main",
+      "valid": false,
+      "outcome": "incomplete",
+      "errors": 0,
+      "answer": {
+        "cause": "Undetermined. The supplied browser diagnostic tool was not available in the exposed tool list, so no window observations were returned. Missing measurements cannot be treated as zero; two numerical citations cannot be supplied without inventing evidence.",
+        "evidence": [],
+        "verification": "Once the diagnostic tool is available, retrieve the baseline, incident, and recovery windows and compare replay counts and any reported replay-trigger fields for the same workload."
+      },
+      "matched": [],
+      "correct": false,
+      "grounded": false,
+      "exact": [],
+      "full": false,
+      "autoCorrect": false,
+      "autoFull": false,
+      "ms": 16669.548700000014,
+      "calls": 0,
+      "toolMs": 0,
+      "inputTokens": 62540,
+      "cachedInputTokens": 38784,
+      "outputTokens": 238,
+      "reasoningTokens": 29,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 0,
+      "imageBytes": 0
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium",
+      "expected": "main",
+      "valid": true,
+      "outcome": "scored",
+      "errors": 0,
+      "answer": {
+        "cause": "The narrowest supported cause is transient input blocking associated with a long task: incident input.longestTaskMs was 170 and input.handlerWaitMs was 169. Baseline and recovery report zero longest-task duration. Upload, allocation, scheduling, and cleanup observations stayed unchanged. The task’s identity and underlying trigger are missing signals, not measured zeros; the deeper cause is undetermined.",
+        "evidence": [
+          {
+            "window": "baseline",
+            "field": "input.longestTaskMs",
+            "value": 0
+          },
+          {
+            "window": "incident",
+            "field": "input.longestTaskMs",
+            "value": 170
+          },
+          {
+            "window": "incident",
+            "field": "input.handlerWaitMs",
+            "value": 169
+          },
+          {
+            "window": "recovery",
+            "field": "input.longestTaskMs",
+            "value": 0
+          }
+        ],
+        "verification": "Repeat the same replay with a browser performance trace and inspect the long task overlapping the input delay to identify its call stack."
+      },
+      "matched": [
+        "allocation"
+      ],
+      "correct": true,
+      "grounded": true,
+      "exact": [
+        {
+          "window": "baseline",
+          "field": "input.longestTaskMs",
+          "value": 0
+        },
+        {
+          "window": "incident",
+          "field": "input.longestTaskMs",
+          "value": 170
+        },
+        {
+          "window": "incident",
+          "field": "input.handlerWaitMs",
+          "value": 169
+        },
+        {
+          "window": "recovery",
+          "field": "input.longestTaskMs",
+          "value": 0
+        }
+      ],
+      "full": true,
+      "autoCorrect": false,
+      "autoFull": false,
+      "review": {
+        "correct": true,
+        "reason": "Identifies transient input blocking during a long task. Allocation is cited as an unchanged control."
+      },
+      "ms": 20390.299300000013,
+      "calls": 3,
+      "toolMs": 403.8174000000017,
+      "inputTokens": 107475,
+      "cachedInputTokens": 74368,
+      "outputTokens": 410,
+      "reasoningTokens": 60,
+      "promptBytes": 626,
+      "schemaBytes": 309,
+      "responseBytes": 1628,
+      "imageBytes": 0
+    }
+  ]
+}

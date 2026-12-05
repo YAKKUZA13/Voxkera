@@ -1,0 +1,54 @@
+{
+  "phase": "calibration",
+  "revision": {
+    "commit": "893aeba04841b21e81948ca5b297474b0c4ed133",
+    "dirty": true
+  },
+  "browser": "158.0.8127.108",
+  "gpu": "SwiftShader",
+  "node": "v24.13.0",
+  "cases": [
+    {
+      "id": "3602a3b67206",
+      "family": "allocation",
+      "seed": 10,
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "id": "3a6dc293a853",
+      "family": "main",
+      "seed": 10,
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "id": "3e06d4d92f91",
+      "family": "upload",
+      "seed": 10,
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "id": "6eba4e2ee17f",
+      "family": "queue",
+      "seed": 10,
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "9f64c25ff0c5",
+      "family": "resources",
+      "seed": 10,
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "id": "c664318f98a1",
+      "family": "prepared",
+      "seed": 10,
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    }
+  ]
+}

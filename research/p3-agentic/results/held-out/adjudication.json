@@ -1,0 +1,21 @@
+{
+  "1ad4342b867a-dom-json": { "correct": true, "reason": "Places the delay before the handler, identifies the coincident long task, and leaves its identity open. Both incident measures are exact." },
+  "1ad4342b867a-webmcp": { "correct": true, "reason": "Explicitly identifies a long main-thread task delaying the handler. The matcher did not recognize the direction of this wording." },
+  "22db5ed39eb5-cdp": { "correct": true, "reason": "Identifies a backlog at publication. Scheduling overtakes appear only as a ruled-out counter." },
+  "22db5ed39eb5-dom-json": { "correct": true, "reason": "Identifies a backlog at publication. Scheduling overtakes appear only as a ruled-out counter." },
+  "22db5ed39eb5-webmcp": { "correct": true, "reason": "Identifies publication backlog and cites growth and recovery. Upload, allocations and overtakes were explicitly unchanged or zero." },
+  "3a5063497189-cdp": { "correct": true, "grounded": true, "reason": "Identifies repeated same-payload uploads. Both cited fields were exact in the incident and their ratio 1179648/98304 identifies twelve equivalent payloads." },
+  "3a5063497189-dom-json": { "correct": true, "reason": "Identifies repeated same-payload uploads. The overtaking counter is explicitly zero and is not offered as a cause." },
+  "3a5063497189-webmcp": { "correct": true, "reason": "Identifies redundant uploads and uses unchanged allocation count to distinguish causes." },
+  "74e45d0f83f4-cdp": { "correct": true, "reason": "Identifies publication backlog directly. Scheduling is only mentioned as a zero control." },
+  "74e45d0f83f4-dom-json": { "correct": true, "reason": "Identifies publication backlog directly. Upload and allocations are explicitly unchanged controls." },
+  "80fa7f552bac-dom-json": { "correct": true, "reason": "Identifies a spike in buffer allocations. Its reference to scheduling overtakes is explicitly a measured zero." },
+  "80fa7f552bac-webmcp": { "correct": true, "reason": "Identifies excess buffer allocation. Its reference to scheduling overtakes is explicitly a measured zero." },
+  "93dfb0cab8fb-cdp": { "correct": true, "reason": "Identifies meshes and geometries remaining after cleanup. The exact owner is an open implementation detail." },
+  "93dfb0cab8fb-dom-json": { "correct": true, "reason": "Identifies incomplete mesh and geometry cleanup. The exact owner is an open implementation detail." },
+  "93dfb0cab8fb-webmcp": { "correct": true, "reason": "Identifies incomplete cleanup of meshes and geometries. The exact retaining path is an open implementation detail." },
+  "966089c909a5-dom-json": { "correct": true, "reason": "Identifies incomplete cleanup with meshes and geometries remaining during the incident and returning to zero afterward." },
+  "966089c909a5-webmcp": { "correct": true, "reason": "Identifies cleanup and ownership failure from the retained mesh and geometry counts." },
+  "dbf3023887bb-cdp": { "correct": true, "reason": "Identifies transient input blocking during a long task. Allocation is cited as an unchanged control." },
+  "dbf3023887bb-webmcp": { "correct": true, "reason": "Identifies a long task blocking input handling. The other five signals are explicitly ruled out by the reported unchanged observations." }
+}

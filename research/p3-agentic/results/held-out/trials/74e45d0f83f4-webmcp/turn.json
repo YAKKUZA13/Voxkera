@@ -1,0 +1,58 @@
+{
+  "caseId": "74e45d0f83f4",
+  "mode": "webmcp",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 19423.339200000002,
+  "usage": {
+    "input_tokens": 126475,
+    "cached_input_tokens": 96640,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 354,
+    "reasoning_output_tokens": 64
+  },
+  "answer": {
+    "cause": "The narrowest supported anomaly is publication backlog: incident publication.peakCount rose to 10 from baseline 1, with longer publication waits. The underlying cause is undetermined. Explicit scheduling and cleanup counters are zero; recovery observations are missing, not zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "publication.longestWaitMs",
+        "value": 10.9
+      },
+      {
+        "window": "incident",
+        "field": "publication.longestWaitMs",
+        "value": 107.7
+      }
+    ],
+    "verification": "Repeat the same workload with publication enqueue and completion timestamps to verify whether pending publications accumulate before the longer waits."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

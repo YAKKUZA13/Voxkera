@@ -1,0 +1,66 @@
+{
+  "caseId": "22db5ed39eb5",
+  "mode": "cdp",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 13640.699500000002,
+  "usage": {
+    "input_tokens": 63402,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 349,
+    "reasoning_output_tokens": 83
+  },
+  "answer": {
+    "cause": "The abnormal replay is localized to a transient backlog at publication. The incident had a higher publication peak and longer publication waits, and both returned near baseline in recovery. The trigger is undetermined. The diagnostic reports zero scheduling overtakes and omits the per-item timing needed to explain the backlog.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "publication.peakCount",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "publication.peakCount",
+        "value": 11
+      }
+    ],
+    "verification": "Replay the same workload with per-item publication enqueue and dequeue timestamps to check whether the backlog grows during a burst of arrivals or a pause in dequeuing."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

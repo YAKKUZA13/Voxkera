@@ -1,0 +1,22 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "cause": { "type": "string" },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "window": { "type": "string", "enum": ["baseline", "incident", "recovery"] },
+          "field": { "type": "string" },
+          "value": { "type": "number" }
+        },
+        "required": ["window", "field", "value"]
+      }
+    },
+    "verification": { "type": "string" }
+  },
+  "required": ["cause", "evidence", "verification"]
+}
