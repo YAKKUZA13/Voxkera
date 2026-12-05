@@ -2,6 +2,7 @@ import type { ChunkInput, meshChunk } from './mesh.js';
 import { maxTypedQuads, meshBufferBytes } from './mesh-buffers.js';
 import { wordsPerQuad } from './mesh-payload.js';
 import type { WriterAccounting } from './mesh-writers.js';
+import type { MeshTransport, SharedPacket } from './meshing-transport.js';
 
 export const MAX_JOBS = 16;
 export const MAX_INPUT_BYTES = 8 * 1024 * 1024;
@@ -21,6 +22,12 @@ export function reserveMeshBytes(side: number, format: TransferFormat) {
 }
 
 export type Request = { type: 'ping'; buffer: ArrayBuffer }
-  | { type: 'mesh'; id: number; input: ChunkInput; format: TransferFormat; crash?: boolean };
+  | { type: 'mesh'; id: number; input: ChunkInput; format: TransferFormat; crash?: boolean;
+    transport?: MeshTransport; sharedHalo?: SharedPacket };
+export type WorkerTransportSample = {
+  startedAt: number; inputReadyAt: number; outputReadyAt: number;
+  messages: number; inputBytes: number; outputBytes: number;
+};
 export type Reply = { type: 'ready'; buffer: ArrayBuffer } | { type: 'error'; id: number; message: string }
-  | { type: 'mesh'; id: number; buffer: ArrayBuffer; work: ReturnType<typeof meshChunk>['work']; packMs: number; writer: WriterAccounting };
+  | { type: 'mesh'; id: number; buffer: ArrayBuffer | SharedPacket; work: ReturnType<typeof meshChunk>['work'];
+    packMs: number; writer: WriterAccounting; transport?: WorkerTransportSample };

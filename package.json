@@ -55,6 +55,7 @@
     "benchmark:buffers": "node scripts/benchmark-relay.mjs --terrain --diagnostics --compare-buffers",
     "benchmark:incremental": "node scripts/benchmark-relay.mjs --terrain --diagnostics --compare-incremental",
     "benchmark:scheduler": "node scripts/benchmark-relay.mjs --terrain --diagnostics --compare-scheduler",
+    "benchmark:transport": "node scripts/benchmark-terrain-transport.mjs",
     "benchmark:greedy": "node --import tsx scripts/benchmark-greedy-profile.mjs",
     "benchmark:voxel-storage": "node --expose-gc --import tsx scripts/benchmark-voxel-storage.mjs",
     "benchmark:wasm": "node research/v05/measure.mjs",

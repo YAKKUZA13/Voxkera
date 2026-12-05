@@ -33,7 +33,7 @@
 | V07-01 | M0-07 | [Владение и освобождение ресурсов](resource-lifecycle.md#v07-01--время-жизни). Раздельный lifetime recipe, voxel data, CPU mesh, template и GPU instance, с проверкой достижимости и освобождения на границе кадра. |
 | V07-02 | V07-01 | [Leases, кеш и браузерные измерения](resource-lifecycle.md#v07-02--leases-кеш-и-память). In-flight dedup и лимит неактивных шаблонов, 100/1 000 циклов, restart, teleport, ошибки SHA-256 и загрузки, восстановление WebGL и пула воркеров. |
 | VOX-15 | M0-R1, V07-01 | [Повтор задержки ввода после V06 и V07](stage-v-input-latency.md). Батч из 16 уникальных моделей, общий шаблон и сова. Замеры и профили обосновывают следующий этап асинхронной подготовки моделей. |
-| V08-01 | V06-01 | Измерить clone/transfer/SAB при одинаковом владении и материализации. Проверить local aggregation, per-producer FIFO, close/drain, cancellation и p99 очереди. При подтверждённом bottleneck сравнить batched messages, SPSC fan-in и MPSC. |
+| V08-01 | V06-01 | [Замер clone, Transfer и SAB](terrain-transport.md) с одинаковой материализацией. Проверены локальная агрегация, FIFO внутри producer, остановка, дренирование, отмена и p99 очереди. Сравнение batched messages, SPSC fan-in и MPSC зависит от подтверждения узкого места доставки. |
 | V04-01 | M0-05, V02-01 | [Профиль greedy-ядра](voxel-kernels.md#v04-01-профиль-ядра), scratch и проверка широкого диапазона координат и палитр. |
 | V04-02 | V04-01 | [Замеры хранилищ](voxel-kernels.md#v04-02-хранилище-ячеек), AoS/SoA/AoSoA, addressing, память, обновления, GC и детерминизм seed. |
 

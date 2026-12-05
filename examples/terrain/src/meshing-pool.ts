@@ -1,19 +1,24 @@
 import type { prepareChunk } from './mesh.js';
 import { readMeshBuffers, type TerrainMesh } from './mesh-buffers.js';
 import { unpackMesh } from './mesh-payload.js';
-import { MAX_INPUT_BYTES, MAX_JOBS, maxQuads, reserveMeshBytes, type Reply, type Request, type TransferFormat } from './meshing-protocol.js';
+import { MAX_INPUT_BYTES, MAX_JOBS, maxQuads, reserveMeshBytes, type Reply, type Request, type TransferFormat,
+  type WorkerTransportSample } from './meshing-protocol.js';
+import { readSharedPacket, transportNow, writeSharedPacket, type MeshTransport } from './meshing-transport.js';
 
 export type Prepared = ReturnType<typeof prepareChunk>;
 type Work = Extract<Reply, { type: 'mesh' }>['work'];
+type TransportSample = WorkerTransportSample & { lane: number; dispatchAt: number; receivedAt: number };
 export type MeshResult = { geometry: TerrainMesh; work: Work; packMs: number; materializeMs: number;
   dispatchAt: number; receivedAt: number; outputTransferBytes: number;
+  transport?: TransportSample;
   writer?: Extract<Reply, { type: 'mesh' }>['writer'] & { receiverCopiedBytes: number } };
 export class TerrainWorkerFault extends Error {}
 
 type WorkerPort = Pick<Worker, 'onmessage' | 'onerror' | 'onmessageerror' | 'postMessage' | 'terminate'>;
 type Pending = { id: number; job: Prepared; crash: boolean; removeAbort?: () => void;
   resolve: (value: MeshResult) => void; reject: (error: unknown) => void; dispatchAt?: number; slot?: Slot };
-type Slot = { worker: WorkerPort; ready: boolean; scratchBytes: number; work?: Pending; deadline?: ReturnType<typeof setTimeout> };
+type Slot = { worker: WorkerPort; ready: boolean; scratchBytes: number; work?: Pending; deadline?: ReturnType<typeof setTimeout>;
+  lane: number; messages: number; sharedInput?: SharedArrayBuffer };
 
 export function lifecycleStats() {
   return { workersStarted: 0, workersStopped: 0, workerHandlers: 0, abortListeners: 0,
@@ -24,10 +29,13 @@ function spawnMesher() {
   return new Worker(new URL('./meshing-worker.ts', import.meta.url), { type: 'module' });
 }
 
+const emptyHalo = new Uint8Array(0);
+
 export function createMeshingPool(count: 2 | 4, format: TransferFormat,
-  stats = lifecycleStats(), createWorker: () => WorkerPort = spawnMesher) {
+  stats = lifecycleStats(), createWorker: () => WorkerPort = spawnMesher, transport?: MeshTransport) {
   const slots = new Set<Slot>(), waiting: Pending[] = [];
   let nextId = 0, admittedBytes = 0, admitted = 0, warmed = false, closed = false, fault: Error | undefined;
+  let draining: { promise: Promise<void>; resolve: () => void; reject: (error: Error) => void } | undefined;
   const initiatedAt = performance.now();
   let resolveReady!: (ms: number) => void, rejectReady!: (error: Error) => void;
   const ready = new Promise<number>((resolve, reject) => { resolveReady = resolve; rejectReady = reject; });
@@ -38,6 +46,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
     request.removeAbort?.();
     request.removeAbort = undefined;
     request.slot = undefined;
+    finishDrain();
   }
 
   function stop(slot: Slot) {
@@ -55,6 +64,8 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
     if (closed) return;
     closed = true;
     fault = error;
+    draining?.reject(error);
+    draining = undefined;
     rejectReady(error);
     for (const slot of slots) {
       stop(slot);
@@ -68,6 +79,14 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
       release(request);
       request.reject(error);
     }
+  }
+
+  function finishDrain() {
+    if (!draining || admitted !== 0) return;
+    const { resolve } = draining;
+    draining = undefined;
+    close();
+    resolve();
   }
 
   function replace(slot: Slot, reason: unknown) {
@@ -118,11 +137,18 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
       request.slot = slot;
       slot.work = request;
       slot.deadline = setTimeout(() => fail(slot, new TerrainWorkerFault(`Terrain worker task ${request.id} timed out`)), 30_000);
-      const message: Request = { type: 'mesh', id: request.id, input: request.job.input, format, crash: request.crash };
       try {
-        const buffer = message.input.halo.buffer;
-        slot.worker.postMessage(message, [buffer]);
-        if (buffer.byteLength !== 0) throw new Error('Terrain halo ownership was not transferred');
+        const { input } = request.job;
+        const message = { type: 'mesh', id: request.id, input, format, crash: request.crash, transport } satisfies Request;
+        if (transport === 'sab') {
+          const halo = writeSharedPacket(input.halo, request.id, slot.sharedInput);
+          slot.sharedInput = halo.memory;
+          slot.worker.postMessage({ ...message, input: { ...input, halo: emptyHalo }, sharedHalo: halo } satisfies Request);
+        } else {
+          slot.worker.postMessage(message, transport === 'clone' ? [] : [input.halo.buffer]);
+        }
+        const expected = transport === 'clone' || transport === 'sab' ? request.job.inputBytes : 0;
+        if (input.halo.byteLength !== expected) throw new Error('Invalid terrain halo ownership');
       } catch (cause) {
         fail(slot, new TerrainWorkerFault('Terrain worker dispatch failed', { cause }));
         return;
@@ -156,13 +182,21 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
     const receivedAt = performance.now();
     let result: MeshResult;
     try {
-      if (reply.buffer.byteLength > reserveMeshBytes(request.job.input.side, format)) throw new Error('Terrain worker output byte limit exceeded');
-      stats.peakDecodeBytes = Math.max(stats.peakDecodeBytes, reply.buffer.byteLength);
+      const maxBytes = reserveMeshBytes(request.job.input.side, format);
+      const shared = !(reply.buffer instanceof ArrayBuffer);
+      if (shared !== (transport === 'sab')) throw new Error('Unexpected shared terrain output');
+      const buffer = reply.buffer instanceof ArrayBuffer ? reply.buffer : readSharedPacket(reply.buffer, reply.id, maxBytes);
+      if (buffer.byteLength > maxBytes) throw new Error('Terrain worker output byte limit exceeded');
+      stats.peakDecodeBytes = Math.max(stats.peakDecodeBytes, buffer.byteLength);
       const limit = maxQuads(request.job.input.side, format);
-      const geometry = format === 'legacy' ? unpackMesh(reply.buffer, limit) : readMeshBuffers(reply.buffer, limit);
+      const geometry = format === 'legacy' ? unpackMesh(buffer, limit) : readMeshBuffers(buffer, limit);
+      const probe = reply.transport;
+      if (transport && (!probe || probe.messages !== ++slot.messages)) throw new Error('Terrain producer order changed');
       result = { geometry, work: reply.work, packMs: reply.packMs, materializeMs: performance.now() - receivedAt,
-        dispatchAt: request.dispatchAt!, receivedAt, outputTransferBytes: reply.buffer.byteLength,
-        writer: { ...reply.writer, receiverCopiedBytes: format === 'legacy' ? reply.buffer.byteLength : 0 } };
+        dispatchAt: request.dispatchAt!, receivedAt, outputTransferBytes: buffer.byteLength,
+        ...(probe && { transport: { ...probe, lane: slot.lane, dispatchAt: performance.timeOrigin + request.dispatchAt!,
+          receivedAt: performance.timeOrigin + receivedAt } }),
+        writer: { ...reply.writer, receiverCopiedBytes: format === 'legacy' || shared ? buffer.byteLength : 0 } };
     } catch (cause) {
       fail(slot, new TerrainWorkerFault('Terrain worker returned an invalid mesh', { cause }));
       return;
@@ -176,7 +210,7 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
 
   function startWorker() {
     const worker = createWorker();
-    const slot: Slot = { worker, ready: false, scratchBytes: 0 };
+    const slot: Slot = { worker, ready: false, scratchBytes: 0, lane: stats.workersStarted, messages: 0 };
     slots.add(slot);
     stats.workersStarted++;
     worker.onmessage = (event: MessageEvent<Reply>) => receive(slot, event.data);
@@ -210,12 +244,22 @@ export function createMeshingPool(count: 2 | 4, format: TransferFormat,
     get size() { return slots.size; },
     get scratchBytes() { return [...slots].reduce((bytes, slot) => bytes + slot.scratchBytes, 0); },
     status() { return { admitted, admittedBytes, waiting: waiting.length, running: [...slots].filter(slot => slot.work).length }; },
+    drain() {
+      if (draining) return draining.promise;
+      if (closed) return Promise.reject(fault);
+      let resolve!: () => void, reject!: (error: Error) => void;
+      const promise = new Promise<void>((success, failure) => { resolve = success; reject = failure; });
+      draining = { promise, resolve, reject };
+      finishDrain();
+      return promise;
+    },
     submit(jobs: readonly Prepared[], signal?: AbortSignal, crash = false) {
       if (signal?.aborted) {
         stats.cancelledBefore += jobs.length;
         return Promise.reject(signal.reason);
       }
       if (closed) return Promise.reject(fault);
+      if (draining) return Promise.reject(new Error('Terrain worker pool is draining'));
       const bytes = jobs.reduce((sum, job) => sum + job.inputBytes, 0);
       if (admitted + jobs.length > MAX_JOBS || admittedBytes + bytes > MAX_INPUT_BYTES) {
         return Promise.reject(new Error('Terrain worker queue budget exceeded'));
