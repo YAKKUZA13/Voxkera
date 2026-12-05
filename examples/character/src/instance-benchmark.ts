@@ -1,15 +1,17 @@
 import { Camera } from '@babylonjs/core/Cameras/camera.js';
 import type { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
+import { Frustum } from '@babylonjs/core/Maths/math.frustum.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { Scene } from '@babylonjs/core/scene.js';
 import { createGpuTimer } from '../../benchmark-support/gpu-timer.js';
-import { createInstanceLayout, type InstanceBackend } from './instance-layout.js';
+import { createInstanceLayout, type InstanceBackend, type PoseUpdates } from './instance-layout.js';
 import { readChatRecipe } from './chat-io.js';
 
 type GpuCounters = { drawCalls: number; instancedCalls: number; submittedInstances: number; submittedIndices: number;
   uploadBytes: number; residentBytes: number };
-type Frame = GpuCounters & { intervalMs: number; sceneMs: number; poseMs: number; applyMs: number; start: number };
+type Frame = GpuCounters & { intervalMs: number; sceneMs: number; start: number }
+  & ReturnType<ReturnType<typeof createInstanceLayout>['pose']>;
 type Input = { at: number; handledAt: number; finishedAt: number; renderedAt?: number; hit: boolean };
 type InstrumentedWindow = Window & {
   __instanceGl: { reset(): void; read(): GpuCounters };
@@ -42,7 +44,8 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
 
   return {
     clear,
-    async run(source: string, count: number, mode: InstanceBackend, cropped: boolean, frameCount: number, verify: boolean) {
+    async run(source: string, count: number, mode: InstanceBackend, cropped: boolean, frameCount: number, verify: boolean,
+      experiment?: { updates: PoseUpdates; workload: 'continuous' | 'sparse' | 'pan' }) {
       clear();
       const baseline = resources();
       const result = readChatRecipe(source);
@@ -54,10 +57,20 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
       const halfHeight = Math.max(rows * spacing / 2, columns * spacing / (2 * aspect)) * (cropped ? .45 : 1);
       camera.orthoTop = halfHeight; camera.orthoBottom = -halfHeight;
       camera.orthoLeft = -halfHeight * aspect; camera.orthoRight = halfHeight * aspect;
+      const target = new Vector3();
+      const panExtent = (columns - 1) * spacing * .38;
+      const pan = experiment?.workload === 'pan';
+      const sparse = experiment?.workload === 'sparse';
+      const updateView = (x: number) => {
+        target.x = x;
+        camera.setTarget(target, false, true, true);
+      };
+      const planes = () => Frustum.GetPlanes(camera.getViewMatrix().multiply(camera.getProjectionMatrix()));
+      updateView(0);
 
       const started = performance.now();
       host.__instanceGl.reset();
-      const layout = createInstanceLayout(scene, result.asset, mode, positions, count > 1);
+      const layout = createInstanceLayout(scene, result.asset, mode, positions, count > 1, experiment?.updates);
       sceneLayout = layout;
       layout.pose(null);
       const created = performance.now();
@@ -76,11 +89,15 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
       longTaskProbe?.observe({ type: 'longtask' });
       const gpu = createGpuTimer(canvas);
       const dispatched: Promise<void>[] = [];
-      let frameStart = 0, lastStart = 0, intervalMs = 0, poseMs = 0, applyMs = 0;
+      let frameStart = 0, lastStart = 0, intervalMs = 0;
+      let pose: ReturnType<typeof layout.pose>;
       function onInput(event: KeyboardEvent) {
         if (!event.isTrusted || event.code !== 'KeyD') return;
         const handledAt = performance.now();
-        const hit = layout.pick(cropped ? Math.floor(count / 2) + Math.floor(columns / 2) : 0).some(Boolean);
+        const column = Math.max(0, Math.min(columns - 1, Math.round((columns - 1) / 2 + target.x / spacing)));
+        const focused = pan ? Math.floor((rows - 1) / 2) * columns + column
+          : cropped ? Math.floor(count / 2) + Math.floor(columns / 2) : 0;
+        const hit = layout.pick(focused).some(Boolean);
         inputs.push({ at: event.timeStamp, handledAt, finishedAt: performance.now(), hit });
       }
       window.addEventListener('keydown', onInput);
@@ -91,7 +108,8 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
         lastStart = frameStart;
         host.__instanceGl.reset();
         gpu.before();
-        ({ poseMs, applyMs } = layout.pose(samples.length / 60));
+        if (pan) updateView(Math.sin(samples.length / frameCount * Math.PI * 2) * panExtent);
+        pose = layout.pose(samples.length / 60, { sparse, planes: experiment?.updates === 'visible' ? planes() : undefined });
         if ([1, Math.floor(frameCount / 3), Math.floor(frameCount * 2 / 3)].includes(samples.length)) {
           dispatched.push(host.__instanceInput());
         }
@@ -101,7 +119,7 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
         for (const input of inputs) input.renderedAt ??= now;
         if (samples.length >= frameCount) return;
         gpu.after(frameStart);
-        samples.push({ start: frameStart, intervalMs, poseMs, applyMs, sceneMs: now - frameStart, ...host.__instanceGl.read() });
+        samples.push({ start: frameStart, intervalMs, ...pose, sceneMs: now - frameStart, ...host.__instanceGl.read() });
       });
       try {
         await frames(frameCount);
@@ -114,7 +132,25 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
         if (longTaskProbe) { collect(longTaskProbe.takeRecords()); longTaskProbe.disconnect(); }
       }
       const correctness = [];
-      if (verify) for (const seconds of [null, .317, .617]) {
+      if (verify && experiment) {
+        const gl = canvas.getContext('webgl2');
+        if (!gl) throw new Error('V13 pose readback requires WebGL2');
+        let previous = new Set(layout.visibleActors(planes()));
+        for (const [seconds, x] of [[.13, -panExtent], [.317, -panExtent], [.617, panExtent], [.617, panExtent], [.9, 0]]) {
+          updateView(pan ? x : 0);
+          const frustum = planes();
+          const pose = layout.pose(seconds, { sparse, planes: frustum });
+          const visible = layout.visibleActors(frustum);
+          const reentered = visible.filter(index => !previous.has(index));
+          previous = new Set(visible);
+          await nextFrame();
+          const maxMatrixError = Math.max(...visible.map(index => layout.currentPoseError(seconds, index, sparse)));
+          const picks = visible.map(index => ({ index, rays: layout.pick(index) }));
+          const gpuSlots = layout.verifyMatrices(gl);
+          correctness.push({ seconds, x: target.x, visible, reentered, maxMatrixError, picks, gpuSlots, ...pose,
+            png: canvas.toDataURL('image/png').split(',')[1] });
+        }
+      } else if (verify) for (const seconds of [null, .317, .617]) {
         const maxMatrixError = layout.poseError(seconds);
         await nextFrame();
         correctness.push({ seconds, maxMatrixError, picks: layout.pick(), png: canvas.toDataURL('image/png').split(',')[1] });

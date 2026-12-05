@@ -59,6 +59,7 @@
     "benchmark:transport": "node scripts/benchmark-terrain-transport.mjs",
     "benchmark:upload": "node scripts/benchmark-relay.mjs --terrain --diagnostics --compare-upload",
     "benchmark:instances": "node scripts/benchmark-character-instances.mjs",
+    "benchmark:pose-buffers": "node scripts/benchmark-character-instances.mjs --poses",
     "benchmark:visibility": "node scripts/benchmark-terrain-visibility.mjs",
     "benchmark:lod": "node scripts/benchmark-terrain-lod.mjs",
     "benchmark:greedy": "node --import tsx scripts/benchmark-greedy-profile.mjs",

@@ -12,10 +12,13 @@ import { root, walk } from './lib.mjs';
 import gate from './png-visual-gate.cjs';
 
 const { values } = parseArgs({ options: {
-  smoke: { type: 'boolean' }, channel: { type: 'string' }, software: { type: 'boolean' }, output: { type: 'string' },
+  smoke: { type: 'boolean' }, channel: { type: 'string' }, software: { type: 'boolean' }, output: { type: 'string' }, poses: { type: 'boolean' },
 } });
 const blocks = values.smoke ? 1 : 7, frameCount = values.smoke ? 12 : 42;
-const modes = ['mesh', 'instance', 'thin'];
+const task = values.poses ? 'V13' : 'V10';
+const modes = values.poses ? ['instance', 'thin', 'thin-dirty', 'thin-visible'] : ['mesh', 'instance', 'thin'];
+const poseModes = { instance: { backend: 'instance', updates: 'full' }, thin: { backend: 'thin', updates: 'full' },
+  'thin-dirty': { backend: 'thin', updates: 'dirty' }, 'thin-visible': { backend: 'thin', updates: 'visible' } };
 const viewport = { width: 1280, height: 800 };
 const channel = values.channel ?? 'msedge';
 const args = values.software ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'];
@@ -24,13 +27,18 @@ const sources = {
   owl: readFileSync(path.join(root, 'examples/asset-game/public/assets/studio-owl.json'), 'utf8'),
   knight: readFileSync(path.join(character, 'dist/characters/black-gold-knight.json'), 'utf8'),
 };
-const fixtures = [
+const fixtures = values.poses ? [
+  { name: 'owl-1', source: 'owl', count: 1, cropped: false, workload: 'continuous' },
+  { name: 'owl-64', source: 'owl', count: 64, cropped: false, workload: 'continuous' },
+  { name: 'knight-16-sparse', source: 'knight', count: 16, cropped: false, workload: 'sparse' },
+  { name: 'owl-64-pan', source: 'owl', count: 64, cropped: true, workload: 'pan' },
+] : [
   { name: 'owl-1', source: 'owl', count: 1, cropped: false },
   { name: 'owl-64', source: 'owl', count: 64, cropped: false },
   { name: 'knight-16', source: 'knight', count: 16, cropped: false },
   { name: 'owl-64-cropped', source: 'owl', count: 64, cropped: true },
 ];
-const destination = path.resolve(root, values.output ?? 'artifacts/optimization/character-instances');
+const destination = path.resolve(root, values.output ?? (values.poses ? 'artifacts/optimization/pose-buffers' : 'artifacts/optimization/character-instances'));
 mkdirSync(destination, { recursive: true });
 const out = mkdtempSync(path.join(destination, values.smoke ? 'smoke-' : 'run-'));
 const write = (name, data) => writeFileSync(path.join(out, name), JSON.stringify(data, null, 2) + '\n');
@@ -50,7 +58,7 @@ const provenance = {
 function installGpuCounters() {
   const states = new WeakMap();
   let live;
-  const counters = () => ({ drawCalls: 0, instancedCalls: 0, submittedInstances: 0, submittedIndices: 0, uploadBytes: 0 });
+  const counters = () => ({ drawCalls: 0, instancedCalls: 0, submittedInstances: 0, submittedIndices: 0, uploadBytes: 0, bufferSubDataCalls: 0 });
   function state(gl) {
     if (gl.canvas.id !== 'canvas') return undefined;
     if (!states.has(gl)) {
@@ -90,7 +98,10 @@ function installGpuCounters() {
       s.buffers.set(buffer, size);
       if (typeof data !== 'number') s.counters.uploadBytes += size;
     });
-    wrap(prototype, 'bufferSubData', (s, [, , data, offset, length]) => { s.counters.uploadBytes += bytes(data, offset, length); });
+    wrap(prototype, 'bufferSubData', (s, [, , data, offset, length]) => {
+      s.counters.uploadBytes += bytes(data, offset, length);
+      s.counters.bufferSubDataCalls++;
+    });
     wrap(prototype, 'deleteBuffer', (s, [buffer]) => {
       s.bytes -= s.buffers.get(buffer) ?? 0;
       s.buffers.delete(buffer);
@@ -135,24 +146,39 @@ async function inPage(browser, visit) {
 const refs = new Map(), checks = [];
 function correctness(fixture, result) {
   const { mode, proof } = result;
+  const baseline = mode === modes[0];
   if (fixture.count > 1) assert.notDeepEqual(proof.materialCohorts[0], proof.materialCohorts[1]);
   const frames = result.correctness.map(({ png, ...entry }, i) => {
     const binary = Buffer.from(png, 'base64');
     const capture = gate.decodePng(binary);
     assert.ok(entry.maxMatrixError < .00004, JSON.stringify({ fixture, mode, pose: entry.seconds, error: entry.maxMatrixError }));
-    assert.ok(entry.picks.filter(Boolean).length >= fixture.count);
-    assert.ok(entry.picks.every((hit, index) => !hit || hit.actor === Math.floor(index / 3)));
-    if (mode === 'mesh') writeFileSync(path.join(out, `${fixture.name}-pose-${i}.png`), binary);
+    if (values.poses) {
+      assert.deepEqual(entry.picks.map(pick => pick.index), entry.visible);
+      assert.ok(entry.picks.length > 0 && entry.picks.every(({ index, rays }) => rays.some(Boolean)
+        && rays.every(hit => !hit || hit.actor === index)));
+      assert.equal(entry.gpuSlots, result.stats.thinSlots);
+      if ((mode === 'thin-dirty' || mode === 'thin-visible') && i === 3) assert.equal(entry.matrixBytes, 0);
+    } else {
+      assert.ok(entry.picks.filter(Boolean).length >= fixture.count);
+      assert.ok(entry.picks.every((hit, index) => !hit || hit.actor === Math.floor(index / 3)));
+    }
+    if (baseline) writeFileSync(path.join(out, `${fixture.name}-pose-${i}.png`), binary);
     return { ...entry, pngSha256: sha(binary), capture };
   });
-  if (mode === 'mesh') refs.set(fixture.name, { proof, frames });
+  if (baseline) refs.set(fixture.name, { proof, frames });
   const reference = refs.get(fixture.name);
   assert.deepEqual(proof, reference.proof);
   for (let i = 0; i < frames.length; i++) {
     const frame = frames[i], expected = reference.frames[i];
-    assert.equal(frame.picks.length, expected.picks.length);
-    for (let j = 0; j < frame.picks.length; j++) {
-      const actual = frame.picks[j], original = expected.picks[j];
+    if (values.poses) {
+      assert.deepEqual(frame.visible, expected.visible);
+      assert.deepEqual(frame.reentered, expected.reentered);
+    }
+    const actualPicks = values.poses ? frame.picks.flatMap(pick => pick.rays) : frame.picks;
+    const expectedPicks = values.poses ? expected.picks.flatMap(pick => pick.rays) : expected.picks;
+    assert.equal(actualPicks.length, expectedPicks.length);
+    for (let j = 0; j < actualPicks.length; j++) {
+      const actual = actualPicks[j], original = expectedPicks[j];
       assert.equal(actual?.actor, original?.actor, `pick actor ${fixture.name} ${mode} ${i} ${j}`);
       assert.equal(actual?.part, original?.part, `pick part ${fixture.name} ${mode} ${i} ${j}`);
       if (actual) assert.ok(Math.abs(actual.distance - original.distance) < .0001,
@@ -183,16 +209,27 @@ function correctness(fixture, result) {
     const { capture: _, ...proof } = frame;
     checks.push({ suite: fixture.name, mode, ...proof, ...score });
   }
+  if (values.poses && fixture.workload === 'pan' && mode === 'thin-visible') {
+    assert.ok(frames.some(frame => frame.skippedActors > 0));
+    assert.ok(frames[2].reentered.length && frames[2].updatedSlots > 0);
+  }
   result.correctness = [];
 }
 
 async function bench(page, fixture, mode, verify) {
-  const result = await page.evaluate(({ source, fixture, mode, frameCount, verify }) =>
-    window.__voxkeraInstances.run(source, fixture.count, mode, fixture.cropped, frameCount, verify),
-  { source: sources[fixture.source], fixture, mode, frameCount, verify });
+  const route = values.poses ? poseModes[mode] : undefined;
+  const result = await page.evaluate(({ source, fixture, backend, frameCount, verify, experiment }) =>
+    window.__voxkeraInstances.run(source, fixture.count, backend, fixture.cropped, frameCount, verify, experiment),
+  { source: sources[fixture.source], fixture, backend: route?.backend ?? mode, frameCount, verify,
+    experiment: route && { updates: route.updates, workload: fixture.workload } });
+  result.mode = mode;
   assert.equal(result.samples.length, frameCount);
   assert.equal(result.inputs.length, 3);
   assert.ok(result.inputs.every(event => event.renderedAt >= event.finishedAt));
+  if (values.poses) {
+    assert.ok(result.inputs.every(event => event.hit));
+    assert.ok(result.samples.every(frame => frame.uploadBytes >= frame.matrixBytes && frame.bufferSubDataCalls >= frame.uploadCalls));
+  }
   assert.ok(result.samples.every(frame => frame.drawCalls > 0));
   assert.ok(result.samples.every(frame => mode === 'mesh' ? frame.instancedCalls === 0 : frame.instancedCalls === frame.drawCalls));
   if (verify) correctness(fixture, result);
@@ -207,6 +244,7 @@ function describe(values) {
 
 function summarize(results) {
   const keys = ['sceneMs', 'intervalMs', 'poseMs', 'applyMs', 'drawCalls', 'submittedIndices', 'uploadBytes', 'residentBytes'];
+  if (values.poses) keys.push('bufferSubDataCalls', 'updatedSlots', 'skippedActors', 'skippedSlots', 'uploadCalls', 'matrixBytes');
   return Object.fromEntries(fixtures.map(({ name }) => [name, Object.fromEntries(modes.map(mode => {
     const rows = results.filter(result => result.suite === name && result.mode === mode);
     const frames = rows.flatMap(row => row.samples);
@@ -246,11 +284,11 @@ try {
         record(row);
       }
     });
-    console.log(`V10 block ${block + 1}/${blocks} passed`);
+    console.log(`${task} block ${block + 1}/${blocks} passed`);
   }
   await browser.close(); browser = undefined;
   const memory = [];
-  if (!values.smoke) for (let block = 0; block < 3; block++) for (const mode of [...modes.slice(block), ...modes.slice(0, block)]) {
+  if (!values.smoke && !values.poses) for (let block = 0; block < 3; block++) for (const mode of [...modes.slice(block), ...modes.slice(0, block)]) {
     browser = await launch();
     try {
       memory.push(await inPage(browser, async page => {
@@ -266,18 +304,19 @@ try {
       }));
     } finally { await browser.close(); browser = undefined; }
   }
-  const paired = Object.fromEntries(fixtures.map(({ name }) => [name, Object.fromEntries(modes.slice(1).map(mode => {
+  const compare = (baseline, candidates) => Object.fromEntries(fixtures.map(({ name }) => [name, Object.fromEntries(candidates.map(mode => {
     const median = (id, method) => describe(rows.find(row => row.suite === name && row.mode === method && row.block === id).samples.map(frame => frame.sceneMs)).p50;
-    const deltas = Array.from({ length: blocks }, (_, i) => median(i + 1, mode) - median(i + 1, 'mesh'));
-    const gains = Array.from({ length: blocks }, (_, i) => 1 - median(i + 1, mode) / median(i + 1, 'mesh'));
+    const deltas = Array.from({ length: blocks }, (_, i) => median(i + 1, mode) - median(i + 1, baseline));
+    const gains = Array.from({ length: blocks }, (_, i) => 1 - median(i + 1, mode) / median(i + 1, baseline));
     return [mode, { deltas, gains, faster: deltas.filter(delta => delta < 0).length, medianGain: describe(gains).p50 }];
   }))]));
   write('correctness.json', checks);
   write('summary.json', { ...provenance, environment, blocks, frameCount, frames: rows.length * frameCount,
-    suites: summarize(rows), paired, memory });
-  console.log(`V10 artifacts: ${out}`);
+    suites: summarize(rows), paired: compare(modes[0], modes.slice(1)),
+    ...(values.poses && { pairedToThin: compare('thin', modes.slice(2)) }), memory });
+  console.log(`${task} artifacts: ${out}`);
 } catch (error) {
-  console.error(`Partial V10 evidence: ${out}`);
+  console.error(`Partial ${task} evidence: ${out}`);
   throw error;
 } finally {
   await browser?.close();

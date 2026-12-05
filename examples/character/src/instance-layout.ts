@@ -1,5 +1,6 @@
 import { Ray } from '@babylonjs/core/Culling/ray.js';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
+import type { Plane } from '@babylonjs/core/Maths/math.plane.js';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { SubMesh } from '@babylonjs/core/Meshes/subMesh.js';
@@ -11,8 +12,11 @@ import type { Scene } from '@babylonjs/core/scene.js';
 import { collectRigMeshes, createCharacterAssetTemplate, sampleCharacterClip, type CharacterMaterialOverrides,
   type CompiledCharacterAsset } from '@voxkera/voxel-babylon';
 import { modelFingerprint, modelGeometryStats } from './model-geometry-stats.js';
+import { createPoseBuffer } from './pose-buffer.js';
 
 export type InstanceBackend = 'mesh' | 'instance' | 'thin';
+export type PoseUpdates = 'full' | 'dirty' | 'visible';
+type PoseFrame = { sparse?: boolean; planes?: readonly Plane[] };
 type Target = { actor: number; part: string } | { actors: number[]; part: string };
 const unit = Vector3.One();
 const emptyPose = new Map<string, never>();
@@ -23,7 +27,7 @@ const emptyPose = new Map<string, never>();
  * overrides. Individual meshes share their source geometry just like game clones.
  */
 export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset, mode: InstanceBackend,
-  positions: readonly Vector3[], splitPalette: boolean) {
+  positions: readonly Vector3[], splitPalette: boolean, updates: PoseUpdates = 'full') {
   const template = createCharacterAssetTemplate(scene, asset);
   const recipe = asset.recipe;
   const alternatives: CharacterMaterialOverrides = { palette: { [recipe.palette[0].id]: { tint: [.34, .70, 1], emissive: [.20, .06, .02],
@@ -69,11 +73,12 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
       const rest = Vector3.FromArray(pivot);
       if (parent) rest.subtractInPlace(Vector3.FromArray(definitions.get(parent)!.pivot));
       return [id, { parent, rest, source, visual, depthBias: ordinal * .00001, world: new Matrix(), rendered: new Matrix(),
+        sent: source && mode === 'thin' && updates !== 'full' ? new Matrix() : undefined,
         fromPivot: Matrix.Translation(-pivot[0], -pivot[1], -pivot[2]) }];
     }));
     return { position, normalization, bones, index: groups[group].indexOf(actor), phase: actor * .017 };
   });
-  const batches: Mesh[] = [];
+  const batches = new Map<Mesh, ReturnType<typeof createPoseBuffer>>();
   if (mode === 'thin') {
     sources.forEach((source, i) => {
       for (const [part, mesh] of source) {
@@ -86,9 +91,8 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
         for (const range of ranges) new SubMesh(...range, mesh);
         mesh.doNotSyncBoundingInfo = true;
         mesh.isPickable = mesh.thinInstanceEnablePicking = true;
-        mesh.thinInstanceSetBuffer('matrix', new Float32Array(groups[i].length * 16), 16, false);
+        batches.set(mesh, createPoseBuffer(mesh, groups[i].length));
         targetMeshes.set(mesh, { actors: groups[i], part });
-        batches.push(mesh);
       }
     });
   }
@@ -98,12 +102,33 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
   const local = new Matrix(), rotation = new Quaternion(), translation = new Vector3();
   const clip = recipe.clips.reduce<(typeof recipe.clips)[number] | undefined>(
     (best, item) => !best || item.tracks.length > best.tracks.length ? item : best, undefined);
+  const motionRadius = (() => {
+    const path = new Map<string, number>();
+    let longest = 0;
+    for (const { id, parent, pivot } of order) {
+      const shift = clip?.tracks.find(track => track.part === id)?.keys.reduce((maximum, key) =>
+        Math.max(maximum, Math.hypot(...key.translation)), 0) ?? 0;
+      const rest = actors[0].bones.get(id)!.rest.length();
+      const chain = (parent ? path.get(parent)! : 0) + rest + shift;
+      path.set(id, chain);
+      const box = sources[0].get(id)?.getBoundingInfo().boundingBox;
+      if (!box) continue;
+      const low = box.minimum.asArray(), high = box.maximum.asArray();
+      const farthest = Math.hypot(...pivot.map((value, i) => Math.max(Math.abs(low[i] - value), Math.abs(high[i] - value))));
+      longest = Math.max(longest, chain + farthest);
+    }
+    // Bounds cover all rotations and interpolated translations in the sampled clip, including a stale GPU pose.
+    return center.length() + longest * scale + .001 + order.length * .00001;
+  })();
+  const clipTime = (seconds: number, index: number, sparse: boolean) =>
+    (sparse && index >= Math.max(1, Math.ceil(actors.length / 8)) ? .317 : seconds) + actors[index].phase;
+  const inside = (position: Vector3, planes: readonly Plane[]) => planes.every(plane => plane.dotCoordinate(position) >= -motionRadius);
 
-  function pose(seconds: number | null) {
+  function pose(seconds: number | null, frame: PoseFrame = {}) {
     const workAt = performance.now();
-    for (const actor of actors) {
+    for (const [index, actor] of actors.entries()) {
       const sampled = seconds === null || !clip ? emptyPose
-        : new Map(sampleCharacterClip(clip, seconds + actor.phase).map(track => [track.part, track]));
+        : new Map(sampleCharacterClip(clip, clipTime(seconds, index, !!frame.sparse)).map(track => [track.part, track]));
       for (const [id, bone] of actor.bones) {
         const track = sampled.get(id);
         translation.copyFrom(bone.rest);
@@ -115,19 +140,28 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
       }
     }
     const posedAt = performance.now();
-    for (const actor of actors) for (const bone of actor.bones.values()) {
-      if (!bone.source) continue;
-      bone.fromPivot.multiplyToRef(bone.world, bone.rendered);
-      // Resolve coplanar voxels consistently across draw order and batching.
-      bone.rendered.addTranslationFromFloats(0, 0, bone.depthBias);
-      if (bone.visual) bone.visual.freezeWorldMatrix(bone.rendered);
-      else bone.source.thinInstanceSetMatrixAt(actor.index, bone.rendered, false);
+    let skippedActors = 0, skippedSlots = 0;
+    for (const actor of actors) {
+      if (updates === 'visible' && frame.planes && !inside(actor.position, frame.planes)) {
+        skippedActors++;
+        for (const bone of actor.bones.values()) if (bone.source) skippedSlots++;
+        continue;
+      }
+      for (const bone of actor.bones.values()) {
+        if (!bone.source) continue;
+        bone.fromPivot.multiplyToRef(bone.world, bone.rendered);
+        // Resolve coplanar voxels consistently across draw order and batching.
+        bone.rendered.addTranslationFromFloats(0, 0, bone.depthBias);
+        if (bone.visual) bone.visual.freezeWorldMatrix(bone.rendered);
+        else batches.get(bone.source)!.write(actor.index, bone.rendered, bone.sent);
+      }
     }
-    for (const mesh of batches) {
-      mesh.thinInstanceBufferUpdated('matrix');
-      mesh.thinInstanceRefreshBoundingInfo();
+    let updatedSlots = 0, uploadCalls = 0, matrixBytes = 0;
+    for (const batch of batches.values()) {
+      const result = batch.flush(updates === 'full');
+      updatedSlots += result.slots; uploadCalls += result.writes; matrixBytes += result.matrixBytes;
     }
-    return { poseMs: posedAt - workAt, applyMs: performance.now() - posedAt };
+    return { poseMs: posedAt - workAt, applyMs: performance.now() - posedAt, updatedSlots, skippedActors, skippedSlots, uploadCalls, matrixBytes };
   }
 
   function pick(singleActor?: number) {
@@ -149,11 +183,15 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
 
   function poseError(seconds: number | null) {
     pose(seconds);
+    return currentPoseError(seconds, 0);
+  }
+
+  function currentPoseError(seconds: number | null, index: number, sparse = false) {
     const oracle = sourceActors[0];
-    const actor = actors[0];
+    const actor = actors[index];
     oracle.root.position.copyFrom(actor.position);
     if (seconds === null || !clip) oracle.resetPose();
-    else oracle.sampleClip(clip.id, seconds + actor.phase);
+    else oracle.sampleClip(clip.id, clipTime(seconds, index, sparse));
     let error = 0;
     const compare = (actual: Matrix, expected: Matrix) => {
       for (let i = 0; i < 16; i++) error = Math.max(error, Math.abs(actual.m[i] - expected.m[i]));
@@ -170,17 +208,20 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
   }
 
   return {
-    pose, pick, poseError,
+    pose, pick, poseError, currentPoseError,
+    visibleActors: (planes: readonly Plane[]) => actors.flatMap((actor, index) => inside(actor.position, planes) ? [index] : []),
+    verifyMatrices: (gl: WebGL2RenderingContext) => [...batches.values()].reduce((slots, batch) => slots + batch.verify(gl), 0),
     proof: async () => ({
       fingerprints: await Promise.all(sourceActors.map(actor => modelFingerprint(collectRigMeshes(actor.root)))),
       materialCohorts: sources.map(group => ((group.values().next().value!.material as MultiMaterial).subMaterials as StandardMaterial[])
         .map(material => ({ color: material.diffuseColor.asArray(), emission: material.emissiveColor.asArray(), alpha: material.alpha }))),
       palette: template.paletteIds, clip: clip?.id,
     }),
-    stats: () => ({ ...modelGeometryStats(collectRigMeshes(sourceActors[0].root)), visualObjects: targetMeshes.size, thinSlots: batches.reduce((n, mesh) => n + mesh.thinInstanceCount, 0),
-      matrixBytes: batches.reduce((n, mesh) => n + mesh.thinInstanceCount * 64, 0) }),
+    stats: () => ({ ...modelGeometryStats(collectRigMeshes(sourceActors[0].root)), visualObjects: targetMeshes.size,
+      thinSlots: [...batches.keys()].reduce((n, mesh) => n + mesh.thinInstanceCount, 0), motionRadius,
+      matrixBytes: [...batches.keys()].reduce((n, mesh) => n + mesh.thinInstanceCount * 64, 0) }),
     dispose() {
-      for (const mesh of batches) {
+      for (const mesh of batches.keys()) {
         const matrix = mesh.getVertexBuffer('world0')!.getWrapperBuffer();
         mesh.thinInstanceSetBuffer('matrix', null);
         // Babylon 7.54 retains the same Buffer for four non-owning Geometry views.

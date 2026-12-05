@@ -45,7 +45,7 @@
 | V10 | V07-01, M0-06 | [Сравнение mesh, instances и thin instances](character-instances.md). Проверены палитры, анимации, picking, draw calls, материал и память. |
 | V11 | M0-05 | [Сравнение frustum, bounds, иерархии и distance bands](terrain-visibility.md). Проверены sprint, teleport, колебания камеры и публикация правки. |
 | V12 | V11, V03-02 | [Сравнение дальних мешей 2³ и 4³](terrain-lod.md). Проверены гистерезис, швы, AO, материалы, правки, picking и коллизия. Штатный путь — fine. |
-| V13 | V10 | Сравнить CPU pose с пакетными instance buffers и dirty/visible updates. Сверить позу, измерить upload, кадр и задержку. |
+| V13 | V10 | [Сравнение пакетных матриц и dirty/visible updates](character-pose-buffers.md). Измерены upload, кадр, ввод и picking. |
 | V15 | M0-06 | Fixed timestep, bounded catch-up, interpolation и публикация согласованных кадров. Сверить deterministic replay и p95 ввода на 30/60/120 Гц. |
 | Demo-01 | V03-01, V09, V13, V15 | Публичный сценарий runtime-редактирования с текущим и оптимизированным путём и диагностикой задержек. |
 | V17-01 | M0-06 | Поднять сохранённую [сводку E6-01](../../research/e6/results/summary-2026-11-04.json), затем повторить eager/lazy/predictive на аппаратном рендерере. Разнести этапы загрузки и проверить shared/unique, 50/500/5 000 instances, cold/warm, задержку и bandwidth/loss, teleport и отмену. |
