@@ -3,7 +3,7 @@ import { Engine } from '@babylonjs/core/Engines/engine.js';
 import { BoundingBox } from '@babylonjs/core/Culling/boundingBox.js';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
-import { Color4 } from '@babylonjs/core/Maths/math.color.js';
+import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
@@ -16,11 +16,14 @@ import { uploadTerrainMesh } from './mesh-upload.js';
 import { canReuseRangeSlot, createRangeSlot, finishRangeSlot, rangeAllocationBytes, rangeUploads, submitRange,
   verifyGpuMesh, type RangeSlot } from './mesh-upload-ranges.js';
 import { SupersededMesh, type MeshPriority } from './meshing-window.js';
+import { createTerrainVisibility, type TerrainVisibilityMode } from './visibility.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
-type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[] };
+type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[];
+  drawn?: number[]; selection?: ReturnType<ReturnType<typeof createTerrainVisibility>['sample']>;
+  pixels?: { hash: string; differentFromFirst: number } };
 type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number; epoch: number; slot?: RangeSlot };
 type EditCommand = { points: Point[]; material?: number };
 
@@ -28,6 +31,7 @@ const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
+const measureVisibility = query.get('terrain-benchmark') === '1' && query.get('terrain-culling-test') === '1';
 const useRanges = query.get('mesh-upload') === 'ranges';
 const gl = engine.webGLVersion === 2 && (useRanges || query.get('terrain-benchmark') === '1') ? canvas.getContext('webgl2') : null;
 const rangeGL = useRanges ? gl : null;
@@ -40,7 +44,7 @@ const mesher = createTerrainMesher(parseTerrainBackend(query.get('mesh-backend')
 scene.clearColor = new Color4(.09, .14, .2, 1);
 const camera = new ArcRotateCamera('terrain-camera', -Math.PI / 2, .95, 22, Vector3.Zero(), scene);
 const diagnostics = query.get('terrain-benchmark') === '1' && query.get('terrain-diagnostics') === '1'
-  ? createTerrainDiagnostics(scene, camera) : undefined;
+  ? createTerrainDiagnostics(scene, camera, measureVisibility) : undefined;
 camera.attachControl(canvas, true);
 const light = new HemisphericLight('terrain-sky', new Vector3(.3, 1, -.4), scene);
 light.groundColor.set(.29, .31, .35);
@@ -50,13 +54,14 @@ const status = document.querySelector<HTMLOutputElement>('#terrain-status')!;
 const published = new Map<number, ChunkResource>();
 const spares = new Map<number, RangeSlot>();
 const activeIds = new Map<Mesh, number>();
+const visibility = measureVisibility ? createTerrainVisibility(scene, () => activeIds.keys()) : undefined;
 const drawnChunks = new Set<Mesh>();
 type Publication = { meshes: Set<Mesh>; first?: { start: number; end: number; chunks: number[] } };
 let publication: Publication | undefined;
 let world: World, previousFrame: number | undefined, task = 0, generation = 0;
 type BuildResult = Awaited<ReturnType<typeof mesher.build>>[number];
 let updates: ReturnType<typeof createDirtyMeshing<BuildResult, Awaited<ReturnType<typeof submitMeshes>>[number]>> | undefined;
-let waiter: { ready: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
+let waiter: { ready: boolean; capture: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
 const configuredKiB = Number(query.get('upload-kib'));
 const uploadBudget = { jobs: 32, bytes: (Number.isSafeInteger(configuredKiB) && configuredKiB >= 4 && configuredKiB <= 8192
   ? configuredKiB : 8192) * 1024 };
@@ -108,17 +113,33 @@ engine.runRenderLoop(() => {
   const current = waiter;
   waiter = undefined;
   clearTimeout(current.timeout);
-  current.resolve({ start, end, intervalMs, visible, position: camera.position.asArray(), target: camera.target.asArray() });
+  const sample: Frame = { start, end, intervalMs, visible, position: camera.position.asArray(), target: camera.target.asArray() };
+  if (visibility) {
+    sample.selection = visibility.sample();
+    sample.drawn = [...drawnChunks].map(mesh => activeIds.get(mesh)!).sort((a, b) => a - b);
+  }
+  if (current.capture && gl) {
+    const pixels = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
+    gl.readPixels(0, 0, gl.drawingBufferWidth, gl.drawingBufferHeight, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    let differentFromFirst = 0;
+    for (let i = 4; i < pixels.length; i += 4) {
+      if (pixels[i] !== pixels[0] || pixels[i + 1] !== pixels[1] || pixels[i + 2] !== pixels[2]) differentFromFirst++;
+    }
+    void crypto.subtle.digest('SHA-256', pixels).then(digest => {
+      const hash = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+      current.resolve({ ...sample, pixels: { hash, differentFromFirst } });
+    }, current.reject);
+  } else current.resolve(sample);
 });
 
-function frame(ready = false) {
+function frame(ready = false, capture = false) {
   if (waiter) throw new Error('Already waiting for a terrain frame');
   return new Promise<Frame>((resolve, reject) => {
     const timeout = window.setTimeout(() => {
       waiter = undefined;
       reject(new Error('Terrain frame timeout'));
     }, 20_000);
-    waiter = { ready, resolve, reject, timeout };
+    waiter = { ready, capture, resolve, reject, timeout };
   });
 }
 
@@ -144,6 +165,7 @@ function clear() {
   for (const { mesh } of spares.values()) remove(mesh);
   published.clear();
   spares.clear();
+  visibility?.invalidate();
   return resources();
 }
 
@@ -283,6 +305,7 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
       entry.mesh.setEnabled(true);
     }
   }
+  visibility?.invalidate();
   if (diagnostics) {
     publication = { meshes: new Set([...next.values()].flatMap(({ mesh }) => mesh ? [mesh] : [])) };
   }
@@ -331,11 +354,11 @@ function updateIds(dirty: number[]) {
   return updateMode === 'full' && dirty.length ? world.ids : dirty;
 }
 
-async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count = chunkIds.length) {
+async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count = chunkIds.length, columns?: number) {
   await frame();
   const startedAt = performance.now();
   clear();
-  world = makeWorld(side, fixture, seed, count, { regionSide: updateMode === 'brick' ? 8 : side, trackPlanes: updateMode === 'mask' });
+  world = makeWorld(side, fixture, seed, count, { columns, regionSide: updateMode === 'brick' ? 8 : side, trackPlanes: updateMode === 'mask' });
   const worldReadyAt = performance.now();
   camera.alpha = -Math.PI / 2;
   camera.beta = .95;
@@ -385,6 +408,52 @@ async function move(motion: Motion, steps: number) {
     framePath.push(await frame());
   }
   return { motion, startedAt, frames: framePath };
+}
+
+async function setCullingMode(mode: TerrainVisibilityMode, fogEnd: number) {
+  if (!visibility || !world || !gl) throw new Error('V11 needs the WebGL2 terrain benchmark');
+  scene.fogMode = fogEnd > 0 ? Scene.FOGMODE_LINEAR : Scene.FOGMODE_NONE;
+  scene.fogColor = new Color3(scene.clearColor.r, scene.clearColor.g, scene.clearColor.b);
+  scene.fogStart = fogEnd * .55;
+  scene.fogEnd = fogEnd;
+  camera.maxZ = Math.max(256, Math.hypot(world.width, world.depth) * 1.5);
+  visibility.setMode(mode, fogEnd, world.side * .5);
+  visibility.prepare();
+  return frame(true);
+}
+
+async function cullingRoute(motion: 'sprint' | 'teleport' | 'edge', steps: number, capture: boolean) {
+  if (!visibility || !diagnostics || !world) throw new Error('V11 diagnostics are disabled');
+  const { side, width, depth } = world, margin = side * .5;
+  const positions = [];
+  camera.alpha = -Math.PI / 2;
+  camera.beta = 1.12;
+  camera.radius = side * 1.28;
+  pose(margin, margin);
+  await frame(true);
+  diagnostics.drain();
+  for (let index = 0; index < steps; index++) {
+    const t = steps === 1 ? 0 : index / (steps - 1);
+    if (motion === 'sprint') {
+      camera.alpha = -Math.PI / 2 + t * .85;
+      pose(margin + (width - 2 * margin) * t, margin + (depth - 2 * margin) * t * .66);
+    } else if (motion === 'teleport') {
+      const edgeX = index % 2, edgeZ = (index >> 1) % 2;
+      camera.alpha = edgeZ ? Math.PI / 2 : -Math.PI / 2;
+      pose(edgeX ? width - margin : margin, edgeZ ? depth - margin : margin);
+    } else {
+      const phase = t * Math.PI * 4;
+      camera.alpha = -Math.PI / 2 + Math.sin(phase) * .2;
+      pose(width * .5 + Math.sin(phase) * side * .8, depth * .25 + Math.cos(phase) * side * 1.5);
+    }
+    positions.push(await frame(true, capture));
+  }
+  // Give the last GPU queries time to resolve without recording more samples.
+  diagnostics.pause();
+  try {
+    for (let i = 0; i < 6; i++) await frame();
+    return { motion, frames: positions, telemetry: diagnostics.drain() };
+  } finally { diagnostics.resume(); }
 }
 
 function seamPoints(step: number): Point[] {
@@ -520,6 +589,7 @@ document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => {
 if (query.get('terrain-benchmark') === '1') {
   Object.assign(window, { __voxkeraTerrain: {
     reset, rebuild, move, brush, edit, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
+    ...(measureVisibility && { setCullingMode, cullingRoute }),
     updateStatus: () => updates?.status(),
     admissionStatus: () => ({ ...mesher.status().window, upload: { ...uploadStats }, uploadBudget }),
     uploadStatus: () => ({ mode: rangeGL ? 'ranges' : 'rebuild', budget: uploadBudget, ...uploadStats,

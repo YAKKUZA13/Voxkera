@@ -19,8 +19,10 @@ function hash(x: number, z: number, seed: number) {
 }
 
 export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count = chunkIds.length,
-  options: { regionSide?: number; trackPlanes?: boolean } = {}) {
-  const width = columns * side, depth = Math.max(rows, Math.ceil(count / columns)) * side;
+  options: { regionSide?: number; trackPlanes?: boolean; columns?: number } = {}) {
+  const worldColumns = options.columns ?? columns;
+  if (!Number.isSafeInteger(worldColumns) || worldColumns < 1) throw new RangeError('Invalid terrain width');
+  const width = worldColumns * side, depth = Math.max(rows, Math.ceil(count / worldColumns)) * side;
   const cells = new Uint8Array(width * side * depth);
   const inside = (x: number, y: number, z: number) => x >= 0 && y >= 0 && z >= 0 && x < width && y < side && z < depth;
   const index = (x: number, y: number, z: number) => x + width * (y + side * z);
@@ -34,7 +36,7 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
   const occupiedCells = new Uint32Array(gridWidth * gridHeight * gridDepth);
   for (let z = 0; z < depth; z++) {
     for (let x = 0; x < width; x++) {
-      if (Math.floor(x / side) + columns * Math.floor(z / side) >= count) continue;
+      if (Math.floor(x / side) + worldColumns * Math.floor(z / side) >= count) continue;
       const hill = (side >> 1) + (hash(x >> 2, z >> 2, seed) % 9) - 4;
       const top = fixture === 'sparse' ? 1 + hash(x >> 2, z >> 2, seed) % 4 : side;
       for (let y = 0; y < top; y++) {
@@ -54,7 +56,7 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
 
   const origin = (id: number): Point => [(id % gridWidth) * regionSide, (Math.floor(id / gridWidth) % gridHeight) * regionSide,
     Math.floor(id / (gridWidth * gridHeight)) * regionSide];
-  const chunkAt = (x: number, z: number) => Math.floor(x / side) + columns * Math.floor(z / side);
+  const chunkAt = (x: number, z: number) => Math.floor(x / side) + worldColumns * Math.floor(z / side);
   const ids = Array.from({ length: gridWidth * gridHeight * gridDepth }, (_, id) => id).filter(id => {
     const [x, , z] = origin(id);
     return chunkAt(x, z) < count;

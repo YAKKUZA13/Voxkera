@@ -43,7 +43,7 @@
 |---|---|---|
 | V09 | V02-01, M0-06 | [Замер обновления GPU-буферов](terrain-upload.md). Пересоздание, dirty ranges и лимит 128 КиБ. Измерены first visible, p99, байты на кадр, churn и резидентный объём. Штатный путь — пересоздание. |
 | V10 | V07-01, M0-06 | [Сравнение mesh, instances и thin instances](character-instances.md). Проверены палитры, анимации, picking, draw calls, материал и память. |
-| V11 | M0-05 | Сравнить текущий frustum culling с bounds чанков, иерархией и distance bands. Проверить sprint, teleport и popping. Occlusion исследовать при наличии bottleneck. |
+| V11 | M0-05 | [Сравнение frustum, bounds, иерархии и distance bands](terrain-visibility.md). Проверены sprint, teleport, колебания камеры и публикация правки. |
 | V12 | V11, V03-02 | Distant mesh и coarser voxel resolution с hysteresis. Проверить швы, силуэт, AO, материал, edit/picking/collision. |
 | V13 | V10 | Сравнить CPU pose с пакетными instance buffers и dirty/visible updates. Сверить позу, измерить upload, кадр и задержку. |
 | V15 | M0-06 | Fixed timestep, bounded catch-up, interpolation и публикация согласованных кадров. Сверить deterministic replay и p95 ввода на 30/60/120 Гц. |

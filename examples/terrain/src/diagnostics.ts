@@ -3,11 +3,12 @@ import type { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js
 import type { Scene } from '@babylonjs/core/scene.js';
 import { createGpuTimer } from '../../benchmark-support/gpu-timer.js';
 
-type Frame = { start: number; cpuMs: number; intervalMs?: number; uploadBytes: number; drawCalls: number };
+type Frame = { start: number; cpuMs: number; intervalMs?: number; uploadBytes: number; drawCalls: number; activeMeshesMs?: number };
 type Input = { at: number; handledAt: number; renderedAt?: number; frameStart?: number };
 
-export function createTerrainDiagnostics(scene: Scene, camera: ArcRotateCamera) {
+export function createTerrainDiagnostics(scene: Scene, camera: ArcRotateCamera, measureVisibility = false) {
   const instrument = new SceneInstrumentation(scene);
+  instrument.captureActiveMeshesEvaluationTime = measureVisibility;
   const gpu = createGpuTimer(scene.getEngine().getRenderingCanvas());
   let frames: Frame[] = [], uploadBytes = 0, recording = true;
   let input: Input | undefined;
@@ -36,7 +37,8 @@ export function createTerrainDiagnostics(scene: Scene, camera: ArcRotateCamera) 
     afterFrame(start: number, end: number, intervalMs: number | undefined) {
       gpu.after(start);
       if (!recording) return;
-      frames.push({ start, cpuMs: end - start, intervalMs, uploadBytes, drawCalls: instrument.drawCallsCounter.current });
+      frames.push({ start, cpuMs: end - start, intervalMs, uploadBytes, drawCalls: instrument.drawCallsCounter.current,
+        ...(measureVisibility && { activeMeshesMs: instrument.activeMeshesEvaluationTimeCounter.current }) });
       uploadBytes = 0;
       if (input && input.handledAt !== -1 && input.renderedAt === undefined) {
         input.frameStart = start;
