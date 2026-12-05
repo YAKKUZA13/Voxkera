@@ -1,0 +1,292 @@
+{
+  "lifecycle": [
+    {
+      "kind": "caller",
+      "before": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "during": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 1,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 1,
+        "preparedBytes": 820221,
+        "sourceBytes": 0,
+        "reservedBytes": 8388608,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 820221,
+        "peakSourceBytes": 73198,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 1,
+          "steps": 1,
+          "overBudgetFrames": 1,
+          "overBudgetSteps": 1,
+          "peakStepMs": 4.200000017881393,
+          "peakOverrunMs": 4.200000011920906,
+          "queuedSteps": 1
+        }
+      },
+      "partial": [
+        1,
+        10,
+        1,
+        1,
+        0
+      ],
+      "state": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 820221,
+        "peakSourceBytes": 73198,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 1,
+          "steps": 1,
+          "overBudgetFrames": 1,
+          "overBudgetSteps": 1,
+          "peakStepMs": 4.200000017881393,
+          "peakOverrunMs": 4.200000011920906,
+          "queuedSteps": 0
+        }
+      },
+      "after": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "settled": "rejected",
+      "reason": "AbortError",
+      "sourceBytes": 73198,
+      "sourceAfter": 73198
+    },
+    {
+      "kind": "pipeline",
+      "before": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "during": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 1,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 1,
+        "preparedBytes": 820221,
+        "sourceBytes": 0,
+        "reservedBytes": 8388608,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 820221,
+        "peakSourceBytes": 73198,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 1,
+          "steps": 1,
+          "overBudgetFrames": 1,
+          "overBudgetSteps": 1,
+          "peakStepMs": 1.0999999940395355,
+          "peakOverrunMs": 0.9999999940395128,
+          "queuedSteps": 1
+        }
+      },
+      "partial": [
+        1,
+        10,
+        1,
+        1,
+        0
+      ],
+      "state": {
+        "workers": 0,
+        "workersStarted": 1,
+        "workersStopped": 1,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 820221,
+        "peakSourceBytes": 73198,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 1,
+          "steps": 1,
+          "overBudgetFrames": 1,
+          "overBudgetSteps": 1,
+          "peakStepMs": 1.0999999940395355,
+          "peakOverrunMs": 0.9999999940395128,
+          "queuedSteps": 0
+        }
+      },
+      "after": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "settled": "rejected",
+      "reason": "AbortError",
+      "sourceBytes": 73198,
+      "sourceAfter": 73198
+    },
+    {
+      "kind": "scene",
+      "before": [
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "during": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 1,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 1,
+        "preparedBytes": 820221,
+        "sourceBytes": 0,
+        "reservedBytes": 8388608,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 820221,
+        "peakSourceBytes": 73198,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 1,
+          "steps": 1,
+          "overBudgetFrames": 1,
+          "overBudgetSteps": 1,
+          "peakStepMs": 0.699999988079071,
+          "peakOverrunMs": 0.6999999821185838,
+          "queuedSteps": 1
+        }
+      },
+      "partial": [
+        1,
+        10,
+        1,
+        1,
+        0
+      ],
+      "state": {
+        "workers": 0,
+        "workersStarted": 1,
+        "workersStopped": 1,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 820221,
+        "peakSourceBytes": 73198,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 1,
+          "steps": 1,
+          "overBudgetFrames": 1,
+          "overBudgetSteps": 1,
+          "peakStepMs": 0.699999988079071,
+          "peakOverrunMs": 0.6999999821185838,
+          "queuedSteps": 0
+        }
+      },
+      "after": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "settled": "rejected",
+      "reason": "AbortError",
+      "sourceBytes": 73198,
+      "sourceAfter": 73198
+    }
+  ],
+  "characterWorkers": [
+    "/assets/runtime-model-worker-DmZfYUrP.js"
+  ],
+  "relay": {
+    "runtime": {
+      "workers": 1,
+      "workersStarted": 1,
+      "workersStopped": 0,
+      "active": 0,
+      "preparing": 0,
+      "spawning": 0,
+      "waiting": 0,
+      "preparedCount": 0,
+      "preparedBytes": 0,
+      "sourceBytes": 0,
+      "reservedBytes": 0,
+      "peakReservedBytes": 8388608,
+      "peakPreparedCount": 1,
+      "peakPreparedBytes": 62586,
+      "peakSourceBytes": 3315,
+      "peakWaiting": 0,
+      "rejectedByQuota": 0,
+      "publication": {
+        "frames": 1,
+        "steps": 8,
+        "overBudgetFrames": 0,
+        "overBudgetSteps": 0,
+        "peakStepMs": 1,
+        "peakOverrunMs": 0,
+        "queuedSteps": 0
+      }
+    },
+    "geometryShared": true,
+    "instances": 3,
+    "smallUsedScalar": true
+  }
+}

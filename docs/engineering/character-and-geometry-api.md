@@ -42,6 +42,91 @@ Options are validated before renderer allocations. `dispose()` closes spawning;
 shared resources survive until the last live instance is disposed. Instance
 disposal is idempotent, including external root/scene disposal.
 
+## Asynchronous runtime models
+
+`createRuntimeModelPipeline` and `RuntimeModelQuotaError` are available from the
+`@voxkera/voxel-babylon` package root in this branch. Use the pipeline from a
+browser with a live Babylon scene. A module Worker validates the UTF-8 recipe,
+compiles and meshes it, then transfers typed geometry buffers. The main thread
+owns materials, meshes, rig creation and WebGL submission.
+
+```ts
+import { createRuntimeModelPipeline } from '@voxkera/voxel-babylon';
+
+const runtime = createRuntimeModelPipeline(scene, { workers: 2, frameBudgetMs: 4 });
+const controller = new AbortController();
+const source = new Uint8Array(await response.arrayBuffer());
+const { template, timings } = await runtime.create(source, {
+  template: { targetHeight: 1.85, origin: 'ground' },
+  roles: { clips: ['walk'], sockets: ['right-hand'] },
+  signal: controller.signal,
+});
+try {
+  const { instances } = await runtime.instantiateBatch(template, [
+    { position: [1, floorY, 2] },
+    { position: [3, floorY, 2] },
+  ], controller.signal);
+  // The scene owner can retain these actors and dispose them at despawn.
+  retainActors(instances);
+} finally {
+  template.dispose();
+}
+// Call runtime.dispose() when the runtime owner closes or replaces the scene.
+```
+
+Each `create` snapshots its source and options. The original source stays
+usable. Preparation returns only after all template parts are installed.
+`instantiateBatch` accepts a template from the same scene, including one made
+with the synchronous API. It publishes at most 256 requests per call, in order.
+It preserves shared geometry and accepts the usual per-instance material
+options. If the operation fails or is aborted, all of its partial instances are
+disposed. Successfully delivered handles follow ordinary template/instance
+ownership, so disposing the pipeline leaves them under caller ownership.
+Disposing the Babylon scene or the pipeline cancels queued and running requests,
+releases reserved buffers and stops its workers.
+
+| Option | Default | Scope |
+|---|---:|---|
+| `workers` | 2 | Maximum worker lanes, configurable as 1, 2 or 4 |
+| `maxModelBytes` | 8 MiB | Reserved per active job for typed geometry and encoded rig/material metadata |
+| `maxPreparedBytes` | 32 MiB | Total reservation per pipeline, including packets waiting to be received or published |
+| `maxSourceBytes` | 1 MiB | Maximum UTF-8 input per model |
+| `maxQueuedJobs` | 32 | Limit for waiting model requests and, independently, for concurrent spawn batches |
+| `frameBudgetMs` | 4 ms | Shared wall-time budget for one pipeline's uploads and instance creation after a frame |
+
+Admission reserves `maxModelBytes` before dispatch. The effective lane count is
+the smaller of `workers` and the number of model reservations that fit.
+`RuntimeModelQuotaError` rejects a full queue, an oversized input, or a model
+whose prepared data would exceed its reservation. An oversized part is rejected
+before allocating its transferable arrays. Raising the per-model limit can
+reduce concurrency under the same total limit. The envelope covers prepared
+buffers and encoded metadata. Compiler scratch, receipt-time structured-clone
+overhead, retained template geometry and GPU memory have their own lifetimes.
+
+The scheduler checks its budget between individual part uploads and actor
+creation steps. One already-started step can run past the deadline. The page
+must produce animation frames for queued publication. Keep one pipeline per
+scene so uploads and batch spawns share its budget. Continue using
+`createCharacterAssetTemplate` and `template.instantiate()` for small requests
+and reuse existing templates on cache hits. Consumers choose this policy.
+`getCharacterTemplateFootprint(template)` reports owned geometry bytes and CPU
+components for their cache accounting.
+
+`timings` breaks down preparation queue time, compilation with validation,
+meshing, packing, transfer delay, publication wait and CPU submit. Transfer
+duration includes scheduling on the sender and receiver. `status()` reports
+active, waiting, and prepared counts, current/peak source and prepared bytes,
+reservations and frame budget overruns. Its high-water marks and counters run
+from pipeline creation. Browser process measurements and GPU memory should be
+measured separately.
+
+Vite's production build recognizes the package's module Worker and emits it
+with the application. In Vite development with a pre-bundled npm dependency,
+exclude `@voxkera/voxel-babylon` from `optimizeDeps` to preserve the Worker URL.
+On hosts that serve worker assets explicitly, serve the package's standalone
+`dist/runtime-model-worker.js` from the app origin and pass its served URL as
+`workerUrl`. The app's CSP must allow that worker location. [Vite Worker guide](https://vite.dev/guide/features.html#web-workers) · [Worker constructor](https://developer.mozilla.org/en-US/docs/Web/API/Worker/Worker).
+
 ## Materials without temporary instances
 
 ```ts

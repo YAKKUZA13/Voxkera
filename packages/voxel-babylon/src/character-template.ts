@@ -3,6 +3,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { SubMesh } from '@babylonjs/core/Meshes/subMesh.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js';
+import type { RuntimePreparation } from './runtime-model-work.js';
 import { computeGreedyGeometry, partitionVoxelMaterials, type CompiledCharacterAsset } from '@voxkera/voxel-core';
 import { applyGreedyGeometry } from './voxel-geometry.js';
 import { createCharacterRigHandle } from './character-rig-handle.js';
@@ -12,15 +13,24 @@ import type { CharacterBounds, CharacterGeometryMetadata, CharacterTemplate, Cha
 const vector = (values: number[]): CharacterVector => Object.freeze([...values]) as unknown as CharacterVector;
 const bounds = (min: number[], max: number[]): CharacterBounds => Object.freeze({ min: vector(min), max: vector(max) });
 const templateTiming = Symbol.for('@voxkera/voxel-babylon/character-template-timing');
-const geometryFootprint = Symbol.for('@voxkera/voxel-babylon/character-template-geometry-footprint');
 type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number; submitMs: number };
 
 type Rig = Parameters<typeof createCharacterRigHandle>[0] & Pick<CompiledCharacterAsset['recipe'], 'id' | 'palette'>;
-type PreparedPart = { name: string; positions: Float32Array<ArrayBuffer>; normals: Float32Array<ArrayBuffer>;
-  colors: Float32Array<ArrayBuffer>; indices: Uint16Array<ArrayBuffer> | Uint32Array<ArrayBuffer>;
-  ranges: ReturnType<typeof partitionVoxelMaterials>['ranges'] };
-type Prepared = { rig: Rig; minimum: number[]; maximum: number[]; parts: PreparedPart[] };
-const preparedTemplate = Symbol.for('@voxkera/experiment/runtime-model-template');
+const templateScenes = new WeakMap<CharacterTemplate, Scene>();
+const footprints = new WeakMap<CharacterTemplate, CharacterTemplateFootprint>();
+export const characterTemplateScene = (template: CharacterTemplate) => templateScenes.get(template);
+
+export interface CharacterTemplateFootprint {
+  readonly geometryBytes: number;
+  readonly cpuComponents: number;
+}
+
+/** Counts template geometry buffers and retained CPU geometry components. */
+export function getCharacterTemplateFootprint(template: CharacterTemplate): CharacterTemplateFootprint {
+  const footprint = footprints.get(template);
+  if (!footprint) throw new TypeError('Expected a Voxkera character template');
+  return footprint;
+}
 
 /** Geometry/material owner. Closing spawning never invalidates live instances. */
 export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharacterAsset, options: CharacterTemplateOptions = {}): CharacterTemplate {
@@ -95,7 +105,7 @@ function openTemplate(scene: Scene, rig: Rig, minimum: number[], maximum: number
   const masters = new Map<string, Mesh>();
   const footprint = { geometryBytes: 0, cpuComponents: 0 };
   return {
-    add(name: string, ranges: PreparedPart['ranges'], upload: (mesh: Mesh) => void, vertices: number, indices: number) {
+    add(name: string, ranges: ReturnType<typeof partitionVoxelMaterials>['ranges'], upload: (mesh: Mesh) => void, vertices: number, indices: number) {
       const mesh = new Mesh(`character-template:${name}`, scene);
       masters.set(name, mesh);
       upload(mesh);
@@ -107,25 +117,21 @@ function openTemplate(scene: Scene, rig: Rig, minimum: number[], maximum: number
     },
     finish() {
       const template = ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
-      return Object.defineProperty(template, geometryFootprint, { value: Object.freeze(footprint) });
+      footprints.set(template, Object.freeze(footprint));
+      return template;
     },
     dispose() { masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose(); },
   };
 }
 
-// Private adapter for the opt-in benchmark, with the same renderer and ownership code as the normal entry point.
-Object.defineProperty(createCharacterAssetTemplate, preparedTemplate, { value: async (scene: Scene, source: Prepared,
-  options: CharacterTemplateOptions, signal: AbortSignal, submit: (work: () => void) => void | Promise<void>) => {
-  const check = () => {
-    signal.throwIfAborted();
-    if (scene.isDisposed) throw new DOMException('Character scene was disposed', 'AbortError');
-  };
-  check();
-  const builder = openTemplate(scene, source.rig, source.minimum, source.maximum, options);
+/** Internal sink for prepared packets. Every renderer operation shares the caller's publication budget. */
+export async function publishPreparedCharacter(scene: Scene, source: RuntimePreparation,
+  options: CharacterTemplateOptions, signal: AbortSignal, submit: (work: () => void) => void | Promise<void>) {
+  let builder: ReturnType<typeof openTemplate> | undefined;
   try {
     for (const part of source.parts) {
       const pending = submit(() => {
-        check();
+        builder ??= openTemplate(scene, source.rig, source.minimum, source.maximum, options);
         builder.add(part.name, part.ranges, mesh => {
           const data = new VertexData();
           data.positions = part.positions; data.normals = part.normals; data.colors = part.colors; data.indices = part.indices;
@@ -135,10 +141,14 @@ Object.defineProperty(createCharacterAssetTemplate, preparedTemplate, { value: a
       });
       if (pending) await pending;
     }
-    check();
-    return builder.finish();
-  } catch (error) { builder.dispose(); throw error; }
-} });
+    signal.throwIfAborted();
+    if (!builder) throw new Error('Character template requires occupied finite geometry');
+    let template!: CharacterTemplate;
+    const pending = submit(() => { template = builder!.finish(); });
+    if (pending) await pending;
+    return template;
+  } catch (error) { builder?.dispose(); throw error; }
+}
 
 // Keep the runtime closure outside the compiler/upload frame. Only rig metadata and Babylon owners cross this boundary.
 function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometryMetadata,
@@ -154,7 +164,7 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
   };
   const close = () => { closed = true; release(); };
   const observer = scene.onDisposeObservable.addOnce(close);
-  return {
+  const template: CharacterTemplate = {
     metadata, paletteIds,
     get liveInstances() { return references; },
     get geometryCount() { return geometryCount; },
@@ -212,4 +222,6 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
     },
     dispose() { scene.onDisposeObservable.remove(observer); close(); },
   };
+  templateScenes.set(template, scene);
+  return template;
 }

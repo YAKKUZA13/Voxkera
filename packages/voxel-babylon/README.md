@@ -30,4 +30,8 @@ handles, explicit bounds/grounding, shared or isolated material overrides,
 `applyPose`, and `createVoxelMeshTemplate` for static shared-geometry families.
 See [contracts, ownership and examples](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/engineering/character-and-geometry-api.md).
 
+For browser batches, `createRuntimeModelPipeline` prepares recipes in module
+workers and publishes geometry and shared-template instances across frames.
+See the [runtime model API and resource limits](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/engineering/character-and-geometry-api.md#asynchronous-runtime-models).
+
 Use Bundler module resolution. With TypeScript 6, set `skipLibCheck: true` for Babylon's upstream declarations. See [TypeScript compatibility](https://github.com/YAKKUZA13/Voxkera/blob/main/docs/typescript-compatibility.md) and the [standalone character editor](https://github.com/YAKKUZA13/Voxkera/tree/main/examples/character).

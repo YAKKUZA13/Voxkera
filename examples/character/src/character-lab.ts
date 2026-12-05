@@ -8,7 +8,8 @@ import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents.js';
 import '@babylonjs/core/Culling/ray.js';
 import { CHARACTER_LIMITS, createCharacterAuthoringPrompt, loadCharacterRecipe } from '@voxkera/engine-recipe';
 import {compileCharacterAsset} from '@voxkera/voxel-core';
-import { collectRigMeshes, createCharacterAssetRig, createVoxelStage } from '@voxkera/voxel-babylon';
+import { collectRigMeshes, createCharacterAssetRig, createRuntimeModelPipeline, createVoxelStage,
+  type CharacterInstance, type RuntimeModelPipeline } from '@voxkera/voxel-babylon';
 import type { LabScene } from './types.js';
 import { downloadText, readChatRecipe } from './chat-io.js';
 import { RecipeStore, type EditResult } from './recipe-store.js';
@@ -116,6 +117,12 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   const explode = document.querySelector<HTMLInputElement>('#character-explode')!;
   const eventsLabel = document.querySelector<HTMLElement>('#character-events')!;
   let requestVersion = 0;
+  let runtime: RuntimeModelPipeline | undefined, previewAbort: AbortController | undefined;
+  function nextRequest() {
+    previewAbort?.abort();
+    previewAbort = undefined;
+    return ++requestVersion;
+  }
   // A pending fixture/file must never overwrite a newer edit or build.
   let store: RecipeStore | undefined, builtText = '', dirty = true, busy = false, lastEditMs = 0;
   let project:ReviewProject|undefined;
@@ -151,7 +158,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     const range = pointerRange(textarea.value, path);
     if (range && openSource) { textarea.focus(); textarea.setSelectionRange(...range); textarea.scrollTop = textarea.value.slice(0, range[0]).split('\n').length * 17 - textarea.clientHeight / 2; }
   }
-  textarea.oninput = () => { ++requestVersion; store?.cancelPending(); busy = false; dirty = true; inspect(); validation.textContent = 'Edited · validate to update the preview'; };
+  textarea.oninput = () => { nextRequest(); store?.cancelPending(); busy = false; dirty = true; inspect(); validation.textContent = 'Edited · validate to update the preview'; };
   let durations = new Map<string, { duration: number; loop: boolean }>();
   let disposed = false, elapsed = 0, revision = 0;
   let reviewDiameter = 1.4;
@@ -183,7 +190,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     updateAttachment();
   }
   async function rebuild(newProject=false, trace?: ImportTrace): Promise<boolean> {
-    const version = ++requestVersion;
+    const version = nextRequest();
     store?.cancelPending(); dirty = true; busy = true; inspect();
     errors.textContent = '';
     const result = readChatRecipe(textarea.value);
@@ -192,6 +199,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       showIssues(errors, result.errors, navigate);
       validation.textContent = 'Rejected · previous preview preserved'; dirty = true; busy = false; inspect(); return false;
     }
+    let preparedRig: CharacterInstance | undefined;
     try {
       const changed=!store||JSON.stringify(store.snapshot.recipe)!==JSON.stringify(result.asset.recipe);
       if(changed&&!newProject)project?.assertCanChange();reference.cancelPending();
@@ -199,7 +207,20 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
         ? store : await RecipeStore.fromCompiled(result.asset);
       if (disposed || version !== requestVersion) return false;
       const nextProject=newProject||!project?ReviewProject.create(next.snapshot):project;
-      mountAsset(result.asset, false);
+      if (!measureImports && typeof Worker === 'function' &&
+        (result.asset.metrics.voxels > 2_048 || result.asset.metrics.meshingCells > 8_192)) {
+        runtime ??= createRuntimeModelPipeline(scene);
+        const controller = new AbortController();
+        previewAbort = controller;
+        const source = new TextEncoder().encode(JSON.stringify(result.asset.recipe));
+        const { template } = await runtime.create(source, { signal: controller.signal });
+        try {
+          if (disposed || version !== requestVersion) return false;
+          preparedRig = template.instantiate();
+        } finally { template.dispose(); }
+      }
+      mountAsset(result.asset, false, undefined, preparedRig);
+      preparedRig = undefined;
       if (trace) trace.mountedAt = performance.now();
       if(nextProject===project)nextProject.syncSource(next.snapshot,'source','Validated source JSON draft');else{reference.reset();projectPanel.clearError();}
       if (next !== store) comparison.reset(next.snapshot);
@@ -216,9 +237,9 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
         errors.textContent = String(error); validation.textContent = 'Preview failed · source draft retained'; inspect();
       }
       return false;
-    }
+    } finally { preparedRig?.dispose(); }
   }
-  function mountAsset(nextAsset: NonNullable<typeof asset>, preserve: boolean, selection?: SelectionRemap) {
+  function mountAsset(nextAsset: NonNullable<typeof asset>, preserve: boolean, selection?: SelectionRemap, preview?: CharacterInstance) {
     inspector.error('');
     equipmentRequest++; attachmentLoading = false;
     const selected = { part: partSelect.value, socket: socketSelect.value, clip: clips.value, elapsed: Number(time.value), equipped: equippedSocketId };
@@ -228,7 +249,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       if (selected.equipped) selected.equipped = remap(selected.equipped, selection.sockets);
       animation.remapParts(selection.parts);
     }
-    const nextRig = createCharacterAssetRig(scene, nextAsset);
+    const nextRig = preview ?? createCharacterAssetRig(scene, nextAsset);
     equipment?.dispose(); equipment = undefined; delete document.body.dataset.equipmentReady; rig?.dispose();
     equippedSocketId = undefined;
     asset = nextAsset;
@@ -324,7 +345,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if (!file) return;
     const trace: ImportTrace | undefined = measureImports ? { bytes: file.size, startedAt: performance.now() } : undefined;
     importTrace = trace;
-    const version = ++requestVersion;
+    const version = nextRequest();
     store?.cancelPending(); busy = false; dirty = true; inspect();
     // UTF-8 uses at most four bytes per character; the loader enforces text size too.
     if (file.size > CHARACTER_LIMITS.jsonChars * 4) {
@@ -386,7 +407,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     }
   }
   function loadFixture(id: string) {
-  const version = ++requestVersion;
+  const version = nextRequest();
   store?.cancelPending(); busy = false; dirty = true; inspect();
   void fetch(`/characters/${id}.json`, { signal: abort.signal }).then(response => {
     if (!response.ok) throw new Error(`Character fixture HTTP ${response.status}`);
@@ -486,7 +507,8 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     };
   }, dispose() {
     if (disposed) return;
-    disposed = true; abort.abort(); scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
+    disposed = true; abort.abort(); previewAbort?.abort(); runtime?.dispose();
+    scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     importRenderObserver?.remove();
     scene.getEngine().onResizeObservable.remove(fitObserver);
     store?.cancelPending(); comparison.dispose(); animation.dispose(); topology.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);

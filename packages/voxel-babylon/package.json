@@ -38,16 +38,18 @@
     }
   },
   "dependencies": {
+    "@voxkera/engine-recipe": "0.2.0",
     "@voxkera/voxel-core": "0.2.0"
   },
   "peerDependencies": {
     "@babylonjs/core": "7.54.3"
   },
   "devDependencies": {
-    "@babylonjs/core": "7.54.3"
+    "@babylonjs/core": "7.54.3",
+    "esbuild": "0.28.2"
   },
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && esbuild dist/runtime-model-worker.js --bundle --platform=browser --format=esm --outfile=dist/runtime-model-worker.js --allow-overwrite --minify",
     "typecheck": "tsc --noEmit"
   },
   "publishConfig": {

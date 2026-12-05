@@ -4,6 +4,8 @@
 
 Контроль — неизменённая production-сборка `de2377e13e65f408c20b0e80b7dac939940d1fbe` из отдельного checkout. Три прототипа запускаются флагом `runtime-model-pipeline` в стенде Character и в режиме `game-test` Copper Relay. Штатные пути используют синхронное создание шаблона. Рабочие сценарии и исходная задержка ввода описаны в VOX-15. [Базовый замер](stage-v-input-latency.md).
 
+Измерения публичной реализации и сравнение двух и четырёх воркеров приведены в отдельном отчёте. [Интеграция Runtime Model Pipeline](runtime-model-api-integration.md)
+
 | Вариант | Подготовка | Публикация |
 |---|---|---|
 | V07 | Синхронные decode, валидация, компиляция и greedy meshing на главном потоке | Публикует весь батч в одной задаче |
@@ -98,12 +100,13 @@ p50 суммарного времени этапа по 16 разным топо
 
 Сохранены сводка, все операции, проверки после переноса адаптера и девять наборов профилей CPU, heap sampling и Chromium trace. Полная серия и профили сняты до перемещения экспериментального адаптера внутрь Copper Relay для автономной сборки примера. После переноса все 150 файлов двух сборок с исключением source maps совпали по SHA‑256. Изменились четыре карты исходников. Повторный короткий прогон и smoke-тест Copper Relay из публичных npm-архивов прошли. [Сводка](evidence/2026-12-05/runtime-model-pipeline/summary.json), [сырые замеры](evidence/2026-12-05/runtime-model-pipeline/operations.ndjson.gz), [профили и память](evidence/2026-12-05/runtime-model-pipeline/profiles/), [сверка сборок](evidence/2026-12-05/runtime-model-pipeline/build-verification.json), [проверки корректности и отмены](evidence/2026-12-05/runtime-model-pipeline/verification.ndjson.gz).
 
-Подготовить production-сборки `character` и `asset-game` из контрольного checkout и из текущего дерева с `--sourcemap hidden`. Пакеты собираются через `npm.cmd run build:pkgs`. Стенд сверяет SHA контрольного коммита, lockfile, фикстуры и отпечатки сборок.
+Этот отчёт фиксирует эксперимент на ревизии `1014af4`. После интеграции публичного API текущий runner сравнивает конфигурации с двумя и четырьмя воркерами. Для исходного сравнения подготовить production-сборки `character` и `asset-game` из двух указанных checkout с `--sourcemap hidden`. Стенд сверяет SHA контрольного коммита, lockfile, фикстуры и отпечатки сборок.
 
 ```powershell
 git worktree add --detach ../vox-15-v07 de2377e13e65f408c20b0e80b7dac939940d1fbe
+git worktree add --detach ../runtime-model-research 1014af4efe525cea23c4aa5e3db47f39ec351d6e
 
-foreach ($revisionPath in @('../vox-15-v07', '.')) {
+foreach ($revisionPath in @('../vox-15-v07', '../runtime-model-research')) {
   Push-Location $revisionPath
   try {
     npm.cmd ci --prefer-offline --no-audit --no-fund
@@ -113,7 +116,10 @@ foreach ($revisionPath in @('../vox-15-v07', '.')) {
   } finally { Pop-Location }
 }
 
-npm.cmd run benchmark:runtime-models -- --smoke
-npm.cmd run benchmark:runtime-models
-npm.cmd run benchmark:runtime-models -- --profiles
+Push-Location ../runtime-model-research
+try {
+  npm.cmd run benchmark:runtime-models -- --smoke
+  npm.cmd run benchmark:runtime-models
+  npm.cmd run benchmark:runtime-models -- --profiles
+} finally { Pop-Location }
 ```

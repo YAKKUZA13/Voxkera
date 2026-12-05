@@ -1,0 +1,64 @@
+{
+  "isolatedTarballs": true,
+  "packages": [
+    {
+      "name": "@voxkera/engine-recipe"
+    },
+    {
+      "name": "@voxkera/engine-terrain"
+    },
+    {
+      "name": "@voxkera/engine-scene"
+    },
+    {
+      "name": "@voxkera/voxel-core"
+    },
+    {
+      "name": "@voxkera/voxel-babylon"
+    },
+    {
+      "name": "@voxkera/scene-babylon"
+    }
+  ],
+  "checks": [
+    "real Studio split/export/import into game",
+    "keyboard and pointer gameplay",
+    "public navigation around blockers",
+    "independent shared-template instances",
+    "chest attachment",
+    "win/restart lifecycle",
+    "invalid/unsupported/oversized input isolation",
+    "late file read cancellation",
+    "real 64/128 buffers",
+    "mobile movement",
+    "public packaged Worker and frame publication"
+  ],
+  "runtime": {
+    "workers": 1,
+    "workersStarted": 1,
+    "workersStopped": 0,
+    "active": 0,
+    "preparing": 0,
+    "spawning": 0,
+    "waiting": 0,
+    "preparedCount": 0,
+    "preparedBytes": 0,
+    "sourceBytes": 0,
+    "reservedBytes": 0,
+    "peakReservedBytes": 8388608,
+    "peakPreparedCount": 1,
+    "peakPreparedBytes": 62586,
+    "peakSourceBytes": 10062,
+    "peakWaiting": 0,
+    "rejectedByQuota": 0,
+    "publication": {
+      "frames": 2,
+      "steps": 10,
+      "overBudgetFrames": 0,
+      "overBudgetSteps": 0,
+      "peakStepMs": 0.7999999821186066,
+      "peakOverrunMs": 0,
+      "queuedSteps": 0
+    }
+  }
+}

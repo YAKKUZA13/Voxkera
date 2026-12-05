@@ -2,11 +2,11 @@ import type { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { Scene } from '@babylonjs/core/scene.js';
-import { collectRigMeshes, createCharacterAssetTemplate, type CharacterInstance, type CharacterTemplate } from '@voxkera/voxel-babylon';
+import { collectRigMeshes, createCharacterAssetTemplate, createRuntimeModelPipeline, RuntimeModelQuotaError,
+  type CharacterInstance, type CharacterTemplate, type CharacterVector } from '@voxkera/voxel-babylon';
 import { readChatRecipe } from './chat-io.js';
 import { modelFingerprint, modelGeometryStats } from './model-geometry-stats.js';
 import { createModelLoadProbe } from './model-load-probe.js';
-import { createRuntimeModelPipeline, runtimePipelineMode } from '../../asset-game/src/runtime-research/runtime-model-pipeline.js';
 const templateTiming = Symbol.for('@voxkera/voxel-babylon/character-template-timing');
 type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number; submitMs: number };
 
@@ -32,8 +32,9 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
   camera.radius = 9;
   void scene.defaultMaterial;
   const probe = createModelLoadProbe(scene, camera);
-  const runtimeMode = runtimePipelineMode(new URLSearchParams(location.search).get('runtime-model-pipeline'));
-  const pipeline = runtimeMode ? createRuntimeModelPipeline(scene, runtimeMode) : undefined;
+  const runtimeMode = new URLSearchParams(location.search).get('runtime-model-pipeline');
+  const workers = runtimeMode === 'worker-4' ? 4 : runtimeMode === 'worker-2' ? 2 : undefined;
+  let pipeline = workers ? createRuntimeModelPipeline(scene, { workers }) : undefined;
   const resources = () => ({
     meshes: scene.meshes.length, geometries: scene.geometries.length,
     materials: scene.materials.length, multiMaterials: scene.multiMaterials.length, nodes: scene.transformNodes.length,
@@ -62,13 +63,58 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
   return {
     timeOrigin: performance.timeOrigin,
     async setSources(texts: string[]) {
+      if (workers && sources.length) {
+        pipeline?.dispose();
+        pipeline = createRuntimeModelPipeline(scene, { workers });
+      }
       sources = await Promise.all(texts.map(identify));
+    },
+    async checkRuntimeQuotas() {
+      const limits = { workers: 4, maxPreparedBytes: 600_000, maxModelBytes: 600_000,
+        maxSourceBytes: 64_000, maxQueuedJobs: 1, frameBudgetMs: .1 } as const;
+      const bounded = createRuntimeModelPipeline(scene, limits);
+      const before = resources();
+      const rejected = async (result: Promise<unknown>) => {
+        try { await result; } catch (error) {
+          if (error instanceof RuntimeModelQuotaError) return error.message;
+          throw error;
+        }
+        throw new Error('Expected quota rejection');
+      };
+      try {
+        const source = sources[0].source, small = sources.at(-1)!.source;
+        const rejectedModel = rejected(bounded.create(source));
+        const accepted = bounded.create(small);
+        const tooMany = await rejected(bounded.create(small));
+        const prepared = await rejectedModel;
+        const input = await rejected(bounded.create(new Uint8Array(limits.maxSourceBytes + 1)));
+        const { template } = await accepted;
+        const controller = new AbortController();
+        const steps = bounded.status().publication.steps;
+        try {
+          const batch = bounded.instantiateBatch(template, Array.from({ length: 64 }, () => ({})), controller.signal);
+          const settlement = Promise.allSettled([batch]);
+          while (bounded.status().publication.steps === steps) {
+            await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+          }
+          const spawned = template.liveInstances;
+          controller.abort();
+          const [cancel] = await settlement;
+          if (cancel.status !== 'rejected' || cancel.reason?.name !== 'AbortError' || template.liveInstances) {
+            throw new Error('Cancelled batch did not release its partial instances');
+          }
+          return { limits, prepared, input, tooMany, spawned, status: bounded.status() };
+        } finally { template.dispose(); }
+      } finally {
+        bounded.dispose();
+        if (JSON.stringify(resources()) !== JSON.stringify(before)) throw new Error('Runtime quota test leaked resources');
+      }
     },
     async cancelRuntime(disposeScene: boolean) {
       if (!pipeline) throw new Error('Runtime pipeline is disabled');
       const before = resources(), controller = new AbortController();
       const jobs = Promise.allSettled([...sources.slice(0, 8)].map(async source => {
-        const { template } = await pipeline.create(source.source, {}, controller.signal);
+        const { template } = await pipeline!.create(source.source, { signal: controller.signal });
         template.dispose();
       }));
       await new Promise(resolve => setTimeout(resolve, 0));
@@ -77,7 +123,8 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
       const settled = await jobs;
       return { before, after: resources(), active, settled: settled.map(item => item.status), state: pipeline.status(), disposed: scene.isDisposed };
     },
-    async run(count: number, mode: 'shared' | 'unique', verify: boolean) {
+    async run(count: number, mode: 'shared' | 'unique', verify: boolean,
+      inputPhase: 'start' | 'preparing' | 'publishing' | 'spawning' = 'start') {
       // Run the workload as an ordinary page task so the browser can observe long tasks.
       await new Promise(resolve => setTimeout(resolve, 0));
       const inputs = sources.slice(0, mode === 'shared' ? 1 : count);
@@ -85,40 +132,51 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
       const baseline = resources();
       const templates: CharacterTemplate[] = [], instances: CharacterInstance[] = [];
       const controller = new AbortController();
-      pipeline?.resetPeaks();
       probe.start();
       const startedAt = performance.now();
       let result, disposeStartedAt: number, disposedAt: number;
       try {
         const driveInput = (window as Window & { __voxkeraDriveInput?: () => Promise<void> }).__voxkeraDriveInput;
         if (!driveInput) throw new Error('Model batch requires a trusted input driver');
-        const input = driveInput();
+        let observedPhase = 'start';
+        const input = (async () => {
+          if (pipeline && inputPhase !== 'start') {
+            const deadline = performance.now() + 2_000;
+            while (!controller.signal.aborted && performance.now() < deadline) {
+              const status = pipeline.status();
+              if ((inputPhase === 'preparing' && status.preparing > 0) ||
+                  (inputPhase === 'publishing' && status.preparedCount > 0) ||
+                  (inputPhase === 'spawning' && status.spawning > 0)) { observedPhase = inputPhase; break; }
+              await new Promise(resolve => setTimeout(resolve, 2));
+            }
+          }
+          if (!controller.signal.aborted) await driveInput();
+        })();
         const columns = Math.ceil(Math.sqrt(count)), rows = Math.ceil(count / columns);
+        const position = (index: number): CharacterVector => {
+          const column = index % columns, row = Math.floor(index / columns);
+          return [(column - (columns - 1) / 2) * 1.4, ((rows - 1) / 2 - row) * 1.25, 0];
+        };
         const instantiate = (template: CharacterTemplate, index: number) => {
           const startedAt = performance.now();
           const actor = template.instantiate();
           instances[index] = actor;
-          const column = index % columns, row = Math.floor(index / columns);
-          actor.root.position.set((column - (columns - 1) / 2) * 1.4, ((rows - 1) / 2 - row) * 1.25, 0);
+          actor.root.position.set(...position(index));
           return performance.now() - startedAt;
         };
         const instanceTimes: number[] = [];
         let compiledAt: number, templatesReadyAt: number, jobs: object[];
         if (pipeline) {
+          const runtime = pipeline;
           const candidates = inputs.map(async (source, index) => {
-            const built = await pipeline.create(source.source, {}, controller.signal);
+            const built = await runtime.create(source.source, { signal: controller.signal });
             templates[index] = built.template;
             const actors = mode === 'shared' ? count : 1;
-            for (let actor = 0; actor < actors; actor++) {
-              const target = mode === 'shared' ? actor : index;
-              const waitStarted = performance.now();
-              const pending = pipeline.submit(() => {
-                const waitMs = performance.now() - waitStarted;
-                instanceTimes[target] = instantiate(built.template, target);
-                built.timings.publishWaitMs += waitMs;
-              }, controller.signal);
-              if (pending) await pending;
-            }
+            const first = mode === 'shared' ? 0 : index;
+            const spawned = await runtime.instantiateBatch(built.template,
+              Array.from({ length: actors }, (_, actor) => ({ position: position(first + actor) })), controller.signal);
+            spawned.instances.forEach((instance, i) => { instances[first + i] = instance; instanceTimes[first + i] = spawned.instanceTimes[i]; });
+            built.timings.publishWaitMs += spawned.publishWaitMs;
             return { hash: source.hash, bytes: source.bytes, id: built.id, timing: built.timings };
           });
           try { jobs = await Promise.all(candidates); }
@@ -170,7 +228,7 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
         const rigs = verify ? inputs.map((source, index) => rigProof(instances[index], source.text)) : undefined;
         result = {
           count, mode, startedAt, compiledAt, templatesReadyAt, acceptedAt, readyRenderAt, jobs, instanceTimes, rigs,
-          runtime: pipeline?.status(), palettes: verify ? templates.map(template => template.paletteIds) : undefined,
+          runtime: pipeline?.status(), inputPhase, observedPhase, palettes: verify ? templates.map(template => template.paletteIds) : undefined,
           models: modelMeshes.map((meshes, index) => ({
             hash: inputs[mode === 'shared' ? 0 : index]!.hash, activeMeshes: meshes.filter(mesh => visible.has(mesh)).length,
             ...modelGeometryStats(meshes),
