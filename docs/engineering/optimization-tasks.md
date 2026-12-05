@@ -41,7 +41,7 @@
 
 | Задача | Зависимость | Результат и приёмка |
 |---|---|---|
-| V09 | V02-01, M0-06 | Сравнить пересоздание mesh с dirty ranges и ограниченным upload на кадр. Мерить first visible, p99, bytes/frame и churn. |
+| V09 | V02-01, M0-06 | [Замер обновления GPU-буферов](terrain-upload.md). Пересоздание, dirty ranges и лимит 128 КиБ. Измерены first visible, p99, байты на кадр, churn и резидентный объём. Штатный путь — пересоздание. |
 | V10 | V07-01, M0-06 | Сравнить индивидуальные mesh, instances и thin instances. Проверить палитры, анимации, picking, draw calls, материал и объём памяти. |
 | V11 | M0-05 | Сравнить текущий frustum culling с bounds чанков, иерархией и distance bands. Проверить sprint, teleport и popping. Occlusion исследовать при наличии bottleneck. |
 | V12 | V11, V03-02 | Distant mesh и coarser voxel resolution с hysteresis. Проверить швы, силуэт, AO, материал, edit/picking/collision. |

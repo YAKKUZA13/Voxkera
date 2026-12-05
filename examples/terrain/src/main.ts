@@ -13,19 +13,24 @@ import { createTerrainMesher, parseTerrainBackend } from './meshing-backend.js';
 import { isMeshBuffers, type TerrainMesh } from './mesh-buffers.js';
 import { replaceMeshPlanes } from './mesh-planes.js';
 import { uploadTerrainMesh } from './mesh-upload.js';
+import { canReuseRangeSlot, createRangeSlot, finishRangeSlot, rangeAllocationBytes, rangeUploads, submitRange,
+  verifyGpuMesh, type RangeSlot } from './mesh-upload-ranges.js';
 import { SupersededMesh, type MeshPriority } from './meshing-window.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
 type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[] };
-type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number; epoch: number };
+type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number; epoch: number; slot?: RangeSlot };
 type EditCommand = { points: Point[]; material?: number };
 
 const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
 const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
+const useRanges = query.get('mesh-upload') === 'ranges';
+const gl = engine.webGLVersion === 2 && (useRanges || query.get('terrain-benchmark') === '1') ? canvas.getContext('webgl2') : null;
+const rangeGL = useRanges ? gl : null;
 const visibilityCooldown = query.get('visibility-cooldown') === '2' ? 2 : 0;
 const requestedUpdate = query.get('mesh-update');
 const updateMode = requestedUpdate === 'full' || requestedUpdate === 'brick' || requestedUpdate === 'mask'
@@ -43,6 +48,7 @@ const material = new StandardMaterial('terrain', scene);
 material.specularColor.setAll(0);
 const status = document.querySelector<HTMLOutputElement>('#terrain-status')!;
 const published = new Map<number, ChunkResource>();
+const spares = new Map<number, RangeSlot>();
 const activeIds = new Map<Mesh, number>();
 const drawnChunks = new Set<Mesh>();
 type Publication = { meshes: Set<Mesh>; first?: { start: number; end: number; chunks: number[] } };
@@ -51,9 +57,12 @@ let world: World, previousFrame: number | undefined, task = 0, generation = 0;
 type BuildResult = Awaited<ReturnType<typeof mesher.build>>[number];
 let updates: ReturnType<typeof createDirtyMeshing<BuildResult, Awaited<ReturnType<typeof submitMeshes>>[number]>> | undefined;
 let waiter: { ready: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
-const uploadBudget = { jobs: 32, bytes: 8 * 1024 * 1024 };
-const uploadStats = { peakJobs: 0, peakBytes: 0, oversized: 0, discardedMeshes: 0 };
+const configuredKiB = Number(query.get('upload-kib'));
+const uploadBudget = { jobs: 32, bytes: (Number.isSafeInteger(configuredKiB) && configuredKiB >= 4 && configuredKiB <= 8192
+  ? configuredKiB : 8192) * 1024 };
+const uploadStats = { peakJobs: 0, peakBytes: 0, oversized: 0, discardedMeshes: 0, created: 0, disposed: 0, reused: 0, dirtyWrites: 0 };
 let cancelAtUploadBoundary = false;
+let interruptUpload: (() => void) | undefined;
 function yieldFrame(signal: AbortSignal) {
   signal.throwIfAborted();
   return new Promise<void>((resolve, reject) => {
@@ -113,12 +122,17 @@ function frame(ready = false) {
   });
 }
 
-function remove(mesh: Mesh | undefined) {
-  if (!mesh) return;
+function unpublish(mesh: Mesh) {
   activeIds.delete(mesh);
   drawnChunks.delete(mesh);
   publication?.meshes.delete(mesh);
+}
+
+function remove(mesh: Mesh | undefined) {
+  if (!mesh) return;
+  unpublish(mesh);
   mesh.dispose();
+  uploadStats.disposed++;
 }
 
 function clear() {
@@ -127,7 +141,9 @@ function clear() {
   updates = undefined;
   publication = undefined;
   for (const { mesh } of published.values()) remove(mesh);
+  for (const { mesh } of spares.values()) remove(mesh);
   published.clear();
+  spares.clear();
   return resources();
 }
 
@@ -149,6 +165,29 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
   function check() {
     signal.throwIfAborted();
     if (!current()) throw new SupersededMesh();
+    if (rangeGL?.isContextLost()) throw new Error('Terrain WebGL context is lost');
+  }
+  function advanceFrame(bytes: number) {
+    if (!frameJobs || (frameJobs < uploadBudget.jobs && frameBytes + bytes <= uploadBudget.bytes)) return;
+    const interrupt = interruptUpload;
+    interruptUpload = undefined;
+    interrupt?.();
+    if (cancelAtUploadBoundary) {
+      cancelAtUploadBoundary = false;
+      clear();
+    }
+    return yieldFrame(signal).then(() => {
+      check();
+      frameJobs = frameBytes = 0;
+    });
+  }
+  function submitted(bytes: number) {
+    frameJobs++;
+    frameBytes += bytes;
+    uploadStats.peakJobs = Math.max(uploadStats.peakJobs, frameJobs);
+    uploadStats.peakBytes = Math.max(uploadStats.peakBytes, frameBytes);
+    if (bytes > uploadBudget.bytes) uploadStats.oversized++;
+    diagnostics?.submitted(bytes);
   }
   signal.addEventListener('abort', discard, { once: true });
   try {
@@ -164,42 +203,64 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
       const assembledAt = performance.now();
       const quads = geometry.materialIds.length;
       const attributes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length);
-      const estimate = attributes + geometry.indices.length * (isMeshBuffers(geometry) ? geometry.indices.BYTES_PER_ELEMENT : 4);
-      if (frameJobs && (frameJobs >= uploadBudget.jobs || frameBytes + estimate > uploadBudget.bytes)) {
-        if (cancelAtUploadBoundary) {
-          cancelAtUploadBoundary = false;
-          clear();
-        }
-        await yieldFrame(signal);
-        check();
-        frameJobs = frameBytes = 0;
+      const typed = isMeshBuffers(geometry) ? geometry : undefined;
+      const spare = spares.get(id);
+      const reuse = Boolean(quads && rangeGL && typed && spare && canReuseRangeSlot(spare, typed));
+      const estimate = attributes + geometry.indices.length * (typed?.indices.BYTES_PER_ELEMENT ?? 4);
+      const allocation = quads && rangeGL && typed ? rangeAllocationBytes(typed) : estimate;
+      if (!reuse) {
+        const pause = advanceFrame(allocation);
+        if (pause) await pause;
       }
       const submitStartedAt = performance.now();
-      const mesh = quads ? new Mesh(`terrain:${id}`, scene) : undefined;
-      const entry = { mesh, geometry, geometryBytes: 0, epoch: trace.epoch };
+      const entry: ChunkResource = { mesh: undefined, geometry, geometryBytes: 0, epoch: trace.epoch };
       next.set(id, entry);
-      if (mesh) {
-        mesh.setEnabled(false);
-        mesh.material = material;
-        mesh.isPickable = false;
-        uploadTerrainMesh(mesh, geometry);
-        if (diagnostics) mesh.onAfterRenderObservable.add(() => { drawnChunks.add(mesh); });
+      let outputBytes = 0, dirtyWrites = 0, waitedMs = 0;
+      if (spare) {
+        spares.delete(id);
+        if (!reuse) remove(spare.mesh);
+      }
+      if (reuse && rangeGL && typed && spare) {
+        entry.slot = spare;
+        entry.mesh = spare.mesh;
+        uploadStats.reused++;
+        for (const range of rangeUploads(spare, typed, uploadBudget.bytes)) {
+          const bytes = range.data.byteLength;
+          const pause = advanceFrame(bytes);
+          if (pause) {
+            const waitingAt = performance.now();
+            await pause;
+            waitedMs += performance.now() - waitingAt;
+          }
+          submitRange(rangeGL, range);
+          outputBytes += bytes;
+          dirtyWrites++;
+          submitted(bytes);
+        }
+        uploadStats.dirtyWrites += dirtyWrites;
+        finishRangeSlot(spare, typed);
+      } else {
+        if (quads) {
+          const mesh = new Mesh(`terrain:${id}`, scene);
+          entry.mesh = mesh;
+          uploadStats.created++;
+          mesh.setEnabled(false);
+          mesh.material = material;
+          mesh.isPickable = false;
+          if (rangeGL && typed) entry.slot = createRangeSlot(mesh, typed);
+          else uploadTerrainMesh(mesh, geometry);
+          if (diagnostics) mesh.onAfterRenderObservable.add(() => { drawnChunks.add(mesh); });
+        }
+        outputBytes = entry.slot?.bytes ?? attributes + geometry.indices.length * (entry.mesh?.geometry?.getIndexBuffer()?.is32Bits ? 4 : 2);
+        submitted(outputBytes);
       }
       const submittedAt = performance.now();
-      const indexBuffer = mesh?.geometry?.getIndexBuffer();
-      if (mesh && (!indexBuffer || mesh.getTotalIndices() !== geometry.indices.length ||
-        mesh.getTotalVertices() !== geometry.positions.length / 3)) throw new Error('Incomplete Babylon terrain upload');
-      const indicesBytes = geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
-      const outputBytes = attributes + indicesBytes;
-      entry.geometryBytes = outputBytes;
-      frameJobs++;
-      frameBytes += outputBytes;
-      uploadStats.peakJobs = Math.max(uploadStats.peakJobs, frameJobs);
-      uploadStats.peakBytes = Math.max(uploadStats.peakBytes, frameBytes);
-      if (outputBytes > uploadBudget.bytes) uploadStats.oversized++;
-      diagnostics?.submitted(outputBytes);
+      const indexBuffer = entry.mesh?.geometry?.getIndexBuffer();
+      if (entry.mesh && (!indexBuffer || entry.mesh.subMeshes[0]?.indexCount !== geometry.indices.length ||
+        entry.mesh.subMeshes[0]?.verticesCount !== geometry.positions.length / 3)) throw new Error('Incomplete Babylon terrain upload');
+      entry.geometryBytes = attributes + geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
       traces.push({ taskId: ++task, generation, ...trace, quads, generatedQuads: trace.quads, mergeMs: assembledAt - assemblyStartedAt,
-        submittedAt, submitStartedAt, outputBytes,
+        submittedAt, submitStartedAt, outputBytes, uploadMs: submittedAt - submitStartedAt - waitedMs, dirtyWrites, reusedMesh: reuse,
         indexBytes: indexBuffer ? (indexBuffer.is32Bits ? 4 : 2) : 0, triangles: geometry.indices.length / 3 });
     }
     check();
@@ -210,7 +271,12 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
     signal.removeEventListener('abort', discard);
   }
   for (const [id, entry] of next) {
-    remove(published.get(id)?.mesh);
+    const previous = published.get(id);
+    if (entry.slot && previous?.slot) {
+      previous.slot.mesh.setEnabled(false);
+      unpublish(previous.slot.mesh);
+      spares.set(id, previous.slot);
+    } else remove(previous?.mesh);
     published.set(id, entry);
     if (entry.mesh) {
       activeIds.set(entry.mesh, id);
@@ -367,7 +433,7 @@ function enqueueEdit({ points, material }: EditCommand) {
   return { edits, dirty, updated: terrainUpdates().enqueue(updateIds(dirty), true) };
 }
 
-async function edit(commands: EditCommand[]) {
+async function edit(commands: EditCommand[], verifyEach = false) {
   await frame();
   const driveInput = diagnostics && (window as Window & { __voxkeraTerrainDriveInput?: () => Promise<void> }).__voxkeraTerrainDriveInput;
   if (driveInput) diagnostics?.armInput();
@@ -383,9 +449,10 @@ async function edit(commands: EditCommand[]) {
     if (!diagnostics?.readInput()) await frame();
   }
   const dirty = [...new Set(patches.flatMap(patch => patch.dirty))].sort((a, b) => a - b);
+  const meshHashes = verifyEach ? await hashChunks(dirty) : undefined;
   return { startedAt, acceptedAt, rendered, epoch: world.epoch, chunks, dirty, edits: patches.flatMap(patch => patch.edits),
     resources: resources(), input: diagnostics?.readInput(), firstVisible: chunks.length ? publication?.first : undefined,
-    scheduler: terrainUpdates().status() };
+    scheduler: terrainUpdates().status(), meshHashes };
 }
 
 async function hashChunks(ids: readonly number[]) {
@@ -400,6 +467,14 @@ async function inspect() {
   const meshes = new Map([...published].map(([id, entry]) => [id, entry.geometry]));
   const audit = auditSurface(world, meshes);
   return { contentHash, meshHashes: await fingerprintMeshes(meshes), epoch: world.epoch, ...audit, resources: resources() };
+}
+
+function verifyGpu() {
+  if (!gl) throw new Error('Terrain GPU verification needs WebGL2');
+  for (const { mesh, geometry } of published.values()) {
+    if (mesh && isMeshBuffers(geometry)) verifyGpuMesh(gl, mesh, geometry);
+  }
+  if (gl.getError() !== gl.NO_ERROR) throw new Error('Terrain WebGL error during verification');
 }
 
 window.addEventListener('pagehide', () => {
@@ -447,6 +522,10 @@ if (query.get('terrain-benchmark') === '1') {
     reset, rebuild, move, brush, edit, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
     updateStatus: () => updates?.status(),
     admissionStatus: () => ({ ...mesher.status().window, upload: { ...uploadStats }, uploadBudget }),
+    uploadStatus: () => ({ mode: rangeGL ? 'ranges' : 'rebuild', budget: uploadBudget, ...uploadStats,
+      spares: spares.size, residentBytes: [...published.values()].reduce((sum, item) => sum + (item.slot?.bytes ?? item.geometryBytes), 0)
+        + [...spares.values()].reduce((sum, slot) => sum + slot.bytes, 0) }),
+    verifyGpu,
     injectWorkerFaults: (count: number) => mesher.injectFaults(count),
     cancelNextUpload: () => { cancelAtUploadBoundary = true; },
     closeWorkers: () => { mesher.stopWorkers(); return mesher.status().window; },
@@ -462,6 +541,24 @@ if (query.get('terrain-benchmark') === '1') {
       });
       const [chunks] = await Promise.all([earlier, later.updated]);
       return { chunks, epoch: world.epoch, scheduler: terrainUpdates().status() };
+    },
+    async raceUpload(first: EditCommand, second: EditCommand) {
+      let replacement: Promise<unknown> | undefined;
+      const { discardedMeshes } = uploadStats;
+      interruptUpload = () => {
+        // The visible meshes still contain the last committed packet at the upload boundary.
+        verifyGpu();
+        replacement = enqueueEdit(second).updated;
+      };
+      try {
+        const chunks = await enqueueEdit(first).updated;
+        if (!replacement) throw new Error('Terrain upload race did not cross a frame boundary');
+        await replacement;
+        await frame(true);
+        verifyGpu();
+        return { chunks, epoch: world.epoch, discardedMeshes: uploadStats.discardedMeshes - discardedMeshes,
+          scheduler: terrainUpdates().status() };
+      } finally { interruptUpload = undefined; }
     },
     memoryState() {
       return { ...resources(), geometryBytes: [...published.values()].reduce((total, entry) => total + entry.geometryBytes, 0) };

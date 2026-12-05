@@ -1,0 +1,811 @@
+{
+  "environment": {
+    "node": "v24.13.0",
+    "os": "Windows 10 Pro",
+    "arch": "x64",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics        ",
+    "browser": "chromium",
+    "browserVersion": "158.0.4370.61",
+    "channel": "msedge",
+    "args": [
+      "--use-angle=d3d11"
+    ],
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+    "glVendor": "Google Inc. (NVIDIA)"
+  },
+  "sourceHash": "15e75993cb18d54a030cce974c4ce2cba7bc8b2bc868c6a35656b1b906e878f2",
+  "files": {
+    "assets/audit-C20_WjqM.js": "da608ef03d992547f129910f345e07e1954c7e0c955edf894decf6ad0574746f",
+    "assets/basisTextureLoader-9hoAFWQz.js": "9db09ba99286d5463768ee8f32c1cbe34381d62ca832510f0a4329bb38a87692",
+    "assets/clipPlaneFragment-CGy65uT4.js": "925155953bf17a175bfc46f241a55502ef8e7fd69411f91e7527524b160d5c35",
+    "assets/clipPlaneVertex-BKxNSaKc.js": "f2c5f1d36904aba207e598708895d738a04a5545f4f1dbc82890d780de8033d6",
+    "assets/color.fragment-7GqvMHQu.js": "9fd8a3767f806613d02e248f42faa70b95c0f704b32bd99a6d9c45f7d2ff1a3c",
+    "assets/color.fragment-RD_YQ6_e.js": "ea6b8525cca11450d8198f311055d75ee63c987cd16dbdedf36920d6e0a1ea47",
+    "assets/color.vertex-BoW4I_uH.js": "ed37582f60ad60720cf43644637a653dfaba2f5a72ed230eb74778f58afeb183",
+    "assets/color.vertex-DPebfsiN.js": "c0a803f61f4a0ddc7e7f49b2bc178e8bbba2f76c6f84e43b986ae0253536830a",
+    "assets/cubemapToSphericalPolynomial-CKwjWZmP.js": "49f0602718a96df1c532578a1963420c059a67ed63cf893df9f3310653f3c163",
+    "assets/dds-6lzfw-_Y.js": "8513ca33348a58e4990f793b32069c8ffb29c389bbf8e0a67b57a75dbd252e82",
+    "assets/ddsTextureLoader-B0vGzgQI.js": "8e6d380235a6fd62dabce0c6ed21c6230c9c8490383270a3571632fa54ba8dc9",
+    "assets/default.fragment-DJESYB1C.js": "820a24ac2ed50d3dd6d0883ef4e7b94732d1bcd5e8d9f39c645085ab035f7994",
+    "assets/default.fragment-Pfs-_kOz.js": "2a8a5ac1546c1f5b67ed8e1a2ec75855737fd36b579c5228acab450fb274227d",
+    "assets/default.vertex-B7FLAsr7.js": "7276c50086a2f387fc65afaaad4995cefb595ca5b5cc320fee36a828e9ff58cb",
+    "assets/default.vertex-D4smAld0.js": "d3c92e26005a8e5bade8f570986cc5e74432dfa6ed72fcfbf6cfd69acae0eba7",
+    "assets/dumpTools-Cdr_rNle.js": "26462e1b7b73fe232d253935195fe44013cb1e1a5502aa16f53d313f256db72b",
+    "assets/envTextureLoader-Bo8DMhD_.js": "b0751bc33be472e352f0c5fd0ed815c4e16c65f4c5e6ef598a148288795fd8fd",
+    "assets/exrTextureLoader-D44PirlZ.js": "d43197a0786e52099073c291f72ec89e412491bb4d230df98ee540edf3205c61",
+    "assets/fogFragment-Ay05AVFb.js": "6ce0e34376fe0fd61250cb1be2a47f343d5bbfdc45dced30ceba611a252345ac",
+    "assets/fogFragment-BkrTRKs9.js": "3891693cf4654cfcdc92e9e67586e40c31bc7f734a28583ba0c4166fa1536010",
+    "assets/glowBlurPostProcess.fragment-9_JziEQm.js": "83a55412c5da47ad52a50fafbad06901c84375b332d5826cf7e7cf6050eabd97",
+    "assets/glowBlurPostProcess.fragment-Cdo7R-Os.js": "bd398c41ac1d099037d9606204af3c61f9ff89a94f9822151c00e940ddeef575",
+    "assets/glowMapGeneration.fragment-BQ55RkPU.js": "d9aa9a55c7ce689ef2457a331526f8820bd7b5ab5ee2b0447b0a44b2a989c18a",
+    "assets/glowMapGeneration.fragment-D_1woxG0.js": "c04408e68bc2a8e0531ade3bf4285ed162183d6229c9322ad6a6904ebc107f3a",
+    "assets/glowMapGeneration.vertex-CKgLVz-1.js": "9555283aca89c2b51a20edbe79daf9d9babd50fccc0a2fb96cb119c884416092",
+    "assets/glowMapGeneration.vertex-D8jaGQJA.js": "e5d59dff87dfd062b7d379ee8146e94d1785906b587ff325825d2e2516a22f19",
+    "assets/glowMapMerge.fragment-CZ13wTT8.js": "b48032871ac86448c9b153d5ed4a170f6eaf246513c3256827d62f5e81c365c5",
+    "assets/glowMapMerge.fragment-DvwG1N_C.js": "47252026fcf1ad58efad4070553dcc96eb07302f5516152e1caf98ecb873d6ed",
+    "assets/glowMapMerge.vertex-PgykPDXK.js": "fcd33e11fae09d3851fb823a4f5fb2a92df550c3289c611a9c0a0dca98cc9581",
+    "assets/glowMapMerge.vertex-VMFSO4Mv.js": "487fa2e9e77d743a0e9554cbbf3cf2d1077e2d05dd17df7ae9753c5f0faad5d0",
+    "assets/hdrTextureLoader-DYHVHPqy.js": "9bd5bd6f25e1df477b25c56d9f448a260404bd5932c5b807f7ecf3c5c58e81c5",
+    "assets/helperFunctions-5EBPyKW4.js": "8576d251d26675c50504e7a44f3c66b6c2608c56839c3ffd216e6d8e1f449fc7",
+    "assets/helperFunctions-Zbnd1tkU.js": "c2992d8c130f0b8d077affd5e1739b22cdf19760d7c896b39328e8fb7484af0e",
+    "assets/iesTextureLoader-CQ8IvTKg.js": "8e1a39686c1f66b289ff8ba92a3edfc10c1f3e93529c1f83373a13c2f7d0d5da",
+    "assets/index-CgLueFt4.css": "9097512344aee598e4561f5961afcc19441d6b94627a9ce9200ee61e24265517",
+    "assets/index-DPHjIcpO.js": "6a22202f628d3128577b8730916ad76d9d265cf9a5ed87884d06ce18132f7579",
+    "assets/kernelBlur.fragment-DwuEwRmK.js": "c36f8305b9206d614351b22fb9214e7cab6da2c14e6827c0b1972a21e2262659",
+    "assets/kernelBlur.fragment-vxSKE0Sl.js": "101c950e0107e603500545175fc713c49720efcc6f42af2d7d137c03ef0d86f6",
+    "assets/kernelBlur.vertex-BcXytJHJ.js": "954a0907465a7b3de763ef4b4412a3ffcecc84aa7cff56f8b6a7f11368c09632",
+    "assets/kernelBlur.vertex-Bjf7GGNU.js": "8d9cb88cf774fb5a6052fdaa5e0b126498a6e773e403d99108d3ec9c1c3349e9",
+    "assets/kernelBlurVaryingDeclaration-Bpfew4H8.js": "b098edb09d0938c706b1095570a7387fb957ce5f567181d60a9c22751125ed5a",
+    "assets/kernelBlurVaryingDeclaration-uB-mYin3.js": "63fefadbdac4e7b7fe1aedfd7a668855cad4d3b50c3dcd461e8191978845368b",
+    "assets/ktxTextureLoader-DBD4j016.js": "87a13cfddb72e8359f43e6c0ac0d75bae40580f469ba34d40d2d15b1a6aede18",
+    "assets/logDepthDeclaration-CfM-5_ta.js": "6b6be4ab6f3a26dd2bfd2fc224f7d579aad9d53f1d7a22ac04d3a8d2e21c5e17",
+    "assets/logDepthDeclaration-Dsy9Th7T.js": "ef2897b6e8a78863f6711152eb8363bfe47e3b730670fbc8434131e09e97036c",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshing-worker-CNESDAjQ.js": "2f4d4d9c86e20b167e2521f0bb6c37abc13d2bb83a5716fc4bda44b7bf6c230e",
+    "assets/morphTargetsVertex-SNzMavfL.js": "293bd640abe220d899322cd3d84587402bcfeff90c8b92c783a678baaabce961",
+    "assets/pass.fragment-C7IoBfNf.js": "ea7b95ec29d236d4733940e290f023161315c44bafe2bcc868fed17254ee7ae6",
+    "assets/passCube.fragment-6z8HP0RG.js": "5a7930a296340a94ad0c6e545a857fc536940631365f29900b644f97b2ccc17a",
+    "assets/passCube.fragment-lz5N0FWC.js": "b85f48a3d341a8aadc916add38c956a51d42c8dc6b6e29854a4810049c60b77e",
+    "assets/postprocess.vertex-CeD0XVXS.js": "0a09eb4511a11271d275ab944aae09f73278642ea5485bdcc03bc00bc7d2efd2",
+    "assets/rgbdDecode.fragment-BZ-tpQi8.js": "c6c5929bb9156d8390e93c8be6b742a3ca6cf8f7bd716ccdaffc173eae8c28e3",
+    "assets/rgbdDecode.fragment-DleonWod.js": "6bd12736f86eb32fdfe0e11236f9645dd9c5d0b0b1fc0c0417aa490fc408e7cb",
+    "assets/tgaTextureLoader-BNdCSa4v.js": "0980671ac274ee1c361615b7c6ffe56be68343b34d6bd68b0ee78ea6f82c0e49",
+    "assets/vertexColorMixing-C8sp51JA.js": "6676e56f6071da991d92c78faf50c983b0267c0c92d544176de719603386435c",
+    "assets/vertexColorMixing-CpIoUf4r.js": "ca9d96e43ad7d30dc726d9d1cb888297407d4f5305c9436170b38e26a0c11880",
+    "index.html": "eb4e7c785aeba3319c149ee0e1b4343cbcbd0eac0ba286eb270282fd361d5c13"
+  },
+  "checks": [
+    {
+      "mode": "rebuild",
+      "block": 1,
+      "operation": "cleanup",
+      "resources": {
+        "meshes": 0,
+        "geometries": 0
+      },
+      "upload": {
+        "mode": "rebuild",
+        "budget": {
+          "jobs": 32,
+          "bytes": 8388608
+        },
+        "peakJobs": 8,
+        "peakBytes": 6986812,
+        "oversized": 0,
+        "discardedMeshes": 0,
+        "created": 89,
+        "disposed": 89,
+        "reused": 0,
+        "dirtyWrites": 0,
+        "spares": 0,
+        "residentBytes": 0
+      }
+    },
+    {
+      "mode": "ranges",
+      "block": 1,
+      "operation": "edges",
+      "width": 4,
+      "empty": {
+        "meshes": 0,
+        "geometries": 0
+      },
+      "upload": {
+        "mode": "ranges",
+        "budget": {
+          "jobs": 32,
+          "bytes": 8388608
+        },
+        "peakJobs": 32,
+        "peakBytes": 22609920,
+        "oversized": 2,
+        "discardedMeshes": 0,
+        "created": 42,
+        "disposed": 42,
+        "reused": 52,
+        "dirtyWrites": 266,
+        "spares": 0,
+        "residentBytes": 0
+      }
+    },
+    {
+      "mode": "ranges",
+      "block": 1,
+      "operation": "cleanup",
+      "resources": {
+        "meshes": 0,
+        "geometries": 0
+      },
+      "upload": {
+        "mode": "ranges",
+        "budget": {
+          "jobs": 32,
+          "bytes": 8388608
+        },
+        "peakJobs": 32,
+        "peakBytes": 22609920,
+        "oversized": 2,
+        "discardedMeshes": 0,
+        "created": 42,
+        "disposed": 42,
+        "reused": 52,
+        "dirtyWrites": 266,
+        "spares": 0,
+        "residentBytes": 0
+      }
+    },
+    {
+      "mode": "ranges-budgeted",
+      "block": 1,
+      "operation": "race",
+      "chunks": [
+        {
+          "taskId": 90,
+          "generation": 3,
+          "chunk": 0,
+          "coordinate": [
+            0,
+            0,
+            0
+          ],
+          "epoch": 12,
+          "revision": 13,
+          "dependencies": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3690.899999976158,
+          "backend": "transfer-exact",
+          "dispatchAt": 3691,
+          "receivedAt": 3696.7999999821186,
+          "inputVoxels": 17397,
+          "quads": 4988,
+          "outputTransferBytes": 867976,
+          "writer": {
+            "allocatedBytes": 867976,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.10000002384185791,
+            "voxelMs": 0.09999999403953552,
+            "meshMs": 4.800000011920929,
+            "clipMs": 0.5999999940395355,
+            "packMs": 0,
+            "materializeMs": 0.09999999403953552
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 8,
+            "pendingBytes": 314432,
+            "priority": "visible-edit",
+            "waitMs": 0.30000001192092896
+          },
+          "generatedQuads": 4988,
+          "mergeMs": 0,
+          "submittedAt": 3719.199999988079,
+          "submitStartedAt": 3717.7999999821186,
+          "outputBytes": 1072420,
+          "uploadMs": 1.4000000059604645,
+          "dirtyWrites": 0,
+          "reusedMesh": false,
+          "indexBytes": 2,
+          "triangles": 9976
+        },
+        {
+          "taskId": 91,
+          "generation": 3,
+          "chunk": 1,
+          "coordinate": [
+            1,
+            0,
+            0
+          ],
+          "epoch": 12,
+          "revision": 12,
+          "dependencies": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3691.0999999940395,
+          "backend": "transfer-exact",
+          "dispatchAt": 3691.199999988079,
+          "receivedAt": 3697.5,
+          "inputVoxels": 18647,
+          "quads": 5285,
+          "outputTransferBytes": 919654,
+          "writer": {
+            "allocatedBytes": 919654,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.09999999403953552,
+            "voxelMs": 0.09999999403953552,
+            "meshMs": 5.4000000059604645,
+            "clipMs": 0.800000011920929,
+            "packMs": 0,
+            "materializeMs": 0.09999999403953552
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 7,
+            "pendingBytes": 275128,
+            "priority": "visible-edit",
+            "waitMs": 0.5
+          },
+          "generatedQuads": 5285,
+          "mergeMs": 0,
+          "submittedAt": 3764.899999976158,
+          "submitStartedAt": 3719.2999999821186,
+          "outputBytes": 818908,
+          "uploadMs": 0.4000000059604645,
+          "dirtyWrites": 9,
+          "reusedMesh": true,
+          "indexBytes": 2,
+          "triangles": 10570
+        },
+        {
+          "taskId": 92,
+          "generation": 3,
+          "chunk": 2,
+          "coordinate": [
+            2,
+            0,
+            0
+          ],
+          "epoch": 12,
+          "revision": 13,
+          "dependencies": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              13
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3696.899999976158,
+          "backend": "transfer-exact",
+          "dispatchAt": 3697.0999999940395,
+          "receivedAt": 3703.199999988079,
+          "inputVoxels": 18427,
+          "quads": 5169,
+          "outputTransferBytes": 899470,
+          "writer": {
+            "allocatedBytes": 899470,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.20000001788139343,
+            "voxelMs": 0.09999999403953552,
+            "meshMs": 5.200000017881393,
+            "clipMs": 0.5999999940395355,
+            "packMs": 0,
+            "materializeMs": 0.09999999403953552
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 6,
+            "pendingBytes": 235824,
+            "priority": "visible-edit",
+            "waitMs": 6.4000000059604645
+          },
+          "generatedQuads": 5169,
+          "mergeMs": 0,
+          "submittedAt": 3813.5,
+          "submitStartedAt": 3764.899999976158,
+          "outputBytes": 852204,
+          "uploadMs": 0.30000001192092896,
+          "dirtyWrites": 8,
+          "reusedMesh": true,
+          "indexBytes": 2,
+          "triangles": 10338
+        },
+        {
+          "taskId": 93,
+          "generation": 3,
+          "chunk": 3,
+          "coordinate": [
+            3,
+            0,
+            0
+          ],
+          "epoch": 12,
+          "revision": 13,
+          "dependencies": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              13
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3697.699999988079,
+          "backend": "transfer-exact",
+          "dispatchAt": 3697.899999976158,
+          "receivedAt": 3704,
+          "inputVoxels": 17483,
+          "quads": 5018,
+          "outputTransferBytes": 873196,
+          "writer": {
+            "allocatedBytes": 873196,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.19999998807907104,
+            "voxelMs": 0.20000001788139343,
+            "meshMs": 5.0999999940395355,
+            "clipMs": 0.699999988079071,
+            "packMs": 0,
+            "materializeMs": 0.09999999403953552
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 5,
+            "pendingBytes": 196520,
+            "priority": "visible-edit",
+            "waitMs": 7.199999988079071
+          },
+          "generatedQuads": 5018,
+          "mergeMs": 0,
+          "submittedAt": 3862.0999999940395,
+          "submitStartedAt": 3813.5,
+          "outputBytes": 834424,
+          "uploadMs": 0.09999999403953552,
+          "dirtyWrites": 9,
+          "reusedMesh": true,
+          "indexBytes": 2,
+          "triangles": 10036
+        },
+        {
+          "taskId": 94,
+          "generation": 3,
+          "chunk": 4,
+          "coordinate": [
+            0,
+            0,
+            1
+          ],
+          "epoch": 12,
+          "revision": 12,
+          "dependencies": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              4,
+              12
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3703.2999999821186,
+          "backend": "transfer-exact",
+          "dispatchAt": 3703.5,
+          "receivedAt": 3711.399999976158,
+          "inputVoxels": 17394,
+          "quads": 5019,
+          "outputTransferBytes": 873370,
+          "writer": {
+            "allocatedBytes": 873370,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.20000001788139343,
+            "voxelMs": 0.19999998807907104,
+            "meshMs": 7,
+            "clipMs": 0.5999999940395355,
+            "packMs": 0,
+            "materializeMs": 0
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 4,
+            "pendingBytes": 157216,
+            "priority": "visible-edit",
+            "waitMs": 12.800000011920929
+          },
+          "generatedQuads": 5019,
+          "mergeMs": 0,
+          "submittedAt": 3910.699999988079,
+          "submitStartedAt": 3862.0999999940395,
+          "outputBytes": 764964,
+          "uploadMs": 0.20000001788139343,
+          "dirtyWrites": 8,
+          "reusedMesh": true,
+          "indexBytes": 2,
+          "triangles": 10038
+        },
+        {
+          "taskId": 95,
+          "generation": 3,
+          "chunk": 5,
+          "coordinate": [
+            1,
+            0,
+            1
+          ],
+          "epoch": 12,
+          "revision": 12,
+          "dependencies": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              5,
+              12
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3704.0999999940395,
+          "backend": "transfer-exact",
+          "dispatchAt": 3704.199999988079,
+          "receivedAt": 3710.5,
+          "inputVoxels": 18110,
+          "quads": 5170,
+          "outputTransferBytes": 899644,
+          "writer": {
+            "allocatedBytes": 899644,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.09999999403953552,
+            "voxelMs": 0.20000001788139343,
+            "meshMs": 5.299999982118607,
+            "clipMs": 0.5999999940395355,
+            "packMs": 0,
+            "materializeMs": 0.09999999403953552
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 3,
+            "pendingBytes": 117912,
+            "priority": "visible-edit",
+            "waitMs": 13.5
+          },
+          "generatedQuads": 5170,
+          "mergeMs": 0,
+          "submittedAt": 3959.399999976158,
+          "submitStartedAt": 3910.699999988079,
+          "outputBytes": 799128,
+          "uploadMs": 0.19999998807907104,
+          "dirtyWrites": 9,
+          "reusedMesh": true,
+          "indexBytes": 2,
+          "triangles": 10340
+        },
+        {
+          "taskId": 96,
+          "generation": 3,
+          "chunk": 6,
+          "coordinate": [
+            2,
+            0,
+            1
+          ],
+          "epoch": 12,
+          "revision": 13,
+          "dependencies": [
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              13
+            ],
+            [
+              7,
+              1
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3710.5999999940395,
+          "backend": "transfer-exact",
+          "dispatchAt": 3710.7999999821186,
+          "receivedAt": 3716.899999976158,
+          "inputVoxels": 18197,
+          "quads": 4908,
+          "outputTransferBytes": 854056,
+          "writer": {
+            "allocatedBytes": 854056,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.19999998807907104,
+            "voxelMs": 0.09999999403953552,
+            "meshMs": 5.200000017881393,
+            "clipMs": 0.7999999821186066,
+            "packMs": 0,
+            "materializeMs": 0.10000002384185791
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 2,
+            "pendingBytes": 78608,
+            "priority": "visible-edit",
+            "waitMs": 20.099999994039536
+          },
+          "generatedQuads": 4908,
+          "mergeMs": 0,
+          "submittedAt": 3987.0999999940395,
+          "submitStartedAt": 3959.399999976158,
+          "outputBytes": 397712,
+          "uploadMs": 0.30000001192092896,
+          "dirtyWrites": 10,
+          "reusedMesh": true,
+          "indexBytes": 2,
+          "triangles": 9816
+        },
+        {
+          "taskId": 97,
+          "generation": 3,
+          "chunk": 7,
+          "coordinate": [
+            3,
+            0,
+            1
+          ],
+          "epoch": 12,
+          "revision": 10,
+          "dependencies": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "inputBytes": 39304,
+          "startedAt": 3711.399999976158,
+          "backend": "transfer-exact",
+          "dispatchAt": 3711.5999999940395,
+          "receivedAt": 3717.699999988079,
+          "inputVoxels": 17811,
+          "quads": 5207,
+          "outputTransferBytes": 906082,
+          "writer": {
+            "allocatedBytes": 906082,
+            "copiedBytes": 0,
+            "scratchBytes": 0,
+            "receiverCopiedBytes": 0
+          },
+          "times": {
+            "haloMs": 0.20000001788139343,
+            "voxelMs": 0.09999999403953552,
+            "meshMs": 5.200000017881393,
+            "clipMs": 0.699999988079071,
+            "packMs": 0,
+            "materializeMs": 0.09999999403953552
+          },
+          "queue": {
+            "enqueuedAt": 3690.699999988079,
+            "pendingChunks": 1,
+            "pendingBytes": 39304,
+            "priority": "visible-edit",
+            "waitMs": 20.900000005960464
+          },
+          "generatedQuads": 5207,
+          "mergeMs": 0,
+          "submittedAt": 4035.5999999940395,
+          "submitStartedAt": 3987.0999999940395,
+          "outputBytes": 834164,
+          "uploadMs": 0.19999998807907104,
+          "dirtyWrites": 8,
+          "reusedMesh": true,
+          "indexBytes": 2,
+          "triangles": 10414
+        }
+      ],
+      "epoch": 12,
+      "discardedMeshes": 1,
+      "scheduler": {
+        "batches": 8,
+        "discarded": 8,
+        "coalesced": 34,
+        "pending": 0,
+        "running": false
+      }
+    },
+    {
+      "mode": "ranges-budgeted",
+      "block": 1,
+      "operation": "edges",
+      "width": 4,
+      "empty": {
+        "meshes": 0,
+        "geometries": 0
+      },
+      "upload": {
+        "mode": "ranges",
+        "budget": {
+          "jobs": 32,
+          "bytes": 131072
+        },
+        "peakJobs": 12,
+        "peakBytes": 22609920,
+        "oversized": 31,
+        "discardedMeshes": 1,
+        "created": 43,
+        "disposed": 43,
+        "reused": 60,
+        "dirtyWrites": 587,
+        "spares": 0,
+        "residentBytes": 0
+      }
+    },
+    {
+      "mode": "ranges-budgeted",
+      "block": 1,
+      "operation": "cleanup",
+      "resources": {
+        "meshes": 0,
+        "geometries": 0
+      },
+      "upload": {
+        "mode": "ranges",
+        "budget": {
+          "jobs": 32,
+          "bytes": 131072
+        },
+        "peakJobs": 12,
+        "peakBytes": 22609920,
+        "oversized": 31,
+        "discardedMeshes": 1,
+        "created": 43,
+        "disposed": 43,
+        "reused": 60,
+        "dirtyWrites": 587,
+        "spares": 0,
+        "residentBytes": 0
+      }
+    }
+  ]
+}

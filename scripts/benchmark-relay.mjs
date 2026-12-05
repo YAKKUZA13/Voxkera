@@ -19,6 +19,7 @@ const { values } = parseArgs({ options: {
   'compare-buffers': { type: 'boolean' },
   'compare-incremental': { type: 'boolean' },
   'compare-scheduler': { type: 'boolean' },
+  'compare-upload': { type: 'boolean' },
   workers: { type: 'string' },
   angle: { type: 'string' },
   channel: { type: 'string' },
@@ -45,6 +46,9 @@ assert.ok(!values['compare-incremental'] || (values.terrain && values.diagnostic
   'Incremental comparisons require terrain diagnostics and their own replay');
 assert.ok(!values['compare-scheduler'] || (values.terrain && values.diagnostics && !values['compare-meshing'] &&
   !values['compare-buffers'] && !values['compare-incremental']), 'Scheduler comparisons require terrain diagnostics and their own replay');
+assert.ok(!values['compare-upload'] || (values.terrain && values.diagnostics && !values['compare-meshing'] &&
+  !values['compare-buffers'] && !values['compare-incremental'] && !values['compare-scheduler']),
+  'Upload comparisons require terrain diagnostics and their own replay');
 const settings = {
   blocks: positiveInt('blocks', values.smoke ? 1 : 7),
   viewport: { width: 1280, height: 800 },
@@ -89,6 +93,13 @@ if (values.terrain) {
     settings.terrainCases = [{ fixture: 'mixed', side: 32 }, { fixture: 'solid', side: 16 }];
     settings.backend = 'transfer-exact';
   }
+  if (values['compare-upload']) {
+    settings.compareUpload = true;
+    settings.smoke = Boolean(values.smoke);
+    settings.workers = positiveInt('workers', 4);
+    assert.ok([2, 4].includes(settings.workers), 'Use --workers=2 or --workers=4');
+    settings.brushSteps = values.smoke ? 5 : 18;
+  }
 } else {
   settings.imports = positiveInt('imports', values.smoke ? 2 : 16);
   if (values.models) settings.batchRepeats = positiveInt('repeats', values.smoke ? 1 : 8);
@@ -114,10 +125,11 @@ const assetHash = assetBytes ? sha256(assetBytes) : undefined;
 const modelReplay = values.models ? await import('./benchmark-models.mjs') : undefined;
 const models = modelReplay?.modelFixtures(assetBytes);
 const terrainReplay = values.terrain ? await import('./benchmark-terrain.mjs') : undefined;
+const uploadReplay = settings.compareUpload ? await import('./benchmark-terrain-upload.mjs') : undefined;
 const files = Object.fromEntries(walk(dist).map(file => [
   path.relative(dist, file).split(path.sep).join('/'), sha256(readFileSync(file)),
 ]));
-const artifactScenario = settings.compareScheduler ? 'scheduler' : settings.compareIncremental ? 'incremental'
+const artifactScenario = settings.compareUpload ? 'terrain-upload' : settings.compareScheduler ? 'scheduler' : settings.compareIncremental ? 'incremental'
   : settings.compareBuffers ? 'mesh-buffers' : settings.compareMeshing ? 'meshing' : scenario;
 const artifacts = path.resolve(root, values.output ?? `artifacts/optimization/${artifactScenario}`);
 mkdirSync(artifacts, { recursive: true });
@@ -295,7 +307,9 @@ try {
   const origin = `http://127.0.0.1:${server.httpServer.address().port}`;
   const record = row => appendFileSync(rawPath, JSON.stringify(row) + '\n');
   for (let block = 1; block <= settings.blocks; block++) {
-    if (settings.compareIncremental) {
+    if (uploadReplay) {
+      blocks.push(await uploadReplay.replayUploadComparison(browser, origin, block, settings, sample, record, output));
+    } else if (settings.compareIncremental) {
       blocks.push(await terrainReplay.replayIncrementalComparison(browser, origin, block, settings, sample, record, output));
     } else if (settings.compareMeshing || settings.compareBuffers || settings.compareScheduler) {
       blocks.push(await terrainReplay.replayMeshingComparison(browser, origin, block, settings, sample, record, output));
@@ -317,6 +331,7 @@ try {
       paired: terrainReplay.summarizeMeshingComparisons(blocks, settings.compareIncremental ? 'full' : settings.compareBuffers ? 'transfer' : 'scalar'),
     } : {}),
     ...(settings.compareScheduler ? { pairedAgainstTransfer: terrainReplay.summarizeMeshingComparisons(blocks, 'transfer-exact') } : {}),
+    ...(uploadReplay ? { paired: uploadReplay.summarizeUploadComparisons(blocks) } : {}),
     environment: {
       node: process.version, os: os.version(), arch: os.arch(), cpu: os.cpus()[0]?.model,
       browser: browserName, browserVersion: browser.version(), channel: values.channel ?? 'playwright', args, ...renderer,
