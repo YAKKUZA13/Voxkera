@@ -7,7 +7,7 @@ import { gunzipSync } from 'node:zlib';
 import { root } from './lib.mjs';
 
 const { values } = parseArgs({ options: {
-  input: { type: 'string' }, base: { type: 'string' }, candidate: { type: 'string' },
+  input: { type: 'string' }, base: { type: 'string' }, candidate: { type: 'string' }, historical: { type: 'string' },
   rounds: { type: 'string' }, output: { type: 'string' },
 } });
 const input = path.resolve(root, values.input ?? 'artifacts/m0-r1');
@@ -15,7 +15,16 @@ const output = path.resolve(root, values.output ?? path.join(input, 'summary.jso
 const expectedRounds = Number(values.rounds ?? 100);
 assert.ok(Number.isSafeInteger(expectedRounds) && expectedRounds > 0);
 const applications = { owl: 'asset-game', models: 'character' };
-const trees = { m0: values.base ?? '../m0-r1-base', v06: values.candidate ?? '../m0-r1-v06' };
+const timingsManifest = JSON.parse(readFileSync(path.join(input, 'manifest.json'), 'utf8'));
+const labels = timingsManifest.manifest.map(revision => revision.label);
+const [baseLabel, candidateLabel] = labels.slice(-2);
+const afterV07 = baseLabel === 'v06' && candidateLabel === 'v07';
+const trees = {
+  ...(afterV07 ? { m0: values.historical ?? '../vox-15-m0' } : {}),
+  [baseLabel]: values.base ?? (afterV07 ? '../vox-15-v06' : '../m0-r1-base'),
+  [candidateLabel]: values.candidate ?? (afterV07 ? '../vox-15-v07' : '../m0-r1-v06'),
+};
+const scenarios = timingsManifest.scenarios ?? ['shared-1', 'unique-1', 'shared-4', 'unique-4', 'shared-16', 'unique-16', 'owl'];
 const rows = readFileSync(path.join(input, 'operations.ndjson'), 'utf8').trim().split('\n').map(line => JSON.parse(line));
 const buckets = new Map(), pairs = new Map();
 const sum = values => values.reduce((total, value) => total + value, 0);
@@ -34,12 +43,13 @@ function group(map, key, value) {
 }
 for (const row of rows) {
   const { revision, scenario, temperature, round } = row;
-  assert.ok(round >= 1 && round <= expectedRounds);
+  assert.ok(Number.isInteger(round) && round >= 1 && round <= expectedRounds);
+  assert.ok(scenarios.includes(scenario) && ['cold', 'warm'].includes(temperature));
   group(buckets, `${scenario}:${temperature}:${revision}`, row);
   group(pairs, `${scenario}:${temperature}:${round}`, row);
 }
-assert.equal(buckets.size, 28);
-assert.equal(pairs.size, 14 * expectedRounds);
+assert.equal(buckets.size, scenarios.length * 2 * labels.length);
+assert.equal(pairs.size, scenarios.length * 2 * expectedRounds);
 const summary = Object.fromEntries([...buckets].sort().map(([key, group]) => {
   assert.equal(group.length, expectedRounds, key);
   const timings = Object.fromEntries(Object.keys(group[0].timings).map(metric => [
@@ -54,6 +64,7 @@ const summary = Object.fromEntries([...buckets].sort().map(([key, group]) => {
     row.events.filter(event => event.phase === 'frame' && Number.isFinite(event.intervalMs) &&
       event.at >= row.marks.start && event.at <= row.marks['ready-render']).map(event => event.intervalMs));
   return [key, { timings, queuedInput: quantiles(queued.map(row => row.timings.input)),
+    ...(group[0].scenario === 'owl' ? { cacheHits: group.filter(row => row.cacheHit).length } : {}),
     longTasks: { count: sum(longTasks.map(tasks => tasks.length)), affectedOperations: longTasks.filter(tasks => tasks.length).length,
       durations: quantiles(longTasks.flat()), totalMsPerOperation: quantiles(longTasks.map(sum)) },
     maxFrameInterval: quantiles(steadyFrames.filter(frames => frames.length).map(frames => Math.max(...frames))),
@@ -68,17 +79,23 @@ const summary = Object.fromEntries([...buckets].sort().map(([key, group]) => {
       drawnIndexBuffers: quantiles(group.map(row => row.upload.drawnIndexBuffers)) },
   }];
 }));
-const deltas = new Map();
+const deltas = new Map(), historicalDeltas = new Map();
 for (const [key, group] of pairs) {
-  assert.equal(group.length, 2, key);
-  const base = group.find(row => row.revision === 'm0');
-  const candidate = group.find(row => row.revision === 'v06');
+  assert.equal(group.length, labels.length, key);
+  const [base, candidate] = labels.slice(-2).map(label => group.find(row => row.revision === label));
   assert.ok(base && candidate, key);
-  assert.equal(candidate.upload.bytes, base.upload.bytes, key);
-  if (base.batch) assert.deepEqual(candidate.batch.output, base.batch.output, key);
-  groupDeltas(base, candidate);
+  for (const row of group) {
+    if (Boolean(row.cacheHit) === Boolean(base.cacheHit)) assert.equal(row.upload.bytes, base.upload.bytes, key);
+    if (base.batch) assert.deepEqual(row.batch.output, base.batch.output, key);
+  }
+  groupDeltas(deltas, base, candidate);
+  if (labels.length === 3) {
+    const historical = group.find(row => row.revision === labels[0]);
+    assert.ok(historical, key);
+    groupDeltas(historicalDeltas, historical, base);
+  }
 }
-function groupDeltas(base, candidate) {
+function groupDeltas(deltas, base, candidate) {
   const key = `${base.scenario}:${base.temperature}`;
   for (const metric of ['ready', 'input', 'firstVisible']) {
     if (Number.isFinite(base.timings[metric]) && Number.isFinite(candidate.timings[metric])) {
@@ -157,7 +174,6 @@ function profile(label) {
   return { cpuTop: top(cpuSources, 'selfMs'), gc: { cold: gc(starts[0], ends[0]), warm: gc(starts[1], ends[1]) },
     sampling: { intervalBytes: 8192, samples: heap.samples.length, bytes: sum(allocations.values()), top: top(allocations, 'bytes') } };
 }
-const timingsManifest = JSON.parse(readFileSync(path.join(input, 'manifest.json'), 'utf8'));
 const profileFiles = readdirSync(input).filter(file => file.endsWith('.cpuprofile.gz'));
 const profiles = Object.fromEntries(profileFiles.map(file => {
   const label = file.slice(0, -'.cpuprofile.gz'.length);
@@ -170,6 +186,9 @@ if (profileFiles.length) {
 }
 writeFileSync(output, JSON.stringify({
   ...timingsManifest, rounds: expectedRounds, operations: rows.length, summary,
-  pairedDeltas: Object.fromEntries([...deltas].sort().map(([key, values]) => [key, pairedStats(values)])), profiles,
+  pairedDeltas: Object.fromEntries([...deltas].sort().map(([key, values]) => [key, pairedStats(values)])),
+  ...(historicalDeltas.size ? { historicalPairedDeltas: Object.fromEntries([...historicalDeltas].sort()
+    .map(([key, values]) => [key, pairedStats(values)])) } : {}),
+  profiles,
 }, null, 2) + '\n');
 console.log(`Summarized ${rows.length} operations and ${profileFiles.length} profile sets into ${output}`);

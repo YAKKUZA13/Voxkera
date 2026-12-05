@@ -14,23 +14,29 @@ import { installRenderProbe } from './m0-r1-render-probe.mjs';
 import { root, walk } from './lib.mjs';
 
 const { values } = parseArgs({ options: {
-  base: { type: 'string' }, candidate: { type: 'string' }, rounds: { type: 'string' },
+  base: { type: 'string' }, candidate: { type: 'string' }, historical: { type: 'string' }, rounds: { type: 'string' },
   channel: { type: 'string' }, output: { type: 'string' }, profiles: { type: 'boolean' }, resume: { type: 'boolean' },
-  'accept-runner-change': { type: 'boolean' },
+  'accept-runner-change': { type: 'boolean' }, 'after-v07': { type: 'boolean' }, 'low-power-gpu': { type: 'boolean' },
 } });
-const revisions = [
+const revisions = (values['after-v07'] ? [
+  { label: 'm0', hash: 'd3cfcb6e0b4ce06fddc7de651c5ba9a14abe8750', location: values.historical ?? '../vox-15-m0' },
+  { label: 'v06', hash: '623d1cca482a85764b255eb872544cef087c30df', location: values.base ?? '../vox-15-v06' },
+  { label: 'v07', hash: 'de2377e13e65f408c20b0e80b7dac939940d1fbe', location: values.candidate ?? '../vox-15-v07' },
+] : [
   { label: 'm0', hash: 'd3cfcb6e0b4ce06fddc7de651c5ba9a14abe8750', location: values.base ?? '../m0-r1-base' },
   { label: 'v06', hash: '623d1cca482a85764b255eb872544cef087c30df', location: values.candidate ?? '../m0-r1-v06' },
-].map(revision => ({ ...revision, location: path.resolve(root, revision.location) }));
+]).map(revision => ({ ...revision, location: path.resolve(root, revision.location) }));
 const rounds = Number(values.rounds ?? 100);
 assert.ok(Number.isSafeInteger(rounds) && rounds > 0);
-const output = path.resolve(root, values.output ?? 'artifacts/m0-r1');
+const output = path.resolve(root, values.output ?? (values['after-v07'] ? 'artifacts/vox-15' : 'artifacts/m0-r1'));
 mkdirSync(output, { recursive: true });
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const assetPaths = { models: 'characters/black-gold-knight.json', relay: 'assets/studio-owl.json' };
 const directories = { models: 'character', relay: 'asset-game' };
 const cases = [1, 4, 16].flatMap(count => ['shared', 'unique'].map(mode => ({ type: 'models', count, mode, key: `${mode}-${count}` })));
 cases.push({ type: 'relay', key: 'owl' });
+const profileCases = cases.filter(scenario => ['owl', 'shared-16', 'unique-16'].includes(scenario.key));
+const scenarios = values.profiles || values['after-v07'] ? profileCases : cases;
 const files = revision => Object.fromEntries(walk(revision).map(file => [
   path.relative(revision, file).split(path.sep).join('/'), sha(readFileSync(file)),
 ]));
@@ -51,8 +57,10 @@ function assertCheckout(revision) {
   return { label: revision.label, hash: revision.hash, lockHash, applications };
 }
 const manifest = revisions.map(assertCheckout);
-assert.equal(manifest[0].lockHash, manifest[1].lockHash);
-for (const name of Object.keys(directories)) assert.equal(manifest[0].applications[name].assetHash, manifest[1].applications[name].assetHash);
+for (const revision of manifest.slice(1)) {
+  assert.equal(revision.lockHash, manifest[0].lockHash);
+  for (const name of Object.keys(directories)) assert.equal(revision.applications[name].assetHash, manifest[0].applications[name].assetHash);
+}
 const asset = name => readFileSync(path.join(revisions[0].location, 'examples', directories[name], 'dist', assetPaths[name]));
 const fixtures = (await import(pathToFileURL(path.join(revisions[0].location, 'scripts/benchmark-models.mjs')).href)).modelFixtures(asset('models'));
 const owl = { name: 'studio-owl.json', mimeType: 'application/json', buffer: asset('relay') };
@@ -155,21 +163,29 @@ async function relay(page, setup, diagnostic) {
   const input = events.find(event => event.operation === 'input');
   const rendered = events.find(event => event.task === input?.task && event.phase === 'input-rendered');
   assert.ok(rendered && input.code === 'ArrowUp', JSON.stringify(events));
-  const upload = await page.evaluate(({ hashed, template }) => window.__m0Render.finish(hashed, template, 12),
-    { hashed: marks.hashed, template: marks['template-created'] });
+  const cacheHit = Number.isFinite(marks['cache-hit']);
+  const upload = await page.evaluate(({ from, to, frames }) => window.__m0Render.finish(from, to, frames),
+    { from: marks.hashed, to: cacheHit ? marks['cache-hit'] : marks['template-created'], frames: cacheHit ? 0 : 12 });
   if (diagnostic) await page.evaluate(() => performance.mark('m0-operation-end'));
-  assert.ok(upload.bytes > 0 && (upload.firstVisibleAt === null || upload.firstVisibleAt >= marks.accepted), JSON.stringify({ upload, marks }));
+  if (cacheHit) {
+    assert.equal(marks['template-created'], undefined);
+    assert.equal(upload.bytes, 0);
+    assert.equal(upload.firstVisibleAt, null);
+  } else {
+    assert.ok(upload.bytes > 0 && (upload.firstVisibleAt === null || upload.firstVisibleAt >= marks.accepted), JSON.stringify({ upload, marks }));
+  }
   const state = await page.evaluate(() => window.__relay.state());
   for (const key of ['sourceHash', 'meshes', 'nodes', 'materials', 'geometries']) assert.equal(state[key], setup.state[key]);
   assert.equal(state.instances, 3);
   assert.equal(state.geometryShared, true);
-  return { marks, input, rendered, upload, timeOrigin: setup.timeOrigin, events,
+  return { marks, input, rendered, upload, cacheHit, timeOrigin: setup.timeOrigin, events,
     timings: {
       ready: marks['ready-render'] - marks.start, input: rendered.at - input.eventAt,
       inputQueue: input.at - input.eventAt, firstVisible: upload.firstVisibleAt === null ? null : upload.firstVisibleAt - marks.start,
       accepted: marks.accepted - marks.start, fileRead: marks['file-read'] - marks.start,
-      parse: marks.validated - marks.decoded, compile: marks.compiled - marks.validated,
-      hash: marks.hashed - marks.compiled, template: marks['template-created'] - marks.hashed,
+      parse: cacheHit ? null : marks.validated - marks.decoded, compile: cacheHit ? null : marks.compiled - marks.validated,
+      hash: marks.hashed - (cacheHit ? marks['file-read'] : marks.compiled),
+      template: cacheHit ? null : marks['template-created'] - marks.hashed,
       glUpload: upload.submitMs,
     }, queuedBeforeAccept: input.eventAt >= marks.start && input.eventAt <= marks.accepted,
   };
@@ -201,7 +217,10 @@ async function models(page, scenario, verify, diagnostic) {
   assert.equal(batch.remainingInstances, 0);
   assert.deepEqual(batch.afterDisposal, batch.baseline);
   for (const model of batch.models) assert.equal(model.activeMeshes, model.geometries);
-  assert.ok(upload.firstVisibleAt >= batch.acceptedAt && upload.bytes > 0, JSON.stringify(upload));
+  assert.ok(upload.bytes > 0, JSON.stringify(upload));
+  if (upload.firstVisibleAt !== null || !values['after-v07']) {
+    assert.ok(upload.firstVisibleAt >= batch.acceptedAt, JSON.stringify(upload));
+  }
   assert.equal(batch.output.geometryBytes, upload.bytes, 'WebGL geometry bytes differ from Babylon stats');
   if (verify) {
     for (const [index, fingerprints] of batch.fingerprints.entries()) {
@@ -214,13 +233,16 @@ async function models(page, scenario, verify, diagnostic) {
   }
   const { input } = batch.load;
   assert.ok(input?.renderedAt >= input?.handledAt, JSON.stringify(batch.load));
+  const queuedBeforeAccept = input.at >= batch.startedAt && input.at <= batch.acceptedAt;
+  if (scenario.key === 'unique-16') assert.ok(queuedBeforeAccept, 'Input must arrive during the unique model batch');
   const sum = name => batch.jobs.reduce((value, job) => value + job.timing[name], 0);
   const timings = { ready: batch.readyRenderAt - batch.startedAt, input: input.renderedAt - input.at,
-    inputQueue: input.handledAt - input.at, firstVisible: upload.firstVisibleAt - batch.startedAt,
+    inputQueue: input.handledAt - input.at,
+    firstVisible: upload.firstVisibleAt === null ? null : upload.firstVisibleAt - batch.startedAt,
     accepted: batch.acceptedAt - batch.startedAt, compile: batch.compiledAt - batch.startedAt,
     clone: sum('cloneMs'), meshing: sum('meshingMs'), partition: sum('partitionMs'),
     submit: sum('submitMs'), instantiate: batch.acceptedAt - batch.templatesReadyAt, glUpload: upload.submitMs };
-  return { batch, upload, timeOrigin, timings, queuedBeforeAccept: input.at >= batch.startedAt && input.at <= batch.acceptedAt };
+  return { batch, upload, timeOrigin, timings, queuedBeforeAccept };
 }
 
 async function replay(browser, revision, scenario, url, round, diagnostic) {
@@ -262,13 +284,15 @@ try {
       servers.set(`${revision.label}:${name}`, await serve(revision, name));
     }
   }
-  browser = await chromium.launch({ channel: values.channel ?? 'msedge', headless: true });
+  const browserArgs = values['low-power-gpu'] ? ['--force_low_power_gpu'] : [];
+  browser = await chromium.launch({ channel: values.channel ?? 'msedge', headless: true, args: browserArgs });
   const cdp = await browser.newBrowserCDPSession();
   const { gpu } = await cdp.send('SystemInfo.getInfo');
   await cdp.detach();
   const environment = { browser: browser.version(), channel: values.channel ?? 'msedge', renderer: gpu.auxAttributes?.glRenderer,
     cpu: os.cpus()[0].model, os: os.version(), node: process.version, viewport: [1280, 800], dpr: 1 };
-  const lock = { manifest, environment, runner: Object.fromEntries(['probe-m0-r1.mjs', 'm0-r1-render-probe.mjs']
+  const lock = { manifest, environment, ...(browserArgs.length ? { browserArgs } : {}),
+    scenarios: scenarios.map(scenario => scenario.key), runner: Object.fromEntries(['probe-m0-r1.mjs', 'm0-r1-render-probe.mjs']
     .map(name => [name, sha(readFileSync(new URL(name, import.meta.url)))])) };
   const manifestName = values.profiles ? 'profile-manifest.json' : 'manifest.json';
   if (values.resume) {
@@ -282,14 +306,14 @@ try {
         { operations: previousRows.length, runner: previous.runner }] });
     }
   } else writeJson(manifestName, lock);
-  // Use the same case order in each pair and reverse the revision order every round/case.
-  const profileCases = cases.filter(scenario => ['owl', 'shared-16', 'unique-16'].includes(scenario.key));
-  const scenarios = values.profiles ? profileCases : cases;
+  // Give each revision each position across the rounds, using the same case for the whole group.
   for (let round = 1; round <= (values.profiles ? 1 : rounds); round++) {
     let measured = false;
+    const shift = revisions.length === 2 ? 0 : (round - 1) % revisions.length;
+    const rotated = [...revisions.slice(shift), ...revisions.slice(0, shift)];
     for (let index = 0; index < scenarios.length; index++) {
       const scenario = scenarios[(index + round - 1) % scenarios.length];
-      const order = (round + index) % 2 ? revisions : revisions.toReversed();
+      const order = (round + index) % 2 ? rotated : rotated.toReversed();
       for (const revision of order) {
         if (completed.has(`${round}:${revision.label}:${scenario.key}`)) continue;
         const { url } = servers.get(`${revision.label}:${scenario.type}`);
@@ -298,7 +322,7 @@ try {
         measured = true;
       }
     }
-    if (measured) console.log(`M0-R1 ${values.profiles ? 'profiles' : 'timing'} round ${round}/${values.profiles ? 1 : rounds}`);
+    if (measured) console.log(`${values['after-v07'] ? 'VOX-15' : 'M0-R1'} ${values.profiles ? 'profiles' : 'timing'} round ${round}/${values.profiles ? 1 : rounds}`);
   }
 } finally {
   await browser?.close();
