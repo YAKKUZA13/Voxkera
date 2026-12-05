@@ -1,0 +1,81 @@
+{
+  "caseId": "94023e059e81",
+  "mode": "cdp",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 20418.530899999983,
+  "usage": {
+    "input_tokens": 97604,
+    "cached_input_tokens": 67712,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 497,
+    "reasoning_output_tokens": 118
+  },
+  "answer": {
+    "cause": "The narrowest supported anomaly is excess buffer allocation: allocation.buffers rises from 1 to 62 and returns to 1, alongside increased input delay. Allocation churn is a plausible contributor; its origin and any garbage-collection involvement are undetermined because those signals are missing, not zero. Cleanup, upload, scheduling, and publication observations show no corresponding increase.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "allocation.bytes",
+        "value": 262144
+      },
+      {
+        "window": "incident",
+        "field": "allocation.bytes",
+        "value": 16252928
+      },
+      {
+        "window": "recovery",
+        "field": "allocation.bytes",
+        "value": 262144
+      },
+      {
+        "window": "baseline",
+        "field": "input.handlerWaitMs",
+        "value": 31.2
+      },
+      {
+        "window": "incident",
+        "field": "input.handlerWaitMs",
+        "value": 60.1
+      }
+    ],
+    "verification": "Repeat the same workload with allocation-stack and garbage-collection tracing enabled; identify the extra buffer allocations and check whether their execution or collection overlaps the input-handler wait."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

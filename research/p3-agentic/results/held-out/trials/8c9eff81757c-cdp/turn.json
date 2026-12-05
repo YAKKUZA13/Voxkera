@@ -1,0 +1,81 @@
+{
+  "caseId": "8c9eff81757c",
+  "mode": "cdp",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 21419.56379999999,
+  "usage": {
+    "input_tokens": 115276,
+    "cached_input_tokens": 90112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 509,
+    "reasoning_output_tokens": 88
+  },
+  "answer": {
+    "cause": "The incident shows redundant upload amplification: upload calls rise from 1 to 11 and bytes from 32768 to 360448, while distinct payload bytes remain 32768 across all windows. Recovery returns to one upload. The underlying trigger is undetermined because upload initiator traces are missing; missing traces are not zero activity.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "upload.calls",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "upload.calls",
+        "value": 11
+      },
+      {
+        "window": "incident",
+        "field": "upload.bytes",
+        "value": 360448
+      },
+      {
+        "window": "incident",
+        "field": "upload.distinctPayloadBytes",
+        "value": 32768
+      },
+      {
+        "window": "recovery",
+        "field": "upload.calls",
+        "value": 1
+      }
+    ],
+    "verification": "Repeat the same workload with an initiator stack and payload hash recorded for each upload; check whether the same payload is uploaded 11 times and identify the repeated caller."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

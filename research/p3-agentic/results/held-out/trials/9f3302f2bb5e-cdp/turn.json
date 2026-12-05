@@ -1,0 +1,66 @@
+{
+  "caseId": "9f3302f2bb5e",
+  "mode": "cdp",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 27264.696599999996,
+  "usage": {
+    "input_tokens": 126736,
+    "cached_input_tokens": 96640,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 325,
+    "reasoning_output_tokens": 22
+  },
+  "answer": {
+    "cause": "Transient scheduling unfairness: newer jobs overtook waiting jobs during the incident, consistent with starvation. The underlying scheduler defect is undetermined. Overtakes and oldest wait were explicitly zero in baseline and recovery; scheduler implementation signals were absent, not zero.",
+    "evidence": [
+      {
+        "window": "incident",
+        "field": "scheduling.overtakes",
+        "value": 9
+      },
+      {
+        "window": "incident",
+        "field": "scheduling.oldestWaitMs",
+        "value": 92.9
+      }
+    ],
+    "verification": "Repeat the same workload while recording job enqueue and dispatch order; check whether newer jobs repeatedly dispatch before the oldest waiting job."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

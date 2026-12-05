@@ -1,0 +1,66 @@
+{
+  "caseId": "9f3302f2bb5e",
+  "mode": "dom",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 23401.578100000013,
+  "usage": {
+    "input_tokens": 102084,
+    "cached_input_tokens": 46976,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 346,
+    "reasoning_output_tokens": 72
+  },
+  "answer": {
+    "cause": "Undetermined. The returned baseline summary alone cannot establish the cause of the abnormal replay. Incident and recovery signals were not available in readable output; missing signals must not be interpreted as zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "overview.operationMs",
+        "value": 350.7
+      },
+      {
+        "window": "baseline",
+        "field": "overview.inputToFrameMs",
+        "value": 32.7
+      }
+    ],
+    "verification": "Repeat the same workload while capturing readable baseline, incident, and recovery diagnostics, then compare operation timing and completed-job counts across all three windows."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

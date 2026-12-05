@@ -1,0 +1,367 @@
+{
+  "utc": "2026-12-05T15:17:14.289Z",
+  "fingerprints": {
+    "analyze.mjs": "f261d482367fc6d86d39a19e8dc5d63b80147e5e2215f9536acec037278dafc0",
+    "judge.mjs": "b37618a463238e692c8d57e5d5f9db1f5e67174268690cb9e967ba44ad256dd1",
+    "protocol.mjs": "9dfc022081c0dfe886957bc96bfd4d3f8fd79cdaf48f2c185d1e53508a9542fd",
+    "diagnosis.txt": "e5c4eede1716afc7afbfa69a4f2673eafd3263894aee68dcec6c39c264b895ea",
+    "answer.schema.json": "397c6188ee6bc71dda3c441b129c1534ab24af97ba6b21ceb218f1781add3050"
+  },
+  "checks": [
+    {
+      "id": "3602a3b67206",
+      "family": "allocation",
+      "observed": [
+        262144,
+        15728640,
+        262144
+      ],
+      "predicted": "allocation"
+    },
+    {
+      "id": "3a6dc293a853",
+      "family": "main",
+      "observed": [
+        0,
+        120,
+        0
+      ],
+      "predicted": "main"
+    },
+    {
+      "id": "3e06d4d92f91",
+      "family": "upload",
+      "observed": [
+        1,
+        11,
+        1
+      ],
+      "predicted": "upload"
+    },
+    {
+      "id": "6eba4e2ee17f",
+      "family": "queue",
+      "observed": [
+        0,
+        9,
+        0
+      ],
+      "predicted": "queue"
+    },
+    {
+      "id": "9f64c25ff0c5",
+      "family": "resources",
+      "observed": [
+        0,
+        28,
+        0
+      ],
+      "predicted": "resources"
+    },
+    {
+      "id": "c664318f98a1",
+      "family": "prepared",
+      "observed": [
+        1,
+        10,
+        1
+      ],
+      "predicted": "prepared"
+    }
+  ],
+  "budget": {
+    "calls": 4,
+    "ms": 90000,
+    "parallel": 4
+  },
+  "schedule": [
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "00297f08ac6f",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "1ad4342b867a",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "22db5ed39eb5",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "3a5063497189",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "74e45d0f83f4",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "80fa7f552bac",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "8c9eff81757c",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "webmcp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "dom",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "dom-json",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "93dfb0cab8fb",
+      "mode": "cdp",
+      "model": "gpt-6.2-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "94023e059e81",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "966089c909a5",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "9f3302f2bb5e",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "low"
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "webmcp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "dom",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "dom-json",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    },
+    {
+      "caseId": "dbf3023887bb",
+      "mode": "cdp",
+      "model": "gpt-6.1-sol",
+      "effort": "medium"
+    }
+  ]
+}

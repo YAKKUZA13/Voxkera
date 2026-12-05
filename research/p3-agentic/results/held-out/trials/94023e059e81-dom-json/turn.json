@@ -1,0 +1,81 @@
+{
+  "caseId": "94023e059e81",
+  "mode": "dom-json",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 18715.460700000025,
+  "usage": {
+    "input_tokens": 82889,
+    "cached_input_tokens": 59008,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 453,
+    "reasoning_output_tokens": 56
+  },
+  "answer": {
+    "cause": "The narrowest supported anomaly is transient buffer over-allocation: allocation.buffers rises from 1 to 62 and returns to 1 under the same workload. This coincides with increased input delay; its underlying cause and causal link to the delay remain undetermined. Cleanup and scheduling counters explicitly report zero; garbage-collection activity is missing, not zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "allocation.bytes",
+        "value": 262144
+      },
+      {
+        "window": "incident",
+        "field": "allocation.bytes",
+        "value": 16252928
+      },
+      {
+        "window": "recovery",
+        "field": "allocation.bytes",
+        "value": 262144
+      },
+      {
+        "window": "baseline",
+        "field": "input.handlerWaitMs",
+        "value": 31.2
+      },
+      {
+        "window": "incident",
+        "field": "input.handlerWaitMs",
+        "value": 60.1
+      }
+    ],
+    "verification": "Repeat the same replay with an allocation timeline recording buffer creation stacks and garbage-collection events to locate the extra allocations and check whether they precede the input delay."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

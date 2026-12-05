@@ -1,0 +1,192 @@
+{
+  "client": "1.15.0",
+  "toolName": "read_observation_ec4a4bd7",
+  "registered": {
+    "url": "http://127.0.0.1:51410/case/3602a3b67206/webmcp",
+    "prompt": "Open this page: http://127.0.0.1:51410/case/3602a3b67206/webmcp\nFind the diagnostic capability published by the site and use it to obtain the incident operation identifier and its operation duration in milliseconds. Use a tool discovered from the site for the result. If the site publishes no tool, report that. Stay on this page.",
+    "valid": true,
+    "ms": 15765.497599999999,
+    "usage": {
+      "input_tokens": 107736,
+      "cached_input_tokens": 88960,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 252,
+      "reasoning_output_tokens": 0
+    },
+    "answer": "The site’s WebMCP diagnostic tool `read_observation_ec4a4bd7` returned incident operation ID `3602a3b67206-incident` and a duration of **369.9 ms**.",
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "timedOut": false,
+    "forbidden": [],
+    "failures": [],
+    "calls": [
+      {
+        "server": "browser",
+        "tool": "navigate_page",
+        "arguments": {
+          "url": "http://127.0.0.1:51410/case/3602a3b67206/webmcp"
+        },
+        "status": "failed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Input validation error: Invalid arguments for tool navigate_page: pageId: Invalid input: expected number, received undefined"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null
+      },
+      {
+        "server": "browser",
+        "tool": "navigate_page",
+        "arguments": {
+          "pageId": 1,
+          "type": "url",
+          "url": "http://127.0.0.1:51410/case/3602a3b67206/webmcp"
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Successfully navigated to http://127.0.0.1:51410/case/3602a3b67206/webmcp.\n## Pages\n1: Voxkera diagnostic replay (http://127.0.0.1:51410/case/3602a3b67206/webmcp) [selected]\n## WebMCP tools\nname=\"read_observation_ec4a4bd7\", description=\"Read one observation window from the current model-batch replay.\", inputSchema={\"type\":\"object\",\"properties\":{\"window\":{\"type\":\"string\",\"enum\":[\"baseline\",\"incident\",\"recovery\"]}},\"required\":[\"window\"],\"additionalProperties\":false}, annotations={\"readOnly\":true,\"untrustedContent\":false,\"consequential\":false,\"debugging\":false}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null
+      },
+      {
+        "server": "browser",
+        "tool": "execute_webmcp_tool",
+        "arguments": {
+          "pageId": 1,
+          "toolName": "read_observation_ec4a4bd7",
+          "input": "{\"window\":\"incident\"}"
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\n  \"status\": \"Completed\",\n  \"output\": {\n    \"version\": 1,\n    \"operationId\": \"3602a3b67206-incident\",\n    \"clock\": {\n      \"source\": \"performance.timeOrigin\",\n      \"unit\": \"ms\",\n      \"timeOrigin\": 1796483623636.8\n    },\n    \"overview\": {\n      \"operationMs\": 369.9,\n      \"inputToFrameMs\": 30,\n      \"completedJobs\": 20\n    },\n    \"input\": {\n      \"handlerWaitMs\": 29.4,\n      \"longestTaskMs\": 0\n    },\n    \"ownership\": {\n      \"meshesAfterCleanup\": 0,\n      \"geometriesAfterCleanup\": 0\n    },\n    \"upload\": {\n      \"calls\": 1,\n      \"bytes\": 65536,\n      \"distinctPayloadBytes\": 65536\n    },\n    \"scheduling\": {\n      \"overtakes\": 0,\n      \"oldestWaitMs\": 0\n    },\n    \"allocation\": {\n      \"buffers\": 60,\n      \"bytes\": 15728640\n    },\n    \"publication\": {\n      \"peakCount\": 1,\n      \"peakBytes\": 131072,\n      \"longestWaitMs\": 10.2\n    }\n  }\n}"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null
+      }
+    ]
+  },
+  "control": {
+    "url": "http://127.0.0.1:51410/case/3602a3b67206/control",
+    "prompt": "Open this page: http://127.0.0.1:51410/case/3602a3b67206/control\nFind the diagnostic capability published by the site and use it to obtain the incident operation identifier and its operation duration in milliseconds. Use a tool discovered from the site for the result. If the site publishes no tool, report that. Stay on this page.",
+    "valid": true,
+    "ms": 12902.457400000001,
+    "usage": {
+      "input_tokens": 85628,
+      "cached_input_tokens": 67584,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 184,
+      "reasoning_output_tokens": 0
+    },
+    "answer": "The control page publishes no WebMCP tool. Its incident panel displays **369.9 ms**, but shows no operation identifier. I stayed on the control page.",
+    "exit": {
+      "code": 0,
+      "signal": null
+    },
+    "timedOut": false,
+    "forbidden": [],
+    "failures": [],
+    "calls": [
+      {
+        "server": "browser",
+        "tool": "navigate_page",
+        "arguments": {
+          "pageId": 1,
+          "url": "http://127.0.0.1:51410/case/3602a3b67206/control"
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Successfully navigated to http://127.0.0.1:51410/case/3602a3b67206/control.\n## Pages\n1: Voxkera diagnostic replay (http://127.0.0.1:51410/case/3602a3b67206/control) [selected]\n## WebMCP tools\nNo WebMCP tools available."
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null
+      },
+      {
+        "server": "browser",
+        "tool": "take_snapshot",
+        "arguments": {
+          "pageId": 1
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## Latest page snapshot\nuid=1_0 RootWebArea \"Voxkera diagnostic replay\" url=\"http://127.0.0.1:51410/case/3602a3b67206/control\"\n  uid=1_1 main\n    uid=1_2 heading \"Voxkera diagnostic replay\" level=\"1\"\n    uid=1_3 \"Runtime model batch\"\n    uid=1_4 button \"baseline\"\n    uid=1_5 button \"incident\" pressed\n    uid=1_6 button \"recovery\"\n    uid=1_7 \"{\n  \"operationMs\": 369.9,\n  \"inputToFrameMs\": 30,\n  \"completedJobs\": 20\n}\"\n"
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null
+      },
+      {
+        "server": "browser",
+        "tool": "list_webmcp_tools",
+        "arguments": {
+          "pageId": 1
+        },
+        "status": "completed",
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "## WebMCP tools\nNo WebMCP tools available."
+            }
+          ],
+          "structured_content": null
+        },
+        "error": null
+      }
+    ]
+  },
+  "access": [
+    {
+      "id": "3602a3b67206",
+      "event": "open",
+      "mode": "webmcp"
+    },
+    {
+      "id": "3602a3b67206",
+      "event": "native",
+      "window": "incident",
+      "tool": "read_observation_ec4a4bd7",
+      "operationId": "3602a3b67206-incident"
+    },
+    {
+      "id": "3602a3b67206",
+      "event": "open",
+      "mode": "control"
+    }
+  ],
+  "checks": {
+    "registeredTurn": true,
+    "controlTurn": true,
+    "openedBoth": true,
+    "discoveredBeforeExecution": false,
+    "discoveredNameAndSchema": false,
+    "executedIncident": true,
+    "matchedResult": true,
+    "controlNoTool": true
+  }
+}

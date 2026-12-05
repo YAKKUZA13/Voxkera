@@ -1,0 +1,74 @@
+{
+  "caseId": "22db5ed39eb5",
+  "mode": "dom",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 17797.696900000003,
+  "usage": {
+    "input_tokens": 138303,
+    "cached_input_tokens": 89728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 380,
+    "reasoning_output_tokens": 40
+  },
+  "answer": {
+    "cause": "Undetermined. The reported batch duration was similar in the baseline and incident windows. The diagnostic overview omits per-job and per-stage timings, so those signals are unavailable and cannot be treated as zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "overview.operationMs",
+        "value": 411.1
+      },
+      {
+        "window": "incident",
+        "field": "overview.operationMs",
+        "value": 409.3
+      }
+    ],
+    "verification": "Replay the same workload with each job's enqueue, start, and completion timestamps captured. Compare queue wait and execution time between normal and abnormal runs to identify where they first diverge."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

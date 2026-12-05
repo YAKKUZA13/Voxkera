@@ -1,0 +1,76 @@
+{
+  "caseId": "966089c909a5",
+  "mode": "dom-json",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 21037.010700000013,
+  "usage": {
+    "input_tokens": 75576,
+    "cached_input_tokens": 46976,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 316,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "The narrowest supported cause is incomplete mesh/geometry cleanup during the incident: objects remain after cleanup, while both counts are zero in baseline and recovery. The specific cleanup defect is undetermined; cleanup traces are missing, not zero.",
+    "evidence": [
+      {
+        "window": "incident",
+        "field": "ownership.meshesAfterCleanup",
+        "value": 42
+      },
+      {
+        "window": "incident",
+        "field": "ownership.geometriesAfterCleanup",
+        "value": 21
+      },
+      {
+        "window": "baseline",
+        "field": "ownership.meshesAfterCleanup",
+        "value": 0
+      },
+      {
+        "window": "recovery",
+        "field": "ownership.geometriesAfterCleanup",
+        "value": 0
+      }
+    ],
+    "verification": "Repeat the same workload with object-level ownership and cleanup tracing; check which meshes and geometries remain after cleanup and identify their unexecuted or ineffective release step."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

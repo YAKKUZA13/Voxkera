@@ -1,0 +1,76 @@
+{
+  "caseId": "8c9eff81757c",
+  "mode": "webmcp",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 18176.62150000001,
+  "usage": {
+    "input_tokens": 107535,
+    "cached_input_tokens": 74368,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 387,
+    "reasoning_output_tokens": 90
+  },
+  "answer": {
+    "cause": "Transient redundant uploading: incident upload calls increased to 11 from 1 before and after, while distinctPayloadBytes stayed at 32768. The triggering mechanism is undetermined; upload identities and call stacks are missing, not zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "upload.calls",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "upload.calls",
+        "value": 11
+      },
+      {
+        "window": "incident",
+        "field": "upload.distinctPayloadBytes",
+        "value": 32768
+      },
+      {
+        "window": "recovery",
+        "field": "upload.calls",
+        "value": 1
+      }
+    ],
+    "verification": "Repeat the same workload with each upload's payload hash and caller stack recorded; check whether the 11 calls resend identical payloads and identify their initiating caller."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

@@ -1,0 +1,74 @@
+{
+  "caseId": "74e45d0f83f4",
+  "mode": "dom",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 19333.545999999988,
+  "usage": {
+    "input_tokens": 157247,
+    "cached_input_tokens": 101632,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 378,
+    "reasoning_output_tokens": 51
+  },
+  "answer": {
+    "cause": "Undetermined. The returned overview shows lower incident latency than baseline, but contains no signal identifying the replay mechanism or its failure. Missing diagnostic signals are unknown, not zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "overview.operationMs",
+        "value": 422.8
+      },
+      {
+        "window": "incident",
+        "field": "overview.operationMs",
+        "value": 373.6
+      }
+    ],
+    "verification": "Repeat the same workload with a per-batch trace recording batch IDs and replay trigger reasons, then inspect the first repeated batch to identify what triggered it."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

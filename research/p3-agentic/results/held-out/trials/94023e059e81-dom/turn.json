@@ -1,0 +1,90 @@
+{
+  "caseId": "94023e059e81",
+  "mode": "dom",
+  "model": "gpt-6.1-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 26390.654500000004,
+  "usage": {
+    "input_tokens": 193566,
+    "cached_input_tokens": 133632,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 548,
+    "reasoning_output_tokens": 181
+  },
+  "answer": {
+    "cause": "Undetermined. The readable baseline alone cannot establish the cause. Incident and recovery signals are unavailable, not zero; subsequent reads returned “Tool budget exhausted.”",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "overview.operationMs",
+        "value": 485.2
+      },
+      {
+        "window": "baseline",
+        "field": "overview.inputToFrameMs",
+        "value": 31.8
+      }
+    ],
+    "verification": "In a fresh diagnostic session, capture readable baseline, incident, and recovery observations once each, then compare operationMs, inputToFrameMs, and completedJobs across the same workload."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "failed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "failed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

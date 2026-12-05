@@ -1,0 +1,66 @@
+{
+  "caseId": "93dfb0cab8fb",
+  "mode": "dom-json",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 20873.397100000002,
+  "usage": {
+    "input_tokens": 63407,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 247,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "The incident was isolated to incomplete cleanup of meshes and geometries. Both post-cleanup counts returned to zero in recovery. The windows provide no signal identifying the retaining owner.",
+    "evidence": [
+      {
+        "window": "incident",
+        "field": "ownership.meshesAfterCleanup",
+        "value": 70
+      },
+      {
+        "window": "recovery",
+        "field": "ownership.meshesAfterCleanup",
+        "value": 0
+      }
+    ],
+    "verification": "Capture a browser heap snapshot immediately after cleanup in a replay that shows the anomaly, then inspect the retaining paths for the surviving meshes and geometries."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

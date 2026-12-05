@@ -1,0 +1,66 @@
+{
+  "caseId": "00297f08ac6f",
+  "mode": "cdp",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 15548.883800000001,
+  "usage": {
+    "input_tokens": 84379,
+    "cached_input_tokens": 62592,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 356,
+    "reasoning_output_tokens": 61
+  },
+  "answer": {
+    "cause": "The incident showed a scheduling anomaly: jobs overtook waiting work while the oldest job’s wait increased. Both scheduling signals were explicitly zero in baseline and recovery. The observations contain no per-job scheduling decisions, so the reason for the overtakes is undetermined.",
+    "evidence": [
+      {
+        "window": "incident",
+        "field": "scheduling.overtakes",
+        "value": 10
+      },
+      {
+        "window": "incident",
+        "field": "scheduling.oldestWaitMs",
+        "value": 98.5
+      }
+    ],
+    "verification": "Replay the same workload with a dispatch trace that records job IDs, enqueue times, eligibility, and priority. At each overtake, check whether the oldest waiting job was eligible when the later job was dispatched."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

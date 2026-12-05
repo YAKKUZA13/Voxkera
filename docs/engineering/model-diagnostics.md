@@ -1,5 +1,7 @@
 # P2 · Diagnostics Core
 
+[P3 · Расширенный эксперимент диагностики](../../research/p3-agentic/README.md)
+
 Стенд Character выдаёт один отчёт о завершившейся операции с runtime-моделями. Панель, прямой JS/CDP и WebMCP читают один снимок. Первый сценарий покрывает 16 уникальных вариантов рыцаря и 16 экземпляров общего шаблона на синхронном пути и через Runtime Model Pipeline. [План исследования VOX-14](https://github.com/YAKKUZA13/Voxkera/blob/3ea0ddb/research/vox-14/ROADMAP.md) · [Замеры конвейера P1](runtime-model-pipeline.md) · [Проверка публичного конвейера](runtime-model-api-integration.md)
 
 ## Карта телеметрии

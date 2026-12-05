@@ -1,0 +1,76 @@
+{
+  "caseId": "9f3302f2bb5e",
+  "mode": "webmcp",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 25848.9712,
+  "usage": {
+    "input_tokens": 107406,
+    "cached_input_tokens": 92544,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 348,
+    "reasoning_output_tokens": 18
+  },
+  "answer": {
+    "cause": "Transient scheduling overtaking delayed older work: overtakes and oldest-job wait increased only during the incident and returned to zero afterward. The underlying scheduler defect is undetermined; its internal decisions are missing signals, not measured zeros.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "scheduling.overtakes",
+        "value": 0
+      },
+      {
+        "window": "incident",
+        "field": "scheduling.overtakes",
+        "value": 9
+      },
+      {
+        "window": "incident",
+        "field": "scheduling.oldestWaitMs",
+        "value": 92.9
+      },
+      {
+        "window": "recovery",
+        "field": "scheduling.oldestWaitMs",
+        "value": 0
+      }
+    ],
+    "verification": "Repeat the same replay while recording enqueue and dispatch order by job ID; check whether newer jobs bypass the oldest waiting job during the abnormal window."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

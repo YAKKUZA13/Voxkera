@@ -1,0 +1,66 @@
+{
+  "caseId": "22db5ed39eb5",
+  "mode": "dom-json",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "valid": true,
+  "ms": 17720.376900000003,
+  "usage": {
+    "input_tokens": 63449,
+    "cached_input_tokens": 41728,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 352,
+    "reasoning_output_tokens": 48
+  },
+  "answer": {
+    "cause": "The abnormal replay showed a transient backlog at publication. Pending publications accumulated and waited longer during the incident, then returned to baseline levels in recovery. The trigger is undetermined because the windows lack per-publication timing. The reported zeros for scheduling.overtakes are measured values.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "publication.peakCount",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "publication.peakCount",
+        "value": 11
+      }
+    ],
+    "verification": "Replay the same workload and record when each result enters and leaves the publication queue. Compare those timestamps around the backlog peak to see whether results arrived in a burst or the queue drained more slowly."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}

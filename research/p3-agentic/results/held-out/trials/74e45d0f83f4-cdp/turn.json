@@ -1,0 +1,76 @@
+{
+  "caseId": "74e45d0f83f4",
+  "mode": "cdp",
+  "model": "gpt-6.1-sol",
+  "effort": "low",
+  "valid": true,
+  "ms": 15588.063299999994,
+  "usage": {
+    "input_tokens": 75579,
+    "cached_input_tokens": 46976,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 317,
+    "reasoning_output_tokens": 0
+  },
+  "answer": {
+    "cause": "The narrowest supported finding is a transient publication backlog: publication count, retained bytes, and wait rose during the incident and returned near baseline afterward. The underlying trigger is undetermined; publication-consumer timing is missing, not zero. Reported cleanup residue and scheduling overtakes are zero.",
+    "evidence": [
+      {
+        "window": "baseline",
+        "field": "publication.peakCount",
+        "value": 1
+      },
+      {
+        "window": "incident",
+        "field": "publication.peakCount",
+        "value": 10
+      },
+      {
+        "window": "incident",
+        "field": "publication.longestWaitMs",
+        "value": 107.7
+      },
+      {
+        "window": "recovery",
+        "field": "publication.longestWaitMs",
+        "value": 12.2
+      }
+    ],
+    "verification": "Repeat the same workload while recording publication enqueue and release timestamps; check whether delayed releases coincide with the publication count rising to 10."
+  },
+  "exit": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "forbidden": [],
+  "failures": [],
+  "calls": [
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "baseline"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "incident"
+      },
+      "status": "completed"
+    },
+    {
+      "server": "study",
+      "tool": "observe_window",
+      "arguments": {
+        "window": "recovery"
+      },
+      "status": "completed"
+    }
+  ],
+  "promptBytes": 626,
+  "schemaBytes": 309
+}
