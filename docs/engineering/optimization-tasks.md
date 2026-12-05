@@ -52,7 +52,7 @@
 | V17-02 | V17-01, V07-02 | Отдельно проверить E6 cache, leases и compression. Проверить content identity, версии, квоты, integrity и fallback. Выбор политики обосновать first visible, transition p95 и памятью. |
 | V05 | V02-02, V04-01 | [Rust/Wasm для масок и greedy-слияния](voxel-wasm.md). Сравнение TS, Worker/Transfer, Wasm, независимого пула, Rayon и SIMD с одним эталоном меша. |
 | V14 | V09, M0-06 | Сравнить WebGPU heightfields/маски/числовую геометрию с readback и resident output. Проверить WebGL fallback и device loss. |
-| V16 | M0-05 | Сохранить `SpatialHashXZ` за базовый режим. Проверить routed region queries, локальные индексы и halo на cluster/hot zones. Сверить brute force и затраты merge/dedup. Сохранить семантику picking при проверке DDA. |
+| V16 | M0-05 | [Региональные пространственные запросы и picking](spatial-queries.md). Сверены Owners и Halo с полным перебором, замерены merge/dedup и память. Штатный путь — `SpatialHashXZ`. Семантика DDA проверена на синтетических лучах и в браузерном terrain LOD. |
 
 ## Сквозные проверки
 

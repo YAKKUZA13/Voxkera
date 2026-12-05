@@ -5,7 +5,8 @@ import type { TerrainMesh } from './mesh-buffers.js';
 import type { World } from './world.js';
 
 /** Queries the voxel world used by editing, independently of the visible mesh tier. */
-export function terrainHit(world: World, ray: VoxelRay, tiePolicy: VoxelTraversalTiePolicy, end = Infinity) {
+export function terrainHit(world: Pick<World, 'width' | 'side' | 'depth' | 'read'>, ray: VoxelRay,
+  tiePolicy: VoxelTraversalTiePolicy, end = Infinity) {
   const cells = traverseVoxelGrid(ray, { min: [0, 0, 0], max: [world.width - 1, world.side - 1, world.depth - 1] }, { tiePolicy });
   for (const cell of cells) {
     if (cell.t > end) break;

@@ -62,6 +62,7 @@
     "benchmark:pose-buffers": "node scripts/benchmark-character-instances.mjs --poses",
     "benchmark:visibility": "node scripts/benchmark-terrain-visibility.mjs",
     "benchmark:lod": "node scripts/benchmark-terrain-lod.mjs",
+    "benchmark:spatial": "node --expose-gc --import tsx scripts/benchmark-spatial.mjs",
     "benchmark:greedy": "node --import tsx scripts/benchmark-greedy-profile.mjs",
     "benchmark:voxel-storage": "node --expose-gc --import tsx scripts/benchmark-voxel-storage.mjs",
     "benchmark:wasm": "node research/v05/measure.mjs",
