@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "webmcp",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 22240.082599999994,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 105558,
+    "cached_input_tokens": 87680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 373,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "Voxkera reproduced the camera delay with 16 unique models. Input sent during the build waited **2,099.9 ms**, and the first responding frame arrived after **2,128.6 ms**. Rendering 16 models from one shared template reduced those timings to **177.3 ms** and **189.1 ms**.\n\nThe primary cause is renderer main-thread work building the unique templates. In the unique-case CPU profile, `prepareTemplates` accounted for 1,016 of 1,145 samples attributed to `runCase`, and `createCharacterAssetTemplate` accounted for 1,014 inclusive samples. Within that work, `computeGreedyGeometry` was the largest sampled hotspot, with 636 inclusive samples and 443 leaf samples. `structuredClone` had zero attributed samples.\n\nThe results show that template construction dominates sampled batch work and that most of the camera delay is spent waiting for input handling. The exact share of that wait caused by greedy meshing remains unmeasured.\n\nAs a controlled follow-up, yield to the browser between template builds for the same 16 unique models, then compare input wait and total build time against the baseline.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}

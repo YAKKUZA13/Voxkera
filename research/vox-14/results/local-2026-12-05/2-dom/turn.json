@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "dom",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 21009.8995,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 106051,
+    "cached_input_tokens": 104320,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 418,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "The Vox14 benchmark reproduced a **2.07-second delay before the camera input handler ran** during generation of 16 unique models.\n\n| Benchmark mode | Input to handler | Input to frame |\n|---|---:|---:|\n| 16 models from 16 unique templates | 2,066.2 ms | 2,107.6 ms |\n| 16 instances from one template | 187.6 ms | 207.0 ms |\n\nThe benchmark reported that input arrived during generation in both runs. With 16 models rendered in each mode, **1,878.6 ms of the 1,900.6 ms extra frame latency accrued before the handler ran**. That localizes the primary delay to input dispatch during the unique-template workload.\n\nA likely explanation is that work for distinct templates occupies the main thread long enough to defer input dispatch. The benchmark timings alone cannot establish which generation stage is responsible or confirm main-thread blocking.\n\nAs a controlled follow-up, repeat both modes with a main-thread performance trace and identify the tasks spanning input arrival to handler entry.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}

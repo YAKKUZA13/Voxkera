@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voxkera model batch</title>
+<style>
+  body { margin: 24px auto; max-width: 720px; padding: 0 16px; font: 16px system-ui; background: #18212c; color: #f0f3f6; }
+  button { padding: 8px 12px; font: inherit; margin-right: 6px; }
+  canvas { display: block; width: 100%; height: 385px; margin-top: 16px; background: #2a3241; }
+  output { display: block; margin-top: 12px; }
+</style>
+<main>
+  <h1>Voxkera model batch</h1>
+  <button id="unique" disabled>Generate 16 unique models</button>
+  <button id="shared" disabled>Generate 16 instances from one template</button>
+  <p>The test sends a camera input while the batch is in progress.</p>
+  <output id="result" aria-live="polite">Loading scene</output>
+  <canvas id="scene" aria-label="Voxel character scene"></canvas>
+</main>
+<script type="module" src="./page.mjs"></script>
+</html>

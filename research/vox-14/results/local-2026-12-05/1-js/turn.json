@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "js",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 23750.558,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 105562,
+    "cached_input_tokens": 104320,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 361,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "Voxkera reproduced a **2.06 s camera input-to-frame delay** while generating 16 unique models. The input arrived during the build and waited **2,026.1 ms** before handling. With 16 models sharing one template, the wait fell to **173.8 ms** and input-to-frame latency to **189.4 ms**.\n\n**Primary cause.** Template generation occupies the renderer main thread, leaving camera input queued. In a separate profiled run of the unique batch, `prepareTemplates` appeared in **1,063 of 1,380** main-thread samples. `computeGreedyGeometry` was the largest named hotspot, with **669 inclusive samples** and **448 leaf samples**. `structuredClone` appeared in one sample. The profile implicates greedy meshing as the largest observed contributor, but it does not establish how much latency moving meshing alone would remove.\n\n**Controlled follow-up.** Move `computeGreedyGeometry` to a worker and rerun the same 16-unique-model benchmark. Compare input wait and total build time against the baseline.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}

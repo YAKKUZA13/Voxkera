@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "webmcp",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 27119.260700000013,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 105558,
+    "cached_input_tokens": 87680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 380,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "Voxkera reproduced a **2.05-second camera input wait** while building 16 unique models. The input arrived during the build, and the first responding frame appeared at 2,081.6 ms, just 32.7 ms after the input wait ended. With 16 rendered models sharing one template, input wait fell from 2,048.9 ms to 179.8 ms and time to frame fell to 195.5 ms.\n\nThe primary cause indicated by the benchmark is **CPU work on the renderer main thread during template creation**, with greedy geometry generation the largest identified hotspot. In the profiled unique run, `createCharacterAssetTemplate` accounted for 1,010 of 1,328 main-thread samples inclusive. `computeGreedyGeometry` accounted for 632 inclusive and 431 leaf samples. `structuredClone` accounted for one sample. The profile does not establish how much latency a greedy geometry optimization alone would recover.\n\n**Controlled follow-up.** Precompute the 16 unique geometries, supply them to template creation, and rerun the same input benchmark with the same models and input timing. Compare input wait and time to frame to isolate geometry generation’s contribution.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}
