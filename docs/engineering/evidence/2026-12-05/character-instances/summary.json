@@ -1,0 +1,3707 @@
+{
+  "head": "71a2f2ff4bceb0263f15b131a26bbf7a706bef5a",
+  "sourceSha256": "ee09ebfa6f46f2592f8385902bb3d276619d0b823a02e3370ac4aa10e5adfc11",
+  "build": {
+    "assets/basisTextureLoader-CAeDtICA.js": "b70bd91a91d7a729c8f97be6877cad9b4f1ed1ad1d82a0326e8cd77e46235fe3",
+    "assets/clipPlaneFragment-B4abzFBG.js": "539534968769471f8e3f759b27d490c697e27530f8f386b44d672a65358f70ca",
+    "assets/clipPlaneVertex-DWzSKakk.js": "34d808708c50204491432fcb8a3df57ac44f10d05d24355ce02b03c65fd6beed",
+    "assets/color.fragment-cEkL10mD.js": "92bc088e40c10cba726330af35e812bcd27d3f4ce79d3155682c7fa805818157",
+    "assets/color.fragment-DxWqTBzZ.js": "95e296724e1e9b4080397aa1397d3e63f13067c66c8bc8fa68062e15ed26cab1",
+    "assets/color.vertex-Bpw1sTxx.js": "e4ba31dedd731671dbf6aea6b63af632faee94372db0b3be5ea82016baa01ef7",
+    "assets/color.vertex-BwGXeMrZ.js": "c32adf48545f1e3b34eaedeaaeb4b031c80e458f8a238aeed6779edc062d2f3d",
+    "assets/cubemapToSphericalPolynomial-C7c5g7HL.js": "652fa01576e3a68a540610cf45763ba62bc485c3937f39fc525db0efa3f08468",
+    "assets/dds-Chlu6Xjq.js": "ffb825ef327e62afa8a0de08248ee9db0e4f0a38ca60e46308bafb546bb286c6",
+    "assets/ddsTextureLoader-CV4EXDCK.js": "1d6744c829cb9e49b896c07cf8a4da6edda734731de7aa130870f1a8cb74e2d3",
+    "assets/default.fragment-Bb1Hf7bo.js": "74360738cde0fe3f96b08a88408b413035ee1bc1dd985296d18b1fd1d4ee0de1",
+    "assets/default.fragment-gmm_Wa1L.js": "371afbdadb836d47770ec3005d7c16966d978d35fe21b9963b161cfa2176db46",
+    "assets/default.vertex-B8zXrIDL.js": "09cc619b9fe1fa009b5bdef13b1196d750eb01215f837d5d9917fae1acc9ed51",
+    "assets/default.vertex-CQX6vAUG.js": "b158db7cade47b79b1221a318fd938039bdf306f4fd0047acd04e479252d6eb3",
+    "assets/depth.fragment-BDqYqYcc.js": "5018a0f184e04003b6b6d6cdcc7a97a5b6ae1d3e80eed9fe453244299e606251",
+    "assets/depth.vertex-Doi3u6f9.js": "baccf4dd61ec0c87d124c39af994fa8c61fb86b250f2b31d326ab774125d2fa7",
+    "assets/depthBoxBlur.fragment-B84Uuv3S.js": "bd825b7e908a4e5214fcb3a631b5f9ebc2d80b22bbf582b113a940c2c9cfbddb",
+    "assets/depthBoxBlur.fragment-DKgzRZ_s.js": "a1183f2519d4a31a8970260a83bba2dc97332a4cb378e68951f3a7e224dc980d",
+    "assets/dumpTools-Dl_tdbnD.js": "b0ce192f26032d0b38608a8bcd2ce2ca84cda4fabc22fe65ba5eb316e753dd72",
+    "assets/envTextureLoader-S4satQnN.js": "5cebc034360abc4454179a5c43cdcabc0ee0147bfca79d9d66bca7a6c45872f7",
+    "assets/exrTextureLoader-BxDEHn0T.js": "2e5981fa248fce8cde8d6cc27399870da177179feb3f29065c7e1e4a5e60afe2",
+    "assets/fogFragment-DkMP8e1H.js": "69da28c5a41aa39c01926cbd0c76fc032dcab9f89ae6acaf2cbf03b384942c94",
+    "assets/fogFragment-ITk60luq.js": "ed02fc9af4fd783d0d43ce6b3c904a8bdd44fe436e5a8315a1262232addd571d",
+    "assets/glowBlurPostProcess.fragment-D37a2eOV.js": "e717ff45ee7fa0328fcfdf62323f840c559e99bf0a759e09349476ad7f2ac9ad",
+    "assets/glowBlurPostProcess.fragment-DoSY9sA6.js": "0238626ea8c0b56f8e3fd9553df7363e4ea04518b5bb846833c9e115919caac4",
+    "assets/glowMapGeneration.fragment-BqTfnCvQ.js": "ffa9272447b565e03b0f25139ddc5a70b2bd4c273880bb72e954aa8f2036d960",
+    "assets/glowMapGeneration.fragment-DsMUKzBs.js": "aa1a3f64d92f0cad7d672f61454397de26a96c3b71fed607f70d226a3b6a4876",
+    "assets/glowMapGeneration.vertex-BJ9UQxco.js": "b5d3d1550c3015e6c2df3908b64b0020cf20bad33d2cec18cf98f03d5dae8158",
+    "assets/glowMapGeneration.vertex-DCJ7lESP.js": "cb98a2bc811b5fd4b50eccbfc8f1e6c14149981136abd74a78eb8871aa7cf1df",
+    "assets/glowMapMerge.fragment-BUCUf89a.js": "c95d9620314d00b43bef77a8af2f3abe8c2f3311b99cdd8c5f354cfa084c173f",
+    "assets/glowMapMerge.fragment-qJARoYNq.js": "5cd114b767c1e4f56ccef2a4d374eb1177dea54e07af80eb286c5b26876cc278",
+    "assets/glowMapMerge.vertex-1ANaNBj4.js": "6e2c69f9fd71032ba2b4286862965e7edfb1d8637bcacb5a7d448af801a89535",
+    "assets/glowMapMerge.vertex-N0_H0qn0.js": "729951f4144a45525ca570946a19b80b5f085eb182e351122929637d76835b52",
+    "assets/gpu-timer-9HgpJGpL.js": "699b4c94e5b95cad9a09501e5840bc7068c387d9cee22d4cdb270549eb4b0a44",
+    "assets/hdrTextureLoader-B1aZobtq.js": "cf7a56ccb9ce458462fe8ff19ce1f8d90bf4eb8f524f3f9721309cdb1e2baa98",
+    "assets/helperFunctions-DaJsT9nv.js": "969c27ced09a72c3be7be6c6a80f4a72dc5e2e8b6b5e6af32f8fca3411890128",
+    "assets/helperFunctions-DpAr9-ns.js": "c41ba947a887b52daa46610f1045c290550f8323a580227c769303881c678ec3",
+    "assets/iesTextureLoader-BDb5xf2w.js": "f396fcf53db5ea88048c7291df082b783174b380d48f1ffc6b067cac4c884530",
+    "assets/index-DuDZo5BT.js": "1dff90f358c5421adc45cb70981ef660b304524b3a4107d2fc6e61764a2c4907",
+    "assets/index-peuigbjX.css": "aaeb8e7a89c3754b1d3b55a64839ad515677c9a915084aef8922914d6b7f1262",
+    "assets/instance-benchmark-BSzL31lt.js": "e4f083bc768309297232c4960776198082386d000fc02d51cdd1ff270bac98b5",
+    "assets/instancesDeclaration-CrBA5fDT.js": "df92034942fab08fc37ca38d2c380f92db55937082e04fee0abfb4539a04c618",
+    "assets/kernelBlur.fragment-BjQc9QsP.js": "09edc4ce41f7e27f43d0e816b2d33a7e317749f47f5024e8a0109e2a575ff1be",
+    "assets/kernelBlur.fragment-DA2jkDLo.js": "15b0a10ad83fea5b646c41bec73ca228cac2f291ac920f784e6aa842a67fa0a5",
+    "assets/kernelBlur.vertex-D6Xb88nt.js": "8f28491e7f44927a01677012762cd27c43318c057659c8714e96da01952706bb",
+    "assets/kernelBlur.vertex-DeY_EoRZ.js": "6edfd6b29d53d7dc63dc1e352bb009986e026906d34af59500b501528c2c174c",
+    "assets/kernelBlurVaryingDeclaration-b50tFBax.js": "d267dfef2098c393d5194c565f2453c72b913134ca040ebe24a2a6b8245f5252",
+    "assets/kernelBlurVaryingDeclaration-Cdap9q81.js": "ac56a91f06943ef510e7dbf3b823b6b0c6897c52a20c5d78bc5386123a0bf5cb",
+    "assets/ktxTextureLoader-BGHE-lNr.js": "d13f9a6eb9d7ed30a955eaac998b91512eec2c31de8d72f12d4245bde64c9f59",
+    "assets/logDepthDeclaration-BM5Nu8P9.js": "02a740f05487b810a15df400c4cded4b54a841d2fcca44c984c8ad2ff75d09c5",
+    "assets/logDepthDeclaration-CJRUj-gJ.js": "a223b21ed7e0f5a1c3ba5c7100a077660f208dc8ba5c87519388cccccb66ef97",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshUboDeclaration-BuDjTemy.js": "cad0da91fec1a446c45dfbd2591698bbdf0d3ae49e4c95a58864de1a1b4a384b",
+    "assets/meshUboDeclaration-Cfalg6nA.js": "588afdc3d777be52ea494f1a2290e9d9c69c59e286d3c5bee7d819473c45f0b5",
+    "assets/model-benchmark-D8SDDSNn.js": "95e593a5ace0834927bc80375c4494dd26b1b0f513cc49ad071ae0cc31da6461",
+    "assets/morphTargetsVertex-zgPigPpj.js": "179b1c95a01243399d633adc61c6ff906057766cb708d993bcd41142c7968823",
+    "assets/packingFunctions-Dg94p4V4.js": "02a52970ad9e5313559dd728270a49220ee7afe19977dd1623b6a4d3df08bfba",
+    "assets/pass.fragment-BiXSXZpr.js": "d33fe68fa8e6cd4683d853a1009ac47b15153fe177702451d53984167a2fa1d8",
+    "assets/passCube.fragment-CfVLuFT-.js": "a90e14c31a044333fd47a3c35069971fc1f57045379fa82684ce9014f78675d5",
+    "assets/passCube.fragment-CRKweYQN.js": "78e4dac22c6c6e01be68c563f4b3c80ce1da7637d04fecd3cf3282eede889cf8",
+    "assets/postprocess.vertex-C_Wpm0OE.js": "f7ca2fe3956616dd8d528454d6a323c80ce0b04a478278f19b240b3beebd36fc",
+    "assets/rgbdDecode.fragment-bEF0l2S6.js": "66e955cbea74fccbeefef159bc6b21da270b3c494f45b65145f9a6670827cc37",
+    "assets/rgbdDecode.fragment-C80Z4cgg.js": "ef4dbac4a68efa6a5412e1ca307c3b69aa5fdd692fb5473a6e89fcc818dc8800",
+    "assets/runtime-model-worker-DmZfYUrP.js": "c82d9d0f77d26b06b062acf21696e6df0679c242f29964e44f0a6e2219e97043",
+    "assets/shadowMap.fragment-0xc-sgAF.js": "c960b3eb6ef2b2edc11104400b71e062084f07a58bdf3f48ed52c96331dd0638",
+    "assets/shadowMap.fragment-BUkPWUgM.js": "86a7c47ad2f11cbe4aa150a0aee14985e3bdcc89571e93f962921b608ae5652a",
+    "assets/shadowMap.vertex-Bqq6enfV.js": "bc964f6f851223df955421c710a268d3f2526c1f7d76e87915e0735bae22e879",
+    "assets/shadowMap.vertex-Bs8fQOGL.js": "508c4660d97d28f894a25ecc5982c84de3c9f8f69382057faab942c297e3a7fe",
+    "assets/shadowMapFragmentSoftTransparentShadow-Bf86T6cw.js": "d39baf25078dde60099fb606f7810bffc4061f7017f19a8f57687eea14ed7bea",
+    "assets/shadowMapFragmentSoftTransparentShadow-Ch3MUVIK.js": "367597ce7cce8bc0454ddd14c2766264afce5fda54267c47198ade45095c98a9",
+    "assets/tgaTextureLoader-BRaax0pF.js": "5e732162fe1c8b2350f1d12e74f4ce6be8660b1d245f83fb3c7910e03e598cac",
+    "assets/vertexColorMixing-BXuJNI3o.js": "fc788afb09f2bde3a7e98d4a4b190c72517e0a23b9a37771f0655860de8dad07",
+    "assets/vertexColorMixing-rmwvtg3z.js": "68866fb95060e53f4fa941f081368870219351929c15769941360005fae48444",
+    "characters/black-gold-knight.json": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "characters/copper-owl.json": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096",
+    "characters/lantern-beetle.json": "22fb775fdc09ec065f72607ade212dc5b806ee6c11e0bac5fc7c43d5cc5b0934",
+    "characters/rune-sword.json": "ac494fd67147b95b3bbcf2cce821a919898609281581e3c25805f1deb89420be",
+    "characters/warden.json": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+    "index.html": "efd8d5fd35d1a4f210d6b8e013773f9ba2f558aec525d98e89d4062f00873a80"
+  },
+  "sources": {
+    "owl": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "knight": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e"
+  },
+  "environment": {
+    "browser": "158.0.4370.61",
+    "channel": "msedge",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+    "os": "Windows 10 Pro",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+    "node": "v24.13.0"
+  },
+  "blocks": 7,
+  "frameCount": 42,
+  "frames": 3528,
+  "suites": {
+    "owl-1": {
+      "mesh": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 0.29999998211860657,
+          "p95": 0.6000000238418579,
+          "p99": 0.800000011920929,
+          "max": 0.800000011920929
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.4000000059604645,
+          "max": 7.5999999940395355
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.20000001788139343,
+          "max": 0.20000001788139343
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.10000002384185791,
+          "max": 0.10000002384185791
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 2088,
+          "p95": 2088,
+          "p99": 2088,
+          "max": 2088
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 65360,
+          "p95": 65360,
+          "p99": 65360,
+          "max": 65360
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 17.600000023841858,
+          "p95": 19.30000001192093,
+          "p99": 19.30000001192093,
+          "max": 19.30000001192093
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 43.599999994039536,
+          "p95": 141.5,
+          "p99": 141.5,
+          "max": 141.5
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 6.300000011920929,
+          "p95": 6.799999982118607,
+          "p99": 6.800000011920929,
+          "max": 6.800000011920929
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.20000001788139343,
+          "p95": 1,
+          "p99": 1.199999988079071,
+          "max": 1.199999988079071
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.004096,
+          "p95": 0.01952,
+          "p99": 2.921728,
+          "max": 4.15392
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 7,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "instance": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 0.4000000059604645,
+          "p95": 0.7999999821186066,
+          "p99": 1.0999999940395355,
+          "max": 1.199999988079071
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.299999982118607,
+          "max": 7.699999988079071
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0.10000002384185791,
+          "p99": 0.20000001788139343,
+          "max": 0.20000001788139343
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.10000002384185791,
+          "max": 0.10000002384185791
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 2088,
+          "p95": 2088,
+          "p99": 2088,
+          "max": 2088
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 832,
+          "p95": 832,
+          "p99": 832,
+          "max": 832
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 79696,
+          "p95": 79696,
+          "p99": 79696,
+          "max": 79696
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 16.69999998807907,
+          "p95": 18,
+          "p99": 18,
+          "max": 18
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 42.900000005960464,
+          "p95": 49.69999998807907,
+          "p99": 49.69999998807907,
+          "max": 49.69999998807907
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 6.4000000059604645,
+          "p95": 6.699999988079071,
+          "p99": 6.800000011920929,
+          "max": 6.800000011920929
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.29999998211860657,
+          "p95": 1.4000000059604645,
+          "p99": 1.5,
+          "max": 1.5
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.070912,
+          "p95": 0.250144,
+          "p99": 0.593632,
+          "max": 0.631008
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 7,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "thin": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 0.30000001192092896,
+          "p95": 0.7000000178813934,
+          "p99": 1.0999999940395355,
+          "max": 1.300000011920929
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.300000011920929,
+          "max": 7.699999988079071
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.19999998807907104,
+          "max": 0.30000001192092896
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.19999998807907104,
+          "p99": 0.20000001788139343,
+          "max": 0.30000001192092896
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 13,
+          "p95": 13,
+          "p99": 13,
+          "max": 13
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 2088,
+          "p95": 2088,
+          "p99": 2088,
+          "max": 2088
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 448,
+          "p95": 448,
+          "p99": 448,
+          "max": 448
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 125664,
+          "p95": 125664,
+          "p99": 125664,
+          "max": 125664
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 18.30000001192093,
+          "p95": 25.599999994039536,
+          "p99": 25.599999994039536,
+          "max": 25.599999994039536
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 45.099999994039536,
+          "p95": 57.69999998807907,
+          "p99": 57.69999998807907,
+          "max": 57.69999998807907
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 6.300000011920929,
+          "p95": 6.700000017881393,
+          "p99": 6.9000000059604645,
+          "max": 6.9000000059604645
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.20000001788139343,
+          "p95": 1.2000000178813934,
+          "p99": 1.2999999821186066,
+          "max": 1.2999999821186066
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.052576,
+          "p95": 3.270624,
+          "p99": 5.84784,
+          "max": 9.282112
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 7,
+          "thinSlots": 7,
+          "matrixBytes": 448
+        }
+      }
+    },
+    "owl-64": {
+      "mesh": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 2.5,
+          "p95": 4.200000017881393,
+          "p99": 6.699999988079071,
+          "max": 7.699999988079071
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.199999988079071,
+          "p99": 7.9000000059604645,
+          "max": 8.399999976158142
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.30000001192092896,
+          "p99": 0.4000000059604645,
+          "max": 0.4000000059604645
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.29999998211860657,
+          "p99": 0.30000001192092896,
+          "max": 0.4000000059604645
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 832,
+          "p95": 832,
+          "p99": 832,
+          "max": 832
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 133632,
+          "p95": 133632,
+          "p99": 133632,
+          "max": 133632
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 70560,
+          "p95": 70560,
+          "p99": 70560,
+          "max": 70560
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 99.69999998807907,
+          "p95": 110.2000000178814,
+          "p99": 110.2000000178814,
+          "max": 110.2000000178814
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 134.80000001192093,
+          "p95": 142.7000000178814,
+          "p99": 142.7000000178814,
+          "max": 142.7000000178814
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 8.699999988079071,
+          "p95": 10.399999976158142,
+          "p99": 10.400000005960464,
+          "max": 10.400000005960464
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.5999999940395355,
+          "p95": 1.300000011920929,
+          "p99": 1.4000000059604645,
+          "max": 1.4000000059604645
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 1.010112,
+          "p95": 3.81296,
+          "p99": 5.680928,
+          "max": 8.701216
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 448,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "instance": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 1.4000000059604645,
+          "p95": 2.800000011920929,
+          "p99": 3.5999999940395355,
+          "max": 4.800000011920929
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.100000023841858,
+          "max": 9
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.10000002384185791,
+          "p95": 0.30000001192092896,
+          "p99": 0.4000000059604645,
+          "max": 0.5
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343,
+          "p99": 0.30000001192092896,
+          "max": 0.5999999940395355
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 26,
+          "p95": 26,
+          "p99": 26,
+          "max": 26
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 133632,
+          "p95": 133632,
+          "p99": 133632,
+          "max": 133632
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 53248,
+          "p95": 53248,
+          "p99": 53248,
+          "max": 53248
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 127904,
+          "p95": 127904,
+          "p99": 127904,
+          "max": 127904
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 18.80000001192093,
+          "p95": 21.099999994039536,
+          "p99": 21.099999994039536,
+          "max": 21.099999994039536
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 35.79999998211861,
+          "p95": 41.20000001788139,
+          "p99": 41.20000001788139,
+          "max": 41.20000001788139
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 7.300000011920929,
+          "p95": 8.599999994039536,
+          "p99": 8.600000023841858,
+          "max": 8.600000023841858
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.5999999940395355,
+          "p95": 1.800000011920929,
+          "p99": 2.2999999821186066,
+          "max": 2.2999999821186066
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.13952,
+          "p95": 0.173504,
+          "p99": 2.195008,
+          "max": 2.83472
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 448,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "thin": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 0.5,
+          "p95": 1,
+          "p99": 1.4000000059604645,
+          "max": 1.7000000178813934
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.100000023841858,
+          "max": 7.100000023841858
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.10000002384185791,
+          "p95": 0.30000001192092896,
+          "p99": 0.5,
+          "max": 0.5999999940395355
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.19999998807907104,
+          "p95": 0.5,
+          "p99": 0.6000000238418579,
+          "max": 0.7000000178813934
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 26,
+          "p95": 26,
+          "p99": 26,
+          "max": 26
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 133632,
+          "p95": 133632,
+          "p99": 133632,
+          "max": 133632
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 28672,
+          "p95": 28672,
+          "p99": 28672,
+          "max": 28672
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 218944,
+          "p95": 218944,
+          "p99": 218944,
+          "max": 218944
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 13.400000005960464,
+          "p95": 15.699999988079071,
+          "p99": 15.699999988079071,
+          "max": 15.699999988079071
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 27.099999994039536,
+          "p95": 32.099999994039536,
+          "p99": 32.099999994039536,
+          "max": 32.099999994039536
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 6.200000017881393,
+          "p95": 6.600000023841858,
+          "p99": 6.9000000059604645,
+          "max": 6.9000000059604645
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 1.4000000059604645,
+          "p95": 2.399999976158142,
+          "p99": 2.5999999940395355,
+          "max": 2.5999999940395355
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.124224,
+          "p95": 0.136512,
+          "p99": 0.348128,
+          "max": 3.850208
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 14,
+          "thinSlots": 448,
+          "matrixBytes": 28672
+        }
+      }
+    },
+    "knight-16": {
+      "mesh": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 2.300000011920929,
+          "p95": 3.5,
+          "p99": 4.4000000059604645,
+          "max": 5.700000017881393
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7,
+          "p99": 7.100000023841858,
+          "max": 7.100000023841858
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.10000002384185791,
+          "p99": 0.20000001788139343,
+          "max": 0.20000001788139343
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.10000002384185791,
+          "p99": 0.19999998807907104,
+          "max": 0.30000001192092896
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 960,
+          "p95": 960,
+          "p99": 960,
+          "max": 960
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 454752,
+          "p95": 454752,
+          "p99": 454752,
+          "max": 454752
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 833788,
+          "p95": 833788,
+          "p99": 833788,
+          "max": 833788
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 114.7999999821186,
+          "p95": 129.40000000596046,
+          "p99": 129.40000000596046,
+          "max": 129.40000000596046
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 138.60000002384186,
+          "p95": 158.7999999821186,
+          "p99": 158.7999999821186,
+          "max": 158.7999999821186
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 8.5,
+          "p95": 9.299999982118607,
+          "p99": 9.800000011920929,
+          "max": 9.800000011920929
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.4000000059604645,
+          "p95": 0.7999999821186066,
+          "p99": 0.9000000059604645,
+          "max": 0.9000000059604645
+        },
+        "gpuMs": {
+          "n": 285,
+          "p50": 1.256864,
+          "p95": 4.691936,
+          "p99": 5.296192,
+          "max": 8.44736
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764,
+          "visualObjects": 288,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "instance": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 1.5,
+          "p95": 2.5999999940395355,
+          "p99": 3.2000000178813934,
+          "max": 4.0999999940395355
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7,
+          "p99": 7.100000023841858,
+          "max": 7.199999988079071
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343,
+          "p99": 0.30000001192092896,
+          "max": 0.5
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0.10000002384185791,
+          "p99": 0.20000001788139343,
+          "max": 0.20000001788139343
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 120,
+          "p95": 120,
+          "p99": 120,
+          "max": 120
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 454752,
+          "p95": 454752,
+          "p99": 454752,
+          "max": 454752
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 61440,
+          "p95": 61440,
+          "p99": 61440,
+          "max": 61440
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 907516,
+          "p95": 907516,
+          "p99": 907516,
+          "max": 907516
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 53,
+          "p95": 90.90000000596046,
+          "p99": 90.90000000596046,
+          "max": 90.90000000596046
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 70.40000000596046,
+          "p95": 109.30000001192093,
+          "p99": 109.30000001192093,
+          "max": 109.30000001192093
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 7.300000011920929,
+          "p95": 7.9000000059604645,
+          "p99": 8.300000011920929,
+          "max": 8.300000011920929
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.4000000059604645,
+          "p95": 1.0999999940395355,
+          "p99": 1.5,
+          "max": 1.5
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 1.341216,
+          "p95": 1.54784,
+          "p99": 2.566432,
+          "max": 4.112384
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764,
+          "visualObjects": 288,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "thin": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 0.5,
+          "p95": 1,
+          "p99": 1.4000000059604645,
+          "max": 2
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7,
+          "p99": 7.100000023841858,
+          "max": 7.200000017881393
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.19999998807907104,
+          "p99": 0.20000001788139343,
+          "max": 0.30000001192092896
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "p99": 0.4000000059604645,
+          "max": 0.7000000178813934
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 120,
+          "p95": 120,
+          "p99": 120,
+          "max": 120
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 454752,
+          "p95": 454752,
+          "p99": 454752,
+          "max": 454752
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 18432,
+          "p95": 18432,
+          "p99": 18432,
+          "max": 18432
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 2481748,
+          "p95": 2481748,
+          "p99": 2481748,
+          "max": 2481748
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 58.29999998211861,
+          "p95": 78.80000001192093,
+          "p99": 78.80000001192093,
+          "max": 78.80000001192093
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 73.7999999821186,
+          "p95": 101.5,
+          "p99": 101.5,
+          "max": 101.5
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 6.399999976158142,
+          "p95": 6.5999999940395355,
+          "p99": 6.600000023841858,
+          "max": 6.600000023841858
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 2.5,
+          "p95": 3.300000011920929,
+          "p99": 3.4000000059604645,
+          "max": 3.4000000059604645
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 2.954848,
+          "p95": 4.374944,
+          "p99": 7.35872,
+          "max": 8.098784
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 18,
+          "vertices": 18948,
+          "triangles": 9474,
+          "geometryBytes": 814764,
+          "visualObjects": 36,
+          "thinSlots": 288,
+          "matrixBytes": 18432
+        }
+      }
+    },
+    "owl-64-cropped": {
+      "mesh": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 1.2000000178813934,
+          "p95": 2.100000023841858,
+          "p99": 2.4000000059604645,
+          "max": 2.899999976158142
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.100000023841858,
+          "max": 7.199999988079071
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343,
+          "p99": 0.29999998211860657,
+          "max": 0.4000000059604645
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343,
+          "p99": 0.30000001192092896,
+          "max": 0.5
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 223,
+          "p95": 224,
+          "p99": 224,
+          "max": 224
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 34746,
+          "p95": 34848,
+          "p99": 34848,
+          "max": 34848
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 70560,
+          "p95": 70560,
+          "p99": 70560,
+          "max": 70560
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 81.69999998807907,
+          "p95": 87.90000000596046,
+          "p99": 87.90000000596046,
+          "max": 87.90000000596046
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 96.90000000596046,
+          "p95": 102.30000001192093,
+          "p99": 102.30000001192093,
+          "max": 102.30000001192093
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 7.200000017881393,
+          "p95": 7.700000017881393,
+          "p99": 8.199999988079071,
+          "max": 8.199999988079071
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.4000000059604645,
+          "p95": 0.5999999940395355,
+          "p99": 0.6000000238418579,
+          "max": 0.6000000238418579
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.059392,
+          "p95": 2.542912,
+          "p99": 3.799008,
+          "max": 4.346016
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 448,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "instance": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 1,
+          "p95": 2.300000011920929,
+          "p99": 2.9000000059604645,
+          "max": 3.0999999940395355
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7,
+          "p99": 7.100000023841858,
+          "max": 7.199999988079071
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343,
+          "p99": 0.3999999761581421,
+          "max": 0.5
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0,
+          "p95": 0.19999998807907104,
+          "p99": 0.20000001788139343,
+          "max": 0.20000001788139343
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 26,
+          "p95": 26,
+          "p99": 26,
+          "max": 26
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 34848,
+          "p95": 34848,
+          "p99": 34848,
+          "max": 34848
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 14336,
+          "p95": 14336,
+          "p99": 14336,
+          "max": 14336
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 99232,
+          "p95": 99232,
+          "p99": 99232,
+          "max": 99232
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 11.200000017881393,
+          "p95": 12.700000017881393,
+          "p99": 12.700000017881393,
+          "max": 12.700000017881393
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 21,
+          "p95": 26.600000023841858,
+          "p99": 26.600000023841858,
+          "max": 26.600000023841858
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 6.9000000059604645,
+          "p95": 7.800000011920929,
+          "p99": 8,
+          "max": 8
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 0.4000000059604645,
+          "p95": 0.5,
+          "p99": 0.7000000178813934,
+          "max": 0.7000000178813934
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.172736,
+          "p95": 0.210112,
+          "p99": 0.391008,
+          "max": 4.012896
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 448,
+          "thinSlots": 0,
+          "matrixBytes": 0
+        }
+      },
+      "thin": {
+        "sceneMs": {
+          "n": 294,
+          "p50": 0.5,
+          "p95": 0.800000011920929,
+          "p99": 1.100000023841858,
+          "max": 1.300000011920929
+        },
+        "intervalMs": {
+          "n": 287,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.100000023841858,
+          "max": 7.199999988079071
+        },
+        "poseMs": {
+          "n": 294,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "p99": 0.4000000059604645,
+          "max": 0.5
+        },
+        "applyMs": {
+          "n": 294,
+          "p50": 0.19999998807907104,
+          "p95": 0.30000001192092896,
+          "p99": 0.4000000059604645,
+          "max": 0.5
+        },
+        "drawCalls": {
+          "n": 294,
+          "p50": 26,
+          "p95": 26,
+          "p99": 26,
+          "max": 26
+        },
+        "submittedIndices": {
+          "n": 294,
+          "p50": 133632,
+          "p95": 133632,
+          "p99": 133632,
+          "max": 133632
+        },
+        "uploadBytes": {
+          "n": 294,
+          "p50": 28672,
+          "p95": 28672,
+          "p99": 28672,
+          "max": 28672
+        },
+        "residentBytes": {
+          "n": 294,
+          "p50": 218944,
+          "p95": 218944,
+          "p99": 218944,
+          "max": 218944
+        },
+        "setupMs": {
+          "n": 7,
+          "p50": 9.400000005960464,
+          "p95": 15.099999994039536,
+          "p99": 15.099999994039536,
+          "max": 15.099999994039536
+        },
+        "firstDrawMs": {
+          "n": 7,
+          "p50": 20.700000017881393,
+          "p95": 24.80000001192093,
+          "p99": 24.80000001192093,
+          "max": 24.80000001192093
+        },
+        "inputMs": {
+          "n": 21,
+          "p50": 6.199999988079071,
+          "p95": 6.4000000059604645,
+          "p99": 6.5,
+          "max": 6.5
+        },
+        "pickingMs": {
+          "n": 21,
+          "p50": 2.9000000059604645,
+          "p95": 4,
+          "p99": 4.899999976158142,
+          "max": 4.899999976158142
+        },
+        "gpuMs": {
+          "n": 287,
+          "p50": 0.12496,
+          "p95": 0.146432,
+          "p99": 0.154496,
+          "max": 0.156384
+        },
+        "longTasks": 0,
+        "stats": {
+          "geometries": 7,
+          "vertices": 1392,
+          "triangles": 696,
+          "geometryBytes": 59856,
+          "visualObjects": 14,
+          "thinSlots": 448,
+          "matrixBytes": 28672
+        }
+      }
+    }
+  },
+  "paired": {
+    "owl-1": {
+      "instance": {
+        "deltas": [
+          0.09999999403953552,
+          0.09999996423721313,
+          0.09999999403953552,
+          2.9802322387695312e-8,
+          0.09999999403953552,
+          0.09999999403953552,
+          0.19999998807907104
+        ],
+        "gains": [
+          -0.333333300219643,
+          -0.3333332008785723,
+          -0.333333300219643,
+          -9.934108047282564e-8,
+          -0.33333333333333326,
+          -0.4999999254942007,
+          -0.6666666004392863
+        ],
+        "faster": 0,
+        "medianGain": -0.333333300219643
+      },
+      "thin": {
+        "deltas": [
+          0,
+          0,
+          -2.9802322387695312e-8,
+          2.9802322387695312e-8,
+          2.9802322387695312e-8,
+          0.09999999403953552,
+          0.29999998211860657
+        ],
+        "gains": [
+          0,
+          0,
+          9.934107070286302e-8,
+          -9.934108047282564e-8,
+          -9.934108047282564e-8,
+          -0.4999999254942007,
+          -0.9999999006589293
+        ],
+        "faster": 1,
+        "medianGain": -9.934108047282564e-8
+      }
+    },
+    "owl-64": {
+      "instance": {
+        "deltas": [
+          -0.5,
+          -1.5,
+          -1.4000000059604645,
+          -1.0999999940395355,
+          -1.0999999940395355,
+          -1.2999999821186066,
+          -1
+        ],
+        "gains": [
+          0.25,
+          0.5172413782472418,
+          0.46666666865348816,
+          0.5499999970197678,
+          0.5499999970197678,
+          0.5909090859830872,
+          0.2857142857142857
+        ],
+        "faster": 7,
+        "medianGain": 0.5172413782472418
+      },
+      "thin": {
+        "deltas": [
+          -1.5,
+          -2.4000000059604645,
+          -2.5999999940395355,
+          -1.5999999940395355,
+          -1.4000000059604645,
+          -1.7999999821186066,
+          -2.800000011920929
+        ],
+        "gains": [
+          0.75,
+          0.8275862072509195,
+          0.8666666646798452,
+          0.7999999970197678,
+          0.7000000029802322,
+          0.8181818144873154,
+          0.8000000034059798
+        ],
+        "faster": 7,
+        "medianGain": 0.8000000034059798
+      }
+    },
+    "knight-16": {
+      "instance": {
+        "deltas": [
+          -0.30000001192092896,
+          -0.8999999761581421,
+          -0.800000011920929,
+          -0.9000000059604645,
+          -0.9000000059604645,
+          -1.7999999821186066,
+          -1
+        ],
+        "gains": [
+          0.15789474262094894,
+          0.3333333259747352,
+          0.32000000476837154,
+          0.45000000298023224,
+          0.45000000298023224,
+          0.6206896477306925,
+          0.3571428556223305
+        ],
+        "faster": 7,
+        "medianGain": 0.3571428556223305
+      },
+      "thin": {
+        "deltas": [
+          -1.4000000059604645,
+          -2.0999999940395355,
+          -2.0999999940395355,
+          -1.5,
+          -1.5,
+          -2.4000000059604645,
+          -1.9000000059604645
+        ],
+        "gains": [
+          0.7368421060887069,
+          0.7777777790042109,
+          0.8399999976158142,
+          0.75,
+          0.75,
+          0.8275862072509195,
+          0.6785714278111652
+        ],
+        "faster": 7,
+        "medianGain": 0.75
+      }
+    },
+    "owl-64-cropped": {
+      "instance": {
+        "deltas": [
+          0.29999998211860657,
+          -0.30000001192092896,
+          -0.3999999761581421,
+          -0.30000001192092896,
+          -0.4000000059604645,
+          -0.7000000178813934,
+          0.8999999761581421
+        ],
+        "gains": [
+          -0.29999998211860657,
+          0.18750000814907253,
+          0.2666666507720947,
+          0.30000001192092896,
+          0.4000000059604645,
+          0.5384615472787935,
+          -0.7499999689559147
+        ],
+        "faster": 5,
+        "medianGain": 0.2666666507720947
+      },
+      "thin": {
+        "deltas": [
+          -0.5,
+          -1.0999999940395355,
+          -1,
+          -0.5999999940395355,
+          -0.5999999940395355,
+          -0.800000011920929,
+          -0.5000000298023224
+        ],
+        "gains": [
+          0.5,
+          0.6874999988358468,
+          0.6666666666666667,
+          0.5999999940395355,
+          0.5999999940395355,
+          0.6153846189115174,
+          0.4166666852931179
+        ],
+        "faster": 7,
+        "medianGain": 0.5999999940395355
+      }
+    }
+  },
+  "memory": [
+    {
+      "block": 1,
+      "mode": "mesh",
+      "before": {
+        "heap": {
+          "usedSize": 5646672,
+          "totalSize": 8040448,
+          "embedderHeapUsedSize": 1613528,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 41556,
+            "type": "browser",
+            "cpuTime": 1.172418,
+            "privateBytes": 52826112,
+            "residentBytes": 150474752,
+            "peakResidentBytes": 151183360
+          },
+          {
+            "id": 40428,
+            "type": "renderer",
+            "cpuTime": 0.043724,
+            "privateBytes": 16973824,
+            "residentBytes": 31657984,
+            "peakResidentBytes": 31662080
+          },
+          {
+            "id": 33812,
+            "type": "renderer",
+            "cpuTime": 0.203963,
+            "privateBytes": 44032000,
+            "residentBytes": 79880192,
+            "peakResidentBytes": 80842752
+          },
+          {
+            "id": 40940,
+            "type": "GPU",
+            "cpuTime": 1.074899,
+            "privateBytes": 177803264,
+            "residentBytes": 93102080,
+            "peakResidentBytes": 113160192
+          },
+          {
+            "id": 39576,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.173486,
+            "privateBytes": 12779520,
+            "residentBytes": 38789120,
+            "peakResidentBytes": 40038400
+          },
+          {
+            "id": 43296,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.068515,
+            "privateBytes": 8245248,
+            "residentBytes": 20123648,
+            "peakResidentBytes": 20127744
+          },
+          {
+            "id": 26700,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.023156,
+            "privateBytes": 7909376,
+            "residentBytes": 18145280,
+            "peakResidentBytes": 18149376
+          },
+          {
+            "id": 42888,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.09424,
+            "privateBytes": 10874880,
+            "residentBytes": 28688384,
+            "peakResidentBytes": 28692480
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 36007872,
+          "totalSize": 60088320,
+          "embedderHeapUsedSize": 1735464,
+          "backingStorageSize": 1724485
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 41556,
+            "type": "browser",
+            "cpuTime": 1.219594,
+            "privateBytes": 51802112,
+            "residentBytes": 151584768,
+            "peakResidentBytes": 155271168
+          },
+          {
+            "id": 40428,
+            "type": "renderer",
+            "cpuTime": 0.043911,
+            "privateBytes": 16973824,
+            "residentBytes": 31670272,
+            "peakResidentBytes": 31674368
+          },
+          {
+            "id": 33812,
+            "type": "renderer",
+            "cpuTime": 1.117329,
+            "privateBytes": 106106880,
+            "residentBytes": 148684800,
+            "peakResidentBytes": 154918912
+          },
+          {
+            "id": 40940,
+            "type": "GPU",
+            "cpuTime": 1.926178,
+            "privateBytes": 178909184,
+            "residentBytes": 99569664,
+            "peakResidentBytes": 113160192
+          },
+          {
+            "id": 39576,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.18832,
+            "privateBytes": 12832768,
+            "residentBytes": 38846464,
+            "peakResidentBytes": 41037824
+          },
+          {
+            "id": 43296,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.068515,
+            "privateBytes": 8245248,
+            "residentBytes": 20123648,
+            "peakResidentBytes": 20127744
+          },
+          {
+            "id": 26700,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.023156,
+            "privateBytes": 7909376,
+            "residentBytes": 18145280,
+            "peakResidentBytes": 18149376
+          },
+          {
+            "id": 42888,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.094252,
+            "privateBytes": 10874880,
+            "residentBytes": 28688384,
+            "peakResidentBytes": 28692480
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 27752260,
+          "totalSize": 60612608,
+          "embedderHeapUsedSize": 1746328,
+          "backingStorageSize": 1724485
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 41556,
+            "type": "browser",
+            "cpuTime": 1.225937,
+            "privateBytes": 51773440,
+            "residentBytes": 151552000,
+            "peakResidentBytes": 155271168
+          },
+          {
+            "id": 40428,
+            "type": "renderer",
+            "cpuTime": 0.043911,
+            "privateBytes": 16973824,
+            "residentBytes": 31670272,
+            "peakResidentBytes": 31674368
+          },
+          {
+            "id": 33812,
+            "type": "renderer",
+            "cpuTime": 1.409354,
+            "privateBytes": 103682048,
+            "residentBytes": 148107264,
+            "peakResidentBytes": 154918912
+          },
+          {
+            "id": 40940,
+            "type": "GPU",
+            "cpuTime": 2.095625,
+            "privateBytes": 177573888,
+            "residentBytes": 98619392,
+            "peakResidentBytes": 113160192
+          },
+          {
+            "id": 39576,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.18832,
+            "privateBytes": 12832768,
+            "residentBytes": 38846464,
+            "peakResidentBytes": 41037824
+          },
+          {
+            "id": 43296,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.068515,
+            "privateBytes": 8245248,
+            "residentBytes": 20123648,
+            "peakResidentBytes": 20127744
+          },
+          {
+            "id": 26700,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.023156,
+            "privateBytes": 7909376,
+            "residentBytes": 18145280,
+            "peakResidentBytes": 18149376
+          },
+          {
+            "id": 42888,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.094252,
+            "privateBytes": 10874880,
+            "residentBytes": 28688384,
+            "peakResidentBytes": 28692480
+          }
+        ]
+      }
+    },
+    {
+      "block": 1,
+      "mode": "instance",
+      "before": {
+        "heap": {
+          "usedSize": 5659272,
+          "totalSize": 8302592,
+          "embedderHeapUsedSize": 1617560,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 42456,
+            "type": "browser",
+            "cpuTime": 0.878413,
+            "privateBytes": 53399552,
+            "residentBytes": 147890176,
+            "peakResidentBytes": 147988480
+          },
+          {
+            "id": 39264,
+            "type": "renderer",
+            "cpuTime": 0.033255,
+            "privateBytes": 17014784,
+            "residentBytes": 31690752,
+            "peakResidentBytes": 31694848
+          },
+          {
+            "id": 43192,
+            "type": "renderer",
+            "cpuTime": 0.155051,
+            "privateBytes": 38891520,
+            "residentBytes": 77524992,
+            "peakResidentBytes": 77807616
+          },
+          {
+            "id": 8964,
+            "type": "GPU",
+            "cpuTime": 0.796761,
+            "privateBytes": 174669824,
+            "residentBytes": 92983296,
+            "peakResidentBytes": 105496576
+          },
+          {
+            "id": 40408,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.132832,
+            "privateBytes": 12554240,
+            "residentBytes": 38576128,
+            "peakResidentBytes": 40710144
+          },
+          {
+            "id": 32604,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.056559,
+            "privateBytes": 8224768,
+            "residentBytes": 20086784,
+            "peakResidentBytes": 20090880
+          },
+          {
+            "id": 42148,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015871,
+            "privateBytes": 7880704,
+            "residentBytes": 18128896,
+            "peakResidentBytes": 18132992
+          },
+          {
+            "id": 43020,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075531,
+            "privateBytes": 11018240,
+            "residentBytes": 28790784,
+            "peakResidentBytes": 28794880
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 19786420,
+          "totalSize": 32563200,
+          "embedderHeapUsedSize": 1740264,
+          "backingStorageSize": 1839197
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 42456,
+            "type": "browser",
+            "cpuTime": 0.923134,
+            "privateBytes": 52953088,
+            "residentBytes": 149712896,
+            "peakResidentBytes": 150892544
+          },
+          {
+            "id": 39264,
+            "type": "renderer",
+            "cpuTime": 0.033519,
+            "privateBytes": 17014784,
+            "residentBytes": 31703040,
+            "peakResidentBytes": 31707136
+          },
+          {
+            "id": 43192,
+            "type": "renderer",
+            "cpuTime": 0.545919,
+            "privateBytes": 70549504,
+            "residentBytes": 115417088,
+            "peakResidentBytes": 122023936
+          },
+          {
+            "id": 8964,
+            "type": "GPU",
+            "cpuTime": 1.388814,
+            "privateBytes": 176910336,
+            "residentBytes": 99971072,
+            "peakResidentBytes": 105496576
+          },
+          {
+            "id": 40408,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.145235,
+            "privateBytes": 12873728,
+            "residentBytes": 38846464,
+            "peakResidentBytes": 40710144
+          },
+          {
+            "id": 32604,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.056559,
+            "privateBytes": 8224768,
+            "residentBytes": 20086784,
+            "peakResidentBytes": 20090880
+          },
+          {
+            "id": 42148,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015871,
+            "privateBytes": 7880704,
+            "residentBytes": 18128896,
+            "peakResidentBytes": 18132992
+          },
+          {
+            "id": 43020,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075541,
+            "privateBytes": 11018240,
+            "residentBytes": 28790784,
+            "peakResidentBytes": 28794880
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 18111788,
+          "totalSize": 33087488,
+          "embedderHeapUsedSize": 1747472,
+          "backingStorageSize": 1839197
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 42456,
+            "type": "browser",
+            "cpuTime": 0.926838,
+            "privateBytes": 52953088,
+            "residentBytes": 149729280,
+            "peakResidentBytes": 150892544
+          },
+          {
+            "id": 39264,
+            "type": "renderer",
+            "cpuTime": 0.033519,
+            "privateBytes": 17014784,
+            "residentBytes": 31703040,
+            "peakResidentBytes": 31707136
+          },
+          {
+            "id": 43192,
+            "type": "renderer",
+            "cpuTime": 0.637697,
+            "privateBytes": 71069696,
+            "residentBytes": 115933184,
+            "peakResidentBytes": 122023936
+          },
+          {
+            "id": 8964,
+            "type": "GPU",
+            "cpuTime": 1.463402,
+            "privateBytes": 178122752,
+            "residentBytes": 100220928,
+            "peakResidentBytes": 105496576
+          },
+          {
+            "id": 40408,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.145235,
+            "privateBytes": 12873728,
+            "residentBytes": 38846464,
+            "peakResidentBytes": 40710144
+          },
+          {
+            "id": 32604,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.056559,
+            "privateBytes": 8224768,
+            "residentBytes": 20086784,
+            "peakResidentBytes": 20090880
+          },
+          {
+            "id": 42148,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015871,
+            "privateBytes": 7880704,
+            "residentBytes": 18128896,
+            "peakResidentBytes": 18132992
+          },
+          {
+            "id": 43020,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075541,
+            "privateBytes": 11018240,
+            "residentBytes": 28790784,
+            "peakResidentBytes": 28794880
+          }
+        ]
+      }
+    },
+    {
+      "block": 1,
+      "mode": "thin",
+      "before": {
+        "heap": {
+          "usedSize": 5622928,
+          "totalSize": 8564736,
+          "embedderHeapUsedSize": 1617608,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 39032,
+            "type": "browser",
+            "cpuTime": 1.081518,
+            "privateBytes": 51654656,
+            "residentBytes": 146370560,
+            "peakResidentBytes": 146952192
+          },
+          {
+            "id": 37420,
+            "type": "renderer",
+            "cpuTime": 0.042294,
+            "privateBytes": 22654976,
+            "residentBytes": 34492416,
+            "peakResidentBytes": 34496512
+          },
+          {
+            "id": 18176,
+            "type": "renderer",
+            "cpuTime": 0.194761,
+            "privateBytes": 39157760,
+            "residentBytes": 77258752,
+            "peakResidentBytes": 78118912
+          },
+          {
+            "id": 37796,
+            "type": "GPU",
+            "cpuTime": 0.944566,
+            "privateBytes": 175267840,
+            "residentBytes": 92819456,
+            "peakResidentBytes": 107171840
+          },
+          {
+            "id": 40308,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.167029,
+            "privateBytes": 13791232,
+            "residentBytes": 39772160,
+            "peakResidentBytes": 40058880
+          },
+          {
+            "id": 6984,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.058815,
+            "privateBytes": 8237056,
+            "residentBytes": 20094976,
+            "peakResidentBytes": 20099072
+          },
+          {
+            "id": 38920,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.025251,
+            "privateBytes": 7905280,
+            "residentBytes": 18141184,
+            "peakResidentBytes": 18145280
+          },
+          {
+            "id": 44008,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.114515,
+            "privateBytes": 10973184,
+            "residentBytes": 28758016,
+            "peakResidentBytes": 28762112
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 17270308,
+          "totalSize": 26533888,
+          "embedderHeapUsedSize": 1738576,
+          "backingStorageSize": 1872893
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 39032,
+            "type": "browser",
+            "cpuTime": 1.130744,
+            "privateBytes": 51724288,
+            "residentBytes": 148611072,
+            "peakResidentBytes": 151715840
+          },
+          {
+            "id": 37420,
+            "type": "renderer",
+            "cpuTime": 0.042476,
+            "privateBytes": 22654976,
+            "residentBytes": 34504704,
+            "peakResidentBytes": 34508800
+          },
+          {
+            "id": 18176,
+            "type": "renderer",
+            "cpuTime": 0.525177,
+            "privateBytes": 65114112,
+            "residentBytes": 109408256,
+            "peakResidentBytes": 115175424
+          },
+          {
+            "id": 37796,
+            "type": "GPU",
+            "cpuTime": 1.638632,
+            "privateBytes": 176435200,
+            "residentBytes": 99381248,
+            "peakResidentBytes": 107171840
+          },
+          {
+            "id": 40308,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.181752,
+            "privateBytes": 12857344,
+            "residentBytes": 38813696,
+            "peakResidentBytes": 40951808
+          },
+          {
+            "id": 6984,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.058815,
+            "privateBytes": 8237056,
+            "residentBytes": 20094976,
+            "peakResidentBytes": 20099072
+          },
+          {
+            "id": 38920,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.025251,
+            "privateBytes": 7905280,
+            "residentBytes": 18141184,
+            "peakResidentBytes": 18145280
+          },
+          {
+            "id": 44008,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.114531,
+            "privateBytes": 10973184,
+            "residentBytes": 28758016,
+            "peakResidentBytes": 28762112
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 11775948,
+          "totalSize": 27320320,
+          "embedderHeapUsedSize": 1747864,
+          "backingStorageSize": 1872893
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 39032,
+            "type": "browser",
+            "cpuTime": 1.135129,
+            "privateBytes": 51712000,
+            "residentBytes": 148615168,
+            "peakResidentBytes": 151715840
+          },
+          {
+            "id": 37420,
+            "type": "renderer",
+            "cpuTime": 0.042476,
+            "privateBytes": 22654976,
+            "residentBytes": 34504704,
+            "peakResidentBytes": 34508800
+          },
+          {
+            "id": 18176,
+            "type": "renderer",
+            "cpuTime": 0.586686,
+            "privateBytes": 65019904,
+            "residentBytes": 109535232,
+            "peakResidentBytes": 115175424
+          },
+          {
+            "id": 37796,
+            "type": "GPU",
+            "cpuTime": 1.714626,
+            "privateBytes": 176533504,
+            "residentBytes": 99540992,
+            "peakResidentBytes": 107171840
+          },
+          {
+            "id": 40308,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.181752,
+            "privateBytes": 12857344,
+            "residentBytes": 38813696,
+            "peakResidentBytes": 40951808
+          },
+          {
+            "id": 6984,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.058815,
+            "privateBytes": 8237056,
+            "residentBytes": 20094976,
+            "peakResidentBytes": 20099072
+          },
+          {
+            "id": 38920,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.025251,
+            "privateBytes": 7905280,
+            "residentBytes": 18141184,
+            "peakResidentBytes": 18145280
+          },
+          {
+            "id": 44008,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.114531,
+            "privateBytes": 10973184,
+            "residentBytes": 28758016,
+            "peakResidentBytes": 28762112
+          }
+        ]
+      }
+    },
+    {
+      "block": 2,
+      "mode": "instance",
+      "before": {
+        "heap": {
+          "usedSize": 5643108,
+          "totalSize": 8040448,
+          "embedderHeapUsedSize": 1617560,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 37872,
+            "type": "browser",
+            "cpuTime": 1.517486,
+            "privateBytes": 52490240,
+            "residentBytes": 149090304,
+            "peakResidentBytes": 151187456
+          },
+          {
+            "id": 42536,
+            "type": "renderer",
+            "cpuTime": 0.111075,
+            "privateBytes": 22675456,
+            "residentBytes": 34525184,
+            "peakResidentBytes": 34529280
+          },
+          {
+            "id": 42068,
+            "type": "renderer",
+            "cpuTime": 0.354018,
+            "privateBytes": 44457984,
+            "residentBytes": 80281600,
+            "peakResidentBytes": 80543744
+          },
+          {
+            "id": 12652,
+            "type": "GPU",
+            "cpuTime": 1.595539,
+            "privateBytes": 175910912,
+            "residentBytes": 87453696,
+            "peakResidentBytes": 99233792
+          },
+          {
+            "id": 38976,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.233885,
+            "privateBytes": 12582912,
+            "residentBytes": 38572032,
+            "peakResidentBytes": 41000960
+          },
+          {
+            "id": 37748,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.070474,
+            "privateBytes": 8249344,
+            "residentBytes": 20111360,
+            "peakResidentBytes": 20115456
+          },
+          {
+            "id": 41072,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.050591,
+            "privateBytes": 7888896,
+            "residentBytes": 18128896,
+            "peakResidentBytes": 18132992
+          },
+          {
+            "id": 17936,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.216185,
+            "privateBytes": 10985472,
+            "residentBytes": 28770304,
+            "peakResidentBytes": 28774400
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 20042736,
+          "totalSize": 32825344,
+          "embedderHeapUsedSize": 1743704,
+          "backingStorageSize": 1839197
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 37872,
+            "type": "browser",
+            "cpuTime": 1.604912,
+            "privateBytes": 52985856,
+            "residentBytes": 149762048,
+            "peakResidentBytes": 151187456
+          },
+          {
+            "id": 42536,
+            "type": "renderer",
+            "cpuTime": 0.111209,
+            "privateBytes": 22675456,
+            "residentBytes": 34537472,
+            "peakResidentBytes": 34541568
+          },
+          {
+            "id": 42068,
+            "type": "renderer",
+            "cpuTime": 0.917655,
+            "privateBytes": 76038144,
+            "residentBytes": 118149120,
+            "peakResidentBytes": 123871232
+          },
+          {
+            "id": 12652,
+            "type": "GPU",
+            "cpuTime": 2.645013,
+            "privateBytes": 177397760,
+            "residentBytes": 93741056,
+            "peakResidentBytes": 99233792
+          },
+          {
+            "id": 38976,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.259787,
+            "privateBytes": 12886016,
+            "residentBytes": 38825984,
+            "peakResidentBytes": 41000960
+          },
+          {
+            "id": 37748,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.070474,
+            "privateBytes": 8249344,
+            "residentBytes": 20111360,
+            "peakResidentBytes": 20115456
+          },
+          {
+            "id": 41072,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.050591,
+            "privateBytes": 7888896,
+            "residentBytes": 18128896,
+            "peakResidentBytes": 18132992
+          },
+          {
+            "id": 17936,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.216204,
+            "privateBytes": 10985472,
+            "residentBytes": 28770304,
+            "peakResidentBytes": 28774400
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 18961816,
+          "totalSize": 32825344,
+          "embedderHeapUsedSize": 1750224,
+          "backingStorageSize": 1839197
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 37872,
+            "type": "browser",
+            "cpuTime": 1.60847,
+            "privateBytes": 52985856,
+            "residentBytes": 149766144,
+            "peakResidentBytes": 151187456
+          },
+          {
+            "id": 42536,
+            "type": "renderer",
+            "cpuTime": 0.111209,
+            "privateBytes": 22675456,
+            "residentBytes": 34537472,
+            "peakResidentBytes": 34541568
+          },
+          {
+            "id": 42068,
+            "type": "renderer",
+            "cpuTime": 1.028712,
+            "privateBytes": 75997184,
+            "residentBytes": 118403072,
+            "peakResidentBytes": 123871232
+          },
+          {
+            "id": 12652,
+            "type": "GPU",
+            "cpuTime": 2.749489,
+            "privateBytes": 179044352,
+            "residentBytes": 94441472,
+            "peakResidentBytes": 99233792
+          },
+          {
+            "id": 38976,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.259787,
+            "privateBytes": 12886016,
+            "residentBytes": 38825984,
+            "peakResidentBytes": 41000960
+          },
+          {
+            "id": 37748,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.070474,
+            "privateBytes": 8249344,
+            "residentBytes": 20111360,
+            "peakResidentBytes": 20115456
+          },
+          {
+            "id": 41072,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.050591,
+            "privateBytes": 7909376,
+            "residentBytes": 18493440,
+            "peakResidentBytes": 18497536
+          },
+          {
+            "id": 17936,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.216204,
+            "privateBytes": 10985472,
+            "residentBytes": 28770304,
+            "peakResidentBytes": 28774400
+          }
+        ]
+      }
+    },
+    {
+      "block": 2,
+      "mode": "thin",
+      "before": {
+        "heap": {
+          "usedSize": 5656336,
+          "totalSize": 8564736,
+          "embedderHeapUsedSize": 1617552,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 39228,
+            "type": "browser",
+            "cpuTime": 1.14971,
+            "privateBytes": 51888128,
+            "residentBytes": 148971520,
+            "peakResidentBytes": 149471232
+          },
+          {
+            "id": 11816,
+            "type": "renderer",
+            "cpuTime": 0.040053,
+            "privateBytes": 17002496,
+            "residentBytes": 31674368,
+            "peakResidentBytes": 31678464
+          },
+          {
+            "id": 38032,
+            "type": "renderer",
+            "cpuTime": 0.20767,
+            "privateBytes": 38920192,
+            "residentBytes": 77012992,
+            "peakResidentBytes": 77836288
+          },
+          {
+            "id": 41400,
+            "type": "GPU",
+            "cpuTime": 1.020882,
+            "privateBytes": 173350912,
+            "residentBytes": 93380608,
+            "peakResidentBytes": 102121472
+          },
+          {
+            "id": 25532,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.181465,
+            "privateBytes": 12967936,
+            "residentBytes": 39063552,
+            "peakResidentBytes": 40128512
+          },
+          {
+            "id": 24716,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.069656,
+            "privateBytes": 8237056,
+            "residentBytes": 20099072,
+            "peakResidentBytes": 20103168
+          },
+          {
+            "id": 37828,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.021428,
+            "privateBytes": 7888896,
+            "residentBytes": 18120704,
+            "peakResidentBytes": 18124800
+          },
+          {
+            "id": 40380,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.104605,
+            "privateBytes": 11018240,
+            "residentBytes": 28803072,
+            "peakResidentBytes": 28807168
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 17250416,
+          "totalSize": 26796032,
+          "embedderHeapUsedSize": 1735848,
+          "backingStorageSize": 1872893
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 39228,
+            "type": "browser",
+            "cpuTime": 1.198121,
+            "privateBytes": 52482048,
+            "residentBytes": 151695360,
+            "peakResidentBytes": 154963968
+          },
+          {
+            "id": 11816,
+            "type": "renderer",
+            "cpuTime": 0.040349,
+            "privateBytes": 17002496,
+            "residentBytes": 31686656,
+            "peakResidentBytes": 31690752
+          },
+          {
+            "id": 38032,
+            "type": "renderer",
+            "cpuTime": 0.584247,
+            "privateBytes": 64995328,
+            "residentBytes": 108994560,
+            "peakResidentBytes": 113909760
+          },
+          {
+            "id": 41400,
+            "type": "GPU",
+            "cpuTime": 1.720269,
+            "privateBytes": 173576192,
+            "residentBytes": 98844672,
+            "peakResidentBytes": 102121472
+          },
+          {
+            "id": 25532,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.199487,
+            "privateBytes": 12931072,
+            "residentBytes": 38948864,
+            "peakResidentBytes": 41086976
+          },
+          {
+            "id": 24716,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.069656,
+            "privateBytes": 8237056,
+            "residentBytes": 20099072,
+            "peakResidentBytes": 20103168
+          },
+          {
+            "id": 37828,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.021428,
+            "privateBytes": 7888896,
+            "residentBytes": 18120704,
+            "peakResidentBytes": 18124800
+          },
+          {
+            "id": 40380,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.104619,
+            "privateBytes": 11018240,
+            "residentBytes": 28803072,
+            "peakResidentBytes": 28807168
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 11619184,
+          "totalSize": 27582464,
+          "embedderHeapUsedSize": 1743560,
+          "backingStorageSize": 1872893
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 39228,
+            "type": "browser",
+            "cpuTime": 1.203099,
+            "privateBytes": 52482048,
+            "residentBytes": 151711744,
+            "peakResidentBytes": 154963968
+          },
+          {
+            "id": 11816,
+            "type": "renderer",
+            "cpuTime": 0.040349,
+            "privateBytes": 17002496,
+            "residentBytes": 31686656,
+            "peakResidentBytes": 31690752
+          },
+          {
+            "id": 38032,
+            "type": "renderer",
+            "cpuTime": 0.643442,
+            "privateBytes": 64618496,
+            "residentBytes": 108888064,
+            "peakResidentBytes": 113909760
+          },
+          {
+            "id": 41400,
+            "type": "GPU",
+            "cpuTime": 1.798228,
+            "privateBytes": 173789184,
+            "residentBytes": 99082240,
+            "peakResidentBytes": 102121472
+          },
+          {
+            "id": 25532,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.199487,
+            "privateBytes": 12931072,
+            "residentBytes": 38948864,
+            "peakResidentBytes": 41086976
+          },
+          {
+            "id": 24716,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.069656,
+            "privateBytes": 8237056,
+            "residentBytes": 20099072,
+            "peakResidentBytes": 20103168
+          },
+          {
+            "id": 37828,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.021428,
+            "privateBytes": 7888896,
+            "residentBytes": 18120704,
+            "peakResidentBytes": 18124800
+          },
+          {
+            "id": 40380,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.104619,
+            "privateBytes": 11018240,
+            "residentBytes": 28803072,
+            "peakResidentBytes": 28807168
+          }
+        ]
+      }
+    },
+    {
+      "block": 2,
+      "mode": "mesh",
+      "before": {
+        "heap": {
+          "usedSize": 5648288,
+          "totalSize": 8302592,
+          "embedderHeapUsedSize": 1617608,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 38120,
+            "type": "browser",
+            "cpuTime": 0.980434,
+            "privateBytes": 51642368,
+            "residentBytes": 146325504,
+            "peakResidentBytes": 146329600
+          },
+          {
+            "id": 26884,
+            "type": "renderer",
+            "cpuTime": 0.042234,
+            "privateBytes": 22646784,
+            "residentBytes": 34488320,
+            "peakResidentBytes": 34492416
+          },
+          {
+            "id": 26956,
+            "type": "renderer",
+            "cpuTime": 0.164742,
+            "privateBytes": 38342656,
+            "residentBytes": 76767232,
+            "peakResidentBytes": 77651968
+          },
+          {
+            "id": 18876,
+            "type": "GPU",
+            "cpuTime": 0.908428,
+            "privateBytes": 175652864,
+            "residentBytes": 88489984,
+            "peakResidentBytes": 101109760
+          },
+          {
+            "id": 880,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.155089,
+            "privateBytes": 13959168,
+            "residentBytes": 40042496,
+            "peakResidentBytes": 40046592
+          },
+          {
+            "id": 37944,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.05672,
+            "privateBytes": 8237056,
+            "residentBytes": 20107264,
+            "peakResidentBytes": 20111360
+          },
+          {
+            "id": 42868,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.017596,
+            "privateBytes": 7901184,
+            "residentBytes": 18132992,
+            "peakResidentBytes": 18137088
+          },
+          {
+            "id": 1552,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.079989,
+            "privateBytes": 10964992,
+            "residentBytes": 28729344,
+            "peakResidentBytes": 28733440
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 26242440,
+          "totalSize": 60874752,
+          "embedderHeapUsedSize": 1737928,
+          "backingStorageSize": 1724485
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 38120,
+            "type": "browser",
+            "cpuTime": 1.026686,
+            "privateBytes": 52232192,
+            "residentBytes": 149110784,
+            "peakResidentBytes": 150089728
+          },
+          {
+            "id": 26884,
+            "type": "renderer",
+            "cpuTime": 0.042509,
+            "privateBytes": 22646784,
+            "residentBytes": 34500608,
+            "peakResidentBytes": 34504704
+          },
+          {
+            "id": 26956,
+            "type": "renderer",
+            "cpuTime": 0.969317,
+            "privateBytes": 101076992,
+            "residentBytes": 146247680,
+            "peakResidentBytes": 153329664
+          },
+          {
+            "id": 18876,
+            "type": "GPU",
+            "cpuTime": 1.6194,
+            "privateBytes": 176689152,
+            "residentBytes": 94580736,
+            "peakResidentBytes": 101109760
+          },
+          {
+            "id": 880,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.169081,
+            "privateBytes": 12992512,
+            "residentBytes": 38907904,
+            "peakResidentBytes": 41025536
+          },
+          {
+            "id": 37944,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.05672,
+            "privateBytes": 8237056,
+            "residentBytes": 20107264,
+            "peakResidentBytes": 20111360
+          },
+          {
+            "id": 42868,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.017596,
+            "privateBytes": 7901184,
+            "residentBytes": 18132992,
+            "peakResidentBytes": 18137088
+          },
+          {
+            "id": 1552,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.080009,
+            "privateBytes": 10964992,
+            "residentBytes": 28729344,
+            "peakResidentBytes": 28733440
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 38221548,
+          "totalSize": 60874752,
+          "embedderHeapUsedSize": 1745600,
+          "backingStorageSize": 1724485
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 38120,
+            "type": "browser",
+            "cpuTime": 1.029415,
+            "privateBytes": 52232192,
+            "residentBytes": 149131264,
+            "peakResidentBytes": 150089728
+          },
+          {
+            "id": 26884,
+            "type": "renderer",
+            "cpuTime": 0.042509,
+            "privateBytes": 22646784,
+            "residentBytes": 34500608,
+            "peakResidentBytes": 34504704
+          },
+          {
+            "id": 26956,
+            "type": "renderer",
+            "cpuTime": 1.107425,
+            "privateBytes": 99721216,
+            "residentBytes": 145915904,
+            "peakResidentBytes": 153329664
+          },
+          {
+            "id": 18876,
+            "type": "GPU",
+            "cpuTime": 1.706584,
+            "privateBytes": 176701440,
+            "residentBytes": 94605312,
+            "peakResidentBytes": 101109760
+          },
+          {
+            "id": 880,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.169081,
+            "privateBytes": 12992512,
+            "residentBytes": 38907904,
+            "peakResidentBytes": 41025536
+          },
+          {
+            "id": 37944,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.05672,
+            "privateBytes": 8237056,
+            "residentBytes": 20107264,
+            "peakResidentBytes": 20111360
+          },
+          {
+            "id": 42868,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.017596,
+            "privateBytes": 7901184,
+            "residentBytes": 18132992,
+            "peakResidentBytes": 18137088
+          },
+          {
+            "id": 1552,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.080009,
+            "privateBytes": 10964992,
+            "residentBytes": 28729344,
+            "peakResidentBytes": 28733440
+          }
+        ]
+      }
+    },
+    {
+      "block": 3,
+      "mode": "thin",
+      "before": {
+        "heap": {
+          "usedSize": 5665268,
+          "totalSize": 8302592,
+          "embedderHeapUsedSize": 1613552,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 19144,
+            "type": "browser",
+            "cpuTime": 0.858169,
+            "privateBytes": 52514816,
+            "residentBytes": 149180416,
+            "peakResidentBytes": 149237760
+          },
+          {
+            "id": 28208,
+            "type": "renderer",
+            "cpuTime": 0.032585,
+            "privateBytes": 22659072,
+            "residentBytes": 34672640,
+            "peakResidentBytes": 34676736
+          },
+          {
+            "id": 40452,
+            "type": "renderer",
+            "cpuTime": 0.151624,
+            "privateBytes": 44388352,
+            "residentBytes": 82976768,
+            "peakResidentBytes": 83300352
+          },
+          {
+            "id": 32604,
+            "type": "GPU",
+            "cpuTime": 0.755148,
+            "privateBytes": 176959488,
+            "residentBytes": 88776704,
+            "peakResidentBytes": 105848832
+          },
+          {
+            "id": 40488,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.124669,
+            "privateBytes": 12685312,
+            "residentBytes": 38486016,
+            "peakResidentBytes": 38604800
+          },
+          {
+            "id": 43632,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.04719,
+            "privateBytes": 8204288,
+            "residentBytes": 20738048,
+            "peakResidentBytes": 20742144
+          },
+          {
+            "id": 38188,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.019367,
+            "privateBytes": 7917568,
+            "residentBytes": 18612224,
+            "peakResidentBytes": 18616320
+          },
+          {
+            "id": 25260,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075618,
+            "privateBytes": 11014144,
+            "residentBytes": 29138944,
+            "peakResidentBytes": 29143040
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 17399724,
+          "totalSize": 27844608,
+          "embedderHeapUsedSize": 1735592,
+          "backingStorageSize": 1872893
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 19144,
+            "type": "browser",
+            "cpuTime": 0.894744,
+            "privateBytes": 52359168,
+            "residentBytes": 151506944,
+            "peakResidentBytes": 153014272
+          },
+          {
+            "id": 28208,
+            "type": "renderer",
+            "cpuTime": 0.032782,
+            "privateBytes": 22659072,
+            "residentBytes": 34672640,
+            "peakResidentBytes": 34676736
+          },
+          {
+            "id": 40452,
+            "type": "renderer",
+            "cpuTime": 0.411666,
+            "privateBytes": 70795264,
+            "residentBytes": 114954240,
+            "peakResidentBytes": 121077760
+          },
+          {
+            "id": 32604,
+            "type": "GPU",
+            "cpuTime": 1.268417,
+            "privateBytes": 177451008,
+            "residentBytes": 95109120,
+            "peakResidentBytes": 105848832
+          },
+          {
+            "id": 40488,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.135485,
+            "privateBytes": 12992512,
+            "residentBytes": 39280640,
+            "peakResidentBytes": 41299968
+          },
+          {
+            "id": 43632,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.04719,
+            "privateBytes": 8204288,
+            "residentBytes": 20738048,
+            "peakResidentBytes": 20742144
+          },
+          {
+            "id": 38188,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.019367,
+            "privateBytes": 7917568,
+            "residentBytes": 18612224,
+            "peakResidentBytes": 18616320
+          },
+          {
+            "id": 25260,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075618,
+            "privateBytes": 11014144,
+            "residentBytes": 29138944,
+            "peakResidentBytes": 29143040
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 11879988,
+          "totalSize": 27844608,
+          "embedderHeapUsedSize": 1741912,
+          "backingStorageSize": 1872893
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 19144,
+            "type": "browser",
+            "cpuTime": 0.902231,
+            "privateBytes": 52359168,
+            "residentBytes": 151515136,
+            "peakResidentBytes": 153014272
+          },
+          {
+            "id": 28208,
+            "type": "renderer",
+            "cpuTime": 0.032782,
+            "privateBytes": 22659072,
+            "residentBytes": 34672640,
+            "peakResidentBytes": 34676736
+          },
+          {
+            "id": 40452,
+            "type": "renderer",
+            "cpuTime": 0.453653,
+            "privateBytes": 70762496,
+            "residentBytes": 115097600,
+            "peakResidentBytes": 121077760
+          },
+          {
+            "id": 32604,
+            "type": "GPU",
+            "cpuTime": 1.319475,
+            "privateBytes": 177774592,
+            "residentBytes": 95510528,
+            "peakResidentBytes": 105848832
+          },
+          {
+            "id": 40488,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.135485,
+            "privateBytes": 12992512,
+            "residentBytes": 39280640,
+            "peakResidentBytes": 41299968
+          },
+          {
+            "id": 43632,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.04719,
+            "privateBytes": 8204288,
+            "residentBytes": 20738048,
+            "peakResidentBytes": 20742144
+          },
+          {
+            "id": 38188,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.019367,
+            "privateBytes": 7917568,
+            "residentBytes": 18612224,
+            "peakResidentBytes": 18616320
+          },
+          {
+            "id": 25260,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075618,
+            "privateBytes": 11014144,
+            "residentBytes": 29138944,
+            "peakResidentBytes": 29143040
+          }
+        ]
+      }
+    },
+    {
+      "block": 3,
+      "mode": "mesh",
+      "before": {
+        "heap": {
+          "usedSize": 5641388,
+          "totalSize": 8302592,
+          "embedderHeapUsedSize": 1613528,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 26724,
+            "type": "browser",
+            "cpuTime": 0.799914,
+            "privateBytes": 52228096,
+            "residentBytes": 146690048,
+            "peakResidentBytes": 146763776
+          },
+          {
+            "id": 39608,
+            "type": "renderer",
+            "cpuTime": 0.034506,
+            "privateBytes": 22646784,
+            "residentBytes": 34508800,
+            "peakResidentBytes": 34512896
+          },
+          {
+            "id": 19496,
+            "type": "renderer",
+            "cpuTime": 0.144857,
+            "privateBytes": 43991040,
+            "residentBytes": 79585280,
+            "peakResidentBytes": 80588800
+          },
+          {
+            "id": 13908,
+            "type": "GPU",
+            "cpuTime": 0.71956,
+            "privateBytes": 174841856,
+            "residentBytes": 87789568,
+            "peakResidentBytes": 102273024
+          },
+          {
+            "id": 42700,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.116001,
+            "privateBytes": 12791808,
+            "residentBytes": 38645760,
+            "peakResidentBytes": 38649856
+          },
+          {
+            "id": 43568,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.044662,
+            "privateBytes": 8237056,
+            "residentBytes": 20107264,
+            "peakResidentBytes": 20111360
+          },
+          {
+            "id": 42548,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015562,
+            "privateBytes": 7921664,
+            "residentBytes": 18149376,
+            "peakResidentBytes": 18153472
+          },
+          {
+            "id": 36472,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.073911,
+            "privateBytes": 10858496,
+            "residentBytes": 28676096,
+            "peakResidentBytes": 28680192
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 35740732,
+          "totalSize": 60350464,
+          "embedderHeapUsedSize": 1735144,
+          "backingStorageSize": 1724485
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 26724,
+            "type": "browser",
+            "cpuTime": 0.844313,
+            "privateBytes": 52899840,
+            "residentBytes": 149516288,
+            "peakResidentBytes": 152133632
+          },
+          {
+            "id": 39608,
+            "type": "renderer",
+            "cpuTime": 0.034706,
+            "privateBytes": 22646784,
+            "residentBytes": 34508800,
+            "peakResidentBytes": 34512896
+          },
+          {
+            "id": 19496,
+            "type": "renderer",
+            "cpuTime": 0.836402,
+            "privateBytes": 105951232,
+            "residentBytes": 148754432,
+            "peakResidentBytes": 155803648
+          },
+          {
+            "id": 13908,
+            "type": "GPU",
+            "cpuTime": 1.270256,
+            "privateBytes": 176607232,
+            "residentBytes": 94470144,
+            "peakResidentBytes": 102273024
+          },
+          {
+            "id": 42700,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.134103,
+            "privateBytes": 12906496,
+            "residentBytes": 38883328,
+            "peakResidentBytes": 41058304
+          },
+          {
+            "id": 43568,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.044662,
+            "privateBytes": 8237056,
+            "residentBytes": 20107264,
+            "peakResidentBytes": 20111360
+          },
+          {
+            "id": 42548,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015562,
+            "privateBytes": 7921664,
+            "residentBytes": 18149376,
+            "peakResidentBytes": 18153472
+          },
+          {
+            "id": 36472,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.073924,
+            "privateBytes": 10858496,
+            "residentBytes": 28676096,
+            "peakResidentBytes": 28680192
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 32349724,
+          "totalSize": 60350464,
+          "embedderHeapUsedSize": 1741536,
+          "backingStorageSize": 1724485
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 26724,
+            "type": "browser",
+            "cpuTime": 0.851315,
+            "privateBytes": 52899840,
+            "residentBytes": 149520384,
+            "peakResidentBytes": 152133632
+          },
+          {
+            "id": 39608,
+            "type": "renderer",
+            "cpuTime": 0.034706,
+            "privateBytes": 22646784,
+            "residentBytes": 34508800,
+            "peakResidentBytes": 34512896
+          },
+          {
+            "id": 19496,
+            "type": "renderer",
+            "cpuTime": 0.952868,
+            "privateBytes": 103931904,
+            "residentBytes": 148480000,
+            "peakResidentBytes": 155803648
+          },
+          {
+            "id": 13908,
+            "type": "GPU",
+            "cpuTime": 1.338802,
+            "privateBytes": 176025600,
+            "residentBytes": 94253056,
+            "peakResidentBytes": 102273024
+          },
+          {
+            "id": 42700,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.134103,
+            "privateBytes": 12906496,
+            "residentBytes": 38883328,
+            "peakResidentBytes": 41058304
+          },
+          {
+            "id": 43568,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.044662,
+            "privateBytes": 8237056,
+            "residentBytes": 20107264,
+            "peakResidentBytes": 20111360
+          },
+          {
+            "id": 42548,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015562,
+            "privateBytes": 7921664,
+            "residentBytes": 18149376,
+            "peakResidentBytes": 18153472
+          },
+          {
+            "id": 36472,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.073924,
+            "privateBytes": 10858496,
+            "residentBytes": 28676096,
+            "peakResidentBytes": 28680192
+          }
+        ]
+      }
+    },
+    {
+      "block": 3,
+      "mode": "instance",
+      "before": {
+        "heap": {
+          "usedSize": 5643036,
+          "totalSize": 8564736,
+          "embedderHeapUsedSize": 1617528,
+          "backingStorageSize": 1539799
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 77,
+          "jsEventListeners": 48
+        },
+        "processes": [
+          {
+            "id": 35072,
+            "type": "browser",
+            "cpuTime": 0.837821,
+            "privateBytes": 51990528,
+            "residentBytes": 148021248,
+            "peakResidentBytes": 148713472
+          },
+          {
+            "id": 43032,
+            "type": "renderer",
+            "cpuTime": 0.029304,
+            "privateBytes": 16998400,
+            "residentBytes": 31662080,
+            "peakResidentBytes": 31666176
+          },
+          {
+            "id": 42892,
+            "type": "renderer",
+            "cpuTime": 0.147616,
+            "privateBytes": 39182336,
+            "residentBytes": 77258752,
+            "peakResidentBytes": 78184448
+          },
+          {
+            "id": 10644,
+            "type": "GPU",
+            "cpuTime": 0.744176,
+            "privateBytes": 173928448,
+            "residentBytes": 87519232,
+            "peakResidentBytes": 103329792
+          },
+          {
+            "id": 23592,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.114358,
+            "privateBytes": 12816384,
+            "residentBytes": 38764544,
+            "peakResidentBytes": 38768640
+          },
+          {
+            "id": 35620,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.041657,
+            "privateBytes": 8192000,
+            "residentBytes": 20070400,
+            "peakResidentBytes": 20074496
+          },
+          {
+            "id": 41860,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015197,
+            "privateBytes": 7901184,
+            "residentBytes": 18141184,
+            "peakResidentBytes": 18145280
+          },
+          {
+            "id": 41252,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075283,
+            "privateBytes": 10969088,
+            "residentBytes": 28749824,
+            "peakResidentBytes": 28753920
+          }
+        ]
+      },
+      "loaded": {
+        "heap": {
+          "usedSize": 17501996,
+          "totalSize": 33611776,
+          "embedderHeapUsedSize": 1733992,
+          "backingStorageSize": 1839197
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 35072,
+            "type": "browser",
+            "cpuTime": 0.871027,
+            "privateBytes": 51802112,
+            "residentBytes": 150040576,
+            "peakResidentBytes": 153767936
+          },
+          {
+            "id": 43032,
+            "type": "renderer",
+            "cpuTime": 0.0296,
+            "privateBytes": 16998400,
+            "residentBytes": 31662080,
+            "peakResidentBytes": 31666176
+          },
+          {
+            "id": 42892,
+            "type": "renderer",
+            "cpuTime": 0.451317,
+            "privateBytes": 70987776,
+            "residentBytes": 115937280,
+            "peakResidentBytes": 122454016
+          },
+          {
+            "id": 10644,
+            "type": "GPU",
+            "cpuTime": 1.243518,
+            "privateBytes": 176668672,
+            "residentBytes": 94793728,
+            "peakResidentBytes": 103329792
+          },
+          {
+            "id": 23592,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.129359,
+            "privateBytes": 12865536,
+            "residentBytes": 38883328,
+            "peakResidentBytes": 40898560
+          },
+          {
+            "id": 35620,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.041657,
+            "privateBytes": 8192000,
+            "residentBytes": 20070400,
+            "peakResidentBytes": 20074496
+          },
+          {
+            "id": 41860,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015197,
+            "privateBytes": 7901184,
+            "residentBytes": 18141184,
+            "peakResidentBytes": 18145280
+          },
+          {
+            "id": 41252,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075306,
+            "privateBytes": 10969088,
+            "residentBytes": 28749824,
+            "peakResidentBytes": 28753920
+          }
+        ]
+      },
+      "unloaded": {
+        "heap": {
+          "usedSize": 20902480,
+          "totalSize": 33611776,
+          "embedderHeapUsedSize": 1740376,
+          "backingStorageSize": 1839197
+        },
+        "dom": {
+          "documents": 3,
+          "nodes": 84,
+          "jsEventListeners": 50
+        },
+        "processes": [
+          {
+            "id": 35072,
+            "type": "browser",
+            "cpuTime": 0.878247,
+            "privateBytes": 51802112,
+            "residentBytes": 150040576,
+            "peakResidentBytes": 153767936
+          },
+          {
+            "id": 43032,
+            "type": "renderer",
+            "cpuTime": 0.0296,
+            "privateBytes": 16998400,
+            "residentBytes": 31662080,
+            "peakResidentBytes": 31666176
+          },
+          {
+            "id": 42892,
+            "type": "renderer",
+            "cpuTime": 0.503248,
+            "privateBytes": 71036928,
+            "residentBytes": 116187136,
+            "peakResidentBytes": 122454016
+          },
+          {
+            "id": 10644,
+            "type": "GPU",
+            "cpuTime": 1.298886,
+            "privateBytes": 177451008,
+            "residentBytes": 94769152,
+            "peakResidentBytes": 103329792
+          },
+          {
+            "id": 23592,
+            "type": "network.mojom.NetworkService",
+            "cpuTime": 0.129359,
+            "privateBytes": 12865536,
+            "residentBytes": 38883328,
+            "peakResidentBytes": 40898560
+          },
+          {
+            "id": 35620,
+            "type": "storage.mojom.StorageService",
+            "cpuTime": 0.041657,
+            "privateBytes": 8192000,
+            "residentBytes": 20070400,
+            "peakResidentBytes": 20074496
+          },
+          {
+            "id": 41860,
+            "type": "entity_extraction_service.mojom.Extractor",
+            "cpuTime": 0.015197,
+            "privateBytes": 7901184,
+            "residentBytes": 18141184,
+            "peakResidentBytes": 18145280
+          },
+          {
+            "id": 41252,
+            "type": "winrt_app_id.mojom.WinrtAppIdService",
+            "cpuTime": 0.075306,
+            "privateBytes": 10969088,
+            "residentBytes": 28749824,
+            "peakResidentBytes": 28753920
+          }
+        ]
+      }
+    }
+  ]
+}

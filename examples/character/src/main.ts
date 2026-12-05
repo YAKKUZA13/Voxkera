@@ -16,11 +16,16 @@ let lab:ReturnType<typeof createCharacterLab>|undefined;
 const query=new URLSearchParams(location.search);
 const captureReview=query.get('capture-review')==='1';
 const modelBatch=query.get('model-benchmark')==='batch';
+const instanceBenchmark=query.get('instance-benchmark')==='1';
 function mount(){
  if(captureReview){document.body.dataset.captureReview='1';const host=createCaptureReview(scene,camera);lab=host;engine.resize();Object.assign(window,{__voxkeraReview:host});}
  else lab=createCharacterLab(scene,camera,(tri,vox,label)=>{status.textContent=`${label} · ${vox} voxels · ${tri} triangles`;},document.querySelector<HTMLElement>('#content')!);
 }
-if(modelBatch) {
+if(instanceBenchmark) {
+  void import('./instance-benchmark.js').then(({createInstanceBenchmark})=>{
+    if(!scene.isDisposed) Object.assign(window,{__voxkeraInstances:createInstanceBenchmark(scene,camera)});
+  });
+} else if(modelBatch) {
   void import('./model-benchmark.js').then(({createModelBenchmark})=>{
     if(!scene.isDisposed) Object.assign(window,{__voxkeraModelBatch:createModelBenchmark(scene,camera)});
   });
