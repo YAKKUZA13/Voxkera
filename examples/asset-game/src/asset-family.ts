@@ -2,6 +2,7 @@ import type { Scene } from '@babylonjs/core/scene.js';
 import { loadCharacterRecipe, CHARACTER_LIMITS } from '@voxkera/engine-recipe';
 import { compileCharacterAsset } from '@voxkera/voxel-core';
 import { createCharacterAssetTemplate, type CharacterTemplate } from '@voxkera/voxel-babylon';
+import { createRuntimeModelPipeline, type RuntimePipelineMode } from './runtime-research/runtime-model-pipeline.js';
 
 export const MAX_ASSET_BYTES = 1_000_000;
 const meshingVersion = 'greedy-v1';
@@ -28,12 +29,17 @@ function buildFamily(scene: Scene, bytes: Uint8Array, roles: Roles, hash: string
   if (!compiled.ok) throw new Error(compiled.errors.map(e => `${e.path}: ${e.message}`).join('\n'));
   stage?.('compiled');
   const template = createCharacterAssetTemplate(scene, compiled.asset, placement);
+  return loadedFamily(template, loaded.recipe.id, loaded.recipe.parts.length, hash, bytes.byteLength, stage);
+}
+
+function loadedFamily(template: CharacterTemplate, name: string, partCount: number, hash: string, sourceBytes: number,
+  stage?: (phase: string) => void): Family {
   const { geometryBytes, cpuComponents } = (template as CharacterTemplate & {
     [geometryFootprint]: { geometryBytes: number; cpuComponents: number };
   })[geometryFootprint];
   stage?.('template-created');
-  return { hash, name: loaded.recipe.id, partCount: loaded.recipe.parts.length, template, geometryBytes, cpuComponents,
-    weight: geometryBytes + 8 * cpuComponents + bytes.byteLength };
+  return { hash, name, partCount, template, geometryBytes, cpuComponents,
+    weight: geometryBytes + 8 * cpuComponents + sourceBytes };
 }
 
 function waitForFamily(ready: Promise<Family>, signal: AbortSignal) {
@@ -46,11 +52,14 @@ function waitForFamily(ready: Promise<Family>, signal: AbortSignal) {
   });
 }
 
-export function createAssetFamilies(scene: Scene, retire: (template: CharacterTemplate) => void, idleBytes = 0) {
+export function createAssetFamilies(scene: Scene, retire: (template: CharacterTemplate) => void, idleBytes = 0,
+  runtimeMode?: RuntimePipelineMode) {
   const entries = new Map<string, Entry>(), pending = new Map<string, Pending>();
   const counters = { builds: 0, hits: 0, joined: 0, evictions: 0, aborted: 0 };
   let closed = false, inFlight = 0;
   const maxIdleEntries = 8, maxPending = 4;
+  const pipeline = runtimeMode ? createRuntimeModelPipeline(scene, runtimeMode) : undefined;
+  const runtimeJobs: { hash: string; timings: Awaited<ReturnType<NonNullable<typeof pipeline>['create']>>['timings'] }[] = [];
 
   function evict(entry: Entry) {
     entries.delete(entry.key);
@@ -98,7 +107,7 @@ export function createAssetFamilies(scene: Scene, retire: (template: CharacterTe
     } };
   }
 
-  function start(entry: Entry, bytes: Uint8Array, roles: Roles, hash: string, stage?: (phase: string) => void): Pending {
+  function start(entry: Entry, bytes: Uint8Array<ArrayBuffer>, roles: Roles, hash: string, stage?: (phase: string) => void): Pending {
     const controller = new AbortController();
     inFlight++;
     // Yield to the next task so a replacement or teardown can cancel before voxel expansion.
@@ -109,10 +118,21 @@ export function createAssetFamilies(scene: Scene, retire: (template: CharacterTe
       }, 0);
       const abort = () => { clearTimeout(handle); reject(controller.signal.reason); };
       controller.signal.addEventListener('abort', abort, { once: true });
-    }).then(() => {
+    }).then(async () => {
       controller.signal.throwIfAborted();
       if (scene.isDisposed) throw cancelled();
-      const family = buildFamily(scene, bytes, roles, hash, stage);
+      let family: Family;
+      if (pipeline) {
+        const built = await pipeline.create(bytes, placement, controller.signal, roles);
+        if (controller.signal.aborted || closed || scene.isDisposed) {
+          built.template.dispose();
+          controller.signal.throwIfAborted();
+          throw cancelled();
+        }
+        runtimeJobs.push({ hash, timings: built.timings });
+        if (runtimeJobs.length > 8) runtimeJobs.shift();
+        family = loadedFamily(built.template, built.id, built.partCount, hash, bytes.byteLength, stage);
+      } else family = buildFamily(scene, bytes, roles, hash, stage);
       counters.builds++;
       entry.family = family;
       entries.set(entry.key, entry);
@@ -169,6 +189,7 @@ export function createAssetFamilies(scene: Scene, retire: (template: CharacterTe
     },
     close() {
       closed = true;
+      pipeline?.close();
       for (const job of pending.values()) job.controller.abort(cancelled());
       counters.aborted += pending.size;
       pending.clear();
@@ -177,6 +198,7 @@ export function createAssetFamilies(scene: Scene, retire: (template: CharacterTe
     stats() {
       const owned = [...entries.values()];
       return { ...counters, inFlight, pending: pending.size, entries: owned.length,
+        ...(pipeline && { runtime: pipeline.status(), runtimeJobs: runtimeJobs.slice() }),
         leases: owned.reduce((total, entry) => total + entry.refs, 0),
         instances: owned.reduce((total, entry) => total + entry.family!.template.liveInstances, 0),
         geometryBytes: owned.reduce((total, entry) => total + entry.family!.geometryBytes, 0),

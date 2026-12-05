@@ -22,7 +22,7 @@ export function installRenderProbe() {
     hook(prototype, 'createBuffer', original => function () {
       const buffer = original.call(this);
       if (probe && buffer) {
-        const record = { at: performance.now(), bytes: 0 };
+        const record = { buffer, at: performance.now(), bytes: 0 };
         probe.buffers.set(buffer, record);
         probe.records.push(record);
       }
@@ -74,7 +74,8 @@ export function installRenderProbe() {
   }
   const arm = () => { probe = { records: [], buffers: new WeakMap() }; };
   function read(from, to) {
-      const records = probe.records.filter(record => record.at >= from && record.at <= to);
+      const records = probe.records.filter(record => record.at >= from && record.at <= to &&
+        (!probe.selected || probe.selected.has(record.buffer)));
       const firstDraws = records.flatMap(record => record.firstDrawAt === undefined ? [] : [record.firstDrawAt]);
       const allDraws = records.flatMap(record => record.firstAnyDrawAt === undefined ? [] : [record.firstAnyDrawAt]);
       return { bytes: records.reduce((sum, record) => sum + record.bytes, 0),
@@ -85,6 +86,7 @@ export function installRenderProbe() {
   }
   window.__m0Render = {
     arm,
+    selectGeometry(buffers) { if (probe) probe.selected = new Set(buffers); },
     async finish(from, to, maxFrames = 0) {
       let upload = read(from, to);
       for (let frame = 0; frame < maxFrames && upload.firstVisibleAt === null; frame++) {

@@ -6,6 +6,7 @@ import { collectRigMeshes, createCharacterAssetTemplate, type CharacterInstance,
 import { readChatRecipe } from './chat-io.js';
 import { modelFingerprint, modelGeometryStats } from './model-geometry-stats.js';
 import { createModelLoadProbe } from './model-load-probe.js';
+import { createRuntimeModelPipeline, runtimePipelineMode } from '../../asset-game/src/runtime-research/runtime-model-pipeline.js';
 const templateTiming = Symbol.for('@voxkera/voxel-babylon/character-template-timing');
 type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number; submitMs: number };
 
@@ -31,6 +32,8 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
   camera.radius = 9;
   void scene.defaultMaterial;
   const probe = createModelLoadProbe(scene, camera);
+  const runtimeMode = runtimePipelineMode(new URLSearchParams(location.search).get('runtime-model-pipeline'));
+  const pipeline = runtimeMode ? createRuntimeModelPipeline(scene, runtimeMode) : undefined;
   const resources = () => ({
     meshes: scene.meshes.length, geometries: scene.geometries.length,
     materials: scene.materials.length, multiMaterials: scene.multiMaterials.length, nodes: scene.transformNodes.length,
@@ -40,21 +43,49 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
     const bytes = new TextEncoder().encode(text);
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
     const hash = [...digest].map(value => value.toString(16).padStart(2, '0')).join('');
-    return { text, bytes: bytes.length, hash };
+    return { text, source: bytes, bytes: bytes.length, hash };
   }
   let sources: Awaited<ReturnType<typeof identify>>[] = [];
+
+  function rigProof(actor: CharacterInstance, recipe: string) {
+    const snapshot = () => ({ parts: [...actor.parts].map(([id, node]) =>
+      [id, node.parent?.name, node.position.asArray(), node.rotation.asArray()]),
+      sockets: [...actor.sockets].map(([id, node]) => [id, node.parent?.name, node.position.asArray()]) });
+    const rest = snapshot();
+    const clip = JSON.parse(recipe).clips?.[0]?.id;
+    if (clip) actor.sampleClip(clip, .317);
+    const pose = snapshot();
+    actor.resetPose();
+    return { metadata: actor.metadata, rest, pose };
+  }
 
   return {
     timeOrigin: performance.timeOrigin,
     async setSources(texts: string[]) {
       sources = await Promise.all(texts.map(identify));
     },
+    async cancelRuntime(disposeScene: boolean) {
+      if (!pipeline) throw new Error('Runtime pipeline is disabled');
+      const before = resources(), controller = new AbortController();
+      const jobs = Promise.allSettled([...sources.slice(0, 8)].map(async source => {
+        const { template } = await pipeline.create(source.source, {}, controller.signal);
+        template.dispose();
+      }));
+      await new Promise(resolve => setTimeout(resolve, 0));
+      const active = pipeline.status();
+      if (disposeScene) scene.dispose(); else controller.abort();
+      const settled = await jobs;
+      return { before, after: resources(), active, settled: settled.map(item => item.status), state: pipeline.status(), disposed: scene.isDisposed };
+    },
     async run(count: number, mode: 'shared' | 'unique', verify: boolean) {
       // Run the workload as an ordinary page task so the browser can observe long tasks.
       await new Promise(resolve => setTimeout(resolve, 0));
       const inputs = sources.slice(0, mode === 'shared' ? 1 : count);
+      if (inputs.length !== (mode === 'shared' ? 1 : count)) throw new Error('Missing runtime benchmark sources');
       const baseline = resources();
       const templates: CharacterTemplate[] = [], instances: CharacterInstance[] = [];
+      const controller = new AbortController();
+      pipeline?.resetPeaks();
       probe.start();
       const startedAt = performance.now();
       let result, disposeStartedAt: number, disposedAt: number;
@@ -62,48 +93,84 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
         const driveInput = (window as Window & { __voxkeraDriveInput?: () => Promise<void> }).__voxkeraDriveInput;
         if (!driveInput) throw new Error('Model batch requires a trusted input driver');
         const input = driveInput();
-        const compiled = inputs.map(source => {
-          const startedAt = performance.now();
-          const result = readChatRecipe(source.text);
-          if (!result.ok) throw new Error(JSON.stringify(result.errors));
-          const { id } = result.asset.recipe;
-          return {
-            asset: result.asset,
-            trace: { hash: source.hash, bytes: source.bytes, id, ...result.asset.metrics, startedAt, compiledAt: performance.now() },
-          };
-        });
-        const compiledAt = performance.now();
-        const jobs = compiled.map(({ asset, trace }) => {
-          let timing: TemplateTiming | undefined;
-          scene.metadata ??= {};
-          scene.metadata[templateTiming] = (sample: TemplateTiming) => { timing = sample; };
-          const templateStartedAt = performance.now();
-          try {
-            templates.push(createCharacterAssetTemplate(scene, asset));
-            if (!timing) throw new Error('Missing template timings');
-            return { ...trace, templateStartedAt, templateCreatedAt: performance.now(), timing };
-          } finally {
-            delete scene.metadata[templateTiming];
-          }
-        });
-        const templatesReadyAt = performance.now();
         const columns = Math.ceil(Math.sqrt(count)), rows = Math.ceil(count / columns);
-        for (let index = 0; index < count; index++) {
-          const actor = templates[mode === 'shared' ? 0 : index]!.instantiate();
-          instances.push(actor);
+        const instantiate = (template: CharacterTemplate, index: number) => {
+          const startedAt = performance.now();
+          const actor = template.instantiate();
+          instances[index] = actor;
           const column = index % columns, row = Math.floor(index / columns);
           actor.root.position.set((column - (columns - 1) / 2) * 1.4, ((rows - 1) / 2 - row) * 1.25, 0);
+          return performance.now() - startedAt;
+        };
+        const instanceTimes: number[] = [];
+        let compiledAt: number, templatesReadyAt: number, jobs: object[];
+        if (pipeline) {
+          const candidates = inputs.map(async (source, index) => {
+            const built = await pipeline.create(source.source, {}, controller.signal);
+            templates[index] = built.template;
+            const actors = mode === 'shared' ? count : 1;
+            for (let actor = 0; actor < actors; actor++) {
+              const target = mode === 'shared' ? actor : index;
+              const waitStarted = performance.now();
+              const pending = pipeline.submit(() => {
+                const waitMs = performance.now() - waitStarted;
+                instanceTimes[target] = instantiate(built.template, target);
+                built.timings.publishWaitMs += waitMs;
+              }, controller.signal);
+              if (pending) await pending;
+            }
+            return { hash: source.hash, bytes: source.bytes, id: built.id, timing: built.timings };
+          });
+          try { jobs = await Promise.all(candidates); }
+          catch (error) { controller.abort(error); await Promise.allSettled(candidates); throw error; }
+          compiledAt = startedAt;
+          templatesReadyAt = performance.now();
+        } else {
+          const compiled = inputs.map(source => {
+            const startedAt = performance.now();
+            const result = readChatRecipe(source.text);
+            if (!result.ok) throw new Error(JSON.stringify(result.errors));
+            const { id } = result.asset.recipe;
+            return {
+              asset: result.asset,
+              trace: { hash: source.hash, bytes: source.bytes, id, ...result.asset.metrics, startedAt, compiledAt: performance.now() },
+            };
+          });
+          compiledAt = performance.now();
+          jobs = compiled.map(({ asset, trace }) => {
+            let timing: TemplateTiming | undefined;
+            scene.metadata ??= {};
+            scene.metadata[templateTiming] = (sample: TemplateTiming) => { timing = sample; };
+            const templateStartedAt = performance.now();
+            try {
+              templates.push(createCharacterAssetTemplate(scene, asset));
+              if (!timing) throw new Error('Missing template timings');
+              return { ...trace, templateStartedAt, templateCreatedAt: performance.now(), timing };
+            } finally {
+              delete scene.metadata[templateTiming];
+            }
+          });
+          templatesReadyAt = performance.now();
+          for (let index = 0; index < count; index++) instanceTimes[index] = instantiate(templates[mode === 'shared' ? 0 : index]!, index);
         }
         const acceptedAt = performance.now();
         const readyRenderAt = await firstReadyRender(scene);
         const modelMeshes = instances.map(actor => collectRigMeshes(actor.root));
+        const renderProbe = (window as Window & { __m0Render?: { selectGeometry?: (buffers: unknown[]) => void } }).__m0Render;
+        if (renderProbe?.selectGeometry) {
+          const geometries = new Set(modelMeshes.flat().map(mesh => mesh.geometry!));
+          renderProbe.selectGeometry([...geometries].flatMap(geometry => [geometry.getIndexBuffer()?.underlyingResource,
+            ...geometry.getVerticesDataKinds().map(kind => geometry.getVertexBuffer(kind)?.getBuffer()?.underlyingResource)]));
+        }
         const active = scene.getActiveMeshes();
         const visible = new Set(active.data.slice(0, active.length));
         await input;
         const load = await probe.finish();
         const fingerprints = verify ? await Promise.all((mode === 'shared' ? modelMeshes.slice(0, 1) : modelMeshes).map(modelFingerprint)) : undefined;
+        const rigs = verify ? inputs.map((source, index) => rigProof(instances[index], source.text)) : undefined;
         result = {
-          count, mode, startedAt, compiledAt, templatesReadyAt, acceptedAt, readyRenderAt, jobs,
+          count, mode, startedAt, compiledAt, templatesReadyAt, acceptedAt, readyRenderAt, jobs, instanceTimes, rigs,
+          runtime: pipeline?.status(), palettes: verify ? templates.map(template => template.paletteIds) : undefined,
           models: modelMeshes.map((meshes, index) => ({
             hash: inputs[mode === 'shared' ? 0 : index]!.hash, activeMeshes: meshes.filter(mesh => visible.has(mesh)).length,
             ...modelGeometryStats(meshes),
@@ -112,6 +179,7 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera) {
           liveInstances: templates.map(template => template.liveInstances), baseline, load, fingerprints,
         };
       } finally {
+        controller.abort();
         probe.stop();
         disposeStartedAt = performance.now();
         instances.forEach(instance => instance.dispose());

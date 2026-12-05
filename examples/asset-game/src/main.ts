@@ -11,6 +11,7 @@ import { createVoxelStage, collectRigMeshes, type CharacterTemplate } from '@vox
 import { createAssetFamilies, MAX_ASSET_BYTES, type AssetLease } from './asset-family.js';
 import { RelayGame, cellLocations, relay } from './game-state.js';
 import { createReplayTrace } from './replay-trace.js';
+import { runtimePipelineMode } from './runtime-research/runtime-model-pipeline.js';
 import './style.css';
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id)! as T;
 const query = new URLSearchParams(location.search);
@@ -39,7 +40,8 @@ type Actor = ReturnType<CharacterTemplate['instantiate']>;
 let family: AssetLease | undefined, coreFamily: AssetLease | undefined, actors: Actor[] = [], cores: (Actor | undefined)[] = [];
 const retiredActors: Actor[] = [], retiredFamilies: AssetLease[] = [], retiredTemplates: CharacterTemplate[] = [];
 const families = createAssetFamilies(scene, template => retiredTemplates.push(template),
-  query.get('asset-cache') === 'lru' ? 4 * 1024 * 1024 : 0);
+  query.get('asset-cache') === 'lru' ? 4 * 1024 * 1024 : 0,
+  query.get('game-test') === '1' ? runtimePipelineMode(query.get('runtime-model-pipeline')) : undefined);
 let game = new RelayGame(), disposed = false, contextLost = false, epoch = 0, gesture = 0, currentClip = '', animationTime = 0;
 let viewBase = 19, capturing = false;
 let lastPick: {mesh:string|null;x?:number;z?:number} | undefined;

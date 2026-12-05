@@ -2,6 +2,7 @@ import type { Scene } from '@babylonjs/core/scene.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { SubMesh } from '@babylonjs/core/Meshes/subMesh.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js';
 import { computeGreedyGeometry, partitionVoxelMaterials, type CompiledCharacterAsset } from '@voxkera/voxel-core';
 import { applyGreedyGeometry } from './voxel-geometry.js';
 import { createCharacterRigHandle } from './character-rig-handle.js';
@@ -14,16 +15,16 @@ const templateTiming = Symbol.for('@voxkera/voxel-babylon/character-template-tim
 const geometryFootprint = Symbol.for('@voxkera/voxel-babylon/character-template-geometry-footprint');
 type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number; submitMs: number };
 
+type Rig = Parameters<typeof createCharacterRigHandle>[0] & Pick<CompiledCharacterAsset['recipe'], 'id' | 'palette'>;
+type PreparedPart = { name: string; positions: Float32Array<ArrayBuffer>; normals: Float32Array<ArrayBuffer>;
+  colors: Float32Array<ArrayBuffer>; indices: Uint16Array<ArrayBuffer> | Uint32Array<ArrayBuffer>;
+  ranges: ReturnType<typeof partitionVoxelMaterials>['ranges'] };
+type Prepared = { rig: Rig; minimum: number[]; maximum: number[]; parts: PreparedPart[] };
+const preparedTemplate = Symbol.for('@voxkera/experiment/runtime-model-template');
+
 /** Geometry/material owner. Closing spawning never invalidates live instances. */
 export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharacterAsset, options: CharacterTemplateOptions = {}): CharacterTemplate {
-  if (scene.isDisposed) throw new Error('Character template requires a live scene');
-  const normalization = options.normalization ?? (options.unitsPerVoxel === undefined ? 'height' : 'none');
-  const origin = options.origin ?? 'center';
-  if (!['height', 'none'].includes(normalization) || !['center', 'ground', 'source'].includes(origin)) throw new Error('Unknown character placement option');
-  if (options.targetHeight !== undefined && options.unitsPerVoxel !== undefined) throw new Error('targetHeight and unitsPerVoxel are mutually exclusive');
-  if (options.targetHeight !== undefined && normalization !== 'height') throw new Error('targetHeight requires height normalization');
-  if (options.unitsPerVoxel !== undefined && normalization !== 'none') throw new Error('unitsPerVoxel requires no normalization');
-  for (const value of [options.targetHeight, options.unitsPerVoxel]) if (value !== undefined && (!Number.isFinite(value) || value <= 0)) throw new Error('Character scale/height must be positive and finite');
+  const placement = characterPlacement(scene, options);
   const recordTiming = (scene.metadata as { [templateTiming]?: (timing: TemplateTiming) => void } | null)?.[templateTiming];
   const timing = recordTiming && { cloneMs: 0, meshingMs: 0, partitionMs: 0, submitMs: 0 };
   let step = timing ? performance.now() : 0;
@@ -33,7 +34,6 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
     parts: input.recipe.parts.map(({ id, parent, pivot }) => ({ id, parent, pivot })),
   });
   if (timing) timing.cloneMs = performance.now() - step;
-  const overrides = snapshotCharacterOverrides(options.materials ?? {}, rig.palette);
   const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
   const partsWithGeometry: CompiledCharacterAsset['character']['root'][] = [];
   const walk = (part: CompiledCharacterAsset['character']['root']) => {
@@ -44,6 +44,38 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
     part.children.forEach(walk);
   };
   walk(input.character.root);
+  if (![...minimum, ...maximum].every(Number.isFinite)) throw new Error('Character template requires occupied finite geometry');
+  const builder = openTemplate(scene, rig, minimum, maximum, options, placement);
+  try {
+    for (const part of partsWithGeometry) {
+      if (timing) step = performance.now();
+      const geometry = computeGreedyGeometry(part.voxels, false);
+      if (timing) { const now = performance.now(); timing.meshingMs += now - step; step = now; }
+      const partition = partitionVoxelMaterials(geometry);
+      if (timing) { const now = performance.now(); timing.partitionMs += now - step; step = now; }
+      builder.add(part.name, partition.ranges, mesh => applyGreedyGeometry(mesh, { ...geometry, indices: partition.indices }),
+        geometry.positions.length + geometry.normals.length + geometry.colors.length, partition.indices.length);
+      if (timing) timing.submitMs += performance.now() - step;
+    }
+    if (timing) recordTiming?.(timing);
+    return builder.finish();
+  } catch (error) { builder.dispose(); throw error; }
+}
+
+function characterPlacement(scene: Scene, options: CharacterTemplateOptions) {
+  if (scene.isDisposed) throw new Error('Character template requires a live scene');
+  const normalization = options.normalization ?? (options.unitsPerVoxel === undefined ? 'height' : 'none');
+  const origin = options.origin ?? 'center';
+  if (!['height', 'none'].includes(normalization) || !['center', 'ground', 'source'].includes(origin)) throw new Error('Unknown character placement option');
+  if (options.targetHeight !== undefined && options.unitsPerVoxel !== undefined) throw new Error('targetHeight and unitsPerVoxel are mutually exclusive');
+  if (options.targetHeight !== undefined && normalization !== 'height') throw new Error('targetHeight requires height normalization');
+  if (options.unitsPerVoxel !== undefined && normalization !== 'none') throw new Error('unitsPerVoxel requires no normalization');
+  for (const value of [options.targetHeight, options.unitsPerVoxel]) if (value !== undefined && (!Number.isFinite(value) || value <= 0)) throw new Error('Character scale/height must be positive and finite');
+  return { normalization, origin };
+}
+
+function openTemplate(scene: Scene, rig: Rig, minimum: number[], maximum: number[], options: CharacterTemplateOptions,
+  { normalization, origin } = characterPlacement(scene, options)) {
   if (![...minimum, ...maximum].every(Number.isFinite)) throw new Error('Character template requires occupied finite geometry');
   const sourceSize = maximum.map((v, axis) => v - minimum[axis]!);
   const scale = normalization === 'height' ? (options.targetHeight ?? 1) / Math.max(1, sourceSize[1]!) : options.unitsPerVoxel ?? 1;
@@ -58,43 +90,58 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
     ground: vector([(localMin[0]! + localMax[0]!) / 2, localMin[1]!, (localMin[2]! + localMax[2]!) / 2]),
     unitsPerVoxel: scale,
   });
+  const overrides = snapshotCharacterOverrides(options.materials ?? {}, rig.palette);
   const surfaces = createCharacterSurfaces(scene, rig.id, rig.palette, overrides);
   const masters = new Map<string, Mesh>();
   const footprint = { geometryBytes: 0, cpuComponents: 0 };
-  try {
-    for (const part of partsWithGeometry) {
-      if (timing) step = performance.now();
-      const geometry = computeGreedyGeometry(part.voxels, false);
-      if (timing) { const now = performance.now(); timing.meshingMs += now - step; step = now; }
-      const partition = partitionVoxelMaterials(geometry);
-      if (timing) { const now = performance.now(); timing.partitionMs += now - step; step = now; }
-      const mesh = new Mesh(`character-template:${part.name}`, scene);
-      masters.set(part.name, mesh);
-      applyGreedyGeometry(mesh, { ...geometry, indices: partition.indices });
-      const vertices = geometry.positions.length + geometry.normals.length + geometry.colors.length;
-      const indices = partition.indices.length;
+  return {
+    add(name: string, ranges: PreparedPart['ranges'], upload: (mesh: Mesh) => void, vertices: number, indices: number) {
+      const mesh = new Mesh(`character-template:${name}`, scene);
+      masters.set(name, mesh);
+      upload(mesh);
       footprint.geometryBytes += 4 * vertices + (mesh.geometry?.getIndexBuffer()?.is32Bits ? 4 : 2) * indices;
       footprint.cpuComponents += vertices + indices;
       mesh.useVertexColors = true; mesh.material = surfaces.multi; mesh.isPickable = false; mesh.setEnabled(false);
       mesh.releaseSubMeshes();
-      for (const range of partition.ranges) new SubMesh(range.material, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
-      if (timing) timing.submitMs += performance.now() - step;
-    }
-  } catch (error) { masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose(); throw error; }
-  try {
-    if (timing) recordTiming?.(timing);
-    const template = ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
-    return Object.defineProperty(template, geometryFootprint, { value: Object.freeze(footprint) });
-  } catch (error) {
-    masters.forEach(mesh => mesh.dispose(false, false));
-    surfaces.dispose();
-    throw error;
-  }
+      for (const range of ranges) new SubMesh(range.material, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
+    },
+    finish() {
+      const template = ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
+      return Object.defineProperty(template, geometryFootprint, { value: Object.freeze(footprint) });
+    },
+    dispose() { masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose(); },
+  };
 }
 
+// Private adapter for the opt-in benchmark, with the same renderer and ownership code as the normal entry point.
+Object.defineProperty(createCharacterAssetTemplate, preparedTemplate, { value: async (scene: Scene, source: Prepared,
+  options: CharacterTemplateOptions, signal: AbortSignal, submit: (work: () => void) => void | Promise<void>) => {
+  const check = () => {
+    signal.throwIfAborted();
+    if (scene.isDisposed) throw new DOMException('Character scene was disposed', 'AbortError');
+  };
+  check();
+  const builder = openTemplate(scene, source.rig, source.minimum, source.maximum, options);
+  try {
+    for (const part of source.parts) {
+      const pending = submit(() => {
+        check();
+        builder.add(part.name, part.ranges, mesh => {
+          const data = new VertexData();
+          data.positions = part.positions; data.normals = part.normals; data.colors = part.colors; data.indices = part.indices;
+          data.applyToMesh(mesh, false);
+          mesh.hasVertexAlpha = false;
+        }, part.positions.length + part.normals.length + part.colors.length, part.indices.length);
+      });
+      if (pending) await pending;
+    }
+    check();
+    return builder.finish();
+  } catch (error) { builder.dispose(); throw error; }
+} });
+
 // Keep the runtime closure outside the compiler/upload frame. Only rig metadata and Babylon owners cross this boundary.
-function ownCharacterTemplate(scene: Scene, rig: Parameters<typeof createCharacterRigHandle>[0] &
-  Pick<CompiledCharacterAsset['recipe'], 'id' | 'palette'>, metadata: CharacterGeometryMetadata,
+function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometryMetadata,
   offset: number[], masters: Map<string, Mesh>, surfaces: CharacterSurfaces,
   sharedOverrides: import('./character-types.js').CharacterMaterialOverrides): CharacterTemplate {
   const paletteIds = Object.freeze(rig.palette.map(entry => entry.id));

@@ -49,6 +49,7 @@
     "benchmark:streaming": "node research/e6/run.mjs",
     "benchmark:relay": "node scripts/benchmark-relay.mjs",
     "benchmark:models": "node scripts/benchmark-relay.mjs --models",
+    "benchmark:runtime-models": "node scripts/benchmark-runtime-models.mjs",
     "benchmark:terrain": "node scripts/benchmark-relay.mjs --terrain",
     "benchmark:diagnostics": "node scripts/benchmark-relay.mjs --terrain --diagnostics",
     "benchmark:meshing": "node scripts/benchmark-relay.mjs --terrain --diagnostics --compare-meshing",
