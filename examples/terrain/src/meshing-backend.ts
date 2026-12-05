@@ -1,4 +1,5 @@
 import { meshBufferBytes } from './mesh-buffers.js';
+import type { LodStep } from './lod-grid.js';
 import { meshChunk, prepareChunk } from './mesh.js';
 import { createMeshingPolicy } from './meshing-policy.js';
 import { createMeshingPool, lifecycleStats, TerrainWorkerFault, type MeshResult, type Prepared } from './meshing-pool.js';
@@ -73,7 +74,7 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
     },
     injectFaults(count: number) { injectedFaults = count; },
     build(world: World, ids: readonly number[], yieldFrame: () => Promise<unknown>, signal?: AbortSignal,
-      selectPlanes?: (id: number) => MeshPlanes | undefined, priority?: (id: number) => MeshPriority) {
+      selectPlanes?: (id: number) => MeshPlanes | undefined, priority?: (id: number) => MeshPriority, lod?: LodStep) {
       signal?.throwIfAborted();
       const enqueuedAt = performance.now(), epoch = world.epoch;
       const side = world.regionSide;
@@ -86,7 +87,7 @@ export function createTerrainMesher(requested: TerrainBackend, workers: 2 | 4) {
           priority: () => priority?.(id) ?? 'background',
           open() {
             if (!world.isCurrent(id, dependencies)) throw new SupersededMesh();
-            return { ...prepareChunk(world, id, planes), epoch, revision, dependencies };
+            return { ...prepareChunk(world, id, planes, lod), epoch, revision, dependencies };
           },
         };
       });

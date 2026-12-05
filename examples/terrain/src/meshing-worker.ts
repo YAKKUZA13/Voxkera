@@ -53,6 +53,9 @@ scope.onmessage = ({ data: request }) => {
     if (input.halo.byteLength !== haloBytes) {
       throw new Error('Invalid terrain halo');
     }
+    if (input.lod !== undefined && ((input.lod !== 2 && input.lod !== 4) || input.planes)) {
+      throw new Error('Invalid terrain LOD request');
+    }
     if (input.planes && (input.planes.length !== 3 || input.planes.some(planes =>
       planes.some((plane, index) => !Number.isInteger(plane) || plane < 0 || plane > input.side ||
         (index > 0 && plane <= planes[index - 1]))))) throw new Error('Invalid terrain mask planes');

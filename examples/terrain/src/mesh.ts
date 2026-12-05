@@ -1,4 +1,5 @@
 import { computeGreedyGeometry, type GreedyGeometry, type Voxel } from '@voxkera/voxel-core';
+import { coarsenHalo, type LodStep } from './lod-grid.js';
 import { colors, type MeshPlanes, type Point, type World } from './world.js';
 
 type VisitQuad = (quad: number, axis: number, u: number, v: number, plane: number, u0: number, u1: number, v0: number, v1: number) => void;
@@ -53,19 +54,20 @@ function appendClipped(mesh: GreedyGeometry, origin: Point, side: number, output
   });
 }
 
-export function prepareChunk(world: World, id: number, planes?: MeshPlanes) {
+export function prepareChunk(world: World, id: number, planes?: MeshPlanes, lod?: LodStep) {
   const startedAt = performance.now();
-  const input: ChunkInput = { ...world.prepare(id), ...(planes && { planes }) };
+  const input: ChunkInput = { ...world.prepare(id), ...(planes && { planes }), ...(lod && { lod }) };
   return { input, chunk: id, coordinate: input.origin.map(value => value / input.side),
     epoch: world.epoch, revision: world.versions[id], dependencies: world.meshVersion(id),
     inputBytes: input.halo.byteLength, startedAt, haloMs: performance.now() - startedAt };
 }
 
-export type ChunkInput = ReturnType<World['prepare']> & { planes?: MeshPlanes };
+export type ChunkInput = ReturnType<World['prepare']> & { planes?: MeshPlanes; lod?: LodStep };
 
-export function greedyChunk({ origin, side, halo }: ChunkInput, slab?: { axis: number; low: number; high: number },
+export function greedyChunk({ origin, side, halo, lod }: ChunkInput, slab?: { axis: number; low: number; high: number },
   compute = computeGreedyGeometry) {
   const startedAt = performance.now();
+  const cells = lod ? coarsenHalo(halo, side, lod) : halo;
   const voxels: Voxel[] = [];
   const low = [-1, -1, -1], high = [side, side, side], stride = side + 2;
   if (slab) {
@@ -75,7 +77,7 @@ export function greedyChunk({ origin, side, halo }: ChunkInput, slab?: { axis: n
   for (let z = low[2]; z <= high[2]; z++) for (let y = low[1]; y <= high[1]; y++) {
     let offset = (z + 1) * stride ** 2 + (y + 1) * stride + low[0] + 1;
     for (let x = low[0]; x <= high[0]; x++) {
-      const material = halo[offset++];
+      const material = cells[offset++];
       if (material) voxels.push({ x: origin[0] + x, y: origin[1] + y, z: origin[2] + z, sx: 1, sy: 1, sz: 1, material, color: colors[material] });
     }
   }

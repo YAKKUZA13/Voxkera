@@ -129,7 +129,7 @@ export function makeWorld(side: ChunkSide, fixture: Fixture, seed: number, count
     return { edits, dirty: [...dirty].sort((a, b) => a - b) };
   }
   return {
-    side, regionSide, width, depth, seed, fixture, ids, read, cells, versions, origin,
+    side, regionSide, width, depth, seed, fixture, ids, read, cells, versions, origin, regionAt,
     get epoch() { return epoch; },
     occupancy(id: number) { return occupiedCells[id] / regionSide ** 3; },
     meshVersion(id: number): MeshVersion { return [...dependencies.get(id)!]; },

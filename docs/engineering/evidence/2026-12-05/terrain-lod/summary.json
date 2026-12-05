@@ -1,0 +1,870 @@
+{
+  "head": "baf35da6cee60656c1c11d3263e2cf82200bd53e",
+  "sourceSha256": "4f8bedd58b66295daabbbf88fc4bb57df384d2aa8451fd1734679a56f4fcb2a3",
+  "build": {
+    "assets/audit-Co6j4ML6.js": "2119dd2b9f288d00cc465e5fdc805a38c9acca6dd1c73e7f4baa1153b45be92a",
+    "assets/basisTextureLoader-eya_VDp5.js": "f7c4101d270f53faedc0ed6102f3c9e731baf9a040f591d727717bacfb91f21e",
+    "assets/clipPlaneFragment-DCXB6bbH.js": "f1a477552c2f480d6c11a493e7abd5329159ecada0dbe476d667a58f62a11d10",
+    "assets/clipPlaneVertex-ChKLHQIx.js": "9845435b67bc1b896b77cb5b387431bf127e00b8aa167b12d25d87f6d6578c5a",
+    "assets/color.fragment-C3W_U-Jb.js": "4e161c720d3ae0f6a8ff88d840cbad781449f9dc3f55bff9be1904fb75eb75c4",
+    "assets/color.fragment-d-vp6Oir.js": "dd80b22c51c203df24618a4c2a72ef066cbb252303f45b4d84b443cfee77ea8a",
+    "assets/color.vertex-DvzLxLNU.js": "bfa8bee523dc16bd00bebb5ca5c80e950bbb39382dcfb8b1622526f6d32f4be1",
+    "assets/color.vertex-DxQomoR8.js": "337a65746b75f32d46063f40427163929dee889e6facdf488958368f6a0895bd",
+    "assets/cubemapToSphericalPolynomial-DeoXQOoC.js": "0378942f68d65a62d3c968a18fe3c835e6a5b1fb15c3be9701f4e80067f5b433",
+    "assets/dds-BBPn0Y3C.js": "1f5e7e717a95705bac71bef3954a285d250fd6f2fcac5ddc66db0b525f7c0249",
+    "assets/ddsTextureLoader-BvCcTziR.js": "4057cd22ace7e4658d493058a0edabebefbab2633d90729cf9c7765332326db7",
+    "assets/default.fragment-C01pt0es.js": "66707134fea410d668e543bb416f4ec1dab820d2257725667c3e7a6d89294451",
+    "assets/default.fragment-PZOKiiX2.js": "4dd74726b2a99f8c73202cb9b6a6732c5f36c44ef2985ce667ad01a812282357",
+    "assets/default.vertex-BqX0RUp-.js": "5d2132b2ee82e24055ca4fee5f45212b0c1d0da773f1c784cf23a1a5baf88044",
+    "assets/default.vertex-RFn0AhUj.js": "7869bf173220e55e3dfef39ce9b40a71744b3bc212ec64930a6df1f5d1cb3cee",
+    "assets/dumpTools-B7EmPPA2.js": "2f6c4d55712391c59780af0eef53e564ae8b21c24444156089e04a38d8c8d87a",
+    "assets/envTextureLoader-CbnOSWaG.js": "036dbda4179b33332091074d4b63b1cab09da2186320d30927c47f926973ec38",
+    "assets/exrTextureLoader-DGJp9eXS.js": "9c8a2aa994a6e32fc5cdf2586ac9b3716878ed417b6fa5929088e4582d7407aa",
+    "assets/fogFragment-7NfHoYxA.js": "97b0cb457d7b343c3cbebf251853a575e0cd476deea366853a988ae890b95098",
+    "assets/fogFragment-D3926dbh.js": "6b4592c38deb33d5906838aa595f079611c4d12337f0a641b72d2ec9daecb69c",
+    "assets/glowBlurPostProcess.fragment-BgUEaPjD.js": "e4c9cbe4861ed6d676ce4e22c9d0e3567cbef9ee2567480c4215261e36b284b4",
+    "assets/glowBlurPostProcess.fragment-CJt5XBAV.js": "1e1e4ec8f5a7b5369a819e33dbe48c1fa20ff865d84be195f5343b2bc0d7ee57",
+    "assets/glowMapGeneration.fragment-BmH435nk.js": "91c90a95975e0e57d5b0f20a0d5cf697a3ea5f4928aa458753c0d776938670ea",
+    "assets/glowMapGeneration.fragment-DYugpcAL.js": "85bf90206313dc6aaf1fe5a50619331695d227a15dabebb85af0f4273db17b16",
+    "assets/glowMapGeneration.vertex-LtLPdqC3.js": "5f8962f774fd16bd1911feb476de45a750106e4f4a0bc7733d75f92aeb3a3714",
+    "assets/glowMapGeneration.vertex-UoHlJnSx.js": "a3e863510698e6d4fd2cfb658743766aa9fb02ca34b709c553557fc69c8d8c06",
+    "assets/glowMapMerge.fragment-CK-XLKEP.js": "d3c1e3b290a15afedcc9192f0af419c7ddc755c20b2168b1e06b85ace46e85fe",
+    "assets/glowMapMerge.fragment-D_qXsCIo.js": "6d897ad01e4fa8d6c948b882c4f05a62b132e2a01f145d1e0edd18ce92ecb9ba",
+    "assets/glowMapMerge.vertex-BlWeKE3P.js": "cf85f6f90f60ffa82fef1007f5e0ea763b4041cb36fac0bbae00480b01a5e6ea",
+    "assets/glowMapMerge.vertex-DPle7i_I.js": "e0070845cc5c46fad0600410d6143cd26f9b6901c5a051332efbcfa08c679db4",
+    "assets/hdrTextureLoader-61pfS2p3.js": "9ef038b7cc1a0890fb3f89e779488fc84aefbca768f0c8ab2430ed17c5ef483c",
+    "assets/helperFunctions-vepNmBwL.js": "d6bbb33da8da2eed0e700c7b215360c772a961e82a575c73bdb13be79face944",
+    "assets/helperFunctions-wdywsBfK.js": "d1817e6b2e1e2824f1da3433189b3c0061983b8d41147c9424f492edf37dfc73",
+    "assets/iesTextureLoader-CdOgtlkB.js": "f49daf3ca06324d19a82935e853271e562755b0cedf9edc16e4f0b6ad2f2a486",
+    "assets/index-CgLueFt4.css": "9097512344aee598e4561f5961afcc19441d6b94627a9ce9200ee61e24265517",
+    "assets/index-Doi90_z7.js": "f249949957c34690d27c7a9bdda73fe7203f07ba7870e3cbd3d9c8456c06d62b",
+    "assets/kernelBlur.fragment-CdamhS3B.js": "900eff819f31dcaed1a71b6be120a0e294fc6c2d7197f7a23b02d6f5e8eba769",
+    "assets/kernelBlur.fragment-CYTO0XNR.js": "5cf12e1fd5dd61945a5c65966699e2355d75aabaaa54f14080e7ed99b4de3225",
+    "assets/kernelBlur.vertex-CG1dHF9O.js": "73145cb6497e3e00057170a13249be2300244c9c4a458f5c4ce999e5df067158",
+    "assets/kernelBlur.vertex-CX_nrfpl.js": "49d73e33f629e50268dc1fe23f666434f4acfc334c7a5be9ce687468ddb1723c",
+    "assets/kernelBlurVaryingDeclaration-B71AxSXP.js": "257b970aafb96b707353f4433b16232078aa5e1276f4711b6279bf6146142645",
+    "assets/kernelBlurVaryingDeclaration-Dsy-L51W.js": "0f49ee00be295c25bdb07155a0005d9ab975cab49de6bb8d823c19064950e6ca",
+    "assets/ktxTextureLoader-C8tiemJ6.js": "360cba07b9cbce0c07347d4b9bce2edaa657d1653225383ec579cef1177bfcda",
+    "assets/lod-audit-PbUQHVrO.js": "77df2bb6c04396a1c63143cbf89bb6c96801aff28849022e9e9c027df2309bc9",
+    "assets/logDepthDeclaration-Bcaxq59a.js": "c3d9e5020b81da8d135aae8a422e3f74cb494636cd30f8d3b6a09a193ee63cef",
+    "assets/logDepthDeclaration-COyLRsNY.js": "21b4abf420bee17adca9b7cbb3bb98d92422fd1e9953c5af776449a699fc76d6",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshing-worker-COF6l6kD.js": "32905280740766ab7bdddcaecadd2fb70bebc22d5c9b3a014b48e58fa8360461",
+    "assets/morphTargetsVertex-C-QaKavW.js": "7722adb1bdca68de4791d5690d0a8cf2ab2c0938eb1457061aab46815133ee74",
+    "assets/pass.fragment-D98pFs19.js": "4b90c46c0d01df63820f2b153f433ffabe9c08e6ca101d47b108498a2d250b13",
+    "assets/passCube.fragment-B1XlFJlr.js": "d69011007315e89222724a1a85d1b9c1d1557cc09a5af8172d470d98acba5c23",
+    "assets/passCube.fragment-BKFiOIec.js": "c1bc4704d8ff2cccbf2c35bc698430b7696e1e795d8a083a00f48ba4d4e5813c",
+    "assets/postprocess.vertex-BRHNCwun.js": "0c883409cceec3b9661eef568e811231eeda0c8aef8a4b9dc2262d287fb536fb",
+    "assets/rgbdDecode.fragment-BU3hjn2r.js": "3d0f931f82fa521196b61023db7ef7db0cf049cee2034b0159e61fd18bfcaead",
+    "assets/rgbdDecode.fragment-DoKAz2CH.js": "36f7fa617c7e27055b0af2b1acaaa40187de32909ca56e633194261de56640ba",
+    "assets/runtime-model-worker-DmZfYUrP.js": "c82d9d0f77d26b06b062acf21696e6df0679c242f29964e44f0a6e2219e97043",
+    "assets/tgaTextureLoader-CW6Mw_gQ.js": "e3d310c14e5334ccbf5d546e1166fe818d5e60e7febf0a852352f12fb0c11015",
+    "assets/vertexColorMixing-BAVLA63i.js": "96cb8634bc2ae2cd416830f72cd953b1b7c7219fd23adf9a6b406aee73cc1375",
+    "assets/vertexColorMixing-sbzbqQxy.js": "fe942c7423aebecb69709dee743546ed5210e9b555afb079f1a0539a531c1758",
+    "index.html": "1d7f439c7b2837520743aa39cc36107451ecc47d3e6aaa1acb07707fc52c8bc1"
+  },
+  "environment": {
+    "browser": "158.0.4370.61",
+    "channel": "msedge",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+    "os": "Windows 10 Pro",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)",
+    "node": "v24.13.0"
+  },
+  "blocks": 7,
+  "layouts": [
+    {
+      "name": "mixed-8",
+      "fixture": "mixed",
+      "count": 8,
+      "columns": 4
+    },
+    {
+      "name": "mixed-64",
+      "fixture": "mixed",
+      "count": 64,
+      "columns": 8
+    },
+    {
+      "name": "sparse-64",
+      "fixture": "sparse",
+      "count": 64,
+      "columns": 8
+    }
+  ],
+  "motions": [
+    {
+      "name": "sprint",
+      "steps": 16
+    },
+    {
+      "name": "teleport",
+      "steps": 8
+    }
+  ],
+  "frames": 1512,
+  "suites": {
+    "mixed-8": {
+      "fine": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.09999999403953552,
+          "p95": 0.3999999761581421,
+          "p99": 0.5,
+          "max": 0.5999999940395355
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 0.044384,
+          "p95": 3.456256,
+          "p99": 3.965536,
+          "max": 4.015424
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7,
+          "p99": 7.100000023841858,
+          "max": 7.5
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 6,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 3489,
+          "p95": 4793,
+          "p99": 4793,
+          "max": 4793
+        },
+        "distant": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 27.80000001192093,
+          "p95": 97.30000001192093,
+          "p99": 97.30000001192093,
+          "max": 97.30000001192093
+        },
+        "layout": {
+          "meshes": 8,
+          "geometries": 8,
+          "fineQuads": 4793,
+          "coarseQuads": 0,
+          "fineBytes": 824396,
+          "coarseBytes": 0,
+          "distant": 0
+        }
+      },
+      "coarse2": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.09999999403953552,
+          "p95": 0.30000001192092896,
+          "p99": 0.5,
+          "max": 0.5999999940395355
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 0.043168,
+          "p95": 3.513184,
+          "p99": 4.15376,
+          "max": 4.249408
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.199999988079071,
+          "max": 7.199999988079071
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 6,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 3489,
+          "p95": 4793,
+          "p99": 4793,
+          "max": 4793
+        },
+        "distant": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0.09999999403953552,
+          "max": 0.09999999403953552
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 34.79999998211861,
+          "p95": 48.79999998211861,
+          "p99": 48.79999998211861,
+          "max": 48.79999998211861
+        },
+        "layout": {
+          "meshes": 16,
+          "geometries": 16,
+          "fineQuads": 4793,
+          "coarseQuads": 4065,
+          "fineBytes": 824396,
+          "coarseBytes": 699180,
+          "distant": 8
+        }
+      },
+      "coarse4": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.09999999403953552,
+          "p95": 0.20000001788139343,
+          "p99": 0.29999998211860657,
+          "max": 0.29999998211860657
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 0.044256,
+          "p95": 3.456032,
+          "p99": 4.160032,
+          "max": 7.431232
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.100000023841858,
+          "max": 7.199999988079071
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 6,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 3489,
+          "p95": 4793,
+          "p99": 4793,
+          "max": 4793
+        },
+        "distant": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0.09999999403953552,
+          "max": 0.09999999403953552
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 34.900000005960464,
+          "p95": 41.80000001192093,
+          "p99": 41.80000001192093,
+          "max": 41.80000001192093
+        },
+        "layout": {
+          "meshes": 16,
+          "geometries": 16,
+          "fineQuads": 4793,
+          "coarseQuads": 3623,
+          "fineBytes": 824396,
+          "coarseBytes": 623156,
+          "distant": 8
+        }
+      }
+    },
+    "mixed-64": {
+      "fine": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.19999998807907104,
+          "p95": 0.5,
+          "p99": 0.9000000059604645,
+          "max": 1.199999988079071
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 2.597824,
+          "p95": 3.52976,
+          "p99": 4.024576,
+          "max": 4.139424
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 7,
+          "p95": 7,
+          "p99": 7.0999999940395355,
+          "max": 7.299999982118607
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 42,
+          "p95": 53,
+          "p99": 54,
+          "max": 54
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 25342,
+          "p95": 32052,
+          "p99": 32890,
+          "max": 32890
+        },
+        "distant": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 69.7999999821186,
+          "p95": 142.30000001192093,
+          "p99": 142.30000001192093,
+          "max": 142.30000001192093
+        },
+        "layout": {
+          "meshes": 64,
+          "geometries": 64,
+          "fineQuads": 38809,
+          "coarseQuads": 0,
+          "fineBytes": 6675148,
+          "coarseBytes": 0,
+          "distant": 0
+        }
+      },
+      "coarse2": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.20000001788139343,
+          "p95": 0.5,
+          "p99": 0.800000011920929,
+          "max": 1.5
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 2.487328,
+          "p95": 3.47792,
+          "p99": 4.587616,
+          "max": 5.817824
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.200000017881393,
+          "max": 7.300000011920929
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 42,
+          "p95": 53,
+          "p99": 54,
+          "max": 54
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 22623,
+          "p95": 28557,
+          "p99": 29252,
+          "max": 29252
+        },
+        "distant": {
+          "n": 168,
+          "p50": 30,
+          "p95": 41,
+          "p99": 41,
+          "max": 41
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 2,
+          "p95": 17,
+          "p99": 17,
+          "max": 17
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.09999999403953552,
+          "max": 0.10000002384185791
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 132.2999999821186,
+          "p95": 141.2999999821186,
+          "p99": 141.2999999821186,
+          "max": 141.2999999821186
+        },
+        "layout": {
+          "meshes": 128,
+          "geometries": 128,
+          "fineQuads": 38809,
+          "coarseQuads": 33241,
+          "fineBytes": 6675148,
+          "coarseBytes": 5717452,
+          "distant": 64
+        }
+      },
+      "coarse4": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.20000001788139343,
+          "p95": 0.4000000059604645,
+          "p99": 0.5,
+          "max": 0.5
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 2.604352,
+          "p95": 3.72048,
+          "p99": 4.17504,
+          "max": 5.319328
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.200000017881393,
+          "max": 7.300000011920929
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 42,
+          "p95": 53,
+          "p99": 54,
+          "max": 54
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 20850,
+          "p95": 26437,
+          "p99": 26831,
+          "max": 26831
+        },
+        "distant": {
+          "n": 168,
+          "p50": 30,
+          "p95": 41,
+          "p99": 41,
+          "max": 41
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 2,
+          "p95": 17,
+          "p99": 17,
+          "max": 17
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.09999999403953552,
+          "max": 0.10000002384185791
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 132.2000000178814,
+          "p95": 139.19999998807907,
+          "p99": 139.19999998807907,
+          "max": 139.19999998807907
+        },
+        "layout": {
+          "meshes": 128,
+          "geometries": 128,
+          "fineQuads": 38809,
+          "coarseQuads": 29366,
+          "fineBytes": 6675148,
+          "coarseBytes": 5050952,
+          "distant": 64
+        }
+      }
+    },
+    "sparse-64": {
+      "fine": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.19999998807907104,
+          "p95": 0.5999999940395355,
+          "p99": 1,
+          "max": 1.9000000059604645
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 2.555584,
+          "p95": 3.812608,
+          "p99": 4.224448,
+          "max": 4.291008
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.100000023841858,
+          "max": 8.699999988079071
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 41,
+          "p95": 53,
+          "p99": 54,
+          "max": 54
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 9487,
+          "p95": 12319,
+          "p99": 12639,
+          "max": 12639
+        },
+        "distant": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 48.900000005960464,
+          "p95": 200.40000000596046,
+          "p99": 200.40000000596046,
+          "max": 200.40000000596046
+        },
+        "layout": {
+          "meshes": 64,
+          "geometries": 64,
+          "fineQuads": 14852,
+          "coarseQuads": 0,
+          "fineBytes": 2554544,
+          "coarseBytes": 0,
+          "distant": 0
+        }
+      },
+      "coarse2": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.20000001788139343,
+          "p95": 0.6000000238418579,
+          "p99": 1,
+          "max": 1.0999999940395355
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 2.662016,
+          "p95": 3.586368,
+          "p99": 4.119488,
+          "max": 4.70448
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7.0999999940395355,
+          "p99": 7.199999988079071,
+          "max": 7.200000017881393
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 41,
+          "p95": 53,
+          "p99": 54,
+          "max": 54
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 10107,
+          "p95": 13121,
+          "p99": 13430,
+          "max": 13430
+        },
+        "distant": {
+          "n": 168,
+          "p50": 30,
+          "p95": 41,
+          "p99": 41,
+          "max": 41
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 2,
+          "p95": 17,
+          "p99": 17,
+          "max": 17
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.10000002384185791,
+          "max": 0.10000002384185791
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 83.80000001192093,
+          "p95": 94,
+          "p99": 94,
+          "max": 94
+        },
+        "layout": {
+          "meshes": 128,
+          "geometries": 128,
+          "fineQuads": 14852,
+          "coarseQuads": 16012,
+          "fineBytes": 2554544,
+          "coarseBytes": 2754064,
+          "distant": 64
+        }
+      },
+      "coarse4": {
+        "cpuMs": {
+          "n": 168,
+          "p50": 0.20000001788139343,
+          "p95": 0.5,
+          "p99": 0.6000000238418579,
+          "max": 0.7000000178813934
+        },
+        "gpuMs": {
+          "n": 168,
+          "p50": 2.719136,
+          "p95": 3.712448,
+          "p99": 5.427456,
+          "max": 15.73296
+        },
+        "intervalMs": {
+          "n": 168,
+          "p50": 6.9000000059604645,
+          "p95": 7,
+          "p99": 7.300000011920929,
+          "max": 7.4000000059604645
+        },
+        "drawCalls": {
+          "n": 168,
+          "p50": 41,
+          "p95": 53,
+          "p99": 54,
+          "max": 54
+        },
+        "drawnQuads": {
+          "n": 168,
+          "p50": 8950,
+          "p95": 11583,
+          "p99": 11859,
+          "max": 11859
+        },
+        "distant": {
+          "n": 168,
+          "p50": 30,
+          "p95": 41,
+          "p99": 41,
+          "max": 41
+        },
+        "lodSwitches": {
+          "n": 168,
+          "p50": 2,
+          "p95": 17,
+          "p99": 17,
+          "max": 17
+        },
+        "lodUpdateMs": {
+          "n": 168,
+          "p50": 0,
+          "p95": 0.09999999403953552,
+          "p99": 0.10000002384185791,
+          "max": 0.10000002384185791
+        },
+        "readyMs": {
+          "n": 7,
+          "p50": 83.7000000178814,
+          "p95": 91,
+          "p99": 91,
+          "max": 91
+        },
+        "layout": {
+          "meshes": 128,
+          "geometries": 128,
+          "fineQuads": 14852,
+          "coarseQuads": 13813,
+          "fineBytes": 2554544,
+          "coarseBytes": 2375836,
+          "distant": 64
+        }
+      }
+    }
+  },
+  "paired": {
+    "mixed-8": {
+      "coarse2": {
+        "gains": [
+          0.33333330021964314,
+          2.9802315282267955e-7,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "faster": 2,
+        "medianGain": 0
+      },
+      "coarse4": {
+        "gains": [
+          0.666666699780357,
+          2.9802315282267955e-7,
+          0,
+          0,
+          0,
+          0,
+          null
+        ],
+        "faster": 2,
+        "medianGain": 0
+      }
+    },
+    "mixed-64": {
+      "coarse2": {
+        "gains": [
+          -0.333333300219643,
+          -0.4999997764826021,
+          0,
+          0,
+          0,
+          -1.4901162082026076e-7,
+          0
+        ],
+        "faster": 0,
+        "medianGain": 0
+      },
+      "coarse4": {
+        "gains": [
+          0.33333339956071384,
+          -0.4999997764826021,
+          -1.4901162082026076e-7,
+          -0.5000001490116208,
+          0,
+          0,
+          0
+        ],
+        "faster": 1,
+        "medianGain": 0
+      }
+    },
+    "sparse-64": {
+      "coarse2": {
+        "gains": [
+          0.19999998807907104,
+          -0.6666667660077472,
+          -1.4901162082026076e-7,
+          0,
+          0,
+          0,
+          0.4999998509883792
+        ],
+        "faster": 2,
+        "medianGain": 0
+      },
+      "coarse4": {
+        "gains": [
+          0.3999999761581421,
+          -0.33333343267441395,
+          0,
+          -0.9999994039536944,
+          0,
+          0.4999998509883792,
+          0
+        ],
+        "faster": 2,
+        "medianGain": 0
+      }
+    }
+  }
+}

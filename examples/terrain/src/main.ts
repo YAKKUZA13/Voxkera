@@ -5,6 +5,7 @@ import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
+import type { VoxelRay } from '@voxkera/voxel-core';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { createTerrainDiagnostics } from './diagnostics.js';
@@ -17,14 +18,17 @@ import { canReuseRangeSlot, createRangeSlot, finishRangeSlot, rangeAllocationByt
   verifyGpuMesh, type RangeSlot } from './mesh-upload-ranges.js';
 import { SupersededMesh, type MeshPriority } from './meshing-window.js';
 import { createTerrainVisibility, type TerrainVisibilityMode } from './visibility.js';
+import { useDistantTerrain, type LodStep } from './lod-grid.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
 type Frame = { start: number; end: number; intervalMs?: number; position: number[]; target: number[]; visible: number[];
   drawn?: number[]; selection?: ReturnType<ReturnType<typeof createTerrainVisibility>['sample']>;
+  lod?: { distant: number[]; drawnQuads: number; switches: number; updateMs: number };
   pixels?: { hash: string; differentFromFirst: number } };
-type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number; epoch: number; slot?: RangeSlot };
+type LodResource = { mesh: Mesh; geometry: TerrainMesh; geometryBytes: number; origin: Point; distant: boolean };
+type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number; epoch: number; slot?: RangeSlot; lod?: LodResource };
 type EditCommand = { points: Point[]; material?: number };
 
 const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
@@ -32,6 +36,7 @@ const engine = new Engine(canvas, true);
 const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
 const measureVisibility = query.get('terrain-benchmark') === '1' && query.get('terrain-culling-test') === '1';
+const measureLod = query.get('terrain-benchmark') === '1' && query.get('terrain-lod-test') === '1';
 const useRanges = query.get('mesh-upload') === 'ranges';
 const gl = engine.webGLVersion === 2 && (useRanges || query.get('terrain-benchmark') === '1') ? canvas.getContext('webgl2') : null;
 const rangeGL = useRanges ? gl : null;
@@ -59,8 +64,11 @@ const drawnChunks = new Set<Mesh>();
 type Publication = { meshes: Set<Mesh>; first?: { start: number; end: number; chunks: number[] } };
 let publication: Publication | undefined;
 let world: World, previousFrame: number | undefined, task = 0, generation = 0;
-type BuildResult = Awaited<ReturnType<typeof mesher.build>>[number];
+type MeshBuild = Awaited<ReturnType<typeof mesher.build>>[number];
+type BuildResult = MeshBuild & { distant?: MeshBuild };
 let updates: ReturnType<typeof createDirtyMeshing<BuildResult, Awaited<ReturnType<typeof submitMeshes>>[number]>> | undefined;
+let lodStep: LodStep | undefined, forceDetail: 'auto' | 'fine' | 'distant' = 'auto';
+let lodCameraX = NaN, lodCameraZ = NaN, lodSwitches = 0, lodUpdateMs = 0;
 let waiter: { ready: boolean; capture: boolean; resolve: (frame: Frame) => void; reject: (error: Error) => void; timeout: number } | undefined;
 const configuredKiB = Number(query.get('upload-kib'));
 const uploadBudget = { jobs: 32, bytes: (Number.isSafeInteger(configuredKiB) && configuredKiB >= 4 && configuredKiB <= 8192
@@ -86,6 +94,27 @@ function yieldFrame(signal: AbortSignal) {
 const resources = () => ({ meshes: scene.meshes.length, geometries: scene.geometries.length });
 const resize = () => engine.resize();
 window.addEventListener('resize', resize);
+if (measureLod) scene.onBeforeActiveMeshesEvaluationObservable.add(() => {
+  lodSwitches = lodUpdateMs = 0;
+  if (!lodStep) return;
+  const { x, z } = camera.globalPosition;
+  if (x === lodCameraX && z === lodCameraZ) return;
+  lodCameraX = x; lodCameraZ = z;
+  const started = performance.now(), side = world.regionSide;
+  for (const { mesh, lod } of published.values()) {
+    if (!mesh || !lod) continue;
+    const [left, , bottom] = lod.origin;
+    const dx = Math.max(left - .5 - x, x - (left + side - .5), 0);
+    const dz = Math.max(bottom - .5 - z, z - (bottom + side - .5), 0);
+    const distant = forceDetail === 'auto' ? useDistantTerrain(lod.distant, dx * dx + dz * dz, side) : forceDetail === 'distant';
+    if (lod.distant === distant) continue;
+    lod.distant = distant;
+    mesh.setEnabled(!distant);
+    lod.mesh.setEnabled(distant);
+    lodSwitches++;
+  }
+  lodUpdateMs = performance.now() - started;
+});
 engine.runRenderLoop(() => {
   drawnChunks.clear();
   diagnostics?.beforeFrame();
@@ -117,6 +146,19 @@ engine.runRenderLoop(() => {
   if (visibility) {
     sample.selection = visibility.sample();
     sample.drawn = [...drawnChunks].map(mesh => activeIds.get(mesh)!).sort((a, b) => a - b);
+  }
+  if (measureLod) {
+    let drawnQuads = 0;
+    const distant: number[] = [];
+    for (const mesh of drawnChunks) {
+      const id = activeIds.get(mesh)!, chunk = published.get(id)!;
+      if (chunk.lod?.mesh === mesh) {
+        distant.push(id);
+        drawnQuads += chunk.lod.geometry.materialIds.length;
+      } else drawnQuads += chunk.geometry.materialIds.length;
+    }
+    sample.drawn = [...drawnChunks].map(mesh => activeIds.get(mesh)!).sort((a, b) => a - b);
+    sample.lod = { distant: distant.sort((a, b) => a - b), drawnQuads, switches: lodSwitches, updateMs: lodUpdateMs };
   }
   if (current.capture && gl) {
     const pixels = new Uint8Array(gl.drawingBufferWidth * gl.drawingBufferHeight * 4);
@@ -161,11 +203,15 @@ function clear() {
   updates?.close();
   updates = undefined;
   publication = undefined;
-  for (const { mesh } of published.values()) remove(mesh);
+  for (const { mesh, lod } of published.values()) {
+    remove(mesh);
+    remove(lod?.mesh);
+  }
   for (const { mesh } of spares.values()) remove(mesh);
   published.clear();
   spares.clear();
   visibility?.invalidate();
+  lodCameraX = NaN;
   return resources();
 }
 
@@ -178,9 +224,11 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
   const traces = [];
   let frameJobs = 0, frameBytes = 0;
   const discard = () => {
-    for (const { mesh } of next.values()) {
+    for (const { mesh, lod } of next.values()) {
       if (mesh) uploadStats.discardedMeshes++;
       remove(mesh);
+      if (lod) uploadStats.discardedMeshes++;
+      remove(lod?.mesh);
     }
     next.clear();
   };
@@ -281,9 +329,32 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
       if (entry.mesh && (!indexBuffer || entry.mesh.subMeshes[0]?.indexCount !== geometry.indices.length ||
         entry.mesh.subMeshes[0]?.verticesCount !== geometry.positions.length / 3)) throw new Error('Incomplete Babylon terrain upload');
       entry.geometryBytes = attributes + geometry.indices.length * (indexBuffer?.is32Bits ? 4 : 2);
+      let lodTrace;
+      if (entry.mesh && result.distant?.geometry.materialIds.length) {
+        const { geometry: coarse, trace: prepared } = result.distant;
+        const coarseAttributes = 4 * (coarse.positions.length + coarse.normals.length + coarse.colors.length);
+        const estimated = coarseAttributes + coarse.indices.length * (isMeshBuffers(coarse) ? coarse.indices.BYTES_PER_ELEMENT : 4);
+        const pause = advanceFrame(estimated);
+        if (pause) await pause;
+        const mesh = new Mesh(`terrain:${id}:distant`, scene);
+        const lod = { mesh, geometry: coarse, geometryBytes: 0, origin: world.origin(id), distant: previous?.lod?.distant ?? false };
+        entry.lod = lod;
+        uploadStats.created++;
+        mesh.setEnabled(false);
+        mesh.material = material;
+        mesh.isPickable = false;
+        const uploadAt = performance.now();
+        uploadTerrainMesh(mesh, coarse);
+        if (diagnostics) mesh.onAfterRenderObservable.add(() => { drawnChunks.add(mesh); });
+        const elementWidth = mesh.geometry?.getIndexBuffer()?.is32Bits ? 4 : 2;
+        lod.geometryBytes = coarseAttributes + coarse.indices.length * elementWidth;
+        submitted(lod.geometryBytes);
+        lodTrace = { quads: coarse.materialIds.length, bytes: lod.geometryBytes, uploadMs: performance.now() - uploadAt, times: prepared.times };
+      }
       traces.push({ taskId: ++task, generation, ...trace, quads, generatedQuads: trace.quads, mergeMs: assembledAt - assemblyStartedAt,
         submittedAt, submitStartedAt, outputBytes, uploadMs: submittedAt - submitStartedAt - waitedMs, dirtyWrites, reusedMesh: reuse,
-        indexBytes: indexBuffer ? (indexBuffer.is32Bits ? 4 : 2) : 0, triangles: geometry.indices.length / 3 });
+        indexBytes: indexBuffer ? (indexBuffer.is32Bits ? 4 : 2) : 0, triangles: geometry.indices.length / 3,
+        ...(lodTrace && { lod: lodTrace }) });
     }
     check();
   } catch (error) {
@@ -299,15 +370,21 @@ async function submitMeshes(results: BuildResult[], signal: AbortSignal, current
       unpublish(previous.slot.mesh);
       spares.set(id, previous.slot);
     } else remove(previous?.mesh);
+    remove(previous?.lod?.mesh);
     published.set(id, entry);
     if (entry.mesh) {
       activeIds.set(entry.mesh, id);
-      entry.mesh.setEnabled(true);
+      entry.mesh.setEnabled(!entry.lod?.distant);
+      if (entry.lod) {
+        activeIds.set(entry.lod.mesh, id);
+        entry.lod.mesh.setEnabled(entry.lod.distant);
+      }
     }
   }
   visibility?.invalidate();
+  lodCameraX = NaN;
   if (diagnostics) {
-    publication = { meshes: new Set([...next.values()].flatMap(({ mesh }) => mesh ? [mesh] : [])) };
+    publication = { meshes: new Set([...next.values()].flatMap(({ mesh, lod }) => mesh ? lod ? [mesh, lod.mesh] : [mesh] : [])) };
   }
   return traces;
 }
@@ -343,10 +420,20 @@ function terrainUpdates() {
   const current = world;
   const priority = terrainPriorities(current);
   return updates = createDirtyMeshing(flush => { requestAnimationFrame(flush); },
-    (ids, signal, edits) => mesher.build(current, ids, () => yieldFrame(signal), signal, id => {
-      const previous = published.get(id);
-      return previous && current.dirtyPlanes(id, previous.epoch);
-    }, id => priority(id, edits)),
+    (ids, signal, edits) => {
+      const schedule = (id: number) => priority(id, edits), nextFrame = () => yieldFrame(signal);
+      const fine = mesher.build(current, ids, nextFrame, signal, id => {
+        const previous = published.get(id);
+        return previous && current.dirtyPlanes(id, previous.epoch);
+      }, schedule);
+      const step = lodStep;
+      if (!step) return fine;
+      return fine.then(async results => {
+        if (results.some(({ trace }) => !current.isCurrent(trace.chunk, trace.dependencies))) throw new SupersededMesh();
+        const distant = await mesher.build(current, ids, nextFrame, signal, undefined, schedule, step);
+        return results.map((result, index) => ({ ...result, distant: distant[index] }));
+      });
+    },
     current.isCurrent, submitMeshes);
 }
 
@@ -354,10 +441,13 @@ function updateIds(dirty: number[]) {
   return updateMode === 'full' && dirty.length ? world.ids : dirty;
 }
 
-async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count = chunkIds.length, columns?: number) {
+async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count = chunkIds.length, columns?: number, step?: LodStep) {
+  if (step !== undefined && (!measureLod || (step !== 2 && step !== 4))) throw new Error('V12 LOD benchmark is disabled');
   await frame();
   const startedAt = performance.now();
   clear();
+  lodStep = step;
+  forceDetail = 'auto';
   world = makeWorld(side, fixture, seed, count, { columns, regionSide: updateMode === 'brick' ? 8 : side, trackPlanes: updateMode === 'mask' });
   const worldReadyAt = performance.now();
   camera.alpha = -Math.PI / 2;
@@ -462,6 +552,74 @@ function seamPoints(step: number): Point[] {
   return [[x, y, z], [x + 1, y, z], [x, y, z + 1]];
 }
 
+function measureLodLayout() {
+  let fineQuads = 0, coarseQuads = 0, fineBytes = 0, coarseBytes = 0, distant = 0;
+  for (const chunk of published.values()) {
+    fineQuads += chunk.geometry.materialIds.length;
+    fineBytes += chunk.geometryBytes;
+    if (!chunk.lod) continue;
+    coarseQuads += chunk.lod.geometry.materialIds.length;
+    coarseBytes += chunk.lod.geometryBytes;
+    distant++;
+  }
+  return { ...resources(), fineQuads, coarseQuads, fineBytes, coarseBytes, distant };
+}
+
+async function setRenderDetail(detail: 'auto' | 'fine' | 'distant', capture = false) {
+  forceDetail = detail;
+  lodCameraX = NaN;
+  camera.alpha = -Math.PI / 2;
+  camera.beta = 1.05;
+  camera.radius = world.side * 1.28;
+  pose(world.side * (detail === 'auto' ? .15 : 1.2), world.side * 1.2);
+  return frame(true, capture);
+}
+
+async function checkLodHysteresis() {
+  forceDetail = 'auto';
+  lodCameraX = NaN;
+  const side = world.regionSide;
+  camera.alpha = -Math.PI / 2;
+  camera.beta = Math.PI / 2;
+  camera.radius = side * 1.25;
+  const samples = [];
+  for (const distance of [2, 3, 3.75, 3, 2]) {
+    pose(side - .5 + side * distance, camera.radius + side / 2);
+    const sample = await frame(true);
+    samples.push({ distance, distant: published.get(0)?.lod?.distant ?? false, switches: sample.lod?.switches });
+  }
+  return samples;
+}
+
+async function lodRoute(motion: 'sprint' | 'teleport', steps: number) {
+  if (!diagnostics) throw new Error('V12 diagnostics are disabled');
+  await setRenderDetail('auto');
+  diagnostics.drain();
+  const route = await move(motion, steps);
+  diagnostics.pause();
+  try {
+    for (let i = 0; i < 6; i++) await frame();
+    return { ...route, telemetry: diagnostics.drain() };
+  } finally { diagnostics.resume(); }
+}
+
+async function verifyLod() {
+  const { auditLod } = await import('./lod-audit.js');
+  const meshes = new Map<number, TerrainMesh>(), distant: number[] = [];
+  for (const [id, chunk] of published) {
+    if (chunk.lod?.distant) {
+      distant.push(id);
+      meshes.set(id, chunk.lod.geometry);
+    } else meshes.set(id, chunk.geometry);
+  }
+  return auditLod(world, meshes, distant, lodStep);
+}
+
+async function queryTerrain(ray: VoxelRay, end?: number) {
+  const { terrainHit } = await import('./lod-audit.js');
+  return terrainHit(world, ray, end === undefined ? 'diagonal' : 'supercover', end);
+}
+
 async function brush(steps: number, verifyEach = false, compare = false) {
   const side = world.side;
   pose(side - .5, side - .5);
@@ -540,8 +698,9 @@ async function inspect() {
 
 function verifyGpu() {
   if (!gl) throw new Error('Terrain GPU verification needs WebGL2');
-  for (const { mesh, geometry } of published.values()) {
+  for (const { mesh, geometry, lod } of published.values()) {
     if (mesh && isMeshBuffers(geometry)) verifyGpuMesh(gl, mesh, geometry);
+    if (lod && isMeshBuffers(lod.geometry)) verifyGpuMesh(gl, lod.mesh, lod.geometry);
   }
   if (gl.getError() !== gl.NO_ERROR) throw new Error('Terrain WebGL error during verification');
 }
@@ -589,6 +748,7 @@ document.querySelector<HTMLButtonElement>('#brush')!.onclick = () => {
 if (query.get('terrain-benchmark') === '1') {
   Object.assign(window, { __voxkeraTerrain: {
     reset, rebuild, move, brush, edit, inspect, clear, timeOrigin: performance.timeOrigin, mesherStatus: () => mesher.status(),
+    ...(measureLod && { measureLodLayout, setRenderDetail, checkLodHysteresis, lodRoute, verifyLod, queryTerrain }),
     ...(measureVisibility && { setCullingMode, cullingRoute }),
     updateStatus: () => updates?.status(),
     admissionStatus: () => ({ ...mesher.status().window, upload: { ...uploadStats }, uploadBudget }),
