@@ -1,0 +1,2278 @@
+{
+  "counts": {
+    "pass": 19,
+    "unsupported": 1,
+    "not-run": 0,
+    "failed": 0
+  },
+  "oracles": {
+    "short": {
+      "sums": [
+        4111605,
+        4201693
+      ],
+      "count": 768,
+      "sha256": "d2623b38eb1c510b5c40f448ea243bc5b0e55a4b0b50ea398ab237329de46f8e"
+    },
+    "batch": {
+      "sums": [
+        267975344,
+        269015448
+      ],
+      "count": 49152,
+      "sha256": "7af95e65bdd056af4514ed7702d8db0ba6df3a0563207f40d3453146b7a723db"
+    }
+  },
+  "rows": [
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "profile": "isolated",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 7.16499999910593,
+          "isolated": true,
+          "secure": true,
+          "sab": true,
+          "atomics": true,
+          "count": 7,
+          "sharedCount": 7
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.18500000052154064,
+              "p50": 0.005000000819563866,
+              "p95": 0.03500000014901161,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.2350000012665987,
+              "p50": 1.1199999991804361,
+              "p95": 1.2099999990314245,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "sab",
+          "reason": null,
+          "startupMs": 25.740000000223517,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.22499999962747097,
+              "p50": 0.03999999910593033,
+              "p95": 0.07000000029802322,
+              "activeWorkers": [
+                2
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 0.7650000005960464,
+              "p50": 0.6349999997764826,
+              "p95": 0.7300000004470348,
+              "activeWorkers": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "arv",
+          "reason": null,
+          "startupMs": 30.25,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 5.529999999329448,
+              "p50": 0.08500000089406967,
+              "p95": 0.16500000096857548,
+              "activeWorkers": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 0.8000000007450581,
+              "p50": 0.7799999993294477,
+              "p95": 2.25,
+              "activeWorkers": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "profile": "no-headers",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 11.900000000372529,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.10000000149011612,
+              "p50": 0,
+              "p95": 0.09999999962747097,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.099999999627471,
+              "p50": 1,
+              "p95": 1.099999999627471,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.099999999627471,
+              "p50": 1.099999999627471,
+              "p95": 1.1000000014901161,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.200000001117587,
+              "p50": 1.099999999627471,
+              "p95": 1.1000000014901161,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "profile": "coop-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 12.400000000372529,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.19999999925494194,
+              "p50": 0,
+              "p95": 0.09999999962747097,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.099999999627471,
+              "p50": 1,
+              "p95": 1.199999999254942,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.1000000014901161,
+              "p50": 1,
+              "p95": 1.1000000014901161,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.200000001117587,
+              "p50": 1,
+              "p95": 1.1000000014901161,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "profile": "coep-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 11.599999999627471,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.19999999925494194,
+              "p50": 0,
+              "p95": 0.09999999962747097,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.099999999627471,
+              "p50": 1,
+              "p95": 1.1000000014901161,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.099999999627471,
+              "p50": 1,
+              "p95": 1.1000000014901161,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.199999999254942,
+              "p50": 1,
+              "p95": 1.099999999627471,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "edge",
+      "version": "158.0.4370.45",
+      "profile": "worker-blocked",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": false,
+          "error": {
+            "name": "Error",
+            "message": "Module worker did not load"
+          }
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.11500000022351742,
+              "p50": 0.009999999776482582,
+              "p95": 0.029999999329447746,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.1600000001490116,
+              "p50": 1.0650000013411045,
+              "p95": 1.2300000004470348,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "worker-startup-failed",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.004999998956918716,
+              "p50": 0,
+              "p95": 0.004999998956918716,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.1299999989569187,
+              "p50": 1.0549999997019768,
+              "p95": 1.1850000005215406,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "worker-startup-failed",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0.004999998956918716,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.1600000001490116,
+              "p50": 1.0600000005215406,
+              "p95": 1.4100000001490116,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-firefox",
+      "version": "142.0.1",
+      "profile": "isolated",
+      "status": "unsupported",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": false,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 22.439999999999998,
+          "isolated": true,
+          "secure": true,
+          "sab": true,
+          "atomics": true,
+          "count": 7,
+          "sharedCount": 7
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.12000000000000455,
+              "p50": 0.01999999999998181,
+              "p95": 0.020000000000010232,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.5200000000000102,
+              "p50": 1.1200000000000045,
+              "p95": 1.2399999999999807,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "sab",
+          "reason": null,
+          "startupMs": 22.899999999999977,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.29999999999998295,
+              "p50": 0.0800000000000125,
+              "p95": 0.14000000000001478,
+              "activeWorkers": [
+                2
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 0.6999999999999886,
+              "p50": 0.6599999999999966,
+              "p95": 0.8600000000000136,
+              "activeWorkers": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "arv-requires-atomics-wait-async",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.020000000000038654,
+              "p50": 0,
+              "p95": 0.01999999999998181,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.2200000000000273,
+              "p50": 1.1200000000000045,
+              "p95": 1.160000000000025,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-firefox",
+      "version": "142.0.1",
+      "profile": "no-headers",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": false,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 19,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 2,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-firefox",
+      "version": "142.0.1",
+      "profile": "coop-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": false,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 20,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-firefox",
+      "version": "142.0.1",
+      "profile": "coep-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": false,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 21,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 2,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-firefox",
+      "version": "142.0.1",
+      "profile": "worker-blocked",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": false,
+        "worker": {
+          "opened": false,
+          "error": {
+            "name": "Error",
+            "message": "Module worker did not load"
+          }
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.060000000000002274,
+              "p50": 0,
+              "p95": 0.020000000000010232,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.0999999999999943,
+              "p50": 1.1000000000000085,
+              "p95": 1.1800000000000068,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "worker-startup-failed",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.020000000000010232,
+              "p50": 0,
+              "p95": 0.01999999999998181,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.1400000000000148,
+              "p50": 1.1200000000000045,
+              "p95": 1.2800000000000011,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "arv-requires-atomics-wait-async",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0.01999999999998181,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.1199999999999761,
+              "p50": 1.1400000000000148,
+              "p95": 1.1800000000000068,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-webkit",
+      "version": "26.0",
+      "profile": "isolated",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 15.100000000000009,
+          "isolated": true,
+          "secure": true,
+          "sab": true,
+          "atomics": true,
+          "count": 7,
+          "sharedCount": 7
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.12000000000001876,
+              "p50": 0,
+              "p95": 0.020000000000010232,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.6400000000000006,
+              "p50": 1.1199999999999903,
+              "p95": 1.1999999999999886,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "sab",
+          "reason": null,
+          "startupMs": 20.920000000000016,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 15.639999999999986,
+              "p50": 15.020000000000039,
+              "p95": 15.600000000000023,
+              "activeWorkers": [
+                2
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 14.740000000000009,
+              "p50": 15.240000000000009,
+              "p95": 15.959999999999923,
+              "activeWorkers": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "arv",
+          "reason": null,
+          "startupMs": 87.08000000000004,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 21.679999999999836,
+              "p50": 15.240000000000009,
+              "p95": 15.980000000000246,
+              "activeWorkers": [
+                2
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 13.599999999999909,
+              "p50": 15.240000000000009,
+              "p95": 30.75999999999999,
+              "activeWorkers": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-webkit",
+      "version": "26.0",
+      "profile": "no-headers",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 14,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 2,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-webkit",
+      "version": "26.0",
+      "profile": "coop-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 15,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 2.000000000000014,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-webkit",
+      "version": "26.0",
+      "profile": "coep-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 15,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 2,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 0.9999999999999716,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "playwright-webkit",
+      "version": "26.0",
+      "profile": "worker-blocked",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": false,
+          "error": {
+            "name": "Error",
+            "message": "Module worker did not load"
+          }
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.11999999999999744,
+              "p50": 0,
+              "p95": 0.020000000000003126,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.5599999999999952,
+              "p50": 1.1199999999999903,
+              "p95": 1.1599999999999966,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "worker-startup-failed",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.279999999999987,
+              "p50": 1.1199999999999761,
+              "p95": 1.1200000000000045,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "worker-startup-failed",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.3000000000000114,
+              "p50": 1.1200000000000045,
+              "p95": 1.1400000000000148,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "161.0",
+      "profile": "isolated",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 11.099999999999994,
+          "isolated": true,
+          "secure": true,
+          "sab": true,
+          "atomics": true,
+          "count": 7,
+          "sharedCount": 7
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.060000000000002274,
+              "p50": 0,
+              "p95": 0.020000000000010232,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.279999999999987,
+              "p50": 1.1800000000000068,
+              "p95": 1.2199999999999989,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "sab",
+          "reason": null,
+          "startupMs": 7.320000000000007,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.18000000000000682,
+              "p50": 0.03999999999999204,
+              "p95": 0.060000000000002274,
+              "activeWorkers": [
+                2
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 0.6200000000000045,
+              "p50": 0.6399999999999864,
+              "p95": 0.7599999999999909,
+              "activeWorkers": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "arv",
+          "reason": null,
+          "startupMs": 26.23999999999998,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 4.5800000000000125,
+              "p50": 0.21999999999999886,
+              "p95": 0.28000000000000114,
+              "activeWorkers": [
+                1,
+                2
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 0.8800000000000239,
+              "p50": 0.9000000000000057,
+              "p95": 1.1599999999999966,
+              "activeWorkers": [
+                2
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "161.0",
+      "profile": "no-headers",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 7,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 2,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "161.0",
+      "profile": "coop-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 4,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "loaded",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 0,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "161.0",
+      "profile": "coep-only",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": false,
+        "sab": false,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": true,
+          "elapsedMs": 5,
+          "isolated": false,
+          "secure": true,
+          "sab": false,
+          "atomics": true,
+          "count": null,
+          "sharedCount": null
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "requires-cross-origin-isolation",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1,
+              "p50": 1,
+              "p95": 2,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "161.0",
+      "profile": "worker-blocked",
+      "status": "pass",
+      "capabilities": {
+        "secure": true,
+        "isolated": true,
+        "sab": true,
+        "atomics": true,
+        "waitAsync": true,
+        "worker": {
+          "opened": false,
+          "error": {
+            "name": "Error",
+            "message": "Module worker did not load"
+          }
+        }
+      },
+      "resources": {
+        "withoutOptIn": "blocked",
+        "withCorp": "loaded"
+      },
+      "backends": [
+        {
+          "requested": "scalar",
+          "selected": "scalar",
+          "reason": null,
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0.060000000000002274,
+              "p50": 0,
+              "p95": 0.020000000000010232,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.259999999999991,
+              "p50": 1.2399999999999949,
+              "p95": 1.3400000000000034,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "sab",
+          "selected": "scalar",
+          "reason": "worker-startup-failed",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0.020000000000010232,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.1800000000000068,
+              "p50": 1.200000000000017,
+              "p95": 1.3000000000000114,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "requested": "arv",
+          "selected": "scalar",
+          "reason": "worker-startup-failed",
+          "startupMs": null,
+          "cases": [
+            {
+              "id": "short",
+              "verifiedValues": 768,
+              "firstMs": 0,
+              "p50": 0,
+              "p95": 0,
+              "activeWorkers": [
+                0
+              ]
+            },
+            {
+              "id": "batch",
+              "verifiedValues": 49152,
+              "firstMs": 1.200000000000017,
+              "p50": 1.1999999999999886,
+              "p95": 1.2800000000000011,
+              "activeWorkers": [
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

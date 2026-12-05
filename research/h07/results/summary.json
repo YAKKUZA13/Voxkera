@@ -1,0 +1,1240 @@
+{
+  "profiles": {
+    "acyclic": {
+      "completed": true,
+      "elapsedMs": 3600010.2587,
+      "rounds": 17739,
+      "entries": 5664654,
+      "payloadBytes": 123244706304,
+      "entriesPerSecond": 1573.5105160632413,
+      "paceCoverage": 0.9854971916888776,
+      "maxSampleGapMs": 5145.496199999936,
+      "successfulBlockAllocations": 17173166,
+      "stats": {
+        "liveBlockBytes": {
+          "median": 2703392.0,
+          "p95": 2711176,
+          "p99": 2711176,
+          "min": 1704688,
+          "max": 2711280,
+          "n": 710
+        },
+        "liveBlocks": {
+          "median": 673.0,
+          "p95": 676,
+          "p99": 679,
+          "min": 415,
+          "max": 680,
+          "n": 710
+        },
+        "frontierBytes": {
+          "median": 3556096.0,
+          "p95": 3556096,
+          "p99": 3556096,
+          "min": 2179536,
+          "max": 3556096,
+          "n": 710
+        },
+        "pending": {
+          "median": 0.0,
+          "p95": 3,
+          "p99": 6,
+          "min": 0,
+          "max": 7,
+          "n": 710
+        }
+      },
+      "workers": {
+        "median": 3.0,
+        "p95": 3,
+        "p99": 3,
+        "min": 3,
+        "max": 3,
+        "n": 710
+      },
+      "v8UsedBytes": {
+        "median": 11413970.0,
+        "p95": 16976968,
+        "p99": 18447784,
+        "min": 1359768,
+        "max": 19060640,
+        "n": 710
+      },
+      "v8TotalBytes": {
+        "median": 13180928.0,
+        "p95": 19865600,
+        "p99": 20389888,
+        "min": 2883584,
+        "max": 21176320,
+        "n": 710
+      },
+      "cycleCollectionMs": null,
+      "cyclesCollected": 0,
+      "byPulseCountMs": {
+        "64": {
+          "roundTripMs": {
+            "median": 0.5449999570846558,
+            "p95": 0.9599999189376831,
+            "p99": 1.1700000762939453,
+            "min": 0.42500007152557373,
+            "max": 38.08500003814697,
+            "n": 5913
+          },
+          "kernelMs": {
+            "median": 0.33500003814697266,
+            "p95": 0.7599999904632568,
+            "p99": 0.9300000667572021,
+            "min": 0.25,
+            "max": 37.799999952316284,
+            "n": 5913
+          }
+        },
+        "128": {
+          "roundTripMs": {
+            "median": 0.8149999380111694,
+            "p95": 1.2949999570846558,
+            "p99": 1.6299999952316284,
+            "min": 0.6499999761581421,
+            "max": 38.44500005245209,
+            "n": 5913
+          },
+          "kernelMs": {
+            "median": 0.6049998998641968,
+            "p95": 1.0700000524520874,
+            "p99": 1.350000023841858,
+            "min": 0.4750000238418579,
+            "max": 38.169999957084656,
+            "n": 5913
+          }
+        },
+        "256": {
+          "roundTripMs": {
+            "median": 1.3949999809265137,
+            "p95": 1.8949999809265137,
+            "p99": 2.7049999237060547,
+            "min": 1.059999942779541,
+            "max": 52.35000002384186,
+            "n": 5913
+          },
+          "kernelMs": {
+            "median": 1.1899999380111694,
+            "p95": 1.6800000667572021,
+            "p99": 2.350000023841858,
+            "min": 0.8600000143051147,
+            "max": 51.90500009059906,
+            "n": 5913
+          }
+        }
+      },
+      "growth": {
+        "baselineMedianBytes": 2703368.0,
+        "lastMinuteMedianBytes": 2703392,
+        "deltaBytes": 24.0,
+        "allowedIncreaseBytes": 135168.4,
+        "slopeBytesPerMinute": 0.0,
+        "withinCriterion": true
+      },
+      "cleanup": {
+        "before": {
+          "frontierBytes": 3556096,
+          "allocated": 17173166,
+          "freed": 17172493,
+          "pending": 0,
+          "liveBlocks": 673,
+          "successfulAllocations": 17173166,
+          "liveBlockBytes": 2703392,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 0,
+          "durationMs": 0.5099999904632568
+        },
+        "after": {
+          "frontierBytes": 3556096,
+          "allocated": 17173166,
+          "freed": 17173165,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": 17173166,
+          "liveBlockBytes": 1824,
+          "reservedBytes": 268435456
+        }
+      },
+      "cleanupReturnedToSlotArray": true,
+      "checkpoints": [
+        {
+          "elapsedMs": 60919.1155,
+          "round": 301,
+          "entries": 95938,
+          "payloadBytes": 2087246848,
+          "totalCollected": 0,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3490560,
+            "allocated": 291006,
+            "freed": 290330,
+            "pending": 3,
+            "liveBlocks": 676,
+            "successfulAllocations": 291006,
+            "liveBlockBytes": 2580488,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 2929848,
+            "totalSize": 4456448,
+            "embedderHeapUsedSize": 795648,
+            "backingStorageSize": 301853
+          },
+          "checkpoints": [
+            60
+          ],
+          "final": false
+        },
+        {
+          "elapsedMs": 603904.7365,
+          "round": 2976,
+          "entries": 950336,
+          "payloadBytes": 20676263936,
+          "totalCollected": 0,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3556096,
+            "allocated": 2881271,
+            "freed": 2880595,
+            "pending": 3,
+            "liveBlocks": 676,
+            "successfulAllocations": 2881271,
+            "liveBlockBytes": 2703496,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 8419480,
+            "totalSize": 9670656,
+            "embedderHeapUsedSize": 2623544,
+            "backingStorageSize": 301853
+          },
+          "checkpoints": [
+            600
+          ],
+          "final": false
+        },
+        {
+          "elapsedMs": 3600010.2587,
+          "round": 17739,
+          "entries": 5664654,
+          "payloadBytes": 123244706304,
+          "totalCollected": 0,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3556096,
+            "allocated": 17173166,
+            "freed": 17172493,
+            "pending": 0,
+            "liveBlocks": 673,
+            "successfulAllocations": 17173166,
+            "liveBlockBytes": 2703392,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 14947416,
+            "totalSize": 16457728,
+            "embedderHeapUsedSize": 1346456,
+            "backingStorageSize": 301819
+          },
+          "checkpoints": [
+            3600
+          ],
+          "final": true
+        }
+      ]
+    },
+    "stock-control": {
+      "completed": true,
+      "elapsedMs": 60004.252100000005,
+      "rounds": 296,
+      "entries": 94296,
+      "payloadBytes": 2051567616,
+      "entriesPerSecond": 1571.488631219853,
+      "paceCoverage": 0.9865967481994496,
+      "maxSampleGapMs": 5090.391900000002,
+      "successfulBlockAllocations": null,
+      "stats": {
+        "liveBlockBytes": null,
+        "liveBlocks": {
+          "median": 673.0,
+          "p95": null,
+          "p99": null,
+          "min": 409,
+          "max": 679,
+          "n": 12
+        },
+        "frontierBytes": {
+          "median": 3359456.0,
+          "p95": null,
+          "p99": null,
+          "min": 2245072,
+          "max": 3359456,
+          "n": 12
+        },
+        "pending": {
+          "median": 0.0,
+          "p95": null,
+          "p99": null,
+          "min": 0,
+          "max": 6,
+          "n": 12
+        }
+      },
+      "workers": {
+        "median": 3.0,
+        "p95": null,
+        "p99": null,
+        "min": 3,
+        "max": 3,
+        "n": 12
+      },
+      "v8UsedBytes": {
+        "median": 2239048.0,
+        "p95": null,
+        "p99": null,
+        "min": 1472232,
+        "max": 2837372,
+        "n": 12
+      },
+      "v8TotalBytes": {
+        "median": 3538944.0,
+        "p95": null,
+        "p99": null,
+        "min": 3145728,
+        "max": 4456448,
+        "n": 12
+      },
+      "cycleCollectionMs": null,
+      "cyclesCollected": 0,
+      "byPulseCountMs": {
+        "64": {
+          "roundTripMs": {
+            "median": 0.6499999761581421,
+            "p95": 1.2599999904632568,
+            "p99": null,
+            "min": 0.5200001001358032,
+            "max": 7.675000071525574,
+            "n": 99
+          },
+          "kernelMs": {
+            "median": 0.3500000238418579,
+            "p95": 0.7849999666213989,
+            "p99": null,
+            "min": 0.25999999046325684,
+            "max": 1.6649999618530273,
+            "n": 99
+          }
+        },
+        "128": {
+          "roundTripMs": {
+            "median": 0.9350000619888306,
+            "p95": 1.4249999523162842,
+            "p99": null,
+            "min": 0.7200000286102295,
+            "max": 6.480000019073486,
+            "n": 99
+          },
+          "kernelMs": {
+            "median": 0.6200000047683716,
+            "p95": 1.0800000429153442,
+            "p99": null,
+            "min": 0.42500007152557373,
+            "max": 1.75,
+            "n": 99
+          }
+        },
+        "256": {
+          "roundTripMs": {
+            "median": 1.4449999928474426,
+            "p95": 2.100000023841858,
+            "p99": null,
+            "min": 1.125,
+            "max": 2.409999966621399,
+            "n": 98
+          },
+          "kernelMs": {
+            "median": 1.190000057220459,
+            "p95": 1.774999976158142,
+            "p99": null,
+            "min": 0.8550000190734863,
+            "max": 1.9900000095367432,
+            "n": 98
+          }
+        }
+      },
+      "growth": null,
+      "cleanup": {
+        "before": {
+          "frontierBytes": 3359456,
+          "allocated": 286039,
+          "freed": 285366,
+          "pending": 0,
+          "liveBlocks": 673,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 0,
+          "durationMs": 0.7250000238418579
+        },
+        "after": {
+          "frontierBytes": 3359456,
+          "allocated": 286039,
+          "freed": 286038,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "cleanupReturnedToSlotArray": true,
+      "checkpoints": [
+        {
+          "elapsedMs": 60004.252100000005,
+          "round": 296,
+          "entries": 94296,
+          "payloadBytes": 2051567616,
+          "totalCollected": 0,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3359456,
+            "allocated": 286039,
+            "freed": 285366,
+            "pending": 0,
+            "liveBlocks": 673,
+            "successfulAllocations": null,
+            "liveBlockBytes": null,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 2837372,
+            "totalSize": 3932160,
+            "embedderHeapUsedSize": 778720,
+            "backingStorageSize": 301487
+          },
+          "checkpoints": [
+            60
+          ],
+          "final": true
+        }
+      ]
+    },
+    "cycles": {
+      "completed": true,
+      "elapsedMs": 3600000.5355,
+      "rounds": 17739,
+      "entries": 5877522,
+      "payloadBytes": 123258329856,
+      "entriesPerSecond": 1632.6447571440922,
+      "paceCoverage": 0.9854998534068967,
+      "maxSampleGapMs": 5145.002699999837,
+      "successfulBlockAllocations": 17812361,
+      "stats": {
+        "liveBlockBytes": {
+          "median": 2703976.0,
+          "p95": 2783656,
+          "p99": 2783760,
+          "min": 1705064,
+          "max": 2783864,
+          "n": 2128
+        },
+        "liveBlocks": {
+          "median": 682.0,
+          "p95": 1585,
+          "p99": 1585,
+          "min": 418,
+          "max": 1589,
+          "n": 2128
+        },
+        "frontierBytes": {
+          "median": 3818256.0,
+          "p95": 3818256,
+          "p99": 3818256,
+          "min": 2245072,
+          "max": 3818256,
+          "n": 2128
+        },
+        "pending": {
+          "median": 0.0,
+          "p95": 300,
+          "p99": 300,
+          "min": 0,
+          "max": 300,
+          "n": 2128
+        }
+      },
+      "workers": {
+        "median": 4.0,
+        "p95": 4,
+        "p99": 4,
+        "min": 3,
+        "max": 4,
+        "n": 710
+      },
+      "v8UsedBytes": {
+        "median": 11347400.0,
+        "p95": 16523008,
+        "p99": 17662408,
+        "min": 1747168,
+        "max": 18388300,
+        "n": 710
+      },
+      "v8TotalBytes": {
+        "median": 13766656.0,
+        "p95": 19013632,
+        "p99": 19927040,
+        "min": 2621440,
+        "max": 20189184,
+        "n": 710
+      },
+      "cycleCollectionMs": {
+        "median": 0.2849999666213989,
+        "p95": 0.43999993801116943,
+        "p99": 0.6299999952316284,
+        "min": 0.2200000286102295,
+        "max": 1.0699999332427979,
+        "n": 709
+      },
+      "cyclesCollected": 212712,
+      "byPulseCountMs": {
+        "64": {
+          "roundTripMs": {
+            "median": 0.565000057220459,
+            "p95": 0.9750000238418579,
+            "p99": 1.215000033378601,
+            "min": 0.440000057220459,
+            "max": 35.05499994754791,
+            "n": 5913
+          },
+          "kernelMs": {
+            "median": 0.36000001430511475,
+            "p95": 0.7699999809265137,
+            "p99": 0.9699999094009399,
+            "min": 0.2700001001358032,
+            "max": 34.769999980926514,
+            "n": 5913
+          }
+        },
+        "128": {
+          "roundTripMs": {
+            "median": 0.8350000381469727,
+            "p95": 1.309999942779541,
+            "p99": 1.7649999856948853,
+            "min": 0.6649999618530273,
+            "max": 37.55499994754791,
+            "n": 5913
+          },
+          "kernelMs": {
+            "median": 0.6200000047683716,
+            "p95": 1.0950000286102295,
+            "p99": 1.440000057220459,
+            "min": 0.48000001907348633,
+            "max": 37.269999980926514,
+            "n": 5913
+          }
+        },
+        "256": {
+          "roundTripMs": {
+            "median": 1.4149999618530273,
+            "p95": 1.9199999570846558,
+            "p99": 2.84499990940094,
+            "min": 1.0899999141693115,
+            "max": 113.16499996185303,
+            "n": 5913
+          },
+          "kernelMs": {
+            "median": 1.2049999237060547,
+            "p95": 1.7000000476837158,
+            "p99": 2.549999952316284,
+            "min": 0.8799999952316284,
+            "max": 111.39999997615814,
+            "n": 5913
+          }
+        }
+      },
+      "growth": {
+        "baselineMedianBytes": 2703848.0,
+        "lastMinuteMedianBytes": 2703976,
+        "deltaBytes": 128.0,
+        "allowedIncreaseBytes": 135192.4,
+        "slopeBytesPerMinute": 0.0,
+        "withinCriterion": true
+      },
+      "cleanup": {
+        "before": {
+          "frontierBytes": 3818256,
+          "allocated": 17812361,
+          "freed": 17811211,
+          "pending": 0,
+          "liveBlocks": 1150,
+          "successfulAllocations": 17812361,
+          "liveBlockBytes": 2741416,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 159,
+          "durationMs": 0.15999996662139893
+        },
+        "after": {
+          "frontierBytes": 3818256,
+          "allocated": 17812361,
+          "freed": 17812360,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": 17812361,
+          "liveBlockBytes": 1824,
+          "reservedBytes": 268435456
+        }
+      },
+      "cleanupReturnedToSlotArray": true,
+      "checkpoints": [
+        {
+          "elapsedMs": 60911.2414,
+          "round": 301,
+          "entries": 99550,
+          "payloadBytes": 2087478016,
+          "totalCollected": 3612,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 3490560,
+            "allocated": 301800,
+            "freed": 301118,
+            "pending": 0,
+            "liveBlocks": 682,
+            "successfulAllocations": 301800,
+            "liveBlockBytes": 2580968,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 2417168,
+            "totalSize": 3932160,
+            "embedderHeapUsedSize": 792128,
+            "backingStorageSize": 308717
+          },
+          "checkpoints": [
+            60
+          ],
+          "final": false
+        },
+        {
+          "elapsedMs": 603897.8554,
+          "round": 2976,
+          "entries": 986048,
+          "payloadBytes": 20678549504,
+          "totalCollected": 35712,
+          "workers": 4,
+          "stats": {
+            "frontierBytes": 3818256,
+            "allocated": 2988400,
+            "freed": 2987718,
+            "pending": 0,
+            "liveBlocks": 682,
+            "successfulAllocations": 2988400,
+            "liveBlockBytes": 2703976,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 8761064,
+            "totalSize": 10194944,
+            "embedderHeapUsedSize": 2727120,
+            "backingStorageSize": 308717
+          },
+          "checkpoints": [
+            600
+          ],
+          "final": false
+        },
+        {
+          "elapsedMs": 3600000.5355,
+          "round": 17739,
+          "entries": 5877522,
+          "payloadBytes": 123258329856,
+          "totalCollected": 212712,
+          "workers": 4,
+          "stats": {
+            "frontierBytes": 3818256,
+            "allocated": 17812361,
+            "freed": 17811211,
+            "pending": 0,
+            "liveBlocks": 1150,
+            "successfulAllocations": 17812361,
+            "liveBlockBytes": 2741416,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 16927588,
+            "totalSize": 18878464,
+            "embedderHeapUsedSize": 2754576,
+            "backingStorageSize": 308683
+          },
+          "checkpoints": [
+            3600
+          ],
+          "final": true
+        }
+      ]
+    },
+    "cycles-off": {
+      "completed": true,
+      "elapsedMs": 60001.9705,
+      "rounds": 296,
+      "entries": 97848,
+      "payloadBytes": 2051794944,
+      "entriesPerSecond": 1630.7464435688823,
+      "paceCoverage": 0.986634263953048,
+      "maxSampleGapMs": 5090.381199999996,
+      "successfulBlockAllocations": 296635,
+      "stats": {
+        "liveBlockBytes": {
+          "median": 3165596.0,
+          "p95": null,
+          "p99": null,
+          "min": 1778384,
+          "max": 3594216,
+          "n": 12
+        },
+        "liveBlocks": {
+          "median": 6571.0,
+          "p95": null,
+          "p99": null,
+          "min": 1357,
+          "max": 11338,
+          "n": 12
+        },
+        "frontierBytes": {
+          "median": 3850992.0,
+          "p95": null,
+          "p99": null,
+          "min": 2245072,
+          "max": 4276992,
+          "n": 12
+        },
+        "pending": {
+          "median": 3.0,
+          "p95": null,
+          "p99": null,
+          "min": 0,
+          "max": 3,
+          "n": 12
+        }
+      },
+      "workers": {
+        "median": 3.0,
+        "p95": null,
+        "p99": null,
+        "min": 3,
+        "max": 3,
+        "n": 12
+      },
+      "v8UsedBytes": {
+        "median": 2269058.0,
+        "p95": null,
+        "p99": null,
+        "min": 1364304,
+        "max": 2831772,
+        "n": 12
+      },
+      "v8TotalBytes": {
+        "median": 3670016.0,
+        "p95": null,
+        "p99": null,
+        "min": 2359296,
+        "max": 4456448,
+        "n": 12
+      },
+      "cycleCollectionMs": null,
+      "cyclesCollected": 0,
+      "byPulseCountMs": {
+        "64": {
+          "roundTripMs": {
+            "median": 0.6499999761581421,
+            "p95": 1.1349999904632568,
+            "p99": null,
+            "min": 0.5449999570846558,
+            "max": 8.230000019073486,
+            "n": 99
+          },
+          "kernelMs": {
+            "median": 0.36000001430511475,
+            "p95": 0.8700000047683716,
+            "p99": null,
+            "min": 0.28000009059906006,
+            "max": 1.8450000286102295,
+            "n": 99
+          }
+        },
+        "128": {
+          "roundTripMs": {
+            "median": 0.934999942779541,
+            "p95": 1.59499990940094,
+            "p99": null,
+            "min": 0.7549999952316284,
+            "max": 6.625,
+            "n": 99
+          },
+          "kernelMs": {
+            "median": 0.6449999809265137,
+            "p95": 1.2049999237060547,
+            "p99": null,
+            "min": 0.5149999856948853,
+            "max": 1.850000023841858,
+            "n": 99
+          }
+        },
+        "256": {
+          "roundTripMs": {
+            "median": 1.572499930858612,
+            "p95": 2.190000057220459,
+            "p99": null,
+            "min": 1.1549999713897705,
+            "max": 3.325000047683716,
+            "n": 98
+          },
+          "kernelMs": {
+            "median": 1.2824999690055847,
+            "p95": 1.965000033378601,
+            "p99": null,
+            "min": 0.9000000953674316,
+            "max": 2.8600000143051147,
+            "n": 98
+          }
+        }
+      },
+      "growth": null,
+      "cleanup": {
+        "before": {
+          "frontierBytes": 4276992,
+          "allocated": 296635,
+          "freed": 285297,
+          "pending": 0,
+          "liveBlocks": 11338,
+          "successfulAllocations": 296635,
+          "liveBlockBytes": 3594216,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 3555,
+          "durationMs": 4.674999952316284
+        },
+        "after": {
+          "frontierBytes": 4276992,
+          "allocated": 296635,
+          "freed": 296634,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": 296635,
+          "liveBlockBytes": 50976,
+          "reservedBytes": 268435456
+        }
+      },
+      "cleanupReturnedToSlotArray": true,
+      "checkpoints": [
+        {
+          "elapsedMs": 60001.9705,
+          "round": 296,
+          "entries": 97848,
+          "payloadBytes": 2051794944,
+          "totalCollected": 0,
+          "workers": 3,
+          "stats": {
+            "frontierBytes": 4276992,
+            "allocated": 296635,
+            "freed": 285297,
+            "pending": 0,
+            "liveBlocks": 11338,
+            "successfulAllocations": 296635,
+            "liveBlockBytes": 3594216,
+            "reservedBytes": 268435456
+          },
+          "checkedRoots": 112,
+          "jsHeap": {
+            "usedSize": 2831772,
+            "totalSize": 4456448,
+            "embedderHeapUsedSize": 797928,
+            "backingStorageSize": 301853
+          },
+          "checkpoints": [
+            60
+          ],
+          "final": true
+        }
+      ]
+    }
+  },
+  "gates": [
+    {
+      "phase": "gate",
+      "gate": "lifetime-cycles",
+      "build": "stock",
+      "result": {
+        "exceptions": 16,
+        "baseline": {
+          "frontierBytes": 147472,
+          "allocated": 19,
+          "freed": 9,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "afterExceptions": {
+          "frontierBytes": 213008,
+          "allocated": 307,
+          "freed": 297,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "cyclesBefore": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 297,
+          "pending": 0,
+          "liveBlocks": 28,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "cycleSweep": {
+          "blocks": 6,
+          "durationMs": 0.5149999856948853
+        },
+        "cyclesAfter": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 315,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "retainedCycleVerified": true
+      },
+      "cleanup": {
+        "before": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 315,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 3,
+          "durationMs": 0.1650000810623169
+        },
+        "after": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 324,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "phase": "gate",
+      "gate": "exhaustion",
+      "build": "stock",
+      "result": {
+        "before": {
+          "frontierBytes": 81936,
+          "allocated": 10,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "result": {
+          "count": 7,
+          "blockBytes": 33554432,
+          "failure": "threads: the shared heap is full (256 MB)",
+          "atLimit": {
+            "frontierBytes": 234963072,
+            "allocated": 19,
+            "freed": 0,
+            "pending": 0,
+            "liveBlocks": 19,
+            "successfulAllocations": null,
+            "liveBlockBytes": null,
+            "reservedBytes": 268435456
+          },
+          "recovered": true
+        },
+        "after": {
+          "frontierBytes": 234963072,
+          "allocated": 20,
+          "freed": 9,
+          "pending": 0,
+          "liveBlocks": 11,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "cleanup": {
+        "before": {
+          "frontierBytes": 234963072,
+          "allocated": 20,
+          "freed": 9,
+          "pending": 0,
+          "liveBlocks": 11,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 3,
+          "durationMs": 4.695000052452087
+        },
+        "after": {
+          "frontierBytes": 234963072,
+          "allocated": 20,
+          "freed": 18,
+          "pending": 0,
+          "liveBlocks": 2,
+          "successfulAllocations": null,
+          "liveBlockBytes": null,
+          "reservedBytes": 268435456
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "phase": "gate",
+      "gate": "lifetime-cycles",
+      "build": "telemetry",
+      "result": {
+        "exceptions": 16,
+        "baseline": {
+          "frontierBytes": 147472,
+          "allocated": 19,
+          "freed": 9,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": 19,
+          "liveBlockBytes": 2408,
+          "reservedBytes": 268435456
+        },
+        "afterExceptions": {
+          "frontierBytes": 213008,
+          "allocated": 307,
+          "freed": 297,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": 307,
+          "liveBlockBytes": 2408,
+          "reservedBytes": 268435456
+        },
+        "cyclesBefore": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 297,
+          "pending": 0,
+          "liveBlocks": 28,
+          "successfulAllocations": 325,
+          "liveBlockBytes": 3592,
+          "reservedBytes": 268435456
+        },
+        "cycleSweep": {
+          "blocks": 6,
+          "durationMs": 0.5949999094009399
+        },
+        "cyclesAfter": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 315,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": 325,
+          "liveBlockBytes": 2408,
+          "reservedBytes": 268435456
+        },
+        "retainedCycleVerified": true
+      },
+      "cleanup": {
+        "before": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 315,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": 325,
+          "liveBlockBytes": 2408,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 3,
+          "durationMs": 0.06500005722045898
+        },
+        "after": {
+          "frontierBytes": 213008,
+          "allocated": 325,
+          "freed": 324,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": 325,
+          "liveBlockBytes": 1824,
+          "reservedBytes": 268435456
+        }
+      },
+      "status": "pass"
+    },
+    {
+      "phase": "gate",
+      "gate": "exhaustion",
+      "build": "telemetry",
+      "result": {
+        "before": {
+          "frontierBytes": 81936,
+          "allocated": 10,
+          "freed": 0,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": 10,
+          "liveBlockBytes": 2408,
+          "reservedBytes": 268435456
+        },
+        "result": {
+          "count": 7,
+          "blockBytes": 33554432,
+          "failure": "threads: the shared heap is full (256 MB)",
+          "atLimit": {
+            "frontierBytes": 234963072,
+            "allocated": 19,
+            "freed": 0,
+            "pending": 0,
+            "liveBlocks": 18,
+            "successfulAllocations": 18,
+            "liveBlockBytes": 234883720,
+            "reservedBytes": 268435456
+          },
+          "recovered": true
+        },
+        "after": {
+          "frontierBytes": 234963072,
+          "allocated": 20,
+          "freed": 9,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": 19,
+          "liveBlockBytes": 2408,
+          "reservedBytes": 268435456
+        }
+      },
+      "cleanup": {
+        "before": {
+          "frontierBytes": 234963072,
+          "allocated": 20,
+          "freed": 9,
+          "pending": 0,
+          "liveBlocks": 10,
+          "successfulAllocations": 19,
+          "liveBlockBytes": 2408,
+          "reservedBytes": 268435456
+        },
+        "collection": {
+          "blocks": 3,
+          "durationMs": 4.495000004768372
+        },
+        "after": {
+          "frontierBytes": 234963072,
+          "allocated": 20,
+          "freed": 18,
+          "pending": 0,
+          "liveBlocks": 1,
+          "successfulAllocations": 19,
+          "liveBlockBytes": 1824,
+          "reservedBytes": 268435456
+        }
+      },
+      "status": "pass"
+    }
+  ],
+  "hostMemory": {
+    "samples": 119,
+    "completeSamples": 119,
+    "firstAfterControls": {
+      "elapsedMs": 126842.48120000001,
+      "privateBytes": 975032320,
+      "workingSetBytes": 630304768,
+      "rendererPrivateBytes": {
+        "25380": 374022144,
+        "32744": 365297664
+      }
+    },
+    "lastAfterControls": {
+      "elapsedMs": 3597172.9322,
+      "privateBytes": 2746486784,
+      "workingSetBytes": 2344423424,
+      "rendererPrivateBytes": {
+        "25380": 1303891968,
+        "32744": 1210023936
+      }
+    },
+    "browserPrivateBytes": {
+      "median": 1826783232,
+      "p95": 2694037504,
+      "p99": 2730012672,
+      "min": 928120832,
+      "max": 2746486784,
+      "n": 119
+    },
+    "browserWorkingSetBytes": {
+      "median": 1480949760,
+      "p95": 2296807424,
+      "p99": 2329100288,
+      "min": 583852032,
+      "max": 2344423424,
+      "n": 119
+    },
+    "privateBytesAfterControls": {
+      "median": 1852854272,
+      "p95": 2694037504,
+      "p99": 2730012672,
+      "min": 975032320,
+      "max": 2746486784,
+      "n": 115
+    },
+    "workingSetAfterControls": {
+      "median": 1506672640,
+      "p95": 2296807424,
+      "p99": 2329100288,
+      "min": 630304768,
+      "max": 2344423424,
+      "n": 115
+    }
+  },
+  "audit": {
+    "partial": false,
+    "rawRows": 2284,
+    "gates": 4,
+    "completedProfiles": 4
+  }
+}

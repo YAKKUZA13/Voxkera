@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "js",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 32035.984800000006,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 105546,
+    "cached_input_tokens": 87680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 351,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "Voxkera reproduced the camera delay while building 16 unique models. Input arrived during the build, waited **2,029 ms**, and reached the next frame after **2,061.5 ms**. With 16 models sharing one template, input waited **176.3 ms** and reached the next frame after **192 ms**.\n\nThe primary cause indicated by the profile is **renderer main-thread work creating unique templates**, with greedy geometry computation as the largest sampled hotspot. Of 1,289 main-thread samples, 994 included `createCharacterAssetTemplate`, and 619 included `computeGreedyGeometry`. Greedy geometry also accounted for 436 leaf samples. `structuredClone` appeared in two samples. Most of the observed latency accrued before input handling.\n\nThe benchmark shows that template reuse sharply reduces the delay. The profile does not establish how much latency greedy geometry alone causes. As a controlled follow-up, precompute only the greedy geometry for the same 16 unique models, keep the rest of template creation and input timing fixed, and compare input wait.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}

@@ -1,0 +1,112 @@
+{
+  "git": "4527e065ec88f109524a1bbd93e1e52ab552253c",
+  "standSha256": "11938843f492df9fb5ee746e0d7cac29121198fa98d2d4f2829decf1fe6ee458",
+  "node": "v24.13.0",
+  "os": "Windows 10.0.19045",
+  "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+  "ramBytes": 33505730560,
+  "logicalCpus": 32,
+  "power": "Performance",
+  "packages": {
+    "@arv/threads": {
+      "version": "0.2.0",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "@arv/threads-check": {
+      "version": "0.2.0",
+      "integrity": "sha512-PKXfbRkVHIKONZg6M/pAmjDVD1VyzZuCz4A9xfVzBeN8xtWyltkdwQ2+nyzC+gbeBVrcDwO3i7yUyOR3iNY0xQ=="
+    },
+    "@babylonjs/core": {
+      "version": "7.54.3",
+      "integrity": "sha512-P5ncXVd8GEUJLhwloP9V0oVwQYIrvZztguVeLlvd5Rx+9aQnenKjpV8auJ6SRsUlAmNZU4pFTKzwF6o2EUfhAw=="
+    },
+    "@voxkera/engine-recipe": {
+      "version": "0.2.0",
+      "integrity": "sha512-Fu0xdzS0ycoPH5Jv+PVaWPdZfOowpwQiF5k4RV9Xc59uFY2CZQXlRQHT5pBzE81a5I/c6t9n0gqV2POy7HiJcQ=="
+    },
+    "@voxkera/engine-terrain": {
+      "version": "0.2.0",
+      "integrity": "sha512-TdsPCUxHmIpiGyKTgSU0htJtyWUxWqmgOXfI7Ra+zSp0XYkFMZh5pTUwoM1b6NqcIIiEFenQo2m3s9kRaso6FQ=="
+    },
+    "@voxkera/voxel-babylon": {
+      "version": "0.2.0",
+      "integrity": "sha512-2eSUngvlol2r4sm8LKRMhj47qJBL5wCMcfyvRAAEdaMLh8hlLXuCqEwcT/fvhJZjyVqkZNlvY2JN1A9NyuBy1Q=="
+    },
+    "@voxkera/voxel-core": {
+      "version": "0.2.0",
+      "integrity": "sha512-3GTQkfA0+Bu4+R2c7YYEaFM+9FOiSZFBKJqO6uTDCeYaXGLEaWzaO7p4pHnyEWmP01fuVZGo+QuJo92HbbaA9g=="
+    },
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    },
+    "typescript": {
+      "version": "7.1.0-dev.20261011.1",
+      "integrity": "sha512-Oestzc61TT5cqxAyVxRsbL+pmMF8pzPlsnLcbCqAWqvC0eYQcp8EJrLWatIgjdUh4RiL79avUCHfM8hdkv07xg=="
+    },
+    "vite": {
+      "version": "8.4.0",
+      "integrity": "sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw=="
+    }
+  },
+  "consumerFiles": {
+    "index.html": "0efdbf005e744f116c2056516cb37db60b1c8cc43b30cd2bddd60403247b630e",
+    "src/main.ts": "e25927774a71ee8122f81b0723cb49ad3a572929d019cbe3daa4e5a12030d7ba",
+    "src/asset-family.ts": "2c8e18e8aaa4a9beca875b0050bfcc06c9b392d90630770898308ad9ab77aa74",
+    "src/game-state.ts": "455f6e5127965297be5c7bb8684fc9d181f69aa4b958d1bdad659fba8ff21ca6"
+  },
+  "modes": [
+    "A",
+    "C",
+    "D",
+    "F"
+  ],
+  "orders": [
+    [
+      "A",
+      "C",
+      "D",
+      "F"
+    ],
+    [
+      "F",
+      "D",
+      "C",
+      "A"
+    ],
+    [
+      "D",
+      "A",
+      "F",
+      "C"
+    ]
+  ],
+  "repeats": 3,
+  "requests": 200,
+  "transportRequests": 120,
+  "transportRepeats": 3,
+  "count": 4,
+  "smoke": false,
+  "captureOnly": false,
+  "hashes": {
+    "owl": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "cell": "bca0a619452e80235a896c17252963e1f0d0bc361ad665be35f846328af013ad",
+    "older": "fb209653118d6f927bfe2a8090fb77ad39a8fbaac2e66a4358580ecf6bb4274d"
+  },
+  "memoryMax": 2147483648,
+  "memoryIntervalMs": 100,
+  "viewport": {
+    "width": 640,
+    "height": 400
+  },
+  "renderer": "hardware",
+  "thresholds": {
+    "p95Ms": 50,
+    "p99Ms": 100,
+    "improvement": 0.1,
+    "wins": 2,
+    "additionalPrivateMiB": 32
+  },
+  "browser": "158.0.8127.88",
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2114)"
+}

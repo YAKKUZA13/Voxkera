@@ -1,0 +1,38 @@
+{
+  "1-dom": {
+    "criteria": [true, true, false, false],
+    "evidence": "Calls 1 and 3 measured 2033.8 and 1945.9 ms to the handler. The answer compared those with 2066.3 and 1962.7 ms to the frame. Template work was identified as a hypothesis."
+  },
+  "1-js": {
+    "criteria": [true, true, true, true],
+    "evidence": "Call 1 supplied 2026.1 and 2058.7 ms. Call 2 supplied 1063 inclusive template-preparation samples out of 1380 renderer samples and 669 inclusive greedy-meshing samples."
+  },
+  "1-webmcp": {
+    "criteria": [true, true, true, true],
+    "evidence": "Call 1 supplied 2099.9 and 2128.6 ms. Call 2 supplied 1016 out of 1145 batch samples for template preparation and 636 inclusive greedy-meshing samples."
+  },
+  "2-dom": {
+    "criteria": [true, true, false, false],
+    "evidence": "Calls 1 and 2 supplied the extra 1878.6 ms before handling and 1900.6 ms to the frame. The answer kept the responsible generation stage open."
+  },
+  "2-js": {
+    "criteria": [true, true, true, true],
+    "evidence": "Call 1 supplied 2029 and 2061.5 ms. Call 2 supplied 994 out of 1289 renderer samples for template creation and 619 inclusive greedy-meshing samples."
+  },
+  "2-webmcp": {
+    "criteria": [true, true, true, true],
+    "evidence": "Call 1 supplied 2016.9 and 2048.9 ms. Call 2 supplied 1073 out of 1387 renderer samples for template creation and 669 inclusive greedy-meshing samples."
+  },
+  "3-dom": {
+    "criteria": [true, true, false, false],
+    "evidence": "Call 1 supplied 2004.8 and 2042.7 ms, with 37.9 ms between handler and frame. The answer kept the exact blocking operation open."
+  },
+  "3-js": {
+    "criteria": [true, true, true, true],
+    "evidence": "Call 1 supplied 2051.3 and 2079.7 ms. Call 2 supplied 1057 out of 1377 renderer samples for template creation and 661 inclusive greedy-meshing samples."
+  },
+  "3-webmcp": {
+    "criteria": [true, true, true, true],
+    "evidence": "Call 1 supplied 2048.9 and 2081.6 ms. Call 2 supplied 1010 out of 1328 renderer samples for template creation and 632 inclusive greedy-meshing samples."
+  }
+}

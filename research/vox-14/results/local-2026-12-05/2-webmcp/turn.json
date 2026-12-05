@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "webmcp",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 21748.3183,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 105578,
+    "cached_input_tokens": 87680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 358,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "Voxkera reproduced the camera delay with 16 unique models. Input arrived during the build, waited **2,016.9 ms**, and reached a frame at **2,048.9 ms**. With 16 models sharing one template, input waited **176.5 ms** and reached a frame at **188.4 ms**. Most of the unique-case delay occurred before input handling.\n\nThe primary cause was template construction occupying the renderer main thread. In the profiled unique run, `createCharacterAssetTemplate` accounted for **1,073 of 1,387** main-thread samples. `computeGreedyGeometry` was its largest measured hotspot, with **669 inclusive samples** and **451 leaf samples**. `structuredClone` appeared in **one sample**. The profile does not establish how much of the input wait geometry computation alone caused.\n\nAs a controlled follow-up, yield to the browser between template builds and rerun the same 16-unique-model workload. Compare input wait and total build time to test whether uninterrupted template construction drives the delay.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}

@@ -1,0 +1,1440 @@
+{
+  "experiment": "H12",
+  "timestamp": "2026-12-02T10:26:35.857Z",
+  "smoke": false,
+  "node": "v26.13.0",
+  "browser": {
+    "version": "158.0.4370.45",
+    "channel": "msedge",
+    "headless": true
+  },
+  "packages": {
+    "@arv/threads": "0.2.0",
+    "@arv/threads-check": "0.2.0",
+    "typescript": "7.1.0-dev.20261011.1",
+    "playwright": "1.56.1"
+  },
+  "os": "win32 10.0.26200",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "logicalCpus": 24,
+  "memoryBytes": 33687650304,
+  "buildSha256": "5c8fb4bdc908da431f581449d6ffc6bbb0a6ba4405365d9998c0bc5b06ca0fd2",
+  "sourceSha256": {
+    "build.mjs": "fdb8b8059bd8a86f90a1d6abedb469fd3fd2afc9d87ed736b44a82f4030d991c",
+    "checks.mjs": "f1f1ddb68aa6fba6afb32deefde55e43d4fcc2b05edbfca89251479d3d8c08c3",
+    "design.mjs": "e1df1f0f113227d1679d298bdf66487c7d35ffdbf70933bc81a564fc1d11c76b",
+    "measure.mjs": "65989189c3edb31d1b31b8c0088225e964dc65798fd497a3530e1e82279c17ad",
+    "package-lock.json": "d66d561d28e2444f2ae6e878568fa41dc551b472b18e9e631baf0018fdbb56a0",
+    "package.json": "a6044564af5ac5362bc5d7f08363bdacdf20033875eac36eefd28abd1372d527",
+    "src/arv.ts": "87083ecfee3e3b0bf5d5a500bcab21760477bb7a8d5a95f969ba7674e0e8893f",
+    "src/fixture.mjs": "56c179e1b9ed4c82ceb9ed7756cac74a052bfb2723bcf635e085a1497a6f8acd",
+    "src/local.mjs": "bc3c3aca40cd0e6a29b64f5b481967f5e99de83409d4a68b408dcde1ee34b0d6",
+    "src/oracle.mjs": "4fa07494fdf9109b6bbd7d78d4fb7cf47aeeeff694a67497a8ee09ea27339774",
+    "src/page.mjs": "8b0dd5962829cdee80b39490f9f2b53a1d4251f4f8b22d7db60821567aaa0275",
+    "src/shards.mjs": "3268fbd4a39f0d1c696b11cac66ced16e7e9a5d15efcc1de363eb02a17b7ddc9",
+    "src/worker.mjs": "61a02e4f4174c006b326c479421e74bafa5634f05fb0e7258245b4081f118a9e",
+    "tsconfig.json": "37552a0a3dbc69f72c7f28f5dd521f1fff46a8aa8e3aaf954b33143eb278752a"
+  },
+  "design": {
+    "gates": [
+      {
+        "mode": "sequential",
+        "lanes": 4,
+        "size": 7,
+        "layout": "gate",
+        "seed": 1,
+        "queryCount": 6,
+        "singleCount": 3,
+        "correctnessGate": true
+      },
+      {
+        "mode": "worker-shards",
+        "lanes": 4,
+        "size": 7,
+        "layout": "gate",
+        "seed": 1,
+        "queryCount": 6,
+        "singleCount": 3,
+        "correctnessGate": true
+      },
+      {
+        "mode": "arv-shared",
+        "lanes": 4,
+        "size": 7,
+        "layout": "gate",
+        "seed": 1,
+        "queryCount": 6,
+        "singleCount": 3,
+        "correctnessGate": true
+      }
+    ],
+    "measured": [
+      [
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 0,
+          "seed": 141
+        }
+      ],
+      [
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 1,
+          "seed": 334
+        }
+      ],
+      [
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 2,
+          "seed": 527
+        }
+      ],
+      [
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 3,
+          "seed": 720
+        }
+      ],
+      [
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 4,
+          "seed": 913
+        }
+      ],
+      [
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 5,
+          "seed": 1106
+        }
+      ],
+      [
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "worker-shards",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "hotspot",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "sequential",
+          "lanes": 4,
+          "size": 1024,
+          "layout": "uniform",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        },
+        {
+          "mode": "arv-shared",
+          "lanes": 4,
+          "size": 8192,
+          "layout": "clusters",
+          "queryCount": 48,
+          "singleCount": 16,
+          "repeat": 6,
+          "seed": 1299
+        }
+      ]
+    ],
+    "memory": [
+      {
+        "mode": "sequential",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "uniform",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "sequential",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "clusters",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "sequential",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "hotspot",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "worker-shards",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "uniform",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "worker-shards",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "clusters",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "worker-shards",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "hotspot",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "arv-shared",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "uniform",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "arv-shared",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "clusters",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      },
+      {
+        "mode": "arv-shared",
+        "lanes": 4,
+        "size": 8192,
+        "layout": "hotspot",
+        "queryCount": 48,
+        "singleCount": 16,
+        "seed": 141,
+        "memoryProbe": true
+      }
+    ]
+  }
+}

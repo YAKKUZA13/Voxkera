@@ -1,0 +1,44 @@
+{
+  "rounds": 296,
+  "spacing": "unpaced",
+  "initial": {
+    "capacity": 4096,
+    "live": 7
+  },
+  "before": {
+    "capacity": 16384,
+    "live": 3783
+  },
+  "after": {
+    "capacity": 16384,
+    "live": 4
+  },
+  "cleanup": {
+    "before": {
+      "frontierBytes": 4342528,
+      "allocated": 296441,
+      "freed": 285100,
+      "pending": 3,
+      "liveBlocks": 11341,
+      "successfulAllocations": 296441,
+      "liveBlockBytes": 3594320,
+      "reservedBytes": 268435456
+    },
+    "collection": {
+      "blocks": 3555,
+      "durationMs": 3.7799999713897705
+    },
+    "after": {
+      "frontierBytes": 4342528,
+      "allocated": 296441,
+      "freed": 296440,
+      "pending": 0,
+      "liveBlocks": 1,
+      "successfulAllocations": 296441,
+      "liveBlockBytes": 50976,
+      "reservedBytes": 268435456
+    }
+  },
+  "slotArrayBytes": 1824,
+  "expectedLiveBlockBytes": 50976
+}

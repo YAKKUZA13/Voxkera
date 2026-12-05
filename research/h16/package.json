@@ -1,0 +1,13 @@
+{
+  "name": "voxkera-h16-research",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "measure": "node measure.mjs" },
+  "dependencies": { "@arv/threads": "0.2.0" },
+  "devDependencies": {
+    "@arv/threads-check": "0.2.0",
+    "@oxc-transform/binding-wasm32-wasi": "0.153.0",
+    "playwright": "1.56.1",
+    "typescript": "7.1.0-dev.20261011.1"
+  }
+}

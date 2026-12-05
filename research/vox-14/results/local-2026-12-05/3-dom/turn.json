@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "dom",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 21175.545299999998,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 106051,
+    "cached_input_tokens": 66816,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 425,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "Voxkera reproduced a **2.04-second camera response delay** while generating 16 unique voxel models. The benchmark reported that input arrived during generation in both runs.\n\n| Benchmark case | Input to handler | Input to frame |\n|---|---:|---:|\n| 16 models from 16 unique templates | 2004.8 ms | 2042.7 ms |\n| 16 instances from one shared template | 192.1 ms | 211.0 ms |\n\nThe primary observed cause was delayed input handling during unique-model generation. With the rendered model count held at 16, the unique run added 1812.7 ms before the handler ran. Only 37.9 ms elapsed from handler to frame in that run.\n\nThe leading hypothesis is that work repeated for each unique template occupies the main thread and postpones input dispatch. The benchmark timings do not identify the blocking operation or establish that generation runs synchronously on the main thread.\n\n**Controlled follow-up:** Repeat the unique batch with a main-thread performance trace and correlate the input timestamp and handler start with any long tasks during generation.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}

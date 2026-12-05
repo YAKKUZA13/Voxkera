@@ -1,0 +1,13 @@
+{
+  "name": "voxkera-h19-research",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "measure": "node measure.mjs", "audit": "node audit.mjs" },
+  "dependencies": { "@arv/structs": "0.2.0", "@arv/threads": "0.2.0" },
+  "devDependencies": {
+    "@arv/structs-compiler": "0.2.0",
+    "@arv/threads-check": "0.2.0",
+    "@oxc-transform/binding-wasm32-wasi": "0.153.0",
+    "playwright": "1.56.1"
+  }
+}

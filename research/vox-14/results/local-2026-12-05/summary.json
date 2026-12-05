@@ -1,0 +1,394 @@
+{
+  "medians": {
+    "unique": {
+      "inputWaitMs": 1953.3,
+      "inputToFrameMs": 1969.5,
+      "recipeMs": 127.3,
+      "templateMs": 1768.8,
+      "mountMs": 56.1,
+      "buildMs": 1954.3
+    },
+    "shared": {
+      "inputWaitMs": 172.7,
+      "inputToFrameMs": 184.6,
+      "recipeMs": 8.4,
+      "templateMs": 110.2,
+      "mountMs": 55.4,
+      "buildMs": 174.1
+    },
+    "yield": {
+      "inputWaitMs": 245,
+      "inputToFrameMs": 245.1,
+      "recipeMs": 131.3,
+      "templateMs": 1738.8,
+      "mountMs": 55.6,
+      "buildMs": 1915.1
+    }
+  },
+  "sampleAttribution": [
+    {
+      "file": "reference-1.cpuprofile.gz",
+      "batchSamples": 1026,
+      "templateSamples": 933,
+      "greedySamples": 599
+    },
+    {
+      "file": "reference-2.cpuprofile.gz",
+      "batchSamples": 1112,
+      "templateSamples": 1013,
+      "greedySamples": 624
+    },
+    {
+      "file": "reference-3.cpuprofile.gz",
+      "batchSamples": 1111,
+      "templateSamples": 1005,
+      "greedySamples": 632
+    }
+  ],
+  "overhead": {
+    "summary": {
+      "bytes": 113,
+      "jsMs": {
+        "n": 30,
+        "min": 0.32129999999961,
+        "median": 0.3471000000008644,
+        "max": 2.619199999997363
+      },
+      "webmcpMs": {
+        "n": 30,
+        "min": 0.5553999999974621,
+        "median": 0.587149999999383,
+        "max": 3.1326000000008207
+      },
+      "differenceMs": {
+        "n": 30,
+        "min": -1.8944999999985157,
+        "median": 0.2422999999998865,
+        "max": 2.7961000000032072
+      },
+      "webmcpSlower": 27
+    },
+    "stages": {
+      "bytes": 203,
+      "jsMs": {
+        "n": 30,
+        "min": 0.3224000000009255,
+        "median": 0.3383000000012544,
+        "max": 2.310399999998481
+      },
+      "webmcpMs": {
+        "n": 30,
+        "min": 0.549299999998766,
+        "median": 0.5928000000003522,
+        "max": 2.294400000002497
+      },
+      "differenceMs": {
+        "n": 30,
+        "min": -1.6768000000010943,
+        "median": 0.24279999999816937,
+        "max": 1.9695000000028813
+      },
+      "webmcpSlower": 29
+    },
+    "cpu": {
+      "bytes": 377,
+      "jsMs": {
+        "n": 30,
+        "min": 0.32400000000052387,
+        "median": 0.3583999999991647,
+        "max": 1.8827999999994063
+      },
+      "webmcpMs": {
+        "n": 30,
+        "min": 0.5535999999992782,
+        "median": 0.5953499999995984,
+        "max": 2.2391999999999825
+      },
+      "differenceMs": {
+        "n": 30,
+        "min": -1.2995999999984633,
+        "median": 0.24315000000024156,
+        "max": 1.8975000000027649
+      },
+      "webmcpSlower": 28
+    }
+  },
+  "agents": {
+    "dom": {
+      "rows": [
+        {
+          "id": "1-dom",
+          "ms": 24290.425799999997,
+          "toolCalls": 3,
+          "toolMs": 5079.935799999998,
+          "inputTokens": 186175,
+          "cachedInputTokens": 141184,
+          "outputTokens": 458,
+          "grade": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "2-dom",
+          "ms": 21009.8995,
+          "toolCalls": 3,
+          "toolMs": 3005.4335999999994,
+          "inputTokens": 106051,
+          "cachedInputTokens": 104320,
+          "outputTokens": 418,
+          "grade": [
+            true,
+            true,
+            false,
+            false
+          ]
+        },
+        {
+          "id": "3-dom",
+          "ms": 21175.545299999998,
+          "toolCalls": 3,
+          "toolMs": 2923.7015,
+          "inputTokens": 106051,
+          "cachedInputTokens": 66816,
+          "outputTokens": 425,
+          "grade": [
+            true,
+            true,
+            false,
+            false
+          ]
+        }
+      ],
+      "ms": {
+        "n": 3,
+        "min": 21009.8995,
+        "median": 21175.545299999998,
+        "max": 24290.425799999997
+      },
+      "toolCalls": {
+        "n": 3,
+        "min": 3,
+        "median": 3,
+        "max": 3
+      },
+      "toolMs": {
+        "n": 3,
+        "min": 2923.7015,
+        "median": 3005.4335999999994,
+        "max": 5079.935799999998
+      },
+      "inputTokens": {
+        "n": 3,
+        "min": 106051,
+        "median": 106051,
+        "max": 186175
+      },
+      "cachedInputTokens": {
+        "n": 3,
+        "min": 66816,
+        "median": 104320,
+        "max": 141184
+      },
+      "outputTokens": {
+        "n": 3,
+        "min": 418,
+        "median": 425,
+        "max": 458
+      },
+      "criterionPasses": [
+        3,
+        3,
+        0,
+        0
+      ],
+      "completeDiagnoses": 0
+    },
+    "js": {
+      "rows": [
+        {
+          "id": "1-js",
+          "ms": 23750.558,
+          "toolCalls": 3,
+          "toolMs": 5177.1878000000015,
+          "inputTokens": 105562,
+          "cachedInputTokens": 104320,
+          "outputTokens": 361,
+          "grade": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "2-js",
+          "ms": 32035.984800000006,
+          "toolCalls": 3,
+          "toolMs": 5137.253200000003,
+          "inputTokens": 105546,
+          "cachedInputTokens": 87680,
+          "outputTokens": 351,
+          "grade": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "3-js",
+          "ms": 24192.0729,
+          "toolCalls": 3,
+          "toolMs": 5229.781599999998,
+          "inputTokens": 105550,
+          "cachedInputTokens": 87680,
+          "outputTokens": 353,
+          "grade": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "ms": {
+        "n": 3,
+        "min": 23750.558,
+        "median": 24192.0729,
+        "max": 32035.984800000006
+      },
+      "toolCalls": {
+        "n": 3,
+        "min": 3,
+        "median": 3,
+        "max": 3
+      },
+      "toolMs": {
+        "n": 3,
+        "min": 5137.253200000003,
+        "median": 5177.1878000000015,
+        "max": 5229.781599999998
+      },
+      "inputTokens": {
+        "n": 3,
+        "min": 105546,
+        "median": 105550,
+        "max": 105562
+      },
+      "cachedInputTokens": {
+        "n": 3,
+        "min": 87680,
+        "median": 87680,
+        "max": 104320
+      },
+      "outputTokens": {
+        "n": 3,
+        "min": 351,
+        "median": 353,
+        "max": 361
+      },
+      "criterionPasses": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "completeDiagnoses": 3
+    },
+    "webmcp": {
+      "rows": [
+        {
+          "id": "1-webmcp",
+          "ms": 22240.082599999994,
+          "toolCalls": 3,
+          "toolMs": 5201.928100000004,
+          "inputTokens": 105558,
+          "cachedInputTokens": 87680,
+          "outputTokens": 373,
+          "grade": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "2-webmcp",
+          "ms": 21748.3183,
+          "toolCalls": 3,
+          "toolMs": 5244.666499999997,
+          "inputTokens": 105578,
+          "cachedInputTokens": 87680,
+          "outputTokens": 358,
+          "grade": [
+            true,
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "id": "3-webmcp",
+          "ms": 27119.260700000013,
+          "toolCalls": 3,
+          "toolMs": 5113.9953000000005,
+          "inputTokens": 105558,
+          "cachedInputTokens": 87680,
+          "outputTokens": 380,
+          "grade": [
+            true,
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "ms": {
+        "n": 3,
+        "min": 21748.3183,
+        "median": 22240.082599999994,
+        "max": 27119.260700000013
+      },
+      "toolCalls": {
+        "n": 3,
+        "min": 3,
+        "median": 3,
+        "max": 3
+      },
+      "toolMs": {
+        "n": 3,
+        "min": 5113.9953000000005,
+        "median": 5201.928100000004,
+        "max": 5244.666499999997
+      },
+      "inputTokens": {
+        "n": 3,
+        "min": 105558,
+        "median": 105558,
+        "max": 105578
+      },
+      "cachedInputTokens": {
+        "n": 3,
+        "min": 87680,
+        "median": 87680,
+        "max": 87680
+      },
+      "outputTokens": {
+        "n": 3,
+        "min": 358,
+        "median": 373,
+        "max": 380
+      },
+      "criterionPasses": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "completeDiagnoses": 3
+    }
+  }
+}

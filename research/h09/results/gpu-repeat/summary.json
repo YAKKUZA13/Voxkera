@@ -1,0 +1,4932 @@
+{
+  "audit": {
+    "complete": true,
+    "trials": 33,
+    "referenceSnapshots": 1439,
+    "verifiedPublications": 7988,
+    "gpuSamplerErrors": [],
+    "gpuSampledTrials": 33
+  },
+  "idleMedianFrameMsByRepetition": {
+    "1": 16.68000000000029
+  },
+  "conditions": {
+    "heavy/10/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.825000000000045,
+        "p99": 16.88000000000011,
+        "max": 18.44499999999971
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3600000143051147,
+        "p95": 1.7850000858306885,
+        "p99": 1.9600000381469727,
+        "max": 1.9600000381469727
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.705000042915344,
+        "p95": 17.69000005722046,
+        "p99": 17.81000006198883,
+        "max": 17.81000006198883
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 27.84500002861023,
+        "p95": 29.87000000476837,
+        "p99": 31.02500009536743,
+        "max": 31.02500009536743
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 355,
+        "p50": 74.88493156433105,
+        "p95": 123.51493167877197,
+        "p99": 124.69993162155151,
+        "max": 124.98993158340454
+      },
+      "cpuCoreEquivalentMean": 0.6017900698215672,
+      "gpuEnginePercentMean": 5.006551,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.9731092,
+        "copy": 0.0334418,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    "heavy/10/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 284,
+        "p50": 16.694999999999936,
+        "p95": 33.5600000000004,
+        "p99": 50.07499999999982,
+        "max": 50.11000000000058
+      },
+      "missedFrameBudget": 73,
+      "missedFramePercent": 20.448179271708682,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 23.139999985694885,
+        "p95": 55.31500005722046,
+        "p99": 55.455000042915344,
+        "max": 55.455000042915344
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 23.235000014305115,
+        "p95": 55.420000076293945,
+        "p99": 55.53500008583069,
+        "max": 55.53500008583069
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 64,
+        "p99": 72,
+        "max": 72
+      },
+      "longTasks": 60,
+      "longTaskDurationMs": {
+        "n": 60,
+        "p50": 53.5,
+        "p95": 54,
+        "p99": 54,
+        "max": 54
+      },
+      "planned": 60,
+      "published": 59,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 9.833333333333334,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 53.954999923706055,
+        "p95": 54.544999957084656,
+        "p99": 54.8400000333786,
+        "max": 54.8400000333786
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 282,
+        "p50": 66.34496092796326,
+        "p95": 99.27996098995209,
+        "p99": 100.1399610042572,
+        "max": 113.53996098041534
+      },
+      "cpuCoreEquivalentMean": 0.5804607736523225,
+      "gpuEnginePercentMean": 5.4860034,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.4642612,
+        "copy": 0.0217422,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/10/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.785000000000764,
+        "p99": 16.88499999999999,
+        "max": 16.985000000000127
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.15500009059906,
+        "p95": 1.7549999952316284,
+        "p99": 5.7850000858306885,
+        "max": 5.7850000858306885
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.504999995231628,
+        "p95": 17.335000038146973,
+        "p99": 19.15500009059906,
+        "max": 19.15500009059906
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 3.6075000762939453,
+        "p95": 6.615000009536743,
+        "p99": 8.004999995231628,
+        "max": 8.004999995231628
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 55.080029249191284,
+        "p95": 103.83002924919128,
+        "p99": 105.18002927303314,
+        "max": 105.36502921581268
+      },
+      "cpuCoreEquivalentMean": 0.09861795309830715,
+      "gpuEnginePercentMean": 4.3561602,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.3376627999999995,
+        "copy": 0.0184974,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/10/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.80499999999938,
+        "p99": 16.88500000000022,
+        "max": 16.905000000000655
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3650000095367432,
+        "p95": 2.4000000953674316,
+        "p99": 2.4000000953674316,
+        "max": 2.4000000953674316
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.670000076293945,
+        "p95": 18.080000042915344,
+        "p99": 18.610000014305115,
+        "max": 18.610000014305115
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 27.442500054836273,
+        "p95": 28.93499994277954,
+        "p99": 33.625,
+        "max": 33.625
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 355,
+        "p50": 81.784912109375,
+        "p95": 130.81491208076477,
+        "p99": 132.39491212368011,
+        "max": 146.60991203784943
+      },
+      "cpuCoreEquivalentMean": 0.6147563325563324,
+      "gpuEnginePercentMean": 5.0322976,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.9976156,
+        "copy": 0.034682,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "heavy/30/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.680000000000007,
+        "p95": 16.8149999999996,
+        "p99": 16.914999999999964,
+        "max": 17.045000000000528
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3300000429153442,
+        "p95": 1.90500009059906,
+        "p99": 2.0500000715255737,
+        "max": 2.0500000715255737
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.995000004768372,
+        "p95": 17.259999990463257,
+        "p99": 17.990000009536743,
+        "max": 17.990000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 179,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 29.833333333333332,
+      "visibleSnapshots": 179,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 27.480000019073486,
+        "p95": 28.81500005722046,
+        "p99": 30.5900000333786,
+        "max": 32.325000047683716
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 46.26405922571817,
+        "p95": 50.618225892384544,
+        "p99": 63.67989253997803,
+        "max": 63.94155923525477
+      },
+      "cpuCoreEquivalentMean": 1.6192009628824353,
+      "gpuEnginePercentMean": 3.9014672,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 3.8495806000000004,
+        "copy": 0.0518866,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        4
+      ]
+    },
+    "heavy/30/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 251,
+        "p50": 16.725000000000364,
+        "p95": 33.48999999999978,
+        "p99": 50.070000000000164,
+        "max": 66.70499999999993
+      },
+      "missedFrameBudget": 108,
+      "missedFramePercent": 30.08356545961003,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 28.81000006198883,
+        "p95": 52.205000042915344,
+        "p99": 54.795000076293945,
+        "max": 54.795000076293945
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 28.90000009536743,
+        "p95": 52.29000008106232,
+        "p99": 54.90000009536743,
+        "max": 54.90000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 64,
+        "p99": 64,
+        "max": 64
+      },
+      "longTasks": 101,
+      "longTaskDurationMs": {
+        "n": 101,
+        "p50": 53,
+        "p95": 54,
+        "p99": 54,
+        "max": 57
+      },
+      "planned": 180,
+      "published": 100,
+      "late": 1,
+      "coalesced": 79,
+      "snapshotHz": 16.666666666666668,
+      "visibleSnapshots": 101,
+      "snapshotLatencyMs": {
+        "n": 101,
+        "p50": 53.75,
+        "p95": 54.59999990463257,
+        "p99": 54.94000005722046,
+        "max": 57.50499999523163
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 250,
+        "p50": 72.37410811583186,
+        "p95": 89.81660811106349,
+        "p99": 92.51494145393372,
+        "max": 93.33660809198955
+      },
+      "cpuCoreEquivalentMean": 0.9136972148747472,
+      "gpuEnginePercentMean": 4.0648086,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.0004206,
+        "copy": 0.064388,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/30/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.784999999999854,
+        "p99": 16.840000000000146,
+        "max": 16.854999999999563
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4450000524520874,
+        "p95": 2.555000066757202,
+        "p99": 4.860000014305115,
+        "max": 4.860000014305115
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.450000047683716,
+        "p95": 17.259999990463257,
+        "p99": 17.389999985694885,
+        "max": 17.389999985694885
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 3.1324999928474426,
+        "p95": 4.360000014305115,
+        "p99": 7.110000014305115,
+        "max": 8.150000095367432
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 20.36907873551013,
+        "p95": 36.74657873312617,
+        "p99": 37.8899120092392,
+        "max": 38.561578790346175
+      },
+      "cpuCoreEquivalentMean": 0.10765709407016455,
+      "gpuEnginePercentMean": 4.889953800000001,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.8702452,
+        "copy": 0.0197086,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/30/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.855000000000018,
+        "p99": 16.954999999999927,
+        "max": 17.24000000000001
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1850000619888306,
+        "p95": 1.6349999904632568,
+        "p99": 2.4350000619888306,
+        "max": 2.4350000619888306
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.860000014305115,
+        "p95": 17.15500009059906,
+        "p99": 17.9650000333786,
+        "max": 17.9650000333786
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 179,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 29.833333333333332,
+      "visibleSnapshots": 179,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 27.34500002861023,
+        "p95": 28.320000052452087,
+        "p99": 41.0349999666214,
+        "max": 42.50499999523163
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 44.796637336412914,
+        "p95": 61.184970736503146,
+        "p99": 62.80330403645803,
+        "max": 76.33330400784803
+      },
+      "cpuCoreEquivalentMean": 1.6000802114099175,
+      "gpuEnginePercentMean": 5.3409794,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.2701056,
+        "copy": 0.0708738,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "heavy/60/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.675000000000182,
+        "p95": 16.835000000000036,
+        "p99": 16.920000000000073,
+        "max": 16.94499999999971
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3600000143051147,
+        "p95": 1.7700001001358032,
+        "p99": 1.7700001001358032,
+        "max": 1.7700001001358032
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.450000047683716,
+        "p95": 17.050000071525574,
+        "p99": 18.180000066757202,
+        "max": 18.180000066757202
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 215,
+      "late": 1,
+      "coalesced": 144,
+      "snapshotHz": 35.833333333333336,
+      "visibleSnapshots": 214,
+      "snapshotLatencyMs": {
+        "n": 216,
+        "p50": 27.607499957084656,
+        "p95": 28.19000005722046,
+        "p99": 28.679999947547913,
+        "max": 33.5900000333786
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 50.52590169509244,
+        "p95": 67.60173503557826,
+        "p99": 69.35673503080943,
+        "max": 70.28006839752197
+      },
+      "cpuCoreEquivalentMean": 1.9370480335768696,
+      "gpuEnginePercentMean": 3.989642,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 3.9712852,
+        "copy": 0.0183568,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    "heavy/60/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 245,
+        "p50": 16.725000000000364,
+        "p95": 49.98000000000002,
+        "p99": 50.11999999999989,
+        "max": 66.69499999999994
+      },
+      "missedFrameBudget": 114,
+      "missedFramePercent": 31.754874651810585,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 33.670000076293945,
+        "p95": 53.56500005722046,
+        "p99": 54.81500005722046,
+        "max": 54.81500005722046
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 33.75,
+        "p95": 53.66000008583069,
+        "p99": 54.8950001001358,
+        "max": 54.8950001001358
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 72,
+        "p99": 72,
+        "max": 72
+      },
+      "longTasks": 101,
+      "longTaskDurationMs": {
+        "n": 101,
+        "p50": 53,
+        "p95": 54,
+        "p99": 55,
+        "max": 57
+      },
+      "planned": 360,
+      "published": 100,
+      "late": 1,
+      "coalesced": 259,
+      "snapshotHz": 16.666666666666668,
+      "visibleSnapshots": 101,
+      "snapshotLatencyMs": {
+        "n": 101,
+        "p50": 53.75499999523163,
+        "p95": 54.91499996185303,
+        "p99": 55.795000076293945,
+        "max": 57.15000009536743
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 245,
+        "p50": 63.65322585900594,
+        "p95": 70.78155914942408,
+        "p99": 82.10989248752594,
+        "max": 82.95155922571803
+      },
+      "cpuCoreEquivalentMean": 0.9146907761704774,
+      "gpuEnginePercentMean": 3.0033826,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 2.9779296,
+        "copy": 0.025453,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/60/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.68000000000029,
+        "p95": 16.75500000000011,
+        "p99": 16.86999999999989,
+        "max": 17.039999999999964
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.0500000715255737,
+        "p95": 1.665000081062317,
+        "p99": 2.2549999952316284,
+        "max": 2.2549999952316284
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.81000006198883,
+        "p95": 17.485000014305115,
+        "p99": 17.555000066757202,
+        "max": 17.555000066757202
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 340,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 3.199999988079071,
+        "p95": 5.064999938011169,
+        "p99": 6.185000061988831,
+        "max": 6.860000014305115
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 7.692548811435472,
+        "p95": 21.843382080395997,
+        "p99": 25.52004885673523,
+        "max": 26.450048804283142
+      },
+      "cpuCoreEquivalentMean": 0.12446064275733563,
+      "gpuEnginePercentMean": 7.8308896,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 7.8112248,
+        "copy": 0.0196648,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/60/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.81999999999971,
+        "p99": 16.924999999999727,
+        "max": 17.400000000000546
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 2.055000066757202,
+        "p95": 2.3600000143051147,
+        "p99": 2.4700000286102295,
+        "max": 2.4700000286102295
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.990000009536743,
+        "p95": 17.665000081062317,
+        "p99": 18.77500009536743,
+        "max": 18.77500009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 217,
+      "late": 1,
+      "coalesced": 142,
+      "snapshotHz": 36.166666666666664,
+      "visibleSnapshots": 217,
+      "snapshotLatencyMs": {
+        "n": 218,
+        "p50": 27.16749995946884,
+        "p95": 28.664999961853027,
+        "p99": 35.21000003814697,
+        "max": 39.235000014305115
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 49.013245423634544,
+        "p95": 66.51324542363454,
+        "p99": 67.58824535210897,
+        "max": 82.70824535687734
+      },
+      "cpuCoreEquivalentMean": 1.9227405102675796,
+      "gpuEnginePercentMean": 5.3683718,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.3169972,
+        "copy": 0.0513746,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "heavy/120/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.68249999999989,
+        "p95": 16.835000000000036,
+        "p99": 16.894999999999527,
+        "max": 16.925000000000182
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4350000619888306,
+        "p95": 1.8200000524520874,
+        "p99": 2.125,
+        "max": 2.125
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.700000047683716,
+        "p95": 15.879999995231628,
+        "p99": 18.680000066757202,
+        "max": 18.680000066757202
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 212,
+      "late": 1,
+      "coalesced": 507,
+      "snapshotHz": 35.333333333333336,
+      "visibleSnapshots": 212,
+      "snapshotLatencyMs": {
+        "n": 213,
+        "p50": 27.770000100135803,
+        "p95": 28.770000100135803,
+        "p99": 29.725000023841858,
+        "max": 29.899999976158142
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 47.12508785724617,
+        "p95": 58.18675462404826,
+        "p99": 63.76675454775477,
+        "max": 65.18842120965292
+      },
+      "cpuCoreEquivalentMean": 1.8941066108007452,
+      "gpuEnginePercentMean": 4.4544315999999995,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.409485,
+        "copy": 0.044946599999999996,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    "heavy/120/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 248,
+        "p50": 16.737500000000182,
+        "p95": 33.51500000000033,
+        "p99": 50.07499999999982,
+        "max": 66.67999999999984
+      },
+      "missedFrameBudget": 110,
+      "missedFramePercent": 30.726256983240223,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 27.955000042915344,
+        "p95": 52.46000003814697,
+        "p99": 53.610000014305115,
+        "max": 53.610000014305115
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 28.040000081062317,
+        "p95": 52.550000071525574,
+        "p99": 53.705000042915344,
+        "max": 53.705000042915344
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 64,
+        "p99": 64,
+        "max": 64
+      },
+      "longTasks": 101,
+      "longTaskDurationMs": {
+        "n": 101,
+        "p50": 53,
+        "p95": 54,
+        "p99": 55,
+        "max": 57
+      },
+      "planned": 720,
+      "published": 100,
+      "late": 1,
+      "coalesced": 619,
+      "snapshotHz": 16.666666666666668,
+      "visibleSnapshots": 101,
+      "snapshotLatencyMs": {
+        "n": 101,
+        "p50": 53.830000042915344,
+        "p95": 54.639999985694885,
+        "p99": 55.144999980926514,
+        "max": 57.139999985694885
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 249,
+        "p50": 57.65673498312617,
+        "p95": 67.39673499266291,
+        "p99": 70.51673499743083,
+        "max": 76.68673507372523
+      },
+      "cpuCoreEquivalentMean": 0.9114812742812745,
+      "gpuEnginePercentMean": 3.3243032,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 3.298037,
+        "copy": 0.0262662,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/120/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.680000000000064,
+        "p95": 16.75999999999999,
+        "p99": 16.829999999999927,
+        "max": 16.960000000000036
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.9350000619888306,
+        "p95": 2.390000104904175,
+        "p99": 2.40500009059906,
+        "max": 2.40500009059906
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.225000023841858,
+        "p95": 18.25,
+        "p99": 18.265000104904175,
+        "max": 18.265000104904175
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 710,
+      "late": 0,
+      "coalesced": 10,
+      "snapshotHz": 118.33333333333333,
+      "visibleSnapshots": 355,
+      "snapshotLatencyMs": {
+        "n": 710,
+        "p50": 3.1299999952316284,
+        "p95": 4.189999938011169,
+        "p99": 6.240000009536743,
+        "max": 8.039999961853027
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 9.6875585913657,
+        "p95": 12.860058546066284,
+        "p99": 19.43172530333186,
+        "max": 21.175058603286743
+      },
+      "cpuCoreEquivalentMean": 0.15369976726144302,
+      "gpuEnginePercentMean": 10.8022848,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 10.7790882,
+        "copy": 0.0231966,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "heavy/120/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.679999999999893,
+        "p95": 16.835000000000036,
+        "p99": 16.9050000000002,
+        "max": 16.970000000000255
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.28000009059906,
+        "p95": 1.8100000619888306,
+        "p99": 1.9550000429153442,
+        "max": 1.9550000429153442
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 6.075000047683716,
+        "p95": 17.225000023841858,
+        "p99": 17.395000100135803,
+        "max": 17.395000100135803
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 216,
+      "late": 1,
+      "coalesced": 503,
+      "snapshotHz": 36.0,
+      "visibleSnapshots": 216,
+      "snapshotLatencyMs": {
+        "n": 217,
+        "p50": 27.320000052452087,
+        "p95": 28.519999980926514,
+        "p99": 35.0900000333786,
+        "max": 37.41499996185303
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 46.6767838398614,
+        "p95": 58.05511724948883,
+        "p99": 65.89511728286743,
+        "max": 71.2117839256922
+      },
+      "cpuCoreEquivalentMean": 1.9082237230243753,
+      "gpuEnginePercentMean": 5.914306,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.8788106,
+        "copy": 0.035495399999999996,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "idle/0/idle": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.799999999999272,
+        "p99": 16.835000000000036,
+        "max": 16.914999999999964
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.28000009059906,
+        "p95": 1.690000057220459,
+        "p99": 1.840000033378601,
+        "max": 1.840000033378601
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.955000042915344,
+        "p95": 16.835000038146973,
+        "p99": 17.40000009536743,
+        "max": 17.40000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 0,
+      "published": 0,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 0.0,
+      "visibleSnapshots": 0,
+      "snapshotLatencyMs": null,
+      "renderedSnapshotAgeMs": null,
+      "cpuCoreEquivalentMean": 0.0895399346099952,
+      "gpuEnginePercentMean": 6.044074800000001,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 6.009087200000001,
+        "copy": 0.0349876,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/10/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.784999999999968,
+        "p99": 16.850000000000364,
+        "max": 16.985000000000014
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.7599999904632568,
+        "p95": 2.4800000190734863,
+        "p99": 2.6450001001358032,
+        "max": 2.6450001001358032
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.085000038146973,
+        "p95": 16.980000019073486,
+        "p99": 17.515000104904175,
+        "max": 17.515000104904175
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 4.877499997615814,
+        "p95": 5.480000019073486,
+        "p99": 6.225000023841858,
+        "max": 6.225000023841858
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 61.42998045682907,
+        "p95": 110.80498051643372,
+        "p99": 113.14498054981232,
+        "max": 113.4099805355072
+      },
+      "cpuCoreEquivalentMean": 0.1836154563831442,
+      "gpuEnginePercentMean": 6.168685,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 6.13169,
+        "copy": 0.036995,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "light/10/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.67999999999938,
+        "p95": 16.809999999999945,
+        "p99": 16.920000000000073,
+        "max": 16.960000000000036
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4000000953674316,
+        "p95": 10.090000033378601,
+        "p99": 10.160000085830688,
+        "max": 10.160000085830688
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.565000057220459,
+        "p95": 17.009999990463257,
+        "p99": 17.28000009059906,
+        "max": 17.28000009059906
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 8.982499957084656,
+        "p95": 9.285000085830688,
+        "p99": 9.375,
+        "max": 9.375
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 59.99493157863617,
+        "p95": 108.69993162155151,
+        "p99": 112.11993157863617,
+        "max": 113.054931640625
+      },
+      "cpuCoreEquivalentMean": 0.17889272388059693,
+      "gpuEnginePercentMean": 5.3119106,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.2814966,
+        "copy": 0.030414,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/10/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.775000000000546,
+        "p99": 16.86499999999978,
+        "max": 17.125
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1349999904632568,
+        "p95": 1.850000023841858,
+        "p99": 1.8799999952316284,
+        "max": 1.8799999952316284
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.545000076293945,
+        "p95": 17.12000000476837,
+        "p99": 17.40500009059906,
+        "max": 17.40500009059906
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 2.9574999809265137,
+        "p95": 4.304999947547913,
+        "p99": 6.5950000286102295,
+        "max": 6.5950000286102295
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 59.500048756599426,
+        "p95": 108.77504885196686,
+        "p99": 111.11504876613617,
+        "max": 111.66504883766174
+      },
+      "cpuCoreEquivalentMean": 0.10094355465712948,
+      "gpuEnginePercentMean": 2.3540924,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 2.3339102,
+        "copy": 0.0201822,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/10/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.815000000000055,
+        "p99": 16.88500000000022,
+        "max": 18.3700000000008
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1800000667572021,
+        "p95": 1.7450000047683716,
+        "p99": 1.75,
+        "max": 1.75
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.075000047683716,
+        "p95": 16.175000071525574,
+        "p99": 16.44000005722046,
+        "max": 16.44000005722046
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 4.785000026226044,
+        "p95": 16.574999928474426,
+        "p99": 17.329999923706055,
+        "max": 17.329999923706055
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 68.76502925157547,
+        "p95": 105.82002925872803,
+        "p99": 118.96002924442291,
+        "max": 123.030029296875
+      },
+      "cpuCoreEquivalentMean": 0.17939944090697313,
+      "gpuEnginePercentMean": 4.5781288,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.552849,
+        "copy": 0.025279799999999998,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "light/30/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.75499999999988,
+        "p99": 16.80500000000029,
+        "max": 16.824999999999818
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.90500009059906,
+        "p95": 2.315000057220459,
+        "p99": 2.415000081062317,
+        "max": 2.415000081062317
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 11.015000104904175,
+        "p95": 18.020000100135803,
+        "p99": 18.360000014305115,
+        "max": 18.360000014305115
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 4.822499990463257,
+        "p95": 5.129999995231628,
+        "p99": 5.679999947547913,
+        "max": 5.730000019073486
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 22.52904949585593,
+        "p95": 38.7165495554606,
+        "p99": 41.019882917404175,
+        "max": 43.388216217358604
+      },
+      "cpuCoreEquivalentMean": 0.3699833902514747,
+      "gpuEnginePercentMean": 2.6349435,
+      "gpuSamples": 4,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 2.6102135,
+        "copy": 0.024730000000000002,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    "light/30/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.680000000000064,
+        "p95": 16.8149999999996,
+        "p99": 16.920000000000073,
+        "max": 17.105000000000473
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.5750000476837158,
+        "p95": 8.31000006198883,
+        "p99": 9.465000033378601,
+        "max": 9.465000033378601
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 6.675000071525574,
+        "p95": 16.725000023841858,
+        "p99": 17.22000002861023,
+        "max": 17.22000002861023
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 8.97000002861023,
+        "p95": 9.364999890327454,
+        "p99": 9.839999914169312,
+        "max": 9.859999895095825
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 17.09928391377116,
+        "p95": 33.51678387324,
+        "p99": 34.66678384939769,
+        "max": 48.72011721134186
+      },
+      "cpuCoreEquivalentMean": 0.34119162141194703,
+      "gpuEnginePercentMean": 4.3970008,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.363898,
+        "copy": 0.0331028,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/30/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.784999999999854,
+        "p99": 16.86500000000001,
+        "max": 16.920000000000073
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4350000619888306,
+        "p95": 1.8350000381469727,
+        "p99": 2.15500009059906,
+        "max": 2.15500009059906
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.305000066757202,
+        "p95": 17.69000005722046,
+        "p99": 18.12999999523163,
+        "max": 18.12999999523163
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 3.1475000381469727,
+        "p95": 4.629999995231628,
+        "p99": 6.080000042915344,
+        "max": 7.215000033378601
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 21.127470731735173,
+        "p95": 37.21330400307973,
+        "p99": 39.981637398401745,
+        "max": 41.04330404599477
+      },
+      "cpuCoreEquivalentMean": 0.10984365276913513,
+      "gpuEnginePercentMean": 5.363938800000001,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.3462028,
+        "copy": 0.017736000000000002,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/30/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.809999999999945,
+        "p99": 16.895000000000437,
+        "max": 16.949999999999818
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1150000095367432,
+        "p95": 1.5950000286102295,
+        "p99": 1.6450001001358032,
+        "max": 1.6450001001358032
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.825000047683716,
+        "p95": 16.134999990463257,
+        "p99": 17.320000052452087,
+        "max": 17.320000052452087
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 4.769999980926514,
+        "p95": 5.205000042915344,
+        "p99": 7.215000033378601,
+        "max": 19.384999990463257
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 22.182509839534532,
+        "p95": 38.435009837150574,
+        "p99": 39.976676503816634,
+        "max": 53.9233431418736
+      },
+      "cpuCoreEquivalentMean": 0.35261918063314707,
+      "gpuEnginePercentMean": 5.6919145,
+      "gpuSamples": 4,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.6488315,
+        "copy": 0.043083,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "light/60/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.829999999999927,
+        "p99": 16.88000000000011,
+        "max": 17.449999999999932
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.2549999952316284,
+        "p95": 1.7350000143051147,
+        "p99": 2.0950000286102295,
+        "max": 2.0950000286102295
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.395000100135803,
+        "p95": 15.275000095367432,
+        "p99": 17.770000100135803,
+        "max": 17.770000100135803
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 357,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 4.875,
+        "p95": 5.425000071525574,
+        "p99": 5.689999938011169,
+        "max": 5.864999890327454
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 18.18260741233803,
+        "p95": 20.488440831501975,
+        "p99": 20.62177411715129,
+        "max": 20.67510747909546
+      },
+      "cpuCoreEquivalentMean": 0.6189367423064969,
+      "gpuEnginePercentMean": 4.8166614,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.7832224,
+        "copy": 0.033438999999999997,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    "light/60/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.784999999999854,
+        "p99": 16.86500000000001,
+        "max": 17.794999999999618
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.725000023841858,
+        "p95": 10.254999995231628,
+        "p99": 10.379999995231628,
+        "max": 10.379999995231628
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 6.915000081062317,
+        "p95": 14.070000052452087,
+        "p99": 15.34500002861023,
+        "max": 15.34500002861023
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 359,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 59.833333333333336,
+      "visibleSnapshots": 322,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 8.990000009536743,
+        "p95": 9.379999995231628,
+        "p99": 9.715000033378601,
+        "max": 10.200000047683716
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 9.713235576947227,
+        "p95": 17.82823558648397,
+        "p99": 19.61990225315094,
+        "max": 32.06490230560303
+      },
+      "cpuCoreEquivalentMean": 0.5929435985083906,
+      "gpuEnginePercentMean": 4.948673,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.9153108,
+        "copy": 0.0333622,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/60/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.75,
+        "p99": 16.784999999999854,
+        "max": 16.8449999999998
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 2.03000009059906,
+        "p95": 2.415000081062317,
+        "p99": 2.509999990463257,
+        "max": 2.509999990463257
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.460000038146973,
+        "p95": 16.740000009536743,
+        "p99": 16.960000038146973,
+        "max": 16.960000038146973
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 350,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 3.162500023841858,
+        "p95": 4.409999966621399,
+        "p99": 6.5350000858306885,
+        "max": 7.210000038146973
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 11.403391917546287,
+        "p95": 13.710058569908142,
+        "p99": 27.185058593749773,
+        "max": 28.973391850789085
+      },
+      "cpuCoreEquivalentMean": 0.12310473235065943,
+      "gpuEnginePercentMean": 7.276885,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 7.2589714,
+        "copy": 0.017913600000000002,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/60/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.795000000000073,
+        "p99": 16.88500000000022,
+        "max": 16.93499999999949
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.9700000286102295,
+        "p95": 2.384999990463257,
+        "p99": 2.8300000429153442,
+        "max": 2.8300000429153442
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.575000047683716,
+        "p95": 17.475000023841858,
+        "p99": 17.49500000476837,
+        "max": 17.49500000476837
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 354,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 4.715000033378601,
+        "p95": 5.134999990463257,
+        "p99": 15.534999966621399,
+        "max": 18.824999928474426
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 17.198216160138145,
+        "p95": 19.556549469629317,
+        "p99": 32.05321617921186,
+        "max": 34.90821619828512
+      },
+      "cpuCoreEquivalentMean": 0.6098482587064677,
+      "gpuEnginePercentMean": 5.225161,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.1910404,
+        "copy": 0.0341206,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    "light/120/arv": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.789999999999964,
+        "p99": 16.860000000000582,
+        "max": 17.00500000000011
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.190000057220459,
+        "p95": 1.7000000476837158,
+        "p99": 1.8849999904632568,
+        "max": 1.8849999904632568
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.650000095367432,
+        "p95": 16.045000076293945,
+        "p99": 16.65000009536743,
+        "max": 16.65000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 714,
+      "late": 1,
+      "coalesced": 5,
+      "snapshotHz": 119.0,
+      "visibleSnapshots": 357,
+      "snapshotLatencyMs": {
+        "n": 715,
+        "p50": 4.799999952316284,
+        "p95": 5.2200000286102295,
+        "p99": 5.504999995231628,
+        "max": 9.399999976158142
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 7.901734987894088,
+        "p95": 14.103401740391746,
+        "p99": 21.008401711781744,
+        "max": 23.14506840705826
+      },
+      "cpuCoreEquivalentMean": 1.1283433716237192,
+      "gpuEnginePercentMean": 5.1542948,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.1097016,
+        "copy": 0.0445932,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    "light/120/main": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.809999999999945,
+        "p99": 16.890000000000327,
+        "max": 17.029999999999745
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 2.875,
+        "p95": 10.490000009536743,
+        "p99": 10.590000033378601,
+        "max": 10.590000033378601
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 7.955000042915344,
+        "p95": 13.785000085830688,
+        "p99": 17.265000104904175,
+        "max": 17.265000104904175
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 427,
+      "late": 1,
+      "coalesced": 292,
+      "snapshotHz": 71.16666666666667,
+      "visibleSnapshots": 340,
+      "snapshotLatencyMs": {
+        "n": 428,
+        "p50": 8.965000033378601,
+        "p95": 9.350000023841858,
+        "p99": 9.765000104904175,
+        "max": 10.035000085830688
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 13.874902248382568,
+        "p95": 21.178235610325828,
+        "p99": 30.261568943659313,
+        "max": 31.23323567708303
+      },
+      "cpuCoreEquivalentMean": 0.6860735042735043,
+      "gpuEnginePercentMean": 4.6022068,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.5694914,
+        "copy": 0.0327154,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/120/webgpu": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.75,
+        "p99": 16.779999999999745,
+        "max": 16.815000000000055
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.15500009059906,
+        "p95": 1.6950000524520874,
+        "p99": 2.4000000953674316,
+        "max": 2.4000000953674316
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.795000076293945,
+        "p95": 17.100000023841858,
+        "p99": 17.77500009536743,
+        "max": 17.77500009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 712,
+      "late": 0,
+      "coalesced": 8,
+      "snapshotHz": 118.66666666666667,
+      "visibleSnapshots": 359,
+      "snapshotLatencyMs": {
+        "n": 712,
+        "p50": 3.127499997615814,
+        "p95": 4.894999980926514,
+        "p99": 6.395000100135803,
+        "max": 8.149999976158142
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 9.153382142384544,
+        "p95": 11.75838216145803,
+        "p99": 17.643382151921287,
+        "max": 18.80671552816966
+      },
+      "cpuCoreEquivalentMean": 0.13865227519801224,
+      "gpuEnginePercentMean": 8.9752984,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 8.9580102,
+        "copy": 0.0172882,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    "light/120/worker": {
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.7650000000001,
+        "p99": 16.839999999999236,
+        "max": 17.059999999999945
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.40500009059906,
+        "p95": 1.7100000381469727,
+        "p99": 1.8700000047683716,
+        "max": 1.8700000047683716
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.06000006198883,
+        "p95": 17.415000081062317,
+        "p99": 17.915000081062317,
+        "max": 17.915000081062317
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 715,
+      "late": 1,
+      "coalesced": 4,
+      "snapshotHz": 119.16666666666667,
+      "visibleSnapshots": 351,
+      "snapshotLatencyMs": {
+        "n": 716,
+        "p50": 4.659999966621399,
+        "p95": 5.115000009536743,
+        "p99": 13.72000002861023,
+        "max": 16.884999990463257
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 7.813235600789085,
+        "p95": 15.484902262687683,
+        "p99": 24.10823567708303,
+        "max": 25.313235600789085
+      },
+      "cpuCoreEquivalentMean": 1.1137338397147731,
+      "gpuEnginePercentMean": 5.0337392,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.0006302,
+        "copy": 0.033109,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    }
+  },
+  "trials": [
+    {
+      "mode": "arv",
+      "tier": "light",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.75499999999988,
+        "p99": 16.80500000000029,
+        "max": 16.824999999999818
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.90500009059906,
+        "p95": 2.315000057220459,
+        "p99": 2.415000081062317,
+        "max": 2.415000081062317
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 11.015000104904175,
+        "p95": 18.020000100135803,
+        "p99": 18.360000014305115,
+        "max": 18.360000014305115
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 4.822499990463257,
+        "p95": 5.129999995231628,
+        "p99": 5.679999947547913,
+        "max": 5.730000019073486
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 22.52904949585593,
+        "p95": 38.7165495554606,
+        "p99": 41.019882917404175,
+        "max": 43.388216217358604
+      },
+      "cpuCoreEquivalentMean": 0.3699833902514747,
+      "gpuEnginePercentMean": 2.6349435,
+      "gpuSamples": 4,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 2.6102135,
+        "copy": 0.024730000000000002,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "heavy",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.81999999999971,
+        "p99": 16.924999999999727,
+        "max": 17.400000000000546
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 2.055000066757202,
+        "p95": 2.3600000143051147,
+        "p99": 2.4700000286102295,
+        "max": 2.4700000286102295
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.990000009536743,
+        "p95": 17.665000081062317,
+        "p99": 18.77500009536743,
+        "max": 18.77500009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 217,
+      "late": 1,
+      "coalesced": 142,
+      "snapshotHz": 36.166666666666664,
+      "visibleSnapshots": 217,
+      "snapshotLatencyMs": {
+        "n": 218,
+        "p50": 27.16749995946884,
+        "p95": 28.664999961853027,
+        "p99": 35.21000003814697,
+        "max": 39.235000014305115
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 49.013245423634544,
+        "p95": 66.51324542363454,
+        "p99": 67.58824535210897,
+        "max": 82.70824535687734
+      },
+      "cpuCoreEquivalentMean": 1.9227405102675796,
+      "gpuEnginePercentMean": 5.3683718,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.3169972,
+        "copy": 0.0513746,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "heavy",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 251,
+        "p50": 16.725000000000364,
+        "p95": 33.48999999999978,
+        "p99": 50.070000000000164,
+        "max": 66.70499999999993
+      },
+      "missedFrameBudget": 108,
+      "missedFramePercent": 30.08356545961003,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 28.81000006198883,
+        "p95": 52.205000042915344,
+        "p99": 54.795000076293945,
+        "max": 54.795000076293945
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 28.90000009536743,
+        "p95": 52.29000008106232,
+        "p99": 54.90000009536743,
+        "max": 54.90000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 64,
+        "p99": 64,
+        "max": 64
+      },
+      "longTasks": 101,
+      "longTaskDurationMs": {
+        "n": 101,
+        "p50": 53,
+        "p95": 54,
+        "p99": 54,
+        "max": 57
+      },
+      "planned": 180,
+      "published": 100,
+      "late": 1,
+      "coalesced": 79,
+      "snapshotHz": 16.666666666666668,
+      "visibleSnapshots": 101,
+      "snapshotLatencyMs": {
+        "n": 101,
+        "p50": 53.75,
+        "p95": 54.59999990463257,
+        "p99": 54.94000005722046,
+        "max": 57.50499999523163
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 250,
+        "p50": 72.37410811583186,
+        "p95": 89.81660811106349,
+        "p99": 92.51494145393372,
+        "max": 93.33660809198955
+      },
+      "cpuCoreEquivalentMean": 0.9136972148747472,
+      "gpuEnginePercentMean": 4.0648086,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.0004206,
+        "copy": 0.064388,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "heavy",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 245,
+        "p50": 16.725000000000364,
+        "p95": 49.98000000000002,
+        "p99": 50.11999999999989,
+        "max": 66.69499999999994
+      },
+      "missedFrameBudget": 114,
+      "missedFramePercent": 31.754874651810585,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 33.670000076293945,
+        "p95": 53.56500005722046,
+        "p99": 54.81500005722046,
+        "max": 54.81500005722046
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 33.75,
+        "p95": 53.66000008583069,
+        "p99": 54.8950001001358,
+        "max": 54.8950001001358
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 72,
+        "p99": 72,
+        "max": 72
+      },
+      "longTasks": 101,
+      "longTaskDurationMs": {
+        "n": 101,
+        "p50": 53,
+        "p95": 54,
+        "p99": 55,
+        "max": 57
+      },
+      "planned": 360,
+      "published": 100,
+      "late": 1,
+      "coalesced": 259,
+      "snapshotHz": 16.666666666666668,
+      "visibleSnapshots": 101,
+      "snapshotLatencyMs": {
+        "n": 101,
+        "p50": 53.75499999523163,
+        "p95": 54.91499996185303,
+        "p99": 55.795000076293945,
+        "max": 57.15000009536743
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 245,
+        "p50": 63.65322585900594,
+        "p95": 70.78155914942408,
+        "p99": 82.10989248752594,
+        "max": 82.95155922571803
+      },
+      "cpuCoreEquivalentMean": 0.9146907761704774,
+      "gpuEnginePercentMean": 3.0033826,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 2.9779296,
+        "copy": 0.025453,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "light",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.75,
+        "p99": 16.784999999999854,
+        "max": 16.8449999999998
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 2.03000009059906,
+        "p95": 2.415000081062317,
+        "p99": 2.509999990463257,
+        "max": 2.509999990463257
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.460000038146973,
+        "p95": 16.740000009536743,
+        "p99": 16.960000038146973,
+        "max": 16.960000038146973
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 350,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 3.162500023841858,
+        "p95": 4.409999966621399,
+        "p99": 6.5350000858306885,
+        "max": 7.210000038146973
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 11.403391917546287,
+        "p95": 13.710058569908142,
+        "p99": 27.185058593749773,
+        "max": 28.973391850789085
+      },
+      "cpuCoreEquivalentMean": 0.12310473235065943,
+      "gpuEnginePercentMean": 7.276885,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 7.2589714,
+        "copy": 0.017913600000000002,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "heavy",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.680000000000064,
+        "p95": 16.75999999999999,
+        "p99": 16.829999999999927,
+        "max": 16.960000000000036
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.9350000619888306,
+        "p95": 2.390000104904175,
+        "p99": 2.40500009059906,
+        "max": 2.40500009059906
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.225000023841858,
+        "p95": 18.25,
+        "p99": 18.265000104904175,
+        "max": 18.265000104904175
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 710,
+      "late": 0,
+      "coalesced": 10,
+      "snapshotHz": 118.33333333333333,
+      "visibleSnapshots": 355,
+      "snapshotLatencyMs": {
+        "n": 710,
+        "p50": 3.1299999952316284,
+        "p95": 4.189999938011169,
+        "p99": 6.240000009536743,
+        "max": 8.039999961853027
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 9.6875585913657,
+        "p95": 12.860058546066284,
+        "p99": 19.43172530333186,
+        "max": 21.175058603286743
+      },
+      "cpuCoreEquivalentMean": 0.15369976726144302,
+      "gpuEnginePercentMean": 10.8022848,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 10.7790882,
+        "copy": 0.0231966,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "light",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.795000000000073,
+        "p99": 16.88500000000022,
+        "max": 16.93499999999949
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.9700000286102295,
+        "p95": 2.384999990463257,
+        "p99": 2.8300000429153442,
+        "max": 2.8300000429153442
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.575000047683716,
+        "p95": 17.475000023841858,
+        "p99": 17.49500000476837,
+        "max": 17.49500000476837
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 354,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 4.715000033378601,
+        "p95": 5.134999990463257,
+        "p99": 15.534999966621399,
+        "max": 18.824999928474426
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 17.198216160138145,
+        "p95": 19.556549469629317,
+        "p99": 32.05321617921186,
+        "max": 34.90821619828512
+      },
+      "cpuCoreEquivalentMean": 0.6098482587064677,
+      "gpuEnginePercentMean": 5.225161,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.1910404,
+        "copy": 0.0341206,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "arv",
+      "tier": "light",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.784999999999968,
+        "p99": 16.850000000000364,
+        "max": 16.985000000000014
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.7599999904632568,
+        "p95": 2.4800000190734863,
+        "p99": 2.6450001001358032,
+        "max": 2.6450001001358032
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.085000038146973,
+        "p95": 16.980000019073486,
+        "p99": 17.515000104904175,
+        "max": 17.515000104904175
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 4.877499997615814,
+        "p95": 5.480000019073486,
+        "p99": 6.225000023841858,
+        "max": 6.225000023841858
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 61.42998045682907,
+        "p95": 110.80498051643372,
+        "p99": 113.14498054981232,
+        "max": 113.4099805355072
+      },
+      "cpuCoreEquivalentMean": 0.1836154563831442,
+      "gpuEnginePercentMean": 6.168685,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 6.13169,
+        "copy": 0.036995,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "heavy",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.80499999999938,
+        "p99": 16.88500000000022,
+        "max": 16.905000000000655
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3650000095367432,
+        "p95": 2.4000000953674316,
+        "p99": 2.4000000953674316,
+        "max": 2.4000000953674316
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.670000076293945,
+        "p95": 18.080000042915344,
+        "p99": 18.610000014305115,
+        "max": 18.610000014305115
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 27.442500054836273,
+        "p95": 28.93499994277954,
+        "p99": 33.625,
+        "max": 33.625
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 355,
+        "p50": 81.784912109375,
+        "p95": 130.81491208076477,
+        "p99": 132.39491212368011,
+        "max": 146.60991203784943
+      },
+      "cpuCoreEquivalentMean": 0.6147563325563324,
+      "gpuEnginePercentMean": 5.0322976,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.9976156,
+        "copy": 0.034682,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "light",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.75,
+        "p99": 16.779999999999745,
+        "max": 16.815000000000055
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.15500009059906,
+        "p95": 1.6950000524520874,
+        "p99": 2.4000000953674316,
+        "max": 2.4000000953674316
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.795000076293945,
+        "p95": 17.100000023841858,
+        "p99": 17.77500009536743,
+        "max": 17.77500009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 712,
+      "late": 0,
+      "coalesced": 8,
+      "snapshotHz": 118.66666666666667,
+      "visibleSnapshots": 359,
+      "snapshotLatencyMs": {
+        "n": 712,
+        "p50": 3.127499997615814,
+        "p95": 4.894999980926514,
+        "p99": 6.395000100135803,
+        "max": 8.149999976158142
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 9.153382142384544,
+        "p95": 11.75838216145803,
+        "p99": 17.643382151921287,
+        "max": 18.80671552816966
+      },
+      "cpuCoreEquivalentMean": 0.13865227519801224,
+      "gpuEnginePercentMean": 8.9752984,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 8.9580102,
+        "copy": 0.0172882,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "heavy",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 284,
+        "p50": 16.694999999999936,
+        "p95": 33.5600000000004,
+        "p99": 50.07499999999982,
+        "max": 50.11000000000058
+      },
+      "missedFrameBudget": 73,
+      "missedFramePercent": 20.448179271708682,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 23.139999985694885,
+        "p95": 55.31500005722046,
+        "p99": 55.455000042915344,
+        "max": 55.455000042915344
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 23.235000014305115,
+        "p95": 55.420000076293945,
+        "p99": 55.53500008583069,
+        "max": 55.53500008583069
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 64,
+        "p99": 72,
+        "max": 72
+      },
+      "longTasks": 60,
+      "longTaskDurationMs": {
+        "n": 60,
+        "p50": 53.5,
+        "p95": 54,
+        "p99": 54,
+        "max": 54
+      },
+      "planned": 60,
+      "published": 59,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 9.833333333333334,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 53.954999923706055,
+        "p95": 54.544999957084656,
+        "p99": 54.8400000333786,
+        "max": 54.8400000333786
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 282,
+        "p50": 66.34496092796326,
+        "p95": 99.27996098995209,
+        "p99": 100.1399610042572,
+        "max": 113.53996098041534
+      },
+      "cpuCoreEquivalentMean": 0.5804607736523225,
+      "gpuEnginePercentMean": 5.4860034,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.4642612,
+        "copy": 0.0217422,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "arv",
+      "tier": "heavy",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.68249999999989,
+        "p95": 16.835000000000036,
+        "p99": 16.894999999999527,
+        "max": 16.925000000000182
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4350000619888306,
+        "p95": 1.8200000524520874,
+        "p99": 2.125,
+        "max": 2.125
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.700000047683716,
+        "p95": 15.879999995231628,
+        "p99": 18.680000066757202,
+        "max": 18.680000066757202
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 212,
+      "late": 1,
+      "coalesced": 507,
+      "snapshotHz": 35.333333333333336,
+      "visibleSnapshots": 212,
+      "snapshotLatencyMs": {
+        "n": 213,
+        "p50": 27.770000100135803,
+        "p95": 28.770000100135803,
+        "p99": 29.725000023841858,
+        "max": 29.899999976158142
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 47.12508785724617,
+        "p95": 58.18675462404826,
+        "p99": 63.76675454775477,
+        "max": 65.18842120965292
+      },
+      "cpuCoreEquivalentMean": 1.8941066108007452,
+      "gpuEnginePercentMean": 4.4544315999999995,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.409485,
+        "copy": 0.044946599999999996,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "light",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.784999999999854,
+        "p99": 16.86500000000001,
+        "max": 16.920000000000073
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4350000619888306,
+        "p95": 1.8350000381469727,
+        "p99": 2.15500009059906,
+        "max": 2.15500009059906
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.305000066757202,
+        "p95": 17.69000005722046,
+        "p99": 18.12999999523163,
+        "max": 18.12999999523163
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 3.1475000381469727,
+        "p95": 4.629999995231628,
+        "p99": 6.080000042915344,
+        "max": 7.215000033378601
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 21.127470731735173,
+        "p95": 37.21330400307973,
+        "p99": 39.981637398401745,
+        "max": 41.04330404599477
+      },
+      "cpuCoreEquivalentMean": 0.10984365276913513,
+      "gpuEnginePercentMean": 5.363938800000001,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.3462028,
+        "copy": 0.017736000000000002,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "light",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.815000000000055,
+        "p99": 16.88500000000022,
+        "max": 18.3700000000008
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1800000667572021,
+        "p95": 1.7450000047683716,
+        "p99": 1.75,
+        "max": 1.75
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.075000047683716,
+        "p95": 16.175000071525574,
+        "p99": 16.44000005722046,
+        "max": 16.44000005722046
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 4.785000026226044,
+        "p95": 16.574999928474426,
+        "p99": 17.329999923706055,
+        "max": 17.329999923706055
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 68.76502925157547,
+        "p95": 105.82002925872803,
+        "p99": 118.96002924442291,
+        "max": 123.030029296875
+      },
+      "cpuCoreEquivalentMean": 0.17939944090697313,
+      "gpuEnginePercentMean": 4.5781288,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.552849,
+        "copy": 0.025279799999999998,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "heavy",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68499999999949,
+        "p95": 16.784999999999854,
+        "p99": 16.840000000000146,
+        "max": 16.854999999999563
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4450000524520874,
+        "p95": 2.555000066757202,
+        "p99": 4.860000014305115,
+        "max": 4.860000014305115
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.450000047683716,
+        "p95": 17.259999990463257,
+        "p99": 17.389999985694885,
+        "max": 17.389999985694885
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 3.1324999928474426,
+        "p95": 4.360000014305115,
+        "p99": 7.110000014305115,
+        "max": 8.150000095367432
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 20.36907873551013,
+        "p95": 36.74657873312617,
+        "p99": 37.8899120092392,
+        "max": 38.561578790346175
+      },
+      "cpuCoreEquivalentMean": 0.10765709407016455,
+      "gpuEnginePercentMean": 4.889953800000001,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.8702452,
+        "copy": 0.0197086,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "heavy",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.855000000000018,
+        "p99": 16.954999999999927,
+        "max": 17.24000000000001
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1850000619888306,
+        "p95": 1.6349999904632568,
+        "p99": 2.4350000619888306,
+        "max": 2.4350000619888306
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.860000014305115,
+        "p95": 17.15500009059906,
+        "p99": 17.9650000333786,
+        "max": 17.9650000333786
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 179,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 29.833333333333332,
+      "visibleSnapshots": 179,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 27.34500002861023,
+        "p95": 28.320000052452087,
+        "p99": 41.0349999666214,
+        "max": 42.50499999523163
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 44.796637336412914,
+        "p95": 61.184970736503146,
+        "p99": 62.80330403645803,
+        "max": 76.33330400784803
+      },
+      "cpuCoreEquivalentMean": 1.6000802114099175,
+      "gpuEnginePercentMean": 5.3409794,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.2701056,
+        "copy": 0.0708738,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "heavy",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.679999999999893,
+        "p95": 16.835000000000036,
+        "p99": 16.9050000000002,
+        "max": 16.970000000000255
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.28000009059906,
+        "p95": 1.8100000619888306,
+        "p99": 1.9550000429153442,
+        "max": 1.9550000429153442
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 6.075000047683716,
+        "p95": 17.225000023841858,
+        "p99": 17.395000100135803,
+        "max": 17.395000100135803
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 216,
+      "late": 1,
+      "coalesced": 503,
+      "snapshotHz": 36.0,
+      "visibleSnapshots": 216,
+      "snapshotLatencyMs": {
+        "n": 217,
+        "p50": 27.320000052452087,
+        "p95": 28.519999980926514,
+        "p99": 35.0900000333786,
+        "max": 37.41499996185303
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 46.6767838398614,
+        "p95": 58.05511724948883,
+        "p99": 65.89511728286743,
+        "max": 71.2117839256922
+      },
+      "cpuCoreEquivalentMean": 1.9082237230243753,
+      "gpuEnginePercentMean": 5.914306,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.8788106,
+        "copy": 0.035495399999999996,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "arv",
+      "tier": "heavy",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.675000000000182,
+        "p95": 16.835000000000036,
+        "p99": 16.920000000000073,
+        "max": 16.94499999999971
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3600000143051147,
+        "p95": 1.7700001001358032,
+        "p99": 1.7700001001358032,
+        "max": 1.7700001001358032
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.450000047683716,
+        "p95": 17.050000071525574,
+        "p99": 18.180000066757202,
+        "max": 18.180000066757202
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 215,
+      "late": 1,
+      "coalesced": 144,
+      "snapshotHz": 35.833333333333336,
+      "visibleSnapshots": 214,
+      "snapshotLatencyMs": {
+        "n": 216,
+        "p50": 27.607499957084656,
+        "p95": 28.19000005722046,
+        "p99": 28.679999947547913,
+        "max": 33.5900000333786
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 50.52590169509244,
+        "p95": 67.60173503557826,
+        "p99": 69.35673503080943,
+        "max": 70.28006839752197
+      },
+      "cpuCoreEquivalentMean": 1.9370480335768696,
+      "gpuEnginePercentMean": 3.989642,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 3.9712852,
+        "copy": 0.0183568,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "light",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.67999999999938,
+        "p95": 16.809999999999945,
+        "p99": 16.920000000000073,
+        "max": 16.960000000000036
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.4000000953674316,
+        "p95": 10.090000033378601,
+        "p99": 10.160000085830688,
+        "max": 10.160000085830688
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.565000057220459,
+        "p95": 17.009999990463257,
+        "p99": 17.28000009059906,
+        "max": 17.28000009059906
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 8.982499957084656,
+        "p95": 9.285000085830688,
+        "p99": 9.375,
+        "max": 9.375
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 59.99493157863617,
+        "p95": 108.69993162155151,
+        "p99": 112.11993157863617,
+        "max": 113.054931640625
+      },
+      "cpuCoreEquivalentMean": 0.17889272388059693,
+      "gpuEnginePercentMean": 5.3119106,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.2814966,
+        "copy": 0.030414,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "arv",
+      "tier": "heavy",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.680000000000007,
+        "p95": 16.8149999999996,
+        "p99": 16.914999999999964,
+        "max": 17.045000000000528
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3300000429153442,
+        "p95": 1.90500009059906,
+        "p99": 2.0500000715255737,
+        "max": 2.0500000715255737
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.995000004768372,
+        "p95": 17.259999990463257,
+        "p99": 17.990000009536743,
+        "max": 17.990000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 179,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 29.833333333333332,
+      "visibleSnapshots": 179,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 27.480000019073486,
+        "p95": 28.81500005722046,
+        "p99": 30.5900000333786,
+        "max": 32.325000047683716
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 46.26405922571817,
+        "p95": 50.618225892384544,
+        "p99": 63.67989253997803,
+        "max": 63.94155923525477
+      },
+      "cpuCoreEquivalentMean": 1.6192009628824353,
+      "gpuEnginePercentMean": 3.9014672,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 3.8495806000000004,
+        "copy": 0.0518866,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        4
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "heavy",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.785000000000764,
+        "p99": 16.88499999999999,
+        "max": 16.985000000000127
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.15500009059906,
+        "p95": 1.7549999952316284,
+        "p99": 5.7850000858306885,
+        "max": 5.7850000858306885
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.504999995231628,
+        "p95": 17.335000038146973,
+        "p99": 19.15500009059906,
+        "max": 19.15500009059906
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 3.6075000762939453,
+        "p95": 6.615000009536743,
+        "p99": 8.004999995231628,
+        "max": 8.004999995231628
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 356,
+        "p50": 55.080029249191284,
+        "p95": 103.83002924919128,
+        "p99": 105.18002927303314,
+        "max": 105.36502921581268
+      },
+      "cpuCoreEquivalentMean": 0.09861795309830715,
+      "gpuEnginePercentMean": 4.3561602,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.3376627999999995,
+        "copy": 0.0184974,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "heavy",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.68000000000029,
+        "p95": 16.75500000000011,
+        "p99": 16.86999999999989,
+        "max": 17.039999999999964
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.0500000715255737,
+        "p95": 1.665000081062317,
+        "p99": 2.2549999952316284,
+        "max": 2.2549999952316284
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.81000006198883,
+        "p95": 17.485000014305115,
+        "p99": 17.555000066757202,
+        "max": 17.555000066757202
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 340,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 3.199999988079071,
+        "p95": 5.064999938011169,
+        "p99": 6.185000061988831,
+        "max": 6.860000014305115
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 7.692548811435472,
+        "p95": 21.843382080395997,
+        "p99": 25.52004885673523,
+        "max": 26.450048804283142
+      },
+      "cpuCoreEquivalentMean": 0.12446064275733563,
+      "gpuEnginePercentMean": 7.8308896,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 7.8112248,
+        "copy": 0.0196648,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "idle",
+      "tier": "idle",
+      "hz": 0,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.799999999999272,
+        "p99": 16.835000000000036,
+        "max": 16.914999999999964
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.28000009059906,
+        "p95": 1.690000057220459,
+        "p99": 1.840000033378601,
+        "max": 1.840000033378601
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.955000042915344,
+        "p95": 16.835000038146973,
+        "p99": 17.40000009536743,
+        "max": 17.40000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 0,
+      "published": 0,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 0.0,
+      "visibleSnapshots": 0,
+      "snapshotLatencyMs": null,
+      "renderedSnapshotAgeMs": null,
+      "cpuCoreEquivalentMean": 0.0895399346099952,
+      "gpuEnginePercentMean": 6.044074800000001,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 6.009087200000001,
+        "copy": 0.0349876,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "light",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 358,
+        "p50": 16.680000000000064,
+        "p95": 16.8149999999996,
+        "p99": 16.920000000000073,
+        "max": 17.105000000000473
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.5750000476837158,
+        "p95": 8.31000006198883,
+        "p99": 9.465000033378601,
+        "max": 9.465000033378601
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 6.675000071525574,
+        "p95": 16.725000023841858,
+        "p99": 17.22000002861023,
+        "max": 17.22000002861023
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 8.97000002861023,
+        "p95": 9.364999890327454,
+        "p99": 9.839999914169312,
+        "max": 9.859999895095825
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 17.09928391377116,
+        "p95": 33.51678387324,
+        "p99": 34.66678384939769,
+        "max": 48.72011721134186
+      },
+      "cpuCoreEquivalentMean": 0.34119162141194703,
+      "gpuEnginePercentMean": 4.3970008,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.363898,
+        "copy": 0.0331028,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "light",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.7650000000001,
+        "p99": 16.839999999999236,
+        "max": 17.059999999999945
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.40500009059906,
+        "p95": 1.7100000381469727,
+        "p99": 1.8700000047683716,
+        "max": 1.8700000047683716
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.06000006198883,
+        "p95": 17.415000081062317,
+        "p99": 17.915000081062317,
+        "max": 17.915000081062317
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 715,
+      "late": 1,
+      "coalesced": 4,
+      "snapshotHz": 119.16666666666667,
+      "visibleSnapshots": 351,
+      "snapshotLatencyMs": {
+        "n": 716,
+        "p50": 4.659999966621399,
+        "p95": 5.115000009536743,
+        "p99": 13.72000002861023,
+        "max": 16.884999990463257
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 7.813235600789085,
+        "p95": 15.484902262687683,
+        "p99": 24.10823567708303,
+        "max": 25.313235600789085
+      },
+      "cpuCoreEquivalentMean": 1.1137338397147731,
+      "gpuEnginePercentMean": 5.0337392,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.0006302,
+        "copy": 0.033109,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "worker",
+      "tier": "light",
+      "hz": 30,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.809999999999945,
+        "p99": 16.895000000000437,
+        "max": 16.949999999999818
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1150000095367432,
+        "p95": 1.5950000286102295,
+        "p99": 1.6450001001358032,
+        "max": 1.6450001001358032
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.825000047683716,
+        "p95": 16.134999990463257,
+        "p99": 17.320000052452087,
+        "max": 17.320000052452087
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 180,
+      "published": 180,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 30.0,
+      "visibleSnapshots": 180,
+      "snapshotLatencyMs": {
+        "n": 180,
+        "p50": 4.769999980926514,
+        "p95": 5.205000042915344,
+        "p99": 7.215000033378601,
+        "max": 19.384999990463257
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 22.182509839534532,
+        "p95": 38.435009837150574,
+        "p99": 39.976676503816634,
+        "max": 53.9233431418736
+      },
+      "cpuCoreEquivalentMean": 0.35261918063314707,
+      "gpuEnginePercentMean": 5.6919145,
+      "gpuSamples": 4,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.6488315,
+        "copy": 0.043083,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        2
+      ]
+    },
+    {
+      "mode": "webgpu",
+      "tier": "light",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.775000000000546,
+        "p99": 16.86499999999978,
+        "max": 17.125
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.1349999904632568,
+        "p95": 1.850000023841858,
+        "p99": 1.8799999952316284,
+        "max": 1.8799999952316284
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 9.545000076293945,
+        "p95": 17.12000000476837,
+        "p99": 17.40500009059906,
+        "max": 17.40500009059906
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 2.9574999809265137,
+        "p95": 4.304999947547913,
+        "p99": 6.5950000286102295,
+        "max": 6.5950000286102295
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 357,
+        "p50": 59.500048756599426,
+        "p95": 108.77504885196686,
+        "p99": 111.11504876613617,
+        "max": 111.66504883766174
+      },
+      "cpuCoreEquivalentMean": 0.10094355465712948,
+      "gpuEnginePercentMean": 2.3540924,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 2.3339102,
+        "copy": 0.0201822,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "arv",
+      "tier": "heavy",
+      "hz": 10,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.825000000000045,
+        "p99": 16.88000000000011,
+        "max": 18.44499999999971
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.3600000143051147,
+        "p95": 1.7850000858306885,
+        "p99": 1.9600000381469727,
+        "max": 1.9600000381469727
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 10.705000042915344,
+        "p95": 17.69000005722046,
+        "p99": 17.81000006198883,
+        "max": 17.81000006198883
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 32,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 60,
+      "published": 60,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 10.0,
+      "visibleSnapshots": 60,
+      "snapshotLatencyMs": {
+        "n": 60,
+        "p50": 27.84500002861023,
+        "p95": 29.87000000476837,
+        "p99": 31.02500009536743,
+        "max": 31.02500009536743
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 355,
+        "p50": 74.88493156433105,
+        "p95": 123.51493167877197,
+        "p99": 124.69993162155151,
+        "max": 124.98993158340454
+      },
+      "cpuCoreEquivalentMean": 0.6017900698215672,
+      "gpuEnginePercentMean": 5.006551,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.9731092,
+        "copy": 0.0334418,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    {
+      "mode": "arv",
+      "tier": "light",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.679999999999836,
+        "p95": 16.789999999999964,
+        "p99": 16.860000000000582,
+        "max": 17.00500000000011
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.190000057220459,
+        "p95": 1.7000000476837158,
+        "p99": 1.8849999904632568,
+        "max": 1.8849999904632568
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.650000095367432,
+        "p95": 16.045000076293945,
+        "p99": 16.65000009536743,
+        "max": 16.65000009536743
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 714,
+      "late": 1,
+      "coalesced": 5,
+      "snapshotHz": 119.0,
+      "visibleSnapshots": 357,
+      "snapshotLatencyMs": {
+        "n": 715,
+        "p50": 4.799999952316284,
+        "p95": 5.2200000286102295,
+        "p99": 5.504999995231628,
+        "max": 9.399999976158142
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 7.901734987894088,
+        "p95": 14.103401740391746,
+        "p99": 21.008401711781744,
+        "max": 23.14506840705826
+      },
+      "cpuCoreEquivalentMean": 1.1283433716237192,
+      "gpuEnginePercentMean": 5.1542948,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 5.1097016,
+        "copy": 0.0445932,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "heavy",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 248,
+        "p50": 16.737500000000182,
+        "p95": 33.51500000000033,
+        "p99": 50.07499999999982,
+        "max": 66.67999999999984
+      },
+      "missedFrameBudget": 110,
+      "missedFramePercent": 30.726256983240223,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 27.955000042915344,
+        "p95": 52.46000003814697,
+        "p99": 53.610000014305115,
+        "max": 53.610000014305115
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 28.040000081062317,
+        "p95": 52.550000071525574,
+        "p99": 53.705000042915344,
+        "max": 53.705000042915344
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 48,
+        "p95": 64,
+        "p99": 64,
+        "max": 64
+      },
+      "longTasks": 101,
+      "longTaskDurationMs": {
+        "n": 101,
+        "p50": 53,
+        "p95": 54,
+        "p99": 55,
+        "max": 57
+      },
+      "planned": 720,
+      "published": 100,
+      "late": 1,
+      "coalesced": 619,
+      "snapshotHz": 16.666666666666668,
+      "visibleSnapshots": 101,
+      "snapshotLatencyMs": {
+        "n": 101,
+        "p50": 53.830000042915344,
+        "p95": 54.639999985694885,
+        "p99": 55.144999980926514,
+        "max": 57.139999985694885
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 249,
+        "p50": 57.65673498312617,
+        "p95": 67.39673499266291,
+        "p99": 70.51673499743083,
+        "max": 76.68673507372523
+      },
+      "cpuCoreEquivalentMean": 0.9114812742812745,
+      "gpuEnginePercentMean": 3.3243032,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 3.298037,
+        "copy": 0.0262662,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "arv",
+      "tier": "light",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.829999999999927,
+        "p99": 16.88000000000011,
+        "max": 17.449999999999932
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.2549999952316284,
+        "p95": 1.7350000143051147,
+        "p99": 2.0950000286102295,
+        "max": 2.0950000286102295
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 8.395000100135803,
+        "p95": 15.275000095367432,
+        "p99": 17.770000100135803,
+        "max": 17.770000100135803
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 360,
+      "late": 0,
+      "coalesced": 0,
+      "snapshotHz": 60.0,
+      "visibleSnapshots": 357,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 4.875,
+        "p95": 5.425000071525574,
+        "p99": 5.689999938011169,
+        "max": 5.864999890327454
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 358,
+        "p50": 18.18260741233803,
+        "p95": 20.488440831501975,
+        "p99": 20.62177411715129,
+        "max": 20.67510747909546
+      },
+      "cpuCoreEquivalentMean": 0.6189367423064969,
+      "gpuEnginePercentMean": 4.8166614,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.7832224,
+        "copy": 0.033438999999999997,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        3
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "light",
+      "hz": 120,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.680000000000064,
+        "p95": 16.809999999999945,
+        "p99": 16.890000000000327,
+        "max": 17.029999999999745
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 2.875,
+        "p95": 10.490000009536743,
+        "p99": 10.590000033378601,
+        "max": 10.590000033378601
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 7.955000042915344,
+        "p95": 13.785000085830688,
+        "p99": 17.265000104904175,
+        "max": 17.265000104904175
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 720,
+      "published": 427,
+      "late": 1,
+      "coalesced": 292,
+      "snapshotHz": 71.16666666666667,
+      "visibleSnapshots": 340,
+      "snapshotLatencyMs": {
+        "n": 428,
+        "p50": 8.965000033378601,
+        "p95": 9.350000023841858,
+        "p99": 9.765000104904175,
+        "max": 10.035000085830688
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 13.874902248382568,
+        "p95": 21.178235610325828,
+        "p99": 30.261568943659313,
+        "max": 31.23323567708303
+      },
+      "cpuCoreEquivalentMean": 0.6860735042735043,
+      "gpuEnginePercentMean": 4.6022068,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.5694914,
+        "copy": 0.0327154,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    },
+    {
+      "mode": "main",
+      "tier": "light",
+      "hz": 60,
+      "repetition": 1,
+      "trials": 1,
+      "frameIntervalMs": {
+        "n": 359,
+        "p50": 16.68000000000029,
+        "p95": 16.784999999999854,
+        "p99": 16.86500000000001,
+        "max": 17.794999999999618
+      },
+      "missedFrameBudget": 0,
+      "missedFramePercent": 0.0,
+      "inputDelayMs": {
+        "n": 27,
+        "p50": 1.725000023841858,
+        "p95": 10.254999995231628,
+        "p99": 10.379999995231628,
+        "max": 10.379999995231628
+      },
+      "inputToDrawMs": {
+        "n": 27,
+        "p50": 6.915000081062317,
+        "p95": 14.070000052452087,
+        "p99": 15.34500002861023,
+        "max": 15.34500002861023
+      },
+      "eventTimingReportedMs": {
+        "n": 27,
+        "p50": 24,
+        "p95": 32,
+        "p99": 32,
+        "max": 32
+      },
+      "longTasks": 0,
+      "longTaskDurationMs": null,
+      "planned": 360,
+      "published": 359,
+      "late": 1,
+      "coalesced": 0,
+      "snapshotHz": 59.833333333333336,
+      "visibleSnapshots": 322,
+      "snapshotLatencyMs": {
+        "n": 360,
+        "p50": 8.990000009536743,
+        "p95": 9.379999995231628,
+        "p99": 9.715000033378601,
+        "max": 10.200000047683716
+      },
+      "renderedSnapshotAgeMs": {
+        "n": 359,
+        "p50": 9.713235576947227,
+        "p95": 17.82823558648397,
+        "p99": 19.61990225315094,
+        "max": 32.06490230560303
+      },
+      "cpuCoreEquivalentMean": 0.5929435985083906,
+      "gpuEnginePercentMean": 4.948673,
+      "gpuSamples": 5,
+      "gpuSampledTrials": 1,
+      "gpuEnginePercentByTypeMean": {
+        "3d": 4.9153108,
+        "copy": 0.0333622,
+        "jpeg_decode_0": 0,
+        "ofa_0": 0,
+        "security": 0,
+        "videodecode": 0,
+        "videoencode": 0,
+        "vr": 0
+      },
+      "workerCount": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "startedAt": "2026-12-01T15:12:33.271Z",
+      "repeats": 1,
+      "rawSha256": "a548575588fbe470d27fed95765a0b05812b439c599a61092a2a677c089fee15"
+    }
+  ]
+}

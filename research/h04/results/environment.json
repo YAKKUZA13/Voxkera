@@ -1,0 +1,274 @@
+{
+  "experiment": "H04",
+  "git": "0ffb62e5ecd9889cfc1bc134ccf5d020e8d74b04",
+  "sourceSha256": {
+    "build.mjs": "e26843054c6b742527a5e45ae9aee098a38eb969cb40fee603d9410af0d6fe43",
+    "index.html": "2bf64e504888b17318aef9a2292db7ab20d394a974db18257bf31744d60d5b24",
+    "measure.mjs": "6435118d1e626ed4a96254bea51cd098313460179e676f41794c217bacec7679",
+    "package-lock.json": "47a9add69f4acdf92827c32b2af22d73fb09ecee188354cb2f01facfdaeeb147",
+    "package.json": "9b2ab2420c5fd6eb15d3a575b0022a6f461146370eacfa95db0e5270efbd48eb",
+    "src/arv-job.js": "f4bbadad8ebe4b6b17fd834eb5157f5f8d525eb3a3f70be385d9ee515ec88395",
+    "src/arv.js": "e051a4fa97384bbd4a3d27f0ae13c57d4b72fb20bf3483d04fd8306644b95644",
+    "src/native-worker.js": "d64f1891241ec723c26182d051ced152fbaf8139b67361305669ef7ae5b8f854",
+    "src/native.js": "12f4954239cf2e69446fdca30b2ca0eb416f40187cc81ab61c12f7bf66cd226a",
+    "src/page.js": "a25413954b4802c23ef89ef660bab17b044b1cb27b785e15393ad917b14aede6",
+    "src/payload.js": "7ae8764f69693b3a4a5b524d18bb68aeaba8bc535952ca0da6fad034b7e1c0cb",
+    "src/protocol.js": "e86004048439a8332df12f69350ab4ee899f123987d7178c74daf97afd8e3aed"
+  },
+  "buildSha256": "84b2e56c73f158bf39b5dc11c37495e28e31bdbe39c6b3ffe5cc83e8c5659bc4",
+  "packages": {
+    "@arv/threads": {
+      "version": "0.2.0",
+      "integrity": "sha512-CkpORX55sMxgqGQGQeKcKtaMmx4A48BgQ3vMGMNtGtpJ7f6zADLvzrl0JMu2TMSEIwsQ8WJrKy/AFQNx5ETglA=="
+    },
+    "playwright": {
+      "version": "1.56.1",
+      "integrity": "sha512-aFi5B0WovBHTEvpM3DzXTUaeN6eN0qWnTkKx4NQaH4Wvcmc153PdaY2UBdSYKaGYw+UyWXSVyxDUg5DoPEttjw=="
+    }
+  },
+  "timestamp": "2026-12-01T10:35:46.997Z",
+  "node": "v26.13.0",
+  "os": "win32 10.0.26200 x64",
+  "browser": {
+    "channel": "msedge",
+    "version": "158.0.4370.45",
+    "headless": true,
+    "gpu": [
+      "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "Intel(R) Graphics",
+      "Microsoft Basic Render Driver"
+    ]
+  },
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "processor": {
+    "Name": "Intel(R) Core(TM) Ultra 9 275HX",
+    "NumberOfCores": 24,
+    "NumberOfLogicalProcessors": 24
+  },
+  "logicalCpus": 24,
+  "availableParallelism": 24,
+  "memoryBytes": 33687650304,
+  "powerPlanGuid": "381b4222-f694-41f0-9685-ff5bb260df2e",
+  "smoke": false,
+  "repetitions": 7,
+  "seed": 42,
+  "orderSeed": 20261201,
+  "watchMs": 90000,
+  "threshold": {
+    "speedup": 1.1,
+    "winningBlocks": 6,
+    "consecutiveSizes": 2
+  },
+  "maxBytes": 134217728,
+  "modes": [
+    "C",
+    "D",
+    "E",
+    "F"
+  ],
+  "matrix": [
+    {
+      "origin": "resident",
+      "bytes": 64,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "resident",
+      "bytes": 1024,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "resident",
+      "bytes": 4096,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "resident",
+      "bytes": 16384,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "resident",
+      "bytes": 65536,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "resident",
+      "bytes": 262144,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "resident",
+      "bytes": 1048576,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "resident",
+      "bytes": 4194304,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 16
+    },
+    {
+      "origin": "resident",
+      "bytes": 16777216,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 16
+    },
+    {
+      "origin": "resident",
+      "bytes": 67108864,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 10
+    },
+    {
+      "origin": "resident",
+      "bytes": 134217728,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 10
+    },
+    {
+      "origin": "staged",
+      "bytes": 1048576,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 24
+    },
+    {
+      "origin": "staged",
+      "bytes": 16777216,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 16
+    },
+    {
+      "origin": "staged",
+      "bytes": 67108864,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 10
+    },
+    {
+      "origin": "staged",
+      "bytes": 134217728,
+      "reads": [
+        "probe",
+        "scan"
+      ],
+      "requests": 10
+    },
+    {
+      "origin": "nested",
+      "bytes": 1048576,
+      "reads": [
+        "scan"
+      ],
+      "requests": 10
+    },
+    {
+      "origin": "nested",
+      "bytes": 16777216,
+      "reads": [
+        "scan"
+      ],
+      "requests": 5
+    },
+    {
+      "origin": "nested",
+      "bytes": 67108864,
+      "reads": [
+        "scan"
+      ],
+      "requests": 3
+    },
+    {
+      "origin": "nested",
+      "bytes": 134217728,
+      "reads": [
+        "scan"
+      ],
+      "requests": 3
+    }
+  ],
+  "cold": {
+    "origin": "resident",
+    "bytes": 65536,
+    "read": "probe",
+    "requests": 1
+  },
+  "warm": [
+    {
+      "origin": "resident",
+      "bytes": 1048576,
+      "read": "probe",
+      "requests": 6
+    },
+    {
+      "origin": "resident",
+      "bytes": 1048576,
+      "read": "scan",
+      "requests": 6
+    },
+    {
+      "origin": "nested",
+      "bytes": 1048576,
+      "read": "scan",
+      "requests": 3
+    }
+  ],
+  "timingColumns": [
+    "fullMs",
+    "prepareMs",
+    "roundTripMs",
+    "postMs",
+    "deliveryMs",
+    "workerMs",
+    "readMs",
+    "ackMs"
+  ]
+}

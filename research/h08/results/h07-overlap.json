@@ -1,0 +1,243 @@
+{
+  "h07Run": "research/h07/artifacts/full-20261201/trials.ndjson",
+  "h08Run": "research/h08/artifacts/full-20261201",
+  "h08Seconds": 10.612,
+  "h07SampleClockAdjustmentSeconds": 1.039,
+  "sampleAssignment": "midpoint of measurement window; H07 sample cadence is about five seconds",
+  "windowSecondsRelativeToH08Start": {
+    "before": [
+      -85.0,
+      -30.0
+    ],
+    "during": [
+      0.0,
+      10.612
+    ],
+    "after": [
+      13.612,
+      43.612
+    ]
+  },
+  "h07ErrorsThroughComparison": [],
+  "h07HostMemory": {
+    "before": [
+      {
+        "secondsFromH08Start": -5.754,
+        "privateMiB": 1675.0,
+        "workingSetMiB": 1349.8
+      }
+    ],
+    "during": [],
+    "after": [
+      {
+        "secondsFromH08Start": 24.685,
+        "privateMiB": 1700.1,
+        "workingSetMiB": 1374.2
+      }
+    ]
+  },
+  "profiles": {
+    "acyclic": {
+      "before": {
+        "sampleCount": 11,
+        "roundCount": 275,
+        "roundsPerSecond": 4.934,
+        "roundTripMs": {
+          "median": 0.895,
+          "p95": 1.791
+        },
+        "kernelMs": {
+          "median": 0.675,
+          "p95": 1.513
+        },
+        "sweepCount": 0,
+        "sweepMsMedian": null,
+        "liveBlockBytesMedian": 2703496,
+        "v8UsedBytesMedian": 10366812
+      },
+      "during": {
+        "sampleCount": 2,
+        "roundCount": 50,
+        "roundsPerSecond": 4.943,
+        "roundTripMs": {
+          "median": 0.85,
+          "p95": 1.551
+        },
+        "kernelMs": {
+          "median": 0.655,
+          "p95": 1.396
+        },
+        "sweepCount": 0,
+        "sweepMsMedian": null,
+        "liveBlockBytesMedian": 2645844.0,
+        "v8UsedBytesMedian": 11120770.0
+      },
+      "after": {
+        "sampleCount": 6,
+        "roundCount": 150,
+        "roundsPerSecond": 4.937,
+        "roundTripMs": {
+          "median": 0.85,
+          "p95": 1.673
+        },
+        "kernelMs": {
+          "median": 0.635,
+          "p95": 1.47
+        },
+        "sweepCount": 0,
+        "sweepMsMedian": null,
+        "liveBlockBytesMedian": 2703392.0,
+        "v8UsedBytesMedian": 11555602.0
+      }
+    },
+    "cycles": {
+      "before": {
+        "sampleCount": 11,
+        "roundCount": 275,
+        "roundsPerSecond": 4.934,
+        "roundTripMs": {
+          "median": 0.935,
+          "p95": 1.906
+        },
+        "kernelMs": {
+          "median": 0.715,
+          "p95": 1.655
+        },
+        "sweepCount": 11,
+        "sweepMsMedian": 0.29,
+        "liveBlockBytesMedian": 2703976,
+        "v8UsedBytesMedian": 10990436
+      },
+      "during": {
+        "sampleCount": 2,
+        "roundCount": 50,
+        "roundsPerSecond": 4.943,
+        "roundTripMs": {
+          "median": 0.853,
+          "p95": 1.739
+        },
+        "kernelMs": {
+          "median": 0.652,
+          "p95": 1.53
+        },
+        "sweepCount": 2,
+        "sweepMsMedian": 0.287,
+        "liveBlockBytesMedian": 2646376.0,
+        "v8UsedBytesMedian": 12260014.0
+      },
+      "after": {
+        "sampleCount": 6,
+        "roundCount": 150,
+        "roundsPerSecond": 4.935,
+        "roundTripMs": {
+          "median": 0.925,
+          "p95": 1.64
+        },
+        "kernelMs": {
+          "median": 0.713,
+          "p95": 1.443
+        },
+        "sweepCount": 6,
+        "sweepMsMedian": 0.29,
+        "liveBlockBytesMedian": 2703976.0,
+        "v8UsedBytesMedian": 10970468.0
+      }
+    }
+  },
+  "h07SourceIntegrity": {
+    "../h01/consumer/chrome_memory.py": true,
+    "build.mjs": true,
+    "index.html": true,
+    "measure.mjs": true,
+    "package-lock.json": true,
+    "package.json": true,
+    "src/driver.ts": true,
+    "src/heap-probe.d.mts": true,
+    "src/heap-probe.mjs": true,
+    "src/page.ts": true,
+    "src/work.ts": true,
+    "telemetry.mjs": true,
+    "tsconfig.json": true
+  },
+  "h07BuildIntegrity": true,
+  "h07GateStatuses": {
+    "stock/lifetime-cycles": "pass",
+    "stock/exhaustion": "pass",
+    "telemetry/lifetime-cycles": "pass",
+    "telemetry/exhaustion": "pass"
+  },
+  "h07DuringInitialSmoke": {
+    "acyclic": {
+      "before": {
+        "sampleCount": 12,
+        "roundCount": 300,
+        "roundsPerSecond": 4.934,
+        "roundTripMs": {
+          "median": 0.865,
+          "p95": 1.746
+        },
+        "kernelMs": {
+          "median": 0.635,
+          "p95": 1.52
+        },
+        "sweepCount": 0,
+        "sweepMsMedian": null,
+        "liveBlockBytesMedian": 2703496.0,
+        "v8UsedBytesMedian": 12278032.0
+      },
+      "during": {
+        "sampleCount": 5,
+        "roundCount": 125,
+        "roundsPerSecond": 4.946,
+        "roundTripMs": {
+          "median": 0.885,
+          "p95": 1.669
+        },
+        "kernelMs": {
+          "median": 0.64,
+          "p95": 1.45
+        },
+        "sweepCount": 0,
+        "sweepMsMedian": null,
+        "liveBlockBytesMedian": 2703496,
+        "v8UsedBytesMedian": 7870400
+      }
+    },
+    "cycles": {
+      "before": {
+        "sampleCount": 12,
+        "roundCount": 300,
+        "roundsPerSecond": 4.933,
+        "roundTripMs": {
+          "median": 0.93,
+          "p95": 1.771
+        },
+        "kernelMs": {
+          "median": 0.697,
+          "p95": 1.541
+        },
+        "sweepCount": 12,
+        "sweepMsMedian": 0.308,
+        "liveBlockBytesMedian": 2703976.0,
+        "v8UsedBytesMedian": 7976626.0
+      },
+      "during": {
+        "sampleCount": 5,
+        "roundCount": 125,
+        "roundsPerSecond": 4.946,
+        "roundTripMs": {
+          "median": 0.915,
+          "p95": 1.927
+        },
+        "kernelMs": {
+          "median": 0.685,
+          "p95": 1.728
+        },
+        "sweepCount": 5,
+        "sweepMsMedian": 0.295,
+        "liveBlockBytesMedian": 2703976,
+        "v8UsedBytesMedian": 8114892
+      }
+    }
+  }
+}

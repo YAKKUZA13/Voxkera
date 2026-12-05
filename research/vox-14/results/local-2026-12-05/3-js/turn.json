@@ -1,0 +1,24 @@
+{
+  "status": "complete",
+  "mode": "js",
+  "model": "gpt-6.2-sol",
+  "reasoningEffort": "low",
+  "ms": 24192.0729,
+  "termination": {
+    "code": 0,
+    "signal": null
+  },
+  "timedOut": false,
+  "usage": {
+    "input_tokens": 105550,
+    "cached_input_tokens": 87680,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 353,
+    "reasoning_output_tokens": 0
+  },
+  "diagnosis": "Voxkera reproduced the camera delay with 16 unique models. Input waited **2,051.3 ms** and reached the next frame after **2,079.7 ms**. With 16 models sharing one template, those times fell to **176.1 ms** and **187.9 ms**. Both cases received input during the build.\n\nThe primary cause indicated by the profile is **main-thread template creation**, with greedy geometry computation as its largest identified hotspot. In the unique run, `createCharacterAssetTemplate` accounted for **1,057 of 1,377** renderer main-thread samples. `computeGreedyGeometry` appeared in **661** of those inclusive samples, while `structuredClone` appeared in **2**. The input wait accounts for nearly all the input-to-frame delay. The profile does not establish whether template creation runs as one uninterrupted task or several.\n\nTest one change: yield to the browser between template builds in the 16-unique case. Measure input wait and total build time to see whether letting camera events run between templates improves responsiveness.",
+  "toolCalls": 3,
+  "servedCalls": 3,
+  "unexpected": [],
+  "failures": []
+}

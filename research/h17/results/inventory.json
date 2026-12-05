@@ -1,0 +1,66 @@
+{
+  "testDate": "2026-12-02",
+  "host": "Windows 11 Pro x64, 10.0.26200",
+  "measurementWindow": {
+    "startedAt": "2026-12-02T12:32:25.097Z",
+    "finishedAt": "2026-12-02T12:32:42.275Z",
+    "concurrentResearchRuns": []
+  },
+  "inventoryChecks": [
+    "PATH and standard Program Files, Program Files (x86), LOCALAPPDATA browsers",
+    "EdgeWebView Application runtime directory",
+    "LOCALAPPDATA ms-playwright browser cache",
+    "PATH, LOCALAPPDATA Android SDK platform-tools and ANDROID variables"
+  ],
+  "initial": {
+    "edge": "158.0.4370.45",
+    "windows-webview2": "158.0.4370.45",
+    "google-chrome": "not found in PATH or standard installation paths",
+    "firefox": "not found in PATH or standard installation paths",
+    "safari": "not found and no Apple host available",
+    "playwright-browser-cache": "not found in LOCALAPPDATA",
+    "android-tools": "adb not found in PATH or standard Android SDK path"
+  },
+  "preparedInWorktree": {
+    "playwright": "1.56.1",
+    "playwright-firefox": "142.0.1, revision 1495",
+    "playwright-webkit": "26.0, revision 2215",
+    "playwright-winldd": "revision 1007",
+    "mozilla-firefox": "161.0, win64 en-US, verified Mozilla SHA256SUMS and Authenticode",
+    "mozilla-geckodriver": "0.37.1, win64, verified Mozilla Authenticode",
+    "webview2-sdk": "1.0.4370.26, net462 and x64 loader"
+  },
+  "notRun": [
+    {
+      "target": "Google Chrome desktop",
+      "reason": "No installed Google Chrome was found in the initial inventory. Microsoft Edge covers Chromium in the measured matrix."
+    },
+    {
+      "target": "Windows WebView2",
+      "version": "158.0.4370.45",
+      "stage": "Launching the compiled .NET Framework WinForms host",
+      "error": "An Application Control policy has blocked this file",
+      "reason": "The installed runtime and archived SDK could be inventoried and the host compiled. Windows rejected execution of WebViewHost.exe before any browser navigation."
+    },
+    {
+      "target": "macOS Safari",
+      "reason": "No macOS system with Safari was available to the experiment."
+    },
+    {
+      "target": "iOS Safari",
+      "reason": "No accessible physical iOS device was available to the experiment."
+    },
+    {
+      "target": "iOS WKWebView",
+      "reason": "No accessible physical iOS device and native WKWebView host were available to the experiment."
+    },
+    {
+      "target": "Android Chrome",
+      "reason": "No accessible physical Android device and adb tooling were available to the experiment."
+    },
+    {
+      "target": "Android WebView",
+      "reason": "No accessible physical Android device and native Android WebView host were available to the experiment."
+    }
+  ]
+}
