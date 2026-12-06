@@ -1,0 +1,1366 @@
+{
+  "rows": [
+    {
+      "outcome": "completed",
+      "candidate": "immediate",
+      "assertions": {
+        "parentAdmitted": true,
+        "sameIdCoalesced": true,
+        "pendingRelease": true,
+        "childAdmittedAfterParent": true,
+        "parentAttachment": true,
+        "pick": true,
+        "actualFailedItem": true,
+        "oversized": true,
+        "actualWorkerCancellation": true,
+        "lateOldGeneration": true,
+        "idReuseAfterSceneChange": true,
+        "batchHadPartialActors": true,
+        "stockAbortedBatchReleasesPartialActors": true,
+        "referenceCounts": true,
+        "resourceCounts": true,
+        "sceneSwitchedWithReadyWork": true,
+        "switchCancelledPartialActors": true,
+        "sceneDisposal": true,
+        "newSceneEmpty": true,
+        "h31SharedPacket": true,
+        "noLeftoverReady": true
+      },
+      "spawn": [
+        [
+          "ready_accepted",
+          "parent",
+          1,
+          "parent",
+          48,
+          158.97000002861023,
+          null
+        ],
+        [
+          "ready_accepted",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          158.97500002384186,
+          null
+        ],
+        [
+          "cancelled",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          159,
+          "release-while-ready"
+        ],
+        [
+          "lease_released",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          159.00500002503395,
+          "release-while-ready"
+        ],
+        [
+          "publish_started",
+          "parent",
+          1,
+          "parent",
+          48,
+          159.06500002741814,
+          null
+        ],
+        [
+          "published",
+          "parent",
+          1,
+          "parent",
+          48,
+          160.83500000834465,
+          null
+        ],
+        [
+          "ready_accepted",
+          "child",
+          1,
+          "child",
+          48,
+          160.85000002384186,
+          null
+        ],
+        [
+          "publish_started",
+          "child",
+          1,
+          "child",
+          48,
+          160.8550000190735,
+          null
+        ],
+        [
+          "published",
+          "child",
+          1,
+          "child",
+          48,
+          161.92500001192093,
+          null
+        ],
+        [
+          "ready_accepted",
+          "failure",
+          1,
+          "failure",
+          48,
+          163.3100000023842,
+          null
+        ],
+        [
+          "publish_started",
+          "failure",
+          1,
+          "failure",
+          48,
+          163.9500000178814,
+          null
+        ],
+        [
+          "failed",
+          "failure",
+          1,
+          "failure",
+          48,
+          164.0600000023842,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "lease_released",
+          "failure",
+          1,
+          "failure",
+          48,
+          164.0600000023842,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "ready_rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          164.06500002741814,
+          "oversized"
+        ],
+        [
+          "rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          164.06500002741814,
+          "oversized"
+        ],
+        [
+          "ready_rejected",
+          "late",
+          1,
+          "late",
+          48,
+          214.0750000178814,
+          "stale"
+        ],
+        [
+          "cancelled",
+          "late",
+          1,
+          "late",
+          48,
+          214.08000001311302,
+          "stale"
+        ],
+        [
+          "ready_accepted",
+          "parent",
+          2,
+          "parent",
+          48,
+          214.23500001430511,
+          null
+        ],
+        [
+          "cancelled",
+          "parent",
+          2,
+          "parent",
+          48,
+          214.24000000953674,
+          "scene-transition"
+        ],
+        [
+          "lease_released",
+          "parent",
+          2,
+          "parent",
+          48,
+          214.24000000953674,
+          "scene-transition"
+        ]
+      ],
+      "templateUpload": {
+        "physical": 105,
+        "records": [
+          [
+            "ready_accepted",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            278.4650000035763,
+            null
+          ],
+          [
+            "ready_accepted",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            278.47500002384186,
+            null
+          ],
+          [
+            "cancelled",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            278.49000000953674,
+            "cancel-while-shared"
+          ],
+          [
+            "lease_released",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            278.49000000953674,
+            "cancel-while-shared"
+          ],
+          [
+            "publish_started",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            278.49000000953674,
+            null
+          ],
+          [
+            "published",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            278.4950000047684,
+            null
+          ]
+        ]
+      },
+      "before": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 1,
+        "preparing": 1,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 8388608,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 0,
+        "peakPreparedBytes": 0,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 0,
+          "steps": 0,
+          "overBudgetFrames": 0,
+          "overBudgetSteps": 0,
+          "peakStepMs": 0,
+          "peakOverrunMs": 0,
+          "queuedSteps": 0
+        }
+      },
+      "after": {
+        "workers": 0,
+        "workersStarted": 2,
+        "workersStopped": 2,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 1310,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 4,
+          "steps": 4,
+          "overBudgetFrames": 3,
+          "overBudgetSteps": 3,
+          "peakStepMs": 0.675000011920929,
+          "peakOverrunMs": 0.5050000131130332,
+          "queuedSteps": 0
+        }
+      },
+      "settled": {
+        "bytes": 0,
+        "count": 0,
+        "peakBytes": 96,
+        "peakCount": 2
+      }
+    },
+    {
+      "outcome": "completed",
+      "candidate": "fixed-16",
+      "assertions": {
+        "parentAdmitted": true,
+        "sameIdCoalesced": true,
+        "pendingRelease": true,
+        "childAdmittedAfterParent": true,
+        "parentAttachment": true,
+        "pick": true,
+        "actualFailedItem": true,
+        "oversized": true,
+        "actualWorkerCancellation": true,
+        "lateOldGeneration": true,
+        "idReuseAfterSceneChange": true,
+        "batchHadPartialActors": true,
+        "stockAbortedBatchReleasesPartialActors": true,
+        "referenceCounts": true,
+        "resourceCounts": true,
+        "sceneSwitchedWithReadyWork": true,
+        "switchCancelledPartialActors": true,
+        "sceneDisposal": true,
+        "newSceneEmpty": true,
+        "h31SharedPacket": true,
+        "noLeftoverReady": true
+      },
+      "spawn": [
+        [
+          "ready_accepted",
+          "parent",
+          1,
+          "parent",
+          48,
+          99.51999998092651,
+          null
+        ],
+        [
+          "ready_accepted",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          99.52499997615814,
+          null
+        ],
+        [
+          "cancelled",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          99.5499999821186,
+          "release-while-ready"
+        ],
+        [
+          "lease_released",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          99.5499999821186,
+          "release-while-ready"
+        ],
+        [
+          "publish_started",
+          "parent",
+          1,
+          "parent",
+          48,
+          99.61499997973442,
+          null
+        ],
+        [
+          "published",
+          "parent",
+          1,
+          "parent",
+          48,
+          101.35999998450279,
+          null
+        ],
+        [
+          "ready_accepted",
+          "child",
+          1,
+          "child",
+          48,
+          101.36499997973442,
+          null
+        ],
+        [
+          "publish_started",
+          "child",
+          1,
+          "child",
+          48,
+          101.36499997973442,
+          null
+        ],
+        [
+          "published",
+          "child",
+          1,
+          "child",
+          48,
+          102.49499997496605,
+          null
+        ],
+        [
+          "ready_accepted",
+          "failure",
+          1,
+          "failure",
+          48,
+          103.89499998092651,
+          null
+        ],
+        [
+          "publish_started",
+          "failure",
+          1,
+          "failure",
+          48,
+          104.5300000011921,
+          null
+        ],
+        [
+          "failed",
+          "failure",
+          1,
+          "failure",
+          48,
+          104.63499999046326,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "lease_released",
+          "failure",
+          1,
+          "failure",
+          48,
+          104.63499999046326,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "ready_rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          104.63999998569489,
+          "oversized"
+        ],
+        [
+          "rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          104.64499998092651,
+          "oversized"
+        ],
+        [
+          "ready_rejected",
+          "late",
+          1,
+          "late",
+          48,
+          133.00999999046326,
+          "stale"
+        ],
+        [
+          "cancelled",
+          "late",
+          1,
+          "late",
+          48,
+          133.00999999046326,
+          "stale"
+        ],
+        [
+          "ready_accepted",
+          "parent",
+          2,
+          "parent",
+          48,
+          133.11999997496605,
+          null
+        ],
+        [
+          "cancelled",
+          "parent",
+          2,
+          "parent",
+          48,
+          133.11999997496605,
+          "scene-transition"
+        ],
+        [
+          "lease_released",
+          "parent",
+          2,
+          "parent",
+          48,
+          133.11999997496605,
+          "scene-transition"
+        ]
+      ],
+      "templateUpload": {
+        "physical": 105,
+        "records": [
+          [
+            "ready_accepted",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            151.02499997615814,
+            null
+          ],
+          [
+            "ready_accepted",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            151.03999999165535,
+            null
+          ],
+          [
+            "cancelled",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            151.0499999821186,
+            "cancel-while-shared"
+          ],
+          [
+            "lease_released",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            151.0499999821186,
+            "cancel-while-shared"
+          ],
+          [
+            "publish_started",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            151.0499999821186,
+            null
+          ],
+          [
+            "published",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            151.05499997735023,
+            null
+          ]
+        ]
+      },
+      "before": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 1,
+        "preparing": 1,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 8388608,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 0,
+        "peakPreparedBytes": 0,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 0,
+          "steps": 0,
+          "overBudgetFrames": 0,
+          "overBudgetSteps": 0,
+          "peakStepMs": 0,
+          "peakOverrunMs": 0,
+          "queuedSteps": 0
+        }
+      },
+      "after": {
+        "workers": 0,
+        "workersStarted": 2,
+        "workersStopped": 2,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 1310,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 4,
+          "steps": 4,
+          "overBudgetFrames": 3,
+          "overBudgetSteps": 3,
+          "peakStepMs": 0.6100000143051147,
+          "peakOverrunMs": 0.4100000143051261,
+          "queuedSteps": 0
+        }
+      },
+      "settled": {
+        "bytes": 0,
+        "count": 0,
+        "peakBytes": 96,
+        "peakCount": 2
+      }
+    },
+    {
+      "outcome": "completed",
+      "candidate": "time-2",
+      "assertions": {
+        "parentAdmitted": true,
+        "sameIdCoalesced": true,
+        "pendingRelease": true,
+        "childAdmittedAfterParent": true,
+        "parentAttachment": true,
+        "pick": true,
+        "actualFailedItem": true,
+        "oversized": true,
+        "actualWorkerCancellation": true,
+        "lateOldGeneration": true,
+        "idReuseAfterSceneChange": true,
+        "batchHadPartialActors": true,
+        "stockAbortedBatchReleasesPartialActors": true,
+        "referenceCounts": true,
+        "resourceCounts": true,
+        "sceneSwitchedWithReadyWork": true,
+        "switchCancelledPartialActors": true,
+        "sceneDisposal": true,
+        "newSceneEmpty": true,
+        "h31SharedPacket": true,
+        "noLeftoverReady": true
+      },
+      "spawn": [
+        [
+          "ready_accepted",
+          "parent",
+          1,
+          "parent",
+          48,
+          83.61000001430511,
+          null
+        ],
+        [
+          "ready_accepted",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          83.61500000953674,
+          null
+        ],
+        [
+          "cancelled",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          83.64500001072884,
+          "release-while-ready"
+        ],
+        [
+          "lease_released",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          83.64500001072884,
+          "release-while-ready"
+        ],
+        [
+          "publish_started",
+          "parent",
+          1,
+          "parent",
+          48,
+          83.71000000834465,
+          null
+        ],
+        [
+          "published",
+          "parent",
+          1,
+          "parent",
+          48,
+          85.51500001549721,
+          null
+        ],
+        [
+          "ready_accepted",
+          "child",
+          1,
+          "child",
+          48,
+          85.52000001072884,
+          null
+        ],
+        [
+          "publish_started",
+          "child",
+          1,
+          "child",
+          48,
+          85.5300000011921,
+          null
+        ],
+        [
+          "published",
+          "child",
+          1,
+          "child",
+          48,
+          86.7800000011921,
+          null
+        ],
+        [
+          "ready_accepted",
+          "failure",
+          1,
+          "failure",
+          48,
+          88.31499999761581,
+          null
+        ],
+        [
+          "publish_started",
+          "failure",
+          1,
+          "failure",
+          48,
+          89.02000001072884,
+          null
+        ],
+        [
+          "failed",
+          "failure",
+          1,
+          "failure",
+          48,
+          89.13500002026558,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "lease_released",
+          "failure",
+          1,
+          "failure",
+          48,
+          89.13500002026558,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "ready_rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          89.13500002026558,
+          "oversized"
+        ],
+        [
+          "rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          89.13500002026558,
+          "oversized"
+        ],
+        [
+          "ready_rejected",
+          "late",
+          1,
+          "late",
+          48,
+          119.83500000834465,
+          "stale"
+        ],
+        [
+          "cancelled",
+          "late",
+          1,
+          "late",
+          48,
+          119.83500000834465,
+          "stale"
+        ],
+        [
+          "ready_accepted",
+          "parent",
+          2,
+          "parent",
+          48,
+          119.95500001311302,
+          null
+        ],
+        [
+          "cancelled",
+          "parent",
+          2,
+          "parent",
+          48,
+          119.95500001311302,
+          "scene-transition"
+        ],
+        [
+          "lease_released",
+          "parent",
+          2,
+          "parent",
+          48,
+          119.95500001311302,
+          "scene-transition"
+        ]
+      ],
+      "templateUpload": {
+        "physical": 105,
+        "records": [
+          [
+            "ready_accepted",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            140.5,
+            null
+          ],
+          [
+            "ready_accepted",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            140.51000002026558,
+            null
+          ],
+          [
+            "cancelled",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            140.52000001072884,
+            "cancel-while-shared"
+          ],
+          [
+            "lease_released",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            140.52000001072884,
+            "cancel-while-shared"
+          ],
+          [
+            "publish_started",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            140.5300000011921,
+            null
+          ],
+          [
+            "published",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            140.5300000011921,
+            null
+          ]
+        ]
+      },
+      "before": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 1,
+        "preparing": 1,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 8388608,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 0,
+        "peakPreparedBytes": 0,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 0,
+          "steps": 0,
+          "overBudgetFrames": 0,
+          "overBudgetSteps": 0,
+          "peakStepMs": 0,
+          "peakOverrunMs": 0,
+          "queuedSteps": 0
+        }
+      },
+      "after": {
+        "workers": 0,
+        "workersStarted": 2,
+        "workersStopped": 2,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 1310,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 4,
+          "steps": 4,
+          "overBudgetFrames": 3,
+          "overBudgetSteps": 3,
+          "peakStepMs": 0.625,
+          "peakOverrunMs": 0.44999997615813925,
+          "queuedSteps": 0
+        }
+      },
+      "settled": {
+        "bytes": 0,
+        "count": 0,
+        "peakBytes": 96,
+        "peakCount": 2
+      }
+    },
+    {
+      "outcome": "completed",
+      "candidate": "priority-4",
+      "assertions": {
+        "parentAdmitted": true,
+        "sameIdCoalesced": true,
+        "pendingRelease": true,
+        "childAdmittedAfterParent": true,
+        "parentAttachment": true,
+        "pick": true,
+        "actualFailedItem": true,
+        "oversized": true,
+        "actualWorkerCancellation": true,
+        "lateOldGeneration": true,
+        "idReuseAfterSceneChange": true,
+        "batchHadPartialActors": true,
+        "stockAbortedBatchReleasesPartialActors": true,
+        "referenceCounts": true,
+        "resourceCounts": true,
+        "sceneSwitchedWithReadyWork": true,
+        "switchCancelledPartialActors": true,
+        "sceneDisposal": true,
+        "newSceneEmpty": true,
+        "h31SharedPacket": true,
+        "noLeftoverReady": true
+      },
+      "spawn": [
+        [
+          "ready_accepted",
+          "parent",
+          1,
+          "parent",
+          48,
+          80.77000001072884,
+          null
+        ],
+        [
+          "ready_accepted",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          80.77500000596046,
+          null
+        ],
+        [
+          "cancelled",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          80.80500000715256,
+          "release-while-ready"
+        ],
+        [
+          "lease_released",
+          "cancel",
+          1,
+          "cancel",
+          48,
+          80.80500000715256,
+          "release-while-ready"
+        ],
+        [
+          "publish_started",
+          "parent",
+          1,
+          "parent",
+          48,
+          80.875,
+          null
+        ],
+        [
+          "published",
+          "parent",
+          1,
+          "parent",
+          48,
+          82.55000001192093,
+          null
+        ],
+        [
+          "ready_accepted",
+          "child",
+          1,
+          "child",
+          48,
+          82.56000000238419,
+          null
+        ],
+        [
+          "publish_started",
+          "child",
+          1,
+          "child",
+          48,
+          82.56499999761581,
+          null
+        ],
+        [
+          "published",
+          "child",
+          1,
+          "child",
+          48,
+          83.68000000715256,
+          null
+        ],
+        [
+          "ready_accepted",
+          "failure",
+          1,
+          "failure",
+          48,
+          85.08000001311302,
+          null
+        ],
+        [
+          "publish_started",
+          "failure",
+          1,
+          "failure",
+          48,
+          85.75500002503395,
+          null
+        ],
+        [
+          "failed",
+          "failure",
+          1,
+          "failure",
+          48,
+          85.86500000953674,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "lease_released",
+          "failure",
+          1,
+          "failure",
+          48,
+          85.86500000953674,
+          "Error: Character template has been disposed"
+        ],
+        [
+          "ready_rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          85.86500000953674,
+          "oversized"
+        ],
+        [
+          "rejected",
+          "oversized",
+          1,
+          "oversized",
+          121,
+          85.87000000476837,
+          "oversized"
+        ],
+        [
+          "ready_rejected",
+          "late",
+          1,
+          "late",
+          48,
+          116.09000000357628,
+          "stale"
+        ],
+        [
+          "cancelled",
+          "late",
+          1,
+          "late",
+          48,
+          116.0949999988079,
+          "stale"
+        ],
+        [
+          "ready_accepted",
+          "parent",
+          2,
+          "parent",
+          48,
+          116.2000000178814,
+          null
+        ],
+        [
+          "cancelled",
+          "parent",
+          2,
+          "parent",
+          48,
+          116.20500001311302,
+          "scene-transition"
+        ],
+        [
+          "lease_released",
+          "parent",
+          2,
+          "parent",
+          48,
+          116.20500001311302,
+          "scene-transition"
+        ]
+      ],
+      "templateUpload": {
+        "physical": 105,
+        "records": [
+          [
+            "ready_accepted",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            136.4800000190735,
+            null
+          ],
+          [
+            "ready_accepted",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            136.49500000476837,
+            null
+          ],
+          [
+            "cancelled",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            136.50500002503395,
+            "cancel-while-shared"
+          ],
+          [
+            "lease_released",
+            "template-user-a",
+            1,
+            "packet-1",
+            105,
+            136.50500002503395,
+            "cancel-while-shared"
+          ],
+          [
+            "publish_started",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            136.50500002503395,
+            null
+          ],
+          [
+            "published",
+            "template-user-b",
+            1,
+            "packet-1",
+            105,
+            136.5150000154972,
+            null
+          ]
+        ]
+      },
+      "before": {
+        "workers": 1,
+        "workersStarted": 1,
+        "workersStopped": 0,
+        "active": 1,
+        "preparing": 1,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 8388608,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 0,
+        "peakPreparedBytes": 0,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 0,
+          "steps": 0,
+          "overBudgetFrames": 0,
+          "overBudgetSteps": 0,
+          "peakStepMs": 0,
+          "peakOverrunMs": 0,
+          "queuedSteps": 0
+        }
+      },
+      "after": {
+        "workers": 0,
+        "workersStarted": 2,
+        "workersStopped": 2,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 8388608,
+        "peakPreparedCount": 1,
+        "peakPreparedBytes": 1310,
+        "peakSourceBytes": 434,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 4,
+          "steps": 4,
+          "overBudgetFrames": 3,
+          "overBudgetSteps": 3,
+          "peakStepMs": 0.625,
+          "peakOverrunMs": 0.44499998092651083,
+          "queuedSteps": 0
+        }
+      },
+      "settled": {
+        "bytes": 0,
+        "count": 0,
+        "peakBytes": 96,
+        "peakCount": 2
+      }
+    }
+  ],
+  "hidden": {
+    "outcome": "unsupported",
+    "reason": "Driven page was never reported hidden",
+    "background": {
+      "events": [
+        {
+          "visibility": "visible",
+          "at": 81.68000000715256
+        }
+      ],
+      "count": 0,
+      "queue": {
+        "workers": 0,
+        "workersStarted": 0,
+        "workersStopped": 0,
+        "active": 0,
+        "preparing": 0,
+        "spawning": 0,
+        "waiting": 0,
+        "preparedCount": 0,
+        "preparedBytes": 0,
+        "sourceBytes": 0,
+        "reservedBytes": 0,
+        "peakReservedBytes": 0,
+        "peakPreparedCount": 0,
+        "peakPreparedBytes": 0,
+        "peakSourceBytes": 0,
+        "peakWaiting": 0,
+        "rejectedByQuota": 0,
+        "publication": {
+          "frames": 0,
+          "steps": 0,
+          "overBudgetFrames": 0,
+          "overBudgetSteps": 0,
+          "peakStepMs": 0,
+          "peakOverrunMs": 0,
+          "queuedSteps": 0
+        }
+      }
+    }
+  },
+  "passed": true
+}

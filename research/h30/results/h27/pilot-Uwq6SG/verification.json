@@ -1,0 +1,532 @@
+{
+  "reference": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "candidate": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "trials": 49,
+  "checked": [
+    "knight-unique-1",
+    "knight-shared-1",
+    "knight-unique-16",
+    "knight-shared-16",
+    "knight-unique-64",
+    "knight-shared-64",
+    "scene-dispose-during-burst"
+  ],
+  "phases": {
+    "knight-unique-1": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 64.30000001192093,
+          "frameIntervalMs": {
+            "n": 18,
+            "p50": 6.9000000059604645,
+            "p95": 64.30000001192093,
+            "max": 64.30000001192093
+          }
+        },
+        {
+          "block": 2,
+          "firstFrameGapMs": 1.699999988079071,
+          "frameIntervalMs": {
+            "n": 19,
+            "p50": 6.9000000059604645,
+            "p95": 11.699999988079071,
+            "max": 11.699999988079071
+          }
+        },
+        {
+          "block": 3,
+          "firstFrameGapMs": 3.0999999940395355,
+          "frameIntervalMs": {
+            "n": 20,
+            "p50": 6.9000000059604645,
+            "p95": 9.5,
+            "max": 10.200000017881393
+          }
+        },
+        {
+          "block": 4,
+          "firstFrameGapMs": 1.699999988079071,
+          "frameIntervalMs": {
+            "n": 20,
+            "p50": 6.9000000059604645,
+            "p95": 9.699999988079071,
+            "max": 10.099999994039536
+          }
+        },
+        {
+          "block": 5,
+          "firstFrameGapMs": 6.199999988079071,
+          "frameIntervalMs": {
+            "n": 19,
+            "p50": 6.9000000059604645,
+            "p95": 10.599999994039536,
+            "max": 10.599999994039536
+          }
+        },
+        {
+          "block": 6,
+          "firstFrameGapMs": 5.9000000059604645,
+          "frameIntervalMs": {
+            "n": 21,
+            "p50": 6.9000000059604645,
+            "p95": 10,
+            "max": 10.099999994039536
+          }
+        },
+        {
+          "block": 7,
+          "firstFrameGapMs": 6.5,
+          "frameIntervalMs": {
+            "n": 19,
+            "p50": 6.9000000059604645,
+            "p95": 10.899999976158142,
+            "max": 10.899999976158142
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 7,
+        "p50": 5,
+        "p95": 19.599999994039536,
+        "max": 19.599999994039536
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-shared-1": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 6.800000011920929,
+          "frameIntervalMs": {
+            "n": 19,
+            "p50": 6.9000000059604645,
+            "p95": 10.099999994039536,
+            "max": 10.099999994039536
+          }
+        },
+        {
+          "block": 2,
+          "firstFrameGapMs": 1.800000011920929,
+          "frameIntervalMs": {
+            "n": 20,
+            "p50": 6.9000000059604645,
+            "p95": 9.5,
+            "max": 11.299999982118607
+          }
+        },
+        {
+          "block": 3,
+          "firstFrameGapMs": 2,
+          "frameIntervalMs": {
+            "n": 20,
+            "p50": 6.9000000059604645,
+            "p95": 10,
+            "max": 10.5
+          }
+        },
+        {
+          "block": 4,
+          "firstFrameGapMs": 2.2000000178813934,
+          "frameIntervalMs": {
+            "n": 20,
+            "p50": 6.9000000059604645,
+            "p95": 9.800000011920929,
+            "max": 10.5
+          }
+        },
+        {
+          "block": 5,
+          "firstFrameGapMs": 1.9000000059604645,
+          "frameIntervalMs": {
+            "n": 19,
+            "p50": 6.9000000059604645,
+            "p95": 11.599999994039536,
+            "max": 11.599999994039536
+          }
+        },
+        {
+          "block": 6,
+          "firstFrameGapMs": 2.0999999940395355,
+          "frameIntervalMs": {
+            "n": 20,
+            "p50": 6.9000000059604645,
+            "p95": 10,
+            "max": 10.100000023841858
+          }
+        },
+        {
+          "block": 7,
+          "firstFrameGapMs": 2.5,
+          "frameIntervalMs": {
+            "n": 20,
+            "p50": 6.9000000059604645,
+            "p95": 9.899999976158142,
+            "max": 10.800000011920929
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 6,
+        "p50": 5.5,
+        "p95": 6,
+        "max": 6
+      },
+      "inputOutsideReadinessWork": {
+        "n": 1,
+        "p50": 1.800000011920929,
+        "p95": 1.800000011920929,
+        "max": 1.800000011920929
+      }
+    },
+    "knight-unique-16": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 2.9000000059604645,
+          "frameIntervalMs": {
+            "n": 66,
+            "p50": 6.9000000059604645,
+            "p95": 11.599999994039536,
+            "max": 18.19999998807907
+          }
+        },
+        {
+          "block": 2,
+          "firstFrameGapMs": 2.4000000059604645,
+          "frameIntervalMs": {
+            "n": 63,
+            "p50": 6.9000000059604645,
+            "p95": 11.200000017881393,
+            "max": 17.400000005960464
+          }
+        },
+        {
+          "block": 3,
+          "firstFrameGapMs": 2.5,
+          "frameIntervalMs": {
+            "n": 67,
+            "p50": 6.9000000059604645,
+            "p95": 11.699999988079071,
+            "max": 17.600000023841858
+          }
+        },
+        {
+          "block": 4,
+          "firstFrameGapMs": 6.200000017881393,
+          "frameIntervalMs": {
+            "n": 67,
+            "p50": 6.9000000059604645,
+            "p95": 11.700000017881393,
+            "max": 20.69999998807907
+          }
+        },
+        {
+          "block": 5,
+          "firstFrameGapMs": 2.5999999940395355,
+          "frameIntervalMs": {
+            "n": 67,
+            "p50": 6.9000000059604645,
+            "p95": 11.799999982118607,
+            "max": 17.099999994039536
+          }
+        },
+        {
+          "block": 6,
+          "firstFrameGapMs": 2.4000000059604645,
+          "frameIntervalMs": {
+            "n": 63,
+            "p50": 6.9000000059604645,
+            "p95": 11.599999994039536,
+            "max": 18.700000017881393
+          }
+        },
+        {
+          "block": 7,
+          "firstFrameGapMs": 6.4000000059604645,
+          "frameIntervalMs": {
+            "n": 63,
+            "p50": 6.9000000059604645,
+            "p95": 11.599999994039536,
+            "max": 19.19999998807907
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 7,
+        "p50": 2.300000011920929,
+        "p95": 5.199999988079071,
+        "max": 5.199999988079071
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-shared-16": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 2,
+          "frameIntervalMs": {
+            "n": 30,
+            "p50": 7,
+            "p95": 14.5,
+            "max": 15.800000011920929
+          }
+        },
+        {
+          "block": 2,
+          "firstFrameGapMs": 6.9000000059604645,
+          "frameIntervalMs": {
+            "n": 30,
+            "p50": 7,
+            "p95": 15.299999982118607,
+            "max": 15.600000023841858
+          }
+        },
+        {
+          "block": 3,
+          "firstFrameGapMs": 1.9000000059604645,
+          "frameIntervalMs": {
+            "n": 30,
+            "p50": 7,
+            "p95": 14.599999994039536,
+            "max": 15.700000017881393
+          }
+        },
+        {
+          "block": 4,
+          "firstFrameGapMs": 2.5,
+          "frameIntervalMs": {
+            "n": 30,
+            "p50": 7,
+            "p95": 13.900000005960464,
+            "max": 14.400000005960464
+          }
+        },
+        {
+          "block": 5,
+          "firstFrameGapMs": 2.9000000059604645,
+          "frameIntervalMs": {
+            "n": 29,
+            "p50": 7.100000023841858,
+            "p95": 14.099999994039536,
+            "max": 15.300000011920929
+          }
+        },
+        {
+          "block": 6,
+          "firstFrameGapMs": 2.600000023841858,
+          "frameIntervalMs": {
+            "n": 29,
+            "p50": 7.0999999940395355,
+            "p95": 14.300000011920929,
+            "max": 15.700000017881393
+          }
+        },
+        {
+          "block": 7,
+          "firstFrameGapMs": 6.300000011920929,
+          "frameIntervalMs": {
+            "n": 30,
+            "p50": 7.100000023841858,
+            "p95": 14.900000005960464,
+            "max": 16.099999994039536
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 7,
+        "p50": 4,
+        "p95": 7.199999988079071,
+        "max": 7.199999988079071
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-unique-64": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 6.4000000059604645,
+          "frameIntervalMs": {
+            "n": 175,
+            "p50": 8.5,
+            "p95": 17.5,
+            "max": 23
+          }
+        },
+        {
+          "block": 2,
+          "firstFrameGapMs": 2,
+          "frameIntervalMs": {
+            "n": 187,
+            "p50": 8.300000011920929,
+            "p95": 14.900000005960464,
+            "max": 17.099999994039536
+          }
+        },
+        {
+          "block": 3,
+          "firstFrameGapMs": 6.699999988079071,
+          "frameIntervalMs": {
+            "n": 179,
+            "p50": 8.5,
+            "p95": 15.5,
+            "max": 20.19999998807907
+          }
+        },
+        {
+          "block": 4,
+          "firstFrameGapMs": 2.699999988079071,
+          "frameIntervalMs": {
+            "n": 179,
+            "p50": 9.099999994039536,
+            "p95": 15.400000005960464,
+            "max": 18.899999976158142
+          }
+        },
+        {
+          "block": 5,
+          "firstFrameGapMs": 2.600000023841858,
+          "frameIntervalMs": {
+            "n": 181,
+            "p50": 8.5,
+            "p95": 16.30000001192093,
+            "max": 21.599999994039536
+          }
+        },
+        {
+          "block": 6,
+          "firstFrameGapMs": 6.9000000059604645,
+          "frameIntervalMs": {
+            "n": 186,
+            "p50": 8.599999994039536,
+            "p95": 15.399999976158142,
+            "max": 22.299999982118607
+          }
+        },
+        {
+          "block": 7,
+          "firstFrameGapMs": 2.5,
+          "frameIntervalMs": {
+            "n": 179,
+            "p50": 8.900000005960464,
+            "p95": 16.19999998807907,
+            "max": 20.19999998807907
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 7,
+        "p50": 4,
+        "p95": 5.700000017881393,
+        "max": 5.700000017881393
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-shared-64": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 3.300000011920929,
+          "frameIntervalMs": {
+            "n": 61,
+            "p50": 10.700000017881393,
+            "p95": 18.899999976158142,
+            "max": 19.400000005960464
+          }
+        },
+        {
+          "block": 2,
+          "firstFrameGapMs": 6.5,
+          "frameIntervalMs": {
+            "n": 62,
+            "p50": 9.900000005960464,
+            "p95": 17.5,
+            "max": 18.5
+          }
+        },
+        {
+          "block": 3,
+          "firstFrameGapMs": 3.100000023841858,
+          "frameIntervalMs": {
+            "n": 60,
+            "p50": 10.900000005960464,
+            "p95": 16.400000005960464,
+            "max": 18.30000001192093
+          }
+        },
+        {
+          "block": 4,
+          "firstFrameGapMs": 2.9000000059604645,
+          "frameIntervalMs": {
+            "n": 58,
+            "p50": 11,
+            "p95": 17.5,
+            "max": 19.19999998807907
+          }
+        },
+        {
+          "block": 5,
+          "firstFrameGapMs": 2.0999999940395355,
+          "frameIntervalMs": {
+            "n": 61,
+            "p50": 10.5,
+            "p95": 16.5,
+            "max": 17.69999998807907
+          }
+        },
+        {
+          "block": 6,
+          "firstFrameGapMs": 6.299999982118607,
+          "frameIntervalMs": {
+            "n": 62,
+            "p50": 10.5,
+            "p95": 17.299999982118607,
+            "max": 21
+          }
+        },
+        {
+          "block": 7,
+          "firstFrameGapMs": 2.9000000059604645,
+          "frameIntervalMs": {
+            "n": 63,
+            "p50": 10.700000017881393,
+            "p95": 16.799999982118607,
+            "max": 18.5
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 7,
+        "p50": 5.699999988079071,
+        "p95": 8,
+        "max": 8
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  }
+}

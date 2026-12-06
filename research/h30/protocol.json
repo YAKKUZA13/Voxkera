@@ -1,0 +1,130 @@
+{
+  "version": "h30-spawn-v1",
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "seed": 417,
+  "mainBlocks": 7,
+  "eventColumns": ["event", "jobId", "generation", "leaseId", "logicalBytes", "at", "reason"],
+  "resourceSampleColumns": ["at", "workerPreparedBytes", "workerPreparedCount", "stockQueuedSteps", "preparing", "windowAccepted", "readyCount", "readyBytes"],
+  "family": [
+    "stock",
+    "immediate",
+    "fixed-16",
+    "time-2",
+    "time-4",
+    "priority-4"
+  ],
+  "calibration": [
+    "stock",
+    "immediate",
+    "fixed-1",
+    "fixed-4",
+    "fixed-16",
+    "fixed-64",
+    "time-1",
+    "time-2",
+    "time-4",
+    "time-6",
+    "priority-4"
+  ],
+  "gate": {
+    "inputReduction": 0.3,
+    "frameMissReduction": 0.2,
+    "completionRegression": 0.15,
+    "priorityReadyRegression": 0,
+    "pairWins": 6,
+    "frameMs": 16.666666666666668
+  },
+  "caps": {
+    "readyCount": 256,
+    "readyBytes": 131072,
+    "workerMaximumPacket": 8388608,
+    "workerPreparedBytes": 33554432,
+    "workers": 2
+  },
+  "input": {
+    "intervalMs": 24,
+    "offerWindowMs": 1100,
+    "scenarioWindows": { "burst-5000": 6000 },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1
+  },
+  "scenarios": [
+    {
+      "id": "burst-1",
+      "count": 1,
+      "source": "small",
+      "arrival": "burst",
+      "phase": "warm"
+    },
+    {
+      "id": "burst-100",
+      "count": 100,
+      "source": "small",
+      "arrival": "burst",
+      "phase": "warm"
+    },
+    {
+      "id": "burst-1000",
+      "count": 1000,
+      "source": "small",
+      "arrival": "burst",
+      "phase": "warm"
+    },
+    {
+      "id": "burst-5000",
+      "count": 5000,
+      "source": "small",
+      "arrival": "burst",
+      "phase": "warm"
+    },
+    {
+      "id": "steady-192",
+      "count": 192,
+      "source": "small",
+      "arrival": "steady",
+      "phase": "steady",
+      "batch": 16,
+      "arrivalMs": 50
+    },
+    {
+      "id": "overload-1000",
+      "count": 1000,
+      "source": "small",
+      "arrival": "steady",
+      "phase": "warm",
+      "batch": 250,
+      "arrivalMs": 15
+    },
+    {
+      "id": "mixed-192",
+      "count": 192,
+      "source": "mixed",
+      "arrival": "burst",
+      "phase": "warm"
+    },
+    {
+      "id": "cold-material-100",
+      "count": 100,
+      "source": "small",
+      "arrival": "burst",
+      "phase": "cold"
+    },
+    {
+      "id": "worker-unique-16",
+      "count": 16,
+      "source": "worker-unique",
+      "arrival": "burst",
+      "phase": "cold"
+    },
+    {
+      "id": "worker-shared-16",
+      "count": 16,
+      "source": "worker-shared",
+      "arrival": "burst",
+      "phase": "cold"
+    }
+  ]
+}

@@ -1,0 +1,2344 @@
+{
+  "study": "H30",
+  "campaign": "smoke",
+  "scenarios": [
+    {
+      "id": "burst-1",
+      "count": 1,
+      "source": "small",
+      "arrival": "burst",
+      "phase": "warm",
+      "variants": [
+        {
+          "variant": "stock",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": null,
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 8.36999997496605,
+            "p95": 8.36999997496605,
+            "p99": 8.36999997496605,
+            "max": 8.36999997496605
+          },
+          "p95ActiveFrameMs": null,
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 7.814999997615814,
+            "p95": 7.814999997615814,
+            "p99": 7.814999997615814,
+            "max": 7.814999997615814
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 15.849999994039536,
+            "p95": 15.849999994039536,
+            "p99": 15.849999994039536,
+            "max": 15.849999994039536
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 15.849999994039536,
+            "p95": 15.849999994039536,
+            "p99": 15.849999994039536,
+            "max": 15.849999994039536
+          },
+          "expectedVisibleCount": 1,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 15.824999988079071,
+            "p95": 15.824999988079071,
+            "p99": 15.824999988079071,
+            "max": 15.824999988079071
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 67,
+            "p95": 67,
+            "p99": 67,
+            "max": 67
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.6699999868869781,
+            "p95": 0.6699999868869781,
+            "p99": 0.6699999868869781,
+            "max": 0.6699999868869781
+          },
+          "inputObservations": 0,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": null,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0,
+          "medianPairPriorityRegression": 0,
+          "pairs": [
+            {
+              "inputEffect": null,
+              "matchedMs": 7.814999997615814,
+              "stockInput": {
+                "received": 0,
+                "confirmed": 0,
+                "offered": 0,
+                "coalesced": 0,
+                "markerCoverage": null,
+                "lag": null
+              },
+              "candidateInput": {
+                "received": 0,
+                "confirmed": 0,
+                "offered": 0,
+                "coalesced": 0,
+                "markerCoverage": null,
+                "lag": null
+              },
+              "inputCoveragePass": false,
+              "frameEffect": null,
+              "exactDurationRegression": 0,
+              "priorityRegression": 0,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-2",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": null,
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 8.740000009536743,
+            "p95": 8.740000009536743,
+            "p99": 8.740000009536743,
+            "max": 8.740000009536743
+          },
+          "p95ActiveFrameMs": null,
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 7.7750000059604645,
+            "p95": 7.7750000059604645,
+            "p99": 7.7750000059604645,
+            "max": 7.7750000059604645
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 15.63500002026558,
+            "p95": 15.63500002026558,
+            "p99": 15.63500002026558,
+            "max": 15.63500002026558
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 15.63500002026558,
+            "p95": 15.63500002026558,
+            "p99": 15.63500002026558,
+            "max": 15.63500002026558
+          },
+          "expectedVisibleCount": 1,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 15.620000004768372,
+            "p95": 15.620000004768372,
+            "p99": 15.620000004768372,
+            "max": 15.620000004768372
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 67,
+            "p95": 67,
+            "p99": 67,
+            "max": 67
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.6550000011920929,
+            "p95": 0.6550000011920929,
+            "p99": 0.6550000011920929,
+            "max": 0.6550000011920929
+          },
+          "inputObservations": 0,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": null,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": -0.005118361057908194,
+          "medianPairPriorityRegression": -0.012954185369044247,
+          "pairs": [
+            {
+              "inputEffect": null,
+              "matchedMs": 7.7750000059604645,
+              "stockInput": {
+                "received": 0,
+                "confirmed": 0,
+                "offered": 0,
+                "coalesced": 0,
+                "markerCoverage": null,
+                "lag": null
+              },
+              "candidateInput": {
+                "received": 0,
+                "confirmed": 0,
+                "offered": 0,
+                "coalesced": 0,
+                "markerCoverage": null,
+                "lag": null
+              },
+              "inputCoveragePass": false,
+              "frameEffect": null,
+              "exactDurationRegression": -0.005118361057908194,
+              "priorityRegression": -0.012954185369044247,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "priority-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": null,
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 8.594999998807907,
+            "p95": 8.594999998807907,
+            "p99": 8.594999998807907,
+            "max": 8.594999998807907
+          },
+          "p95ActiveFrameMs": null,
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 7.945000022649765,
+            "p95": 7.945000022649765,
+            "p99": 7.945000022649765,
+            "max": 7.945000022649765
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 15.780000001192093,
+            "p95": 15.780000001192093,
+            "p99": 15.780000001192093,
+            "max": 15.780000001192093
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 15.780000001192093,
+            "p95": 15.780000001192093,
+            "p99": 15.780000001192093,
+            "max": 15.780000001192093
+          },
+          "expectedVisibleCount": 1,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 15.764999985694885,
+            "p95": 15.764999985694885,
+            "p99": 15.764999985694885,
+            "max": 15.764999985694885
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 67,
+            "p95": 67,
+            "p99": 67,
+            "max": 67
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.679999977350235,
+            "p95": 0.679999977350235,
+            "p99": 0.679999977350235,
+            "max": 0.679999977350235
+          },
+          "inputObservations": 0,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": null,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0.016634680111786482,
+          "medianPairPriorityRegression": -0.003791469347828369,
+          "pairs": [
+            {
+              "inputEffect": null,
+              "matchedMs": 7.814999997615814,
+              "stockInput": {
+                "received": 0,
+                "confirmed": 0,
+                "offered": 0,
+                "coalesced": 0,
+                "markerCoverage": null,
+                "lag": null
+              },
+              "candidateInput": {
+                "received": 0,
+                "confirmed": 0,
+                "offered": 0,
+                "coalesced": 0,
+                "markerCoverage": null,
+                "lag": null
+              },
+              "inputCoveragePass": false,
+              "frameEffect": null,
+              "exactDurationRegression": 0.016634680111786482,
+              "priorityRegression": -0.003791469347828369,
+              "passing": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-192",
+      "count": 192,
+      "source": "mixed",
+      "arrival": "burst",
+      "phase": "warm",
+      "variants": [
+        {
+          "variant": "stock",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 19.625,
+            "p95": 19.625,
+            "p99": 19.625,
+            "max": 19.625
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 9.064999997615814,
+            "p95": 9.064999997615814,
+            "p99": 9.064999997615814,
+            "max": 9.064999997615814
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 27.769999999999982,
+            "p95": 27.769999999999982,
+            "p99": 27.769999999999982,
+            "max": 27.769999999999982
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 160.1550000011921,
+            "p95": 160.1550000011921,
+            "p99": 160.1550000011921,
+            "max": 160.1550000011921
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 36.92499998211861,
+            "p95": 36.92499998211861,
+            "p99": 36.92499998211861,
+            "max": 36.92499998211861
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 111.5499999821186,
+            "p95": 111.5499999821186,
+            "p99": 111.5499999821186,
+            "max": 111.5499999821186
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 159.96000000834465,
+            "p95": 159.96000000834465,
+            "p99": 159.96000000834465,
+            "max": 159.96000000834465
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 23.69999998807907,
+            "p95": 23.69999998807907,
+            "p99": 23.69999998807907,
+            "max": 23.69999998807907
+          },
+          "inputObservations": 6,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0,
+          "medianPairMissReduction": 0,
+          "medianPairCompletionRegression": 0,
+          "medianPairPriorityRegression": 0,
+          "pairs": [
+            {
+              "inputEffect": 0,
+              "matchedMs": 160.1550000011921,
+              "stockInput": {
+                "received": 6,
+                "confirmed": 6,
+                "offered": 6,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 19.625
+              },
+              "candidateInput": {
+                "received": 6,
+                "confirmed": 6,
+                "offered": 6,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 19.625
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0,
+              "exactDurationRegression": 0,
+              "priorityRegression": 0,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-2",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 16.259999990463257,
+            "p95": 16.259999990463257,
+            "p99": 16.259999990463257,
+            "max": 16.259999990463257
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 9.354999989271164,
+            "p95": 9.354999989271164,
+            "p99": 9.354999989271164,
+            "max": 9.354999989271164
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.975000000000023,
+            "p95": 6.975000000000023,
+            "p99": 6.975000000000023,
+            "max": 6.975000000000023
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 383.94500002264977,
+            "p95": 383.94500002264977,
+            "p99": 383.94500002264977,
+            "max": 383.94500002264977
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.365000009536743,
+            "p95": 16.365000009536743,
+            "p99": 16.365000009536743,
+            "max": 16.365000009536743
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 202.05500000715256,
+            "p95": 202.05500000715256,
+            "p99": 202.05500000715256,
+            "max": 202.05500000715256
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 90.87000000476837,
+            "p95": 90.87000000476837,
+            "p99": 90.87000000476837,
+            "max": 90.87000000476837
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 24.55000001192093,
+            "p95": 24.55000001192093,
+            "p99": 24.55000001192093,
+            "max": 24.55000001192093
+          },
+          "inputObservations": 15,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.17146496863881494,
+          "medianPairMissReduction": 0.6470588235294118,
+          "medianPairCompletionRegression": 1.3973338329730067,
+          "medianPairPriorityRegression": -0.4319204801198553,
+          "pairs": [
+            {
+              "inputEffect": 0.17146496863881494,
+              "matchedMs": 160.1550000011921,
+              "stockInput": {
+                "received": 6,
+                "confirmed": 6,
+                "offered": 6,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 19.625
+              },
+              "candidateInput": {
+                "received": 6,
+                "confirmed": 6,
+                "offered": 6,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 16.259999990463257
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.6470588235294118,
+              "exactDurationRegression": 1.3973338329730067,
+              "priorityRegression": -0.4319204801198553,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "priority-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 25.804999977350235,
+            "p95": 25.804999977350235,
+            "p99": 25.804999977350235,
+            "max": 25.804999977350235
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 9.03999999165535,
+            "p95": 9.03999999165535,
+            "p99": 9.03999999165535,
+            "max": 9.03999999165535
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.975000000000023,
+            "p95": 6.975000000000023,
+            "p99": 6.975000000000023,
+            "max": 6.975000000000023
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 274.4849999845028,
+            "p95": 274.4849999845028,
+            "p99": 274.4849999845028,
+            "max": 274.4849999845028
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 37.88499999046326,
+            "p95": 37.88499999046326,
+            "p99": 37.88499999046326,
+            "max": 37.88499999046326
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 139.67500001192093,
+            "p95": 139.67500001192093,
+            "p99": 139.67500001192093,
+            "max": 139.67500001192093
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 71.08499997854233,
+            "p95": 71.08499997854233,
+            "p99": 71.08499997854233,
+            "max": 71.08499997854233
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 24.569999992847443,
+            "p95": 24.569999992847443,
+            "p99": 24.569999992847443,
+            "max": 24.569999992847443
+          },
+          "inputObservations": 11,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.31490445744459794,
+          "medianPairMissReduction": 0.4857142857142857,
+          "medianPairCompletionRegression": 0.7138709374197478,
+          "medianPairPriorityRegression": -0.5556076520703048,
+          "pairs": [
+            {
+              "inputEffect": -0.31490445744459794,
+              "matchedMs": 160.1550000011921,
+              "stockInput": {
+                "received": 6,
+                "confirmed": 6,
+                "offered": 6,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 19.625
+              },
+              "candidateInput": {
+                "received": 6,
+                "confirmed": 6,
+                "offered": 6,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 25.804999977350235
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.4857142857142857,
+              "exactDurationRegression": 0.7138709374197478,
+              "priorityRegression": -0.5556076520703048,
+              "passing": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worker-unique-16",
+      "count": 16,
+      "source": "worker-unique",
+      "arrival": "burst",
+      "phase": "cold",
+      "variants": [
+        {
+          "variant": "stock",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 18.810000002384186,
+            "p95": 18.810000002384186,
+            "p99": 18.810000002384186,
+            "max": 18.810000002384186
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 10.234999984502792,
+            "p95": 10.234999984502792,
+            "p99": 10.234999984502792,
+            "max": 10.234999984502792
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.975000000000023,
+            "p95": 6.975000000000023,
+            "p99": 6.975000000000023,
+            "max": 6.975000000000023
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 465.86999997496605,
+            "p95": 465.86999997496605,
+            "p99": 465.86999997496605,
+            "max": 465.86999997496605
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 152.38499999046326,
+            "p95": 152.38499999046326,
+            "p99": 152.38499999046326,
+            "max": 152.38499999046326
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 467.96499997377396,
+            "p95": 467.96499997377396,
+            "p99": 467.96499997377396,
+            "max": 467.96499997377396
+          },
+          "expectedVisibleCount": 16,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 466.8799999952316,
+            "p95": 466.8799999952316,
+            "p99": 466.8799999952316,
+            "max": 466.8799999952316
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 102,
+            "p95": 102,
+            "p99": 102,
+            "max": 102
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 8.824999988079071,
+            "p95": 8.824999988079071,
+            "p99": 8.824999988079071,
+            "max": 8.824999988079071
+          },
+          "inputObservations": 19,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0,
+          "medianPairPriorityRegression": 0,
+          "pairs": [
+            {
+              "inputEffect": 0,
+              "matchedMs": 465.86999997496605,
+              "stockInput": {
+                "received": 19,
+                "confirmed": 19,
+                "offered": 19,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 18.810000002384186
+              },
+              "candidateInput": {
+                "received": 19,
+                "confirmed": 19,
+                "offered": 19,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 18.810000002384186
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 0,
+              "priorityRegression": 0,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-2",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 10.925000011920929,
+            "p95": 10.925000011920929,
+            "p99": 10.925000011920929,
+            "max": 10.925000011920929
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 14.475000023841858,
+            "p95": 14.475000023841858,
+            "p99": 14.475000023841858,
+            "max": 14.475000023841858
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.970000000000027,
+            "p95": 6.970000000000027,
+            "p99": 6.970000000000027,
+            "max": 6.970000000000027
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 491.38499999046326,
+            "p95": 491.38499999046326,
+            "p99": 491.38499999046326,
+            "max": 491.38499999046326
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 156.66499999165535,
+            "p95": 156.66499999165535,
+            "p99": 156.66499999165535,
+            "max": 156.66499999165535
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 495.02000001072884,
+            "p95": 495.02000001072884,
+            "p99": 495.02000001072884,
+            "max": 495.02000001072884
+          },
+          "expectedVisibleCount": 16,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 494.0450000166893,
+            "p95": 494.0450000166893,
+            "p99": 494.0450000166893,
+            "max": 494.0450000166893
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 102,
+            "p95": 102,
+            "p99": 102,
+            "max": 102
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 9.044999986886978,
+            "p95": 9.044999986886978,
+            "p99": 9.044999986886978,
+            "max": 9.044999986886978
+          },
+          "inputObservations": 20,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.3070175441376118,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0.05476849768576697,
+          "medianPairPriorityRegression": 0.058184115879316156,
+          "pairs": [
+            {
+              "inputEffect": 0.3070175441376118,
+              "matchedMs": 465.86999997496605,
+              "stockInput": {
+                "received": 19,
+                "confirmed": 19,
+                "offered": 19,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 18.810000002384186
+              },
+              "candidateInput": {
+                "received": 19,
+                "confirmed": 19,
+                "offered": 19,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 13.034999996423721
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 0.05476849768576697,
+              "priorityRegression": 0.058184115879316156,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "priority-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 10.694999992847443,
+            "p95": 10.694999992847443,
+            "p99": 10.694999992847443,
+            "max": 10.694999992847443
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 10.384999990463257,
+            "p95": 10.384999990463257,
+            "p99": 10.384999990463257,
+            "max": 10.384999990463257
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.96999999999997,
+            "p95": 6.96999999999997,
+            "p99": 6.96999999999997,
+            "max": 6.96999999999997
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 484.91499999165535,
+            "p95": 484.91499999165535,
+            "p99": 484.91499999165535,
+            "max": 484.91499999165535
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 155.03499999642372,
+            "p95": 155.03499999642372,
+            "p99": 155.03499999642372,
+            "max": 155.03499999642372
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 488.5849999785423,
+            "p95": 488.5849999785423,
+            "p99": 488.5849999785423,
+            "max": 488.5849999785423
+          },
+          "expectedVisibleCount": 16,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 487.5300000011921,
+            "p95": 487.5300000011921,
+            "p99": 487.5300000011921,
+            "max": 487.5300000011921
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 102,
+            "p95": 102,
+            "p99": 102,
+            "max": 102
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 8.919999986886978,
+            "p95": 8.919999986886978,
+            "p99": 8.919999986886978,
+            "max": 8.919999986886978
+          },
+          "inputObservations": 19,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.43141945818756827,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0.04088050318267489,
+          "medianPairPriorityRegression": 0.044229780684911235,
+          "pairs": [
+            {
+              "inputEffect": 0.43141945818756827,
+              "matchedMs": 465.86999997496605,
+              "stockInput": {
+                "received": 19,
+                "confirmed": 19,
+                "offered": 19,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 18.810000002384186
+              },
+              "candidateInput": {
+                "received": 19,
+                "confirmed": 19,
+                "offered": 19,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 10.694999992847443
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 0.04088050318267489,
+              "priorityRegression": 0.044229780684911235,
+              "passing": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lifecycle": {
+    "rows": [
+      {
+        "outcome": "completed",
+        "candidate": "immediate",
+        "assertions": {
+          "parentAdmitted": true,
+          "sameIdCoalesced": true,
+          "pendingRelease": true,
+          "childAdmittedAfterParent": true,
+          "parentAttachment": true,
+          "pick": true,
+          "actualFailedItem": true,
+          "oversized": true,
+          "actualWorkerCancellation": true,
+          "lateOldGeneration": true,
+          "idReuseAfterSceneChange": true,
+          "batchHadPartialActors": true,
+          "stockAbortedBatchReleasesPartialActors": true,
+          "referenceCounts": true,
+          "resourceCounts": true,
+          "sceneSwitchedWithReadyWork": true,
+          "switchCancelledPartialActors": true,
+          "sceneDisposal": true,
+          "newSceneEmpty": true,
+          "h31SharedPacket": true,
+          "noLeftoverReady": true
+        },
+        "spawn": [
+          [
+            "ready_accepted",
+            "parent",
+            1,
+            "parent",
+            48,
+            158.97000002861023,
+            null
+          ],
+          [
+            "ready_accepted",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            158.97500002384186,
+            null
+          ],
+          [
+            "cancelled",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            159,
+            "release-while-ready"
+          ],
+          [
+            "lease_released",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            159.00500002503395,
+            "release-while-ready"
+          ],
+          [
+            "publish_started",
+            "parent",
+            1,
+            "parent",
+            48,
+            159.06500002741814,
+            null
+          ],
+          [
+            "published",
+            "parent",
+            1,
+            "parent",
+            48,
+            160.83500000834465,
+            null
+          ],
+          [
+            "ready_accepted",
+            "child",
+            1,
+            "child",
+            48,
+            160.85000002384186,
+            null
+          ],
+          [
+            "publish_started",
+            "child",
+            1,
+            "child",
+            48,
+            160.8550000190735,
+            null
+          ],
+          [
+            "published",
+            "child",
+            1,
+            "child",
+            48,
+            161.92500001192093,
+            null
+          ],
+          [
+            "ready_accepted",
+            "failure",
+            1,
+            "failure",
+            48,
+            163.3100000023842,
+            null
+          ],
+          [
+            "publish_started",
+            "failure",
+            1,
+            "failure",
+            48,
+            163.9500000178814,
+            null
+          ],
+          [
+            "failed",
+            "failure",
+            1,
+            "failure",
+            48,
+            164.0600000023842,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "lease_released",
+            "failure",
+            1,
+            "failure",
+            48,
+            164.0600000023842,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "ready_rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            164.06500002741814,
+            "oversized"
+          ],
+          [
+            "rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            164.06500002741814,
+            "oversized"
+          ],
+          [
+            "ready_rejected",
+            "late",
+            1,
+            "late",
+            48,
+            214.0750000178814,
+            "stale"
+          ],
+          [
+            "cancelled",
+            "late",
+            1,
+            "late",
+            48,
+            214.08000001311302,
+            "stale"
+          ],
+          [
+            "ready_accepted",
+            "parent",
+            2,
+            "parent",
+            48,
+            214.23500001430511,
+            null
+          ],
+          [
+            "cancelled",
+            "parent",
+            2,
+            "parent",
+            48,
+            214.24000000953674,
+            "scene-transition"
+          ],
+          [
+            "lease_released",
+            "parent",
+            2,
+            "parent",
+            48,
+            214.24000000953674,
+            "scene-transition"
+          ]
+        ],
+        "templateUpload": {
+          "physical": 105,
+          "records": [
+            [
+              "ready_accepted",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              278.4650000035763,
+              null
+            ],
+            [
+              "ready_accepted",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              278.47500002384186,
+              null
+            ],
+            [
+              "cancelled",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              278.49000000953674,
+              "cancel-while-shared"
+            ],
+            [
+              "lease_released",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              278.49000000953674,
+              "cancel-while-shared"
+            ],
+            [
+              "publish_started",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              278.49000000953674,
+              null
+            ],
+            [
+              "published",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              278.4950000047684,
+              null
+            ]
+          ]
+        },
+        "before": {
+          "workers": 1,
+          "workersStarted": 1,
+          "workersStopped": 0,
+          "active": 1,
+          "preparing": 1,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 8388608,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 0,
+          "peakPreparedBytes": 0,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 0,
+            "steps": 0,
+            "overBudgetFrames": 0,
+            "overBudgetSteps": 0,
+            "peakStepMs": 0,
+            "peakOverrunMs": 0,
+            "queuedSteps": 0
+          }
+        },
+        "after": {
+          "workers": 0,
+          "workersStarted": 2,
+          "workersStopped": 2,
+          "active": 0,
+          "preparing": 0,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 0,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 1,
+          "peakPreparedBytes": 1310,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 4,
+            "steps": 4,
+            "overBudgetFrames": 3,
+            "overBudgetSteps": 3,
+            "peakStepMs": 0.675000011920929,
+            "peakOverrunMs": 0.5050000131130332,
+            "queuedSteps": 0
+          }
+        },
+        "settled": {
+          "bytes": 0,
+          "count": 0,
+          "peakBytes": 96,
+          "peakCount": 2
+        }
+      },
+      {
+        "outcome": "completed",
+        "candidate": "fixed-16",
+        "assertions": {
+          "parentAdmitted": true,
+          "sameIdCoalesced": true,
+          "pendingRelease": true,
+          "childAdmittedAfterParent": true,
+          "parentAttachment": true,
+          "pick": true,
+          "actualFailedItem": true,
+          "oversized": true,
+          "actualWorkerCancellation": true,
+          "lateOldGeneration": true,
+          "idReuseAfterSceneChange": true,
+          "batchHadPartialActors": true,
+          "stockAbortedBatchReleasesPartialActors": true,
+          "referenceCounts": true,
+          "resourceCounts": true,
+          "sceneSwitchedWithReadyWork": true,
+          "switchCancelledPartialActors": true,
+          "sceneDisposal": true,
+          "newSceneEmpty": true,
+          "h31SharedPacket": true,
+          "noLeftoverReady": true
+        },
+        "spawn": [
+          [
+            "ready_accepted",
+            "parent",
+            1,
+            "parent",
+            48,
+            99.51999998092651,
+            null
+          ],
+          [
+            "ready_accepted",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            99.52499997615814,
+            null
+          ],
+          [
+            "cancelled",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            99.5499999821186,
+            "release-while-ready"
+          ],
+          [
+            "lease_released",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            99.5499999821186,
+            "release-while-ready"
+          ],
+          [
+            "publish_started",
+            "parent",
+            1,
+            "parent",
+            48,
+            99.61499997973442,
+            null
+          ],
+          [
+            "published",
+            "parent",
+            1,
+            "parent",
+            48,
+            101.35999998450279,
+            null
+          ],
+          [
+            "ready_accepted",
+            "child",
+            1,
+            "child",
+            48,
+            101.36499997973442,
+            null
+          ],
+          [
+            "publish_started",
+            "child",
+            1,
+            "child",
+            48,
+            101.36499997973442,
+            null
+          ],
+          [
+            "published",
+            "child",
+            1,
+            "child",
+            48,
+            102.49499997496605,
+            null
+          ],
+          [
+            "ready_accepted",
+            "failure",
+            1,
+            "failure",
+            48,
+            103.89499998092651,
+            null
+          ],
+          [
+            "publish_started",
+            "failure",
+            1,
+            "failure",
+            48,
+            104.5300000011921,
+            null
+          ],
+          [
+            "failed",
+            "failure",
+            1,
+            "failure",
+            48,
+            104.63499999046326,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "lease_released",
+            "failure",
+            1,
+            "failure",
+            48,
+            104.63499999046326,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "ready_rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            104.63999998569489,
+            "oversized"
+          ],
+          [
+            "rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            104.64499998092651,
+            "oversized"
+          ],
+          [
+            "ready_rejected",
+            "late",
+            1,
+            "late",
+            48,
+            133.00999999046326,
+            "stale"
+          ],
+          [
+            "cancelled",
+            "late",
+            1,
+            "late",
+            48,
+            133.00999999046326,
+            "stale"
+          ],
+          [
+            "ready_accepted",
+            "parent",
+            2,
+            "parent",
+            48,
+            133.11999997496605,
+            null
+          ],
+          [
+            "cancelled",
+            "parent",
+            2,
+            "parent",
+            48,
+            133.11999997496605,
+            "scene-transition"
+          ],
+          [
+            "lease_released",
+            "parent",
+            2,
+            "parent",
+            48,
+            133.11999997496605,
+            "scene-transition"
+          ]
+        ],
+        "templateUpload": {
+          "physical": 105,
+          "records": [
+            [
+              "ready_accepted",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              151.02499997615814,
+              null
+            ],
+            [
+              "ready_accepted",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              151.03999999165535,
+              null
+            ],
+            [
+              "cancelled",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              151.0499999821186,
+              "cancel-while-shared"
+            ],
+            [
+              "lease_released",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              151.0499999821186,
+              "cancel-while-shared"
+            ],
+            [
+              "publish_started",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              151.0499999821186,
+              null
+            ],
+            [
+              "published",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              151.05499997735023,
+              null
+            ]
+          ]
+        },
+        "before": {
+          "workers": 1,
+          "workersStarted": 1,
+          "workersStopped": 0,
+          "active": 1,
+          "preparing": 1,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 8388608,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 0,
+          "peakPreparedBytes": 0,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 0,
+            "steps": 0,
+            "overBudgetFrames": 0,
+            "overBudgetSteps": 0,
+            "peakStepMs": 0,
+            "peakOverrunMs": 0,
+            "queuedSteps": 0
+          }
+        },
+        "after": {
+          "workers": 0,
+          "workersStarted": 2,
+          "workersStopped": 2,
+          "active": 0,
+          "preparing": 0,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 0,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 1,
+          "peakPreparedBytes": 1310,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 4,
+            "steps": 4,
+            "overBudgetFrames": 3,
+            "overBudgetSteps": 3,
+            "peakStepMs": 0.6100000143051147,
+            "peakOverrunMs": 0.4100000143051261,
+            "queuedSteps": 0
+          }
+        },
+        "settled": {
+          "bytes": 0,
+          "count": 0,
+          "peakBytes": 96,
+          "peakCount": 2
+        }
+      },
+      {
+        "outcome": "completed",
+        "candidate": "time-2",
+        "assertions": {
+          "parentAdmitted": true,
+          "sameIdCoalesced": true,
+          "pendingRelease": true,
+          "childAdmittedAfterParent": true,
+          "parentAttachment": true,
+          "pick": true,
+          "actualFailedItem": true,
+          "oversized": true,
+          "actualWorkerCancellation": true,
+          "lateOldGeneration": true,
+          "idReuseAfterSceneChange": true,
+          "batchHadPartialActors": true,
+          "stockAbortedBatchReleasesPartialActors": true,
+          "referenceCounts": true,
+          "resourceCounts": true,
+          "sceneSwitchedWithReadyWork": true,
+          "switchCancelledPartialActors": true,
+          "sceneDisposal": true,
+          "newSceneEmpty": true,
+          "h31SharedPacket": true,
+          "noLeftoverReady": true
+        },
+        "spawn": [
+          [
+            "ready_accepted",
+            "parent",
+            1,
+            "parent",
+            48,
+            83.61000001430511,
+            null
+          ],
+          [
+            "ready_accepted",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            83.61500000953674,
+            null
+          ],
+          [
+            "cancelled",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            83.64500001072884,
+            "release-while-ready"
+          ],
+          [
+            "lease_released",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            83.64500001072884,
+            "release-while-ready"
+          ],
+          [
+            "publish_started",
+            "parent",
+            1,
+            "parent",
+            48,
+            83.71000000834465,
+            null
+          ],
+          [
+            "published",
+            "parent",
+            1,
+            "parent",
+            48,
+            85.51500001549721,
+            null
+          ],
+          [
+            "ready_accepted",
+            "child",
+            1,
+            "child",
+            48,
+            85.52000001072884,
+            null
+          ],
+          [
+            "publish_started",
+            "child",
+            1,
+            "child",
+            48,
+            85.5300000011921,
+            null
+          ],
+          [
+            "published",
+            "child",
+            1,
+            "child",
+            48,
+            86.7800000011921,
+            null
+          ],
+          [
+            "ready_accepted",
+            "failure",
+            1,
+            "failure",
+            48,
+            88.31499999761581,
+            null
+          ],
+          [
+            "publish_started",
+            "failure",
+            1,
+            "failure",
+            48,
+            89.02000001072884,
+            null
+          ],
+          [
+            "failed",
+            "failure",
+            1,
+            "failure",
+            48,
+            89.13500002026558,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "lease_released",
+            "failure",
+            1,
+            "failure",
+            48,
+            89.13500002026558,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "ready_rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            89.13500002026558,
+            "oversized"
+          ],
+          [
+            "rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            89.13500002026558,
+            "oversized"
+          ],
+          [
+            "ready_rejected",
+            "late",
+            1,
+            "late",
+            48,
+            119.83500000834465,
+            "stale"
+          ],
+          [
+            "cancelled",
+            "late",
+            1,
+            "late",
+            48,
+            119.83500000834465,
+            "stale"
+          ],
+          [
+            "ready_accepted",
+            "parent",
+            2,
+            "parent",
+            48,
+            119.95500001311302,
+            null
+          ],
+          [
+            "cancelled",
+            "parent",
+            2,
+            "parent",
+            48,
+            119.95500001311302,
+            "scene-transition"
+          ],
+          [
+            "lease_released",
+            "parent",
+            2,
+            "parent",
+            48,
+            119.95500001311302,
+            "scene-transition"
+          ]
+        ],
+        "templateUpload": {
+          "physical": 105,
+          "records": [
+            [
+              "ready_accepted",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              140.5,
+              null
+            ],
+            [
+              "ready_accepted",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              140.51000002026558,
+              null
+            ],
+            [
+              "cancelled",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              140.52000001072884,
+              "cancel-while-shared"
+            ],
+            [
+              "lease_released",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              140.52000001072884,
+              "cancel-while-shared"
+            ],
+            [
+              "publish_started",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              140.5300000011921,
+              null
+            ],
+            [
+              "published",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              140.5300000011921,
+              null
+            ]
+          ]
+        },
+        "before": {
+          "workers": 1,
+          "workersStarted": 1,
+          "workersStopped": 0,
+          "active": 1,
+          "preparing": 1,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 8388608,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 0,
+          "peakPreparedBytes": 0,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 0,
+            "steps": 0,
+            "overBudgetFrames": 0,
+            "overBudgetSteps": 0,
+            "peakStepMs": 0,
+            "peakOverrunMs": 0,
+            "queuedSteps": 0
+          }
+        },
+        "after": {
+          "workers": 0,
+          "workersStarted": 2,
+          "workersStopped": 2,
+          "active": 0,
+          "preparing": 0,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 0,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 1,
+          "peakPreparedBytes": 1310,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 4,
+            "steps": 4,
+            "overBudgetFrames": 3,
+            "overBudgetSteps": 3,
+            "peakStepMs": 0.625,
+            "peakOverrunMs": 0.44999997615813925,
+            "queuedSteps": 0
+          }
+        },
+        "settled": {
+          "bytes": 0,
+          "count": 0,
+          "peakBytes": 96,
+          "peakCount": 2
+        }
+      },
+      {
+        "outcome": "completed",
+        "candidate": "priority-4",
+        "assertions": {
+          "parentAdmitted": true,
+          "sameIdCoalesced": true,
+          "pendingRelease": true,
+          "childAdmittedAfterParent": true,
+          "parentAttachment": true,
+          "pick": true,
+          "actualFailedItem": true,
+          "oversized": true,
+          "actualWorkerCancellation": true,
+          "lateOldGeneration": true,
+          "idReuseAfterSceneChange": true,
+          "batchHadPartialActors": true,
+          "stockAbortedBatchReleasesPartialActors": true,
+          "referenceCounts": true,
+          "resourceCounts": true,
+          "sceneSwitchedWithReadyWork": true,
+          "switchCancelledPartialActors": true,
+          "sceneDisposal": true,
+          "newSceneEmpty": true,
+          "h31SharedPacket": true,
+          "noLeftoverReady": true
+        },
+        "spawn": [
+          [
+            "ready_accepted",
+            "parent",
+            1,
+            "parent",
+            48,
+            80.77000001072884,
+            null
+          ],
+          [
+            "ready_accepted",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            80.77500000596046,
+            null
+          ],
+          [
+            "cancelled",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            80.80500000715256,
+            "release-while-ready"
+          ],
+          [
+            "lease_released",
+            "cancel",
+            1,
+            "cancel",
+            48,
+            80.80500000715256,
+            "release-while-ready"
+          ],
+          [
+            "publish_started",
+            "parent",
+            1,
+            "parent",
+            48,
+            80.875,
+            null
+          ],
+          [
+            "published",
+            "parent",
+            1,
+            "parent",
+            48,
+            82.55000001192093,
+            null
+          ],
+          [
+            "ready_accepted",
+            "child",
+            1,
+            "child",
+            48,
+            82.56000000238419,
+            null
+          ],
+          [
+            "publish_started",
+            "child",
+            1,
+            "child",
+            48,
+            82.56499999761581,
+            null
+          ],
+          [
+            "published",
+            "child",
+            1,
+            "child",
+            48,
+            83.68000000715256,
+            null
+          ],
+          [
+            "ready_accepted",
+            "failure",
+            1,
+            "failure",
+            48,
+            85.08000001311302,
+            null
+          ],
+          [
+            "publish_started",
+            "failure",
+            1,
+            "failure",
+            48,
+            85.75500002503395,
+            null
+          ],
+          [
+            "failed",
+            "failure",
+            1,
+            "failure",
+            48,
+            85.86500000953674,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "lease_released",
+            "failure",
+            1,
+            "failure",
+            48,
+            85.86500000953674,
+            "Error: Character template has been disposed"
+          ],
+          [
+            "ready_rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            85.86500000953674,
+            "oversized"
+          ],
+          [
+            "rejected",
+            "oversized",
+            1,
+            "oversized",
+            121,
+            85.87000000476837,
+            "oversized"
+          ],
+          [
+            "ready_rejected",
+            "late",
+            1,
+            "late",
+            48,
+            116.09000000357628,
+            "stale"
+          ],
+          [
+            "cancelled",
+            "late",
+            1,
+            "late",
+            48,
+            116.0949999988079,
+            "stale"
+          ],
+          [
+            "ready_accepted",
+            "parent",
+            2,
+            "parent",
+            48,
+            116.2000000178814,
+            null
+          ],
+          [
+            "cancelled",
+            "parent",
+            2,
+            "parent",
+            48,
+            116.20500001311302,
+            "scene-transition"
+          ],
+          [
+            "lease_released",
+            "parent",
+            2,
+            "parent",
+            48,
+            116.20500001311302,
+            "scene-transition"
+          ]
+        ],
+        "templateUpload": {
+          "physical": 105,
+          "records": [
+            [
+              "ready_accepted",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              136.4800000190735,
+              null
+            ],
+            [
+              "ready_accepted",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              136.49500000476837,
+              null
+            ],
+            [
+              "cancelled",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              136.50500002503395,
+              "cancel-while-shared"
+            ],
+            [
+              "lease_released",
+              "template-user-a",
+              1,
+              "packet-1",
+              105,
+              136.50500002503395,
+              "cancel-while-shared"
+            ],
+            [
+              "publish_started",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              136.50500002503395,
+              null
+            ],
+            [
+              "published",
+              "template-user-b",
+              1,
+              "packet-1",
+              105,
+              136.5150000154972,
+              null
+            ]
+          ]
+        },
+        "before": {
+          "workers": 1,
+          "workersStarted": 1,
+          "workersStopped": 0,
+          "active": 1,
+          "preparing": 1,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 8388608,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 0,
+          "peakPreparedBytes": 0,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 0,
+            "steps": 0,
+            "overBudgetFrames": 0,
+            "overBudgetSteps": 0,
+            "peakStepMs": 0,
+            "peakOverrunMs": 0,
+            "queuedSteps": 0
+          }
+        },
+        "after": {
+          "workers": 0,
+          "workersStarted": 2,
+          "workersStopped": 2,
+          "active": 0,
+          "preparing": 0,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 0,
+          "peakReservedBytes": 8388608,
+          "peakPreparedCount": 1,
+          "peakPreparedBytes": 1310,
+          "peakSourceBytes": 434,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 4,
+            "steps": 4,
+            "overBudgetFrames": 3,
+            "overBudgetSteps": 3,
+            "peakStepMs": 0.625,
+            "peakOverrunMs": 0.44499998092651083,
+            "queuedSteps": 0
+          }
+        },
+        "settled": {
+          "bytes": 0,
+          "count": 0,
+          "peakBytes": 96,
+          "peakCount": 2
+        }
+      }
+    ],
+    "hidden": {
+      "outcome": "unsupported",
+      "reason": "Driven page was never reported hidden",
+      "background": {
+        "events": [
+          {
+            "visibility": "visible",
+            "at": 81.68000000715256
+          }
+        ],
+        "count": 0,
+        "queue": {
+          "workers": 0,
+          "workersStarted": 0,
+          "workersStopped": 0,
+          "active": 0,
+          "preparing": 0,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 0,
+          "peakReservedBytes": 0,
+          "peakPreparedCount": 0,
+          "peakPreparedBytes": 0,
+          "peakSourceBytes": 0,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 0,
+            "steps": 0,
+            "overBudgetFrames": 0,
+            "overBudgetSteps": 0,
+            "peakStepMs": 0,
+            "peakOverrunMs": 0,
+            "queuedSteps": 0
+          }
+        }
+      }
+    },
+    "passed": true
+  }
+}

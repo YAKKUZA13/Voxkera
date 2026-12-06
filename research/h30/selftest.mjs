@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import { createReadyLedger, createSpawnPolicy, descriptorBytes, packetBytes } from './policy.mjs';
+
+let stamp = 0;
+const clock = () => stamp;
+const trace = [];
+const ledger = createReadyLedger({ readyCount: 2, readyBytes: 64 }, clock, event => trace.push(event));
+const first = { id: 'one', generation: 1, bytes: 42, leaseId: 'physical' };
+const second = { ...first, id: 'two' };
+assert.equal(ledger.accept(first), 'accepted');
+assert.equal(ledger.accept(first), 'duplicate');
+assert.equal(ledger.accept(second), 'accepted');
+assert.deepEqual(ledger.stats(), { bytes: 42, count: 2, peakBytes: 42, peakCount: 2 });
+assert.equal(ledger.accept({ ...first, id: 'three' }), 'backpressure');
+ledger.start(second);
+ledger.finish(first, 'cancelled', 'release-while-ready');
+assert.equal(ledger.stats().bytes, 42);
+ledger.finish(second, 'published');
+assert.equal(ledger.stats().bytes, 0);
+assert.throws(() => ledger.finish(second, 'published'));
+ledger.newGeneration();
+assert.equal(ledger.accept({ ...first, id: 'after-retire' }), 'stale');
+const fresh = { ...first, generation: 2 };
+assert.equal(ledger.accept(fresh), 'accepted');
+ledger.finish(fresh, 'cancelled');
+assert.equal(ledger.terminalCount, 4);
+const started = { ...first, id: 'old-started', generation: 2 };
+assert.equal(ledger.accept(started), 'accepted');
+ledger.start(started);
+ledger.newGeneration();
+assert.throws(() => ledger.finish(started, 'published'), /Stale generation cannot publish/);
+assert.equal(ledger.stats().bytes, 42);
+ledger.finish(started, 'cancelled', 'stale');
+assert.equal(ledger.stats().bytes, 0);
+assert.ok(trace.some(([name, id, , , , , reason]) => name === 'ready_rejected' && id === 'after-retire' && reason === 'stale'));
+assert.equal(trace.filter(([event]) => event === 'lease_released').length, 3);
+assert.equal(packetBytes({ geometryBytes: 24, metadataBytes: 3 }), 27);
+assert.equal(descriptorBytes({ value: 'Я' }), Buffer.byteLength(JSON.stringify({ value: 'Я' })));
+
+const fifo = createSpawnPolicy('fixed-1', clock);
+const queue = [{ id: 'first', priority: 0, templateKey: 'same', readyAt: stamp },
+  { id: 'second', priority: 3, templateKey: 'same', readyAt: stamp }];
+queue.forEach(item => fifo.push(item));
+const order = [];
+assert.equal(fifo.consume(0, item => order.push(item.id)).steps, 1);
+assert.deepEqual(order, ['first']);
+
+const time = createSpawnPolicy('time-2', clock);
+queue.forEach(item => time.push(item));
+assert.equal(time.consume(1.7, item => { order.push(item.id); stamp += 4; }).steps, 1);
+assert.equal(time.length, 1);
+assert.equal(time.consume(3, () => { stamp++; }).steps, 1);
+
+const priority = createSpawnPolicy('priority-4', clock);
+queue.forEach(item => priority.push(item));
+const preferred = [];
+priority.consume(0, item => preferred.push(item.id));
+assert.deepEqual(preferred, ['second', 'first']);
+const fair = createSpawnPolicy('priority-4', clock);
+fair.push({ id: 'aged', priority: 0, templateKey: 'same', readyAt: 0 });
+stamp = 600;
+fair.push({ id: 'recent', priority: 3, templateKey: 'same', readyAt: stamp });
+const aging = [];
+fair.consume(0, item => aging.push(item.id));
+assert.deepEqual(aging, ['aged', 'recent']);
+console.log('H30 selftest passed: shared leases, count cap, stale generation, duplicate terminal, fixed, overrun and aging');

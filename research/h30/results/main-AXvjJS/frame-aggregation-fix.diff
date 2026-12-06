@@ -1,0 +1,101 @@
+diff --git a/artifacts/research/h30/main-AXvjJS/previous-driver/browser.mjs b/research/h30/browser.mjs
+index a1c14d6..a250193 100644
+--- a/artifacts/research/h30/main-AXvjJS/previous-driver/browser.mjs
++++ b/research/h30/browser.mjs
+@@ -247,13 +247,19 @@ window.runH30 = async function runH30({ scenario, variant, caps, sources, offerW
+           event.eventAt >= phaseStarted && (phaseEnded === undefined || event.eventAt <= phaseEnded) });
+       inputPending = [];
+       if (phaseStarted !== undefined) {
+-        frames.push({ at: end, intervalMs: previousFrame === undefined ? null : stamp - previousFrame,
++        frames.push({
++          at: end,
++          previousVisibleAt: previousFrame?.drawAt ?? null,
++          visibleIntervalMs: previousFrame === undefined ? null : end - previousFrame.drawAt,
++          rafAt: stamp,
++          previousRafAt: previousFrame?.rafAt ?? null,
++          intervalMs: previousFrame === undefined ? null : stamp - previousFrame.rafAt,
+           renderMs, drawCalls: instrumentation.drawCallsCounter.current });
+         const status = runtime.status();
+         resourceSamples.push([end, status.preparedBytes, status.preparedCount, status.publication.queuedSteps,
+           status.preparing, fillCursor, ledger.stats().count, ledger.stats().bytes]);
+       }
+-      previousFrame = stamp;
++      previousFrame = { rafAt: stamp, drawAt: end };
+       if (variant !== 'stock' && !policy.immediate && policy.length && publicationTurn === undefined) {
+         publicationTurn = setTimeout(() => {
+           publicationTurn = undefined;
+@@ -304,7 +310,6 @@ window.runH30 = async function runH30({ scenario, variant, caps, sources, offerW
+       };
+     });
+     phaseStarted = now();
+-    previousFrame = undefined;
+     window.h30Phase = 'running';
+     window.__m0Render.arm();
+     if (isWorker) {
+diff --git a/artifacts/research/h30/main-AXvjJS/previous-driver/run.mjs b/research/h30/run.mjs
+index a6c3769..836ce84 100644
+--- a/artifacts/research/h30/main-AXvjJS/previous-driver/run.mjs
++++ b/research/h30/run.mjs
+@@ -109,7 +109,10 @@ function metrics(result, offered) {
+   const successfulInputs = activeInputs.filter(event => event.frameAt !== null);
+   const markerInputs = result.input.filter(event => event.frameAt !== null);
+   const offeredInputOffsets = offered.map(event => event.offeredEpochMs - result.timeOrigin - result.phaseStarted);
+-  const frames = result.frames.filter(frame => frame.at <= result.phaseEnded);
++  const frames = result.frames.filter(frame => frame.at >= result.phaseStarted &&
++    frame.previousVisibleAt !== null && frame.previousVisibleAt <= result.phaseEnded);
++  const visibleIntervals = frames.map(frame => frame.visibleIntervalMs).filter(Number.isFinite);
++  const firstFrameAfterStart = result.frames.find(frame => frame.at >= result.phaseStarted);
+   const idleTail = result.frames.filter(frame => frame.at > result.phaseEnded);
+   const readyTimes = result.jobs.filter(job => job.visibleAt !== undefined).map(job => job.visibleAt);
+   const oldest = result.jobs.map(job => job.publishedAt - job.offeredAt);
+@@ -149,9 +152,13 @@ function metrics(result, offered) {
+       coalesced: result.input.length - markerInputs.length,
+     },
+     offerWindowInputMs: stats(result.input.filter(event => event.frameAt !== null).map(event => event.frameAt - event.eventAt)),
+-    activeFrameMs: stats(frames.map(frame => frame.intervalMs)),
++    activeFrameMs: stats(visibleIntervals),
++    activeRafIntervalMs: stats(frames.map(frame => frame.intervalMs)),
++    startToFirstSubmittedFrameMs: firstFrameAfterStart ? firstFrameAfterStart.at - result.phaseStarted : null,
++    fullStartBoundary: frames.some(frame => frame.previousVisibleAt <= result.phaseStarted && result.phaseStarted <= frame.at),
++    fullEndBoundary: frames.some(frame => frame.previousVisibleAt <= result.phaseEnded && result.phaseEnded <= frame.at),
+     idleTailFrameMs: stats(idleTail.map(frame => frame.intervalMs)),
+-    frameBudgetMissRatio: frames.length > 1 ? frames.filter(frame => frame.intervalMs > cap).length / (frames.length - 1) : null,
++    frameBudgetMissRatio: visibleIntervals.length ? visibleIntervals.filter(interval => interval > cap).length / visibleIntervals.length : null,
+     drawCallsPerFrame: stats(frames.map(frame => frame.drawCalls)),
+     bufferUploadBytes: result.upload.bytes,
+     indivisibleOver4Ms: result.jobs.filter(job => job.spawnCpuMs > 4).length,
+@@ -393,6 +400,8 @@ function summary() {
+         p95ActiveInputMs: stats(completed.map(row => row.metrics.activeInputMs?.p95)),
+         p95OfferedWindowInputMs: stats(completed.map(row => row.metrics.offerWindowInputMs?.p95)),
+         p95ActiveFrameMs: stats(completed.map(row => row.metrics.activeFrameMs?.p95)),
++        startToFirstSubmittedFrameMs: stats(completed.map(row => row.metrics.startToFirstSubmittedFrameMs)),
++        capturedFullBoundaries: completed.filter(row => row.metrics.fullStartBoundary && row.metrics.fullEndBoundary).length,
+         overallReadyMs: stats(completed.map(row => row.metrics.durationMs)),
+         firstVisibleMs: stats(completed.map(row => row.metrics.visibleFirstMs)),
+         lastOfExpectedVisibleMs: stats(completed.map(row => row.metrics.visibleAllExpectedMs)),
+diff --git a/artifacts/research/h30/main-AXvjJS/previous-driver/verify.mjs b/research/h30/verify.mjs
+index 2f72d61..0ca1acd 100644
+--- a/artifacts/research/h30/main-AXvjJS/previous-driver/verify.mjs
++++ b/research/h30/verify.mjs
+@@ -92,6 +92,21 @@ for (const folder of folders) {
+     assert.equal(row.metrics.offerWindowCoverage.offered, row.offered.length);
+     assert.equal(row.metrics.offerWindowCoverage.received, result.input.length);
+     assert.ok(result.phaseEnded >= Math.max(...result.jobs.map(job => job.publishedAt)));
++    if (result.frames[0]?.rafAt !== undefined) {
++      const first = result.frames.find(frame => frame.previousVisibleAt <= result.phaseStarted && frame.at >= result.phaseStarted);
++      assert.ok(first?.previousRafAt <= result.phaseStarted);
++      assert.ok(result.frames.some(frame => frame.previousVisibleAt <= result.phaseEnded && frame.at >= result.phaseEnded));
++      const overlapping = result.frames.filter(frame => frame.previousVisibleAt !== null &&
++        frame.previousVisibleAt <= result.phaseEnded && frame.at >= result.phaseStarted);
++      const intervals = overlapping.map(frame => {
++        assert.ok(Math.abs(frame.at - frame.previousVisibleAt - frame.visibleIntervalMs) < .001);
++        assert.ok(Math.abs(frame.rafAt - frame.previousRafAt - frame.intervalMs) < .001);
++        return frame.visibleIntervalMs;
++      });
++      assert.equal(row.metrics.activeFrameMs.n, intervals.length);
++      assert.equal(row.metrics.frameBudgetMissRatio,
++        intervals.filter(value => value > config.protocol.gate.frameMs).length / intervals.length);
++    }
+     passed++;
+   }
+ }

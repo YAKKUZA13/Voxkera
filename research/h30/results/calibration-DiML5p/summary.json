@@ -1,0 +1,2411 @@
+{
+  "study": "H30",
+  "campaign": "calibration",
+  "scenarios": [
+    {
+      "id": "burst-100",
+      "count": 100,
+      "source": "small",
+      "arrival": "burst",
+      "phase": "warm",
+      "variants": [
+        {
+          "variant": "stock",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 6.905000001192093,
+            "p95": 6.905000001192093,
+            "p99": 6.905000001192093,
+            "max": 6.905000001192093
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 8.2049999833107,
+            "p95": 8.2049999833107,
+            "p99": 8.2049999833107,
+            "max": 8.2049999833107
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.955000000000041,
+            "p95": 6.955000000000041,
+            "p99": 6.955000000000041,
+            "max": 6.955000000000041
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 51.814999997615814,
+            "p95": 51.814999997615814,
+            "p99": 51.814999997615814,
+            "max": 51.814999997615814
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.12000000476837,
+            "p95": 16.12000000476837,
+            "p99": 16.12000000476837,
+            "max": 16.12000000476837
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 43.020000010728836,
+            "p95": 43.020000010728836,
+            "p99": 43.020000010728836,
+            "max": 43.020000010728836
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 51.63499999046326,
+            "p95": 51.63499999046326,
+            "p99": 51.63499999046326,
+            "max": 51.63499999046326
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.8449999988079071,
+            "p95": 0.8449999988079071,
+            "p99": 0.8449999988079071,
+            "max": 0.8449999988079071
+          },
+          "inputObservations": 1,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0,
+          "medianPairPriorityRegression": 0,
+          "pairs": [
+            {
+              "inputEffect": 0,
+              "matchedMs": 51.814999997615814,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 0,
+              "priorityRegression": 0,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "immediate",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 13.859999984502792,
+            "p95": 13.859999984502792,
+            "p99": 13.859999984502792,
+            "max": 13.859999984502792
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 8.719999998807907,
+            "p95": 8.719999998807907,
+            "p99": 8.719999998807907,
+            "max": 8.719999998807907
+          },
+          "p95ActiveFrameMs": null,
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 25.555000007152557,
+            "p95": 25.555000007152557,
+            "p99": 25.555000007152557,
+            "max": 25.555000007152557
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 30.605000019073486,
+            "p95": 30.605000019073486,
+            "p99": 30.605000019073486,
+            "max": 30.605000019073486
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 35.45000001788139,
+            "p95": 35.45000001788139,
+            "p99": 35.45000001788139,
+            "max": 35.45000001788139
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 32.65999999642372,
+            "p95": 32.65999999642372,
+            "p99": 32.65999999642372,
+            "max": 32.65999999642372
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 1.4399999976158142,
+            "p95": 1.4399999976158142,
+            "p99": 1.4399999976158142,
+            "max": 1.4399999976158142
+          },
+          "inputObservations": 1,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": null,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": -0.5068030491493114,
+          "medianPairPriorityRegression": -0.3674832961662463,
+          "pairs": [
+            {
+              "inputEffect": null,
+              "matchedMs": 25.555000007152557,
+              "stockInput": {
+                "received": 0,
+                "confirmed": 0,
+                "offered": 0,
+                "coalesced": 0,
+                "markerCoverage": null,
+                "lag": null
+              },
+              "candidateInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 13.859999984502792
+              },
+              "inputCoveragePass": false,
+              "frameEffect": null,
+              "exactDurationRegression": -0.5068030491493114,
+              "priorityRegression": -0.3674832961662463,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "fixed-1",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 8.120000004768372,
+            "p95": 8.120000004768372,
+            "p99": 8.120000004768372,
+            "max": 8.120000004768372
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.950000017881393,
+            "p95": 7.950000017881393,
+            "p99": 7.950000017881393,
+            "max": 7.950000017881393
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.964999999999918,
+            "p95": 6.964999999999918,
+            "p99": 6.964999999999918,
+            "max": 6.964999999999918
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 722.6450000107288,
+            "p95": 722.6450000107288,
+            "p99": 722.6450000107288,
+            "max": 722.6450000107288
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 15.775000005960464,
+            "p95": 15.775000005960464,
+            "p99": 15.775000005960464,
+            "max": 15.775000005960464
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 472.580000013113,
+            "p95": 472.580000013113,
+            "p99": 472.580000013113,
+            "max": 472.580000013113
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 125.20500001311302,
+            "p95": 125.20500001311302,
+            "p99": 125.20500001311302,
+            "max": 125.20500001311302
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.7400000095367432,
+            "p95": 0.7400000095367432,
+            "p99": 0.7400000095367432,
+            "max": 0.7400000095367432
+          },
+          "inputObservations": 29,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.17958001583239205,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 12.946637075055104,
+          "medianPairPriorityRegression": 1.4248087544541068,
+          "pairs": [
+            {
+              "inputEffect": -0.17958001583239205,
+              "matchedMs": 51.814999997615814,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 8.145000010728836
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 12.946637075055104,
+              "priorityRegression": 1.4248087544541068,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "fixed-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 7.680000007152557,
+            "p95": 7.680000007152557,
+            "p99": 7.680000007152557,
+            "max": 7.680000007152557
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 8.084999978542328,
+            "p95": 8.084999978542328,
+            "p99": 8.084999978542328,
+            "max": 8.084999978542328
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.964999999999975,
+            "p95": 6.964999999999975,
+            "p99": 6.964999999999975,
+            "max": 6.964999999999975
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 174.85499998927116,
+            "p95": 174.85499998927116,
+            "p99": 174.85499998927116,
+            "max": 174.85499998927116
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 15.844999998807907,
+            "p95": 15.844999998807907,
+            "p99": 15.844999998807907,
+            "max": 15.844999998807907
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 120.42500001192093,
+            "p95": 120.42500001192093,
+            "p99": 120.42500001192093,
+            "max": 120.42500001192093
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 35.09000000357628,
+            "p95": 35.09000000357628,
+            "p99": 35.09000000357628,
+            "max": 35.09000000357628
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.75,
+            "p95": 0.75,
+            "p99": 0.75,
+            "max": 0.75
+          },
+          "inputObservations": 7,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.0637219402664521,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 2.3746019491907138,
+          "medianPairPriorityRegression": -0.32042219405331196,
+          "pairs": [
+            {
+              "inputEffect": -0.0637219402664521,
+              "matchedMs": 51.814999997615814,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 2,
+                "confirmed": 2,
+                "offered": 2,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 7.344999998807907
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 2.3746019491907138,
+              "priorityRegression": -0.32042219405331196,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "fixed-16",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 4.534999996423721,
+            "p95": 4.534999996423721,
+            "p99": 4.534999996423721,
+            "max": 4.534999996423721
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.794999986886978,
+            "p95": 7.794999986886978,
+            "p99": 7.794999986886978,
+            "max": 7.794999986886978
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.965000000000003,
+            "p95": 6.965000000000003,
+            "p99": 6.965000000000003,
+            "max": 6.965000000000003
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 50.63500002026558,
+            "p95": 50.63500002026558,
+            "p99": 50.63500002026558,
+            "max": 50.63500002026558
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.310000002384186,
+            "p95": 16.310000002384186,
+            "p99": 16.310000002384186,
+            "max": 16.310000002384186
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 37.03000000119209,
+            "p95": 37.03000000119209,
+            "p99": 37.03000000119209,
+            "max": 37.03000000119209
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 18.325000017881393,
+            "p95": 18.325000017881393,
+            "p99": 18.325000017881393,
+            "max": 18.325000017881393
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.8050000071525574,
+            "p95": 0.8050000071525574,
+            "p99": 0.8050000071525574,
+            "max": 0.8050000071525574
+          },
+          "inputObservations": 1,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 1,
+          "medianPairInputReduction": 0.3432295444401463,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": -0.022773327750738814,
+          "medianPairPriorityRegression": -0.645105063982455,
+          "pairs": [
+            {
+              "inputEffect": 0.3432295444401463,
+              "matchedMs": 50.63500002026558,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 4.534999996423721
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": -0.022773327750738814,
+              "priorityRegression": -0.645105063982455,
+              "passing": true
+            }
+          ]
+        },
+        {
+          "variant": "fixed-64",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 12.859999984502792,
+            "p95": 12.859999984502792,
+            "p99": 12.859999984502792,
+            "max": 12.859999984502792
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.580000013113022,
+            "p95": 7.580000013113022,
+            "p99": 7.580000013113022,
+            "max": 7.580000013113022
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.960000000000008,
+            "p95": 6.960000000000008,
+            "p99": 6.960000000000008,
+            "max": 6.960000000000008
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 41.224999994039536,
+            "p95": 41.224999994039536,
+            "p99": 41.224999994039536,
+            "max": 41.224999994039536
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 27.459999978542328,
+            "p95": 27.459999978542328,
+            "p99": 27.459999978542328,
+            "max": 27.459999978542328
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 32.125,
+            "p95": 32.125,
+            "p99": 32.125,
+            "max": 32.125
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 30.12999999523163,
+            "p95": 30.12999999523163,
+            "p99": 30.12999999523163,
+            "max": 30.12999999523163
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.7299999892711639,
+            "p95": 0.7299999892711639,
+            "p99": 0.7299999892711639,
+            "max": 0.7299999892711639
+          },
+          "inputObservations": 1,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.8624185347259401,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": -0.2043809708397869,
+          "medianPairPriorityRegression": -0.41648106902689075,
+          "pairs": [
+            {
+              "inputEffect": -0.8624185347259401,
+              "matchedMs": 41.224999994039536,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 12.859999984502792
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": -0.2043809708397869,
+              "priorityRegression": -0.41648106902689075,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-1",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 6.9000000059604645,
+            "p95": 6.9000000059604645,
+            "p99": 6.9000000059604645,
+            "max": 6.9000000059604645
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.924999982118607,
+            "p95": 7.924999982118607,
+            "p99": 7.924999982118607,
+            "max": 7.924999982118607
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.970000000000027,
+            "p95": 6.970000000000027,
+            "p99": 6.970000000000027,
+            "max": 6.970000000000027
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 306.02499997615814,
+            "p95": 306.02499997615814,
+            "p99": 306.02499997615814,
+            "max": 306.02499997615814
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 15.86499997973442,
+            "p95": 15.86499997973442,
+            "p99": 15.86499997973442,
+            "max": 15.86499997973442
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 243.1899999976158,
+            "p95": 243.1899999976158,
+            "p99": 243.1899999976158,
+            "max": 243.1899999976158
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 69.69499999284744,
+            "p95": 69.69499999284744,
+            "p99": 69.69499999284744,
+            "max": 69.69499999284744
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.7150000035762787,
+            "p95": 0.7150000035762787,
+            "p99": 0.7150000035762787,
+            "max": 0.7150000035762787
+          },
+          "inputObservations": 12,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.4228819719312362,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 4.9061082696176666,
+          "medianPairPriorityRegression": 0.34976275793008194,
+          "pairs": [
+            {
+              "inputEffect": 0.4228819719312362,
+              "matchedMs": 51.814999997615814,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 2,
+                "confirmed": 2,
+                "offered": 2,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 3.9849999845027924
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 4.9061082696176666,
+              "priorityRegression": 0.34976275793008194,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-2",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 7.589999973773956,
+            "p95": 7.589999973773956,
+            "p99": 7.589999973773956,
+            "max": 7.589999973773956
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.96000000834465,
+            "p95": 7.96000000834465,
+            "p99": 7.96000000834465,
+            "max": 7.96000000834465
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.960000000000036,
+            "p95": 6.960000000000036,
+            "p99": 6.960000000000036,
+            "max": 6.960000000000036
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 154.86500000953674,
+            "p95": 154.86500000953674,
+            "p99": 154.86500000953674,
+            "max": 154.86500000953674
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 15.884999990463257,
+            "p95": 15.884999990463257,
+            "p99": 15.884999990463257,
+            "max": 15.884999990463257
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 119.86500000953674,
+            "p95": 119.86500000953674,
+            "p99": 119.86500000953674,
+            "max": 119.86500000953674
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 41.87000000476837,
+            "p95": 41.87000000476837,
+            "p99": 41.87000000476837,
+            "max": 41.87000000476837
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.7249999940395355,
+            "p95": 0.7249999940395355,
+            "p99": 0.7249999940395355,
+            "max": 0.7249999940395355
+          },
+          "inputObservations": 5,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.09920347175432348,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 1.9888063305348376,
+          "medianPairPriorityRegression": -0.18911590950902368,
+          "pairs": [
+            {
+              "inputEffect": -0.09920347175432348,
+              "matchedMs": 51.814999997615814,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 2,
+                "confirmed": 2,
+                "offered": 2,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 7.589999973773956
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 1.9888063305348376,
+              "priorityRegression": -0.18911590950902368,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 8.13000002503395,
+            "p95": 8.13000002503395,
+            "p99": 8.13000002503395,
+            "max": 8.13000002503395
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.715000003576279,
+            "p95": 7.715000003576279,
+            "p99": 7.715000003576279,
+            "max": 7.715000003576279
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.964999999999975,
+            "p95": 6.964999999999975,
+            "p99": 6.964999999999975,
+            "max": 6.964999999999975
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 61.75,
+            "p95": 61.75,
+            "p99": 61.75,
+            "max": 61.75
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 11.949999988079071,
+            "p95": 11.949999988079071,
+            "p99": 11.949999988079071,
+            "max": 11.949999988079071
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 52.17499998211861,
+            "p95": 52.17499998211861,
+            "p99": 52.17499998211861,
+            "max": 52.17499998211861
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 24.125,
+            "p95": 24.125,
+            "p99": 24.125,
+            "max": 24.125
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.8349999785423279,
+            "p95": 0.8349999785423279,
+            "p99": 0.8349999785423279,
+            "max": 0.8349999785423279
+          },
+          "inputObservations": 2,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.17740767901960486,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0.19173984372944775,
+          "medianPairPriorityRegression": -0.5327781542663741,
+          "pairs": [
+            {
+              "inputEffect": -0.17740767901960486,
+              "matchedMs": 51.814999997615814,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 2,
+                "confirmed": 2,
+                "offered": 2,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 8.13000002503395
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 0.19173984372944775,
+              "priorityRegression": -0.5327781542663741,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-6",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 6.524999976158142,
+            "p95": 6.524999976158142,
+            "p99": 6.524999976158142,
+            "max": 6.524999976158142
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.950000017881393,
+            "p95": 7.950000017881393,
+            "p99": 7.950000017881393,
+            "max": 7.950000017881393
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.9550000000000125,
+            "p95": 6.9550000000000125,
+            "p99": 6.9550000000000125,
+            "max": 6.9550000000000125
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 50.3299999833107,
+            "p95": 50.3299999833107,
+            "p99": 50.3299999833107,
+            "max": 50.3299999833107
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.5,
+            "p95": 16.5,
+            "p99": 16.5,
+            "max": 16.5
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 42.889999985694885,
+            "p95": 42.889999985694885,
+            "p99": 42.889999985694885,
+            "max": 42.889999985694885
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 18.689999997615814,
+            "p95": 18.689999997615814,
+            "p99": 18.689999997615814,
+            "max": 18.689999997615814
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.8349999785423279,
+            "p95": 0.8349999785423279,
+            "p99": 0.8349999785423279,
+            "max": 0.8349999785423279
+          },
+          "inputObservations": 1,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.055032588699253704,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": -0.028659654817590363,
+          "medianPairPriorityRegression": -0.6380362157244549,
+          "pairs": [
+            {
+              "inputEffect": 0.055032588699253704,
+              "matchedMs": 50.3299999833107,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.524999976158142
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": -0.028659654817590363,
+              "priorityRegression": -0.6380362157244549,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "priority-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 7.5,
+            "p95": 7.5,
+            "p99": 7.5,
+            "max": 7.5
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 7.934999972581863,
+            "p95": 7.934999972581863,
+            "p99": 7.934999972581863,
+            "max": 7.934999972581863
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.965000000000003,
+            "p95": 6.965000000000003,
+            "p99": 6.965000000000003,
+            "max": 6.965000000000003
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 71.5750000178814,
+            "p95": 71.5750000178814,
+            "p99": 71.5750000178814,
+            "max": 71.5750000178814
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.035000026226044,
+            "p95": 16.035000026226044,
+            "p99": 16.035000026226044,
+            "max": 16.035000026226044
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 57.10000002384186,
+            "p95": 57.10000002384186,
+            "p99": 57.10000002384186,
+            "max": 57.10000002384186
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 28.42500001192093,
+            "p95": 28.42500001192093,
+            "p99": 28.42500001192093,
+            "max": 28.42500001192093
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 8708,
+            "p95": 8708,
+            "p99": 8708,
+            "max": 8708
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 0.6800000071525574,
+            "p95": 0.6800000071525574,
+            "p99": 0.6800000071525574,
+            "max": 0.6800000071525574
+          },
+          "inputObservations": 3,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.0861694422455011,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": 0.3813567503845374,
+          "medianPairPriorityRegression": -0.44950130692028867,
+          "pairs": [
+            {
+              "inputEffect": -0.0861694422455011,
+              "matchedMs": 51.814999997615814,
+              "stockInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 6.905000001192093
+              },
+              "candidateInput": {
+                "received": 1,
+                "confirmed": 1,
+                "offered": 1,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 7.5
+              },
+              "inputCoveragePass": true,
+              "frameEffect": null,
+              "exactDurationRegression": 0.3813567503845374,
+              "priorityRegression": -0.44950130692028867,
+              "passing": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mixed-192",
+      "count": 192,
+      "source": "mixed",
+      "arrival": "burst",
+      "phase": "warm",
+      "variants": [
+        {
+          "variant": "stock",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 32.18499997258186,
+            "p95": 32.18499997258186,
+            "p99": 32.18499997258186,
+            "max": 32.18499997258186
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 11.459999978542328,
+            "p95": 11.459999978542328,
+            "p99": 11.459999978542328,
+            "max": 11.459999978542328
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.990000000000009,
+            "p95": 6.990000000000009,
+            "p99": 6.990000000000009,
+            "max": 6.990000000000009
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 269.8600000143051,
+            "p95": 269.8600000143051,
+            "p99": 269.8600000143051,
+            "max": 269.8600000143051
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.985000014305115,
+            "p95": 16.985000014305115,
+            "p99": 16.985000014305115,
+            "max": 16.985000014305115
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 169.1899999976158,
+            "p95": 169.1899999976158,
+            "p99": 169.1899999976158,
+            "max": 169.1899999976158
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 269.4549999833107,
+            "p95": 269.4549999833107,
+            "p99": 269.4549999833107,
+            "max": 269.4549999833107
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 46.900000005960464,
+            "p95": 46.900000005960464,
+            "p99": 46.900000005960464,
+            "max": 46.900000005960464
+          },
+          "inputObservations": 10,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 44,
+            "unreceived": 0,
+            "coalesced": 1
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0,
+          "medianPairMissReduction": 0,
+          "medianPairCompletionRegression": 0,
+          "medianPairPriorityRegression": 0,
+          "pairs": [
+            {
+              "inputEffect": 0,
+              "matchedMs": 269.8600000143051,
+              "stockInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0,
+              "exactDurationRegression": 0,
+              "priorityRegression": 0,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "immediate",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 29.394999980926514,
+            "p95": 29.394999980926514,
+            "p99": 29.394999980926514,
+            "max": 29.394999980926514
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 9.76000002026558,
+            "p95": 9.76000002026558,
+            "p99": 9.76000002026558,
+            "max": 9.76000002026558
+          },
+          "p95ActiveFrameMs": null,
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 101.2999999821186,
+            "p95": 101.2999999821186,
+            "p99": 101.2999999821186,
+            "max": 101.2999999821186
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 110.61500000953674,
+            "p95": 110.61500000953674,
+            "p99": 110.61500000953674,
+            "max": 110.61500000953674
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 125.06999999284744,
+            "p95": 125.06999999284744,
+            "p99": 125.06999999284744,
+            "max": 125.06999999284744
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 123.72999998927116,
+            "p95": 123.72999998927116,
+            "p99": 123.72999998927116,
+            "max": 123.72999998927116
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 25.219999998807907,
+            "p95": 25.219999998807907,
+            "p99": 25.219999998807907,
+            "max": 25.219999998807907
+          },
+          "inputObservations": 1,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 42,
+            "unreceived": 0,
+            "coalesced": 3
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.08668634438502805,
+          "medianPairMissReduction": null,
+          "medianPairCompletionRegression": -0.6246201735094169,
+          "medianPairPriorityRegression": -0.5408138650352206,
+          "pairs": [
+            {
+              "inputEffect": 0.08668634438502805,
+              "matchedMs": 101.2999999821186,
+              "stockInput": {
+                "received": 4,
+                "confirmed": 3,
+                "offered": 4,
+                "coalesced": 1,
+                "markerCoverage": 0.75,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 4,
+                "confirmed": 1,
+                "offered": 4,
+                "coalesced": 3,
+                "markerCoverage": 0.25,
+                "lag": 29.394999980926514
+              },
+              "inputCoveragePass": false,
+              "frameEffect": null,
+              "exactDurationRegression": -0.6246201735094169,
+              "priorityRegression": -0.5408138650352206,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "fixed-1",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 11.234999984502792,
+            "p95": 11.234999984502792,
+            "p99": 11.234999984502792,
+            "max": 11.234999984502792
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 11.234999984502792,
+            "p95": 11.234999984502792,
+            "p99": 11.234999984502792,
+            "max": 11.234999984502792
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.990000000000009,
+            "p95": 6.990000000000009,
+            "p99": 6.990000000000009,
+            "max": 6.990000000000009
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 1497.8199999928474,
+            "p95": 1497.8199999928474,
+            "p99": 1497.8199999928474,
+            "max": 1497.8199999928474
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.234999984502792,
+            "p95": 16.234999984502792,
+            "p99": 16.234999984502792,
+            "max": 16.234999984502792
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 531.0299999713898,
+            "p95": 531.0299999713898,
+            "p99": 531.0299999713898,
+            "max": 531.0299999713898
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 153.4399999976158,
+            "p95": 153.4399999976158,
+            "p99": 153.4399999976158,
+            "max": 153.4399999976158
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 23.41499999165535,
+            "p95": 23.41499999165535,
+            "p99": 23.41499999165535,
+            "max": 23.41499999165535
+          },
+          "inputObservations": 45,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.16762466850148042,
+          "medianPairMissReduction": 0.8672985781990521,
+          "medianPairCompletionRegression": 4.550359445317754,
+          "medianPairPriorityRegression": -0.43055426691982157,
+          "pairs": [
+            {
+              "inputEffect": 0.16762466850148042,
+              "matchedMs": 269.8600000143051,
+              "stockInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 10,
+                "confirmed": 10,
+                "offered": 10,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 26.790000021457672
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.8672985781990521,
+              "exactDurationRegression": 4.550359445317754,
+              "priorityRegression": -0.43055426691982157,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "fixed-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 26.799999982118607,
+            "p95": 26.799999982118607,
+            "p99": 26.799999982118607,
+            "max": 26.799999982118607
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 11.015000015497208,
+            "p95": 11.015000015497208,
+            "p99": 11.015000015497208,
+            "max": 11.015000015497208
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.9950000000000045,
+            "p95": 6.9950000000000045,
+            "p99": 6.9950000000000045,
+            "max": 6.9950000000000045
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 463.7099999785423,
+            "p95": 463.7099999785423,
+            "p99": 463.7099999785423,
+            "max": 463.7099999785423
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 63.54999998211861,
+            "p95": 63.54999998211861,
+            "p99": 63.54999998211861,
+            "max": 63.54999998211861
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 196.4549999833107,
+            "p95": 196.4549999833107,
+            "p99": 196.4549999833107,
+            "max": 196.4549999833107
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 116.71499997377396,
+            "p95": 116.71499997377396,
+            "p99": 116.71499997377396,
+            "max": 116.71499997377396
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 44.07499998807907,
+            "p95": 44.07499998807907,
+            "p99": 44.07499998807907,
+            "max": 44.07499998807907
+          },
+          "inputObservations": 18,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 44,
+            "unreceived": 0,
+            "coalesced": 1
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.16731396597951512,
+          "medianPairMissReduction": 0.5,
+          "medianPairCompletionRegression": 0.7183354330169767,
+          "medianPairPriorityRegression": -0.5668478967508379,
+          "pairs": [
+            {
+              "inputEffect": 0.16731396597951512,
+              "matchedMs": 269.8600000143051,
+              "stockInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 26.799999982118607
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.5,
+              "exactDurationRegression": 0.7183354330169767,
+              "priorityRegression": -0.5668478967508379,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "fixed-16",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 35.51500001549721,
+            "p95": 35.51500001549721,
+            "p99": 35.51500001549721,
+            "max": 35.51500001549721
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 12.324999988079071,
+            "p95": 12.324999988079071,
+            "p99": 12.324999988079071,
+            "max": 12.324999988079071
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 48.59500000000003,
+            "p95": 48.59500000000003,
+            "p99": 48.59500000000003,
+            "max": 48.59500000000003
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 196.39500001072884,
+            "p95": 196.39500001072884,
+            "p99": 196.39500001072884,
+            "max": 196.39500001072884
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 49.185000002384186,
+            "p95": 49.185000002384186,
+            "p99": 49.185000002384186,
+            "max": 49.185000002384186
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 115.19499999284744,
+            "p95": 115.19499999284744,
+            "p99": 115.19499999284744,
+            "max": 115.19499999284744
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 62.30999997258186,
+            "p95": 62.30999997258186,
+            "p99": 62.30999997258186,
+            "max": 62.30999997258186
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 28.354999989271164,
+            "p95": 28.354999989271164,
+            "p99": 28.354999989271164,
+            "max": 28.354999989271164
+          },
+          "inputObservations": 8,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.10346434816691452,
+          "medianPairMissReduction": -3.666666666666666,
+          "medianPairCompletionRegression": -0.27223375083258705,
+          "medianPairPriorityRegression": -0.768755450904822,
+          "pairs": [
+            {
+              "inputEffect": -0.10346434816691452,
+              "matchedMs": 196.39500001072884,
+              "stockInput": {
+                "received": 8,
+                "confirmed": 7,
+                "offered": 8,
+                "coalesced": 1,
+                "markerCoverage": 0.875,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 8,
+                "confirmed": 8,
+                "offered": 8,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 35.51500001549721
+              },
+              "inputCoveragePass": true,
+              "frameEffect": -3.666666666666666,
+              "exactDurationRegression": -0.27223375083258705,
+              "priorityRegression": -0.768755450904822,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "fixed-64",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 48.88499999046326,
+            "p95": 48.88499999046326,
+            "p99": 48.88499999046326,
+            "max": 48.88499999046326
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 13.840000003576279,
+            "p95": 13.840000003576279,
+            "p99": 13.840000003576279,
+            "max": 13.840000003576279
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 83.32,
+            "p95": 83.32,
+            "p99": 83.32,
+            "max": 83.32
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 167.3550000190735,
+            "p95": 167.3550000190735,
+            "p99": 167.3550000190735,
+            "max": 167.3550000190735
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 80.4500000178814,
+            "p95": 80.4500000178814,
+            "p99": 80.4500000178814,
+            "max": 80.4500000178814
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 98.90999999642372,
+            "p95": 98.90999999642372,
+            "p99": 98.90999999642372,
+            "max": 98.90999999642372
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 96.75500002503395,
+            "p95": 96.75500002503395,
+            "p99": 96.75500002503395,
+            "max": 96.75500002503395
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 35.685000002384186,
+            "p95": 35.685000002384186,
+            "p99": 35.685000002384186,
+            "max": 35.685000002384186
+          },
+          "inputObservations": 5,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 43,
+            "unreceived": 0,
+            "coalesced": 2
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": -0.5188752534443991,
+          "medianPairMissReduction": -8.333333333333334,
+          "medianPairCompletionRegression": -0.3798451048313862,
+          "medianPairPriorityRegression": -0.6409233451558639,
+          "pairs": [
+            {
+              "inputEffect": -0.5188752534443991,
+              "matchedMs": 167.3550000190735,
+              "stockInput": {
+                "received": 6,
+                "confirmed": 5,
+                "offered": 6,
+                "coalesced": 1,
+                "markerCoverage": 0.8333333333333334,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 7,
+                "confirmed": 5,
+                "offered": 7,
+                "coalesced": 2,
+                "markerCoverage": 0.7142857142857143,
+                "lag": 48.88499999046326
+              },
+              "inputCoveragePass": false,
+              "frameEffect": -8.333333333333334,
+              "exactDurationRegression": -0.3798451048313862,
+              "priorityRegression": -0.6409233451558639,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-1",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 9.819999992847443,
+            "p95": 9.819999992847443,
+            "p99": 9.819999992847443,
+            "max": 9.819999992847443
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 9.819999992847443,
+            "p95": 9.819999992847443,
+            "p99": 9.819999992847443,
+            "max": 9.819999992847443
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.964999999999918,
+            "p95": 6.964999999999918,
+            "p99": 6.964999999999918,
+            "max": 6.964999999999918
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 1300.0250000059605,
+            "p95": 1300.0250000059605,
+            "p99": 1300.0250000059605,
+            "max": 1300.0250000059605
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.310000002384186,
+            "p95": 16.310000002384186,
+            "p99": 16.310000002384186,
+            "max": 16.310000002384186
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 465.705000013113,
+            "p95": 465.705000013113,
+            "p99": 465.705000013113,
+            "max": 465.705000013113
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 153.42500001192093,
+            "p95": 153.42500001192093,
+            "p99": 153.42500001192093,
+            "max": 153.42500001192093
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 25.139999985694885,
+            "p95": 25.139999985694885,
+            "p99": 25.139999985694885,
+            "max": 25.139999985694885
+          },
+          "inputObservations": 45,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.022992076444456135,
+          "medianPairMissReduction": 0.8469945355191257,
+          "medianPairCompletionRegression": 3.8174053210444194,
+          "medianPairPriorityRegression": -0.43060993478902354,
+          "pairs": [
+            {
+              "inputEffect": 0.022992076444456135,
+              "matchedMs": 269.8600000143051,
+              "stockInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 11,
+                "confirmed": 11,
+                "offered": 11,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 31.444999992847443
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.8469945355191257,
+              "exactDurationRegression": 3.8174053210444194,
+              "priorityRegression": -0.43060993478902354,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-2",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 9.83500000834465,
+            "p95": 9.83500000834465,
+            "p99": 9.83500000834465,
+            "max": 9.83500000834465
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 9.709999978542328,
+            "p95": 9.709999978542328,
+            "p99": 9.709999978542328,
+            "max": 9.709999978542328
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.965000000000032,
+            "p95": 6.965000000000032,
+            "p99": 6.965000000000032,
+            "max": 6.965000000000032
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 662.2150000035763,
+            "p95": 662.2150000035763,
+            "p99": 662.2150000035763,
+            "max": 662.2150000035763
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 16.444999992847443,
+            "p95": 16.444999992847443,
+            "p99": 16.444999992847443,
+            "max": 16.444999992847443
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 265.22999998927116,
+            "p95": 265.22999998927116,
+            "p99": 265.22999998927116,
+            "max": 265.22999998927116
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 98.45500001311302,
+            "p95": 98.45500001311302,
+            "p99": 98.45500001311302,
+            "max": 98.45500001311302
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 25.694999992847443,
+            "p95": 25.694999992847443,
+            "p99": 25.694999992847443,
+            "max": 25.694999992847443
+          },
+          "inputObservations": 27,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.3882243276560645,
+          "medianPairMissReduction": 0.6923076923076922,
+          "medianPairCompletionRegression": 1.4539205512801923,
+          "medianPairPriorityRegression": -0.6346143140071216,
+          "pairs": [
+            {
+              "inputEffect": 0.3882243276560645,
+              "matchedMs": 269.8600000143051,
+              "stockInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 11,
+                "confirmed": 11,
+                "offered": 11,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 19.689999997615814
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.6923076923076922,
+              "exactDurationRegression": 1.4539205512801923,
+              "priorityRegression": -0.6346143140071216,
+              "passing": false
+            }
+          ]
+        },
+        {
+          "variant": "time-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 17.21000000834465,
+            "p95": 17.21000000834465,
+            "p99": 17.21000000834465,
+            "max": 17.21000000834465
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 8.895000010728836,
+            "p95": 8.895000010728836,
+            "p99": 8.895000010728836,
+            "max": 8.895000010728836
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.970000000000027,
+            "p95": 6.970000000000027,
+            "p99": 6.970000000000027,
+            "max": 6.970000000000027
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 274.6100000143051,
+            "p95": 274.6100000143051,
+            "p99": 274.6100000143051,
+            "max": 274.6100000143051
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 39.310000002384186,
+            "p95": 39.310000002384186,
+            "p99": 39.310000002384186,
+            "max": 39.310000002384186
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 146.80500000715256,
+            "p95": 146.80500000715256,
+            "p99": 146.80500000715256,
+            "max": 146.80500000715256
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 84.97500002384186,
+            "p95": 84.97500002384186,
+            "p99": 84.97500002384186,
+            "max": 84.97500002384186
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 25.71500000357628,
+            "p95": 25.71500000357628,
+            "p99": 25.71500000357628,
+            "max": 25.71500000357628
+          },
+          "inputObservations": 11,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 1,
+          "medianPairInputReduction": 0.4652788558954262,
+          "medianPairMissReduction": 0.17647058823529407,
+          "medianPairCompletionRegression": 0.017601719409131356,
+          "medianPairPriorityRegression": -0.6846412201328422,
+          "pairs": [
+            {
+              "inputEffect": 0.4652788558954262,
+              "matchedMs": 269.8600000143051,
+              "stockInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 11,
+                "confirmed": 11,
+                "offered": 11,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 17.21000000834465
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.17647058823529407,
+              "exactDurationRegression": 0.017601719409131356,
+              "priorityRegression": -0.6846412201328422,
+              "passing": true
+            }
+          ]
+        },
+        {
+          "variant": "time-6",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 16.6700000166893,
+            "p95": 16.6700000166893,
+            "p99": 16.6700000166893,
+            "max": 16.6700000166893
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 9.564999997615814,
+            "p95": 9.564999997615814,
+            "p99": 9.564999997615814,
+            "max": 9.564999997615814
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 6.960000000000036,
+            "p95": 6.960000000000036,
+            "p99": 6.960000000000036,
+            "max": 6.960000000000036
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 198.7049999833107,
+            "p95": 198.7049999833107,
+            "p99": 198.7049999833107,
+            "max": 198.7049999833107
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 40.40999999642372,
+            "p95": 40.40999999642372,
+            "p99": 40.40999999642372,
+            "max": 40.40999999642372
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 119.7199999988079,
+            "p95": 119.7199999988079,
+            "p99": 119.7199999988079,
+            "max": 119.7199999988079
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 77.85499998927116,
+            "p95": 77.85499998927116,
+            "p99": 77.85499998927116,
+            "max": 77.85499998927116
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 26.169999986886978,
+            "p95": 26.169999986886978,
+            "p99": 26.169999986886978,
+            "max": 26.169999986886978
+          },
+          "inputObservations": 7,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 1,
+          "medianPairInputReduction": 0.48205685782537405,
+          "medianPairMissReduction": -0.2173913043478261,
+          "medianPairCompletionRegression": -0.26367375686364236,
+          "medianPairPriorityRegression": -0.7110649273752824,
+          "pairs": [
+            {
+              "inputEffect": 0.48205685782537405,
+              "matchedMs": 198.7049999833107,
+              "stockInput": {
+                "received": 8,
+                "confirmed": 7,
+                "offered": 8,
+                "coalesced": 1,
+                "markerCoverage": 0.875,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 7,
+                "confirmed": 7,
+                "offered": 7,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 16.6700000166893
+              },
+              "inputCoveragePass": true,
+              "frameEffect": -0.2173913043478261,
+              "exactDurationRegression": -0.26367375686364236,
+              "priorityRegression": -0.7110649273752824,
+              "passing": true
+            }
+          ]
+        },
+        {
+          "variant": "priority-4",
+          "completed": 1,
+          "failed": 0,
+          "p95ActiveInputMs": {
+            "n": 1,
+            "p50": 12.209999978542328,
+            "p95": 12.209999978542328,
+            "p99": 12.209999978542328,
+            "max": 12.209999978542328
+          },
+          "p95OfferedWindowInputMs": {
+            "n": 1,
+            "p50": 11.525000005960464,
+            "p95": 11.525000005960464,
+            "p99": 11.525000005960464,
+            "max": 11.525000005960464
+          },
+          "p95ActiveFrameMs": {
+            "n": 1,
+            "p50": 7.0049999999999955,
+            "p95": 7.0049999999999955,
+            "p99": 7.0049999999999955,
+            "max": 7.0049999999999955
+          },
+          "overallReadyMs": {
+            "n": 1,
+            "p50": 857.994999974966,
+            "p95": 857.994999974966,
+            "p99": 857.994999974966,
+            "max": 857.994999974966
+          },
+          "firstVisibleMs": {
+            "n": 1,
+            "p50": 40.439999997615814,
+            "p95": 40.439999997615814,
+            "p99": 40.439999997615814,
+            "max": 40.439999997615814
+          },
+          "lastOfExpectedVisibleMs": {
+            "n": 1,
+            "p50": 272.1899999976158,
+            "p95": 272.1899999976158,
+            "p99": 272.1899999976158,
+            "max": 272.1899999976158
+          },
+          "expectedVisibleCount": 64,
+          "priorityP95ReadyMs": {
+            "n": 1,
+            "p50": 91.32499998807907,
+            "p95": 91.32499998807907,
+            "p99": 91.32499998807907,
+            "max": 91.32499998807907
+          },
+          "readyQueuePeakBytes": {
+            "n": 1,
+            "p50": 15430,
+            "p95": 15430,
+            "p99": 15430,
+            "max": 15430
+          },
+          "maxIndivisibleCpuMs": {
+            "n": 1,
+            "p50": 26.28999999165535,
+            "p95": 26.28999999165535,
+            "p99": 26.28999999165535,
+            "max": 26.28999999165535
+          },
+          "inputObservations": 35,
+          "offeredWindowCoverage": {
+            "offered": 45,
+            "received": 45,
+            "confirmed": 45,
+            "unreceived": 0,
+            "coalesced": 0
+          },
+          "passingBlocks": 0,
+          "medianPairInputReduction": 0.20925897034140006,
+          "medianPairMissReduction": 0.7627118644067797,
+          "medianPairCompletionRegression": 2.179407840841489,
+          "medianPairPriorityRegression": -0.661075133162363,
+          "pairs": [
+            {
+              "inputEffect": 0.20925897034140006,
+              "matchedMs": 269.8600000143051,
+              "stockInput": {
+                "received": 11,
+                "confirmed": 10,
+                "offered": 11,
+                "coalesced": 1,
+                "markerCoverage": 0.9090909090909091,
+                "lag": 32.18499997258186
+              },
+              "candidateInput": {
+                "received": 10,
+                "confirmed": 10,
+                "offered": 10,
+                "coalesced": 0,
+                "markerCoverage": 1,
+                "lag": 25.450000017881393
+              },
+              "inputCoveragePass": true,
+              "frameEffect": 0.7627118644067797,
+              "exactDurationRegression": 2.179407840841489,
+              "priorityRegression": -0.661075133162363,
+              "passing": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "lifecycle": null
+}
