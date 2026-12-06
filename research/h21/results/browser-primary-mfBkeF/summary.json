@@ -1,0 +1,366 @@
+{
+  "decision": "inconclusive",
+  "reason": "Wave A H27 candidate regression gate pending",
+  "scenarios": [
+    {
+      "scenario": "recipe-knight",
+      "phase": [
+        {
+          "phase": "cold",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 22.599999994039536,
+              "p95Ms": null,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 16.900000005960464,
+              "p95Ms": null,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1.3439490452267935,
+          "timingGate": null,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            1.1301775140416066,
+            1.5799999992052713
+          ]
+        },
+        {
+          "phase": "warm",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 6.700000017881393,
+              "p95Ms": 12.900000005960464,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 3.800000011920929,
+              "p95Ms": 11.699999988079071,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1.789473681733879,
+          "timingGate": true,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            1.641025640045946,
+            1.842105257379051
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "recipe-owl",
+      "phase": [
+        {
+          "phase": "cold",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 5.9000000059604645,
+              "p95Ms": null,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 5.700000017881393,
+              "p95Ms": null,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 0.9821428581882192,
+          "timingGate": null,
+          "wonBlocks": 2,
+          "pairs": 7,
+          "ratioRange": [
+            0.9253731300794195,
+            1.0727272738109936
+          ]
+        },
+        {
+          "phase": "warm",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 0.20000001788139343,
+              "p95Ms": 0.4000000059604645,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 0.19999998807907104,
+              "p95Ms": 0.30000001192092896,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1,
+          "timingGate": false,
+          "wonBlocks": 3,
+          "pairs": 7,
+          "ratioRange": [
+            1,
+            1.0000001490116208
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "recipe-combined",
+      "phase": [
+        {
+          "phase": "cold",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 52.5,
+              "p95Ms": null,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 47.5,
+              "p95Ms": null,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1.1139240507443338,
+          "timingGate": null,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            1.045643153262716,
+            1.2666666665296444
+          ]
+        },
+        {
+          "phase": "warm",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 24.399999976158142,
+              "p95Ms": 28.099999994039536,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 20.599999994039536,
+              "p95Ms": 23,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1.1796116482521588,
+          "timingGate": true,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            1.1609756103376063,
+            1.225490195720368
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "sparse-2",
+      "phase": [
+        {
+          "phase": "cold",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 65.59999999403954,
+              "p95Ms": null,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 22.600000023841858,
+              "p95Ms": null,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 2.9026548639307457,
+          "timingGate": null,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            2.6594827607579696,
+            3.171052629136698
+          ]
+        },
+        {
+          "phase": "warm",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 38.70000001788139,
+              "p95Ms": 44.099999994039536,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 13.699999988079071,
+              "p95Ms": 14.400000005960464,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 2.8382352949232894,
+          "timingGate": true,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            2.75,
+            3.0441176488312367
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "sparse-4",
+      "phase": [
+        {
+          "phase": "cold",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 40,
+              "p95Ms": null,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 23,
+              "p95Ms": null,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1.7467248926482606,
+          "timingGate": null,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            1.6175115191297778,
+            1.7608695652173914
+          ]
+        },
+        {
+          "phase": "warm",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 17.30000001192093,
+              "p95Ms": 20.299999982118607,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 6.5999999940395355,
+              "p95Ms": 7.9000000059604645,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 2.6153846153846154,
+          "timingGate": true,
+          "wonBlocks": 7,
+          "pairs": 7,
+          "ratioRange": [
+            2.5454545495595484,
+            2.7812499946157914
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "control-dense",
+      "phase": [
+        {
+          "phase": "cold",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 6.100000023841858,
+              "p95Ms": null,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 7,
+              "p50Ms": 6.300000011920929,
+              "p95Ms": null,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1.016666665673256,
+          "timingGate": null,
+          "wonBlocks": 5,
+          "pairs": 7,
+          "ratioRange": [
+            0.8805970173817909,
+            1.0701754394220404
+          ]
+        },
+        {
+          "phase": "warm",
+          "metrics": {
+            "string": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 1,
+              "p95Ms": 1.399999976158142,
+              "p99Ms": null
+            },
+            "packed-number": {
+              "blocks": 7,
+              "samples": 308,
+              "p50Ms": 1,
+              "p95Ms": 1.300000011920929,
+              "p99Ms": null
+            }
+          },
+          "medianPairedRatio": 1,
+          "timingGate": false,
+          "wonBlocks": 1,
+          "pairs": 7,
+          "ratioRange": [
+            1,
+            1.0999999940395355
+          ]
+        }
+      ]
+    }
+  ],
+  "unavailable": {
+    "readiness": "Geometry/compile result is returned to browser JS; upload and actual draw excluded",
+    "p99": "Insufficient independent samples",
+    "gc": "Separate profile mode",
+    "memory": "Separate profile/churn modes"
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "study": "H21",
+  "exploratory": true,
+  "mode": "pilot",
+  "blocks": 7,
+  "trials": 5,
+  "versions": [
+    "string",
+    "precomputed",
+    "number",
+    "bigint",
+    "nested",
+    "hash"
+  ],
+  "timer": "performance.now()",
+  "timerUnit": "ms",
+  "phase": "warm process, new Map per replay after equivalent priming",
+  "rows": [
+    {
+      "name": "black-gold-knight",
+      "domain": "recipe-part",
+      "input": {
+        "asset": "black-gold-knight",
+        "inputSha256": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+        "metrics": {
+          "parts": 18,
+          "voxels": 40143,
+          "candidateCells": 41901,
+          "meshingCells": 64938
+        }
+      },
+      "mapCount": 18,
+      "counts": {
+        "has": 41901,
+        "set": 41901,
+        "values": 18
+      },
+      "readHits": 1758,
+      "readMisses": 40143,
+      "traceSha256": "63cd04a95e535b18f79577a2a92af2c808a25022e84db9a1fdab157952c2721a"
+    },
+    {
+      "name": "copper-owl",
+      "domain": "recipe-part",
+      "input": {
+        "asset": "copper-owl",
+        "inputSha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+        "metrics": {
+          "parts": 8,
+          "voxels": 383,
+          "candidateCells": 790,
+          "meshingCells": 861
+        }
+      },
+      "mapCount": 8,
+      "counts": {
+        "has": 402,
+        "set": 402,
+        "values": 8
+      },
+      "readHits": 19,
+      "readMisses": 383,
+      "traceSha256": "a71a1e3bbe2b12c7eb186f5bc96e142b3516b6bfe9e633696d0009973a667131"
+    },
+    {
+      "name": "sparse-terrain-islands-2",
+      "domain": "sparse-greedy",
+      "input": {
+        "voxels": 4800,
+        "digest": "0277d6117f502d0225cfe8d414125127f7975715ac223de907f45f3c6ceb492e",
+        "sourceFixture": "scripts/greedy-fixtures.mjs:sparse-32",
+        "seed": 417,
+        "copies": 2,
+        "stepX": 512
+      },
+      "mapCount": 1,
+      "counts": {
+        "set": 4800,
+        "get": 508810
+      },
+      "readHits": 34310,
+      "readMisses": 474500,
+      "traceSha256": "f47e7f1d72b0d114fc2c541c39cc6943736ca0ad9955449602a97b5fe42f4b38"
+    },
+    {
+      "name": "sparse-terrain-islands-4",
+      "domain": "sparse-greedy",
+      "input": {
+        "voxels": 9600,
+        "digest": "0e3f84730a44a522b96c987c312a6c1a5df6f98ba8d69d3ef8a2194efe5ba5bc",
+        "sourceFixture": "scripts/greedy-fixtures.mjs:sparse-32",
+        "seed": 417,
+        "copies": 4,
+        "stepX": 512
+      },
+      "mapCount": 1,
+      "counts": {
+        "set": 9600,
+        "get": 189588
+      },
+      "readHits": 85900,
+      "readMisses": 103688,
+      "traceSha256": "0c4b759ef6f1c83600384278edfa9ea01113bd7ef2682934353edd4a19292114"
+    },
+    {
+      "name": "synthetic-1000",
+      "domain": "synthetic",
+      "input": {
+        "count": 1000,
+        "cardinality": 100,
+        "seed": 417,
+        "hitPercent": 0,
+        "skewed": false
+      },
+      "mapCount": 1,
+      "counts": {
+        "set": 100,
+        "get": 900
+      },
+      "readHits": 0,
+      "readMisses": 900,
+      "traceSha256": "b85ab67e596c351ba7d7fce9e054e0783ea25d9d7fcfd250d27121ee3403f111"
+    },
+    {
+      "name": "synthetic-10000",
+      "domain": "synthetic",
+      "input": {
+        "count": 10000,
+        "cardinality": 1000,
+        "seed": 417,
+        "hitPercent": 50,
+        "skewed": true
+      },
+      "mapCount": 1,
+      "counts": {
+        "set": 1000,
+        "get": 9000
+      },
+      "readHits": 4497,
+      "readMisses": 4503,
+      "traceSha256": "9ff18fca5546aa8020f1d636058f4d5df98fd02fd97e8151d2e959b95cdf0a69"
+    }
+  ]
+}

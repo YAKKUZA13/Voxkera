@@ -1,0 +1,78 @@
+{
+  "environment": {
+    "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+    "platform": "win32",
+    "node": "v24.13.0",
+    "v8": "13.6.233.17-node.37",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics        ",
+    "threads": 32
+  },
+  "capacity": 256,
+  "blocks": 7,
+  "reports": [
+    {
+      "cardinality": 64,
+      "replacements": 8192,
+      "operations": 41025,
+      "status": {
+        "entries": 64,
+        "dictionarySize": 64,
+        "peak": 64,
+        "fallback": 0,
+        "idsIssued": 8256
+      },
+      "disposed": {
+        "entries": 0,
+        "dictionarySize": 0,
+        "peak": 64,
+        "fallback": 0,
+        "idsIssued": 8256
+      },
+      "medianPairedRatio": 0.8103607770582821,
+      "wonBlocks": 1
+    },
+    {
+      "cardinality": 256,
+      "replacements": 8192,
+      "operations": 41217,
+      "status": {
+        "entries": 256,
+        "dictionarySize": 256,
+        "peak": 256,
+        "fallback": 0,
+        "idsIssued": 8448
+      },
+      "disposed": {
+        "entries": 0,
+        "dictionarySize": 0,
+        "peak": 256,
+        "fallback": 0,
+        "idsIssued": 8448
+      },
+      "medianPairedRatio": 0.7694519804666311,
+      "wonBlocks": 0
+    },
+    {
+      "cardinality": 4096,
+      "replacements": 8192,
+      "operations": 45057,
+      "status": {
+        "entries": 4096,
+        "dictionarySize": 256,
+        "peak": 256,
+        "fallback": 11520,
+        "idsIssued": 768
+      },
+      "disposed": {
+        "entries": 0,
+        "dictionarySize": 0,
+        "peak": 256,
+        "fallback": 11520,
+        "idsIssued": 768
+      },
+      "medianPairedRatio": 0.8384026354503309,
+      "wonBlocks": 1
+    }
+  ],
+  "status": "exploratory Node churn replay; no browser timing or heap comparison for this variant"
+}

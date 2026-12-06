@@ -1,0 +1,91 @@
+{
+  "study": "H21",
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "dirty": "?? research/h21/",
+  "lockfile": "bfb717de3e52684bc49058309984e6fe80d16c3bcfe3adf1933b887470562195",
+  "mode": "primary",
+  "blocks": 7,
+  "durationMs": 600000,
+  "scenarios": [
+    "recipe-knight",
+    "recipe-owl",
+    "recipe-combined",
+    "sparse-2",
+    "sparse-4",
+    "control-dense"
+  ],
+  "warmObservations": 44,
+  "builds": {
+    "string": {
+      "assets\\browser-Ddddn_KU.js": "3d711421de9034835b45aa83e670d5305b6c3c502ea9f13bb7184a52f187917c",
+      "browser.html": "94791da1e4183a012d8f7670170c67fd0903d7174321db1655f04c7064984a0f"
+    },
+    "packed-number": {
+      "assets\\browser-BXR-uD3u.js": "426020c2f2b94549212f68538a3da603e2efe153575c162a78f1f1b81f49312e",
+      "browser.html": "782289087d9bfca51fe162ab7d13bb43267ce28af4e5cecae0754b9cc32716de"
+    }
+  },
+  "transforms": {
+    "string": {
+      "character-asset.ts": {
+        "before": "6e3a3cd43a130cb0b22206d55512fc8cdc9385c0edc7541dd1cc0b83f1dd7777",
+        "after": "6e3a3cd43a130cb0b22206d55512fc8cdc9385c0edc7541dd1cc0b83f1dd7777",
+        "changed": false
+      },
+      "greedy-palette.ts": {
+        "before": "87927ac191e61e3edee1ab9add90ceb8fdd4384c0bd0b7c619244080451eb13b",
+        "after": "87927ac191e61e3edee1ab9add90ceb8fdd4384c0bd0b7c619244080451eb13b",
+        "changed": false
+      },
+      "greedy-field.ts": {
+        "before": "bbcdf55e3704104178a1ed3c507c15030040d3465a28692cf555fe6160ef5845",
+        "after": "bbcdf55e3704104178a1ed3c507c15030040d3465a28692cf555fe6160ef5845",
+        "changed": false
+      }
+    },
+    "packed-number": {
+      "character-asset.ts": {
+        "before": "6e3a3cd43a130cb0b22206d55512fc8cdc9385c0edc7541dd1cc0b83f1dd7777",
+        "after": "2ac450b771ad247ccf207cabf2d3672e7adfd50a2e6c67a19e539f9769b79b18",
+        "changed": true
+      },
+      "greedy-field.ts": {
+        "before": "bbcdf55e3704104178a1ed3c507c15030040d3465a28692cf555fe6160ef5845",
+        "after": "ca1ce308ec08f760aa103687815edbafb104c3691f50442cba3215ef6ea5fa90",
+        "changed": true
+      },
+      "greedy-palette.ts": {
+        "before": "87927ac191e61e3edee1ab9add90ceb8fdd4384c0bd0b7c619244080451eb13b",
+        "after": "fa745028a8702573651fa3d504d605577359eb1fb9613d2c261ef42b99f54e56",
+        "changed": true
+      }
+    }
+  },
+  "sources": {
+    "browser.html": "6c525a948830249ec48404ef64a6fc4f8b2880e4cbaea6c36c04cf0af586943d",
+    "browser.mjs": "0264d8b62c182b668f4069ac86d29c98a81f83e3145d5dc7d21afeeeab31c9a1",
+    "browser-page.mjs": "2f018a8a0cc6ef72355ccada4eb9e0b47c1d458b626d2085bc673a0ceed4a603",
+    "browser-build.mjs": "07a1d81bc39144ad8fe7715c85b2f602eff7da549032d4d7d411a7cdfa3e14b4",
+    "browser-memory.mjs": "4471c87b7297f4459ff4f7e54dbbdbeeb3b82557fc3c77cbdc7f84a5f22e114a",
+    "../../examples/character/public/characters/black-gold-knight.json": "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+    "../../examples/asset-game/public/assets/studio-owl.json": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "../../examples/terrain/src/world.ts": "631856d2f3b6838bd573f916042fe43d33a6f1202c36c63c12f1e28496b3d9f9",
+    "../../packages/engine-recipe/src/character-schema.ts": "e4ecb86fec7e00a549ee6883e33227851068c0a325535e3e4e21ca8943a6a025",
+    "../../packages/voxel-core/src/voxel-greedy.ts": "7e6dc3763a6a3d679991c521670ddca9f82bcf678568deb121d04d1a4bcd2d06",
+    "../../scripts/runtime-model-profiles.mjs": "4eef8b8456273ffde1878cf6eb1fa5ef3f4a7a5760545e0fcd3ad2bdcba1b1d5"
+  },
+  "gates": {
+    "minPairs": 7,
+    "minWins": 6,
+    "endToEndRatio": 1.15,
+    "allocationOrRetentionReduction": 0.2,
+    "maxP95Regression": 0.05,
+    "absoluteP95AppliesBelowMs": 1,
+    "maxSubMsP95IncreaseMs": 0.1,
+    "maxUnapprovedH27Regression": 0.05
+  },
+  "phase": {
+    "cold": "First workload in fresh context after page initialization",
+    "warm": "Eight untimed whole-operation warmups, batches of four"
+  }
+}

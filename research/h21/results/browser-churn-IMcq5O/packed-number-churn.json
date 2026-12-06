@@ -1,0 +1,23 @@
+{
+  "variant": "packed-number",
+  "outcome": "completed",
+  "durationMs": 600000.3683000001,
+  "completedIterations": 102656,
+  "checksum": 3293461120,
+  "before": {
+    "usedSize": 4288664,
+    "totalSize": 5804032,
+    "embedderHeapUsedSize": 339096,
+    "backingStorageSize": 320852
+  },
+  "after": {
+    "usedSize": 4502188,
+    "totalSize": 5279744,
+    "embedderHeapUsedSize": 338864,
+    "backingStorageSize": 320830
+  },
+  "peakSampleUsedSize": 105494888,
+  "minPostDisposeUsedSize": 4304860,
+  "maxPostDisposeUsedSize": 4523092,
+  "note": "Fixed time churn: varying recipe keys, two sparse maps, one held output. Forced GC at equal target cadence. Throughput is diagnostic."
+}

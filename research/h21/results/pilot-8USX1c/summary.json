@@ -1,0 +1,511 @@
+{
+  "decision": "inconclusive",
+  "reason": "Standalone key trace replay does not establish a full runtime effect or allocation/retention bounds",
+  "fallback": "Keep existing representations",
+  "results": [
+    {
+      "scenario": "black-gold-knight",
+      "variants": [
+        {
+          "variant": "string",
+          "observations": 35,
+          "p50ReplayMs": 10.195899999999938,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1,
+          "observedRatioRange": [
+            1,
+            1
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "precomputed",
+          "observations": 35,
+          "p50ReplayMs": 3.5010999999999513,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 2.885765567553588,
+          "observedRatioRange": [
+            2.5931669188100055,
+            3.0495603278100187
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "number",
+          "observations": 35,
+          "p50ReplayMs": 5.816600000000108,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.7211297882086964,
+          "observedRatioRange": [
+            1.6677477419041338,
+            1.8442256194705153
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "bigint",
+          "observations": 35,
+          "p50ReplayMs": 20.31809999999996,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 0.5061742977936041,
+          "observedRatioRange": [
+            0.48029378653281796,
+            0.5347811983958445
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "nested",
+          "observations": 35,
+          "p50ReplayMs": 9.50630000000001,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.0995847937449337,
+          "observedRatioRange": [
+            1.0051222586337263,
+            1.1133473167237675
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "hash",
+          "observations": 35,
+          "p50ReplayMs": 9.384800000000268,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.0428539400215378,
+          "observedRatioRange": [
+            0.9900678366755152,
+            1.1431471524195866
+          ],
+          "blocksFaster": 6,
+          "measuredBlocks": 7
+        }
+      ]
+    },
+    {
+      "scenario": "copper-owl",
+      "variants": [
+        {
+          "variant": "string",
+          "observations": 35,
+          "p50ReplayMs": 0.07639999999992142,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1,
+          "observedRatioRange": [
+            1,
+            1
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "precomputed",
+          "observations": 35,
+          "p50ReplayMs": 0.020599999999831198,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 3.73134328364591,
+          "observedRatioRange": [
+            3.432314410482257,
+            3.9744897959132772
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "number",
+          "observations": 35,
+          "p50ReplayMs": 0.04500000000007276,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.6741071428586383,
+          "observedRatioRange": [
+            1.6565874730046841,
+            1.7389380530925818
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "bigint",
+          "observations": 35,
+          "p50ReplayMs": 0.14940000000024156,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 0.5076108537395901,
+          "observedRatioRange": [
+            0.49224544841807877,
+            0.52964959568601
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "nested",
+          "observations": 35,
+          "p50ReplayMs": 0.06959999999980937,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.105571847514625,
+          "observedRatioRange": [
+            1.02489626556656,
+            1.1441048034865124
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "hash",
+          "observations": 35,
+          "p50ReplayMs": 0.06809999999995853,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.106060606061128,
+          "observedRatioRange": [
+            1.0791366906504476,
+            1.2018348623834711
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        }
+      ]
+    },
+    {
+      "scenario": "sparse-terrain-islands-2",
+      "variants": [
+        {
+          "variant": "string",
+          "observations": 35,
+          "p50ReplayMs": 60.430599999999686,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1,
+          "observedRatioRange": [
+            1,
+            1
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "precomputed",
+          "observations": 35,
+          "p50ReplayMs": 21.405399999999645,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 2.8263271746561993,
+          "observedRatioRange": [
+            2.6404815911860013,
+            2.861046465159276
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "number",
+          "observations": 35,
+          "p50ReplayMs": 34.437800000001516,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.7564115589485656,
+          "observedRatioRange": [
+            1.6745917345420636,
+            1.778783308195045
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "bigint",
+          "observations": 35,
+          "p50ReplayMs": 177.0482000000011,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 0.34117034970555216,
+          "observedRatioRange": [
+            0.3347249639556866,
+            0.34251314778355885
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "nested",
+          "observations": 35,
+          "p50ReplayMs": 31.630800000000818,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.8931358658128319,
+          "observedRatioRange": [
+            1.8723723723723953,
+            1.9594121527917823
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "hash",
+          "observations": 35,
+          "p50ReplayMs": 37.00330000000031,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.6312031359720411,
+          "observedRatioRange": [
+            1.5979277738658155,
+            1.70574568955352
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        }
+      ]
+    },
+    {
+      "scenario": "sparse-terrain-islands-4",
+      "variants": [
+        {
+          "variant": "string",
+          "observations": 35,
+          "p50ReplayMs": 24.023700000001554,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1,
+          "observedRatioRange": [
+            1,
+            1
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "precomputed",
+          "observations": 35,
+          "p50ReplayMs": 7.820299999999406,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 3.076378903040752,
+          "observedRatioRange": [
+            3.009131218999305,
+            3.1243775347813045
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "number",
+          "observations": 35,
+          "p50ReplayMs": 13.254499999999098,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.8191023991524975,
+          "observedRatioRange": [
+            1.8042739998344672,
+            1.8224888057716475
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "bigint",
+          "observations": 35,
+          "p50ReplayMs": 75.66059999999925,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 0.3175331395648786,
+          "observedRatioRange": [
+            0.316851835697848,
+            0.3201209908597928
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "nested",
+          "observations": 35,
+          "p50ReplayMs": 16.93419999999969,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.4095933814471977,
+          "observedRatioRange": [
+            1.356800952751453,
+            1.4479746499918522
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "hash",
+          "observations": 35,
+          "p50ReplayMs": 19.447799999998097,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.2352183816976066,
+          "observedRatioRange": [
+            1.1771597953600452,
+            1.263223345171708
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        }
+      ]
+    },
+    {
+      "scenario": "synthetic-1000",
+      "variants": [
+        {
+          "variant": "string",
+          "observations": 35,
+          "p50ReplayMs": 0.10099999999874854,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1,
+          "observedRatioRange": [
+            1,
+            1
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "precomputed",
+          "observations": 35,
+          "p50ReplayMs": 0.03080000000045402,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 3.2909698994803995,
+          "observedRatioRange": [
+            3.2364217250606306,
+            3.5054151625809933
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "number",
+          "observations": 35,
+          "p50ReplayMs": 0.054799999998067506,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.8781431334444525,
+          "observedRatioRange": [
+            1.7634408601358362,
+            1.9174311926133953
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "bigint",
+          "observations": 35,
+          "p50ReplayMs": 0.3101999999998952,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 0.3318513813975361,
+          "observedRatioRange": [
+            0.3193141378245668,
+            0.3399608865656412
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "nested",
+          "observations": 35,
+          "p50ReplayMs": 0.06739999999990687,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.5259259259726359,
+          "observedRatioRange": [
+            1.457902511120514,
+            1.5435745937411527
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "hash",
+          "observations": 35,
+          "p50ReplayMs": 0.05529999999998836,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.8758992805691848,
+          "observedRatioRange": [
+            1.7625000000251736,
+            1.9076620824209352
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        }
+      ]
+    },
+    {
+      "scenario": "synthetic-10000",
+      "variants": [
+        {
+          "variant": "string",
+          "observations": 35,
+          "p50ReplayMs": 1.1769999999996799,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1,
+          "observedRatioRange": [
+            1,
+            1
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "precomputed",
+          "observations": 35,
+          "p50ReplayMs": 0.4114000000008673,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 2.8664731494775464,
+          "observedRatioRange": [
+            2.7957142856961084,
+            2.9170731707325297
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "number",
+          "observations": 35,
+          "p50ReplayMs": 0.6495999999970081,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.815467075037487,
+          "observedRatioRange": [
+            1.7761217948721695,
+            1.831546707508103
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "bigint",
+          "observations": 35,
+          "p50ReplayMs": 3.8629000000000815,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 0.3062067890007227,
+          "observedRatioRange": [
+            0.28000101056025667,
+            0.3100065402218883
+          ],
+          "blocksFaster": 0,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "nested",
+          "observations": 35,
+          "p50ReplayMs": 0.9209999999984575,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.290644171782717,
+          "observedRatioRange": [
+            1.2310340997428115,
+            1.3161029329170808
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        },
+        {
+          "variant": "hash",
+          "observations": 35,
+          "p50ReplayMs": 0.8127999999996973,
+          "p95ReplayMs": null,
+          "medianPairedRatio": 1.4324752958370595,
+          "observedRatioRange": [
+            1.368610594793197,
+            1.580666666670974
+          ],
+          "blocksFaster": 7,
+          "measuredBlocks": 7
+        }
+      ]
+    }
+  ],
+  "unavailable": {
+    "inputToFrameMs": "Not a browser scenario",
+    "p95ReplayMs": "Null below 300 observations per variant and scenario",
+    "retainedBytes": "Run separately with a memory profiler",
+    "endToEndMs": "Operation traces omit compilation and meshing work outside the selected Map"
+  }
+}

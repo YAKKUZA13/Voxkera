@@ -1,0 +1,179 @@
+{
+  "variant": "string",
+  "outcome": "completed",
+  "allocationSamplingIntervalBytes": 8192,
+  "profiles": [
+    {
+      "scenario": "recipe-knight",
+      "operations": 40,
+      "outputWeight": 40143,
+      "cold": {
+        "before": {
+          "usedSize": 3351280,
+          "totalSize": 3969024,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "retained": {
+          "usedSize": 9168020,
+          "totalSize": 9474048,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "cleared": {
+          "usedSize": 3752336,
+          "totalSize": 4493312,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "liveHeapDeltaBytes": 5816740,
+        "heapAfterClearDeltaBytes": 401056
+      },
+      "warm": {
+        "before": {
+          "usedSize": 3887872,
+          "totalSize": 5804032,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "peakUsedSize": 57623548,
+        "retained": {
+          "usedSize": 9464008,
+          "totalSize": 9998336,
+          "embedderHeapUsedSize": 339704,
+          "backingStorageSize": 319256
+        },
+        "cleared": {
+          "usedSize": 4023508,
+          "totalSize": 5279744,
+          "embedderHeapUsedSize": 339704,
+          "backingStorageSize": 319256
+        },
+        "liveHeapDeltaBytes": 5576136,
+        "heapAfterClearDeltaBytes": 135636,
+        "sampledAllocationBytes": 440249760,
+        "gc": {
+          "count": 26,
+          "pauseMs": 51.707,
+          "maxPauseMs": 3.55,
+          "source": "CDP tracing MinorGC/MajorGC"
+        }
+      }
+    },
+    {
+      "scenario": "sparse-2",
+      "operations": 40,
+      "outputWeight": 29268,
+      "cold": {
+        "before": {
+          "usedSize": 3351280,
+          "totalSize": 3706880,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "retained": {
+          "usedSize": 4216748,
+          "totalSize": 5439488,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "cleared": {
+          "usedSize": 3631992,
+          "totalSize": 4493312,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "liveHeapDeltaBytes": 865468,
+        "heapAfterClearDeltaBytes": 280712
+      },
+      "warm": {
+        "before": {
+          "usedSize": 3654060,
+          "totalSize": 5541888,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "peakUsedSize": 53568332,
+        "retained": {
+          "usedSize": 4335308,
+          "totalSize": 5177344,
+          "embedderHeapUsedSize": 339704,
+          "backingStorageSize": 319256
+        },
+        "cleared": {
+          "usedSize": 3730740,
+          "totalSize": 4493312,
+          "embedderHeapUsedSize": 339704,
+          "backingStorageSize": 319256
+        },
+        "liveHeapDeltaBytes": 681248,
+        "heapAfterClearDeltaBytes": 76680,
+        "sampledAllocationBytes": 1707345640,
+        "gc": {
+          "count": 134,
+          "pauseMs": 44.802,
+          "maxPauseMs": 0.696,
+          "source": "CDP tracing MinorGC/MajorGC"
+        }
+      }
+    },
+    {
+      "scenario": "sparse-4",
+      "operations": 40,
+      "outputWeight": 58536,
+      "cold": {
+        "before": {
+          "usedSize": 3351280,
+          "totalSize": 3706880,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "retained": {
+          "usedSize": 5002816,
+          "totalSize": 5914624,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "cleared": {
+          "usedSize": 3676532,
+          "totalSize": 4493312,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "liveHeapDeltaBytes": 1651536,
+        "heapAfterClearDeltaBytes": 325252
+      },
+      "warm": {
+        "before": {
+          "usedSize": 3744232,
+          "totalSize": 6066176,
+          "embedderHeapUsedSize": 339096,
+          "backingStorageSize": 319256
+        },
+        "peakUsedSize": 61128452,
+        "retained": {
+          "usedSize": 5123124,
+          "totalSize": 5914624,
+          "embedderHeapUsedSize": 339704,
+          "backingStorageSize": 319256
+        },
+        "cleared": {
+          "usedSize": 3825272,
+          "totalSize": 4493312,
+          "embedderHeapUsedSize": 339704,
+          "backingStorageSize": 319256
+        },
+        "liveHeapDeltaBytes": 1378892,
+        "heapAfterClearDeltaBytes": 81040,
+        "sampledAllocationBytes": 971350888,
+        "gc": {
+          "count": 53,
+          "pauseMs": 32.842,
+          "maxPauseMs": 3.88,
+          "source": "CDP tracing MinorGC/MajorGC"
+        }
+      }
+    }
+  ],
+  "note": "Sampled allocation estimate and JS heap peak. Forced-GC live/disposed deltas in separate cold and warm phases."
+}
