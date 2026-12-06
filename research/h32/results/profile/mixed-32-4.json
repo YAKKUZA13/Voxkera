@@ -1,0 +1,467 @@
+{
+  "config": {
+    "terrain": "mixed",
+    "side": 32,
+    "batch": 4
+  },
+  "seed": 417,
+  "inputSha256": "36ee946f8af26a42d3bfa3b040ff0472195470e61bc3d15f5168c2670a80332f",
+  "rows": [
+    {
+      "repeat": 0,
+      "instrumented": false,
+      "elapsedMs": 39.466999999999985,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 11.326399999999978,
+          "inputVoxels": 16864,
+          "voxelMs": 0.325300000000027,
+          "meshMs": 9.883199999999988,
+          "clipAndPackMs": 1.0925999999999476,
+          "allocatedBytes": 854926,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5124
+        },
+        {
+          "chunk": 1,
+          "elapsedMs": 11.653400000000033,
+          "inputVoxels": 18089,
+          "voxelMs": 0.7347999999999502,
+          "meshMs": 10.08480000000003,
+          "clipAndPackMs": 0.7590000000000146,
+          "allocatedBytes": 912172,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5703
+        },
+        {
+          "chunk": 2,
+          "elapsedMs": 9.239599999999996,
+          "inputVoxels": 17846,
+          "voxelMs": 1.9436999999999784,
+          "meshMs": 6.524900000000002,
+          "clipAndPackMs": 0.7401999999999589,
+          "allocatedBytes": 883984,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5587
+        },
+        {
+          "chunk": 3,
+          "elapsedMs": 7.217299999999966,
+          "inputVoxels": 16932,
+          "voxelMs": 0.20980000000002974,
+          "meshMs": 6.355099999999993,
+          "clipAndPackMs": 0.6335000000000264,
+          "allocatedBytes": 865366,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5223
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "instrumented": true,
+      "elapsedMs": 37.13209999999998,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 10.560299999999984,
+          "inputVoxels": 16864,
+          "voxelMs": 0.19360000000000355,
+          "meshMs": 8.513699999999972,
+          "clipAndPackMs": 1.8448000000000206,
+          "allocatedBytes": 854926,
+          "copiedBytes": 0,
+          "scratchBytes": 15552,
+          "rawQuads": 5124,
+          "lookupMs": 0.614400000000046,
+          "maskMs": 2.9611999999999625,
+          "mergeMs": 0.5474999999996726,
+          "emissionMs": 4.34490000000028,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 1,
+          "elapsedMs": 7.956800000000044,
+          "inputVoxels": 18089,
+          "voxelMs": 0.2144999999999868,
+          "meshMs": 6.926299999999969,
+          "clipAndPackMs": 0.8093000000000075,
+          "allocatedBytes": 912172,
+          "copiedBytes": 0,
+          "scratchBytes": 15840,
+          "rawQuads": 5703,
+          "lookupMs": 0.6576999999999771,
+          "maskMs": 3.0557999999999765,
+          "mergeMs": 0.5801000000018348,
+          "emissionMs": 2.5813999999979274,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 2,
+          "elapsedMs": 7.882400000000018,
+          "inputVoxels": 17846,
+          "voxelMs": 0.38519999999999754,
+          "meshMs": 6.845100000000002,
+          "clipAndPackMs": 0.6433999999999855,
+          "allocatedBytes": 883984,
+          "copiedBytes": 0,
+          "scratchBytes": 15840,
+          "rawQuads": 5587,
+          "lookupMs": 0.6981999999999857,
+          "maskMs": 3.108000000000004,
+          "mergeMs": 0.5921999999956142,
+          "emissionMs": 2.3895000000043183,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 3,
+          "elapsedMs": 10.682500000000005,
+          "inputVoxels": 16932,
+          "voxelMs": 0.20189999999996644,
+          "meshMs": 9.800700000000006,
+          "clipAndPackMs": 0.6716000000000122,
+          "allocatedBytes": 865366,
+          "copiedBytes": 0,
+          "scratchBytes": 15552,
+          "rawQuads": 5223,
+          "lookupMs": 0.6021999999999821,
+          "maskMs": 2.892199999999832,
+          "mergeMs": 0.5427999999976123,
+          "emissionMs": 5.726800000002299,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "instrumented": true,
+      "elapsedMs": 35.07850000000002,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 7.1573999999999955,
+          "inputVoxels": 16864,
+          "voxelMs": 0.18820000000005166,
+          "meshMs": 6.327699999999993,
+          "clipAndPackMs": 0.6360000000000241,
+          "allocatedBytes": 854926,
+          "copiedBytes": 0,
+          "scratchBytes": 15552,
+          "rawQuads": 5124,
+          "lookupMs": 0.5766999999999598,
+          "maskMs": 2.9597000000001117,
+          "mergeMs": 0.538000000000693,
+          "emissionMs": 2.22109999999941,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 1,
+          "elapsedMs": 9.34069999999997,
+          "inputVoxels": 18089,
+          "voxelMs": 0.2074000000000069,
+          "meshMs": 8.362699999999961,
+          "clipAndPackMs": 0.7610000000000241,
+          "allocatedBytes": 912172,
+          "copiedBytes": 0,
+          "scratchBytes": 15840,
+          "rawQuads": 5703,
+          "lookupMs": 0.6940999999999917,
+          "maskMs": 3.669500000000255,
+          "mergeMs": 0.7135000000003515,
+          "emissionMs": 3.2225999999994315,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 2,
+          "elapsedMs": 9.05740000000003,
+          "inputVoxels": 17846,
+          "voxelMs": 0.226600000000019,
+          "meshMs": 8.078199999999981,
+          "clipAndPackMs": 0.7434000000000083,
+          "allocatedBytes": 883984,
+          "copiedBytes": 0,
+          "scratchBytes": 15840,
+          "rawQuads": 5587,
+          "lookupMs": 0.6449000000000069,
+          "maskMs": 3.3926000000000727,
+          "mergeMs": 0.6600999999980104,
+          "emissionMs": 3.3137000000020294,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 3,
+          "elapsedMs": 9.470000000000027,
+          "inputVoxels": 16932,
+          "voxelMs": 0.2340000000000373,
+          "meshMs": 8.348799999999983,
+          "clipAndPackMs": 0.8780000000000427,
+          "allocatedBytes": 865366,
+          "copiedBytes": 0,
+          "scratchBytes": 15552,
+          "rawQuads": 5223,
+          "lookupMs": 0.9569999999999936,
+          "maskMs": 3.062500000000398,
+          "mergeMs": 0.5697999999997023,
+          "emissionMs": 3.708699999999908,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "instrumented": false,
+      "elapsedMs": 41.7749,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 9.387900000000002,
+          "inputVoxels": 16864,
+          "voxelMs": 0.5853000000000179,
+          "meshMs": 7.997700000000009,
+          "clipAndPackMs": 0.7968999999999937,
+          "allocatedBytes": 854926,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5124
+        },
+        {
+          "chunk": 1,
+          "elapsedMs": 17.457799999999963,
+          "inputVoxels": 18089,
+          "voxelMs": 0.5606999999999971,
+          "meshMs": 16.0865,
+          "clipAndPackMs": 0.793200000000013,
+          "allocatedBytes": 912172,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5703
+        },
+        {
+          "chunk": 2,
+          "elapsedMs": 7.492899999999963,
+          "inputVoxels": 17846,
+          "voxelMs": 0.19729999999998427,
+          "meshMs": 6.624300000000005,
+          "clipAndPackMs": 0.665300000000002,
+          "allocatedBytes": 883984,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5587
+        },
+        {
+          "chunk": 3,
+          "elapsedMs": 7.40440000000001,
+          "inputVoxels": 16932,
+          "voxelMs": 0.1993999999999687,
+          "meshMs": 6.5090999999999894,
+          "clipAndPackMs": 0.6908999999999992,
+          "allocatedBytes": 865366,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5223
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "instrumented": false,
+      "elapsedMs": 37.13040000000001,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 7.372599999999977,
+          "inputVoxels": 16864,
+          "voxelMs": 0.2115000000000009,
+          "meshMs": 6.475999999999999,
+          "clipAndPackMs": 0.6786000000000172,
+          "allocatedBytes": 854926,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5124
+        },
+        {
+          "chunk": 1,
+          "elapsedMs": 11.753800000000012,
+          "inputVoxels": 18089,
+          "voxelMs": 0.23390000000000555,
+          "meshMs": 10.815200000000004,
+          "clipAndPackMs": 0.6983000000000175,
+          "allocatedBytes": 912172,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5703
+        },
+        {
+          "chunk": 2,
+          "elapsedMs": 7.891900000000021,
+          "inputVoxels": 17846,
+          "voxelMs": 0.20810000000000173,
+          "meshMs": 6.870900000000006,
+          "clipAndPackMs": 0.8068999999999846,
+          "allocatedBytes": 883984,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5587
+        },
+        {
+          "chunk": 3,
+          "elapsedMs": 10.067299999999989,
+          "inputVoxels": 16932,
+          "voxelMs": 0.21420000000000528,
+          "meshMs": 9.178999999999974,
+          "clipAndPackMs": 0.6647000000000389,
+          "allocatedBytes": 865366,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 5223
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "instrumented": true,
+      "elapsedMs": 34.282100000000014,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 7.405499999999961,
+          "inputVoxels": 16864,
+          "voxelMs": 0.1963999999999828,
+          "meshMs": 6.544899999999984,
+          "clipAndPackMs": 0.6546999999999912,
+          "allocatedBytes": 854926,
+          "copiedBytes": 0,
+          "scratchBytes": 15552,
+          "rawQuads": 5124,
+          "lookupMs": 0.5674999999999955,
+          "maskMs": 2.8452000000001476,
+          "mergeMs": 0.5240999999975315,
+          "emissionMs": 2.5746000000021354,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 1,
+          "elapsedMs": 8.23879999999997,
+          "inputVoxels": 18089,
+          "voxelMs": 0.2074000000000069,
+          "meshMs": 7.311499999999967,
+          "clipAndPackMs": 0.7105999999999995,
+          "allocatedBytes": 912172,
+          "copiedBytes": 0,
+          "scratchBytes": 15840,
+          "rawQuads": 5703,
+          "lookupMs": 0.6229000000000156,
+          "maskMs": 2.941199999999924,
+          "mergeMs": 0.5648000000005027,
+          "emissionMs": 3.143899999999519,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 2,
+          "elapsedMs": 9.465899999999976,
+          "inputVoxels": 17846,
+          "voxelMs": 0.26909999999998035,
+          "meshMs": 8.398600000000044,
+          "clipAndPackMs": 0.7917999999999665,
+          "allocatedBytes": 883984,
+          "copiedBytes": 0,
+          "scratchBytes": 15840,
+          "rawQuads": 5587,
+          "lookupMs": 1.2524999999999977,
+          "maskMs": 2.9069999999998686,
+          "mergeMs": 0.557000000006326,
+          "emissionMs": 3.6482999999943218,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        },
+        {
+          "chunk": 3,
+          "elapsedMs": 9.112899999999968,
+          "inputVoxels": 16932,
+          "voxelMs": 0.4560999999999922,
+          "meshMs": 7.864500000000021,
+          "clipAndPackMs": 0.7881999999999607,
+          "allocatedBytes": 865366,
+          "copiedBytes": 0,
+          "scratchBytes": 15552,
+          "rawQuads": 5223,
+          "lookupMs": 1.1358999999999924,
+          "maskMs": 2.7865000000003874,
+          "mergeMs": 0.5203999999970392,
+          "emissionMs": 3.3936000000030617,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        }
+      ]
+    }
+  ],
+  "semantic": [
+    {
+      "chunk": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "occupancy": 0.4984130859375,
+      "baselineHash": "8720ec770ebf2facecb0ab217501d9d09cc1ff00677933f8e8810e88cc7dc73b",
+      "withProfileHash": "8720ec770ebf2facecb0ab217501d9d09cc1ff00677933f8e8810e88cc7dc73b",
+      "unitFaces": 8444,
+      "quads": 4913
+    },
+    {
+      "chunk": 1,
+      "origin": [
+        32,
+        0,
+        0
+      ],
+      "occupancy": 0.521636962890625,
+      "baselineHash": "035a1d041962dcde0433147b95d67844bbfc9ebcf81e2590b625bc461b497c1e",
+      "withProfileHash": "035a1d041962dcde0433147b95d67844bbfc9ebcf81e2590b625bc461b497c1e",
+      "unitFaces": 8273,
+      "quads": 5242
+    },
+    {
+      "chunk": 2,
+      "origin": [
+        64,
+        0,
+        0
+      ],
+      "occupancy": 0.513763427734375,
+      "baselineHash": "7ff819357422abedfa30d9a5e3e8d5a304f91c83e45c7195e4fa1bfa182c0e91",
+      "withProfileHash": "7ff819357422abedfa30d9a5e3e8d5a304f91c83e45c7195e4fa1bfa182c0e91",
+      "unitFaces": 8193,
+      "quads": 5080
+    },
+    {
+      "chunk": 3,
+      "origin": [
+        96,
+        0,
+        0
+      ],
+      "occupancy": 0.49957275390625,
+      "baselineHash": "b201b4966725ecd81c773ffcbf900e311a249d1a7cff8bc42fc0648a99117f50",
+      "withProfileHash": "b201b4966725ecd81c773ffcbf900e311a249d1a7cff8bc42fc0648a99117f50",
+      "unitFaces": 8542,
+      "quads": 4973
+    }
+  ]
+}

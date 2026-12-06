@@ -1,0 +1,270 @@
+[
+  {
+    "fixture": "sparse-16-1",
+    "baselineMs": 0.629400000000004,
+    "instrumentedMs": 0.648299999999999,
+    "profileOverheadRatio": 1.0300285986653874,
+    "stageMs": {
+      "voxelMs": 0.024799999999999045,
+      "lookupMs": 0.1781000000000006,
+      "maskMs": 0.21699999999999164,
+      "mergeMs": 0.050100000000021794,
+      "emissionMs": 0.07919999999994332,
+      "clipAndPackMs": 0.06590000000000629
+    },
+    "stockCoarseStagesMs": {
+      "voxelMs": 0.035000000000003695,
+      "meshMs": 0.44359999999999644,
+      "clipAndPackMs": 0.13510000000000133
+    },
+    "profiledSweeps": [
+      "dense"
+    ],
+    "inputSha256": "1f961c57687e626b48545e3123d5add1a9fdfaf2a2b1eac4ccfc0338bebfa82c",
+    "semantic": [
+      {
+        "chunk": 0,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "occupancy": 0.1171875,
+        "baselineHash": "0704c5babfa1b599e087596ae76852ce154ab53f9fb13014aba3cf64f1becc38",
+        "withProfileHash": "0704c5babfa1b599e087596ae76852ce154ab53f9fb13014aba3cf64f1becc38",
+        "unitFaces": 728,
+        "quads": 172
+      }
+    ]
+  },
+  {
+    "fixture": "solid-32-4",
+    "baselineMs": 25.77969999999999,
+    "instrumentedMs": 23.387900000000002,
+    "profileOverheadRatio": 0.9072215735636958,
+    "stageMs": {
+      "voxelMs": 2.7553999999999803,
+      "lookupMs": 6.566600000000022,
+      "maskMs": 13.248800000000188,
+      "mergeMs": 0.5909999999994966,
+      "emissionMs": 0.03979999999995698,
+      "clipAndPackMs": 0.058400000000006
+    },
+    "stockCoarseStagesMs": {
+      "voxelMs": 2.4633000000000322,
+      "meshMs": 23.2115,
+      "clipAndPackMs": 0.04240000000004329
+    },
+    "profiledSweeps": [
+      "dense"
+    ],
+    "inputSha256": "a4a08be7d1a9397623546d10ea5f1f901323187a0ff793db7ee4eea72eafb662",
+    "semantic": [
+      {
+        "chunk": 0,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "occupancy": 1,
+        "baselineHash": "0b1bca2cf6767c8025cd2effd670e2adb40e5f467e9e0a60837390d176543d55",
+        "withProfileHash": "0b1bca2cf6767c8025cd2effd670e2adb40e5f467e9e0a60837390d176543d55",
+        "unitFaces": 5120,
+        "quads": 5
+      },
+      {
+        "chunk": 1,
+        "origin": [
+          32,
+          0,
+          0
+        ],
+        "occupancy": 1,
+        "baselineHash": "511502ed294fa92776bfd96f86c1ed62a9a49bf4b25aa62e47ae4ad24e68a0bd",
+        "withProfileHash": "511502ed294fa92776bfd96f86c1ed62a9a49bf4b25aa62e47ae4ad24e68a0bd",
+        "unitFaces": 4096,
+        "quads": 4
+      },
+      {
+        "chunk": 2,
+        "origin": [
+          64,
+          0,
+          0
+        ],
+        "occupancy": 1,
+        "baselineHash": "386dbc40955edef2cdf1e9d4cf67b1ff5470c7fc5205fc1282def18dbd4030eb",
+        "withProfileHash": "386dbc40955edef2cdf1e9d4cf67b1ff5470c7fc5205fc1282def18dbd4030eb",
+        "unitFaces": 4096,
+        "quads": 4
+      },
+      {
+        "chunk": 3,
+        "origin": [
+          96,
+          0,
+          0
+        ],
+        "occupancy": 1,
+        "baselineHash": "57e7ef0d086800f9dd2f36f1fda3349d133d64edfeafa72ac08abf34dbd3776b",
+        "withProfileHash": "57e7ef0d086800f9dd2f36f1fda3349d133d64edfeafa72ac08abf34dbd3776b",
+        "unitFaces": 5120,
+        "quads": 5
+      }
+    ]
+  },
+  {
+    "fixture": "mixed-32-4",
+    "baselineMs": 39.466999999999985,
+    "instrumentedMs": 35.07850000000002,
+    "profileOverheadRatio": 0.8888058377885331,
+    "stageMs": {
+      "voxelMs": 0.9951999999999543,
+      "lookupMs": 2.872699999999952,
+      "maskMs": 12.017199999999775,
+      "mergeMs": 2.262599999994734,
+      "emissionMs": 12.760399999999038,
+      "clipAndPackMs": 3.0184000000000992
+    },
+    "stockCoarseStagesMs": {
+      "voxelMs": 1.542699999999968,
+      "meshMs": 33.34109999999998,
+      "clipAndPackMs": 2.946300000000008
+    },
+    "profiledSweeps": [
+      "dense"
+    ],
+    "inputSha256": "36ee946f8af26a42d3bfa3b040ff0472195470e61bc3d15f5168c2670a80332f",
+    "semantic": [
+      {
+        "chunk": 0,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "occupancy": 0.4984130859375,
+        "baselineHash": "8720ec770ebf2facecb0ab217501d9d09cc1ff00677933f8e8810e88cc7dc73b",
+        "withProfileHash": "8720ec770ebf2facecb0ab217501d9d09cc1ff00677933f8e8810e88cc7dc73b",
+        "unitFaces": 8444,
+        "quads": 4913
+      },
+      {
+        "chunk": 1,
+        "origin": [
+          32,
+          0,
+          0
+        ],
+        "occupancy": 0.521636962890625,
+        "baselineHash": "035a1d041962dcde0433147b95d67844bbfc9ebcf81e2590b625bc461b497c1e",
+        "withProfileHash": "035a1d041962dcde0433147b95d67844bbfc9ebcf81e2590b625bc461b497c1e",
+        "unitFaces": 8273,
+        "quads": 5242
+      },
+      {
+        "chunk": 2,
+        "origin": [
+          64,
+          0,
+          0
+        ],
+        "occupancy": 0.513763427734375,
+        "baselineHash": "7ff819357422abedfa30d9a5e3e8d5a304f91c83e45c7195e4fa1bfa182c0e91",
+        "withProfileHash": "7ff819357422abedfa30d9a5e3e8d5a304f91c83e45c7195e4fa1bfa182c0e91",
+        "unitFaces": 8193,
+        "quads": 5080
+      },
+      {
+        "chunk": 3,
+        "origin": [
+          96,
+          0,
+          0
+        ],
+        "occupancy": 0.49957275390625,
+        "baselineHash": "b201b4966725ecd81c773ffcbf900e311a249d1a7cff8bc42fc0648a99117f50",
+        "withProfileHash": "b201b4966725ecd81c773ffcbf900e311a249d1a7cff8bc42fc0648a99117f50",
+        "unitFaces": 8542,
+        "quads": 4973
+      }
+    ]
+  },
+  {
+    "fixture": "checkerboard-32-1",
+    "baselineMs": 80.55970000000002,
+    "instrumentedMs": 72.90200000000004,
+    "profileOverheadRatio": 0.9049437870299918,
+    "stageMs": {
+      "voxelMs": 0.8956000000000017,
+      "lookupMs": 0.6499000000000024,
+      "maskMs": 13.268399999999701,
+      "mergeMs": 6.0631000000041695,
+      "emissionMs": 38.48640000000319,
+      "clipAndPackMs": 12.500099999999975
+    },
+    "stockCoarseStagesMs": {
+      "voxelMs": 0.5410999999999717,
+      "meshMs": 52.61800000000005,
+      "clipAndPackMs": 14.541100000000029
+    },
+    "profiledSweeps": [
+      "dense"
+    ],
+    "inputSha256": "cc7f249c2093754ba7320bca501c05120c4a7d8defb395e92ded6aa63b7acead",
+    "semantic": [
+      {
+        "chunk": 0,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "occupancy": 0.5,
+        "baselineHash": "fda1ad869d78a88d8c1b251b50d2f6888cffccb46f9d8b8d86bd7c3b6a14f470",
+        "withProfileHash": "fda1ad869d78a88d8c1b251b50d2f6888cffccb46f9d8b8d86bd7c3b6a14f470",
+        "unitFaces": 98304,
+        "quads": 98304
+      }
+    ]
+  },
+  {
+    "fixture": "mixed-64-1",
+    "baselineMs": 57.310299999999984,
+    "instrumentedMs": 61.88239999999996,
+    "profileOverheadRatio": 1.0797779805724272,
+    "stageMs": {
+      "voxelMs": 4.259299999999996,
+      "lookupMs": 10.855600000000095,
+      "maskMs": 19.899400000000128,
+      "mergeMs": 4.141199999996502,
+      "emissionMs": 19.375799999998662,
+      "clipAndPackMs": 4.767500000000041
+    },
+    "stockCoarseStagesMs": {
+      "voxelMs": 2.321799999999996,
+      "meshMs": 50.047199999999975,
+      "clipAndPackMs": 4.766899999999964
+    },
+    "profiledSweeps": [
+      "dense"
+    ],
+    "inputSha256": "c9c0be7dd2d4ec7c181e825d2fd3b41783323c3f60c724af4652cb72a7a81b4f",
+    "semantic": [
+      {
+        "chunk": 0,
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "occupancy": 0.4888343811035156,
+        "baselineHash": "96a65b302fad881b8a53e25097e9421810da17963861dfd48b720a35a5a3aeaa",
+        "withProfileHash": "96a65b302fad881b8a53e25097e9421810da17963861dfd48b720a35a5a3aeaa",
+        "unitFaces": 57548,
+        "quads": 41709
+      }
+    ]
+  }
+]

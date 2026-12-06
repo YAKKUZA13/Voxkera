@@ -1,0 +1,158 @@
+{
+  "config": {
+    "terrain": "mixed",
+    "side": 64,
+    "batch": 1
+  },
+  "seed": 417,
+  "inputSha256": "c9c0be7dd2d4ec7c181e825d2fd3b41783323c3f60c724af4652cb72a7a81b4f",
+  "rows": [
+    {
+      "repeat": 0,
+      "instrumented": false,
+      "elapsedMs": 57.310299999999984,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 57.2996,
+          "inputVoxels": 128145,
+          "voxelMs": 2.321799999999996,
+          "meshMs": 50.047199999999975,
+          "clipAndPackMs": 4.8764000000000465,
+          "allocatedBytes": 7757938,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 41709
+        }
+      ]
+    },
+    {
+      "repeat": 0,
+      "instrumented": true,
+      "elapsedMs": 61.608100000000036,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 61.59469999999999,
+          "inputVoxels": 128145,
+          "voxelMs": 4.259299999999996,
+          "meshMs": 52.6893,
+          "clipAndPackMs": 4.61809999999997,
+          "allocatedBytes": 7757938,
+          "copiedBytes": 0,
+          "scratchBytes": 58176,
+          "rawQuads": 41709,
+          "lookupMs": 8.5933,
+          "maskMs": 19.899400000000128,
+          "mergeMs": 4.718500000006031,
+          "emissionMs": 19.323399999994194,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "instrumented": true,
+      "elapsedMs": 73.31070000000005,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 73.2928,
+          "inputVoxels": 128145,
+          "voxelMs": 4.953100000000006,
+          "meshMs": 61.94380000000007,
+          "clipAndPackMs": 6.3075999999999794,
+          "allocatedBytes": 7757938,
+          "copiedBytes": 0,
+          "scratchBytes": 58176,
+          "rawQuads": 41709,
+          "lookupMs": 17.9169,
+          "maskMs": 20.41080000000028,
+          "mergeMs": 4.1315000000008695,
+          "emissionMs": 19.375799999998662,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "instrumented": false,
+      "elapsedMs": 67.38839999999993,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 67.37509999999997,
+          "inputVoxels": 128145,
+          "voxelMs": 6.126199999999926,
+          "meshMs": 56.457899999999995,
+          "clipAndPackMs": 4.766899999999964,
+          "allocatedBytes": 7757938,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 41709
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "instrumented": false,
+      "elapsedMs": 55.265300000000025,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 55.253999999999905,
+          "inputVoxels": 128145,
+          "voxelMs": 1.8360999999999876,
+          "meshMs": 48.63149999999996,
+          "clipAndPackMs": 4.762399999999957,
+          "allocatedBytes": 7757938,
+          "copiedBytes": 0,
+          "scratchBytes": 0,
+          "rawQuads": 41709
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "instrumented": true,
+      "elapsedMs": 61.88239999999996,
+      "chunks": [
+        {
+          "chunk": 0,
+          "elapsedMs": 61.85659999999996,
+          "inputVoxels": 128145,
+          "voxelMs": 1.869899999999916,
+          "meshMs": 55.18380000000002,
+          "clipAndPackMs": 4.767500000000041,
+          "allocatedBytes": 7757938,
+          "copiedBytes": 0,
+          "scratchBytes": 58176,
+          "rawQuads": 41709,
+          "lookupMs": 10.855600000000095,
+          "maskMs": 19.844300000000317,
+          "mergeMs": 4.141199999996502,
+          "emissionMs": 20.273500000003196,
+          "scratchAllocations": 4,
+          "sweep": "dense"
+        }
+      ]
+    }
+  ],
+  "semantic": [
+    {
+      "chunk": 0,
+      "origin": [
+        0,
+        0,
+        0
+      ],
+      "occupancy": 0.4888343811035156,
+      "baselineHash": "96a65b302fad881b8a53e25097e9421810da17963861dfd48b720a35a5a3aeaa",
+      "withProfileHash": "96a65b302fad881b8a53e25097e9421810da17963861dfd48b720a35a5a3aeaa",
+      "unitFaces": 57548,
+      "quads": 41709
+    }
+  ]
+}

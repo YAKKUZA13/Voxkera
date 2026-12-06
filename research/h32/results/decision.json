@@ -1,0 +1,85 @@
+{
+  "question": "Does physical WebGPU improve first useful ready latency for bounded full 3D terrain batches?",
+  "hypothesis": "Fixed face masks and residency can offset geometry CPU work, especially for dense large inputs.",
+  "baseline": [
+    "unit-ts",
+    "greedy-ts",
+    "greedy-wasm-scalar"
+  ],
+  "candidate": "gpu-resident",
+  "scope": {
+    "pairedCases": [
+      "mixed-16-1",
+      "mixed-16-4",
+      "mixed-16-16",
+      "mixed-32-1",
+      "mixed-32-4",
+      "mixed-32-16",
+      "mixed-32-64",
+      "mixed-64-1",
+      "mixed-64-4",
+      "mixed-64-16",
+      "sparse-32-16",
+      "solid-32-16",
+      "checkerboard-32-4",
+      "h24-seam-brick8",
+      "h24-coalesced-full-chunks",
+      "mixed-32-4-render-load"
+    ],
+    "adapter": "blackwell",
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0"
+  },
+  "observedEffect": {
+    "firstReadyGateAcrossThreeControls": [
+      "mixed-32-4",
+      "mixed-32-16",
+      "mixed-64-1",
+      "mixed-64-4",
+      "mixed-64-16",
+      "solid-32-16",
+      "checkerboard-32-4",
+      "mixed-32-4-render-load"
+    ],
+    "adjacentLargeBatches": [
+      [
+        32,
+        4,
+        16
+      ],
+      [
+        64,
+        4,
+        16
+      ]
+    ]
+  },
+  "uncertainty": "Seven paired blocks per scenario. p95 with n=28 is exploratory. Same host, GPU and browser. Logical bytes are not VRAM.",
+  "correctness": {
+    "passed": true,
+    "cases": 23,
+    "noReadback": true,
+    "checks": {
+      "expectedRows": 2800,
+      "actualRows": 2800,
+      "uniqueRows": 2800,
+      "unsupportedPlanned": true,
+      "stableInputs": true,
+      "matchingCounts": true,
+      "residentZeroReadback": true
+    }
+  },
+  "costs": {
+    "budget": "128 MiB logical GPU resources",
+    "differentTriangleWork": true,
+    "h27Regression": "not-run"
+  },
+  "decision": "opt-in",
+  "reason": "Any opt-in applies to the isolated experimental H32 renderer only. Production requires H27, memory and renderer integration gates.",
+  "fallback": "Production greedy TypeScript plus WebGL2 on adapter, capacity, validation or device loss failure; discard stale dependency stamps.",
+  "remainingQuestions": [
+    "Split GPU and CPU completion in production Worker scheduler",
+    "Keep greedy merge for highly coherent surfaces",
+    "Repeat H27 and verify physical VRAM and input budgets",
+    "Test a second hardware class"
+  ]
+}

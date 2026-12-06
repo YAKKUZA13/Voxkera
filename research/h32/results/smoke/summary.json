@@ -1,0 +1,382 @@
+{
+  "status": "completed",
+  "environment": {
+    "powerPreference": "high-performance",
+    "vendor": "nvidia",
+    "architecture": "blackwell",
+    "description": "",
+    "adapterDevice": "",
+    "isFallbackAdapter": false,
+    "adapterLimits": {
+      "maxBufferSize": 2147483648,
+      "maxStorageBufferBindingSize": 2147483644,
+      "maxComputeWorkgroupSizeX": 1024,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxComputeWorkgroupStorageSize": 32768,
+      "maxStorageBuffersPerShaderStage": 16
+    },
+    "deviceLimits": {
+      "maxBufferSize": 268435456,
+      "maxStorageBufferBindingSize": 134217728,
+      "maxComputeWorkgroupSizeX": 256,
+      "maxComputeWorkgroupsPerDimension": 65535,
+      "maxComputeWorkgroupStorageSize": 16384,
+      "maxStorageBuffersPerShaderStage": 8
+    },
+    "supportedFeatures": [
+      "bgra8unorm-storage",
+      "chromium-experimental-multi-draw-indirect",
+      "chromium-experimental-sampling-resource-table",
+      "chromium-experimental-timestamp-query-inside-passes",
+      "clip-distances",
+      "core-features-and-limits",
+      "depth-clip-control",
+      "depth32float-stencil8",
+      "dual-source-blending",
+      "float32-blendable",
+      "float32-filterable",
+      "indirect-first-instance",
+      "primitive-index",
+      "rg11b10ufloat-renderable",
+      "shader-f16",
+      "subgroups",
+      "texture-component-swizzle",
+      "texture-compression-bc",
+      "texture-compression-bc-sliced-3d",
+      "texture-formats-tier1",
+      "texture-formats-tier2",
+      "timestamp-query"
+    ],
+    "requestedTimestamp": false,
+    "width": 384,
+    "height": 256,
+    "adapterMs": 159.4699999988079,
+    "deviceMs": 25.055000007152557,
+    "computeSetupMs": 26.030000001192093,
+    "renderSetupMs": 28.96000000834465,
+    "dpr": 1,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "crossOriginIsolated": true
+  },
+  "rows": [
+    {
+      "fixture": "empty",
+      "unitFaces": 0,
+      "quads": 0,
+      "count": 0,
+      "overflow": false,
+      "bytes": 240,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "one",
+      "unitFaces": 6,
+      "quads": 6,
+      "count": 6,
+      "overflow": false,
+      "bytes": 64,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "solid",
+      "unitFaces": 54,
+      "quads": 54,
+      "count": 54,
+      "overflow": false,
+      "bytes": 680,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "checkerboard",
+      "unitFaces": 192,
+      "quads": 192,
+      "count": 192,
+      "overflow": false,
+      "bytes": 1504,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "thin-wall",
+      "unitFaces": 48,
+      "quads": 48,
+      "count": 48,
+      "overflow": false,
+      "bytes": 1504,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "closed-cavity",
+      "unitFaces": 60,
+      "quads": 60,
+      "count": 60,
+      "overflow": false,
+      "bytes": 680,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "seam-left",
+      "unitFaces": 5,
+      "quads": 5,
+      "count": 5,
+      "overflow": false,
+      "bytes": 240,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "seam-right",
+      "unitFaces": 8,
+      "quads": 8,
+      "count": 8,
+      "overflow": false,
+      "bytes": 240,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "halo-ao",
+      "unitFaces": 6,
+      "quads": 6,
+      "count": 6,
+      "overflow": false,
+      "bytes": 240,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "only-halo",
+      "unitFaces": 0,
+      "quads": 0,
+      "count": 0,
+      "overflow": false,
+      "bytes": 240,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "sparse-fallback",
+      "unitFaces": 12,
+      "quads": 12,
+      "count": 12,
+      "overflow": false,
+      "bytes": 85024,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "dense-16",
+      "unitFaces": 1460,
+      "quads": 1460,
+      "count": 1460,
+      "overflow": false,
+      "bytes": 85024,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "edit-before",
+      "unitFaces": 6,
+      "quads": 6,
+      "count": 6,
+      "overflow": false,
+      "bytes": 240,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "edit-after",
+      "unitFaces": 10,
+      "quads": 10,
+      "count": 10,
+      "overflow": false,
+      "bytes": 240,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "mixed-32-0",
+      "unitFaces": 8444,
+      "quads": 8444,
+      "count": 8444,
+      "overflow": false,
+      "bytes": 667680,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "mixed-32-1",
+      "unitFaces": 8273,
+      "quads": 8273,
+      "count": 8273,
+      "overflow": false,
+      "bytes": 667680,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "mixed-32-2",
+      "unitFaces": 8193,
+      "quads": 8193,
+      "count": 8193,
+      "overflow": false,
+      "bytes": 667680,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "mixed-32-3",
+      "unitFaces": 8542,
+      "quads": 8542,
+      "count": 8542,
+      "overflow": false,
+      "bytes": 667680,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "mixed-64-0",
+      "unitFaces": 57548,
+      "quads": 57548,
+      "count": 57548,
+      "overflow": false,
+      "bytes": 5292064,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "capacity-0",
+      "count": 6,
+      "overflow": true,
+      "attempts": [
+        {
+          "chunk": null,
+          "generation": 14,
+          "accepted": false,
+          "reason": "face-overflow"
+        }
+      ],
+      "fallback": {
+        "unitFaces": 6,
+        "quads": 6,
+        "webgl2": {
+          "status": "completed",
+          "paintedPixels": 305
+        },
+        "reason": "shader-face-overflow"
+      }
+    },
+    {
+      "fixture": "capacity-5",
+      "count": 6,
+      "overflow": true,
+      "attempts": [
+        {
+          "chunk": null,
+          "generation": 14,
+          "accepted": false,
+          "reason": "face-overflow"
+        }
+      ],
+      "fallback": {
+        "unitFaces": 6,
+        "quads": 6,
+        "webgl2": {
+          "status": "completed",
+          "paintedPixels": 305
+        },
+        "reason": "shader-face-overflow"
+      }
+    },
+    {
+      "fixture": "capacity-6",
+      "unitFaces": 6,
+      "quads": 6,
+      "count": 6,
+      "overflow": false,
+      "bytes": 120,
+      "rasterCompared": 98304
+    },
+    {
+      "fixture": "capacity-7",
+      "unitFaces": 6,
+      "quads": 6,
+      "count": 6,
+      "overflow": false,
+      "bytes": 124,
+      "rasterCompared": 98304
+    }
+  ],
+  "live": {
+    "publication": {
+      "attempts": [
+        {
+          "chunk": 0,
+          "generation": 1,
+          "accepted": false,
+          "reason": "stale-halo"
+        },
+        {
+          "chunk": 0,
+          "generation": 2,
+          "accepted": false,
+          "reason": "generation-mismatch"
+        },
+        {
+          "chunk": 0,
+          "generation": 1,
+          "accepted": true,
+          "reason": null
+        }
+      ],
+      "drawCalls": 1,
+      "staleDraws": 0
+    },
+    "stale": {
+      "dirtyIds": [
+        0,
+        1
+      ],
+      "submittedOwnerRevision": 1,
+      "currentOwnerRevision": 1
+    },
+    "recovery": {
+      "unitFaces": 8444,
+      "quads": 8444
+    },
+    "budgetFallback": {
+      "unitFaces": 8007,
+      "quads": 4935,
+      "webgl2": {
+        "status": "completed",
+        "paintedPixels": 799
+      },
+      "reason": "compute-buffer-budget"
+    },
+    "allocationRejection": {
+      "error": "Buffer size (268435460) exceeds the max buffer size limit (268435456). This adapter supports a higher maxBufferSize of 2147483648, which can be specified in requiredLimits when calling requestDevice(). Limits differ by hardware, so always check the adapter limits prior to requesting a higher limit.\n - While calling [Device].CreateBuffer([BufferDescriptor]).\n",
+      "fallback": {
+        "unitFaces": 8007,
+        "quads": 4935,
+        "webgl2": {
+          "status": "completed",
+          "paintedPixels": 799
+        },
+        "reason": "buffer-validation-rejection"
+      }
+    },
+    "h24": {
+      "initialChunks": 8,
+      "editedEpoch": 1,
+      "dirtyChunks": 2
+    }
+  },
+  "loss": {
+    "reason": "destroyed",
+    "mapOutcome": "AbortError",
+    "attempts": [
+      {
+        "chunk": null,
+        "generation": 1,
+        "accepted": false,
+        "reason": "device-lost"
+      }
+    ],
+    "drawCalls": 0,
+    "fallback": {
+      "unitFaces": 1460,
+      "quads": 1460,
+      "webgl2": {
+        "status": "completed",
+        "paintedPixels": 598
+      },
+      "reason": "device-lost"
+    }
+  }
+}
