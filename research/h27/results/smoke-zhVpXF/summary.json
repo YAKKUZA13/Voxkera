@@ -1,0 +1,395 @@
+{
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "blocks": 1,
+  "status": "exploratory",
+  "results": [
+    {
+      "id": "W0",
+      "fixture": "idle",
+      "outcomes": [
+        "completed"
+      ],
+      "frames": {
+        "blocks": 1,
+        "observations": 8,
+        "blockP50Ms": {
+          "n": 1,
+          "p50": 6.939999999999998,
+          "p95": 6.939999999999998,
+          "p99": 6.939999999999998,
+          "max": 6.939999999999998
+        },
+        "blockP95Ms": {
+          "n": 1,
+          "p50": 6.9599999999999795,
+          "p95": 6.9599999999999795,
+          "p99": 6.9599999999999795,
+          "max": 6.9599999999999795
+        },
+        "blockP99Ms": {
+          "n": 1,
+          "p50": 6.9599999999999795,
+          "p95": 6.9599999999999795,
+          "p99": 6.9599999999999795,
+          "max": 6.9599999999999795
+        },
+        "overBudget": 0
+      },
+      "cameraFrames": {
+        "blocks": 1,
+        "observations": 32,
+        "blockP50Ms": {
+          "n": 1,
+          "p50": 6.940000000000055,
+          "p95": 6.940000000000055,
+          "p99": 6.940000000000055,
+          "max": 6.940000000000055
+        },
+        "blockP95Ms": {
+          "n": 1,
+          "p50": 6.9599999999999795,
+          "p95": 6.9599999999999795,
+          "p99": 6.9599999999999795,
+          "max": 6.9599999999999795
+        },
+        "blockP99Ms": {
+          "n": 1,
+          "p50": 6.9599999999999795,
+          "p95": 6.9599999999999795,
+          "p99": 6.9599999999999795,
+          "max": 6.9599999999999795
+        },
+        "overBudget": 0
+      },
+      "metrics": {}
+    },
+    {
+      "id": "W2",
+      "fixture": "terrain-generate-and-edit",
+      "outcomes": [
+        "completed"
+      ],
+      "frames": null,
+      "metrics": {
+        "terrainReadyMs": {
+          "n": 1,
+          "p50": 176,
+          "p95": 176,
+          "p99": 176,
+          "max": 176
+        },
+        "terrainEditReadyMs": {
+          "n": 1,
+          "p50": 39,
+          "p95": 39,
+          "p99": 39,
+          "max": 39
+        },
+        "inputToHandlerMs": {
+          "n": 1,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "inputToFrameMs": {
+          "n": 1,
+          "p50": 12,
+          "p95": 12,
+          "p99": 12,
+          "max": 12
+        }
+      }
+    },
+    {
+      "id": "W4",
+      "fixture": "active-zone-revisits-and-interrupted-transition",
+      "outcomes": [
+        "completed"
+      ],
+      "frames": null,
+      "metrics": {
+        "initialZoneReadyMs": {
+          "n": 1,
+          "p50": 184,
+          "p95": 184,
+          "p99": 184,
+          "max": 184
+        },
+        "teleportReadyMs": {
+          "n": 1,
+          "p50": 110,
+          "p95": 110,
+          "p99": 110,
+          "max": 110
+        },
+        "activeZoneReadyMs": {
+          "blocks": [
+            {
+              "n": 6,
+              "p50": 107,
+              "p95": 184,
+              "p99": 184,
+              "max": 184
+            }
+          ]
+        },
+        "inputToActiveZoneMs": {
+          "blocks": [
+            {
+              "n": 6,
+              "p50": 107,
+              "p95": 184,
+              "p99": 184,
+              "max": 184
+            }
+          ]
+        },
+        "cacheHits": {
+          "n": 1,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytesReceived": {
+          "n": 1,
+          "p50": 19892,
+          "p95": 19892,
+          "p99": 19892,
+          "max": 19892
+        },
+        "peakLogicalGeometryBytes": {
+          "n": 1,
+          "p50": 179568,
+          "p95": 179568,
+          "p99": 179568,
+          "max": 179568
+        }
+      }
+    },
+    {
+      "id": "W5",
+      "fixture": "knight-unique-16-plus-terrain",
+      "count": 16,
+      "mode": "unique",
+      "mixed": true,
+      "outcomes": [
+        "completed"
+      ],
+      "frames": {
+        "blocks": 1,
+        "observations": 90,
+        "blockP50Ms": {
+          "n": 1,
+          "p50": 7,
+          "p95": 7,
+          "p99": 7,
+          "max": 7
+        },
+        "blockP95Ms": {
+          "n": 1,
+          "p50": 17,
+          "p95": 17,
+          "p99": 17,
+          "max": 17
+        },
+        "blockP99Ms": {
+          "n": 1,
+          "p50": 31,
+          "p95": 31,
+          "p99": 31,
+          "max": 31
+        },
+        "overBudget": 6
+      },
+      "metrics": {
+        "inputToHandlerMs": {
+          "n": 1,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "inputToFrameMs": {
+          "n": 1,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "inputDuringWork": {
+          "yes": 1,
+          "no": 0
+        },
+        "readyMs": {
+          "n": 1,
+          "p50": 821,
+          "p95": 821,
+          "p99": 821,
+          "max": 821
+        },
+        "cleanupMs": {
+          "n": 1,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "modelPreparedPeakBytes": {
+          "n": 1,
+          "p50": 1640442,
+          "p95": 1640442,
+          "p99": 1640442,
+          "max": 1640442
+        },
+        "modelOutputGeometryBytes": {
+          "n": 1,
+          "p50": 13036224,
+          "p95": 13036224,
+          "p99": 13036224,
+          "max": 13036224
+        },
+        "terrainReadyMs": {
+          "n": 1,
+          "p50": 170,
+          "p95": 170,
+          "p99": 170,
+          "max": 170
+        },
+        "terrainEditReadyMs": {
+          "n": 1,
+          "p50": 69,
+          "p95": 69,
+          "p99": 69,
+          "max": 69
+        },
+        "overlapMs": {
+          "n": 1,
+          "p50": 250,
+          "p95": 250,
+          "p99": 250,
+          "max": 250
+        },
+        "overlappingWorkerPairs": {
+          "n": 1,
+          "p50": 18,
+          "p95": 18,
+          "p99": 18,
+          "max": 18
+        },
+        "inputDuringBoth": {
+          "yes": 0,
+          "no": 1
+        },
+        "fullReadyMs": {
+          "n": 1,
+          "p50": 821,
+          "p95": 821,
+          "p99": 821,
+          "max": 821
+        }
+      }
+    },
+    {
+      "id": "W6",
+      "fixture": "scene-dispose-during-burst",
+      "cancel": true,
+      "outcomes": [
+        "completed"
+      ],
+      "frames": null,
+      "metrics": {
+        "rejectedByQuota": {
+          "n": 1,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "rejectedAfterCancel": {
+          "n": 1,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "rejectedAfterDispose": {
+          "n": 1,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        }
+      }
+    },
+    {
+      "id": "W7",
+      "fixture": "copper-relay-three-deliveries",
+      "outcomes": [
+        "completed"
+      ],
+      "frames": {
+        "blocks": 1,
+        "observations": 2099,
+        "blockP50Ms": {
+          "n": 1,
+          "p50": 7,
+          "p95": 7,
+          "p99": 7,
+          "max": 7
+        },
+        "blockP95Ms": {
+          "n": 1,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "blockP99Ms": {
+          "n": 1,
+          "p50": 8,
+          "p95": 8,
+          "p99": 8,
+          "max": 8
+        },
+        "overBudget": 0
+      },
+      "metrics": {
+        "driverRouteMs": {
+          "n": 1,
+          "p50": 14573,
+          "p95": 14573,
+          "p99": 14573,
+          "max": 14573
+        },
+        "inputToHandlerMs": {
+          "n": 1,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        },
+        "inputToFrameMs": {
+          "n": 1,
+          "p50": 5,
+          "p95": 5,
+          "p99": 5,
+          "max": 5
+        },
+        "delivered": {
+          "n": 1,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        }
+      }
+    }
+  ],
+  "missingMetrics": {
+    "processMemory": "Requires a separate browser-process sampling pass.",
+    "allocationBytes": "Requires a separate allocation profile.",
+    "displayedFrame": "Browser frame timestamp and semantic readiness, without display-present measurement."
+  }
+}

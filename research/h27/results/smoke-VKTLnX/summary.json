@@ -1,0 +1,79 @@
+{
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "blocks": 1,
+  "status": "exploratory",
+  "results": [
+    {
+      "id": "W4",
+      "fixture": "active-zone-revisits-and-interrupted-transition",
+      "outcomes": [
+        "completed"
+      ],
+      "frames": null,
+      "metrics": {
+        "initialZoneReadyMs": {
+          "n": 1,
+          "p50": 178.80000001192093,
+          "p95": 178.80000001192093,
+          "p99": 178.80000001192093,
+          "max": 178.80000001192093
+        },
+        "teleportReadyMs": {
+          "n": 1,
+          "p50": 94.89999997615814,
+          "p95": 94.89999997615814,
+          "p99": 94.89999997615814,
+          "max": 94.89999997615814
+        },
+        "activeZoneReadyMs": {
+          "blocks": [
+            {
+              "n": 6,
+              "p50": 94.89999997615814,
+              "p95": 178.80000001192093,
+              "p99": 178.80000001192093,
+              "max": 178.80000001192093
+            }
+          ]
+        },
+        "inputToActiveZoneMs": {
+          "blocks": [
+            {
+              "n": 6,
+              "p50": 95.09999999403954,
+              "p95": 185.69999998807907,
+              "p99": 185.69999998807907,
+              "max": 185.69999998807907
+            }
+          ]
+        },
+        "cacheHits": {
+          "n": 1,
+          "p50": 3,
+          "p95": 3,
+          "p99": 3,
+          "max": 3
+        },
+        "bytesReceived": {
+          "n": 1,
+          "p50": 19892,
+          "p95": 19892,
+          "p99": 19892,
+          "max": 19892
+        },
+        "peakLogicalGeometryBytes": {
+          "n": 1,
+          "p50": 179568,
+          "p95": 179568,
+          "p99": 179568,
+          "max": 179568
+        }
+      }
+    }
+  ],
+  "missingMetrics": {
+    "processMemory": "Requires a separate browser-process sampling pass.",
+    "allocationBytes": "Requires a separate allocation profile.",
+    "displayedFrame": "Browser frame timestamp and semantic readiness, without display-present measurement."
+  }
+}
