@@ -1,0 +1,596 @@
+{
+  "mode": "calibration",
+  "revision": "3cb07cc4ce77b9cdc7df8e22bbf3103071d0fb68",
+  "instrumentation": "paired",
+  "valid": 26,
+  "offered": 30,
+  "cases": [
+    {
+      "scenario": "scale-1000",
+      "variant": "stock",
+      "paired": {
+        "drawPhaseMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 9.799999982118607,
+              "off": 8.5,
+              "differenceMs": 1.2999999821186066,
+              "relativeDifference": 0.1529411743668949
+            },
+            {
+              "block": 2,
+              "on": 18.900000005960464,
+              "off": 11.900000005960464,
+              "differenceMs": 7,
+              "relativeDifference": 0.5882352938230121
+            },
+            {
+              "block": 3,
+              "on": 9.400000005960464,
+              "off": 9.199999988079071,
+              "differenceMs": 0.20000001788139343,
+              "relativeDifference": 0.021739132406580878
+            },
+            {
+              "block": 4,
+              "on": 9.400000005960464,
+              "off": 7.5,
+              "differenceMs": 1.9000000059604645,
+              "relativeDifference": 0.2533333341280619
+            },
+            {
+              "block": 5,
+              "on": 9,
+              "off": 8.599999994039536,
+              "differenceMs": 0.4000000059604645,
+              "relativeDifference": 0.046511628632290164
+            }
+          ],
+          "relativeDifference": {
+            "n": 5,
+            "p50": 0.1529411743668949,
+            "p95": 0.5882352938230121,
+            "p99": 0.5882352938230121,
+            "max": 0.5882352938230121
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": 1.2999999821186066,
+            "p95": 7,
+            "p99": 7,
+            "max": 7
+          }
+        },
+        "cpuRenderMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 19.69999998807907,
+              "off": 16.5,
+              "differenceMs": 3.199999988079071,
+              "relativeDifference": 0.1939393932169134
+            },
+            {
+              "block": 2,
+              "on": 36.400000005960464,
+              "off": 21.599999994039536,
+              "differenceMs": 14.800000011920929,
+              "relativeDifference": 0.6851851859261552
+            },
+            {
+              "block": 3,
+              "on": 18.80000001192093,
+              "off": 20.30000001192093,
+              "differenceMs": -1.5,
+              "relativeDifference": -0.07389162557237158
+            },
+            {
+              "block": 4,
+              "on": 17.900000005960464,
+              "off": 17.69999998807907,
+              "differenceMs": 0.20000001788139343,
+              "relativeDifference": 0.011299436046106962
+            },
+            {
+              "block": 5,
+              "on": 17.19999998807907,
+              "off": 17.099999994039536,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": 0.0058479528698474875
+            }
+          ],
+          "relativeDifference": {
+            "n": 5,
+            "p50": 0.011299436046106962,
+            "p95": 0.6851851859261552,
+            "p99": 0.6851851859261552,
+            "max": 0.6851851859261552
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": 0.20000001788139343,
+            "p95": 14.800000011920929,
+            "p99": 14.800000011920929,
+            "max": 14.800000011920929
+          }
+        },
+        "frameIntervalMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 23.399999976158142,
+              "off": 23.400000005960464,
+              "differenceMs": -2.9802322387695312e-8,
+              "relativeDifference": -1.2736035205172668e-9
+            },
+            {
+              "block": 2,
+              "on": 37.10000002384186,
+              "off": 23.80000001192093,
+              "differenceMs": 13.300000011920929,
+              "relativeDifference": 0.5588235296327408
+            },
+            {
+              "block": 3,
+              "on": 23.5,
+              "off": 20.600000023841858,
+              "differenceMs": 2.899999976158142,
+              "relativeDifference": 0.1407766977088235
+            },
+            {
+              "block": 4,
+              "on": 19.80000001192093,
+              "off": 22.100000023841858,
+              "differenceMs": -2.300000011920929,
+              "relativeDifference": -0.10407239861717872
+            },
+            {
+              "block": 5,
+              "on": 21.400000005960464,
+              "off": 22.099999994039536,
+              "differenceMs": -0.699999988079071,
+              "relativeDifference": -0.0316742076139305
+            }
+          ],
+          "relativeDifference": {
+            "n": 5,
+            "p50": -1.2736035205172668e-9,
+            "p95": 0.5588235296327408,
+            "p99": 0.5588235296327408,
+            "max": 0.5588235296327408
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": -2.9802322387695312e-8,
+            "p95": 13.300000011920929,
+            "p99": 13.300000011920929,
+            "max": 13.300000011920929
+          }
+        },
+        "updateMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 0,
+              "off": 0,
+              "differenceMs": 0,
+              "relativeDifference": null
+            },
+            {
+              "block": 2,
+              "on": 0,
+              "off": 0,
+              "differenceMs": 0,
+              "relativeDifference": null
+            },
+            {
+              "block": 3,
+              "on": 0.09999999403953552,
+              "off": 0,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": null
+            },
+            {
+              "block": 4,
+              "on": 0,
+              "off": 0,
+              "differenceMs": 0,
+              "relativeDifference": null
+            },
+            {
+              "block": 5,
+              "on": 0,
+              "off": 0.09999999403953552,
+              "differenceMs": -0.09999999403953552,
+              "relativeDifference": -1
+            }
+          ],
+          "relativeDifference": {
+            "n": 1,
+            "p50": -1,
+            "p95": -1,
+            "p99": -1,
+            "max": -1
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": 0,
+            "p95": 0.09999999403953552,
+            "p99": 0.09999999403953552,
+            "max": 0.09999999403953552
+          }
+        }
+      },
+      "insensitive": false,
+      "drawCallsWithHooks": {
+        "n": 5,
+        "p50": 3078,
+        "p95": 3078,
+        "p99": 3078,
+        "max": 3078
+      }
+    },
+    {
+      "scenario": "scale-1000",
+      "variant": "thin",
+      "paired": {
+        "drawPhaseMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 0.29999998211860657,
+              "off": 0.29999998211860657,
+              "differenceMs": 0,
+              "relativeDifference": 0
+            }
+          ],
+          "relativeDifference": {
+            "n": 1,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          },
+          "differenceMs": {
+            "n": 1,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        },
+        "cpuRenderMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 0.4000000059604645,
+              "off": 0.4000000059604645,
+              "differenceMs": 0,
+              "relativeDifference": 0
+            }
+          ],
+          "relativeDifference": {
+            "n": 1,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          },
+          "differenceMs": {
+            "n": 1,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        },
+        "frameIntervalMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 14.299999982118607,
+              "off": 14.900000005960464,
+              "differenceMs": -0.6000000238418579,
+              "relativeDifference": -0.04026845795985498
+            }
+          ],
+          "relativeDifference": {
+            "n": 1,
+            "p50": -0.04026845795985498,
+            "p95": -0.04026845795985498,
+            "p99": -0.04026845795985498,
+            "max": -0.04026845795985498
+          },
+          "differenceMs": {
+            "n": 1,
+            "p50": -0.6000000238418579,
+            "p95": -0.6000000238418579,
+            "p99": -0.6000000238418579,
+            "max": -0.6000000238418579
+          }
+        },
+        "updateMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 0,
+              "off": 0,
+              "differenceMs": 0,
+              "relativeDifference": null
+            }
+          ],
+          "relativeDifference": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "differenceMs": {
+            "n": 1,
+            "p50": 0,
+            "p95": 0,
+            "p99": 0,
+            "max": 0
+          }
+        }
+      },
+      "insensitive": false,
+      "drawCallsWithHooks": {
+        "n": 1,
+        "p50": 5,
+        "p95": 5,
+        "p99": 5,
+        "max": 5
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "dynamic-merge",
+      "paired": {
+        "drawPhaseMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 1.0999999940395355,
+              "off": 1.0999999940395355,
+              "differenceMs": 0,
+              "relativeDifference": 0
+            },
+            {
+              "block": 2,
+              "on": 1.4000000059604645,
+              "off": 1.300000011920929,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": 0.07692307163272388
+            },
+            {
+              "block": 3,
+              "on": 1.199999988079071,
+              "off": 1.0999999940395355,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": 0.09090908598308718
+            },
+            {
+              "block": 4,
+              "on": 1.0999999940395355,
+              "off": 1,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": 0.09999999403953552
+            },
+            {
+              "block": 5,
+              "on": 1.300000011920929,
+              "off": 1.5,
+              "differenceMs": -0.19999998807907104,
+              "relativeDifference": -0.13333332538604736
+            }
+          ],
+          "relativeDifference": {
+            "n": 5,
+            "p50": 0.07692307163272388,
+            "p95": 0.09999999403953552,
+            "p99": 0.09999999403953552,
+            "max": 0.09999999403953552
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": 0.09999999403953552,
+            "p95": 0.09999999403953552,
+            "p99": 0.09999999403953552,
+            "max": 0.09999999403953552
+          }
+        },
+        "cpuRenderMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 1.5,
+              "off": 1.4000000059604645,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": 0.07142856686699149
+            },
+            {
+              "block": 2,
+              "on": 1.7000000178813934,
+              "off": 1.699999988079071,
+              "differenceMs": 2.9802322387695312e-8,
+              "relativeDifference": 1.753077799804616e-8
+            },
+            {
+              "block": 3,
+              "on": 1.4000000059604645,
+              "off": 1.300000011920929,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": 0.07692307163272388
+            },
+            {
+              "block": 4,
+              "on": 1.399999976158142,
+              "off": 1.300000011920929,
+              "differenceMs": 0.09999996423721313,
+              "relativeDifference": 0.07692304870786072
+            },
+            {
+              "block": 5,
+              "on": 1.7000000178813934,
+              "off": 2.199999988079071,
+              "differenceMs": -0.4999999701976776,
+              "relativeDifference": -0.22727271495771795
+            }
+          ],
+          "relativeDifference": {
+            "n": 5,
+            "p50": 0.07142856686699149,
+            "p95": 0.07692307163272388,
+            "p99": 0.07692307163272388,
+            "max": 0.07692307163272388
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": 0.09999996423721313,
+            "p95": 0.09999999403953552,
+            "p99": 0.09999999403953552,
+            "max": 0.09999999403953552
+          }
+        },
+        "frameIntervalMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 7.100000023841858,
+              "off": 7.0999999940395355,
+              "differenceMs": 2.9802322387695312e-8,
+              "relativeDifference": 4.1975101989738626e-9
+            },
+            {
+              "block": 2,
+              "on": 7.100000023841858,
+              "off": 7,
+              "differenceMs": 0.10000002384185791,
+              "relativeDifference": 0.014285717691693987
+            },
+            {
+              "block": 3,
+              "on": 7.0999999940395355,
+              "off": 7.0999999940395355,
+              "differenceMs": 0,
+              "relativeDifference": 0
+            },
+            {
+              "block": 4,
+              "on": 7.0999999940395355,
+              "off": 7.0999999940395355,
+              "differenceMs": 0,
+              "relativeDifference": 0
+            },
+            {
+              "block": 5,
+              "on": 7.199999988079071,
+              "off": 7.200000017881393,
+              "differenceMs": -2.9802322387695312e-8,
+              "relativeDifference": -4.139211432455617e-9
+            }
+          ],
+          "relativeDifference": {
+            "n": 5,
+            "p50": 0,
+            "p95": 0.014285717691693987,
+            "p99": 0.014285717691693987,
+            "max": 0.014285717691693987
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": 0,
+            "p95": 0.10000002384185791,
+            "p99": 0.10000002384185791,
+            "max": 0.10000002384185791
+          }
+        },
+        "updateMs": {
+          "pairs": [
+            {
+              "block": 1,
+              "on": 1.4000000059604645,
+              "off": 1.300000011920929,
+              "differenceMs": 0.09999999403953552,
+              "relativeDifference": 0.07692307163272388
+            },
+            {
+              "block": 2,
+              "on": 1.5,
+              "off": 1.699999988079071,
+              "differenceMs": -0.19999998807907104,
+              "relativeDifference": -0.117647052636196
+            },
+            {
+              "block": 3,
+              "on": 1.699999988079071,
+              "off": 1.4000000059604645,
+              "differenceMs": 0.29999998211860657,
+              "relativeDifference": 0.21428570060097446
+            },
+            {
+              "block": 4,
+              "on": 1.300000011920929,
+              "off": 1.4000000059604645,
+              "differenceMs": -0.09999999403953552,
+              "relativeDifference": -0.07142856686699149
+            },
+            {
+              "block": 5,
+              "on": 1.9000000059604645,
+              "off": 1.9000000059604645,
+              "differenceMs": 0,
+              "relativeDifference": 0
+            }
+          ],
+          "relativeDifference": {
+            "n": 5,
+            "p50": 0,
+            "p95": 0.21428570060097446,
+            "p99": 0.21428570060097446,
+            "max": 0.21428570060097446
+          },
+          "differenceMs": {
+            "n": 5,
+            "p50": 0,
+            "p95": 0.29999998211860657,
+            "p99": 0.29999998211860657,
+            "max": 0.29999998211860657
+          }
+        }
+      },
+      "insensitive": false,
+      "drawCallsWithHooks": {
+        "n": 5,
+        "p50": 134,
+        "p95": 134,
+        "p99": 134,
+        "max": 134
+      }
+    }
+  ],
+  "counterNoiseGate": false,
+  "policy": {
+    "strata": {
+      "scale-1000": [
+        "stock",
+        "thin"
+      ],
+      "mixed-25": [
+        "dynamic-merge"
+      ]
+    },
+    "blocks": 5,
+    "frames": 32,
+    "maximumRelativeP95Difference": 0.05,
+    "clockResolutionMs": 0.1
+  },
+  "limitations": {
+    "hardwarePresent": "Scene frame completion only",
+    "physicalVram": "GL logical bytes only",
+    "gpuMs": "Collected only in separate profile mode"
+  }
+}

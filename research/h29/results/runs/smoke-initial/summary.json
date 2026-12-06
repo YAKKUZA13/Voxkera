@@ -1,0 +1,1208 @@
+{
+  "mode": "smoke",
+  "revision": "3cb07cc4ce77b9cdc7df8e22bbf3103071d0fb68",
+  "valid": 9,
+  "offered": 14,
+  "cases": [
+    {
+      "scenario": "scale-100",
+      "variant": "stock",
+      "comparator": "stock",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 3.199999988079071,
+        "p95": 3.199999988079071,
+        "p99": 3.199999988079071,
+        "max": 3.199999988079071
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 9.300000011920929,
+        "p95": 9.300000011920929,
+        "p99": 9.300000011920929,
+        "max": 9.300000011920929
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 6.9000000059604645,
+        "p95": 6.9000000059604645,
+        "p99": 6.9000000059604645,
+        "max": 6.9000000059604645
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 278,
+        "p95": 278,
+        "p99": 278,
+        "max": 278
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 47952,
+        "p95": 47952,
+        "p99": 47952,
+        "max": 47952
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 0.09999999403953552,
+        "p95": 0.09999999403953552,
+        "p99": 0.09999999403953552,
+        "max": 0.09999999403953552
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 65360,
+        "p95": 65360,
+        "p99": 65360,
+        "max": 65360
+      }
+    },
+    {
+      "scenario": "scale-100",
+      "variant": "mesh",
+      "comparator": "stock",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 1.199999988079071,
+        "p95": 1.199999988079071,
+        "p99": 1.199999988079071,
+        "max": 1.199999988079071
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 7.0999999940395355,
+        "p95": 7.0999999940395355,
+        "p99": 7.0999999940395355,
+        "max": 7.0999999940395355
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 2.6666666832235126,
+        "p95": 2.6666666832235126,
+        "p99": 2.6666666832235126,
+        "max": 2.6666666832235126,
+        "wonBlocks": 1
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 1.309859157708211,
+        "p95": 1.309859157708211,
+        "p99": 1.309859157708211,
+        "max": 1.309859157708211,
+        "wonBlocks": 1
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 6.0999999940395355,
+        "p95": 6.0999999940395355,
+        "p99": 6.0999999940395355,
+        "max": 6.0999999940395355
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 112,
+        "p95": 112,
+        "p99": 112,
+        "max": 112
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 51342,
+        "p95": 51342,
+        "p99": 51342,
+        "max": 51342
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 125216,
+        "p95": 125216,
+        "p99": 125216,
+        "max": 125216
+      }
+    },
+    {
+      "scenario": "scale-100",
+      "variant": "instance",
+      "comparator": "stock",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 0.30000001192092896,
+        "p95": 0.30000001192092896,
+        "p99": 0.30000001192092896,
+        "max": 0.30000001192092896
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 7,
+        "p95": 7,
+        "p99": 7,
+        "max": 7
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 10.666666203075003,
+        "p95": 10.666666203075003,
+        "p99": 10.666666203075003,
+        "max": 10.666666203075003,
+        "wonBlocks": 1
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 1.3285714302744185,
+        "p95": 1.3285714302744185,
+        "p99": 1.3285714302744185,
+        "max": 1.3285714302744185,
+        "wonBlocks": 1
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 6,
+        "p95": 6,
+        "p99": 6,
+        "max": 6
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 5,
+        "p95": 5,
+        "p99": 5,
+        "max": 5
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 56376,
+        "p95": 56376,
+        "p99": 56376,
+        "max": 56376
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 127264,
+        "p95": 127264,
+        "p99": 127264,
+        "max": 127264
+      }
+    },
+    {
+      "scenario": "scale-100",
+      "variant": "thin",
+      "comparator": "stock",
+      "attempts": 1,
+      "valid": 0,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "failed",
+          "reason": "Logical WebGL buffer residue after scene disposal\n\n6400 !== 0\n"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "frameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "cpuDrawPairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "drawCalls": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "submittedIndices": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "updateP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    {
+      "scenario": "scale-100",
+      "variant": "static-merge",
+      "comparator": "stock",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 0.5,
+        "p95": 0.5,
+        "p99": 0.5,
+        "max": 0.5
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 12.700000017881393,
+        "p95": 12.700000017881393,
+        "p99": 12.700000017881393,
+        "max": 12.700000017881393
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 6.399999976158142,
+        "p95": 6.399999976158142,
+        "p99": 6.399999976158142,
+        "max": 6.399999976158142,
+        "wonBlocks": 1
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 0.7322834644745417,
+        "p95": 0.7322834644745417,
+        "p99": 0.7322834644745417,
+        "max": 0.7322834644745417,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 11.899999976158142,
+        "p95": 11.899999976158142,
+        "p99": 11.899999976158142,
+        "max": 11.899999976158142
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 15,
+        "p95": 15,
+        "p99": 15,
+        "max": 15
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 200448,
+        "p95": 200448,
+        "p99": 200448,
+        "max": 200448
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 0,
+        "p95": 0,
+        "p99": 0,
+        "max": 0
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 6318224,
+        "p95": 6318224,
+        "p99": 6318224,
+        "max": 6318224
+      }
+    },
+    {
+      "scenario": "scale-100",
+      "variant": "dynamic-merge",
+      "comparator": "stock",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 0.30000001192092896,
+        "p95": 0.30000001192092896,
+        "p99": 0.30000001192092896,
+        "max": 0.30000001192092896
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 7.200000017881393,
+        "p95": 7.200000017881393,
+        "p99": 7.200000017881393,
+        "max": 7.200000017881393
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 10.666666203075003,
+        "p95": 10.666666203075003,
+        "p99": 10.666666203075003,
+        "max": 10.666666203075003,
+        "wonBlocks": 1
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 1.2916666651144624,
+        "p95": 1.2916666651144624,
+        "p99": 1.2916666651144624,
+        "max": 1.2916666651144624,
+        "wonBlocks": 1
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 6,
+        "p95": 6,
+        "p99": 6,
+        "max": 6
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 15,
+        "p95": 15,
+        "p99": 15,
+        "max": 15
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 200448,
+        "p95": 200448,
+        "p99": 200448,
+        "max": 200448
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 0.10000002384185791,
+        "p95": 0.10000002384185791,
+        "p99": 0.10000002384185791,
+        "max": 0.10000002384185791
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 6318224,
+        "p95": 6318224,
+        "p99": 6318224,
+        "max": 6318224
+      }
+    },
+    {
+      "scenario": "scale-100",
+      "variant": "hybrid",
+      "comparator": "stock",
+      "attempts": 1,
+      "valid": 0,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "failed",
+          "reason": "Logical WebGL buffer residue after scene disposal\n\n6400 !== 0\n"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "frameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "cpuDrawPairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "drawCalls": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "submittedIndices": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "updateP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "stock",
+      "comparator": "instance",
+      "attempts": 1,
+      "valid": 0,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "unsupported",
+          "reason": "stock-fixture-has-one-independent-procedural-source"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "frameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "cpuDrawPairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "drawCalls": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "submittedIndices": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "updateP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "mesh",
+      "comparator": "instance",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 9.699999988079071,
+        "p95": 9.699999988079071,
+        "p99": 9.699999988079071,
+        "max": 9.699999988079071
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 13.799999982118607,
+        "p95": 13.799999982118607,
+        "p99": 13.799999982118607,
+        "max": 13.799999982118607
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 0.21649484808481212,
+        "p95": 0.21649484808481212,
+        "p99": 0.21649484808481212,
+        "max": 0.21649484808481212,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 0.6666666688262552,
+        "p95": 0.6666666688262552,
+        "p99": 0.6666666688262552,
+        "max": 0.6666666688262552,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 16.799999982118607,
+        "p95": 16.799999982118607,
+        "p99": 16.799999982118607,
+        "max": 16.799999982118607
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 1231,
+        "p95": 1231,
+        "p99": 1231,
+        "max": 1231
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 527478,
+        "p95": 527478,
+        "p99": 527478,
+        "max": 527478
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 0.19999998807907104,
+        "p95": 0.19999998807907104,
+        "p99": 0.19999998807907104,
+        "max": 0.19999998807907104
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 859088,
+        "p95": 859088,
+        "p99": 859088,
+        "max": 859088
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "instance",
+      "comparator": "instance",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 2.100000023841858,
+        "p95": 2.100000023841858,
+        "p99": 2.100000023841858,
+        "max": 2.100000023841858
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 9.200000017881393,
+        "p95": 9.200000017881393,
+        "p99": 9.200000017881393,
+        "max": 9.200000017881393
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 1,
+        "p95": 1,
+        "p99": 1,
+        "max": 1,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 10.400000005960464,
+        "p95": 10.400000005960464,
+        "p99": 10.400000005960464,
+        "max": 10.400000005960464
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 200,
+        "p95": 200,
+        "p99": 200,
+        "max": 200
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 576288,
+        "p95": 576288,
+        "p99": 576288,
+        "max": 576288
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 0.09999999403953552,
+        "p95": 0.09999999403953552,
+        "p99": 0.09999999403953552,
+        "max": 0.09999999403953552
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 941008,
+        "p95": 941008,
+        "p99": 941008,
+        "max": 941008
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "thin",
+      "comparator": "instance",
+      "attempts": 1,
+      "valid": 0,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "failed",
+          "reason": "Logical WebGL buffer residue after scene disposal\n\n64000 !== 0\n"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "frameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "cpuDrawPairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "drawCalls": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "submittedIndices": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "updateP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "static-merge",
+      "comparator": "instance",
+      "attempts": 1,
+      "valid": 0,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "unsupported",
+          "reason": "static-batch-does-not-preserve-per-frame-transform-updates"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "frameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "cpuDrawPairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "frameP95PairedRatio": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null,
+        "wonBlocks": 0
+      },
+      "inputToFrameP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "drawCalls": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "submittedIndices": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "updateP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "dynamic-merge",
+      "comparator": "instance",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 1.4000000059604645,
+        "p95": 1.4000000059604645,
+        "p99": 1.4000000059604645,
+        "max": 1.4000000059604645
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 8.300000011920929,
+        "p95": 8.300000011920929,
+        "p99": 8.300000011920929,
+        "max": 8.300000011920929
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 1.5000000106436866,
+        "p95": 1.5000000106436866,
+        "p99": 1.5000000106436866,
+        "max": 1.5000000106436866,
+        "wonBlocks": 1
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 1.1084337355021485,
+        "p95": 1.1084337355021485,
+        "p99": 1.1084337355021485,
+        "max": 1.1084337355021485,
+        "wonBlocks": 1
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 7.5,
+        "p95": 7.5,
+        "p99": 7.5,
+        "max": 7.5
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 134,
+        "p95": 134,
+        "p99": 134,
+        "max": 134
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 933312,
+        "p95": 933312,
+        "p99": 933312,
+        "max": 933312
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 1.5999999940395355,
+        "p95": 1.5999999940395355,
+        "p99": 1.5999999940395355,
+        "max": 1.5999999940395355
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 60116528,
+        "p95": 60116528,
+        "p99": 60116528,
+        "max": 60116528
+      }
+    },
+    {
+      "scenario": "mixed-25",
+      "variant": "hybrid",
+      "comparator": "instance",
+      "attempts": 1,
+      "valid": 1,
+      "outcomes": [
+        {
+          "block": 1,
+          "outcome": "completed"
+        }
+      ],
+      "drawPhaseP95": {
+        "n": 1,
+        "p50": 1.800000011920929,
+        "p95": 1.800000011920929,
+        "p99": 1.800000011920929,
+        "max": 1.800000011920929
+      },
+      "frameP95": {
+        "n": 1,
+        "p50": 8.299999982118607,
+        "p95": 8.299999982118607,
+        "p99": 8.299999982118607,
+        "max": 8.299999982118607
+      },
+      "cpuDrawPairedRatio": {
+        "n": 1,
+        "p50": 1.1666666721856152,
+        "p95": 1.1666666721856152,
+        "p99": 1.1666666721856152,
+        "max": 1.1666666721856152,
+        "wonBlocks": 1
+      },
+      "frameP95PairedRatio": {
+        "n": 1,
+        "p50": 1.1084337394821366,
+        "p95": 1.1084337394821366,
+        "p99": 1.1084337394821366,
+        "max": 1.1084337394821366,
+        "wonBlocks": 1
+      },
+      "inputToFrameP95": {
+        "n": 1,
+        "p50": 7.799999982118607,
+        "p95": 7.799999982118607,
+        "p99": 7.799999982118607,
+        "max": 7.799999982118607
+      },
+      "drawCalls": {
+        "n": 1,
+        "p50": 134,
+        "p95": 134,
+        "p99": 134,
+        "max": 134
+      },
+      "submittedIndices": {
+        "n": 1,
+        "p50": 933312,
+        "p95": 933312,
+        "p99": 933312,
+        "max": 933312
+      },
+      "updateP95": {
+        "n": 1,
+        "p50": 2,
+        "p95": 2,
+        "p99": 2,
+        "max": 2
+      },
+      "gpuP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "residentBytes": {
+        "n": 1,
+        "p50": 60116528,
+        "p95": 60116528,
+        "p99": 60116528,
+        "max": 60116528
+      }
+    }
+  ],
+  "limitations": {
+    "hardwarePresent": "Scene frame completion only",
+    "physicalVram": "GL logical bytes only",
+    "gpuMs": "Collected only in separate profile mode"
+  }
+}
