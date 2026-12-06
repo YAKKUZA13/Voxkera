@@ -1,0 +1,120 @@
+{
+  "study": "H23",
+  "contract": "terrain-greedy-unit-faces/v1",
+  "verdict": "pass",
+  "seed": 417,
+  "scope": "smoke",
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "gitStatus": [
+    "?? research/h23/"
+  ],
+  "environment": {
+    "node": "v24.13.0",
+    "os": "Windows 10 Pro",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics        ",
+    "logicalCpus": 32
+  },
+  "elapsedMs": 278,
+  "metrics": {
+    "ts-terrain": {
+      "passed": 75,
+      "failures": 0,
+      "paths": {
+        "typescript": 75
+      },
+      "byKind": {}
+    },
+    "v05-wasm-scalar": {
+      "passed": 75,
+      "failures": 0,
+      "paths": {
+        "typescript-fallback": 7,
+        "rust-wasm-scalar": 68
+      },
+      "byKind": {},
+      "wasmSha256": "4277b3ae8422656f0622c30b4671c70a03b72a86a0da2f67d772c2957ea853cc",
+      "build": {
+        "rustFlags": "-C target-feature=-simd128",
+        "wasmPack": "wasm-pack 0.15.0",
+        "target": "wasm32-unknown-unknown",
+        "wasmBindgen": "0.2.106",
+        "wasmSha256": "4277b3ae8422656f0622c30b4671c70a03b72a86a0da2f67d772c2957ea853cc",
+        "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+      }
+    },
+    "v05-wasm-simd": {
+      "passed": 75,
+      "failures": 0,
+      "paths": {
+        "typescript-fallback": 7,
+        "rust-wasm-simd": 68
+      },
+      "byKind": {},
+      "wasmSha256": "6113f3ec553490a652f59324a004ff323d519fbd68a2a173b9fedbd493ae3e1f",
+      "build": {
+        "rustFlags": "-C target-feature=+simd128",
+        "wasmPack": "wasm-pack 0.15.0",
+        "target": "wasm32-unknown-unknown",
+        "wasmBindgen": "0.2.106",
+        "wasmSha256": "6113f3ec553490a652f59324a004ff323d519fbd68a2a173b9fedbd493ae3e1f",
+        "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)"
+      }
+    },
+    "v05-rust-native": {
+      "passed": 75,
+      "failures": 0,
+      "paths": {
+        "typescript-fallback": 7,
+        "rust-native-scalar": 68
+      },
+      "byKind": {},
+      "nativeSha256": "2890e261f06d42134515c0fd8c1ad84601e39e9de51e47b1d7dd2131ac79e298",
+      "build": {
+        "host": "x86_64-pc-windows-msvc",
+        "v05SourceSha256": "97d853b9f9c2c57f9abe27a6d1892179ecc657969e8c7d82ef92688cf392a2d2",
+        "nativeSha256": "2890e261f06d42134515c0fd8c1ad84601e39e9de51e47b1d7dd2131ac79e298",
+        "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "protocol": "h23-native-grid-rectangles/le-v1"
+      }
+    }
+  },
+  "invalidInputs": [
+    "short-halo",
+    "oversized-chunk",
+    "invalid-origin",
+    "unknown-material"
+  ],
+  "sensitivity": [
+    {
+      "label": "lost-face",
+      "detected": "coverage"
+    },
+    {
+      "label": "wrong-material",
+      "detected": "material"
+    },
+    {
+      "label": "bad-ao",
+      "detected": "ao"
+    },
+    {
+      "label": "out-of-bounds",
+      "detected": "bounds"
+    },
+    {
+      "label": "wrong-winding",
+      "detected": "orientation"
+    },
+    {
+      "label": "stale-publication",
+      "detected": "stale"
+    }
+  ],
+  "skippedBackends": {
+    "v05-wasm-rayon": "Requires threaded build, pinned nightly and a cross-origin isolated browser",
+    "wgsl-greedy-mesher": "V14 WGSL covers a heightfield top surface, with no greedy mesher adapter"
+  }
+}

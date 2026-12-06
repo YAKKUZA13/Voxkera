@@ -1,0 +1,67 @@
+{
+  "study": "H23",
+  "contract": "terrain-greedy-unit-faces/v1",
+  "verdict": "pass",
+  "seed": 417,
+  "scope": "smoke",
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "gitStatus": [
+    "?? research/h23/"
+  ],
+  "environment": {
+    "node": "v24.13.0",
+    "os": "Windows 10 Pro",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics        ",
+    "logicalCpus": 32
+  },
+  "elapsedMs": 118,
+  "metrics": {
+    "ts-terrain": {
+      "passed": 75,
+      "failures": 0,
+      "paths": {
+        "typescript": 75
+      },
+      "byKind": {}
+    }
+  },
+  "invalidInputs": [
+    "short-halo",
+    "oversized-chunk",
+    "invalid-origin",
+    "unknown-material"
+  ],
+  "sensitivity": [
+    {
+      "label": "lost-face",
+      "detected": "coverage"
+    },
+    {
+      "label": "wrong-material",
+      "detected": "material"
+    },
+    {
+      "label": "bad-ao",
+      "detected": "ao"
+    },
+    {
+      "label": "out-of-bounds",
+      "detected": "bounds"
+    },
+    {
+      "label": "wrong-winding",
+      "detected": "orientation"
+    },
+    {
+      "label": "stale-publication",
+      "detected": "stale"
+    }
+  ],
+  "skippedBackends": {
+    "v05-wasm-simd": "Pass --wasm-simd after building the SIMD artifact",
+    "v05-wasm-scalar": "Explicitly skipped via --ts-only",
+    "v05-wasm-rayon": "Requires threaded build, pinned nightly and a cross-origin isolated browser",
+    "native-rust": "Pass --native after building the optional H23 V05 native batch adapter",
+    "wgsl-greedy-mesher": "V14 WGSL covers a heightfield top surface, with no greedy mesher adapter"
+  }
+}

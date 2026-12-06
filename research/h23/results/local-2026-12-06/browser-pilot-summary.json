@@ -1,0 +1,77 @@
+{
+  "study": "H23",
+  "scope": "smoke",
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "seed": 417,
+  "dirty": true,
+  "shaderSha256": "8cc4b0528469f04f716e3e2ad064b13e48b93df4b76c153e703692ed02959873",
+  "heightfield": {
+    "contract": "v14-heightfield-exposure-top/v1",
+    "status": "pass",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "passed": 64,
+    "failed": 0,
+    "residentPassed": 3
+  },
+  "runtimeLifecycle": {
+    "contract": "runtime-model-abort-publication/v1",
+    "status": "pending",
+    "checks": [
+      "worker-2/abort"
+    ],
+    "sources": [
+      "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+      "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096",
+      "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+      "22fb775fdc09ec065f72607ade212dc5b806ee6c11e0bac5fc7c43d5cc5b0934"
+    ]
+  },
+  "platform": {
+    "os": "Windows 10 Pro",
+    "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics",
+    "node": "v24.13.0",
+    "browser": "158.0.4370.61",
+    "channel": "msedge",
+    "args": [],
+    "gpu": [
+      {
+        "vendorId": 4318,
+        "deviceId": 11608,
+        "subSysId": 276041795,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2114"
+      },
+      {
+        "vendorId": 4098,
+        "deviceId": 5710,
+        "subSysId": 276041795,
+        "revision": 216,
+        "vendorString": "",
+        "deviceString": "AMD Radeon(TM) 610M",
+        "driverVendor": "",
+        "driverVersion": "32.0.21030.2001"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.19041.5794"
+      }
+    ],
+    "featureStatus": "enabled"
+  },
+  "error": "Error: page.evaluate: Error: Model batch requires a trusted input driver\n    at Object.run (http://127.0.0.1:55092/assets/model-benchmark-CP5XhYw_.js:1:5614)\n    at async <anonymous>:316:30"
+}
