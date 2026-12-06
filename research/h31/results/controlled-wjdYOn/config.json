@@ -1,0 +1,241 @@
+{
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "dirty": "?? research/h31/",
+  "blocks": 7,
+  "seedBase": 417,
+  "caps": {
+    "maxActive": 2,
+    "maxWaiting": 32,
+    "agingMs": 75,
+    "totalBytes": 4194304,
+    "byDomain": {
+      "source": 393216,
+      "scratch": 1048576,
+      "packet": 2097152,
+      "gpu": 2097152
+    },
+    "readySlots": 2,
+    "readyBytes": 1310720,
+    "networkSlots": 1,
+    "compileSlots": 2,
+    "uploadSlots": 1
+  },
+  "scenarios": [
+    {
+      "multiplier": 1,
+      "kind": "small",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "uniform"
+    },
+    {
+      "multiplier": 1,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "mixed"
+    },
+    {
+      "multiplier": 2,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "burst-2x"
+    },
+    {
+      "multiplier": 5,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "burst-5x"
+    },
+    {
+      "multiplier": 10,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "burst-10x"
+    },
+    {
+      "multiplier": 2,
+      "kind": "mixed",
+      "burstMs": 1500,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "continuous"
+    },
+    {
+      "multiplier": 5,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 6,
+      "estimateFactor": 1,
+      "id": "slow-consumer"
+    },
+    {
+      "multiplier": 5,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "priority-and-aging",
+      "priorityMix": true
+    },
+    {
+      "multiplier": 1,
+      "kind": "small",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "oversized-between-small",
+      "huge": true
+    },
+    {
+      "multiplier": 5,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 0.5,
+      "id": "estimate-half"
+    },
+    {
+      "multiplier": 5,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 2,
+      "id": "estimate-double"
+    },
+    {
+      "multiplier": 5,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 10,
+      "id": "estimate-tenfold"
+    },
+    {
+      "multiplier": 1,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "fetch-error-retry",
+      "error": "fetch",
+      "retry": true
+    },
+    {
+      "multiplier": 1,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "compute-error",
+      "error": "compute"
+    },
+    {
+      "multiplier": 1,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "timeout-non-cooperative",
+      "timeout": true
+    },
+    {
+      "multiplier": 1,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "device-loss-fallback",
+      "loss": true
+    },
+    {
+      "multiplier": 1,
+      "kind": "mixed",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "generation-switch-late-worker",
+      "switchAt": 160
+    },
+    {
+      "multiplier": 5,
+      "kind": "small",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 1,
+      "estimateFactor": 1,
+      "id": "shared-leases",
+      "share": true
+    },
+    {
+      "multiplier": 5,
+      "kind": "small",
+      "burstMs": 200,
+      "steadyMs": 900,
+      "initialMs": 150,
+      "readySlowdown": 8,
+      "estimateFactor": 1,
+      "id": "cancel-stage-matrix",
+      "cancelStages": true
+    }
+  ],
+  "variants": [
+    "actual",
+    "count-only",
+    "byte-aware",
+    "multi-resource"
+  ],
+  "actualMeaning": "Control matching current lane constraints, no engine runtime",
+  "lockedSources": {
+    "admission.mjs": "395c1fe03486c8004e1bc00e993fe8ed3ec77cbc2f126c4a375d44dff01e67f7",
+    "fixtures.mjs": "7a982db0943d6333a11cc33c1e16e02a1130c831a8b05619b53dbe712f9c941a",
+    "controlled.mjs": "0d073ad0818dd041f5d1a323fe60daf7cff53d971d058a57991d7ee464634d57",
+    "run-controlled.mjs": "f6ee240525a78cc2ac79e52fb02102d1c370fc069b1b2d6d9ba5404584cc9670",
+    "oracle.mjs": "25573e533b2735aded253c9af0d536f07bee6d2be9786978693002e3316758f6",
+    "verify.mjs": "1bd24de9f4068a339c06904536db9d0f1816e768cafba3536ab675e73b59b713"
+  },
+  "lockfile": "bfb717de3e52684bc49058309984e6fe80d16c3bcfe3adf1933b887470562195"
+}

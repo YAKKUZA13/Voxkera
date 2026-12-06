@@ -1,0 +1,112 @@
+{
+  "variant": "multi-resource",
+  "outcome": "completed",
+  "checkpoints": [
+    {
+      "name": "warm-initial",
+      "beforeGC": {
+        "usedSize": 9964524,
+        "totalSize": 17481728,
+        "embedderHeapUsedSize": 1506584,
+        "backingStorageSize": 2723738
+      },
+      "afterGC": {
+        "usedSize": 5738664,
+        "totalSize": 7258112,
+        "embedderHeapUsedSize": 549872,
+        "backingStorageSize": 1848078
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 23,
+        "jsEventListeners": 40
+      },
+      "domUnavailable": null,
+      "executionContexts": 2,
+      "defaultContexts": 1
+    },
+    {
+      "name": "drained-before-dispose",
+      "beforeGC": {
+        "usedSize": 96696364,
+        "totalSize": 172957696,
+        "embedderHeapUsedSize": 2099280,
+        "backingStorageSize": 31289039
+      },
+      "afterGC": {
+        "usedSize": 34451508,
+        "totalSize": 41336832,
+        "embedderHeapUsedSize": 798792,
+        "backingStorageSize": 3232333
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 23,
+        "jsEventListeners": 40
+      },
+      "domUnavailable": null,
+      "executionContexts": 2,
+      "defaultContexts": 1
+    },
+    {
+      "name": "disposed-page-still-open",
+      "beforeGC": {
+        "usedSize": 34544876,
+        "totalSize": 41336832,
+        "embedderHeapUsedSize": 1065760,
+        "backingStorageSize": 3232450
+      },
+      "afterGC": {
+        "usedSize": 7984624,
+        "totalSize": 12095488,
+        "embedderHeapUsedSize": 399800,
+        "backingStorageSize": 1848114
+      },
+      "dom": {
+        "documents": 1,
+        "nodes": 23,
+        "jsEventListeners": 15
+      },
+      "domUnavailable": null,
+      "executionContexts": 2,
+      "defaultContexts": 1
+    }
+  ],
+  "cycles": 60,
+  "offered": 4360,
+  "published": 3557,
+  "cleanup": {
+    "pipeline": {
+      "workers": 0,
+      "workersStarted": 11,
+      "workersStopped": 11,
+      "active": 0,
+      "preparing": 0,
+      "spawning": 0,
+      "waiting": 0,
+      "preparedCount": 0,
+      "preparedBytes": 0,
+      "sourceBytes": 0,
+      "reservedBytes": 0,
+      "peakReservedBytes": 16777216,
+      "peakPreparedCount": 2,
+      "peakPreparedBytes": 882807,
+      "peakSourceBytes": 31817,
+      "peakWaiting": 0,
+      "rejectedByQuota": 0,
+      "publication": {
+        "frames": 3115,
+        "steps": 49356,
+        "overBudgetFrames": 1681,
+        "overBudgetSteps": 744,
+        "peakStepMs": 14.699999988079071,
+        "peakOverrunMs": 10.900000005960464,
+        "queuedSteps": 0
+      }
+    },
+    "meshes": 0,
+    "materials": 0,
+    "transformNodes": 0,
+    "sceneDisposed": true
+  }
+}

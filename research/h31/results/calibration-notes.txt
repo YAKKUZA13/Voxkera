@@ -1,0 +1,1 @@
+﻿Initial correctness smoke: injected premature publish was caught by the physical-settlement assertion before the stale-publication assertion. Adjusted the test mutation to replace the terminal event after actual settle so it tests the intended stale gate.

@@ -1,0 +1,272 @@
+{
+  "mode": "endurance",
+  "rate": 48,
+  "blocks": 1,
+  "completed": 1578,
+  "count": 1578,
+  "outcomes": [
+    [
+      {
+        "scenario": "overload-recovery",
+        "variant": "actual",
+        "blocks": 966,
+        "completed": {
+          "n": 966,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "usefulThroughput": {
+          "n": 966,
+          "p50": 49.2610837432135,
+          "p95": 62.70903009825098,
+          "p99": 67.35243693411884,
+          "max": 75.51833035713271
+        },
+        "axis": [
+          {
+            "key": "accountedBytes",
+            "n": 966,
+            "p50": 4341555,
+            "p95": 5337158,
+            "p99": 5488307,
+            "max": 5690700
+          },
+          {
+            "key": "queuedSourceBytes",
+            "n": 966,
+            "p50": 386973,
+            "p95": 532457,
+            "p99": 567536,
+            "max": 604521
+          },
+          {
+            "key": "preparedPacketBytes",
+            "n": 966,
+            "p50": 1640442,
+            "p95": 1640442,
+            "p99": 1640442,
+            "max": 1640442
+          },
+          {
+            "key": "ownedGeometryBytes",
+            "n": 966,
+            "p50": 3558336,
+            "p95": 4313244,
+            "p99": 4432956,
+            "max": 4948440
+          },
+          {
+            "key": "pendingTemplateGeometryBytes",
+            "n": 966,
+            "p50": 1629528,
+            "p95": 1629528,
+            "p99": 1629528,
+            "max": 1629528
+          },
+          {
+            "key": "readySpawnBytes",
+            "n": 966,
+            "p50": 69,
+            "p95": 69,
+            "p99": 72,
+            "max": 73
+          }
+        ],
+        "peakReductionPair": {
+          "n": 966,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1,
+          "wins": 0
+        },
+        "usefulThroughputPair": {
+          "n": 966,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1,
+          "wins": 0
+        },
+        "inputFixedP95": {
+          "n": 966,
+          "p50": 7.5999999940395355,
+          "p95": 11.300000011920929,
+          "p99": 13.900000005960464,
+          "max": 18
+        },
+        "inputFixedP95Pair": {
+          "n": 966,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1,
+          "wins": 0
+        },
+        "inputActiveP95": {
+          "n": 966,
+          "p50": 7.5999999940395355,
+          "p95": 11.300000011920929,
+          "p99": 13.900000005960464,
+          "max": 18
+        },
+        "inputActiveP95Pair": {
+          "n": 966,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1,
+          "wins": 0
+        },
+        "inputObservations": {
+          "sent": 10626,
+          "confirmed": 10626,
+          "duringWork": 9995
+        },
+        "overcommitDurationMs": {
+          "n": 966,
+          "p50": 159.50000005960464,
+          "p95": 403.9999999701977,
+          "p99": 481.5000000298023,
+          "max": 583.7999999821186
+        }
+      },
+      {
+        "scenario": "overload-recovery",
+        "variant": "multi-resource",
+        "blocks": 612,
+        "completed": {
+          "n": 612,
+          "p50": 1,
+          "p95": 1,
+          "p99": 1,
+          "max": 1
+        },
+        "usefulThroughput": {
+          "n": 612,
+          "p50": 29.673590504451038,
+          "p95": 36.94906307674787,
+          "p99": 39.950284091754696,
+          "max": 44.606174433306876
+        },
+        "axis": [
+          {
+            "key": "accountedBytes",
+            "n": 612,
+            "p50": 2053980,
+            "p95": 2056707,
+            "p99": 2056707,
+            "max": 2056707
+          },
+          {
+            "key": "queuedSourceBytes",
+            "n": 612,
+            "p50": 21755,
+            "p95": 21755,
+            "p99": 21755,
+            "max": 21755
+          },
+          {
+            "key": "preparedPacketBytes",
+            "n": 612,
+            "p50": 882807,
+            "p95": 882807,
+            "p99": 882807,
+            "max": 882807
+          },
+          {
+            "key": "ownedGeometryBytes",
+            "n": 612,
+            "p50": 2048520,
+            "p95": 2048520,
+            "p99": 2048520,
+            "max": 2048520
+          },
+          {
+            "key": "pendingTemplateGeometryBytes",
+            "n": 612,
+            "p50": 874620,
+            "p95": 874620,
+            "p99": 874620,
+            "max": 874620
+          },
+          {
+            "key": "readySpawnBytes",
+            "n": 612,
+            "p50": 50,
+            "p95": 50,
+            "p99": 50,
+            "max": 50
+          }
+        ],
+        "peakReductionPair": {
+          "n": 612,
+          "p50": 2.193319304543368,
+          "p95": 2.58995900641681,
+          "p99": 2.6690355018969645,
+          "max": 2.7705722548418192,
+          "wins": 612
+        },
+        "usefulThroughputPair": {
+          "n": 612,
+          "p50": 0.6020399490114074,
+          "p95": 0.904330562075603,
+          "p99": 0.9659282108632541,
+          "max": 1.2231627906911655,
+          "wins": 4
+        },
+        "inputFixedP95": {
+          "n": 612,
+          "p50": 7.0999999940395355,
+          "p95": 8.199999988079071,
+          "p99": 9.199999988079071,
+          "max": 14.399999976158142
+        },
+        "inputFixedP95Pair": {
+          "n": 612,
+          "p50": 1.09090908967759,
+          "p95": 1.7464788755451113,
+          "p99": 2.2727272696485206,
+          "max": 2.846153854971101,
+          "wins": 431
+        },
+        "inputActiveP95": {
+          "n": 612,
+          "p50": 7.0999999940395355,
+          "p95": 8.199999988079071,
+          "p99": 9.199999988079071,
+          "max": 14.399999976158142
+        },
+        "inputActiveP95Pair": {
+          "n": 612,
+          "p50": 1.094594597315771,
+          "p95": 1.7999999970197678,
+          "p99": 2.4166666666666665,
+          "max": 2.846153854971101,
+          "wins": 429
+        },
+        "inputObservations": {
+          "sent": 6732,
+          "confirmed": 6732,
+          "duringWork": 6452
+        },
+        "overcommitDurationMs": {
+          "n": 612,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0
+        }
+      }
+    ]
+  ],
+  "unavailable": {
+    "deviceVRAM": "Only logical scene geometry byte counts",
+    "workerScratch": "Private Worker and V8 allocations",
+    "beforeDisplay": "rendered scene timestamp only",
+    "processRSS": "Not sampled in this configuration",
+    "cold": "Public pipeline uses equal per-context explicit model warmup"
+  }
+}

@@ -1,0 +1,348 @@
+{
+  "passed": true,
+  "assertions": "queue, lease, matrix and three log mutations",
+  "coverage": {
+    "uniform": {
+      "actual": {
+        "jobs": 125,
+        "events": 2000
+      },
+      "count-only": {
+        "jobs": 125,
+        "events": 2000
+      },
+      "byte-aware": {
+        "jobs": 125,
+        "events": 2000
+      },
+      "multi-resource": {
+        "jobs": 125,
+        "events": 2000
+      }
+    },
+    "mixed": {
+      "actual": {
+        "jobs": 68,
+        "events": 1088
+      },
+      "count-only": {
+        "jobs": 68,
+        "events": 1088
+      },
+      "byte-aware": {
+        "jobs": 68,
+        "events": 1088
+      },
+      "multi-resource": {
+        "jobs": 68,
+        "events": 1088
+      }
+    },
+    "burst-2x": {
+      "actual": {
+        "jobs": 79,
+        "events": 1264
+      },
+      "count-only": {
+        "jobs": 79,
+        "events": 1264
+      },
+      "byte-aware": {
+        "jobs": 79,
+        "events": 1250
+      },
+      "multi-resource": {
+        "jobs": 79,
+        "events": 1264
+      }
+    },
+    "burst-5x": {
+      "actual": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "count-only": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "byte-aware": {
+        "jobs": 112,
+        "events": 1316
+      },
+      "multi-resource": {
+        "jobs": 112,
+        "events": 1540
+      }
+    },
+    "burst-10x": {
+      "actual": {
+        "jobs": 167,
+        "events": 1552
+      },
+      "count-only": {
+        "jobs": 167,
+        "events": 1552
+      },
+      "byte-aware": {
+        "jobs": 167,
+        "events": 1454
+      },
+      "multi-resource": {
+        "jobs": 167,
+        "events": 1748
+      }
+    },
+    "continuous": {
+      "actual": {
+        "jobs": 222,
+        "events": 2530
+      },
+      "count-only": {
+        "jobs": 222,
+        "events": 2530
+      },
+      "byte-aware": {
+        "jobs": 222,
+        "events": 2194
+      },
+      "multi-resource": {
+        "jobs": 222,
+        "events": 2516
+      }
+    },
+    "slow-consumer": {
+      "actual": {
+        "jobs": 112,
+        "events": 938
+      },
+      "count-only": {
+        "jobs": 112,
+        "events": 938
+      },
+      "byte-aware": {
+        "jobs": 112,
+        "events": 924
+      },
+      "multi-resource": {
+        "jobs": 112,
+        "events": 1078
+      }
+    },
+    "priority-and-aging": {
+      "actual": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "count-only": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "byte-aware": {
+        "jobs": 112,
+        "events": 1316
+      },
+      "multi-resource": {
+        "jobs": 112,
+        "events": 1540
+      }
+    },
+    "oversized-between-small": {
+      "actual": {
+        "jobs": 125,
+        "events": 2000
+      },
+      "count-only": {
+        "jobs": 125,
+        "events": 2000
+      },
+      "byte-aware": {
+        "jobs": 125,
+        "events": 1986
+      },
+      "multi-resource": {
+        "jobs": 125,
+        "events": 1986
+      }
+    },
+    "estimate-half": {
+      "actual": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "count-only": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "byte-aware": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "multi-resource": {
+        "jobs": 112,
+        "events": 1476
+      }
+    },
+    "estimate-double": {
+      "actual": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "count-only": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "byte-aware": {
+        "jobs": 112,
+        "events": 924
+      },
+      "multi-resource": {
+        "jobs": 112,
+        "events": 924
+      }
+    },
+    "estimate-tenfold": {
+      "actual": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "count-only": {
+        "jobs": 112,
+        "events": 1428
+      },
+      "byte-aware": {
+        "jobs": 112,
+        "events": 924
+      },
+      "multi-resource": {
+        "jobs": 112,
+        "events": 924
+      }
+    },
+    "fetch-error-retry": {
+      "actual": {
+        "jobs": 68,
+        "events": 1091
+      },
+      "count-only": {
+        "jobs": 68,
+        "events": 1091
+      },
+      "byte-aware": {
+        "jobs": 68,
+        "events": 1091
+      },
+      "multi-resource": {
+        "jobs": 68,
+        "events": 1091
+      }
+    },
+    "compute-error": {
+      "actual": {
+        "jobs": 68,
+        "events": 1082
+      },
+      "count-only": {
+        "jobs": 68,
+        "events": 1082
+      },
+      "byte-aware": {
+        "jobs": 68,
+        "events": 1082
+      },
+      "multi-resource": {
+        "jobs": 68,
+        "events": 1082
+      }
+    },
+    "timeout-non-cooperative": {
+      "actual": {
+        "jobs": 68,
+        "events": 1084
+      },
+      "count-only": {
+        "jobs": 68,
+        "events": 1084
+      },
+      "byte-aware": {
+        "jobs": 68,
+        "events": 1084
+      },
+      "multi-resource": {
+        "jobs": 68,
+        "events": 1084
+      }
+    },
+    "device-loss-fallback": {
+      "actual": {
+        "jobs": 68,
+        "events": 1092
+      },
+      "count-only": {
+        "jobs": 68,
+        "events": 1092
+      },
+      "byte-aware": {
+        "jobs": 68,
+        "events": 1092
+      },
+      "multi-resource": {
+        "jobs": 68,
+        "events": 1088
+      }
+    },
+    "generation-switch-late-worker": {
+      "actual": {
+        "jobs": 68,
+        "events": 1081
+      },
+      "count-only": {
+        "jobs": 68,
+        "events": 1081
+      },
+      "byte-aware": {
+        "jobs": 68,
+        "events": 1072
+      },
+      "multi-resource": {
+        "jobs": 68,
+        "events": 1072
+      }
+    },
+    "shared-leases": {
+      "actual": {
+        "jobs": 205,
+        "events": 2720
+      },
+      "count-only": {
+        "jobs": 205,
+        "events": 2720
+      },
+      "byte-aware": {
+        "jobs": 205,
+        "events": 2720
+      },
+      "multi-resource": {
+        "jobs": 205,
+        "events": 2720
+      }
+    },
+    "cancel-stage-matrix": {
+      "actual": {
+        "jobs": 205,
+        "events": 1432
+      },
+      "count-only": {
+        "jobs": 205,
+        "events": 1432
+      },
+      "byte-aware": {
+        "jobs": 205,
+        "events": 1432
+      },
+      "multi-resource": {
+        "jobs": 205,
+        "events": 1432
+      }
+    }
+  }
+}

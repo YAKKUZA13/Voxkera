@@ -1,0 +1,230 @@
+{
+  "arms": [
+    {
+      "variant": "actual",
+      "outcome": "completed",
+      "checkpoints": [
+        {
+          "name": "warm-initial",
+          "beforeGC": {
+            "usedSize": 9687508,
+            "totalSize": 17743872,
+            "embedderHeapUsedSize": 1502624,
+            "backingStorageSize": 2723738
+          },
+          "afterGC": {
+            "usedSize": 5643376,
+            "totalSize": 6733824,
+            "embedderHeapUsedSize": 554360,
+            "backingStorageSize": 1848078
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 23,
+            "jsEventListeners": 40
+          },
+          "domUnavailable": null,
+          "executionContexts": 2,
+          "defaultContexts": 1
+        },
+        {
+          "name": "drained-before-dispose",
+          "beforeGC": {
+            "usedSize": 80262212,
+            "totalSize": 148242432,
+            "embedderHeapUsedSize": 1515920,
+            "backingStorageSize": 20814883
+          },
+          "afterGC": {
+            "usedSize": 15954368,
+            "totalSize": 21483520,
+            "embedderHeapUsedSize": 686664,
+            "backingStorageSize": 2271373
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 23,
+            "jsEventListeners": 40
+          },
+          "domUnavailable": null,
+          "executionContexts": 2,
+          "defaultContexts": 1
+        },
+        {
+          "name": "disposed-page-still-open",
+          "beforeGC": {
+            "usedSize": 16038476,
+            "totalSize": 21483520,
+            "embedderHeapUsedSize": 1013048,
+            "backingStorageSize": 2271490
+          },
+          "afterGC": {
+            "usedSize": 8037200,
+            "totalSize": 9543680,
+            "embedderHeapUsedSize": 395624,
+            "backingStorageSize": 1848114
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 23,
+            "jsEventListeners": 15
+          },
+          "domUnavailable": null,
+          "executionContexts": 2,
+          "defaultContexts": 1
+        }
+      ],
+      "cycles": 60,
+      "offered": 4360,
+      "published": 3592,
+      "cleanup": {
+        "pipeline": {
+          "workers": 0,
+          "workersStarted": 21,
+          "workersStopped": 21,
+          "active": 0,
+          "preparing": 0,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 0,
+          "peakReservedBytes": 16777216,
+          "peakPreparedCount": 2,
+          "peakPreparedBytes": 1640442,
+          "peakSourceBytes": 544150,
+          "peakWaiting": 32,
+          "rejectedByQuota": 612,
+          "publication": {
+            "frames": 2739,
+            "steps": 50034,
+            "overBudgetFrames": 1779,
+            "overBudgetSteps": 404,
+            "peakStepMs": 10.699999988079071,
+            "peakOverrunMs": 10.400000005960464,
+            "queuedSteps": 0
+          }
+        },
+        "meshes": 0,
+        "materials": 0,
+        "transformNodes": 0,
+        "sceneDisposed": true
+      }
+    },
+    {
+      "variant": "multi-resource",
+      "outcome": "completed",
+      "checkpoints": [
+        {
+          "name": "warm-initial",
+          "beforeGC": {
+            "usedSize": 9964524,
+            "totalSize": 17481728,
+            "embedderHeapUsedSize": 1506584,
+            "backingStorageSize": 2723738
+          },
+          "afterGC": {
+            "usedSize": 5738664,
+            "totalSize": 7258112,
+            "embedderHeapUsedSize": 549872,
+            "backingStorageSize": 1848078
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 23,
+            "jsEventListeners": 40
+          },
+          "domUnavailable": null,
+          "executionContexts": 2,
+          "defaultContexts": 1
+        },
+        {
+          "name": "drained-before-dispose",
+          "beforeGC": {
+            "usedSize": 96696364,
+            "totalSize": 172957696,
+            "embedderHeapUsedSize": 2099280,
+            "backingStorageSize": 31289039
+          },
+          "afterGC": {
+            "usedSize": 34451508,
+            "totalSize": 41336832,
+            "embedderHeapUsedSize": 798792,
+            "backingStorageSize": 3232333
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 23,
+            "jsEventListeners": 40
+          },
+          "domUnavailable": null,
+          "executionContexts": 2,
+          "defaultContexts": 1
+        },
+        {
+          "name": "disposed-page-still-open",
+          "beforeGC": {
+            "usedSize": 34544876,
+            "totalSize": 41336832,
+            "embedderHeapUsedSize": 1065760,
+            "backingStorageSize": 3232450
+          },
+          "afterGC": {
+            "usedSize": 7984624,
+            "totalSize": 12095488,
+            "embedderHeapUsedSize": 399800,
+            "backingStorageSize": 1848114
+          },
+          "dom": {
+            "documents": 1,
+            "nodes": 23,
+            "jsEventListeners": 15
+          },
+          "domUnavailable": null,
+          "executionContexts": 2,
+          "defaultContexts": 1
+        }
+      ],
+      "cycles": 60,
+      "offered": 4360,
+      "published": 3557,
+      "cleanup": {
+        "pipeline": {
+          "workers": 0,
+          "workersStarted": 11,
+          "workersStopped": 11,
+          "active": 0,
+          "preparing": 0,
+          "spawning": 0,
+          "waiting": 0,
+          "preparedCount": 0,
+          "preparedBytes": 0,
+          "sourceBytes": 0,
+          "reservedBytes": 0,
+          "peakReservedBytes": 16777216,
+          "peakPreparedCount": 2,
+          "peakPreparedBytes": 882807,
+          "peakSourceBytes": 31817,
+          "peakWaiting": 0,
+          "rejectedByQuota": 0,
+          "publication": {
+            "frames": 3115,
+            "steps": 49356,
+            "overBudgetFrames": 1681,
+            "overBudgetSteps": 744,
+            "peakStepMs": 14.699999988079071,
+            "peakOverrunMs": 10.900000005960464,
+            "queuedSteps": 0
+          }
+        },
+        "meshes": 0,
+        "materials": 0,
+        "transformNodes": 0,
+        "sceneDisposed": true
+      }
+    }
+  ],
+  "outcome": "completed",
+  "interpretation": "A matched finite-repeat diagnostic. Heap includes renderer JS, not RSS or VRAM and no retaining path was collected."
+}

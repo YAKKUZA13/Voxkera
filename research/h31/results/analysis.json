@@ -1,0 +1,1210 @@
+{
+  "sourceDirectories": {
+    "primary": "artifacts/research/h31/browser-primary-mGWIbN",
+    "controlled": "artifacts/research/h31/controlled-wjdYOn",
+    "endurance": "artifacts/research/h31/browser-endurance-oVkr8k"
+  },
+  "primaryFairness": [
+    {
+      "scenario": "mixed",
+      "variant": "actual",
+      "requiredOffered": 273,
+      "requiredPublished": 273,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "rejected": 0,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 0.9000000059604645,
+        "p95": 6.0999999940395355,
+        "p99": 6.0999999940395355,
+        "max": 6.0999999940395355
+      },
+      "reasons": {}
+    },
+    {
+      "scenario": "mixed",
+      "variant": "count-only",
+      "requiredOffered": 273,
+      "requiredPublished": 273,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 19.099999994039536,
+        "p95": 72.40000000596046,
+        "p99": 72.40000000596046,
+        "max": 72.40000000596046
+      },
+      "rejected": 0,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 4.4000000059604645,
+        "p95": 137.7999999821186,
+        "p99": 137.7999999821186,
+        "max": 137.7999999821186
+      },
+      "reasons": {}
+    },
+    {
+      "scenario": "mixed",
+      "variant": "byte-aware",
+      "requiredOffered": 273,
+      "requiredPublished": 273,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 229.09999999403954,
+        "p95": 462,
+        "p99": 462,
+        "max": 462
+      },
+      "rejected": 0,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 613.5,
+        "p95": 907.4000000059605,
+        "p99": 907.4000000059605,
+        "max": 907.4000000059605
+      },
+      "reasons": {}
+    },
+    {
+      "scenario": "mixed",
+      "variant": "multi-resource",
+      "requiredOffered": 273,
+      "requiredPublished": 273,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 261.90000000596046,
+        "p95": 452.69999998807907,
+        "p99": 452.69999998807907,
+        "max": 452.69999998807907
+      },
+      "rejected": 0,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 643.9000000059605,
+        "p95": 890.0999999940395,
+        "p99": 890.0999999940395,
+        "max": 890.0999999940395
+      },
+      "reasons": {}
+    },
+    {
+      "scenario": "priority-and-aging",
+      "variant": "actual",
+      "requiredOffered": 364,
+      "requiredPublished": 349,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "rejected": 24,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 566.9000000059605,
+        "p95": 672.3999999761581,
+        "p99": 672.3999999761581,
+        "max": 672.3999999761581
+      },
+      "reasons": {
+        "Runtime model queue is full": 24
+      }
+    },
+    {
+      "scenario": "priority-and-aging",
+      "variant": "count-only",
+      "requiredOffered": 364,
+      "requiredPublished": 341,
+      "highP95": {
+        "n": 7,
+        "p50": 442.2999999821186,
+        "p95": 566,
+        "p99": 566,
+        "max": 566
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 420.2000000178814,
+        "p95": 564.4000000059605,
+        "p99": 564.4000000059605,
+        "max": 564.4000000059605
+      },
+      "rejected": 40,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 704.1999999880791,
+        "p95": 842.8999999761581,
+        "p99": 842.8999999761581,
+        "max": 842.8999999761581
+      },
+      "reasons": {
+        "queue-full": 40
+      }
+    },
+    {
+      "scenario": "priority-and-aging",
+      "variant": "byte-aware",
+      "requiredOffered": 364,
+      "requiredPublished": 279,
+      "highP95": {
+        "n": 7,
+        "p50": 766.6000000238419,
+        "p95": 1103.9000000059605,
+        "p99": 1103.9000000059605,
+        "max": 1103.9000000059605
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 739.8000000119209,
+        "p95": 1096.0999999940395,
+        "p99": 1096.0999999940395,
+        "max": 1096.0999999940395
+      },
+      "rejected": 130,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 1059.5999999940395,
+        "p95": 1302,
+        "p99": 1302,
+        "max": 1302
+      },
+      "reasons": {
+        "queue-full": 130
+      }
+    },
+    {
+      "scenario": "priority-and-aging",
+      "variant": "multi-resource",
+      "requiredOffered": 364,
+      "requiredPublished": 363,
+      "highP95": {
+        "n": 7,
+        "p50": 997.2000000178814,
+        "p95": 1466.0999999940395,
+        "p99": 1466.0999999940395,
+        "max": 1466.0999999940395
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 1035.4000000059605,
+        "p95": 1473.0999999940395,
+        "p99": 1473.0999999940395,
+        "max": 1473.0999999940395
+      },
+      "rejected": 2,
+      "cancelled": 0,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 1490.0999999940395,
+        "p95": 1908.300000011921,
+        "p99": 1908.300000011921,
+        "max": 1908.300000011921
+      },
+      "reasons": {
+        "queue-full": 2
+      }
+    },
+    {
+      "scenario": "generation-switch",
+      "variant": "actual",
+      "requiredOffered": 546,
+      "requiredPublished": 483,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "rejected": 0,
+      "cancelled": 63,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 524.2999999821186,
+        "p95": 830.8000000119209,
+        "p99": 830.8000000119209,
+        "max": 830.8000000119209
+      },
+      "reasons": {
+        "stale": 63
+      }
+    },
+    {
+      "scenario": "generation-switch",
+      "variant": "count-only",
+      "requiredOffered": 546,
+      "requiredPublished": 478,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 415.59999999403954,
+        "p95": 512.4000000059605,
+        "p99": 512.4000000059605,
+        "max": 512.4000000059605
+      },
+      "rejected": 3,
+      "cancelled": 65,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 734,
+        "p95": 833,
+        "p99": 833,
+        "max": 833
+      },
+      "reasons": {
+        "stale": 65,
+        "queue-full": 3
+      }
+    },
+    {
+      "scenario": "generation-switch",
+      "variant": "byte-aware",
+      "requiredOffered": 546,
+      "requiredPublished": 439,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 731.5999999940395,
+        "p95": 1129,
+        "p99": 1129,
+        "max": 1129
+      },
+      "rejected": 43,
+      "cancelled": 64,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 1078.7999999821186,
+        "p95": 1393.199999988079,
+        "p99": 1393.199999988079,
+        "max": 1393.199999988079
+      },
+      "reasons": {
+        "stale": 64,
+        "queue-full": 43
+      }
+    },
+    {
+      "scenario": "generation-switch",
+      "variant": "multi-resource",
+      "requiredOffered": 546,
+      "requiredPublished": 488,
+      "highP95": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "normalP95": {
+        "n": 7,
+        "p50": 786.1999999880791,
+        "p95": 1240.7999999821186,
+        "p99": 1240.7999999821186,
+        "max": 1240.7999999821186
+      },
+      "rejected": 0,
+      "cancelled": 58,
+      "recoveryMs": {
+        "n": 7,
+        "p50": 1149.300000011921,
+        "p95": 1684.0999999940395,
+        "p99": 1684.0999999940395,
+        "max": 1684.0999999940395
+      },
+      "reasons": {
+        "stale": 58
+      }
+    }
+  ],
+  "controlledCoverage": [
+    {
+      "scenario": "uniform",
+      "proofRows": 28,
+      "jobs": 3500,
+      "kind": {
+        "offered": 3500,
+        "admitted": 3500,
+        "fetch_started": 3500,
+        "fetch_settled": 3500,
+        "source_acquired": 3500,
+        "compute_started": 3500,
+        "compute_settled": 3500,
+        "source_released": 3500,
+        "reconciled": 3500,
+        "ready_accepted": 3500,
+        "publish_started": 3500,
+        "publish_settled": 3500,
+        "lease_released": 3500,
+        "reservation_released": 3500,
+        "published": 3500,
+        "owner_released": 3500
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 7000
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "mixed",
+      "proofRows": 28,
+      "jobs": 1904,
+      "kind": {
+        "offered": 1904,
+        "admitted": 1904,
+        "fetch_started": 1904,
+        "fetch_settled": 1904,
+        "source_acquired": 1904,
+        "compute_started": 1904,
+        "compute_settled": 1904,
+        "source_released": 1904,
+        "reconciled": 1904,
+        "ready_accepted": 1904,
+        "publish_started": 1904,
+        "publish_settled": 1904,
+        "lease_released": 1904,
+        "reservation_released": 1904,
+        "published": 1904,
+        "owner_released": 1904
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 3808
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "burst-2x",
+      "proofRows": 28,
+      "jobs": 2212,
+      "kind": {
+        "offered": 2212,
+        "admitted": 2212,
+        "fetch_started": 2212,
+        "fetch_settled": 2212,
+        "source_acquired": 2212,
+        "compute_started": 2212,
+        "compute_settled": 2212,
+        "source_released": 2212,
+        "reconciled": 2212,
+        "ready_accepted": 2212,
+        "publish_started": 2212,
+        "publish_settled": 2212,
+        "lease_released": 2212,
+        "reservation_released": 2212,
+        "published": 2212,
+        "owner_released": 2212
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 4424
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "burst-5x",
+      "proofRows": 28,
+      "jobs": 3136,
+      "kind": {
+        "offered": 3136,
+        "admitted": 2623,
+        "fetch_started": 2623,
+        "fetch_settled": 2623,
+        "source_acquired": 2623,
+        "compute_started": 2623,
+        "compute_settled": 2623,
+        "source_released": 2623,
+        "reconciled": 2623,
+        "ready_accepted": 2623,
+        "publish_started": 2623,
+        "publish_settled": 2623,
+        "lease_released": 2623,
+        "reservation_released": 2623,
+        "published": 2623,
+        "owner_released": 2623,
+        "rejected": 513
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 5246,
+        "queue-full": 513
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "burst-10x",
+      "proofRows": 28,
+      "jobs": 4676,
+      "kind": {
+        "offered": 4676,
+        "admitted": 2643,
+        "fetch_started": 2643,
+        "fetch_settled": 2643,
+        "source_acquired": 2643,
+        "compute_started": 2643,
+        "compute_settled": 2643,
+        "source_released": 2643,
+        "reconciled": 2643,
+        "ready_accepted": 2643,
+        "publish_started": 2643,
+        "publish_settled": 2643,
+        "lease_released": 2643,
+        "reservation_released": 2643,
+        "published": 2643,
+        "owner_released": 2643,
+        "rejected": 2033
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 5286,
+        "queue-full": 2033
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "continuous",
+      "proofRows": 28,
+      "jobs": 6216,
+      "kind": {
+        "offered": 6216,
+        "admitted": 4374,
+        "fetch_started": 4374,
+        "fetch_settled": 4374,
+        "source_acquired": 4374,
+        "compute_started": 4374,
+        "compute_settled": 4374,
+        "source_released": 4374,
+        "reconciled": 4374,
+        "ready_accepted": 4374,
+        "publish_started": 4374,
+        "publish_settled": 4374,
+        "lease_released": 4374,
+        "reservation_released": 4374,
+        "published": 4374,
+        "owner_released": 4374,
+        "rejected": 1842
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 8748,
+        "queue-full": 1842
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "slow-consumer",
+      "proofRows": 28,
+      "jobs": 3136,
+      "kind": {
+        "offered": 3136,
+        "admitted": 1520,
+        "fetch_started": 1520,
+        "fetch_settled": 1520,
+        "source_acquired": 1520,
+        "compute_started": 1520,
+        "compute_settled": 1520,
+        "source_released": 1520,
+        "reconciled": 1520,
+        "ready_accepted": 1393,
+        "publish_started": 1393,
+        "publish_settled": 1393,
+        "lease_released": 1393,
+        "reservation_released": 1520,
+        "published": 1393,
+        "owner_released": 1393,
+        "rejected": 1743,
+        "ready_rejected": 127
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 2786,
+        "queue-full": 1616,
+        "ready-capacity": 254
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "priority-and-aging",
+      "proofRows": 28,
+      "jobs": 3136,
+      "kind": {
+        "offered": 3136,
+        "admitted": 2582,
+        "fetch_started": 2582,
+        "fetch_settled": 2582,
+        "source_acquired": 2582,
+        "compute_started": 2582,
+        "compute_settled": 2582,
+        "source_released": 2582,
+        "reconciled": 2582,
+        "ready_accepted": 2582,
+        "publish_started": 2582,
+        "publish_settled": 2582,
+        "lease_released": 2582,
+        "reservation_released": 2582,
+        "published": 2582,
+        "owner_released": 2582,
+        "rejected": 554
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 5164,
+        "queue-full": 554
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "oversized-between-small",
+      "proofRows": 28,
+      "jobs": 3500,
+      "kind": {
+        "offered": 3500,
+        "admitted": 3486,
+        "fetch_started": 3486,
+        "fetch_settled": 3486,
+        "source_acquired": 3486,
+        "compute_started": 3486,
+        "compute_settled": 3486,
+        "source_released": 3486,
+        "reconciled": 3486,
+        "ready_accepted": 3486,
+        "publish_started": 3486,
+        "publish_settled": 3486,
+        "lease_released": 3486,
+        "reservation_released": 3486,
+        "published": 3486,
+        "owner_released": 3486,
+        "rejected": 14
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 6972,
+        "oversized": 14
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 1081344,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "estimate-half",
+      "proofRows": 28,
+      "jobs": 3136,
+      "kind": {
+        "offered": 3136,
+        "admitted": 2567,
+        "fetch_started": 2567,
+        "fetch_settled": 2567,
+        "source_acquired": 2567,
+        "compute_started": 2567,
+        "compute_settled": 2567,
+        "source_released": 2567,
+        "reconciled": 2567,
+        "ready_accepted": 2459,
+        "publish_started": 2459,
+        "publish_settled": 2459,
+        "lease_released": 2459,
+        "reservation_released": 2567,
+        "published": 2459,
+        "owner_released": 2459,
+        "rejected": 677,
+        "ready_rejected": 108
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 4918,
+        "queue-full": 569,
+        "ready-capacity": 216
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "estimate-double",
+      "proofRows": 28,
+      "jobs": 3136,
+      "kind": {
+        "offered": 3136,
+        "admitted": 2006,
+        "fetch_started": 2006,
+        "fetch_settled": 2006,
+        "source_acquired": 2006,
+        "compute_started": 2006,
+        "compute_settled": 2006,
+        "source_released": 2006,
+        "reconciled": 2006,
+        "ready_accepted": 2006,
+        "publish_started": 2006,
+        "publish_settled": 2006,
+        "lease_released": 2006,
+        "reservation_released": 2006,
+        "published": 2006,
+        "owner_released": 2006,
+        "rejected": 1130
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 4012,
+        "queue-full": 304,
+        "oversized": 826
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "estimate-tenfold",
+      "proofRows": 28,
+      "jobs": 3136,
+      "kind": {
+        "offered": 3136,
+        "admitted": 2006,
+        "fetch_started": 2006,
+        "fetch_settled": 2006,
+        "source_acquired": 2006,
+        "compute_started": 2006,
+        "compute_settled": 2006,
+        "source_released": 2006,
+        "reconciled": 2006,
+        "ready_accepted": 2006,
+        "publish_started": 2006,
+        "publish_settled": 2006,
+        "lease_released": 2006,
+        "reservation_released": 2006,
+        "published": 2006,
+        "owner_released": 2006,
+        "rejected": 1130
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 4012,
+        "queue-full": 310,
+        "oversized": 820
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "fetch-error-retry",
+      "proofRows": 28,
+      "jobs": 1904,
+      "kind": {
+        "offered": 1904,
+        "admitted": 1904,
+        "fetch_started": 1932,
+        "fetch_settled": 1932,
+        "source_acquired": 1904,
+        "compute_started": 1904,
+        "compute_settled": 1904,
+        "source_released": 1904,
+        "reconciled": 1904,
+        "ready_accepted": 1904,
+        "publish_started": 1904,
+        "publish_settled": 1904,
+        "lease_released": 1904,
+        "reservation_released": 1904,
+        "published": 1904,
+        "owner_released": 1904,
+        "retry": 28
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 3808,
+        "fetch-error": 28
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "compute-error",
+      "proofRows": 28,
+      "jobs": 1904,
+      "kind": {
+        "offered": 1904,
+        "admitted": 1904,
+        "fetch_started": 1904,
+        "fetch_settled": 1904,
+        "source_acquired": 1904,
+        "compute_started": 1904,
+        "compute_settled": 1904,
+        "source_released": 1904,
+        "reconciled": 1876,
+        "ready_accepted": 1876,
+        "publish_started": 1876,
+        "publish_settled": 1876,
+        "lease_released": 1876,
+        "reservation_released": 1904,
+        "published": 1876,
+        "owner_released": 1876,
+        "failed": 28
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 3752,
+        "worker-error": 28
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "timeout-non-cooperative",
+      "proofRows": 28,
+      "jobs": 1904,
+      "kind": {
+        "offered": 1904,
+        "admitted": 1904,
+        "fetch_started": 1904,
+        "fetch_settled": 1904,
+        "source_acquired": 1904,
+        "compute_started": 1904,
+        "compute_settled": 1904,
+        "source_released": 1904,
+        "reconciled": 1876,
+        "ready_accepted": 1876,
+        "publish_started": 1876,
+        "publish_settled": 1876,
+        "lease_released": 1876,
+        "reservation_released": 1904,
+        "published": 1876,
+        "owner_released": 1876,
+        "cancel_requested": 28,
+        "discarded": 28,
+        "cancelled": 28
+      },
+      "cancelStages": {
+        "computing": 28
+      },
+      "reasons": {
+        "transferred-to-scene": 3752,
+        "timeout": 84
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "device-loss-fallback",
+      "proofRows": 28,
+      "jobs": 1904,
+      "kind": {
+        "offered": 1904,
+        "admitted": 1904,
+        "fetch_started": 1904,
+        "fetch_settled": 1904,
+        "source_acquired": 1904,
+        "compute_started": 1904,
+        "compute_settled": 1904,
+        "source_released": 1904,
+        "reconciled": 1904,
+        "ready_accepted": 1901,
+        "publish_started": 1929,
+        "publish_settled": 1929,
+        "lease_released": 1901,
+        "reservation_released": 1904,
+        "published": 1901,
+        "owner_released": 1901,
+        "device_lost": 28,
+        "fallback": 28,
+        "ready_rejected": 3,
+        "rejected": 3
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 3802,
+        "simulated-device-loss": 28,
+        "ready-capacity": 6
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "generation-switch-late-worker",
+      "proofRows": 28,
+      "jobs": 1904,
+      "kind": {
+        "offered": 1904,
+        "admitted": 1863,
+        "fetch_started": 1863,
+        "fetch_settled": 1863,
+        "source_acquired": 1853,
+        "compute_started": 1853,
+        "compute_settled": 1853,
+        "source_released": 1853,
+        "reconciled": 1827,
+        "ready_accepted": 1827,
+        "publish_started": 1825,
+        "publish_settled": 1825,
+        "lease_released": 1827,
+        "reservation_released": 1863,
+        "published": 1812,
+        "owner_released": 1812,
+        "scene_changed": 28,
+        "cancel_requested": 92,
+        "cancelled": 92,
+        "discarded": 26
+      },
+      "cancelStages": {
+        "publishing": 13,
+        "ready": 2,
+        "queued": 41,
+        "fetching": 10,
+        "computing": 26
+      },
+      "reasons": {
+        "transferred-to-scene": 3624,
+        "stale": 210,
+        "cancelled": 15
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "shared-leases",
+      "proofRows": 28,
+      "jobs": 5740,
+      "kind": {
+        "offered": 5740,
+        "admitted": 4620,
+        "fetch_started": 4620,
+        "fetch_settled": 4620,
+        "source_acquired": 4620,
+        "compute_started": 4620,
+        "compute_settled": 4620,
+        "source_released": 4620,
+        "reconciled": 4620,
+        "ready_accepted": 4620,
+        "publish_started": 4620,
+        "publish_settled": 4620,
+        "lease_released": 4620,
+        "reservation_released": 4620,
+        "published": 4620,
+        "owner_released": 4620,
+        "rejected": 1120
+      },
+      "cancelStages": {},
+      "reasons": {
+        "transferred-to-scene": 9240,
+        "queue-full": 1120
+      },
+      "sharedReady": 924,
+      "sharedSource": 924,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    },
+    {
+      "scenario": "cancel-stage-matrix",
+      "proofRows": 28,
+      "jobs": 5740,
+      "kind": {
+        "offered": 5740,
+        "cancel_requested": 140,
+        "cancelled": 140,
+        "admitted": 2072,
+        "fetch_started": 2072,
+        "fetch_settled": 2072,
+        "reservation_released": 2072,
+        "source_acquired": 2044,
+        "compute_started": 2044,
+        "compute_settled": 2044,
+        "source_released": 2044,
+        "discarded": 28,
+        "reconciled": 2016,
+        "ready_accepted": 2016,
+        "lease_released": 2016,
+        "publish_started": 1988,
+        "publish_settled": 1988,
+        "published": 1960,
+        "owner_released": 1960,
+        "rejected": 3640
+      },
+      "cancelStages": {
+        "queued": 28,
+        "fetching": 28,
+        "computing": 28,
+        "ready": 28,
+        "publishing": 28
+      },
+      "reasons": {
+        "test-cancel": 308,
+        "cancelled": 56,
+        "transferred-to-scene": 3920,
+        "queue-full": 3640
+      },
+      "sharedReady": 0,
+      "sharedSource": 0,
+      "observedOvercommitPeak": 0,
+      "observedOvercommitDurationMs": 0
+    }
+  ],
+  "endurance": {
+    "sameOfferedPrefix": {
+      "cycles": 612,
+      "baselineRequired": 24461,
+      "candidateRequired": 24667,
+      "peakReductionRatio": {
+        "n": 612,
+        "p50": 2.193319304543368,
+        "p95": 2.58995900641681,
+        "p99": 2.6690355018969645,
+        "max": 2.7705722548418192,
+        "wins": 612
+      },
+      "throughputRatio": {
+        "n": 612,
+        "p50": 0.6020399490114074,
+        "p95": 0.904330562075603,
+        "p99": 0.9659282108632541,
+        "max": 1.2231627906911655,
+        "wins": 4
+      },
+      "fixedInputP95Ratio": {
+        "n": 612,
+        "p50": 1.09090908967759,
+        "p95": 1.7464788755451113,
+        "p99": 2.2727272696485206,
+        "max": 2.846153854971101,
+        "wins": 431
+      }
+    },
+    "sameOfferedAndRequiredCount": {
+      "cycles": 359,
+      "baselineRequired": 13184,
+      "candidateRequired": 13184,
+      "peakReductionRatio": {
+        "n": 359,
+        "p50": 2.1796322262144714,
+        "p95": 2.5790596792568574,
+        "p99": 2.6628066127066226,
+        "max": 2.6881548254457757,
+        "wins": 359
+      },
+      "throughputRatio": {
+        "n": 359,
+        "p50": 0.6097539996385622,
+        "p95": 0.931043771059826,
+        "p99": 0.9659282108632541,
+        "max": 1.013204101707939,
+        "wins": 1
+      },
+      "fixedInputP95Ratio": {
+        "n": 359,
+        "p50": 1.0845070411302438,
+        "p95": 1.6808510693612277,
+        "p99": 2.343750008731149,
+        "max": 2.846153854971101,
+        "wins": 259
+      }
+    },
+    "sameOfferedAndRequiredResult": {
+      "cycles": 328,
+      "baselineRequired": 11805,
+      "candidateRequired": 11805,
+      "peakReductionRatio": {
+        "n": 328,
+        "p50": 2.17436951398522,
+        "p95": 2.5790596792568574,
+        "p99": 2.6604038506541174,
+        "max": 2.6881548254457757,
+        "wins": 328
+      },
+      "throughputRatio": {
+        "n": 328,
+        "p50": 0.6116832386493107,
+        "p95": 0.9169071464908549,
+        "p99": 0.9602472257175392,
+        "max": 1.013204101707939,
+        "wins": 1
+      },
+      "fixedInputP95Ratio": {
+        "n": 328,
+        "p50": 1.0833333367826763,
+        "p95": 1.6808510693612277,
+        "p99": 2.343750008731149,
+        "max": 2.846153854971101,
+        "wins": 236
+      }
+    },
+    "fixedTimeTotals": {
+      "actual": {
+        "elapsedMs": 900231.593,
+        "cycles": 966,
+        "unpairedCycles": 354,
+        "offered": 70196,
+        "published": 57189,
+        "requiredPublished": 38649,
+        "earlyPeakBytes": {
+          "n": 483,
+          "p50": 4280600,
+          "p95": 5089595,
+          "p99": 5472318,
+          "max": 5690700
+        },
+        "latePeakBytes": {
+          "n": 483,
+          "p50": 4423166,
+          "p95": 5377577,
+          "p99": 5518578,
+          "max": 5641466
+        },
+        "heapEarly": {
+          "n": 14,
+          "p50": 107958280,
+          "p95": 269597852,
+          "p99": 269597852,
+          "max": 269597852
+        },
+        "heapLate": {
+          "n": 15,
+          "p50": 255307328,
+          "p95": 410499756,
+          "p99": 410499756,
+          "max": 410499756
+        },
+        "heapAfterGC": 130380864
+      },
+      "multi-resource": {
+        "elapsedMs": 901267.4486,
+        "cycles": 612,
+        "unpairedCycles": 0,
+        "offered": 44472,
+        "published": 36525,
+        "requiredPublished": 24667,
+        "earlyPeakBytes": {
+          "n": 306,
+          "p50": 2053980,
+          "p95": 2056707,
+          "p99": 2056707,
+          "max": 2056707
+        },
+        "latePeakBytes": {
+          "n": 306,
+          "p50": 2053980,
+          "p95": 2056707,
+          "p99": 2056707,
+          "max": 2056707
+        },
+        "heapEarly": {
+          "n": 14,
+          "p50": 156586012,
+          "p95": 385663864,
+          "p99": 385663864,
+          "max": 385663864
+        },
+        "heapLate": {
+          "n": 15,
+          "p50": 399166964,
+          "p95": 848318864,
+          "p99": 848318864,
+          "max": 848318864
+        },
+        "heapAfterGC": 284687708
+      }
+    }
+  }
+}
