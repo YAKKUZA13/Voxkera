@@ -1,0 +1,355 @@
+{
+  "study": "H24",
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "dirty": "?? research/h24/",
+  "campaign": "performance",
+  "blocks": 7,
+  "repeats": 4,
+  "seed": 417,
+  "threshold": 0.35,
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "renderer": "Babylon WebGL2",
+  "variants": [
+    "chunk",
+    "full",
+    "brick",
+    "mask",
+    "hybrid"
+  ],
+  "defaultAnchor": {
+    "backend": "scalar",
+    "update": "chunk",
+    "upload": "rebuild"
+  },
+  "pairedBaseline": {
+    "backend": "transfer-packed",
+    "workers": 2,
+    "update": "chunk",
+    "upload": "rebuild"
+  },
+  "waveA": "D:\\projeckt\\Voxkera",
+  "args": [
+    "--use-angle=d3d11"
+  ],
+  "lockfileSha256": "bfb717de3e52684bc49058309984e6fe80d16c3bcfe3adf1933b887470562195",
+  "sourceHashes": {
+    "examples/terrain/src/audit.ts": "4d83b36f822e556c11e70c98e8055b2f480b94d85339ca346c784324290869e6",
+    "examples/terrain/src/diagnostics.ts": "ac36648fc9fe2637c370df37d932ceb1933137dd58b44f301f2afc02211fe914",
+    "examples/terrain/src/dirty-meshing.ts": "dae3a6c4fb7363ba8209492ed419b7a399484ea4e92e0143cd088b4d4b1129fb",
+    "examples/terrain/src/lod-audit.ts": "b2183d1d311ceff219edabd962a2adb66e19355e23cc26ea1a22c655d761b62f",
+    "examples/terrain/src/lod-grid.ts": "d04dae7a6186c7a6e674b65286d489c285984ecb92648e3743e4b50b46fd4a59",
+    "examples/terrain/src/main.ts": "df158c27e46e78cf721495d35d45c9ac3254db4dca1de54677e3a1add1d844f8",
+    "examples/terrain/src/mesh-buffers.ts": "2f4f9f32b9d0d0e89e85b005b6e36d5322e3d41c467746c7a3302135381cb57f",
+    "examples/terrain/src/mesh-payload.ts": "17e76c705af8e406be6a720eaa00d22627e3f0aad712543286d699b926b7a906",
+    "examples/terrain/src/mesh-planes.ts": "cec68414860e031f07acc9707ef7255c8062a8d0417c9e638b79bd462ffcd8fb",
+    "examples/terrain/src/mesh-upload-ranges.ts": "cff91b67d121df139345bdfd738af3b5206aca01c8a943de50de2fcb1132759e",
+    "examples/terrain/src/mesh-upload.ts": "3b952c7ee294b9eb7c3a8acc4c661bf8e8f9bc52d901d403d59288c3cf4caca2",
+    "examples/terrain/src/mesh-writers.ts": "374a0290df545f09e25cf991b2d0339d9d2d8328c2578a0dd9befb8bcb05dd4f",
+    "examples/terrain/src/mesh.ts": "3e8ef9bc43c973577fac5f3e45f5dc52a76ee9fa5b0692d6d657caf2e2dfe88c",
+    "examples/terrain/src/meshing-backend.ts": "16589efbfcbf987abce9313a0855504a7460d9d2f3ddc97204233a515cda696c",
+    "examples/terrain/src/meshing-policy.ts": "2286086ced68dd6404c797dca2fcfa003a9f373f2706d978d752da4a486904fb",
+    "examples/terrain/src/meshing-pool.ts": "d363704b0178eff0b1d4ea5b46bf3b85eb958c487ab5c4f4651be95723cdb0ad",
+    "examples/terrain/src/meshing-protocol.ts": "07e49062205fb547ee158154dd2f448c6056843a062546d75a6c9b2c5548be19",
+    "examples/terrain/src/meshing-transport.ts": "9331a01a2567e8b88fc38473ab6fbe243bfb1463d176b41c6986bc4b272a0a04",
+    "examples/terrain/src/meshing-window.ts": "9724ed3ecb26b1c4ef5cfb85d922e720c2a64ecb00e22e4a065be7b62b0c5448",
+    "examples/terrain/src/meshing-worker.ts": "5342358645aa3e4beb14085c5c4fa1475e949c60e5591f0562f7b4c085f0873e",
+    "examples/terrain/src/style.css": "e8bd33b1f9ff64cc8698ced01ed8b9fbffa4b22e6246bfc7cc46978c51e6aad1",
+    "examples/terrain/src/transport-benchmark.ts": "929be91fe4c8959aacb7fdc2f1dc3ba8849ec4b6fe3486253af1d83abaee7e07",
+    "examples/terrain/src/visibility.ts": "649532af56212ca0a90f88824b5edc61c9dfc366af6d43640d8fc0155b9205f1",
+    "examples/terrain/src/vite-env.d.ts": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5",
+    "examples/terrain/src/world.ts": "631856d2f3b6838bd573f916042fe43d33a6f1202c36c63c12f1e28496b3d9f9"
+  },
+  "driverHashes": {
+    "run.mjs": "3e38a8eb6b4256a417b2c3071db3564098d05494b35872000524bbcee9d0e268",
+    "cases.mjs": "a2d9111fa3fd619273db567c5caee2e87243992f88ee5997d0a503e456f85f0d",
+    "hooks.mjs": "02c818e5a6fb40e0031f86f6a9887a126ea931aee58ca1a96915580aa66abb3c",
+    "oracle.mjs": "95c15e617787604fef4a2caba83a5142d63785c88c1994f7e2053bdaaf79c55b",
+    "summarize.mjs": "f39c2f2824b362e5128691427c80cc18e4c44fbd31093ec64f7d65086dd2dafd"
+  },
+  "comparatorSha256": "c17a3cc8ecd9f24f7f455201ee604fe3241beb28fb59bbb7b7100cb6ba0552bc",
+  "referenceDriverSha256": "7a4077239e0d2549ab44b4d1d6528802121fb8c60733adbf9177a19f090ff99e",
+  "referenceConfigSha256": "349244b90079f8f630eecb8000d76ac88a2dbd52547fd1c3241ece9653eebccd",
+  "scenarios": [
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "W2",
+      "kind": "w2",
+      "workloadSha256": "94edad9ea6a3a668eaea77e09e6ff7fbe94b469d051d832fe80b2e4912bc5ffe"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "local-1",
+      "kind": "local",
+      "workloadSha256": "682ae30ae9871082a7b7289995d677ccf5c39e31e7125061f6b6b8f7b5aafef6"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "seam-8",
+      "kind": "seam",
+      "workloadSha256": "51cbcd43bb86543f8d58cc2b7ae48d7bd182b8826ca20d1410170fdab921f21b"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "coalesced-4",
+      "kind": "burst",
+      "workloadSha256": "9547e49eda3e77e032a68a3b1f94d287daa9818078df5d94bf58a25213d9119c"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-1-clustered",
+      "kind": "clustered",
+      "percent": 1,
+      "workloadSha256": "4769d2fcd3304cb87ecc649d226322f432f226897e9380e8438b0d43582ab37c"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-1-random",
+      "kind": "random",
+      "percent": 1,
+      "workloadSha256": "c57bbe969cec379edda5e61235308e63808bb7722a7685f6856335e7346784be"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-10-clustered",
+      "kind": "clustered",
+      "percent": 10,
+      "workloadSha256": "469e3cec8ad3ec4962f607a670258ea2141e8d0cd5f44cc1a66c70be435c99a6"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-10-random",
+      "kind": "random",
+      "percent": 10,
+      "workloadSha256": "3d29d0d5c349474b024207a9b2b06e609d3fe7499cbcf0345d9c8bb1efcacbfa"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-25-clustered",
+      "kind": "clustered",
+      "percent": 25,
+      "workloadSha256": "a95a88c63ee1a52dda523423a976e8ff73ad61ffc599ae1cce8443e101968ce7"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-25-random",
+      "kind": "random",
+      "percent": 25,
+      "workloadSha256": "f888a4237d2fbc8b7bc51953829ed7048d06f0bb337c34ff6bbabc14de87c1cc"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-50-clustered",
+      "kind": "clustered",
+      "percent": 50,
+      "workloadSha256": "dc6089d322459ffe9094cd79e9d1016335d6bbef0d4bf9ddb2aebef044b1f1e6"
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "count": 8,
+      "aim": [
+        31.5,
+        15
+      ],
+      "id": "mixed-50-random",
+      "kind": "random",
+      "percent": 50,
+      "workloadSha256": "cb94460545a4e8ab4d7e9cdaaf99971cce62c80da6801868a4c1802994fcd213"
+    },
+    {
+      "fixture": "solid",
+      "side": 16,
+      "count": 4,
+      "aim": [
+        7.5,
+        7.5
+      ],
+      "id": "solid-remerge-16",
+      "kind": "top",
+      "workloadSha256": "9c1adfafef4c8edffc4dd93a345aa60bd97c1eb48861f5a00def7d6800547518"
+    },
+    {
+      "fixture": "checkerboard",
+      "side": 16,
+      "count": 4,
+      "aim": [
+        7.5,
+        7.5
+      ],
+      "id": "checker-seam-16",
+      "kind": "seam",
+      "workloadSha256": "a95e439c2d82d21f564a6d4481876d0aec0191b42071e0fa1b7c6f25a5f7bc5f"
+    },
+    {
+      "fixture": "sparse",
+      "side": 64,
+      "count": 4,
+      "aim": [
+        31.5,
+        31.5
+      ],
+      "id": "sparse-local-64",
+      "kind": "local",
+      "workloadSha256": "81390a95bb487cab47e36fa0bf0b51e70defa0343b1e356111795204d9e550b3"
+    },
+    {
+      "fixture": "sparse",
+      "side": 64,
+      "count": 4,
+      "aim": [
+        31.5,
+        31.5
+      ],
+      "id": "sparse-1-random-64",
+      "kind": "random",
+      "percent": 1,
+      "workloadSha256": "b80ca4cba5464f45feecf9f014bdbdbb52704de5bf75cbd86762d7db3af3755d"
+    },
+    {
+      "fixture": "sparse",
+      "side": 64,
+      "count": 4,
+      "aim": [
+        31.5,
+        31.5
+      ],
+      "id": "sparse-1-clustered-64",
+      "kind": "clustered",
+      "percent": 1,
+      "workloadSha256": "87e0753afb187c708a27147a735fd2072c8f00cf60e8c324ad3691e9eda43c9a"
+    }
+  ],
+  "builds": {
+    "assets/audit-DunUj22r.js": "9d21e0b5d1524cf482fddf82f3c8d39b6a1102db9dedeb77f458706d92ced704",
+    "assets/basisTextureLoader-qIvFnhls.js": "0eb3e63b6f24958530f02db33934a9b572fd2f3d26b91c12767c6af560dbb1a8",
+    "assets/clipPlaneFragment-DsXcmGo4.js": "8ef07f9f3903543f11b3e1494281d3dab32e25c78ceb83f6382cabbec062341a",
+    "assets/clipPlaneVertex-B9XFJOZf.js": "29a010e1dcfaa33bfa7ca50e1e248aa5f22c140a6f33b750afadf6cec8a57665",
+    "assets/color.fragment-BjLkm3kW.js": "b4d2285943202867239e916268eeed5edd3a139d80c1443d7e4a0cb88d478c44",
+    "assets/color.fragment-C4DapA61.js": "11f14c2a4e0aa64ff0a63521b1f17a9e67845fc285d4ca2bbdb50176a03a7427",
+    "assets/color.vertex-71msD_qK.js": "4a154172f60b30ff7e2ceabdad13ed086d8de4fe391df5bba7a740b951c00d03",
+    "assets/color.vertex-Bp7cp4-7.js": "3714bb9e6298d68517dbecf9325228e5b7e664ea087a9b470111031334a7289b",
+    "assets/cubemapToSphericalPolynomial-Cm0-7I21.js": "3a6f195c9a18574b4e2d6413cf5a40035d0130905ebab6314444f33f9ea994ec",
+    "assets/dds-CR-aUBWo.js": "c92480a21db88dede870a25bb22af9df9ccd00e7875d622e3630c5f294587f43",
+    "assets/ddsTextureLoader-lYikv6ph.js": "c0011879a9dfba5fda2a1d44ce989ef8d320c7203f7318ee4c1e810d83395465",
+    "assets/default.fragment-CsOBanF8.js": "d22b839f2af30814627ef9aa7e56e22aa54573698a04352a2c58cfd3e1c369e4",
+    "assets/default.fragment-CTOc8nLT.js": "bb9e1a5904774b34cf0d1290caea81417b8c35251e47caded452892ac14be0bb",
+    "assets/default.vertex-BK8iKtwA.js": "e989248366e3d35e4f7c3ed21dbf35b5305b1b7ff47b26c1c3c318ae16da3335",
+    "assets/default.vertex-x3ccpxM7.js": "547cd13616b43f241d6f8b588576156bfebaaff5f7221ac16e40b9a8d7ca700f",
+    "assets/dumpTools-CGhIS_Wx.js": "cc5c6aedf48f880f44194e8f65004d6ac20867b30dc0fe2a246f757e2ebcfed3",
+    "assets/envTextureLoader-ngNoPbKo.js": "67b75fd5a866a8a58639ffb5996161a515ef6ef61495e6b6cdbf28b672c77001",
+    "assets/exrTextureLoader-i1ctO8M-.js": "fc4481419dde5c4c7997d767c4fd173cc855882903f88518724c62c746812a3f",
+    "assets/fogFragment-B7xwNngE.js": "70401241797d53fd4b7c5e22f384958cad1c610999c7ed1adf93201ce2f596a0",
+    "assets/fogFragment-DRsLd-BA.js": "38e47d67e2451a4a51ef228ebf5ffc5d59d95289726e077a3feb3880bebccb2f",
+    "assets/glowBlurPostProcess.fragment-Bvn3WrpA.js": "6ba2fdf776a450e7b14d3d45568c2ab526947af79b247c70696591a2394f2b36",
+    "assets/glowBlurPostProcess.fragment-DYf6-F1v.js": "6351fdd47850695420c579593b06cbeda717e652aa734f72648b07fc905a5b18",
+    "assets/glowMapGeneration.fragment-DctIBCyc.js": "a35d45dde0a20a1000d11cf1316b78bf0282681edcab18e743f2919b553969bd",
+    "assets/glowMapGeneration.fragment-OIZZy1qU.js": "2f521546bec78d89b96b267119bf5702f6d0dd57e6d5515ee59b0fcc4a658eda",
+    "assets/glowMapGeneration.vertex-BDcOG2fR.js": "779f00fc6aec5bbe3f670825aaedce103a7e20f0eda4ff4dd1f3ab69332afb30",
+    "assets/glowMapGeneration.vertex-CmfZk_Dy.js": "6e180a6a420e7569d63f37830325097361391b3b573c172d21fdd063a25d43a5",
+    "assets/glowMapMerge.fragment-BB_xHX17.js": "db5c63ba64cf5da9c52488e1ef3c255e0b67558aa66f2b6fcbc7fe1d1874dc50",
+    "assets/glowMapMerge.fragment-C1zt6jtc.js": "5757898181a169c7b58dc2d7ba3f7daa0b5287c05be0d747bd33d7ec260c525a",
+    "assets/glowMapMerge.vertex-Ccy-HDDB.js": "80ddae72b2b23593bb2218a132574b948730188d7868d253b12345471d41e845",
+    "assets/glowMapMerge.vertex-DOsGV81f.js": "6c1cf6855785aaf5f5a40fc60b12a6d0f6cbcde7d1276be65a243832e8fca6ee",
+    "assets/hdrTextureLoader-CtiY3eeZ.js": "8136338a927ecb6c1afdb3b6e6b12f583d47921f362ba687046f829b04ec4085",
+    "assets/helperFunctions-DIibRsWk.js": "aa28a20a56393733e54446842d01790327a25df6ea69298d431b11cf091caca0",
+    "assets/helperFunctions-m83D4JDK.js": "d1d357579b63ebd7d840838d34f051d75774c7d75a0a1ab67890da86c860b89e",
+    "assets/iesTextureLoader-Cp50XXzU.js": "29d99b0f88662d18e80a13d218a2b168e10375b9b84d8510dcc21c21144e56b6",
+    "assets/index-8_HzlUm_.js": "e2bf752028fca66bf055e86799daa859bda50965b5e817c0f19a7d81ab428e6f",
+    "assets/index-CgLueFt4.css": "9097512344aee598e4561f5961afcc19441d6b94627a9ce9200ee61e24265517",
+    "assets/kernelBlur.fragment-CPdpykMR.js": "d6108cbefbadfbb38ee163cfb3b5199c38418cdf8ace45d0a63d9d1b7e04378c",
+    "assets/kernelBlur.fragment-CrQVUuKh.js": "1a1fbb329dba37598991bbc3550cf1f91fe9b316585255cf3412ecb220fd422b",
+    "assets/kernelBlur.vertex-M69Ml_rM.js": "2905e0249a500d96363aa83e3f9aecf143f1e235c8f246f8075ef8d8be1bdf4b",
+    "assets/kernelBlur.vertex-w6ymgI1J.js": "24ec54465fd02ae192a3ebeca36f544155ea62f963fdab7ec92d6ee9091ca36f",
+    "assets/kernelBlurVaryingDeclaration-a_w3DSh3.js": "7a988a9b95f4ac180317bf7d7327eaf39f83d2e2c96e43a1208396424cc85e09",
+    "assets/kernelBlurVaryingDeclaration-BKboh3lu.js": "d64f211e3a7085e1983029dcc63c17d8a501954eb0fe6d0fdf4db82245eb2d0a",
+    "assets/ktxTextureLoader-Dw3EREtx.js": "7662da85651db07892bbaf29d33d1add92d8936485b2af5ca4f403dabc8214d5",
+    "assets/lod-audit-BZxGKMcS.js": "9fb4664dacac7410e9fc6248abcf7333491d6bd2daadbe1fceaa09d97894d5c3",
+    "assets/logDepthDeclaration-C9fMRPE6.js": "d7a9e1904d5b6d1e37834d67d7c343fc74552b461810871a358361ee77d115c1",
+    "assets/logDepthDeclaration-CLoHVBlS.js": "a15c08a8069d52b648cb4ee69f02513a5c66b23188597b9a553ed2d1d03c64c6",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshing-worker-COF6l6kD.js": "32905280740766ab7bdddcaecadd2fb70bebc22d5c9b3a014b48e58fa8360461",
+    "assets/morphTargetsVertex-CKyfpAha.js": "4bb0a132187d20ce69e73c94496e1b154ca4a187a4b3fa268675141747208a43",
+    "assets/oracle-BC3SN7ZV.js": "21e2e270fc2143dd1935bc2f4ad8a9a37a2a8fb66ee5fda5545881399c5fe93e",
+    "assets/pass.fragment-lkkZ88Qw.js": "58ad16fe4e3a61ddc388b983ba1241bb423b3ba7c6c83d82019b13515234009d",
+    "assets/passCube.fragment-L_4ccZ6D.js": "1011b2d3fa5e11c0463d54be3a7826ff6cf1ffff83166095c86063c0658a03b1",
+    "assets/passCube.fragment-SQlMr1j_.js": "20f9cdc12a23c6273e894a46ed1862106006d77546c1df7fb6d8cf959ac0407c",
+    "assets/postprocess.vertex-eS1SKVn0.js": "172168bebbb7c5cb3c37aea2e12dab3f86ba8a40f189099f71a3cb659928a391",
+    "assets/rgbdDecode.fragment-iHfFkJBP.js": "82ae0865acbd8d07f5663ed67fa7830cb7869593b559fe0f2f7aeff33d2addbc",
+    "assets/rgbdDecode.fragment-u1RUzBbH.js": "c6593c6847e568feefe9cda8405d23a1b30b91eb3dd1c469d7dacab78af1061e",
+    "assets/runtime-model-worker-DmZfYUrP.js": "c82d9d0f77d26b06b062acf21696e6df0679c242f29964e44f0a6e2219e97043",
+    "assets/tgaTextureLoader-BmmwoIKo.js": "b42ab8e0af72f333c5404dc498a28c16ca24e96ae2e864f5dd4a95c184caab6b",
+    "assets/vertexColorMixing-Dhco03I7.js": "157eba45b6551e7e036114225f82541782509b377330c94e009032a50033346c",
+    "assets/vertexColorMixing-uo5xFZEU.js": "95a15520cd6f1a56dbb29319f40989fcf82e0fcb2ce1f4bd4e73148a4a0305ad",
+    "index.html": "0d2ae35662d7e4d5cb2ffa3e63c8218e27bc3a32702ce6021e064e5a5a12245a"
+  },
+  "environmentId": "msedge-158.0.4370.61-d3d11"
+}

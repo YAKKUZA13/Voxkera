@@ -1,0 +1,997 @@
+{
+  "study": "H24",
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "environmentId": "msedge-158.0.4370.61-d3d11",
+  "question": "Does fixed-threshold hybrid improve local mixed32 editing?",
+  "baseline": "dirty chunk, transfer-packed, 2 workers",
+  "candidate": "dirty planes with whole-chunk fallback at 35% plane coverage",
+  "scope": "one 8-chunk mixed32 scene, one physical Edge/D3D11 desktop, confirmed single-voxel and 8-cell seam edits",
+  "decision": "opt-in",
+  "reason": "Both observed local edit traces clear the paired latency gate, and the W2 control clears the declared regression gate.",
+  "failedScenarios": [],
+  "correctness": {
+    "checked": 94,
+    "phases": {
+      "W2": 6,
+      "local-1": 5,
+      "seam-8": 5,
+      "coalesced-4": 5,
+      "mixed-1-clustered": 5,
+      "mixed-1-random": 5,
+      "mixed-10-clustered": 5,
+      "mixed-10-random": 5,
+      "mixed-25-clustered": 5,
+      "mixed-25-random": 5,
+      "mixed-50-clustered": 5,
+      "mixed-50-random": 5,
+      "solid-remerge-16": 5,
+      "checker-seam-16": 5,
+      "sparse-local-64": 5,
+      "sparse-1-random-64": 5,
+      "sparse-1-clustered-64": 5,
+      "cold-stale-race-and-clear": 5,
+      "lod-fine-distant-fine": 2,
+      "upload-cancellation-and-endurance": 1
+    }
+  },
+  "evidence": [
+    {
+      "scenario": "local-1",
+      "baselineReadyP95Ms": 21.80000001192093,
+      "hybridReadyP95Ms": 14.200000017881393,
+      "baselineInputSamples": 308,
+      "hybridInputSamples": 308,
+      "gain": {
+        "speedup": 1.49645389986976,
+        "won": 7,
+        "blockEffects": [
+          {
+            "id": 1,
+            "baseline": 21.30000001192093,
+            "candidate": 14.100000023841858,
+            "ratio": 1.5106382961634401,
+            "percentChange": -33.8028168265233
+          },
+          {
+            "id": 2,
+            "baseline": 21.100000023841858,
+            "candidate": 14.100000023841858,
+            "ratio": 1.49645389986976,
+            "percentChange": -33.175355412750605
+          },
+          {
+            "id": 3,
+            "baseline": 21.100000023841858,
+            "candidate": 14.300000011920929,
+            "ratio": 1.4755244759616948,
+            "percentChange": -32.227488171740745
+          },
+          {
+            "id": 4,
+            "baseline": 28.099999994039536,
+            "candidate": 14.100000023841858,
+            "ratio": 1.9929077976258802,
+            "percentChange": -49.82206396144948
+          },
+          {
+            "id": 5,
+            "baseline": 21.299999982118607,
+            "candidate": 14.400000005960464,
+            "ratio": 1.479166664812645,
+            "percentChange": -32.39436611244463
+          },
+          {
+            "id": 6,
+            "baseline": 21.19999998807907,
+            "candidate": 14.300000011920929,
+            "ratio": 1.482517480447978,
+            "percentChange": -32.5471697171607
+          },
+          {
+            "id": 7,
+            "baseline": 27.899999976158142,
+            "candidate": 14.200000017881393,
+            "ratio": 1.964788728241196,
+            "percentChange": -49.10394254474567
+          }
+        ],
+        "passed": true
+      },
+      "costs": {
+        "inputWorkFrameMs": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 6.5,
+              "candidate": 6.5999999940395355,
+              "ratio": 0.9848484857379022,
+              "percentChange": 1.538461446762085
+            },
+            {
+              "id": 3,
+              "baseline": 6.5999999940395355,
+              "candidate": 6.600000023841858,
+              "ratio": 0.9999999954844966,
+              "percentChange": 4.51550330460293e-7
+            },
+            {
+              "id": 4,
+              "baseline": 6.5,
+              "candidate": 6.700000017881393,
+              "ratio": 0.9701492511421462,
+              "percentChange": 3.0769233520214323
+            },
+            {
+              "id": 5,
+              "baseline": 6.5,
+              "candidate": 6.5999999940395355,
+              "ratio": 0.9848484857379022,
+              "percentChange": 1.538461446762085
+            },
+            {
+              "id": 6,
+              "baseline": 6.5999999940395355,
+              "candidate": 6.5,
+              "ratio": 1.0153846144676208,
+              "percentChange": -1.515151426209782
+            },
+            {
+              "id": 7,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 4.51550330460293e-7,
+          "delta": 2.9802322387695312e-8,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "maxFrameGapMs": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 7.300000011920929,
+              "candidate": 7.0999999940395355,
+              "ratio": 1.028169016626661,
+              "percentChange": -2.7397262678738765
+            },
+            {
+              "id": 2,
+              "baseline": 7.0999999940395355,
+              "candidate": 7.0999999940395355,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 7.100000023841858,
+              "candidate": 7.4000000059604645,
+              "ratio": 0.959459461908518,
+              "percentChange": 4.225351846636682
+            },
+            {
+              "id": 4,
+              "baseline": 7.199999988079071,
+              "candidate": 7.0999999940395355,
+              "ratio": 1.0140845062145754,
+              "percentChange": -1.3888888084042206
+            },
+            {
+              "id": 5,
+              "baseline": 7.300000011920929,
+              "candidate": 7.199999988079071,
+              "ratio": 1.0138888922232536,
+              "percentChange": -1.369863338062427
+            },
+            {
+              "id": 6,
+              "baseline": 7.0999999940395355,
+              "candidate": 7.100000023841858,
+              "ratio": 0.9999999958024898,
+              "percentChange": 4.197510117265324e-7
+            },
+            {
+              "id": 7,
+              "baseline": 7.200000017881393,
+              "candidate": 7.199999988079071,
+              "ratio": 1.0000000041392114,
+              "percentChange": -4.1392114180638373e-7
+            }
+          ],
+          "change": -4.1392114180638373e-7,
+          "delta": -2.9802322387695312e-8,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "glPeakBytes": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 7812208,
+              "candidate": 7812208,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 7812208,
+              "candidate": 7812208,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 7812208,
+              "candidate": 7812208,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 7812208,
+              "candidate": 7812208,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 7812208,
+              "candidate": 7812208,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 6,
+              "baseline": 7812208,
+              "candidate": 7812208,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 7,
+              "baseline": 7812208,
+              "candidate": 7812208,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "drawCalls": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 6,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 7,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "scenario": "seam-8",
+      "baselineReadyP95Ms": 27.900000005960464,
+      "hybridReadyP95Ms": 15.599999994039536,
+      "baselineInputSamples": 308,
+      "hybridInputSamples": 308,
+      "gain": {
+        "speedup": 1.48684210312189,
+        "won": 7,
+        "blockEffects": [
+          {
+            "id": 1,
+            "baseline": 21.900000005960464,
+            "candidate": 14.299999982118607,
+            "ratio": 1.5314685338003675,
+            "percentChange": -34.70319644645382
+          },
+          {
+            "id": 2,
+            "baseline": 21.299999982118607,
+            "candidate": 14.800000011920929,
+            "ratio": 1.4391891868217659,
+            "percentChange": -30.516431810584233
+          },
+          {
+            "id": 3,
+            "baseline": 21.599999994039536,
+            "candidate": 14.900000005960464,
+            "ratio": 1.4496644285502591,
+            "percentChange": -31.018518471888513
+          },
+          {
+            "id": 4,
+            "baseline": 30.799999982118607,
+            "candidate": 18.5,
+            "ratio": 1.664864863898303,
+            "percentChange": -39.93506490019335
+          },
+          {
+            "id": 5,
+            "baseline": 28.099999994039536,
+            "candidate": 15.100000023841858,
+            "ratio": 1.8609271489848724,
+            "percentChange": -46.26334509948465
+          },
+          {
+            "id": 6,
+            "baseline": 22.599999994039536,
+            "candidate": 15.200000017881393,
+            "ratio": 1.48684210312189,
+            "percentChange": -32.7433627349991
+          },
+          {
+            "id": 7,
+            "baseline": 22.80000001192093,
+            "candidate": 16.100000023841858,
+            "ratio": 1.4161490669662922,
+            "percentChange": -29.38596484463154
+          }
+        ],
+        "passed": true
+      },
+      "costs": {
+        "inputWorkFrameMs": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 6.4000000059604645,
+              "candidate": 6.5999999940395355,
+              "ratio": 0.9696969714758044,
+              "percentChange": 3.124999810825102
+            },
+            {
+              "id": 6,
+              "baseline": 6.5,
+              "candidate": 6.5999999940395355,
+              "ratio": 0.9848484857379022,
+              "percentChange": 1.538461446762085
+            },
+            {
+              "id": 7,
+              "baseline": 6.5999999940395355,
+              "candidate": 6.4000000059604645,
+              "ratio": 1.031249998108251,
+              "percentChange": -3.030302852419564
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "maxFrameGapMs": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 7.700000017881393,
+              "candidate": 7.199999988079071,
+              "ratio": 1.069444448698634,
+              "percentChange": -6.493506865470033
+            },
+            {
+              "id": 2,
+              "baseline": 7.199999988079071,
+              "candidate": 7.4000000059604645,
+              "ratio": 0.9729729705783379,
+              "percentChange": 2.777778030729583
+            },
+            {
+              "id": 3,
+              "baseline": 7.5,
+              "candidate": 7.799999982118607,
+              "ratio": 0.9615384637427753,
+              "percentChange": 3.99999976158143
+            },
+            {
+              "id": 4,
+              "baseline": 9.300000011920929,
+              "candidate": 9,
+              "ratio": 1.033333334657881,
+              "percentChange": -3.2258065756600285
+            },
+            {
+              "id": 5,
+              "baseline": 9.199999988079071,
+              "candidate": 7.9000000059604645,
+              "ratio": 1.1645569596376926,
+              "percentChange": -14.130434606555276
+            },
+            {
+              "id": 6,
+              "baseline": 8.599999994039536,
+              "candidate": 8.199999988079071,
+              "ratio": 1.0487804886026797,
+              "percentChange": -4.651162863229019
+            },
+            {
+              "id": 7,
+              "baseline": 8.300000011920929,
+              "candidate": 8.800000011920929,
+              "ratio": 0.943181818258787,
+              "percentChange": 6.024096376890031
+            }
+          ],
+          "change": -3.2258065756600285,
+          "delta": -0.30000001192092896,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "glPeakBytes": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 8723980,
+              "candidate": 8723980,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 8723980,
+              "candidate": 8723980,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 8723980,
+              "candidate": 8723980,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 8723980,
+              "candidate": 8723980,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 8723980,
+              "candidate": 8723980,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 6,
+              "baseline": 8723980,
+              "candidate": 8723980,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 7,
+              "baseline": 8723980,
+              "candidate": 8723980,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "drawCalls": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 6,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 7,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "scenario": "W2",
+      "baselineReadyP95Ms": 22.80000001192093,
+      "hybridReadyP95Ms": 15,
+      "baselineInputSamples": 308,
+      "hybridInputSamples": 308,
+      "gain": {
+        "speedup": 1.5096774197393847,
+        "won": 7,
+        "blockEffects": [
+          {
+            "id": 1,
+            "baseline": 21.099999994039536,
+            "candidate": 14.399999976158142,
+            "ratio": 1.4652777797898944,
+            "percentChange": -31.753554596085554
+          },
+          {
+            "id": 2,
+            "baseline": 21.099999994039536,
+            "candidate": 14.200000017881393,
+            "ratio": 1.485915490666852,
+            "percentChange": -32.701421697190995
+          },
+          {
+            "id": 3,
+            "baseline": 22,
+            "candidate": 14.300000011920929,
+            "ratio": 1.5384615371790287,
+            "percentChange": -34.99999994581396
+          },
+          {
+            "id": 4,
+            "baseline": 23.400000005960464,
+            "candidate": 15.5,
+            "ratio": 1.5096774197393847,
+            "percentChange": -33.76068377755629
+          },
+          {
+            "id": 5,
+            "baseline": 23,
+            "candidate": 15,
+            "ratio": 1.5333333333333334,
+            "percentChange": -34.78260869565217
+          },
+          {
+            "id": 6,
+            "baseline": 23.30000001192093,
+            "candidate": 15.199999988079071,
+            "ratio": 1.5328947388285827,
+            "percentChange": -34.763948582393446
+          },
+          {
+            "id": 7,
+            "baseline": 22.80000001192093,
+            "candidate": 15.200000017881393,
+            "ratio": 1.4999999990196604,
+            "percentChange": -33.33333328976269
+          }
+        ],
+        "passed": true
+      },
+      "costs": {
+        "inputWorkFrameMs": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 6.5999999940395355,
+              "candidate": 6.5,
+              "ratio": 1.0153846144676208,
+              "percentChange": -1.515151426209782
+            },
+            {
+              "id": 3,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 6.399999976158142,
+              "candidate": 6.5999999940395355,
+              "ratio": 0.9696969669603009,
+              "percentChange": 3.1250002910383046
+            },
+            {
+              "id": 6,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 7,
+              "baseline": 6.5,
+              "candidate": 6.5,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "maxFrameGapMs": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 7.100000023841858,
+              "candidate": 7.300000011920929,
+              "ratio": 0.9726027414037712,
+              "percentChange": 2.816901231091129
+            },
+            {
+              "id": 2,
+              "baseline": 7.100000023841858,
+              "candidate": 7.200000017881393,
+              "ratio": 0.9861111119734468,
+              "percentChange": 1.4084506155455534
+            },
+            {
+              "id": 3,
+              "baseline": 7.800000011920929,
+              "candidate": 7.299999982118607,
+              "ratio": 1.068493154935216,
+              "percentChange": -6.410256782540513
+            },
+            {
+              "id": 4,
+              "baseline": 9.100000023841858,
+              "candidate": 8.200000017881393,
+              "ratio": 1.109756098048521,
+              "percentChange": -9.890109929697566
+            },
+            {
+              "id": 5,
+              "baseline": 8.799999982118607,
+              "candidate": 7.899999976158142,
+              "ratio": 1.1139240517312183,
+              "percentChange": -10.227272815786858
+            },
+            {
+              "id": 6,
+              "baseline": 9.099999994039536,
+              "candidate": 8.100000023841858,
+              "ratio": 1.1234567860807703,
+              "percentChange": -10.989010668710698
+            },
+            {
+              "id": 7,
+              "baseline": 8.400000005960464,
+              "candidate": 8.200000017881393,
+              "ratio": 1.0243902423954805,
+              "percentChange": -2.3809522373470893
+            }
+          ],
+          "change": -6.410256782540513,
+          "delta": -0.5000000298023224,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "glPeakBytes": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 8718476,
+              "candidate": 8718476,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 8718476,
+              "candidate": 8718476,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 8718476,
+              "candidate": 8718476,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 8718476,
+              "candidate": 8718476,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 8718476,
+              "candidate": 8718476,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 6,
+              "baseline": 8718476,
+              "candidate": 8718476,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 7,
+              "baseline": 8718476,
+              "candidate": 8718476,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "drawCalls": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 2,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 3,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 4,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 5,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 6,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            },
+            {
+              "id": 7,
+              "baseline": 7,
+              "candidate": 7,
+              "ratio": 1,
+              "percentChange": 0
+            }
+          ],
+          "change": 0,
+          "delta": 0,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        },
+        "readyMs": {
+          "blocks": [
+            {
+              "id": 1,
+              "baseline": 21.099999994039536,
+              "candidate": 14.399999976158142,
+              "ratio": 1.4652777797898944,
+              "percentChange": -31.753554596085554
+            },
+            {
+              "id": 2,
+              "baseline": 21.099999994039536,
+              "candidate": 14.200000017881393,
+              "ratio": 1.485915490666852,
+              "percentChange": -32.701421697190995
+            },
+            {
+              "id": 3,
+              "baseline": 22,
+              "candidate": 14.300000011920929,
+              "ratio": 1.5384615371790287,
+              "percentChange": -34.99999994581396
+            },
+            {
+              "id": 4,
+              "baseline": 23.400000005960464,
+              "candidate": 15.5,
+              "ratio": 1.5096774197393847,
+              "percentChange": -33.76068377755629
+            },
+            {
+              "id": 5,
+              "baseline": 23,
+              "candidate": 15,
+              "ratio": 1.5333333333333334,
+              "percentChange": -34.78260869565217
+            },
+            {
+              "id": 6,
+              "baseline": 23.30000001192093,
+              "candidate": 15.199999988079071,
+              "ratio": 1.5328947388285827,
+              "percentChange": -34.763948582393446
+            },
+            {
+              "id": 7,
+              "baseline": 22.80000001192093,
+              "candidate": 15.200000017881393,
+              "ratio": 1.4999999990196604,
+              "percentChange": -33.33333328976269
+            }
+          ],
+          "change": -33.76068377755629,
+          "delta": -7.699999988079071,
+          "unit": "percent",
+          "limit": 5,
+          "passed": true
+        }
+      },
+      "passed": true
+    }
+  ],
+  "fallback": "dirty chunk or full rebuild of affected chunk once threshold reached",
+  "remainingQuestions": [
+    "portability across sizes/devices",
+    "full H27 default integration",
+    "resource trade-offs in larger real scenes"
+  ]
+}

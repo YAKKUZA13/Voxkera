@@ -1,0 +1,29 @@
+{
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "environmentId": "msedge-158.0.4370.61-d3d11",
+  "campaign": "correctness",
+  "expectedBlocks": 1,
+  "repeats": 1,
+  "rows": 2,
+  "completed": 1,
+  "failed": [
+    {
+      "variant": "chunk",
+      "scenario": "W2",
+      "block": 1,
+      "trial": 1,
+      "error": "page.evaluate: G: orientation: {\"quad\":0,\"triangle\":[0,1,2],\"reason\":\"triangle winding\"}\n    at p (http://127.0.0.1:61046/terrain/assets/oracle-DKzwVlwK.js:1:273)\n    at L (http://127.0.0.1:61046/terrain/assets/oracle-DKzwVlwK.js:1:2445)\n    at P (http://127.0.0.1:61046/terrain/assets/oracle-DKzwVlwK.js:1:3415)\n    at Y (http://127.0.0.1:61046/terrain/assets/oracle-DKzwVlwK.js:1:4942)\n    at Object.audit (http://127.0.0.1:61046/terrain/assets/index-vC9M5qaV.js:523:91374)\n    at async eval (eval at evaluate (:290:30), <anonymous>:3:20)\n    at async <anonymous>:316:30\n    at correctness (D:\\projeckt\\voxkera-wave-b-h24\\research\\h24\\run.mjs:194:28)\n    at runVariant (D:\\projeckt\\voxkera-wave-b-h24\\research\\h24\\run.mjs:268:58)\n    at async file:///D:/projeckt/voxkera-wave-b-h24/research/h24/run.mjs:376:36"
+    }
+  ],
+  "correctness": {
+    "checked": 0,
+    "phases": {}
+  },
+  "scenarios": [],
+  "missingMetrics": {
+    "displayedFrame": "Browser scene render completion rather than display-present time",
+    "processMemory": "Only logical GL and published/packet bytes in measured loop",
+    "compactionMs": "Mask allocates and merges a full packet. Brick does not compact. No relocation pass",
+    "cpuAllocationTotal": "GL buffer create/delete only. JavaScript heap allocations not attributed by operation"
+  }
+}
