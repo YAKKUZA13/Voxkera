@@ -1,0 +1,53 @@
+{
+  "support": {
+    "hasWebGPU": true,
+    "webgl2": {
+      "available": true,
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "parallelShaderCompile": true
+    },
+    "withoutWebGPU": {
+      "unavailable": {
+        "outcome": "unsupported",
+        "reason": "No WebGPU adapter"
+      },
+      "webgl2": {
+        "available": true,
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "unmaskedRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Laptop GPU (0x00002D58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "parallelShaderCompile": true
+      }
+    }
+  },
+  "lifecycle": {
+    "outcome": "completed",
+    "lost": {
+      "reason": "destroyed",
+      "message": "Device was destroyed."
+    },
+    "rejected": [
+      "Error: stale device generation",
+      "Error: stale device generation",
+      "Error: closed device generation",
+      "Error: closed device generation",
+      "GPUPipelineError: Entry point \"\"absent\"\" doesn't exist in the shader module [ShaderModule (unlabeled)].\n - While validating fragment stage ([ShaderModule (unlabeled)], entryPoint: \"absent\").\n - While validating fragment state.\n"
+    ],
+    "sameInFlightPromise": true,
+    "stats": {
+      "running": 0,
+      "peakRunning": 1,
+      "cached": 0,
+      "stale": 1,
+      "cacheHits": 0,
+      "deduplicated": 1,
+      "started": 1,
+      "prewarmStarted": 1,
+      "wastedPrewarm": 1
+    },
+    "proof": {
+      "checked": 1,
+      "mismatches": []
+    }
+  }
+}

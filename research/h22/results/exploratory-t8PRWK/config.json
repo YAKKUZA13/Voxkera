@@ -1,0 +1,30 @@
+{
+  "protocol": "H22-native-webgpu-fixture-v1",
+  "mode": "exploratory",
+  "sizes": [
+    1,
+    8,
+    32,
+    128
+  ],
+  "scenarios": [
+    "unexpected"
+  ],
+  "blocks": 7,
+  "dwellMs": 450,
+  "cadenceMs": 80,
+  "inputIntervalMs": 24,
+  "concurrency": 4,
+  "viewport": {
+    "width": 800,
+    "height": 480
+  },
+  "modes": [
+    "lazy-sync",
+    "lazy-async",
+    "lazy-async-uncached",
+    "eager-async",
+    "bounded-async",
+    "predictive-async"
+  ]
+}
