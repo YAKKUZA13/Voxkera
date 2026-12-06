@@ -1,0 +1,35 @@
+{
+  "study": "H28",
+  "question": "Does a typed procedural plan improve total preparation enough to replace the v1 source compiler?",
+  "hypotheses": [
+    "A validated plan can avoid repeated lowering on stable geometry",
+    "A compact IR can reduce CPU cost or allocations",
+    "An explicit shape program can be reused across palette variants"
+  ],
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "baseline": "Public v1 loader plus compiler and public Babylon template construction",
+  "candidate": "Typed shape-plan IR, independent exact dedup and Float64 axis passes, combined offline and bounded caches",
+  "scope": "Current v1 box/ellipsoid source, CPU compilation and main-thread physical Edge/D3D11 renderer",
+  "observedEffect": {
+    "oracleGroupsPassed": 40,
+    "cpuRecords": 2564,
+    "browserRecords": 840,
+    "allocationProfileCases": 4,
+    "browserCombinedSpeedupMin": 0.98,
+    "browserCombinedSpeedupMax": 1.02,
+    "browserBestObservedSpeedup": 1.07,
+    "deep24PlanBytesPlain": 5048,
+    "deep24PlanBytesDedup": 264,
+    "deep24PlanBytesCombined": 352
+  },
+  "uncertainty": "Seven paired browser blocks with 14 steady observations per condition; input and ready tails exploratory. One allocation sampling block per case. One browser/device.",
+  "correctness": "Exact output across variants and independent H23 validation, malformed artifact fallback, bounded cache/lifetime and actual scene fingerprints/cleanup.",
+  "costs": "Source validation, plan lower/verify and shape identity overhead remains; realistic template meshing and publication dominate full readiness. Logical plan compression did not reduce allocations.",
+  "decision": "reject",
+  "reason": "The frozen browser measurements do not approach 1.20x E2E, the measured allocation comparisons have no 30 percent saving, and no amortization crossover appears in 1/16/64/256 palette-only series.",
+  "fallback": "Keep the current public v1 source compilation. If an experimental artifact is absent, invalid or stale, validate and compile from source.",
+  "remainingQuestions": [
+    "No measured Worker transfer or production H27 regression gate for the IR prototype.",
+    "Estimate any future plan specialization only with a real workload whose measured bottleneck is lowering or repeated shape processing."
+  ]
+}

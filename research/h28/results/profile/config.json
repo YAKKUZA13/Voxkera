@@ -1,0 +1,65 @@
+{
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "campaign": "profile",
+  "smoke": false,
+  "blocks": 1,
+  "samples": 12,
+  "variants": [
+    "baseline",
+    "plain",
+    "dedup",
+    "axes",
+    "combined",
+    "offline",
+    "cache-exact",
+    "cache-topology"
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 500
+  },
+  "lockfileSha256": "bfb717de3e52684bc49058309984e6fe80d16c3bcfe3adf1933b887470562195",
+  "packageEntrypoints": {
+    "@voxkera/engine-recipe": {
+      "file": "D:\\projeckt\\Voxkera\\packages\\engine-recipe\\dist\\index.js",
+      "sha256": "7a9b7a29ca2a0217de97c1de0ed4275e20502042b85bdfd2f4cc8e726a5d5620"
+    },
+    "@voxkera/voxel-core": {
+      "file": "D:\\projeckt\\Voxkera\\packages\\voxel-core\\dist\\index.js",
+      "sha256": "92cec7cedfc84a94bd85c0b641a8214cc390cb400fcf702b0e6f3046272b5713"
+    },
+    "@voxkera/voxel-babylon": {
+      "file": "D:\\projeckt\\Voxkera\\packages\\voxel-babylon\\dist\\index.js",
+      "sha256": "ca19d7788df7aeca26b0e0a6021af6c49c927691b2cb146f1c1d157ac165cab3"
+    }
+  },
+  "references": {
+    "research/h23/recipes.mjs": "3b0f4128ea314c26212654fb00a65a714bc4a8e1b1187265f93cf5e27af5afbc",
+    "research/h21/results/browser-primary-mfBkeF/summary.json": "433c0c50f2341ef91b7fd4786ec47a47bfaf145eb42c4711720034128cb8d2be",
+    "research/h27/results/pilot-DOEG91/config.json": "349244b90079f8f630eecb8000d76ac88a2dbd52547fd1c3241ece9653eebccd",
+    "research/e6/content-cache.mjs": "50bbbad310cfaf5a5432ae7111acf0a0f109f4662e3740e9984ee79fa28b034b"
+  },
+  "cases": [
+    {
+      "id": "knight-once",
+      "count": 1,
+      "sources": [
+        "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e"
+      ]
+    },
+    {
+      "id": "repeat-deep-24",
+      "count": 1,
+      "sources": [
+        "798d3bb4117240d76df5956707ec72a490849c9d634c5aa30cb1429085305fa3"
+      ]
+    }
+  ],
+  "harness": {
+    "ir.mjs": "8f841f3996ebff909d907252c8dc8fecfb62c9e58ae89a2da5256347ae80e5cd",
+    "artifact.mjs": "23a9280e93e98eff416e45becb2a4c65ac56ab477fa949bec646dcf1748b3feb",
+    "measure.mjs": "5407206379430500f17d2a3dbbd26e785e145f1d9e4d919df03de974df436053",
+    "browser-page.mjs": "34c4f6b039784119e466024292c70a8001b3dc67d7a5394a4ae5081d0f644dcb",
+    "fixtures.mjs": "2b1d6c87be98f795087b99b0ed3c746f2bebef5e10e56e2710f60827891b5710"
+  }
+}

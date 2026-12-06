@@ -1,0 +1,99 @@
+{
+  "revision": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "campaign": "browser",
+  "smoke": false,
+  "blocks": 7,
+  "samples": 2,
+  "variants": [
+    "baseline",
+    "plain",
+    "combined",
+    "offline",
+    "cache-exact",
+    "cache-topology"
+  ],
+  "viewport": {
+    "width": 800,
+    "height": 500
+  },
+  "lockfileSha256": "bfb717de3e52684bc49058309984e6fe80d16c3bcfe3adf1933b887470562195",
+  "packageEntrypoints": {
+    "@voxkera/engine-recipe": {
+      "file": "D:\\projeckt\\Voxkera\\packages\\engine-recipe\\dist\\index.js",
+      "sha256": "7a9b7a29ca2a0217de97c1de0ed4275e20502042b85bdfd2f4cc8e726a5d5620"
+    },
+    "@voxkera/voxel-core": {
+      "file": "D:\\projeckt\\Voxkera\\packages\\voxel-core\\dist\\index.js",
+      "sha256": "92cec7cedfc84a94bd85c0b641a8214cc390cb400fcf702b0e6f3046272b5713"
+    },
+    "@voxkera/voxel-babylon": {
+      "file": "D:\\projeckt\\Voxkera\\packages\\voxel-babylon\\dist\\index.js",
+      "sha256": "ca19d7788df7aeca26b0e0a6021af6c49c927691b2cb146f1c1d157ac165cab3"
+    }
+  },
+  "references": {
+    "research/h23/recipes.mjs": "3b0f4128ea314c26212654fb00a65a714bc4a8e1b1187265f93cf5e27af5afbc",
+    "research/h21/results/browser-primary-mfBkeF/summary.json": "433c0c50f2341ef91b7fd4786ec47a47bfaf145eb42c4711720034128cb8d2be",
+    "research/h27/results/pilot-DOEG91/config.json": "349244b90079f8f630eecb8000d76ac88a2dbd52547fd1c3241ece9653eebccd",
+    "research/e6/content-cache.mjs": "50bbbad310cfaf5a5432ae7111acf0a0f109f4662e3740e9984ee79fa28b034b"
+  },
+  "cases": [
+    {
+      "id": "owl-once",
+      "count": 1,
+      "sources": [
+        "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+      ]
+    },
+    {
+      "id": "knight-once",
+      "count": 1,
+      "sources": [
+        "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e"
+      ]
+    },
+    {
+      "id": "knight-shared-16",
+      "count": 16,
+      "sources": [
+        "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e"
+      ]
+    },
+    {
+      "id": "knight-unique-16",
+      "count": 16,
+      "sources": [
+        "1b6a6451f4f86cb7fc5401f9d1d70ce7418c7bdb9346ad9a26ae457758019286",
+        "c7cf2fd2a129c0716b11ac731c0407f49ffa8c411904c4d0348aa87efdcdd748",
+        "5433aee792e244055a361df7f2f51f4990aa1d80233d37766f5cc72c5c482128",
+        "cefcb81fa8772a72685afaf9dc5b913f621e69c0ca30675272266a8f602f2027",
+        "811607cbfff15cccbff0ff524817369e26833b30f2167a2f6c70bbb8947bf49a",
+        "fd6b6cc564cb133f1e53684b9bf47a7faaf5523ed0fe8bfd9b5272fd3fae85f4",
+        "08274e3698eaa3e56f883c5798405c5670bd366f5d1b7bfeda094fa40d0affed",
+        "61fe28ec0b43f00060dab664549ac70c3131a5b1811ab2c0dce75e4986813c55",
+        "72be1db7d406c20710666cb1d1b8f4e6cf80b7847b098f4b9275698cc3d39337",
+        "3b604b3f5ca09bced2603716eabea8a89778b99f109d39172ac71a5084641bf8",
+        "8341328a2bc9dfd50b1ec22aba0bc953e312cbc4b0956f6c3d4558aa909ef01c",
+        "f0ff2799a56a9d74ad19e5efcd3a019b32bda393822d6bb7be83c005de089474",
+        "ab5b638ed9d56e5623852287c760e0c1b80460467e20e0147f6c93deed09bd1c",
+        "b4e9441640fcf53e901d62c4bc0f453b61501d4e17fcf757b0046bafcd996a38",
+        "774746dde0c73a40e467c6ad11555e813dd0105936c899abbf371a573d862ed0",
+        "d331344b8d143f328480fa272ab7e58a1669c1db6424752c7383dd1ffe73d339"
+      ]
+    },
+    {
+      "id": "repeat-deep-24",
+      "count": 1,
+      "sources": [
+        "798d3bb4117240d76df5956707ec72a490849c9d634c5aa30cb1429085305fa3"
+      ]
+    }
+  ],
+  "harness": {
+    "ir.mjs": "8f841f3996ebff909d907252c8dc8fecfb62c9e58ae89a2da5256347ae80e5cd",
+    "artifact.mjs": "23a9280e93e98eff416e45becb2a4c65ac56ab477fa949bec646dcf1748b3feb",
+    "measure.mjs": "5407206379430500f17d2a3dbbd26e785e145f1d9e4d919df03de974df436053",
+    "browser-page.mjs": "34c4f6b039784119e466024292c70a8001b3dc67d7a5394a4ae5081d0f644dcb",
+    "fixtures.mjs": "2b1d6c87be98f795087b99b0ed3c746f2bebef5e10e56e2710f60827891b5710"
+  }
+}
