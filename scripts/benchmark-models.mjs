@@ -11,12 +11,13 @@ const knightFingerprint = {
   color: '41c363b6039ce4351d547edf1d8f491d66a0a1fec80ca7ce46fedb3b074d4011',
 };
 
-export function modelFixtures(bytes) {
+export function modelFixtures(bytes, size = Math.max(...counts)) {
+  assert.ok(Number.isInteger(size) && size >= 1 && size <= 64);
   const parsed = loadCharacterRecipe(bytes.toString('utf8'));
   assert.ok(parsed.ok, JSON.stringify(parsed.errors));
   assert.equal(parsed.recipe.id, 'black-gold-knight');
   const canonicalHash = sha256(JSON.stringify(parsed.recipe, null, 2) + '\n');
-  const variants = Array.from({ length: Math.max(...counts) }, (_, index) => {
+  const variants = Array.from({ length: size }, (_, index) => {
     const recipe = structuredClone(parsed.recipe);
     const armor = recipe.palette.find(entry => entry.id === 'armor');
     assert.ok(armor);

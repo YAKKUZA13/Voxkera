@@ -45,6 +45,12 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
   const workers = runtimeMode === 'worker-4' ? 4 : runtimeMode === 'worker-2' ? 2 : undefined;
   let pipeline = workers ? createRuntimeModelPipeline(scene, { workers }) : undefined;
   let running = false;
+  const auditResources: (() => void)[] = [];
+  function releaseAuditResources() {
+    auditResources.splice(0).forEach(release => release());
+    return resources();
+  }
+  scene.onDisposeObservable.addOnce(releaseAuditResources);
   const resources = () => ({
     meshes: scene.meshes.length, geometries: scene.geometries.length,
     materials: scene.materials.length, multiMaterials: scene.multiMaterials.length, nodes: scene.transformNodes.length,
@@ -72,6 +78,8 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
 
   return {
     timeOrigin: performance.timeOrigin,
+    cameraPose: () => ({ alpha: camera.alpha, beta: camera.beta, radius: camera.radius }),
+    releaseAuditResources,
     async setSources(texts: string[]) {
       if (running) throw new Error('A model batch is already running');
       if (workers && sources.length) {
@@ -80,7 +88,7 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
       }
       sources = await Promise.all(texts.map(identify));
     },
-    async checkRuntimeQuotas() {
+    async checkRuntimeQuotas(smallSource?: string) {
       const limits = { workers: 4, maxPreparedBytes: 600_000, maxModelBytes: 600_000,
         maxSourceBytes: 64_000, maxQueuedJobs: 1, frameBudgetMs: .1 } as const;
       const bounded = createRuntimeModelPipeline(scene, limits);
@@ -93,7 +101,8 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
         throw new Error('Expected quota rejection');
       };
       try {
-        const source = sources[0].source, small = sources.at(-1)!.source;
+        const source = sources[0].source;
+        const small = smallSource === undefined ? sources.at(-1)!.source : new TextEncoder().encode(smallSource);
         const rejectedModel = rejected(bounded.create(source));
         const accepted = bounded.create(small);
         const tooMany = await rejected(bounded.create(small));
@@ -135,13 +144,16 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
       return { before, after: resources(), active, settled: settled.map(item => item.status), state: pipeline.status(), disposed: scene.isDisposed };
     },
     async run(count: number, mode: 'shared' | 'unique', verify: boolean,
-      inputPhase: 'start' | 'preparing' | 'publishing' | 'spawning' = 'start', externalSignal?: AbortSignal) {
+      inputPhase: 'start' | 'preparing' | 'publishing' | 'spawning' = 'start', externalSignal?: AbortSignal,
+      audit?: { publicationDelayMs?: number; retainResource?: boolean }) {
       // Run the workload as an ordinary page task so the browser can observe long tasks.
       await new Promise(resolve => setTimeout(resolve, 0));
       const inputs = sources.slice(0, mode === 'shared' ? 1 : count);
       if (inputs.length !== (mode === 'shared' ? 1 : count)) throw new Error('Missing runtime benchmark sources');
       if (running) throw new Error('A model batch is already running');
       const baseline = resources();
+      const previousRadius = camera.radius;
+      if (count > 16) camera.radius = previousRadius * Math.ceil(Math.sqrt(count)) / 4;
       const templates: CharacterTemplate[] = [], instances: CharacterInstance[] = [];
       const controller = new AbortController();
       const signal = externalSignal ? AbortSignal.any([controller.signal, externalSignal]) : controller.signal;
@@ -193,7 +205,7 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
         let compiledAt: number, templatesReadyAt: number, jobs: object[];
         if (pipeline) {
           const runtime = pipeline;
-          const candidates = inputs.map(async (source, index) => {
+          const prepare = async (source: typeof sources[number], index: number) => {
             const built = await runtime.create(source.source, { signal });
             templates[index] = built.template;
             const timing = built.timings;
@@ -204,6 +216,9 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
             });
             const actors = mode === 'shared' ? count : 1;
             const first = mode === 'shared' ? 0 : index;
+            if (audit?.publicationDelayMs) {
+              await new Promise(resolve => setTimeout(resolve, audit.publicationDelayMs));
+            }
             const spawned = await runtime.instantiateBatch(built.template,
               Array.from({ length: actors }, (_, actor) => ({ position: position(first + actor) })), signal);
             spawned.instances.forEach((instance, i) => { instances[first + i] = instance; instanceTimes[first + i] = spawned.instanceTimes[i]; });
@@ -214,9 +229,15 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
             }
             built.timings.publishWaitMs += spawned.publishWaitMs;
             return { hash: source.hash, bytes: source.bytes, id: built.id, timing: built.timings };
-          });
-          try { jobs = await Promise.all(candidates); }
-          catch (error) { controller.abort(error); await Promise.allSettled(candidates); throw error; }
+          };
+          jobs = [];
+          // Keep the 64-item research fixture within the public pipeline's default queue.
+          const width = inputs.length > 32 ? 16 : inputs.length;
+          for (let start = 0; start < inputs.length; start += width) {
+            const candidates = inputs.slice(start, start + width).map((source, i) => prepare(source, start + i));
+            try { jobs.push(...await Promise.all(candidates)); }
+            catch (error) { controller.abort(error); await Promise.allSettled(candidates); throw error; }
+          }
           compiledAt = startedAt;
           templatesReadyAt = performance.now();
         } else {
@@ -295,7 +316,12 @@ export function createModelBenchmark(scene: Scene, camera: ArcRotateCamera,
       } finally {
         controller.abort();
         load ??= probe.stop();
+        camera.radius = previousRadius;
         disposeStartedAt = performance.now();
+        if (audit?.retainResource && outcome === 'completed') {
+          const instance = instances.shift()!, template = templates.shift()!;
+          auditResources.push(() => { instance.dispose(); template.dispose(); });
+        }
         instances.forEach(instance => instance.dispose());
         templates.forEach(template => template.dispose());
         disposedAt = performance.now();
