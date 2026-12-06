@@ -1,0 +1,120 @@
+{
+  "outcome": "completed",
+  "webgpu": "unsupported",
+  "fallback": {
+    "id": "frustum-lifecycle",
+    "controls": [
+      {
+        "variant": "babylon",
+        "outcome": "completed",
+        "samples": [
+          {
+            "tick": 0,
+            "passed": true,
+            "witness": 250,
+            "actual": 250,
+            "unique": 250,
+            "missing": [],
+            "draws": 1,
+            "oracleSphere": 250,
+            "raster": "53412583bdea1dcadc9cbb7f73324ddd8eaaeac2859253b1ffa39dda35d6dbb7"
+          },
+          {
+            "tick": 7,
+            "passed": true,
+            "witness": 360,
+            "actual": 362,
+            "unique": 362,
+            "missing": [],
+            "draws": 1,
+            "oracleSphere": 364,
+            "raster": "d03f05d80a32d41ff20795646cb366d764ab1d5604ed0c9bbf0bd628fde0ebb1"
+          },
+          {
+            "tick": 8,
+            "passed": true,
+            "witness": 360,
+            "actual": 362,
+            "unique": 362,
+            "missing": [],
+            "draws": 1,
+            "oracleSphere": 364,
+            "raster": "d03f05d80a32d41ff20795646cb366d764ab1d5604ed0c9bbf0bd628fde0ebb1"
+          }
+        ],
+        "errors": []
+      }
+    ],
+    "descriptors": {
+      "babylon": {
+        "setup": {
+          "totalMs": 209.93999999999994
+        },
+        "support": {
+          "version": 2,
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+        }
+      }
+    }
+  },
+  "fallbackWithoutGPU": {
+    "outcome": "completed",
+    "webgpu": "unsupported",
+    "fallback": {
+      "id": "frustum-lifecycle",
+      "controls": [
+        {
+          "variant": "babylon",
+          "outcome": "completed",
+          "samples": [
+            {
+              "tick": 0,
+              "passed": true,
+              "witness": 250,
+              "actual": 250,
+              "unique": 250,
+              "missing": [],
+              "draws": 1,
+              "oracleSphere": 250,
+              "raster": "53412583bdea1dcadc9cbb7f73324ddd8eaaeac2859253b1ffa39dda35d6dbb7"
+            },
+            {
+              "tick": 7,
+              "passed": true,
+              "witness": 360,
+              "actual": 362,
+              "unique": 362,
+              "missing": [],
+              "draws": 1,
+              "oracleSphere": 364,
+              "raster": "d03f05d80a32d41ff20795646cb366d764ab1d5604ed0c9bbf0bd628fde0ebb1"
+            },
+            {
+              "tick": 8,
+              "passed": true,
+              "witness": 360,
+              "actual": 362,
+              "unique": 362,
+              "missing": [],
+              "draws": 1,
+              "oracleSphere": 364,
+              "raster": "d03f05d80a32d41ff20795646cb366d764ab1d5604ed0c9bbf0bd628fde0ebb1"
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "descriptors": {
+        "babylon": {
+          "setup": {
+            "totalMs": 163.45999999999998
+          },
+          "support": {
+            "version": 2,
+            "renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar"
+          }
+        }
+      }
+    }
+  }
+}

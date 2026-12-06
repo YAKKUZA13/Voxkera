@@ -1,0 +1,77 @@
+diff --git a/artifacts/research/h25/readback-timing-v1/native.mjs b/research/h25/native.mjs
+index 582ab77..a1b26ca 100644
+--- a/artifacts/research/h25/readback-timing-v1/native.mjs
++++ b/research/h25/native.mjs
+@@ -209,7 +209,9 @@ export async function makeNative(canvas, world, mode, workload) {
+     }
+ 
+     async function readVisibility() {
++      const requestedAt = now();
+       await stage.mapAsync(GPUMapMode.READ);
++      const mapWaitMs = now() - requestedAt;
+       try {
+         const words = new Uint32Array(stage.getMappedRange());
+         const indices = words.slice(0, count);
+@@ -222,7 +224,7 @@ export async function makeNative(canvas, world, mode, workload) {
+             throw new RangeError('Invalid indirect draw argument');
+           }
+         }
+-        return { indices, counts, argumentsWords, overflow: words.at(-1), capacities };
++        return { indices, counts, argumentsWords, overflow: words.at(-1), capacities, mapWaitMs };
+       } finally { stage.unmap(); }
+     }
+ 
+@@ -242,7 +244,7 @@ export async function makeNative(canvas, world, mode, workload) {
+       if (loss || disposed) throw new Error('WebGPU visibility device unavailable');
+       const token = generation.next();
+       const start = now();
+-      let stageReadMs = null, stageReadBytes = 0, visibility = null, cpuCullMs = null;
++      let stageReadMs = null, mapWaitMs = null, readbackHostMs = null, stageReadBytes = 0, visibility = null, cpuCullMs = null;
+       let compacted = 0, uploadBytes = 80, computeEncodeMs = null, computeSubmitMs = null, submissions = 0;
+       cameraPackets.set(camera.matrix);
+       workParams[0] = workload.gpuStress ?? 0;
+@@ -275,6 +277,8 @@ export async function makeNative(canvas, world, mode, workload) {
+           if (options.beforeRead) options.beforeRead();
+           visibility = await readVisibility();
+           stageReadMs = now() - readAt;
++          mapWaitMs = visibility.mapWaitMs;
++          readbackHostMs = Math.max(0, stageReadMs - mapWaitMs);
+           stageReadBytes = readbackLength;
+           if (!generation.current(token)) return { discarded: true, stageReadMs, stageReadBytes };
+           if (visibility.overflow) throw new Error('Compaction overflow before direct draw');
+@@ -337,8 +341,8 @@ export async function makeNative(canvas, world, mode, workload) {
+         error => ({ doneAt: now(), valid: false, error: String(error) }));
+       const timed = {
+         token, enteredAt: start, submitAt, renderEncodeMs: renderEncodedAt - renderStart, renderSubmitMs: submitAt - renderEncodedAt,
+-        wallToSubmitMs: submitAt - start, cpuWorkMs: submitAt - start - (stageReadMs ?? 0),
+-        cpuCullMs, computeEncodeMs, computeSubmitMs, packUploadMs, stageReadMs, submissions, uploadBytes,
++        wallToSubmitMs: submitAt - start, cpuWorkMs: submitAt - start - (mapWaitMs ?? 0),
++        cpuCullMs, computeEncodeMs, computeSubmitMs, packUploadMs, stageReadMs, mapWaitMs, readbackHostMs, submissions, uploadBytes,
+         readbackBytes: stageReadBytes, drawCalls, indirectDrawCalls: resident ? drawCalls : 0, dispatches: compute ? 2 : 0,
+         visibleCount: resident ? null : compacted, tested: visibility?.tested ?? null, skipped: visibility?.skipped ?? null,
+       };
+diff --git a/artifacts/research/h25/readback-timing-v1/run.mjs b/research/h25/run.mjs
+index 8989edf..a888e5a 100644
+--- a/artifacts/research/h25/readback-timing-v1/run.mjs
++++ b/research/h25/run.mjs
+@@ -224,7 +224,8 @@ function metrics(result, offered) {
+     event.offeredEpochMs <= result.timeOrigin + result.end);
+   return { activeCpuMs: statsOf('activeCpuWorkMs'), cullCpuMs: statsOf('cpuCullMs'),
+     renderEncodeMs: statsOf('renderEncodeMs'), renderSubmitMs: statsOf('renderSubmitMs'),
+-    computeEncodeMs: statsOf('computeEncodeMs'), readbackWaitMs: statsOf('stageReadMs'), packUploadMs: statsOf('packUploadMs'),
++    computeEncodeMs: statsOf('computeEncodeMs'), mapWaitMs: statsOf('mapWaitMs'), readbackHostMs: statsOf('readbackHostMs'),
++    fullReadbackStageMs: statsOf('stageReadMs'), packUploadMs: statsOf('packUploadMs'), wallToSubmitMs: statsOf('wallToSubmitMs'),
+     submittedFrameMs: statsOf('submitIntervalMs'), rafIntervalMs: statsOf('rafIntervalMs'), throttleWaitMs: statsOf('throttleWaitMs'),
+     queueCompletionMs: statsOf('queueCompletionMs'), uploadBytes: statsOf('uploadBytes'),
+     readbackBytes: statsOf('readbackBytes'), issuedCommands: statsOf('drawCalls'), indirectCommands: statsOf('indirectDrawCalls'),
+@@ -303,7 +304,9 @@ function summarize() {
+           activeCpuP50Ms: field('activeCpuMs', 'p50'), submittedFrameP95Ms: field('submittedFrameMs', 'p95'),
+           inputP95Ms: field('inputFrameMs', 'p95'), cullCpuP50Ms: field('cullCpuMs', 'p50'),
+           renderEncodeP50Ms: field('renderEncodeMs', 'p50'), renderSubmitP50Ms: field('renderSubmitMs', 'p50'),
+-          computeEncodeP50Ms: field('computeEncodeMs', 'p50'), readbackP50Ms: field('readbackWaitMs', 'p50'),
++          computeEncodeP50Ms: field('computeEncodeMs', 'p50'), readbackP50Ms: field('fullReadbackStageMs', 'p50'),
++          mapWaitP50Ms: field('mapWaitMs', 'p50'), readbackHostP50Ms: field('readbackHostMs', 'p50'),
++          wallToSubmitP50Ms: field('wallToSubmitMs', 'p50'),
+           packUploadP50Ms: field('packUploadMs', 'p50'), queueCompletionP50Ms: field('queueCompletionMs', 'p50'),
+           issuedCommands: field('issuedCommands', 'p50'), measuredNonzeroDraws: field('measuredNonzeroDraws', 'p50'),
+           measuredDrawnInstances: field('measuredDrawnInstances', 'p50'), indirectCommands: field('indirectCommands', 'p50'),

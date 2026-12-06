@@ -1,0 +1,146 @@
+{
+  "browserName": "chromium",
+  "revision": "3cb07cc4ce77b9cdc7df8e22bbf3103071d0fb68",
+  "dirtyWorkingTree": "?? research/h25/",
+  "node": "v24.13.0",
+  "os": "Windows 10 Pro",
+  "cpu": "AMD Ryzen 9 8940HX with Radeon Graphics        ",
+  "logicalCpus": 32,
+  "args": [
+    "--use-angle=d3d11"
+  ],
+  "headless": true,
+  "channel": "msedge",
+  "playwright": "1.56.1",
+  "babylon": "7.54.3",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "dpr": 1,
+  "packageInputs": {
+    "@voxkera/voxel-core": {
+      "entry": "D:\\projeckt\\Voxkera\\packages\\voxel-core\\dist\\index.js",
+      "sha256": "92cec7cedfc84a94bd85c0b641a8214cc390cb400fcf702b0e6f3046272b5713"
+    },
+    "@babylonjs/core/package.json": {
+      "entry": "D:\\projeckt\\Voxkera\\node_modules\\@babylonjs\\core\\package.json",
+      "sha256": "853a10021b24091c1ad5308e55461a41953a939245881ce138305b459a82244d"
+    },
+    "playwright/package.json": {
+      "entry": "D:\\projeckt\\Voxkera\\node_modules\\playwright\\package.json",
+      "sha256": "388159d9169e9aa04bd24a92fb102321e7aca1af8c5ce9fc130f354af148587a"
+    }
+  },
+  "owlPath": "D:\\projeckt\\voxkera-wave-c-h25\\examples\\asset-game\\public\\assets\\studio-owl.json",
+  "owlSha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+  "lockSha256": "bfb717de3e52684bc49058309984e6fe80d16c3bcfe3adf1933b887470562195",
+  "sourceHashes": {
+    "babylon.mjs": "72dab95de55777f8b4c6a924fe6ff8e7f6bcb3b3ac4049dd7a089530c706c115",
+    "compute.wgsl": "6a212b8c43db8fec93a071bff1cd2beea4f859c875db683100a997527f7366a4",
+    "draw.wgsl": "e17752a8d6be3bf4afef4abb90bc3ddd0b3d89d525517fda1effd16d1775e12b",
+    "fixture.mjs": "af868c10fffb0e41ed86736b7b30033f30a8e4005214f478eab815dbbe691c7d",
+    "FREEZE.md": "ea2e697285425d54d6c30bdd4e11f7fab07911a876e948e26f8d8244c009ad0a",
+    "geometry.mjs": "066d31a5ab9e69bcf55e204a06804f8a4df617920fa1f2a06262ca7dd0380cae",
+    "index.html": "93f639ce700fa14e65d956edd55b1c5992ce7473e67e90e908c7eb99a4f442ba",
+    "native.mjs": "e9557ca41c17353fd847211f8abf50ea364c6555735cc4bcd9f5cbad49c93fd3",
+    "page.mjs": "aae3a357f6501bf1e9ebde5b7a2b2c6bbd1e64bef49d49e113101b25bcdeac0c",
+    "plot.py": "3dd93669e6db60f67f986f6e46d105ce9927fda785459bb6c7c2765c5d557121",
+    "protocol.json": "b5ce44326e0b48be47483e40ec0eb73c44fb3cdae0a3d20efa662db77f8e8870",
+    "README.md": "f3cd32c9ad8587017e9eca696fa85e130772aa17b1f02beab269587d36e783a4",
+    "run.mjs": "f0906fd41998d1c187cd4d9efa80874bcb2d6cc162b42453a85e4e4a87874eab",
+    "selftest.mjs": "44aaa37196bedde1894695af097448b2983ecb64595e8dbe21c3be4cedb21db8",
+    "verify.mjs": "f78611cab4c861975f565d9c0e1cf56c24bf46fcc96702298e7d4d50ba17e68e",
+    "visibility.mjs": "2610dfcc3cfbd14ba02b026e3a0eea9c8c38ea86ddda1d96a6ad3e8ac597ca72",
+    "h29/camera-calibration.mjs": "b52c184cfda7217d785539af2c79e2dbe2c73e87cb4c0fe6c1d1a1c2677e0cda",
+    "h29/grouping-contract.json": "dc67839ed1395ee9b27e0514a891862d26db634d4a5de2d0b342c1074b6923c3",
+    "h29/grouping.mjs": "0e4f82d8a8afb07549f323ead5bff88848ec452f9adb062bc459e7866b4f80a9"
+  },
+  "buildSourceHashes": {
+    "babylon.mjs": "72dab95de55777f8b4c6a924fe6ff8e7f6bcb3b3ac4049dd7a089530c706c115",
+    "compute.wgsl": "6a212b8c43db8fec93a071bff1cd2beea4f859c875db683100a997527f7366a4",
+    "draw.wgsl": "e17752a8d6be3bf4afef4abb90bc3ddd0b3d89d525517fda1effd16d1775e12b",
+    "fixture.mjs": "af868c10fffb0e41ed86736b7b30033f30a8e4005214f478eab815dbbe691c7d",
+    "geometry.mjs": "066d31a5ab9e69bcf55e204a06804f8a4df617920fa1f2a06262ca7dd0380cae",
+    "index.html": "93f639ce700fa14e65d956edd55b1c5992ce7473e67e90e908c7eb99a4f442ba",
+    "native.mjs": "e9557ca41c17353fd847211f8abf50ea364c6555735cc4bcd9f5cbad49c93fd3",
+    "page.mjs": "aae3a357f6501bf1e9ebde5b7a2b2c6bbd1e64bef49d49e113101b25bcdeac0c",
+    "protocol.json": "b5ce44326e0b48be47483e40ec0eb73c44fb3cdae0a3d20efa662db77f8e8870",
+    "visibility.mjs": "2610dfcc3cfbd14ba02b026e3a0eea9c8c38ea86ddda1d96a6ad3e8ac597ca72",
+    "h29/camera-calibration.mjs": "b52c184cfda7217d785539af2c79e2dbe2c73e87cb4c0fe6c1d1a1c2677e0cda",
+    "h29/grouping-contract.json": "dc67839ed1395ee9b27e0514a891862d26db634d4a5de2d0b342c1074b6923c3",
+    "h29/grouping.mjs": "0e4f82d8a8afb07549f323ead5bff88848ec452f9adb062bc459e7866b4f80a9"
+  },
+  "powerScheme": "27fa6203-3987-4dcc-918d-748559d549ec  (Performance)",
+  "buildHashes": {
+    "index.html": "bd4549bc94eb559427a385cd90886911e6d6a199ceda8564ce0f8aaa9571b3e7",
+    "assets/basisTextureLoader-CuEqwfj4.js": "d2b66fba16dba448d3a214dbcceb69d977b93b6ce1aaf5e021e45ccf3dac43e7",
+    "assets/dds-I9jh1TL9.js": "912d14eb81751229bc292c2bc5500bd32a08dd9c37dee9566b17a15cc5207554",
+    "assets/ddsTextureLoader-B5JsGqxd.js": "dbc565a8a99610d8f0f566af14c569e3a474dc0bbbcd1e5eea0baafd6ae33d88",
+    "assets/default.fragment-Bk2C1Cro.js": "65bcec4591e660ca38c274f8c3d705136df33aeea6e27a9b775e9eab4f044877",
+    "assets/default.fragment-CXf1suBW.js": "dea6f398179843d6c0741bd8b00282808e9364b53c199bc92d1e5e9b679bb569",
+    "assets/default.vertex-CnZhG8q5.js": "cbc37549796618f02f51b7ca21657efd5e8a6514b028e87399eba3c6c6d7c88e",
+    "assets/default.vertex-Dl0F1zTO.js": "59b4607b8f100b54f504b630251c85f676269c66fe4a817fcfa894b247d0d23c",
+    "assets/dumpTools-CRv23BMY.js": "cbdcedc92cb45bae99be7482624957322b5e718267c2bf8095eb0452e9a7dd81",
+    "assets/envTextureLoader-edEVhpub.js": "7655f18bf81c911d25daf03cb6315c8cfe1a9b3106859ae50934e067d8dacef4",
+    "assets/exrTextureLoader-BDAG4m28.js": "01e39ca5df202bff02474a70f44c7755c85c22a86410cfb8887a2807acbf9633",
+    "assets/hdrTextureLoader-Bar6gtBH.js": "2646c229baa43bb3fc265e39f3c7ce7fc39ade76a929f68ea36eefc00dae9a11",
+    "assets/helperFunctions-BWQbOzhz.js": "d3247891564795fd889f9c275ffc95f32cae87eec5be0c24146649c8a445543e",
+    "assets/helperFunctions-RvU-eiRa.js": "a9f21a66a0c28ac0d0299e258daa9ec81980fc1ff25a0b9fc533452dabf30218",
+    "assets/iesTextureLoader-BhQDSa7V.js": "eb7bee1fad9fea1edfdbd9fda881ab2f19bcc079452e7d5251191cdf621a815c",
+    "assets/index-DL1vp7f7.js": "6390ecaf68352c6ad054a59eff75f1c556fdce40f240d5389ee0ca54791ad1e6",
+    "assets/ktxTextureLoader-nOIpi_08.js": "cd4b9e84c6457cb3b51e80beed893b75d8de90340dd18ed2c36c214dcf3a86c3",
+    "assets/logDepthDeclaration-BMHFNfgY.js": "0fea21675059f3925f9b87fb24a94bc8f3eec8020f283964e34493bde79df8a7",
+    "assets/logDepthDeclaration-CyzSFyB0.js": "a8fdb54425a45a81583c1cce93eb037c9b3d5a50d122d98cac0ecee2cd52d9be",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/pass.fragment-BcPZHgQs.js": "ce1062947884782805b5daa62665ab98fae6f8b1ce2252b88d953054b1ecef82",
+    "assets/pass.fragment-CrhWTQGv.js": "e49419d3bf857b613c77d940bc852533892bbd2fc9e53ecb10b7956b8e340b4b",
+    "assets/passCube.fragment--ly0Y_6I.js": "048ac3e654e4d298e29395b9e4bdfb791b32aab406467058db00e681be84cebe",
+    "assets/passCube.fragment-_5uDtCME.js": "085ffec6980ddcac774fee040b402f690f6124d35342a7e3e526fd65f1c921a9",
+    "assets/passPostProcess-Bi4XTBS-.js": "5ff50669b1eb84ef4ac0899ef08dcb27ddaed0ff7d3a47317a349d224cdde661",
+    "assets/postprocess.vertex-B0ralvZR.js": "f4fff4835d72efc4715e233ce3b22b578c6d924e1b0a298a3677f464555f2814",
+    "assets/rgbdDecode.fragment-BWTRprX8.js": "712f18fecd974c2da12e5e495ab70039fbb2c83bef41607c769b9258461f1ae8",
+    "assets/rgbdDecode.fragment-CWdYRMp9.js": "22cdc3a41a4b7fabdb572a11d20f29e16b7da2c297f1e90b058629968753a094",
+    "assets/tgaTextureLoader-LlotXEFx.js": "0ad0c1ea701cdf301605d8426f8dfa7584d78ff9321bfa6737e9803904ae69f8"
+  },
+  "browser": "158.0.4370.61",
+  "gpu": [
+    {
+      "vendorId": 4318,
+      "deviceId": 11608,
+      "vendorString": "",
+      "deviceString": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "driverVersion": "32.0.16.2114"
+    },
+    {
+      "vendorId": 4098,
+      "deviceId": 5710,
+      "vendorString": "",
+      "deviceString": "AMD Radeon(TM) 610M",
+      "driverVersion": "32.0.21030.2001"
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "vendorString": "",
+      "deviceString": "Microsoft Basic Render Driver",
+      "driverVersion": "10.0.19041.5794"
+    }
+  ],
+  "features": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+  },
+  "environmentId": "5f42ef3b93f6711f1fa7809a9e6070d59626215bc84e301088c563c587a1c295"
+}

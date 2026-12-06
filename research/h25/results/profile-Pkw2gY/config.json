@@ -1,0 +1,349 @@
+{
+  "campaign": "profile",
+  "scenarios": [
+    {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 640,
+      "height": 360,
+      "geometry": "proxy",
+      "geometryCount": 1,
+      "materialCount": 1,
+      "layout": "uniform",
+      "sourceLayout": "layered-grid",
+      "motion": "fly",
+      "visibility": 0.25,
+      "tanY": 0.58,
+      "gpuStress": 0,
+      "id": "uniform-1k",
+      "count": 1000,
+      "aspect": 1.7777777777777777
+    },
+    {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 640,
+      "height": 360,
+      "geometry": "proxy",
+      "geometryCount": 1,
+      "materialCount": 1,
+      "layout": "uniform",
+      "sourceLayout": "layered-grid",
+      "motion": "fly",
+      "visibility": 0.25,
+      "tanY": 0.58,
+      "gpuStress": 0,
+      "id": "uniform-10k",
+      "count": 10000,
+      "aspect": 1.7777777777777777
+    },
+    {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 640,
+      "height": 360,
+      "geometry": "proxy",
+      "geometryCount": 1,
+      "materialCount": 1,
+      "layout": "uniform",
+      "sourceLayout": "layered-grid",
+      "motion": "fly",
+      "visibility": 0.25,
+      "tanY": 0.58,
+      "gpuStress": 0,
+      "id": "uniform-50k",
+      "count": 50000,
+      "aspect": 1.7777777777777777
+    },
+    {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 640,
+      "height": 360,
+      "geometry": "proxy",
+      "geometryCount": 1,
+      "materialCount": 1,
+      "layout": "uniform",
+      "sourceLayout": "layered-grid",
+      "motion": "fly",
+      "visibility": 0.25,
+      "tanY": 0.58,
+      "gpuStress": 0,
+      "id": "uniform-100k",
+      "count": 100000,
+      "aspect": 1.7777777777777777
+    },
+    {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 640,
+      "height": 360,
+      "geometry": "proxy",
+      "geometryCount": 100,
+      "materialCount": 4,
+      "layout": "uniform",
+      "sourceLayout": "layered-grid",
+      "motion": "fly",
+      "visibility": 0.25,
+      "tanY": 0.58,
+      "gpuStress": 0,
+      "id": "groups-400-10k",
+      "count": 10000,
+      "aspect": 1.7777777777777777
+    },
+    {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 1280,
+      "height": 720,
+      "geometry": "proxy",
+      "geometryCount": 10,
+      "materialCount": 4,
+      "layout": "dense",
+      "sourceLayout": "layered-grid",
+      "motion": "fly",
+      "visibility": 0.95,
+      "tanY": 0.58,
+      "gpuStress": 96,
+      "id": "gpu-stress-dense-10k",
+      "count": 10000,
+      "variants": [
+        "cpu",
+        "readback",
+        "resident"
+      ],
+      "aspect": 1.7777777777777777
+    },
+    {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 640,
+      "height": 400,
+      "geometry": "owl",
+      "geometryCount": 1,
+      "materialCount": 1,
+      "layout": "h29-authored",
+      "sourceLayout": "w3-grid",
+      "motion": "fly",
+      "visibility": 0.25,
+      "tanY": 0.58,
+      "gpuStress": 0,
+      "id": "h29-owl-1k",
+      "count": 1000,
+      "aspect": 1.6,
+      "calibration": {
+        "visibility": 0.25,
+        "aspect": 1.6,
+        "motion": "pan",
+        "frames": 48,
+        "ticks": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          29,
+          35,
+          41,
+          47
+        ],
+        "scale": 0.3713671875,
+        "fractions": [
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24,
+          0.24
+        ],
+        "min": 0.24,
+        "median": 0.24,
+        "max": 0.24,
+        "targetError": -0.010000000000000009
+      }
+    }
+  ],
+  "variants": [
+    "babylon",
+    "cpu",
+    "readback",
+    "resident"
+  ],
+  "blocks": 1,
+  "protocol": {
+    "version": "h25-culling-v1",
+    "revision": "3cb07cc4ce77b9cdc7df8e22bbf3103071d0fb68",
+    "blocks": 7,
+    "variants": [
+      "babylon",
+      "cpu",
+      "readback",
+      "resident"
+    ],
+    "comparison": [
+      "cpu",
+      "readback",
+      "resident"
+    ],
+    "defaults": {
+      "seed": 417,
+      "frames": 48,
+      "warmup": 6,
+      "width": 640,
+      "height": 360,
+      "geometry": "proxy",
+      "geometryCount": 1,
+      "materialCount": 1,
+      "layout": "uniform",
+      "sourceLayout": "layered-grid",
+      "motion": "fly",
+      "visibility": 0.25,
+      "tanY": 0.58,
+      "gpuStress": 0
+    },
+    "input": {
+      "offerMs": 290,
+      "intervalMs": 24,
+      "queueDepth": 2,
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "dpr": 1
+    },
+    "gates": {
+      "cpuReduction": 0.2,
+      "frameRatio": 1.15,
+      "blockWins": 6,
+      "regressionLimit": 0.05
+    },
+    "profiles": [
+      "uniform-1k",
+      "uniform-10k",
+      "uniform-50k",
+      "uniform-100k",
+      "groups-400-10k",
+      "gpu-stress-dense-10k",
+      "h29-owl-1k"
+    ],
+    "scenarios": [
+      {
+        "id": "uniform-1k",
+        "count": 1000
+      },
+      {
+        "id": "uniform-10k",
+        "count": 10000
+      },
+      {
+        "id": "uniform-50k",
+        "count": 50000
+      },
+      {
+        "id": "uniform-100k",
+        "count": 100000
+      },
+      {
+        "id": "visible-05-10k",
+        "count": 10000,
+        "visibility": 0.05,
+        "motion": "fixed"
+      },
+      {
+        "id": "visible-50-10k",
+        "count": 10000,
+        "visibility": 0.5,
+        "motion": "fixed"
+      },
+      {
+        "id": "visible-95-10k",
+        "count": 10000,
+        "visibility": 0.95,
+        "motion": "fixed"
+      },
+      {
+        "id": "groups-40-10k",
+        "count": 10000,
+        "geometryCount": 10,
+        "materialCount": 4
+      },
+      {
+        "id": "groups-400-10k",
+        "count": 10000,
+        "geometryCount": 100,
+        "materialCount": 4
+      },
+      {
+        "id": "clusters-teleport-10k",
+        "count": 10000,
+        "geometryCount": 10,
+        "materialCount": 4,
+        "layout": "clusters",
+        "motion": "teleport"
+      },
+      {
+        "id": "corridor-moving-10k",
+        "count": 10000,
+        "geometryCount": 10,
+        "materialCount": 4,
+        "layout": "corridor",
+        "motion": "moving"
+      },
+      {
+        "id": "dense-churn-10k",
+        "count": 10000,
+        "geometryCount": 10,
+        "materialCount": 4,
+        "layout": "dense",
+        "motion": "churn"
+      },
+      {
+        "id": "gpu-stress-dense-10k",
+        "count": 10000,
+        "visibility": 0.95,
+        "geometryCount": 10,
+        "materialCount": 4,
+        "layout": "dense",
+        "motion": "fly",
+        "width": 1280,
+        "height": 720,
+        "gpuStress": 96,
+        "variants": [
+          "cpu",
+          "readback",
+          "resident"
+        ]
+      },
+      {
+        "id": "h29-owl-1k",
+        "count": 1000,
+        "visibility": 0.25,
+        "layout": "h29-authored",
+        "sourceLayout": "w3-grid",
+        "geometry": "owl",
+        "motion": "fly",
+        "width": 640,
+        "height": 400
+      },
+      {
+        "id": "groups-400-sparse-10k",
+        "count": 10000,
+        "visibility": 0.05,
+        "geometryCount": 100,
+        "materialCount": 4,
+        "motion": "fixed"
+      }
+    ]
+  },
+  "proofPath": null
+}

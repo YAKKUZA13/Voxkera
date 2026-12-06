@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "h29-grouping/v1",
+  "producer": "grouping.mjs",
+  "revision": "3cb07cc4ce77b9cdc7df8e22bbf3103071d0fb68",
+  "provenance": {
+    "source": "examples/asset-game/public/assets/studio-owl.json",
+    "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508",
+    "engineReference": "research/h27/run.mjs#W3",
+    "rawReference": "research/h27/results/pilot-SGZuXY",
+    "modelId": "copper-owl",
+    "normalization": {
+      "center": [
+        0,
+        7.5,
+        0
+      ],
+      "height": 16,
+      "axisExtents": [
+        13,
+        16,
+        7
+      ],
+      "pose": "bind"
+    },
+    "scope": "Derived static opaque fixture. Asset and unperturbed XY layout come from H27 W3. Animation and the original emissive palette override remain H27/V10-specific."
+  },
+  "coordinateSystem": {
+    "world": "Babylon left-handed, +Y up, camera looks +Z",
+    "transform": "f32[16] column-major local to world, positive uniform scale",
+    "bound": "f32[4] world center xyz and conservative radius",
+    "renderCamera": "Orthographic, clip X/Y [-1,1], clip Z [0,1]"
+  },
+  "layout": {
+    "offeredId": "uint32 0..count-1 immutable within a dataset",
+    "identifierPolicy": "Synthetic variants change geometry positions via baked X/Z scales. Materials identify opaque tint/state only. Colors within the authored palette use the shared geometry payload.",
+    "geometryId": "id % geometryCount",
+    "materialId": "floor(id / geometryCount) % materialCount",
+    "groupId": "geometryId * materialCount + materialId",
+    "groupCount": "geometryCount * materialCount, includes empty slots",
+    "zoneId": "8×8 lattice tile in row-major XY order",
+    "records": "Arrays are in group-row order with monotonically increasing IDs inside each group. rowById is the reverse mapping.",
+    "arrays": {
+      "groupOffsets": "u32[groupCount+1] CSR begin/end",
+      "idsByRow": "u32[count]",
+      "rowById": "u32[count]",
+      "groupByRow": "u32[count]",
+      "zoneByRow": "u32[count]",
+      "matrices": "f32[count*16]",
+      "bounds": "f32[count*4]"
+    },
+    "update": "Select a wrapping consecutive subset by immutable ID per frame, modify yaw with unchanged center/scale. External moves must update bounds and preserve ID/group."
+  },
+  "representativeCases": [
+    {
+      "id": "owl-w3-base-1000",
+      "seed": 417,
+      "count": 1000,
+      "geometryCount": 1,
+      "materialCount": 1,
+      "layout": "w3-grid"
+    },
+    {
+      "id": "owl-mixed-5000",
+      "seed": 417,
+      "count": 5000,
+      "geometryCount": 10,
+      "materialCount": 4,
+      "layout": "layered-grid"
+    },
+    {
+      "id": "owl-clustered-10000",
+      "seed": 417,
+      "count": 10000,
+      "geometryCount": 10,
+      "materialCount": 4,
+      "layout": "clustered-grid"
+    },
+    {
+      "id": "owl-many-groups-10000",
+      "seed": 417,
+      "count": 10000,
+      "geometryCount": 100,
+      "materialCount": 4,
+      "layout": "layered-grid"
+    }
+  ],
+  "trace": {
+    "frames": 48,
+    "aspect": 1.6,
+    "targetVisibleFraction": [
+      0.05,
+      0.25,
+      0.95
+    ],
+    "motion": [
+      "fixed",
+      "pan",
+      "teleport"
+    ],
+    "visibility": "Independent sphere/frustum oracle computes realized set; target fraction controls window area and is approximate."
+  }
+}

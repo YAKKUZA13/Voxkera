@@ -1,0 +1,105 @@
+{
+  "completed": 413,
+  "failed": 0,
+  "frames": 19824,
+  "rasterProofs": 270,
+  "stockProofs": 84,
+  "falsePositives": 2,
+  "residentFrames": 5040,
+  "residentReadback": 0,
+  "residentCommands": 338688,
+  "adapters": [
+    "nvidia/blackwell"
+  ],
+  "coverage": {
+    "uniform-1k": {
+      "babylon": 7,
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7
+    },
+    "uniform-10k": {
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7
+    },
+    "uniform-50k": {
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7,
+      "cpu": 7
+    },
+    "uniform-100k": {
+      "resident": 7,
+      "babylon": 7,
+      "cpu": 7,
+      "readback": 7
+    },
+    "visible-05-10k": {
+      "babylon": 7,
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7
+    },
+    "visible-50-10k": {
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7
+    },
+    "visible-95-10k": {
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7,
+      "cpu": 7
+    },
+    "groups-40-10k": {
+      "resident": 7,
+      "babylon": 7,
+      "cpu": 7,
+      "readback": 7
+    },
+    "groups-400-10k": {
+      "babylon": 7,
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7
+    },
+    "clusters-teleport-10k": {
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7
+    },
+    "corridor-moving-10k": {
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7,
+      "cpu": 7
+    },
+    "dense-churn-10k": {
+      "resident": 7,
+      "babylon": 7,
+      "cpu": 7,
+      "readback": 7
+    },
+    "gpu-stress-dense-10k": {
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7
+    },
+    "h29-owl-1k": {
+      "cpu": 7,
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7
+    },
+    "groups-400-sparse-10k": {
+      "readback": 7,
+      "resident": 7,
+      "babylon": 7,
+      "cpu": 7
+    }
+  }
+}
