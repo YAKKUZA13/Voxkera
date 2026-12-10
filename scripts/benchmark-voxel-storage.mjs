@@ -72,7 +72,7 @@ for (const [label, voxels] of Object.entries(cases)) {
   const modes = bounds.volume <= 128 ** 3 ? Object.keys(factories) : ['map', 'chunked', 'hybrid'];
   const hash = geometryDigest(meshGreedy(voxels, false, { field: mapField }));
   const probes = addressingProbes(voxels);
-  const control = mapField(voxels);
+  const control = mapField(voxels, bounds);
   const expectedScan = scanNeighbors(control, probes, false), expectedUpdates = updateVoxels(control, probes);
   const byMode = Object.fromEntries(modes.map(mode => [mode, []]));
   for (let block = 0; block < blocks; block++) {
