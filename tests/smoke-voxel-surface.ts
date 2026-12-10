@@ -3,7 +3,7 @@ import { NullEngine } from '@babylonjs/core/Engines/nullEngine.js';
 import { Scene } from '@babylonjs/core/scene.js';
 import { MultiMaterial } from '@babylonjs/core/Materials/multiMaterial.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
-import { computeGreedyGeometry, partitionVoxelMaterials, box3, type Voxel } from '@voxkera/voxel-core';
+import { computeGreedyGeometry, createPreparedGreedyMesher, partitionVoxelMaterials, box3, type Voxel } from '@voxkera/voxel-core';
 import { buildVoxelMaterialMesh } from '@voxkera/voxel-babylon';
 import { mapField, voxelBounds } from '../packages/voxel-core/src/greedy-field.js';
 import { denseField, hybridField } from '../packages/voxel-core/src/greedy-palette.js';
@@ -80,6 +80,30 @@ assert.deepEqual([...partition.indices].sort((a,b) => a-b), [...pairGeometry.ind
 assert.deepEqual(pairGeometry, original, 'partition does not mutate core buffers');
 assert.throws(() => computeGreedyGeometry([{ ...pair[0]!, material: -1 }], false));
 console.log('PASS material partition: shared occupancy, hidden interfaces, label separation, unchanged buffers');
+
+const prepareGreedy = createPreparedGreedyMesher();
+const mixedSurface = voxels.map(voxel => ({ ...voxel, material: voxel.x % 2 }));
+for (const flat of [false, true]) {
+  const expected = computeGreedyGeometry(mixedSurface, flat);
+  const ordered = partitionVoxelMaterials(expected);
+  for (const reverseWinding of [false, true]) {
+    let reserved = 0;
+    const prepared = prepareGreedy(mixedSurface, flat, bytes => { reserved = bytes; }, reverseWinding);
+    const indices = ordered.indices.slice();
+    if (reverseWinding) for (let i = 0; i < indices.length; i += 3) {
+      [indices[i + 1], indices[i + 2]] = [indices[i + 2]!, indices[i + 1]!];
+    }
+    assert.deepEqual(prepared.positions, Float32Array.from(expected.positions));
+    assert.deepEqual(prepared.normals, Float32Array.from(expected.normals));
+    assert.deepEqual(prepared.colors, Float32Array.from(expected.colors));
+    assert.deepEqual(prepared.indices, Uint16Array.from(indices));
+    assert.deepEqual(prepared.ranges, ordered.ranges);
+    assert.equal(prepared.colors.buffer, prepared.indices.buffer);
+    assert.equal(prepared.positions.buffer.byteLength, reserved);
+  }
+}
+assert.throws(() => prepareGreedy(mixedSurface, false, () => { throw new RangeError('budget'); }), /budget/);
+console.log('PASS direct meshing: exact packed attributes, winding, ranges, buffer ownership and reservation');
 
 assert.deepEqual(computeGreedyGeometry([], false), { positions: [], normals: [], colors: [], indices: [] });
 const reach = 2 ** 52 - 1;

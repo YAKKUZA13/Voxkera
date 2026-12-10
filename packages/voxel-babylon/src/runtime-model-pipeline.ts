@@ -6,11 +6,13 @@ import type { CharacterInstance, CharacterInstantiateOptions, CharacterTemplate,
 import { createRuntimePublication } from './runtime-model-publication.js';
 import { createRuntimeComputeManager, runtimeModelBackendAvailable, type RuntimeModelComputeBackend } from './runtime-compute-manager.js';
 import type { RuntimeRoles } from './runtime-model-work.js';
+import type { RuntimeWasmKernels } from './runtime-rust-kernel.js';
 
 export { RuntimeModelQuotaError } from './runtime-model-quota.js';
 export { runtimeModelBackends } from './runtime-compute-manager.js';
 export type { RuntimeModelComputeBackend } from './runtime-compute-manager.js';
 export type { RuntimeRoles } from './runtime-model-work.js';
+export type { RuntimeWasmBackend, RuntimeWasmKernels } from './runtime-rust-kernel.js';
 
 export interface RuntimeModelPipelineOptions {
   readonly workers?: 1 | 2 | 4;
@@ -21,6 +23,7 @@ export interface RuntimeModelPipelineOptions {
   readonly maxQueuedJobs?: number;
   /** Optional same-origin URL for the packaged runtime-model-worker.js. */
   readonly workerUrl?: string | URL;
+  readonly wasmKernels?: RuntimeWasmKernels;
   readonly preparation?: PreparationPolicy<RuntimeModelComputeBackend>;
   readonly publication?: PublicationPolicy;
 }
@@ -80,7 +83,8 @@ export function createRuntimeModelPipeline(scene: Scene, options: RuntimeModelPi
   if (scene.isDisposed) throw cancelled();
   const defaultBackend = options.preparation?.backend ??
     (runtimeModelBackendAvailable('worker-transfer') ? 'worker-transfer' : 'typescript');
-  if (typeof requestAnimationFrame !== 'function' || !runtimeModelBackendAvailable(defaultBackend)) {
+  const wasmKernels = options.wasmKernels ? { ...options.wasmKernels } : undefined;
+  if (typeof requestAnimationFrame !== 'function' || !runtimeModelBackendAvailable(defaultBackend, wasmKernels)) {
     throw new Error('Runtime model pipeline requires a supported preparation backend and requestAnimationFrame');
   }
   const { workers = 2, maxModelBytes = 8 * MiB, maxPreparedBytes = 32 * MiB,
@@ -97,7 +101,7 @@ export function createRuntimeModelPipeline(scene: Scene, options: RuntimeModelPi
   if (maxModelBytes > maxPreparedBytes) throw new RangeError('maxModelBytes exceeds maxPreparedBytes');
   const lifetime = new AbortController();
   const compute = createRuntimeComputeManager({ workers, maxModelBytes, maxPreparedBytes,
-    maxSourceBytes, maxQueuedJobs, workerUrl }, lifetime.signal);
+    maxSourceBytes, maxQueuedJobs, workerUrl, wasmKernels }, lifetime.signal);
   const publication = createRuntimePublication({ frameBudgetMs, maxQueuedSteps });
   let spawns = 0, batches = 0, batchSourceBytes = 0;
   const observer = scene.onDisposeObservable.addOnce(dispose);
@@ -147,6 +151,7 @@ export function createRuntimeModelPipeline(scene: Scene, options: RuntimeModelPi
         metadataBytes: packet.metadataBytes, transportMs: result.transportMs, queueMs: result.queueMs,
         dispatchedAt: result.dispatchedAt, preparedAt: result.preparedAt, submitMs, publishWaitMs,
         backend: result.backend,
+        kernel: packet.kernel,
       } };
     } finally { result.release(); }
   }

@@ -97,3 +97,4 @@ export function buildVoxelMeshGreedy(scene: Scene, voxels: Voxel[], options: Vox
 }
 
 export { createPackedCharacterPoses, type PackedCharacterHandle } from './packed-character-poses.js';
+export { createPackedCharacterBatch, type PackedCharacterBatch, type PackedCharacterBatchOptions } from './packed-character-batch.js';

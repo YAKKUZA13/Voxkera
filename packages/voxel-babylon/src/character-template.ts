@@ -2,13 +2,14 @@ import type { Scene } from '@babylonjs/core/scene.js';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import '@babylonjs/core/Meshes/instancedMesh.js';
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
+import { VertexBuffer } from '@babylonjs/core/Buffers/buffer.js';
 import { SubMesh } from '@babylonjs/core/Meshes/subMesh.js';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
-import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js';
 import type { RuntimePreparation } from './runtime-model-work.js';
 import { computeGreedyGeometry, partitionVoxelMaterials, type CompiledCharacterAsset } from '@voxkera/voxel-core';
 import { applyGreedyGeometry } from './voxel-geometry.js';
 import { createCharacterRigHandle } from './character-rig-handle.js';
+import { openPackedCharacterBatch, registerPackedCharacterBatch, type PackedCharacterBatch } from './packed-character-batch.js';
 import { applyCharacterSurfaces, buildCharacterSurfaces, composeCharacterOverrides, createCharacterSurfaces, snapshotCharacterOverrides, type CharacterSurfaces } from './character-surfaces.js';
 import type { CharacterBounds, CharacterGeometryMetadata, CharacterInstance, CharacterInstantiateOptions, CharacterTemplate, CharacterTemplateOptions, CharacterVector } from './character-types.js';
 
@@ -128,16 +129,30 @@ function openTemplate(scene: Scene, rig: Rig, minimum: number[], maximum: number
   const surfaces = createCharacterSurfaces(scene, rig.id, rig.palette, overrides);
   const masters = new Map<string, Mesh>();
   const footprint = { geometryBytes: 0, cpuComponents: 0 };
+  function beginPart(name: string) {
+    const mesh = new Mesh(`character-template:${name}`, scene);
+    masters.set(name, mesh);
+    mesh.isPickable = false;
+    mesh.setEnabled(false);
+    return mesh;
+  }
+  function finishAttributes(mesh: Mesh, vertices: number, indices: number) {
+    footprint.geometryBytes += 4 * vertices + (mesh.geometry?.getIndexBuffer()?.is32Bits ? 4 : 2) * indices;
+    footprint.cpuComponents += vertices + indices;
+    mesh.useVertexColors = true;
+    mesh.material = surfaces.multi;
+    mesh.releaseSubMeshes();
+  }
+  function addRange(mesh: Mesh, range: ReturnType<typeof partitionVoxelMaterials>['ranges'][number]) {
+    new SubMesh(range.material, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
+  }
   return {
+    beginPart, finishAttributes, addRange,
     add(name: string, ranges: ReturnType<typeof partitionVoxelMaterials>['ranges'], upload: (mesh: Mesh) => void, vertices: number, indices: number) {
-      const mesh = new Mesh(`character-template:${name}`, scene);
-      masters.set(name, mesh);
+      const mesh = beginPart(name);
       upload(mesh);
-      footprint.geometryBytes += 4 * vertices + (mesh.geometry?.getIndexBuffer()?.is32Bits ? 4 : 2) * indices;
-      footprint.cpuComponents += vertices + indices;
-      mesh.useVertexColors = true; mesh.material = surfaces.multi; mesh.isPickable = false; mesh.setEnabled(false);
-      mesh.releaseSubMeshes();
-      for (const range of ranges) new SubMesh(range.material, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
+      finishAttributes(mesh, vertices, indices);
+      for (const range of ranges) addRange(mesh, range);
     },
     finish() {
       const template = ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
@@ -154,16 +169,31 @@ export async function publishPreparedCharacter(scene: Scene, source: RuntimePrep
   let builder: ReturnType<typeof openTemplate> | undefined;
   try {
     for (const part of source.parts) {
+      let mesh!: Mesh;
       const pending = submit(() => {
         builder ??= openTemplate(scene, source.rig, source.minimum, source.maximum, options);
-        builder.add(part.name, part.ranges, mesh => {
-          const data = new VertexData();
-          data.positions = part.positions; data.normals = part.normals; data.colors = part.colors; data.indices = part.indices;
-          data.applyToMesh(mesh, false);
-          mesh.hasVertexAlpha = false;
-        }, part.positions.length + part.normals.length + part.colors.length, part.indices.length);
+        mesh = builder.beginPart(part.name);
       });
       if (pending) await pending;
+      const attributes = [
+        [VertexBuffer.PositionKind, part.positions],
+        [VertexBuffer.NormalKind, part.normals],
+        [VertexBuffer.ColorKind, part.colors],
+      ] as const;
+      for (const [kind, data] of attributes) {
+        const upload = submit(() => { mesh.setVerticesData(kind, data, false); });
+        if (upload) await upload;
+      }
+      const topology = submit(() => {
+        mesh.setIndices(part.indices, null, false);
+        mesh.hasVertexAlpha = false;
+        builder!.finishAttributes(mesh, part.positions.length + part.normals.length + part.colors.length, part.indices.length);
+      });
+      if (topology) await topology;
+      for (const range of part.ranges) {
+        const submission = submit(() => builder!.addRange(mesh, range));
+        if (submission) await submission;
+      }
     }
     signal.throwIfAborted();
     if (!builder) throw new Error('Character template requires occupied finite geometry');
@@ -181,9 +211,10 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
   const paletteIds = Object.freeze(rig.palette.map(entry => entry.id));
   const definitions = new Map(rig.parts.map(part => [part.id, part]));
   const geometryCount = masters.size;
+  const batches = new Set<PackedCharacterBatch>();
   let references = 0, closed = false, released = false;
   const release = () => {
-    if (!closed || references || released) return;
+    if (!closed || references || batches.size || released) return;
     released = true; masters.forEach(mesh => mesh.dispose(false, false)); masters.clear(); surfaces.dispose();
   };
   const close = () => { closed = true; release(); };
@@ -265,12 +296,16 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
   }
   const template: CharacterTemplate = {
     metadata, paletteIds,
-    get liveInstances() { return references; },
+    get liveInstances() {
+      let total = references;
+      for (const batch of batches) total += batch.liveCount;
+      return total;
+    },
     get geometryCount() { return geometryCount; },
     setMaterialOverrides(overrides) {
       if (closed || scene.isDisposed) throw new Error('Character template has been disposed');
       const next = snapshotCharacterOverrides(overrides, rig.palette);
-      if (sharedNativeReferences && rig.palette.some(({ id }) =>
+      if ((sharedNativeReferences || batches.size) && rig.palette.some(({ id }) =>
         (next.palette?.[id]?.alpha ?? next.all?.alpha ?? 1) !== 1)) {
         throw new Error('Dispose native character instances before enabling transparency on their shared material');
       }
@@ -286,6 +321,23 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
     dispose() { scene.onDisposeObservable.remove(observer); close(); },
   };
   templateScenes.set(template, scene);
+  registerPackedCharacterBatch(template, ({ capacity, highlight }) => {
+    if (closed || scene.isDisposed) throw new Error('Character template has been disposed');
+    if (!scene.getEngine().getCaps().instancedArrays || !isOpaque()) return;
+    if (!Number.isInteger(capacity) || capacity < 1 || capacity * rig.parts.length > 1_000_000) {
+      throw new RangeError('Packed pose capacity exceeds the supported part slots');
+    }
+    const cohorts: { material: typeof surfaces.multi; dispose?(): void }[] = [{ material: surfaces.multi }];
+    if (highlight) {
+      const overrides = composeCharacterOverrides(sharedOverrides, snapshotCharacterOverrides(highlight, rig.palette), rig.palette);
+      const owned = createCharacterSurfaces(scene, `${rig.id}:packed-highlight`, rig.palette, overrides);
+      cohorts.push({ material: owned.multi, dispose: () => owned.dispose() });
+    }
+    const batch = openPackedCharacterBatch(scene, rig, masters, metadata.unitsPerVoxel, offset,
+      capacity, cohorts, () => { batches.delete(batch); release(); });
+    batches.add(batch);
+    return batch;
+  });
   stagedFactories.set(template, function* (options) { return (yield* buildInstance(options, false, true)).handle; });
   return template;
 }

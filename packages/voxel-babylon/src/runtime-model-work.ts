@@ -1,13 +1,18 @@
-import { compileCharacterAssetText, computeGreedyGeometry, packVoxelMaterialIndices,
+import { compileCharacterAssetText, createPreparedGreedyMesher,
   type PreparedGeometryBuffers, type VoxelMaterialRange } from '@voxkera/voxel-core';
 import { RuntimeModelQuotaError } from './runtime-model-quota.js';
+import type { RuntimeWasmKernel } from './runtime-rust-kernel.js';
 
 export type RuntimeRoles = { clips: readonly string[]; sockets: readonly string[] };
 type PreparedPart = PreparedGeometryBuffers & { name: string; ranges: VoxelMaterialRange[] };
+const meshPrepared = createPreparedGreedyMesher();
 
-export function prepareRuntimeModel(source: Uint8Array<ArrayBuffer>, maxPreparedBytes: number, roles?: RuntimeRoles) {
+export function prepareRuntimeModel(source: Uint8Array<ArrayBufferLike>, maxPreparedBytes: number, roles?: RuntimeRoles,
+  mesher = meshPrepared) {
   const startedAt = performance.now();
-  const compiled = compileCharacterAssetText(new TextDecoder('utf-8', { fatal: true }).decode(source), recipe => {
+  // Browsers require non-shared backing storage for TextDecoder input.
+  const jsonBytes = source.buffer instanceof ArrayBuffer ? source : source.slice();
+  const compiled = compileCharacterAssetText(new TextDecoder('utf-8', { fatal: true }).decode(jsonBytes), recipe => {
     if (!roles) return;
     for (const id of roles.clips) if (!recipe.clips.some(clip => clip.id === id)) throw new Error(`Missing runtime clip ${id}`);
     for (const id of roles.sockets) if (!recipe.sockets.some(socket => socket.id === id)) throw new Error(`Missing runtime socket ${id}`);
@@ -37,38 +42,26 @@ export function prepareRuntimeModel(source: Uint8Array<ArrayBuffer>, maxPrepared
       minimum[1] = Math.min(minimum[1], y - .5); maximum[1] = Math.max(maximum[1], y + .5);
       minimum[2] = Math.min(minimum[2], z - .5); maximum[2] = Math.max(maximum[2], z + .5);
     }
-    const geometry = computeGreedyGeometry(part.voxels, false);
+    const packed = mesher(part.voxels, false, bytes => checkQuota(geometryBytes + bytes + metadataReservation), true);
     const packedAt = performance.now();
     meshMs += packedAt - meshStarted;
-    const wide = geometry.positions.length / 3 > 65536;
-    const normalOffset = geometry.positions.length * Float32Array.BYTES_PER_ELEMENT;
-    const colorOffset = normalOffset + geometry.normals.length * Float32Array.BYTES_PER_ELEMENT;
-    const indexOffset = colorOffset + geometry.colors.length * Float32Array.BYTES_PER_ELEMENT;
-    const bytes = indexOffset + geometry.indices.length * (wide ? 4 : 2);
-    checkQuota(geometryBytes + bytes + metadataReservation);
-    const buffer = new ArrayBuffer(bytes);
-    const indexView = wide ? new Uint32Array(buffer, indexOffset) : new Uint16Array(buffer, indexOffset);
-    const { indices, ranges } = packVoxelMaterialIndices(geometry, true, indexView);
+    const bytes = packed.positions.buffer.byteLength;
+    const { ranges } = packed;
     metadataReservation += 1 + encoder.encode(JSON.stringify({ name: part.name, ranges })).byteLength;
     checkQuota(geometryBytes + bytes + metadataReservation);
-    const positions = new Float32Array(buffer, 0, geometry.positions.length);
-    const normals = new Float32Array(buffer, normalOffset, geometry.normals.length);
-    const colors = new Float32Array(buffer, colorOffset, geometry.colors.length);
-    positions.set(geometry.positions);
-    normals.set(geometry.normals);
-    colors.set(geometry.colors);
     geometryBytes += bytes;
-    parts.push({ name: part.name, positions, normals, colors, indices, ranges });
+    parts.push({ name: part.name, ...packed });
     packMs += performance.now() - packedAt;
   }
   const metadataBytes = encoder.encode(JSON.stringify({ rig, minimum, maximum,
     parts: parts.map(({ name, ranges }) => ({ name, ranges })) })).byteLength;
   checkQuota(geometryBytes + metadataBytes);
   return { rig, minimum, maximum, parts, compileMs, meshMs, packMs, geometryBytes, metadataBytes,
-    metrics: compiled.asset.metrics };
+    metrics: compiled.asset.metrics, kernel: undefined as { dispatches: number; copiedInputBytes: number; residentBytes: number } | undefined };
 }
 
 export type RuntimePreparation = ReturnType<typeof prepareRuntimeModel>;
-export type RuntimeWorkRequest = { id: number; source: Uint8Array<ArrayBuffer>; roles?: RuntimeRoles; maxPreparedBytes: number };
+export type RuntimeWorkRequest = { id: number; source: Uint8Array<ArrayBufferLike>; roles?: RuntimeRoles;
+  maxPreparedBytes: number; wasmKernel?: RuntimeWasmKernel };
 export type RuntimeWorkReply = { id: number; prepared: RuntimePreparation; beganAt: number; sentAt: number }
   | { id: number; error: string; quota: boolean };

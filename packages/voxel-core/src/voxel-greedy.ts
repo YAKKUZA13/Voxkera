@@ -2,12 +2,22 @@ import { mapField, voxelBounds, type Cell, type CellLookup, type VoxelBounds } f
 import { denseField, hybridField, prefersDense, type DenseKernelInput } from './greedy-palette.js';
 import type { GreedyGeometry, Voxel } from './types.js';
 import { AO_FACTORS, FACE_TINT_BOTTOM, FACE_TINT_SIDE, FACE_TINT_TOP } from './voxel-helpers.js';
+import type { PreparedGeometryBuffers } from './runtime-contracts.js';
+import type { VoxelMaterialRange } from './voxel-material-geometry.js';
 
 type PlaneLookup = (layer: number, u: number, v: number) => Cell | undefined;
 type Face = { key: number; levels: number };
 type Sweep = { axis: number; layer: number; get: PlaneLookup; flat: boolean };
 type Output = Omit<GreedyGeometry, 'materialIds'> & { materialIds?: number[] };
 type Scratch = { keys: Float64Array; levels: Uint8Array };
+type Numbers = Pick<number[], 'length' | 'push'>;
+type GeometryWriter = { positions: Numbers; normals: Numbers; colors: Numbers; indices: Numbers; materialIds?: Numbers };
+type EmitQuad = (sweep: Sweep, u: number, v: number, h: number, w: number, key: number, packed: number) => void;
+type GreedyOptions = {
+  field?: (voxels: readonly Voxel[], bounds: VoxelBounds) => { get: CellLookup };
+  denseKernel?: (input: DenseKernelInput) => Uint32Array;
+  scratch?: ReturnType<typeof createGreedyScratch>; profile?: GreedyProfile;
+};
 
 export type GreedyProfile = {
   now: () => number; lookupMs: number; maskMs: number; mergeMs: number; emissionMs: number;
@@ -41,26 +51,28 @@ export function computeGreedyGeometry(voxels: Voxel[], flat: boolean): GreedyGeo
 }
 
 /** Internal entry point for matched storage experiments and phase measurements. */
-export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
-  field?: (voxels: readonly Voxel[], bounds: VoxelBounds) => { get: CellLookup };
-  denseKernel?: (input: DenseKernelInput) => Uint32Array;
-  scratch?: ReturnType<typeof createGreedyScratch>; profile?: GreedyProfile;
-} = {}): GreedyGeometry {
-  const { profile } = options;
-  const start = profile?.now() ?? 0;
+export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: GreedyOptions = {}): GreedyGeometry {
+  const start = options.profile?.now() ?? 0;
   const bounds = voxelBounds(voxels);
   const output: Output = { positions: [], normals: [], colors: [], indices: [] };
   if (bounds.hasMaterials) output.materialIds = [];
-  if (!voxels.length) return output;
+  if (voxels.length) visitGreedy(voxels, flat, bounds, options,
+    (sweep, u, v, h, w, key, packed) => emitQuad(sweep, u, v, h, w, key, packed, output), start);
+  return output;
+}
+
+function visitGreedy(voxels: readonly Voxel[], flat: boolean, bounds: VoxelBounds,
+  options: GreedyOptions, emit: EmitQuad, start: number) {
+  const { profile } = options;
   if (options.denseKernel && prefersDense(voxels.length, bounds) && bounds.size.every(side => side <= 128)) {
     const field = denseField(voxels, bounds);
     const input = field.kernelInput(flat);
     if (profile) profile.lookupMs += profile.now() - start;
     const rectangles = options.denseKernel(input);
     const emissionStart = profile?.now() ?? 0;
-    emitRectangles(rectangles, bounds, field.get, flat, output);
+    visitRectangles(rectangles, bounds, field.get, flat, emit);
     if (profile) profile.emissionMs += profile.now() - emissionStart;
-    return output;
+    return;
   }
   const field = (options.field ?? mapField)(voxels, bounds);
   const sparse = bounds.volume > 4096 && bounds.volume > voxels.length * 16;
@@ -72,19 +84,18 @@ export function meshGreedy(voxels: readonly Voxel[], flat: boolean, options: {
   for (let axis = 0; axis < 3; axis++) {
     const u = (axis + 1) % 3, v = (axis + 2) % 3;
     const sweep = { axis, layer: 0, get: orient(field.get, axis), flat };
-    if (sparse) sparseSweep(voxels, sweep, u, v, output, profile);
+    if (sparse) sparseSweep(voxels, sweep, u, v, emit, profile);
     else {
       const { keys, levels } = reserve(bounds.size[u]! * bounds.size[v]!, profile);
       for (let layer = bounds.min[axis]!; layer <= bounds.max[axis]! + 1; layer++) {
         sweep.layer = layer;
-        densePlane(sweep, bounds.min[u]!, bounds.min[v]!, bounds.size[u]!, bounds.size[v]!, keys, levels, output, profile);
+        densePlane(sweep, bounds.min[u]!, bounds.min[v]!, bounds.size[u]!, bounds.size[v]!, keys, levels, emit, profile);
       }
     }
   }
-  return output;
 }
 
-function emitRectangles(rectangles: Uint32Array, bounds: VoxelBounds, get: CellLookup, flat: boolean, output: Output) {
+function visitRectangles(rectangles: Uint32Array, bounds: VoxelBounds, get: CellLookup, flat: boolean, emit: EmitQuad) {
   if (rectangles.length % rectangleWords !== 0) throw new RangeError('Invalid greedy rectangle packet');
   const sweeps = bounds.min.map((_, axis) => ({ axis, layer: 0, get: orient(get, axis), flat }));
   for (let i = 0; i < rectangles.length; i += rectangleWords) {
@@ -93,8 +104,8 @@ function emitRectangles(rectangles: Uint32Array, bounds: VoxelBounds, get: CellL
     const [u, v] = [(axis + 1) % 3, (axis + 2) % 3];
     sweep.layer = bounds.min[axis]! + rectangles[i + 1]!;
     const flags = rectangles[i + 6]!;
-    emitQuad(sweep, bounds.min[u]! + rectangles[i + 2]!, bounds.min[v]! + rectangles[i + 3]!,
-      rectangles[i + 4]!, rectangles[i + 5]!, flags & 1, flags >>> 1, output);
+    emit(sweep, bounds.min[u]! + rectangles[i + 2]!, bounds.min[v]! + rectangles[i + 3]!,
+      rectangles[i + 4]!, rectangles[i + 5]!, flags & 1, flags >>> 1);
   }
 }
 
@@ -118,7 +129,7 @@ function faceLevels(get: PlaneLookup, layer: number, u: number, v: number) {
 }
 
 function densePlane(sweep: Sweep, minU: number, minV: number, sizeU: number, sizeV: number,
-  keys: Float64Array, levels: Uint8Array, output: Output, profile?: GreedyProfile) {
+  keys: Float64Array, levels: Uint8Array, emit: EmitQuad, profile?: GreedyProfile) {
   const { layer, get, flat } = sweep;
   const maskStart = profile?.now() ?? 0;
   let offset = 0;
@@ -161,7 +172,7 @@ function densePlane(sweep: Sweep, minU: number, minV: number, sizeU: number, siz
       keys.fill(0, row, row + width);
     }
     const emissionStart = profile?.now() ?? 0;
-    emitQuad(sweep, minU + u, minV + v, height, width, key, packed, output);
+    emit(sweep, minU + u, minV + v, height, width, key, packed);
     if (profile) emissionMs += profile.now() - emissionStart;
   }
   if (profile) {
@@ -171,7 +182,7 @@ function densePlane(sweep: Sweep, minU: number, minV: number, sizeU: number, siz
   }
 }
 
-function sparseSweep(voxels: readonly Voxel[], sweep: Sweep, ua: number, va: number, output: Output, profile?: GreedyProfile) {
+function sparseSweep(voxels: readonly Voxel[], sweep: Sweep, ua: number, va: number, emit: EmitQuad, profile?: GreedyProfile) {
   // Only occupied faces enter mask rows. Numeric ordering matches the rectangular sweep.
   const start = profile?.now() ?? 0;
   const planes = new Map<number, Map<number, Map<number, Face>>>();
@@ -219,7 +230,7 @@ function sparseSweep(voxels: readonly Voxel[], sweep: Sweep, ua: number, va: num
           for (let j = 0; j < width; j++) current.delete(v + j);
         }
         const emissionStart = profile?.now() ?? 0;
-        emitQuad(sweep, u, v, height, width, face.key, face.levels, output);
+        emit(sweep, u, v, height, width, face.key, face.levels);
         if (profile) emissionMs += profile.now() - emissionStart;
       }
     }
@@ -236,14 +247,14 @@ function matches(candidate: Face | undefined, face: Face) {
   return candidate?.key === face.key && candidate.levels === face.levels;
 }
 
-function pushPoint(output: number[], axis: number, layer: number, u: number, v: number) {
+function pushPoint(output: Numbers, axis: number, layer: number, u: number, v: number) {
   if (axis === 0) output.push(layer, u, v);
   else if (axis === 1) output.push(v, layer, u);
   else output.push(u, v, layer);
 }
 
 function emitQuad({ axis, layer, get, flat }: Sweep, u: number, v: number, h: number, w: number,
-  key: number, packed: number, { positions, indices, normals, colors, materialIds }: Output) {
+  key: number, packed: number, { positions, indices, normals, colors, materialIds }: GeometryWriter) {
   const sign = key % 2 === 0 ? 1 : -1;
   const own = sign > 0 ? layer - 1 : layer;
   const front = own + sign;
@@ -274,4 +285,78 @@ function emitQuad({ axis, layer, get, flat }: Sweep, u: number, v: number, h: nu
     const a = base + corners[i]!, b = base + corners[i + 1]!, c = base + corners[i + 2]!;
     indices.push(a, sign > 0 ? b : c, sign > 0 ? c : b);
   }
+}
+
+function writeFloats(target: Float32Array): Numbers {
+  let length = 0;
+  return {
+    get length() { return length; },
+    push(...values) {
+      for (const value of values) target[length++] = value;
+      return length;
+    },
+  };
+}
+
+/**
+ * Plans rectangles first. Vertices, colour, normals and ordered indices then go
+ * directly into views of the transferable buffer. The guard runs before allocation.
+ */
+export function createPreparedGreedyMesher(denseKernel?: (input: DenseKernelInput) => Uint32Array) {
+  const scratch = createGreedyScratch();
+  return (voxels: readonly Voxel[], flat: boolean, reserve: (bytes: number) => void,
+    reverseWinding = false): PreparedGeometryBuffers & { ranges: VoxelMaterialRange[] } => {
+    const bounds = voxelBounds(voxels);
+    const sweeps: Sweep[] = [];
+    const plan: number[] = [];
+    const counts = new Map<number, number>();
+    let quads = 0;
+    const bytesFor = (count: number) => count * (160 + (count > 16384 ? 24 : 12));
+    if (voxels.length) visitGreedy(voxels, flat, bounds, { field: hybridField, denseKernel, scratch },
+      (sweep, u, v, h, w, key, packed) => {
+        reserve(bytesFor(++quads));
+        const { axis, layer, get } = sweep;
+        sweeps[axis] ??= { ...sweep };
+        const material = get(key % 2 === 0 ? layer - 1 : layer, u, v)!.material;
+        counts.set(material, (counts.get(material) ?? 0) + 6);
+        plan.push(axis, layer, u, v, h, w, key, packed);
+      }, 0);
+    const buffer = new ArrayBuffer(bytesFor(quads));
+    const positions = new Float32Array(buffer, 0, quads * 12);
+    const normals = new Float32Array(buffer, quads * 48, quads * 12);
+    const colors = new Float32Array(buffer, quads * 96, quads * 16);
+    const indices = quads > 16384 ? new Uint32Array(buffer, quads * 160) : new Uint16Array(buffer, quads * 160);
+    const offsets = new Map<number, number>();
+    const ranges: VoxelMaterialRange[] = [];
+    let indexStart = 0;
+    for (const material of [...counts.keys()].sort((a, b) => a - b)) {
+      const indexCount = counts.get(material)!;
+      ranges.push({ material, indexStart, indexCount });
+      offsets.set(material, indexStart);
+      indexStart += indexCount;
+    }
+    let index = 0, pendingMaterial = 0;
+    const writer: GeometryWriter = {
+      positions: writeFloats(positions), normals: writeFloats(normals), colors: writeFloats(colors),
+      materialIds: { length: 0, push(material) {
+        pendingMaterial = material!;
+        index = offsets.get(pendingMaterial)!;
+        return 0;
+      } },
+      indices: { length: 0, push(a, b, c) {
+        indices[index++] = a!;
+        indices[index++] = (reverseWinding ? c : b)!;
+        indices[index++] = (reverseWinding ? b : c)!;
+        offsets.set(pendingMaterial, index);
+        return index;
+      } },
+    };
+    for (let first = 0; first < plan.length; first += 8) {
+      const sweep = sweeps[plan[first]!]!;
+      sweep.layer = plan[first + 1]!;
+      emitQuad(sweep, plan[first + 2]!, plan[first + 3]!, plan[first + 4]!,
+        plan[first + 5]!, plan[first + 6]!, plan[first + 7]!, writer);
+    }
+    return { positions, normals, colors, indices, ranges };
+  };
 }

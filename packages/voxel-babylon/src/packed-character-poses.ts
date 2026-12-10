@@ -1,7 +1,8 @@
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import type { CharacterPartPose, CompiledCharacterAsset } from '@voxkera/voxel-core';
 
-type Recipe = CompiledCharacterAsset['recipe'];
+type SourceRecipe = CompiledCharacterAsset['recipe'];
+type Recipe = Pick<SourceRecipe, 'clips' | 'sockets'> & { parts: readonly Omit<SourceRecipe['parts'][number], 'shapes'>[] };
 type PackedCharacterHandle = number & { readonly __packedCharacter: unique symbol };
 export type { PackedCharacterHandle };
 
@@ -150,25 +151,29 @@ export function createPackedCharacterPoses(recipe: Recipe, capacity: number) {
       writeLocal(part * capacity + slot, tx, ty, tz, rx, ry, rz);
     }
   }
+  function updatePart(part: number, slot: number, parentChanged: boolean) {
+    const index = part * capacity + slot, parentPart = parents[part]!;
+    if (!dirty[index] && !parentChanged) return false;
+    const rest = rests[part]!;
+    translation.set(rest[0]! + x[index]!, rest[1]! + y[index]!, rest[2]! + z[index]!);
+    Quaternion.RotationYawPitchRollToRef(yaw[index]!, pitch[index]!, roll[index]!, rotation);
+    Matrix.ComposeToRef(scale, rotation, translation, local);
+    if (parentPart === -1) Matrix.FromArrayToRef(roots, slot * 16, parent);
+    else Matrix.FromArrayToRef(world, (parentPart * capacity + slot) * 16, parent);
+    local.multiplyToRef(parent, matrix);
+    matrix.copyToArray(world, index * 16);
+    dirty[index] = 0;
+    return true;
+  }
   function flush() {
     let updated = 0;
     for (let part = 0; part < order.length; part++) {
       const parentPart = parents[part]!;
-      const rest = rests[part]!;
       for (let slot = 0; slot < highestSlot; slot++) {
         const index = part * capacity + slot, parentIndex = parentPart * capacity + slot;
-        changed[index] = 0;
-        if (!live[slot] || !(dirty[index] || (parentPart >= 0 && changed[parentIndex]))) continue;
-        translation.set(rest[0]! + x[index]!, rest[1]! + y[index]!, rest[2]! + z[index]!);
-        Quaternion.RotationYawPitchRollToRef(yaw[index]!, pitch[index]!, roll[index]!, rotation);
-        Matrix.ComposeToRef(scale, rotation, translation, local);
-        if (parentPart === -1) Matrix.FromArrayToRef(roots, slot * 16, parent);
-        else Matrix.FromArrayToRef(world, parentIndex * 16, parent);
-        local.multiplyToRef(parent, matrix);
-        matrix.copyToArray(world, index * 16);
-        dirty[index] = 0;
-        changed[index] = 1;
-        updated++;
+        const didChange = Boolean(live[slot]) && updatePart(part, slot, parentPart >= 0 && changed[parentIndex] === 1);
+        changed[index] = didChange ? 1 : 0;
+        if (didChange) updated++;
       }
     }
     return updated;
@@ -179,6 +184,13 @@ export function createPackedCharacterPoses(recipe: Recipe, capacity: number) {
   }
   return {
     spawn, sample, applyPose, flush, copyPartMatrix,
+    update(handle: PackedCharacterHandle) {
+      const slot = slotOf(handle);
+      for (let part = 0; part < order.length; part++) {
+        const index = part * capacity + slot, parentPart = parents[part]!;
+        changed[index] = Number(updatePart(part, slot, parentPart >= 0 && changed[parentPart * capacity + slot] === 1));
+      }
+    },
     partIndex: (id: string) => partIndex.get(id),
     setRoot(handle: PackedCharacterHandle, root: Readonly<Matrix>) { setRootAt(slotOf(handle), root); },
     isPartDirty(handle: PackedCharacterHandle, part: number) {
@@ -191,6 +203,7 @@ export function createPackedCharacterPoses(recipe: Recipe, capacity: number) {
       copyPartMatrix(handle, socket.part, parent);
       socket.local.multiplyToRef(parent, target);
     },
+    hasSocket: (id: string) => sockets.has(id),
     release(handle: PackedCharacterHandle) {
       const slot = slotOf(handle);
       live[slot] = 0;

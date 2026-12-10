@@ -1,12 +1,14 @@
 import type { ComputeBackendCapability, PreparationPriority, PreparedResourceLease } from '@voxkera/voxel-core';
 import { RuntimeModelQuotaError } from './runtime-model-quota.js';
 import type { RuntimePreparation, RuntimeRoles, RuntimeWorkReply, RuntimeWorkRequest } from './runtime-model-work.js';
+import type { RuntimeWasmBackend, RuntimeWasmKernels } from './runtime-rust-kernel.js';
 
-export type RuntimeModelComputeBackend = 'typescript' | 'worker-transfer';
+export type RuntimeModelComputeBackend = 'typescript' | 'worker-transfer' | 'worker-shared' | RuntimeWasmBackend;
 type Lane = { busy: boolean; worker?: Worker };
 type Config = {
   workers: number; maxModelBytes: number; maxPreparedBytes: number;
   maxSourceBytes: number; maxQueuedJobs: number; workerUrl?: string | URL;
+  wasmKernels?: RuntimeWasmKernels;
 };
 type JobOptions = {
   signal: AbortSignal; roles?: RuntimeRoles;
@@ -21,16 +23,29 @@ type Result = PreparedResourceLease<RuntimePreparation> & {
 const priorities: Record<PreparationPriority, number> = { interactive: 0, normal: 1, background: 2 };
 const now = () => performance.timeOrigin + performance.now();
 
-export function runtimeModelBackendAvailable(backend: RuntimeModelComputeBackend): boolean {
-  return backend === 'typescript' || (backend === 'worker-transfer' && typeof Worker === 'function');
+const wasmBackends = ['wasm-scalar', 'wasm-simd', 'wasm-rayon'] as const;
+function isWasm(backend: RuntimeModelComputeBackend): backend is RuntimeWasmBackend {
+  return backend === 'wasm-scalar' || backend === 'wasm-simd' || backend === 'wasm-rayon';
+}
+export function runtimeModelBackendAvailable(backend: RuntimeModelComputeBackend, kernels?: RuntimeWasmKernels): boolean {
+  if (backend === 'typescript') return true;
+  if (typeof Worker !== 'function') return false;
+  if (isWasm(backend)) return Boolean(kernels?.[backend]) && typeof WebAssembly === 'object' &&
+    (backend !== 'wasm-rayon' || globalThis.crossOriginIsolated === true);
+  return backend === 'worker-transfer' || (backend === 'worker-shared' &&
+    typeof SharedArrayBuffer === 'function' && globalThis.crossOriginIsolated === true);
 }
 
-export function runtimeModelBackends(): readonly ComputeBackendCapability[] {
+export function runtimeModelBackends(kernels?: RuntimeWasmKernels): readonly ComputeBackendCapability[] {
   return [
     { id: 'typescript', available: true },
     runtimeModelBackendAvailable('worker-transfer') ? { id: 'worker-transfer', available: true } :
       { id: 'worker-transfer', available: false, reason: 'Worker is unavailable' },
-    ...(['worker-shared', 'wasm-scalar', 'wasm-simd', 'wasm-rayon', 'webgpu', 'arv'] as const)
+    { id: 'worker-shared', available: runtimeModelBackendAvailable('worker-shared'),
+      reason: runtimeModelBackendAvailable('worker-shared') ? undefined : 'Shared recipe input requires Worker and cross-origin isolation' },
+    ...wasmBackends.map(id => ({ id, available: runtimeModelBackendAvailable(id, kernels),
+      reason: runtimeModelBackendAvailable(id, kernels) ? undefined : 'Requires a compatible configured V05 module in a Worker' })),
+    ...(['webgpu', 'arv'] as const)
       .map(id => ({ id, available: false, reason: 'No character preparation adapter registered' })),
   ];
 }
@@ -47,10 +62,10 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
   let sourceBytes = 0, preparedCount = 0, preparedBytes = 0;
   let peakSourceBytes = 0, peakPreparedBytes = 0, peakPreparedCount = 0, peakWaiting = 0, peakReservedBytes = 0;
   const active = () => lanes.filter(lane => lane.busy).length;
-  const cost = {
-    typescript: { completed: 0, computeMs: 0, queueMs: 0, transportMs: 0, transferredBytes: 0 },
-    'worker-transfer': { completed: 0, computeMs: 0, queueMs: 0, transportMs: 0, transferredBytes: 0 },
-  };
+  const costEntry = () => ({ completed: 0, computeMs: 0, queueMs: 0, transportMs: 0,
+    transferredBytes: 0, sharedInputBytes: 0 });
+  const cost = { typescript: costEntry(), 'worker-transfer': costEntry(), 'worker-shared': costEntry(),
+    'wasm-scalar': costEntry(), 'wasm-simd': costEntry(), 'wasm-rayon': costEntry() };
 
   function quota(message: string) {
     rejectedByQuota++;
@@ -93,7 +108,8 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
     else lane.busy = false;
   }
 
-  function dispatchWorker(lane: Lane, source: Uint8Array<ArrayBuffer>, roles: RuntimeRoles | undefined, signal: AbortSignal) {
+  function dispatchWorker(lane: Lane, source: Uint8Array<ArrayBufferLike>, roles: RuntimeRoles | undefined, signal: AbortSignal,
+    backend: RuntimeModelComputeBackend) {
     const dispatchedAt = now();
     if (!lane.worker) {
       lane.worker = workerLocation ? new Worker(workerLocation, { type: 'module' }) :
@@ -123,8 +139,14 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
       worker.onerror = event => { event.preventDefault(); fail(new Error(event.message)); };
       worker.onmessageerror = () => fail(new Error('Could not decode the runtime Worker reply'));
       try {
-        worker.postMessage({ id, source, roles, maxPreparedBytes: maxModelBytes } satisfies RuntimeWorkRequest, [source.buffer]);
-        if (source.byteLength !== 0) throw new Error('Recipe ownership did not transfer');
+        const wasmKernel = isWasm(backend) ? {
+          backend, url: new URL(config.wasmKernels![backend]!, globalThis.location?.href ?? import.meta.url).href,
+        } : undefined;
+        const request = { id, source, roles, maxPreparedBytes: maxModelBytes, wasmKernel } satisfies RuntimeWorkRequest;
+        if (source.buffer instanceof ArrayBuffer) {
+          worker.postMessage(request, [source.buffer]);
+          if (source.byteLength !== 0) throw new Error('Recipe ownership did not transfer');
+        } else worker.postMessage(request);
       } catch (error) { fail(error); }
     });
   }
@@ -137,21 +159,27 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         active: slots, preparing, waiting: waiting.length, preparedCount, preparedBytes, sourceBytes,
         reservedBytes: slots * maxModelBytes, peakReservedBytes, peakPreparedCount,
         peakPreparedBytes, peakSourceBytes, peakWaiting, rejectedByQuota,
-        cost: { typescript: { ...cost.typescript }, 'worker-transfer': { ...cost['worker-transfer'] } } };
+        cost: structuredClone(cost) };
     },
     async prepare(input: Uint8Array, { signal, backend, priority = 'normal', roles, ownership = 'snapshot' }: JobOptions): Promise<Result> {
       const enqueuedAt = now();
       signal.throwIfAborted();
-      if (!runtimeModelBackendAvailable(backend)) {
+      if (!runtimeModelBackendAvailable(backend, config.wasmKernels)) {
         throw new Error(`Runtime model backend unavailable: ${backend}`);
       }
       if (!Object.hasOwn(priorities, priority)) throw new RangeError('Invalid preparation priority');
       if (input.byteLength > maxSourceBytes) throw quota(`Recipe exceeds ${maxSourceBytes} source bytes`);
       if (waiting.length >= maxQueuedJobs && lanes.every(lane => lane.busy)) throw quota('Runtime model queue is full');
       const inputBytes = input.byteLength;
-      const source = ownership === 'snapshot' ? new Uint8Array(input) :
+      const source = backend === 'worker-shared' ? new Uint8Array(new SharedArrayBuffer(inputBytes)) :
+        ownership === 'snapshot' ? new Uint8Array(input) :
         ownership === 'owned' ? input as Uint8Array<ArrayBuffer> :
           structuredClone(input as Uint8Array<ArrayBuffer>, { transfer: [input.buffer as ArrayBuffer] });
+      if (backend === 'worker-shared') {
+        source.set(input);
+        // The shared snapshot has a single writer. The Worker only reads it after dispatch.
+        if (ownership === 'transfer') structuredClone(input.buffer, { transfer: [input.buffer as ArrayBuffer] });
+      }
       sourceBytes += inputBytes;
       peakSourceBytes = Math.max(peakSourceBytes, sourceBytes);
       let lane: Lane | undefined, queuedBytes = inputBytes, leased = false;
@@ -174,7 +202,7 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         preparing++;
         const result = await (async () => {
           try {
-            const running = backend === 'worker-transfer' ? dispatchWorker(selectedLane, source, roles, signal) : runScalar();
+            const running = backend === 'typescript' ? runScalar() : dispatchWorker(selectedLane, source, roles, signal, backend);
             sourceBytes -= queuedBytes;
             queuedBytes = 0;
             return await running;
@@ -190,7 +218,11 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         totals.computeMs += packet.compileMs + packet.meshMs + packet.packMs;
         totals.queueMs += queueMs;
         totals.transportMs += result.transportMs;
-        if (backend === 'worker-transfer') totals.transferredBytes += inputBytes + packet.geometryBytes;
+        if (backend === 'worker-transfer' || isWasm(backend)) totals.transferredBytes += inputBytes + packet.geometryBytes;
+        else if (backend === 'worker-shared') {
+          totals.sharedInputBytes += inputBytes;
+          totals.transferredBytes += packet.geometryBytes;
+        }
         preparedCount++;
         preparedBytes += byteLength;
         peakPreparedBytes = Math.max(peakPreparedBytes, preparedBytes);
