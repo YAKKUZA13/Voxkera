@@ -15,9 +15,9 @@ TypeScript libraries for voxel geometry, declarative assets and deterministic wo
 
 </div>
 
-![Tower RTS battlefield built with Voxkera voxel assets](docs/media/showcase/rts-overview.png)
+![Tower RTS gameplay with a selected worker squad in the First Descent scenario](docs/media/showcase/tower-first-descent.png)
 
-<p align="center"><sub>Voxkera in Tower: procedural buildings, voxel characters and an RTS battlefield rendered with Babylon.js / WebGL.</sub></p>
+<p align="center"><sub><strong>Tower</strong> · Worker squad in First Descent</sub></p>
 
 Build geometry and asset logic independently of the renderer, then connect the Babylon.js adapters when you need a scene. Four pure packages cover recipes, voxel math, scene contracts and grid navigation; two adapters handle Babylon meshes, rigs, materials and scene kits.
 
@@ -63,31 +63,17 @@ Voxkera is in early development; review the [changelog](CHANGELOG.md) and public
 
 ## Showcase
 
-Actual browser captures from the standalone character example, Tower's Voxel Lab and the Tower RTS consumer. All images use the shipped `@voxkera/*` package APIs with Babylon 7.54.3 / WebGL. Scenes, models and gameplay are example/application content; they are not built-in engine assets.
+### Tower
 
-| Articulated characters and socket equipment | Non-humanoid character recipes |
-|---|---|
-| ![Character recipe editor with an animated pose and attached sword](docs/media/showcase/character-attachments.png) | ![Lantern beetle recipe with separate parts and emissive material regions](docs/media/showcase/character-creature.png) |
+![A mine under construction in Tower, next to the settlement and its resource deposits](docs/media/showcase/tower-mine-construction.png)
 
-JSON recipe validation and compilation, independent animation poses, named sockets and attachments. The editor consumes `engine-recipe`, `voxel-core` and `voxel-babylon` through their public APIs. Geometry sharing and lifecycle are covered by runtime tests; a still image does not measure performance.
+Tower uses Voxkera for the voxel buildings and units in its browser RTS. This frame shows a mine under construction.
 
-| Procedural masonry, materials and lighting | Composed scene kits |
-|---|---|
-| ![Voxel masonry courtyard with recessed joints and emissive inlays](docs/media/showcase/materials-courtyard.png) | ![Tower-authored ritual fixture rendered through the generic scene-kit adapter](docs/media/showcase/scene-kit-ritual.png) |
+### PathOfBydlo
 
-Seeded voxel geometry, greedy meshing, per-region emission, shadow registration and a reusable lighting stage. The scene-kit example adds instanced primitives, PBR materials and emitters. The courtyard assembly and ritual diorama are Tower Lab fixtures.
+![The player casts a spell in the voxel courtyard of Crypt of Ashes in PathOfBydlo](docs/media/showcase/pathofbydlo-crypt-of-ashes.png)
 
-| Greedy meshing inspector | Tower RTS effect integration |
-|---|---|
-| ![Greedy meshing inspector showing voxel and triangle counts for a Tower model](docs/media/showcase/greedy-meshing.png) | ![Meteor area effect over the Tower RTS battlefield](docs/media/showcase/rts-meteor.png) |
-
-Greedy geometry and voxel statistics are engine capabilities. Tower combines the engine's grid/navigation, mesh/rig and effect APIs with its own terraced terrain renderer, camera, UI, economy and simulation. RTS rules and models remain in Tower.
-
-| Procedural game buildings | Area-effect rendering |
-|---|---|
-| ![Tower's enemy fortress assembled from procedural voxel geometry](docs/media/showcase/rts-fortress.png) | ![A frost effect rendered over the Tower RTS battlefield](docs/media/showcase/rts-frost.png) |
-
-The fortress is Tower-owned content. Effect visuals use the Babylon adapter; targeting, cooldowns, damage and AI belong to the game. [Meteor capture](docs/media/showcase/rts-meteor.png) · [capture provenance and reproduction](docs/showcase.md).
+Voxkera renders the dungeon's voxel scenery and animated combatants. [Capture details and archive](docs/showcase.md).
 
 ## Try the character editor
 
