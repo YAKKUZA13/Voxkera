@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Add `createPackedCharacterPoses` and `createPackedCharacterBatch` for articulated crowds. Batches share materials and geometry across actors and preserve socket transforms, attachment ownership and picking.
+- Separate runtime model preparation and scene publication. TypeScript, Worker transfer, shared Worker input and configured Rust/Wasm kernels use the same prepared geometry and resource lease contract.
+- Emit greedy geometry into typed vertex and index buffers, then schedule buffer uploads and material ranges separately for asynchronous Babylon publication.
+- Add matched PathOfBydlo scalability benchmarks and verify the packed runtime in the production renderer. See the [Stage III report](research/stage-iii/README.md).
+
 ## 0.2.0 — 2026-11-21
 
 - Add named character template/instance APIs, explicit bounds/scale/grounding, direct shared and isolated material overrides, and atomic public pose application with masked pose blending.
