@@ -32,13 +32,16 @@ const referenceMatrix = new Matrix(), referenceCenter = Vector3.Zero();
 const terrainInput = query.has('terrain') ? makeWorld(16, 'sparse', 417, 1).prepare(0) : undefined;
 const terrain = terrainInput && [{ id: 8, revision: 1, ...terrainInput, origin: [-8, -4, 8] }];
 const closeGeometry = makeGeometryProvider(owl)(0), distantGeometry = proxyGeometry(0);
+if (query.has('half-fixture')) {
+  for (const mesh of [closeGeometry, distantGeometry]) mesh.positions = mesh.positions.map(Math.f16round);
+}
 const scene = await createSceneRenderer(canvas, {
   geometry: id => id === 0 ? closeGeometry : distantGeometry,
   material: () => ({ rgba: [.76, .58, .34, 1] }),
   instances: { ids, matrices, bounds, groups: [{ id: 0, count, start: 0, materialId: 0, geometryId: 0,
     distantGeometryId: 1 }], groupByRow: new Uint32Array(count), live: new Uint8Array(count).fill(1), articulation },
   terrain,
-}, { motionAmplitude: .5, lodDistance: 19, audit });
+}, { motionAmplitude: .5, lodDistance: 19, audit, compactGeometry: !query.has('full-geometry') });
 const aspect = canvas.width / canvas.height;
 function command(seconds) {
   const viewOrigin = [0, 0, 0];
@@ -48,6 +51,7 @@ function command(seconds) {
 if (audit) {
   window.nativeScene = {
     capabilities: () => scene.capabilities,
+    geometryBytes: () => scene.geometryBytes,
     audit: async seconds => {
       const { timed, expected } = { timed: await scene.audit(command(seconds)), expected: [[], []] };
       const { planes } = command(seconds);

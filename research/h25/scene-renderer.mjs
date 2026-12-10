@@ -71,15 +71,16 @@ function terrainEdits(chunks, resident) {
  * Experimental scene adapter over the H25 resident renderer and Babylon fallback.
  * @param {HTMLCanvasElement} initialCanvas
  * @param {RenderWorldPacket} packet
- * @param {{motionAmplitude?: number, lodDistance?: number, audit?: boolean}} options
+ * @param {{motionAmplitude?: number, lodDistance?: number, audit?: boolean, compactGeometry?: boolean}} options
  * @returns {Promise<RenderBackend & {
  *   readonly fallbackReason: string | null;
+ *   readonly geometryBytes?: {vertices: number, indices: number};
  *   audit(command: import('@voxkera/engine-scene').RenderFrameCommand): Promise<unknown>;
  *   simulateLoss(): void;
  * }>}
  */
 export async function createSceneRenderer(initialCanvas, packet, options = {}) {
-  const { motionAmplitude = 0, lodDistance = 0, audit = false } = options;
+  const { motionAmplitude = 0, lodDistance = 0, audit = false, compactGeometry = true } = options;
   for (const value of [motionAmplitude, lodDistance]) {
     if (!Number.isFinite(value) || value < 0) throw new RangeError('Invalid render option');
   }
@@ -124,7 +125,7 @@ export async function createSceneRenderer(initialCanvas, packet, options = {}) {
   }
   try {
     const renderer = await makeNative(canvas, native, 'resident', {
-      geometry: packet.geometry, material, lodDistance, audit,
+      geometry: packet.geometry, material, lodDistance, audit, compactGeometry,
       gpuMotion: motionAmplitude || pose ? { amplitude: motionAmplitude } : undefined,
       terrain: packet.terrain ? initialTerrain : undefined,
     });
@@ -184,6 +185,10 @@ export async function createSceneRenderer(initialCanvas, packet, options = {}) {
         gpuTerrain: gpu && packet.terrain !== undefined };
     },
     get fallbackReason() { return fallbackReason; },
+    get geometryBytes() {
+      const memory = active?.memory;
+      return memory && { vertices: memory['geometry-vertex-arena'], indices: memory['geometry-index-arena'] };
+    },
     lost,
     async submit(command) {
       const { timed } = await frame(command, false);

@@ -67,18 +67,39 @@ export async function makeNative(canvas, world, mode, workload) {
     const groupInt = new Uint32Array(groupData);
     const groupFloat = new Float32Array(groupData);
     const geometry = new Map();
-    let vertexBytes = 0, indexBytes = 0;
     for (const { geometryId } of world.groups) {
       if (geometry.has(geometryId)) continue;
       const { positions, indices } = (workload.geometry ?? proxyGeometry)(geometryId);
       if (!(positions instanceof Float32Array) || !(indices instanceof Uint32Array) || positions.length % 3 ||
+        positions.some(value => !Number.isFinite(value)) ||
         indices.some(index => index >= positions.length / 3)) {
         throw new RangeError('Invalid native geometry packet');
       }
-      geometry.set(geometryId, { positions, indices, vertexOffset: vertexBytes, indexOffset: indexBytes,
-        vertexBytes: positions.byteLength, indexBytes: indices.byteLength, indexCount: indices.length });
-      vertexBytes += positions.byteLength;
-      indexBytes += indices.byteLength;
+      geometry.set(geometryId, { positions, indices, indexCount: indices.length });
+    }
+    const compactVertices = workload.compactGeometry && typeof Math.f16round === 'function' &&
+      typeof DataView.prototype.setFloat16 === 'function' &&
+      [...geometry.values()].every(({ positions }) => positions.every(value => Math.f16round(value) === value));
+    let vertexBytes = 0, indexBytes = 0;
+    for (const range of geometry.values()) {
+      if (compactVertices) {
+        const packed = new DataView(new ArrayBuffer(range.positions.length / 3 * 8));
+        range.positions.forEach((value, i) => packed.setFloat16(Math.floor(i / 3) * 8 + (i % 3) * 2, value, true));
+        range.positions = packed;
+      }
+      const shortIndices = workload.compactGeometry && range.positions.byteLength / (compactVertices ? 8 : 12) <= 65536;
+      if (shortIndices) {
+        const indices = new Uint16Array(align(range.indexCount, 2));
+        indices.set(range.indices);
+        range.indices = indices;
+      }
+      range.vertexOffset = vertexBytes;
+      range.indexOffset = indexBytes;
+      range.vertexBytes = range.positions.byteLength;
+      range.indexBytes = range.indices.byteLength;
+      range.indexFormat = shortIndices ? 'uint16' : 'uint32';
+      vertexBytes += range.vertexBytes;
+      indexBytes += range.indexBytes;
     }
     const vertexArena = allocator('geometry-vertex-arena', vertexBytes, usage.VERTEX | usage.COPY_DST);
     const indexArena = allocator('geometry-index-arena', indexBytes, usage.INDEX | usage.COPY_DST);
@@ -122,8 +143,9 @@ export async function makeNative(canvas, world, mode, workload) {
     const depthCompare = 'less-equal';
     const pipeline = await device.createRenderPipelineAsync({
       layout: 'auto',
-      vertex: { module, entryPoint: 'drawVertex',
-        buffers: [{ arrayStride: 12, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] }] },
+      vertex: { module, entryPoint: compactVertices ? 'drawCompactVertex' : 'drawVertex',
+        buffers: [{ arrayStride: compactVertices ? 8 : 12, attributes: [{ shaderLocation: 0, offset: 0,
+          format: compactVertices ? 'float16x4' : 'float32x3' }] }] },
       fragment: { module, entryPoint: 'drawFragment', targets: [{ format }] },
       primitive: { topology: 'triangle-list', cullMode: 'none' },
       depthStencil: { format: 'depth24plus', depthWriteEnabled: true, depthCompare },
@@ -377,7 +399,7 @@ export async function makeNative(canvas, world, mode, workload) {
         const mesh = geometry.get(group.geometryId);
         if (!mesh.indexCount) continue;
         pass.setVertexBuffer(0, vertexArena, mesh.vertexOffset, mesh.vertexBytes);
-        pass.setIndexBuffer(indexArena, 'uint32', mesh.indexOffset, mesh.indexBytes);
+        pass.setIndexBuffer(indexArena, mesh.indexFormat, mesh.indexOffset, mesh.indexBytes);
         pass.setBindGroup(1, groupBinds[group.id]);
         if (resident) pass.drawIndexedIndirect(args, group.id * argBytes);
         else pass.drawIndexed(mesh.indexCount, amount, 0, 0, offsets[group.id]);

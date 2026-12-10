@@ -89,10 +89,29 @@ try {
   assert.equal(nativeRig.realtime.readbackBytes, 0);
   await integrated.waitForFunction(() => window.nativeScene.capabilities().backend === 'webgl2');
   await integrated.evaluate(() => window.nativeScene.dispose());
+  const formats = [];
+  for (const flags of ['&half-fixture&full-geometry', '&half-fixture']) {
+    const formatPage = await browser.newPage({ viewport: { width: 960, height: 540 } });
+    formatPage.on('pageerror', error => errors.push(error.message));
+    await formatPage.goto(url + flags);
+    await formatPage.waitForFunction(() => window.nativeScene);
+    formats.push(await formatPage.evaluate(async () => {
+      const { pixelHash, actual } = await window.nativeScene.audit(.6);
+      const bytes = window.nativeScene.geometryBytes();
+      window.nativeScene.dispose();
+      return { bytes, pixelHash, actual };
+    }));
+    await formatPage.close();
+  }
+  const [full, packed] = formats;
+  assert.equal(packed.pixelHash, full.pixelHash);
+  assert.deepEqual(packed.actual, full.actual);
+  assert.equal(packed.bytes.vertices * 3, full.bytes.vertices * 2);
+  assert.ok(packed.bytes.indices <= full.bytes.indices * .51);
   assert.deepEqual(errors, []);
   await mkdir(out, { recursive: true });
   await writeFile(resolve(out, 'renderer.json'), JSON.stringify({ browser: browser.version(), capabilities,
-    raster, realtime, recovery, nativeRig }, null, 2));
+    raster, realtime, recovery, nativeRig, formats }, null, 2));
   console.log('PASS native renderer: motion and LOD visibility parity, resident indirect draws, no frame readback, device loss and fallback');
 } finally {
   await browser?.close();
