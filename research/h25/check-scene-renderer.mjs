@@ -57,9 +57,42 @@ try {
   await unavailable.waitForFunction(() => window.nativeScene);
   assert.equal(await unavailable.evaluate(() => window.nativeScene.capabilities().backend), 'webgl2');
   await unavailable.evaluate(() => window.nativeScene.dispose());
+  const integrated = await browser.newPage({ viewport: { width: 960, height: 540 } });
+  integrated.on('pageerror', error => errors.push(error.message));
+  await integrated.goto(url + '&rig&terrain');
+  await integrated.waitForFunction(() => window.nativeScene);
+  const nativeRig = await integrated.evaluate(async () => {
+    const scene = window.nativeScene;
+    const first = await scene.audit(.6);
+    const before = await scene.audit(.6);
+    const accepted = scene.editTerrain(2);
+    const stale = scene.editTerrain(1);
+    const after = await scene.audit(.6);
+    const realtime = await scene.frame(.7);
+    const capabilities = scene.capabilities();
+    scene.simulateLoss();
+    return { first, before, accepted, stale, after, realtime, capabilities };
+  });
+  assert.equal(nativeRig.capabilities.backend, 'webgpu');
+  assert.ok(nativeRig.capabilities.gpuTerrain);
+  for (const frame of [nativeRig.first, nativeRig.before, nativeRig.after]) {
+    assert.deepEqual(frame.actual, frame.expected);
+    assert.ok(frame.matrixError < .00004, JSON.stringify(frame));
+    assert.equal(frame.terrainDraws, 1);
+  }
+  assert.equal(nativeRig.accepted, 1);
+  assert.equal(nativeRig.stale, 0);
+  assert.equal(nativeRig.first.dispatches, 7);
+  assert.equal(nativeRig.before.dispatches, 3);
+  assert.equal(nativeRig.after.dispatches, 7);
+  assert.notEqual(nativeRig.before.pixelHash, nativeRig.after.pixelHash);
+  assert.equal(nativeRig.realtime.readbackBytes, 0);
+  await integrated.waitForFunction(() => window.nativeScene.capabilities().backend === 'webgl2');
+  await integrated.evaluate(() => window.nativeScene.dispose());
+  assert.deepEqual(errors, []);
   await mkdir(out, { recursive: true });
   await writeFile(resolve(out, 'renderer.json'), JSON.stringify({ browser: browser.version(), capabilities,
-    raster, realtime, recovery }, null, 2));
+    raster, realtime, recovery, nativeRig }, null, 2));
   console.log('PASS native renderer: motion and LOD visibility parity, resident indirect draws, no frame readback, device loss and fallback');
 } finally {
   await browser?.close();

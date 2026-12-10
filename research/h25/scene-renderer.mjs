@@ -1,6 +1,8 @@
 import { makeNative } from './native.mjs';
 import { makeBabylon } from './babylon.mjs';
 import { makeChunks } from './visibility.mjs';
+import { Matrix } from '@babylonjs/core/Maths/math.vector.js';
+import { createCpuArticulation, snapshotArticulation } from './articulation.mjs';
 
 /** @typedef {import('@voxkera/engine-scene').RenderBackend} RenderBackend */
 /** @typedef {import('@voxkera/engine-scene').RenderWorldPacket} RenderWorldPacket */
@@ -41,9 +43,28 @@ function worlds(packet, distance) {
       start: visibleSlots, count: 0, capacity: group.count });
     visibleSlots += group.count;
   }
-  const native = { ...base, groups: lodGroups, visibleSlots };
+  const articulation = snapshotArticulation(instances.articulation, rows);
+  const native = { ...base, groups: lodGroups, visibleSlots, articulation };
   const fallback = { ...base, matrices: base.matrices.slice() };
   return { base, native, fallback };
+}
+
+function terrainEdits(chunks, resident) {
+  const unique = new Set(), edits = [];
+  for (const chunk of chunks) {
+    if (!Number.isSafeInteger(chunk.id) || unique.has(chunk.id) || !Number.isInteger(chunk.revision) ||
+      chunk.revision < 0 || chunk.revision > 0xffffffff || ![16, 32, 64].includes(chunk.side) ||
+      chunk.origin.length !== 3 || !chunk.origin.every(Number.isSafeInteger) ||
+      !(chunk.halo instanceof Uint8Array) || chunk.halo.length !== (chunk.side + 2) ** 3 ||
+      chunk.halo.some(materialId => materialId > 3)) {
+      throw new RangeError('Invalid native terrain chunk or material');
+    }
+    unique.add(chunk.id);
+    const previous = resident.get(chunk.id);
+    if (previous && previous.revision >= chunk.revision) continue;
+    edits.push({ ...chunk, origin: [...chunk.origin], halo: chunk.halo.slice() });
+  }
+  return edits;
 }
 
 /**
@@ -63,6 +84,11 @@ export async function createSceneRenderer(initialCanvas, packet, options = {}) {
     if (!Number.isFinite(value) || value < 0) throw new RangeError('Invalid render option');
   }
   const { base, native, fallback } = worlds(packet, lodDistance);
+  const pose = native.articulation ? createCpuArticulation(base.matrices, native.articulation) : undefined;
+  const poseMatrix = pose && new Matrix();
+  const terrain = new Map();
+  const initialTerrain = terrainEdits(packet.terrain ?? [], terrain);
+  initialTerrain.forEach(chunk => terrain.set(chunk.id, chunk));
   function material(id) {
     const rgba = packet.material(id).rgba;
     if (rgba.length !== 4 || rgba[3] !== 1 || rgba.some(value => value < 0 || value > 1 || !Number.isFinite(value))) {
@@ -91,13 +117,16 @@ export async function createSceneRenderer(initialCanvas, packet, options = {}) {
     kind = 'webgl2';
     const renderer = makeBabylon(canvas, fallback, packet.geometry, material);
     if (renderer.outcome !== 'ready') throw new Error(renderer.reason);
+    try { renderer.stageTerrain([...terrain.values()]); }
+    catch (error) { renderer.close(); throw error; }
     active = renderer;
     canvas.addEventListener('webglcontextlost', () => lostResolve({ reason: 'webgl-context-lost' }), { once: true });
   }
   try {
     const renderer = await makeNative(canvas, native, 'resident', {
       geometry: packet.geometry, material, lodDistance, audit,
-      gpuMotion: motionAmplitude ? { amplitude: motionAmplitude } : undefined,
+      gpuMotion: motionAmplitude || pose ? { amplitude: motionAmplitude } : undefined,
+      terrain: packet.terrain ? initialTerrain : undefined,
     });
     if (renderer.outcome !== 'ready') degrade(renderer.reason);
     else {
@@ -118,9 +147,14 @@ export async function createSceneRenderer(initialCanvas, packet, options = {}) {
     if (command.viewProjection.length !== 16 || command.planes.length !== 24 || !Number.isFinite(command.seconds)) {
       throw new RangeError('Invalid render frame');
     }
-    if (kind === 'webgl2' && motionAmplitude) {
+    if (kind === 'webgl2' && (motionAmplitude || pose)) {
       fallback.span = base.ids.length;
       for (let row = 0; row < fallback.span; row++) {
+        if (pose) {
+          pose(row, command.seconds, motionAmplitude, poseMatrix);
+          poseMatrix.copyToArray(fallback.matrices, row * 16);
+          continue;
+        }
         const phase = command.seconds * 2 + (row % 17) * .173;
         const offset = row * 16 + 12;
         fallback.matrices[offset] = base.matrices[offset] + Math.sin(phase) * motionAmplitude;
@@ -145,8 +179,9 @@ export async function createSceneRenderer(initialCanvas, packet, options = {}) {
   return {
     get capabilities() {
       const gpu = kind === 'webgpu';
-      return { backend: kind, residentCulling: gpu, indirectDraws: gpu, gpuAnimation: gpu && motionAmplitude > 0,
-        gpuLod: gpu && lodDistance > 0, timestampQueries: Boolean(active?.timestampsSupported) };
+      return { backend: kind, residentCulling: gpu, indirectDraws: gpu, gpuAnimation: gpu && (motionAmplitude > 0 || Boolean(pose)),
+        gpuLod: gpu && lodDistance > 0, timestampQueries: Boolean(active?.timestampsSupported),
+        gpuTerrain: gpu && packet.terrain !== undefined };
     },
     get fallbackReason() { return fallbackReason; },
     lost,
@@ -161,12 +196,22 @@ export async function createSceneRenderer(initialCanvas, packet, options = {}) {
       await fence;
       return timed;
     },
+    updateTerrain(chunks) {
+      ensureLive();
+      if (drawing) throw new Error('Wait for command submission before editing terrain');
+      if (!active || packet.terrain === undefined) throw new Error('This renderer has no terrain table');
+      const updates = terrainEdits(chunks, terrain);
+      if (updates.length) active.stageTerrain(updates);
+      for (const chunk of updates) terrain.set(chunk.id, chunk);
+      return updates.length;
+    },
     simulateLoss() { active?.device?.destroy(); },
     dispose() {
       if (disposed) return;
       disposed = true;
       active?.close();
       active = undefined;
+      terrain.clear();
       fences.length = 0;
       lostResolve({ reason: 'disposed' });
     },

@@ -30,7 +30,7 @@ const palette = Array.from({ length: 6 }, (_, direction) => colors.slice(1).flat
   Array.from({ length: 4 }, (_, level) => `vec4f(${material.map(channel => Math.fround(channel * brightness(direction, level))).join(', ')}, 1.0)`),
 )).flat();
 
-const compactSource = quads => cameraSource + /* wgsl */ `
+export const compactTerrainShader = (projection, quads) => projection + /* wgsl */ `
 struct Chunk {
   origin: vec3f,
   side: u32,
@@ -108,9 +108,9 @@ export async function createRenderer(device, { width, height, greedy = false }) 
     });
   }
   const [compact, expanded, greedyQuads] = await Promise.all([
-    pipeline(compactSource(false), [cameraLayout, faceLayout], []),
+    pipeline(compactTerrainShader(cameraSource, false), [cameraLayout, faceLayout], []),
     pipeline(expandedSource, [cameraLayout], extraAttributes),
-    greedy ? pipeline(compactSource(true), [cameraLayout, faceLayout], []) : null,
+    greedy ? pipeline(compactTerrainShader(cameraSource, true), [cameraLayout, faceLayout], []) : null,
   ]);
   const target = device.createTexture({
     size: { width, height }, format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
