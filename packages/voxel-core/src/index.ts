@@ -1,4 +1,5 @@
 export * from './types.js';
+export type * from './runtime-contracts.js';
 export * from './rig-motion.js';
 export * from './character-asset.js';
 export * from './character-animation.js';

@@ -9,14 +9,14 @@ import type { StandardMaterial } from '@babylonjs/core/Materials/standardMateria
 import '@babylonjs/core/Meshes/instancedMesh.js';
 import '@babylonjs/core/Meshes/thinInstanceMesh.js';
 import type { Scene } from '@babylonjs/core/scene.js';
-import { collectRigMeshes, createCharacterAssetTemplate, sampleCharacterClip, type CharacterMaterialOverrides,
+import { collectRigMeshes, createCharacterAssetTemplate, createPackedCharacterPoses, sampleCharacterClip, type CharacterMaterialOverrides,
   type CompiledCharacterAsset } from '@voxkera/voxel-babylon';
 import { modelFingerprint, modelGeometryStats } from './model-geometry-stats.js';
 import { createPoseBuffer } from './pose-buffer.js';
 
 export type InstanceBackend = 'mesh' | 'instance' | 'thin';
 export type PoseUpdates = 'full' | 'dirty' | 'visible';
-type PoseFrame = { sparse?: boolean; planes?: readonly Plane[] };
+type PoseFrame = { sparse?: boolean; moving?: boolean; planes?: readonly Plane[] };
 type Target = { actor: number; part: string } | { actors: number[]; part: string };
 const unit = Vector3.One();
 const emptyPose = new Map<string, never>();
@@ -27,7 +27,8 @@ const emptyPose = new Map<string, never>();
  * overrides. Individual meshes share their source geometry just like game clones.
  */
 export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset, mode: InstanceBackend,
-  positions: readonly Vector3[], splitPalette: boolean, updates: PoseUpdates = 'full') {
+  positions: readonly Vector3[], splitPalette: boolean, updates: PoseUpdates = 'full', packed = false) {
+  if (packed && (mode !== 'thin' || updates !== 'dirty')) throw new Error('Packed poses require dirty thin instances');
   const template = createCharacterAssetTemplate(scene, asset);
   const recipe = asset.recipe;
   const alternatives: CharacterMaterialOverrides = { palette: { [recipe.palette[0].id]: { tint: [.34, .70, 1], emissive: [.20, .06, .02],
@@ -56,13 +57,22 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
   const scale = normalized.unitsPerVoxel;
   const center = Vector3.FromArray(normalized.sourceBounds.min).add(Vector3.FromArray(normalized.sourceBounds.max)).scale(-.5 * scale);
   const groups = sources.map((_, group) => positions.flatMap((_, actor) => actor % sources.length === group ? [actor] : []));
+  const poseStore = packed ? createPackedCharacterPoses(recipe, positions.length) : undefined;
+  const parts = order.map(({ id, parent, pivot }, ordinal) => {
+    const rest = Vector3.FromArray(pivot);
+    if (parent) rest.subtractInPlace(Vector3.FromArray(definitions.get(parent)!.pivot));
+    return { id, parent, rest, depthBias: ordinal * .00001,
+      fromPivot: Matrix.Translation(-pivot[0], -pivot[1], -pivot[2]),
+      ordinal: poseStore?.partIndex(id) };
+  });
   const actors = positions.map((position, actor) => {
     const group = actor % sources.length;
     const cohort = sources[group];
     const normalization = Matrix.Scaling(scale, scale, scale);
     normalization.setTranslation(position.add(center));
-    const bones = new Map(order.map((part, ordinal) => {
-      const { id, pivot, parent } = part;
+    const handle = poseStore?.spawn(normalization);
+    const bones = poseStore ? undefined : new Map(parts.map(part => {
+      const { id } = part;
       const source = cohort.get(id);
       let visual: AbstractMesh | undefined;
       if (source && mode !== 'thin') {
@@ -70,13 +80,11 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
         visual.isVisible = visual.isPickable = true;
         targetMeshes.set(visual, { actor, part: id });
       }
-      const rest = Vector3.FromArray(pivot);
-      if (parent) rest.subtractInPlace(Vector3.FromArray(definitions.get(parent)!.pivot));
-      return [id, { parent, rest, source, visual, depthBias: ordinal * .00001, world: new Matrix(), rendered: new Matrix(),
-        sent: source && mode === 'thin' && updates !== 'full' ? new Matrix() : undefined,
-        fromPivot: Matrix.Translation(-pivot[0], -pivot[1], -pivot[2]) }];
+      return [id, { ...part, source, visual, world: new Matrix(), rendered: new Matrix(),
+        sent: source && mode === 'thin' && updates !== 'full' ? new Matrix() : undefined }];
     }));
-    return { position, normalization, bones, index: groups[group].indexOf(actor), phase: actor * .017 };
+    return { position, normalization, bones, handle, group, index: Math.floor(actor / sources.length),
+      phase: actor * .017, dx: 0, dy: 0 };
   });
   const batches = new Map<Mesh, ReturnType<typeof createPoseBuffer>>();
   if (mode === 'thin') {
@@ -100,16 +108,20 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
     ...socket, local: Matrix.Translation(...socket.position.map((value, i) => value - definitions.get(socket.part)!.pivot[i]) as [number, number, number]),
   }));
   const local = new Matrix(), rotation = new Quaternion(), translation = new Vector3();
+  const packedWorld = new Matrix(), packedRendered = new Matrix();
+  const packedVisuals = sources.map(source => parts.flatMap(part => {
+    const mesh = source.get(part.id);
+    return mesh ? [{ ...part, buffer: batches.get(mesh)! }] : [];
+  }));
   const clip = recipe.clips.reduce<(typeof recipe.clips)[number] | undefined>(
     (best, item) => !best || item.tracks.length > best.tracks.length ? item : best, undefined);
   const motionRadius = (() => {
     const path = new Map<string, number>();
     let longest = 0;
-    for (const { id, parent, pivot } of order) {
+    for (const [i, { id, parent, pivot }] of order.entries()) {
       const shift = clip?.tracks.find(track => track.part === id)?.keys.reduce((maximum, key) =>
         Math.max(maximum, Math.hypot(...key.translation)), 0) ?? 0;
-      const rest = actors[0].bones.get(id)!.rest.length();
-      const chain = (parent ? path.get(parent)! : 0) + rest + shift;
+      const chain = (parent ? path.get(parent)! : 0) + parts[i].rest.length() + shift;
       path.set(id, chain);
       const box = sources[0].get(id)?.getBoundingInfo().boundingBox;
       if (!box) continue;
@@ -126,28 +138,50 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
 
   function pose(seconds: number | null, frame: PoseFrame = {}) {
     const workAt = performance.now();
-    for (const [index, actor] of actors.entries()) {
+    if (frame.moving) for (const actor of actors) {
+      const phase = (seconds ?? 0) * 2 + actor.phase;
+      actor.dx = Math.sin(phase) * .17;
+      actor.dy = Math.cos(phase) * .09;
+      actor.normalization.setTranslationFromFloats(actor.position.x + center.x + actor.dx,
+        actor.position.y + center.y + actor.dy, actor.position.z + center.z);
+      if (poseStore) poseStore.setRoot(actor.handle!, actor.normalization);
+    }
+    if (poseStore) {
+      for (const [index, actor] of actors.entries()) {
+        poseStore.sample(actor.handle!, seconds === null ? null : clip?.id ?? null,
+          seconds === null ? 0 : clipTime(seconds, index, !!frame.sparse));
+      }
+      poseStore.flush();
+    } else for (const [index, actor] of actors.entries()) {
       const sampled = seconds === null || !clip ? emptyPose
         : new Map(sampleCharacterClip(clip, clipTime(seconds, index, !!frame.sparse)).map(track => [track.part, track]));
-      for (const [id, bone] of actor.bones) {
+      for (const [id, bone] of actor.bones!) {
         const track = sampled.get(id);
         translation.copyFrom(bone.rest);
         if (track) translation.addInPlaceFromFloats(...track.translation);
         const [pitch, yaw, roll] = track?.rotation ?? [0, 0, 0];
         Quaternion.RotationYawPitchRollToRef(yaw, pitch, roll, rotation);
         Matrix.ComposeToRef(unit, rotation, translation, local);
-        local.multiplyToRef(bone.parent ? actor.bones.get(bone.parent)!.world : actor.normalization, bone.world);
+        local.multiplyToRef(bone.parent ? actor.bones!.get(bone.parent)!.world : actor.normalization, bone.world);
       }
     }
     const posedAt = performance.now();
     let skippedActors = 0, skippedSlots = 0;
-    for (const actor of actors) {
+    if (poseStore) for (const actor of actors) {
+      for (const part of packedVisuals[actor.group]) {
+        if (!poseStore.isPartDirty(actor.handle!, part.ordinal!)) continue;
+        poseStore.copyPartMatrix(actor.handle!, part.ordinal!, packedWorld);
+        part.fromPivot.multiplyToRef(packedWorld, packedRendered);
+        packedRendered.addTranslationFromFloats(0, 0, part.depthBias);
+        part.buffer.writePacked(actor.index, packedRendered);
+      }
+    } else for (const actor of actors) {
       if (updates === 'visible' && frame.planes && !inside(actor.position, frame.planes)) {
         skippedActors++;
-        for (const bone of actor.bones.values()) if (bone.source) skippedSlots++;
+        for (const bone of actor.bones!.values()) if (bone.source) skippedSlots++;
         continue;
       }
-      for (const bone of actor.bones.values()) {
+      for (const bone of actor.bones!.values()) {
         if (!bone.source) continue;
         bone.fromPivot.multiplyToRef(bone.world, bone.rendered);
         // Resolve coplanar voxels consistently across draw order and batching.
@@ -165,13 +199,14 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
   }
 
   function pick(singleActor?: number) {
+    if (poseStore) for (const batch of batches.values()) batch.pickingMatrices();
     const result = [];
     for (let actor = 0; actor < actors.length; actor++) {
       if (singleActor !== undefined && actor !== singleActor) continue;
-      const { position } = actors[actor];
+      const { position, dx, dy: motionY } = actors[actor];
       // Vertical sweep through projected centers avoids selecting only one part.
       for (const dy of [0, -.18, .18]) {
-        const hit = scene.pickWithRay(new Ray(new Vector3(position.x + .0071, position.y + dy + .0113, 5), new Vector3(0, 0, -1), 10),
+        const hit = scene.pickWithRay(new Ray(new Vector3(position.x + dx + .0071, position.y + motionY + dy + .0113, 5), new Vector3(0, 0, -1), 10),
           mesh => targetMeshes.has(mesh));
         if (!hit?.hit || !hit.pickedMesh) { result.push(null); continue; }
         const id = targetMeshes.get(hit.pickedMesh)!;
@@ -190,19 +225,30 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
     const oracle = sourceActors[0];
     const actor = actors[index];
     oracle.root.position.copyFrom(actor.position);
+    oracle.root.position.addInPlaceFromFloats(actor.dx, actor.dy, 0);
     if (seconds === null || !clip) oracle.resetPose();
     else oracle.sampleClip(clip.id, clipTime(seconds, index, sparse));
     let error = 0;
     const compare = (actual: Matrix, expected: Matrix) => {
       for (let i = 0; i < 16; i++) error = Math.max(error, Math.abs(actual.m[i] - expected.m[i]));
     };
-    for (const [id, node] of oracle.parts) compare(actor.bones.get(id)!.world, node.computeWorldMatrix(true));
-    for (const socket of socketMatrices) compare(socket.local.multiply(actor.bones.get(socket.part)!.world),
-      oracle.sockets.get(socket.id)!.computeWorldMatrix(true));
+    for (const [id, node] of oracle.parts) {
+      if (poseStore) poseStore.copyPartMatrix(actor.handle!, poseStore.partIndex(id)!, packedWorld);
+      compare(actor.bones?.get(id)!.world ?? packedWorld, node.computeWorldMatrix(true));
+    }
+    for (const socket of socketMatrices) {
+      if (poseStore) poseStore.copySocketMatrix(actor.handle!, socket.id, packedWorld);
+      else socket.local.multiplyToRef(actor.bones!.get(socket.part)!.world, packedWorld);
+      compare(packedWorld, oracle.sockets.get(socket.id)!.computeWorldMatrix(true));
+    }
     for (const mesh of collectRigMeshes(oracle.root)) {
-      const bone = actor.bones.get(mesh.parent!.name)!;
-      const rendered = bone.visual?.getWorldMatrix() ?? bone.source!.thinInstanceGetWorldMatrices()[actor.index];
-      compare(rendered, mesh.computeWorldMatrix(true).clone().addTranslationFromFloats(0, 0, bone.depthBias));
+      const id = mesh.parent!.name;
+      const bone = actor.bones?.get(id);
+      const source = sources[actor.group].get(id)!;
+      const rendered = bone?.visual?.getWorldMatrix() ??
+        (poseStore ? batches.get(source)!.pickingMatrices() : source.thinInstanceGetWorldMatrices())[actor.index];
+      const depthBias = bone?.depthBias ?? parts.find(part => part.id === id)!.depthBias;
+      compare(rendered, mesh.computeWorldMatrix(true).clone().addTranslationFromFloats(0, 0, depthBias));
     }
     return error;
   }
@@ -219,7 +265,8 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
     }),
     stats: () => ({ ...modelGeometryStats(collectRigMeshes(sourceActors[0].root)), visualObjects: targetMeshes.size,
       thinSlots: [...batches.keys()].reduce((n, mesh) => n + mesh.thinInstanceCount, 0), motionRadius,
-      matrixBytes: [...batches.keys()].reduce((n, mesh) => n + mesh.thinInstanceCount * 64, 0) }),
+      matrixBytes: [...batches.keys()].reduce((n, mesh) => n + mesh.thinInstanceCount * 64, 0),
+      poseStorageBytes: poseStore?.storageBytes }),
     dispose() {
       for (const mesh of batches.keys()) {
         const matrix = mesh.getVertexBuffer('world0')!.getWrapperBuffer();

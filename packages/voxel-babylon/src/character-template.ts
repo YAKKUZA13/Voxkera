@@ -9,8 +9,8 @@ import type { RuntimePreparation } from './runtime-model-work.js';
 import { computeGreedyGeometry, partitionVoxelMaterials, type CompiledCharacterAsset } from '@voxkera/voxel-core';
 import { applyGreedyGeometry } from './voxel-geometry.js';
 import { createCharacterRigHandle } from './character-rig-handle.js';
-import { applyCharacterSurfaces, composeCharacterOverrides, createCharacterSurfaces, snapshotCharacterOverrides, type CharacterSurfaces } from './character-surfaces.js';
-import type { CharacterBounds, CharacterGeometryMetadata, CharacterInstantiateOptions, CharacterTemplate, CharacterTemplateOptions, CharacterVector } from './character-types.js';
+import { applyCharacterSurfaces, buildCharacterSurfaces, composeCharacterOverrides, createCharacterSurfaces, snapshotCharacterOverrides, type CharacterSurfaces } from './character-surfaces.js';
+import type { CharacterBounds, CharacterGeometryMetadata, CharacterInstance, CharacterInstantiateOptions, CharacterTemplate, CharacterTemplateOptions, CharacterVector } from './character-types.js';
 
 const vector = (values: number[]): CharacterVector => Object.freeze([...values]) as unknown as CharacterVector;
 const bounds = (min: number[], max: number[]): CharacterBounds => Object.freeze({ min: vector(min), max: vector(max) });
@@ -20,7 +20,29 @@ type TemplateTiming = { cloneMs: number; meshingMs: number; partitionMs: number;
 type Rig = Parameters<typeof createCharacterRigHandle>[0] & Pick<CompiledCharacterAsset['recipe'], 'id' | 'palette'>;
 const templateScenes = new WeakMap<CharacterTemplate, Scene>();
 const footprints = new WeakMap<CharacterTemplate, CharacterTemplateFootprint>();
+const stagedFactories = new WeakMap<CharacterTemplate,
+  (options: CharacterInstantiateOptions) => Generator<void, CharacterInstance>>();
 export const characterTemplateScene = (template: CharacterTemplate) => templateScenes.get(template);
+
+export async function stageCharacterInstance(template: CharacterTemplate, options: CharacterInstantiateOptions = {},
+  signal: AbortSignal, submit: (work: () => void) => void | Promise<void>) {
+  const factory = stagedFactories.get(template);
+  if (!factory) throw new TypeError('Expected a Voxkera character template');
+  const steps = factory(options);
+  let state: IteratorResult<void, CharacterInstance> | undefined;
+  try {
+    do {
+      const wait = submit(() => { state = steps.next(); });
+      if (wait) await wait;
+      signal.throwIfAborted();
+    } while (!state?.done);
+    return state.value;
+  } catch (error) {
+    if (state?.done) state.value.dispose();
+    else steps.return(undefined as never);
+    throw error;
+  }
+}
 
 export interface CharacterTemplateFootprint {
   readonly geometryBytes: number;
@@ -168,14 +190,23 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
   const observer = scene.onDisposeObservable.addOnce(close);
   const isOpaque = () => surfaces.multi.subMaterials.every(material => material?.alpha === 1);
   let sharedNativeReferences = 0;
-  function spawn(instanceOptions: CharacterInstantiateOptions, instanced: boolean) {
+  function* buildInstance(instanceOptions: CharacterInstantiateOptions, instanced: boolean, staged: boolean):
+    Generator<void, { handle: CharacterInstance; renderMeshes: AbstractMesh[] }> {
       if (closed || scene.isDisposed) throw new Error('Character template has been disposed');
       const overrides = instanceOptions.materials === undefined ? undefined : snapshotCharacterOverrides(instanceOptions.materials, rig.palette);
       let owned: CharacterSurfaces | undefined;
       const visuals: Mesh[] = [];
       const renderMeshes: AbstractMesh[] = [];
       const root = new TransformNode(`${rig.id}:instance`, scene);
-      let counted = false;
+      if (staged) root.setEnabled(false);
+      references++;
+      if (instanced) sharedNativeReferences++;
+      root.onDisposeObservable.addOnce(() => {
+        if (instanced) sharedNativeReferences--;
+        owned?.dispose(); owned = undefined;
+        references--; release();
+      });
+      let completed = false;
       try {
         const norm = new TransformNode(`${rig.id}:normalized`, scene); norm.parent = root;
         norm.scaling.setAll(metadata.unitsPerVoxel); norm.position.set(...offset as [number, number, number]);
@@ -198,11 +229,13 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
             mesh.setEnabled(true); mesh.position.set(...definition.pivot.map(v => -v) as [number, number, number]);
             mesh.isPickable = false;
           }
+          if (staged) yield;
         }
         for (const definition of rig.parts) {
           const parent = definition.parent ? definitions.get(definition.parent) : undefined, node = parts.get(definition.id)!;
           node.parent = parent ? parts.get(parent.id)! : norm;
           node.position.set(...definition.pivot.map((v, i) => v - (parent?.pivot[i] ?? 0)) as [number, number, number]);
+          if (staged) yield;
         }
         const clearMaterialOverrides = () => {
           visuals.forEach(mesh => { mesh.material = surfaces.multi; }); owned?.dispose(); owned = undefined;
@@ -215,22 +248,20 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
           visuals.forEach(mesh => { mesh.material = replacement.multi; });
           owned = replacement;
         };
-        if (overrides) setMaterialOverrides(overrides);
-        references++; counted = true;
-        if (instanced) sharedNativeReferences++;
-        const handle = createCharacterRigHandle(rig, root, parts, metadata, { setMaterialOverrides, clearMaterialOverrides }, () => {
-          if (instanced) sharedNativeReferences--;
-          owned?.dispose(); owned = undefined; references--; release();
-        });
+        if (overrides && staged) {
+          const combined = composeCharacterOverrides(sharedOverrides, overrides, rig.palette);
+          owned = yield* buildCharacterSurfaces(scene, `${rig.id}:instance`, rig.palette, combined, true);
+          for (const mesh of visuals) { mesh.material = owned.multi; yield; }
+        } else if (overrides) setMaterialOverrides(overrides);
+        const handle = createCharacterRigHandle(rig, root, parts, metadata, { setMaterialOverrides, clearMaterialOverrides }, () => {});
+        completed = true;
         return { handle, renderMeshes };
-      } catch (error) {
-        root.dispose(false, false); owned?.dispose();
-        if (counted) {
-          if (instanced) sharedNativeReferences--;
-          references--; release();
-        }
-        throw error;
-      }
+      } finally { if (!completed) root.dispose(false, false); }
+  }
+  function spawn(instanceOptions: CharacterInstantiateOptions, instanced: boolean) {
+    const result = buildInstance(instanceOptions, instanced, false).next();
+    if (!result.done) throw new Error('Synchronous character construction yielded');
+    return result.value;
   }
   const template: CharacterTemplate = {
     metadata, paletteIds,
@@ -255,5 +286,6 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
     dispose() { scene.onDisposeObservable.remove(observer); close(); },
   };
   templateScenes.set(template, scene);
+  stagedFactories.set(template, function* (options) { return (yield* buildInstance(options, false, true)).handle; });
   return template;
 }

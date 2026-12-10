@@ -11,7 +11,7 @@ import { root } from './lib.mjs';
 
 const { values } = parseArgs({ options: {
   cycles: { type: 'string' }, channel: { type: 'string' }, software: { type: 'boolean' }, output: { type: 'string' },
-  terrain: { type: 'boolean' },
+  terrain: { type: 'boolean' }, 'gpu-memory': { type: 'boolean' },
 } });
 const cycles = Number(values.cycles ?? 1000);
 assert.ok(Number.isSafeInteger(cycles) && cycles > 0);
@@ -84,7 +84,7 @@ async function relayProbe(browser, policy) {
   const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
-  const memory = await createBrowserMemoryProbe(browser, page);
+  const memory = await createBrowserMemoryProbe(browser, page, { gpuMemory: values['gpu-memory'] });
   try {
     await page.goto(urls(policy));
     await ready(page);
@@ -213,7 +213,7 @@ async function terrainProbe(browser) {
     preview: { host: '127.0.0.1', port: 0 } });
   const page = await browser.newPage({ viewport: { width: 800, height: 600 } });
   const workers = await workerProbe(page);
-  const memory = await createBrowserMemoryProbe(browser, page);
+  const memory = await createBrowserMemoryProbe(browser, page, { gpuMemory: values['gpu-memory'] });
   const url = `http://127.0.0.1:${server.httpServer.address().port}/?terrain-benchmark=1&terrain-diagnostics=1&mesh-backend=transfer-scratch&mesh-workers=2`;
   const sample = async () => ({
     owned: await page.evaluate(() => ({

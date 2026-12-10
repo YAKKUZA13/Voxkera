@@ -8,8 +8,7 @@ worker.onmessage = ({ data: { id, source, roles, maxPreparedBytes } }) => {
   try {
     const beganAt = performance.timeOrigin + performance.now();
     const prepared = prepareRuntimeModel(source, maxPreparedBytes, roles);
-    const buffers = prepared.parts.flatMap(({ positions, normals, colors, indices }) =>
-      [positions.buffer, normals.buffer, colors.buffer, indices.buffer]);
+    const buffers = prepared.parts.map(part => part.positions.buffer);
     worker.postMessage({ id, prepared, beganAt, sentAt: performance.timeOrigin + performance.now() }, buffers);
     if (buffers.some(buffer => buffer.byteLength !== 0)) throw new Error('Runtime buffer ownership did not transfer');
   } catch (error) {

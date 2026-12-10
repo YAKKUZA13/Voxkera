@@ -32,6 +32,17 @@ jobs:
       - run: npm run benchmark:scheduler -- --smoke --software --workers=2
       - run: npm run benchmark:soak -- --smoke --software
       - run: npm run smoke:browser
+      - run: node --import tsx research/h23/run-contracts.mjs --output=artifacts/architecture/h23
+      - run: npx playwright install chrome
+        if: runner.os == 'Linux'
+      - run: node --import tsx scripts/smoke-model-diagnostics.mjs
+        if: runner.os == 'Linux'
+      - run: npm --workspace @voxkera/example-terrain run build -- --base=/terrain/
+      - run: node research/h27/run.mjs --smoke --channel=chromium --angle=swiftshader --scenarios=W0,W2,W6,W7 --output=artifacts/architecture/h27
+      - run: npx playwright install --with-deps firefox
+        if: runner.os == 'Linux'
+      - run: node research/h27/run.mjs --smoke --browser=firefox --scenarios=W0,W2,W6,W7 --output=artifacts/architecture/h27-firefox
+        if: runner.os == 'Linux'
       - uses: actions/upload-artifact@v6
         if: always()
         with:

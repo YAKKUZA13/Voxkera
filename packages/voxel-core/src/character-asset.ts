@@ -1,5 +1,6 @@
 import {
-  characterShapeBounds, validateCharacterRecipe,
+  characterShapeBounds, loadCharacterRecipe, validateCharacterRecipe,
+  type CharacterRecipeResult,
   type CharacterAssetIssue, type CharacterRecipeV1,
 } from '@voxkera/engine-recipe';
 import type { CharacterDef, PartNode } from './voxel-parts-types.js';
@@ -16,7 +17,17 @@ export type CharacterAssetResult =
 
 /** Validates before allocating voxels; no app/renderer, IO, eval or random state. */
 export function compileCharacterAsset(input: unknown): CharacterAssetResult {
-  const parsed = validateCharacterRecipe(input);
+  return compileValidated(validateCharacterRecipe(input));
+}
+
+/** Parses and validates a recipe once. Preflight can check runtime roles before allocating voxels. */
+export function compileCharacterAssetText(source: string, preflight?: (recipe: CharacterRecipeV1) => void): CharacterAssetResult {
+  const parsed = loadCharacterRecipe(source);
+  if (parsed.ok) preflight?.(parsed.recipe);
+  return compileValidated(parsed);
+}
+
+function compileValidated(parsed: CharacterRecipeResult): CharacterAssetResult {
   if (!parsed.ok) return parsed;
   const { recipe } = parsed;
   const palette = new Map(recipe.palette.map(entry => [entry.id, entry.color]));

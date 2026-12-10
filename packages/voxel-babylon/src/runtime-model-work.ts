@@ -1,21 +1,17 @@
-import { loadCharacterRecipe } from '@voxkera/engine-recipe';
-import { compileCharacterAsset, computeGreedyGeometry, partitionVoxelMaterials } from '@voxkera/voxel-core';
+import { compileCharacterAssetText, computeGreedyGeometry, packVoxelMaterialIndices,
+  type PreparedGeometryBuffers, type VoxelMaterialRange } from '@voxkera/voxel-core';
 import { RuntimeModelQuotaError } from './runtime-model-quota.js';
 
 export type RuntimeRoles = { clips: readonly string[]; sockets: readonly string[] };
-type PreparedPart = { name: string; positions: Float32Array<ArrayBuffer>; normals: Float32Array<ArrayBuffer>;
-  colors: Float32Array<ArrayBuffer>; indices: Uint16Array<ArrayBuffer> | Uint32Array<ArrayBuffer>;
-  ranges: ReturnType<typeof partitionVoxelMaterials>['ranges'] };
+type PreparedPart = PreparedGeometryBuffers & { name: string; ranges: VoxelMaterialRange[] };
 
 export function prepareRuntimeModel(source: Uint8Array<ArrayBuffer>, maxPreparedBytes: number, roles?: RuntimeRoles) {
   const startedAt = performance.now();
-  const parsed = loadCharacterRecipe(new TextDecoder('utf-8', { fatal: true }).decode(source));
-  if (!parsed.ok) throw new Error(JSON.stringify(parsed.errors));
-  if (roles) {
-    for (const id of roles.clips) if (!parsed.recipe.clips.some(clip => clip.id === id)) throw new Error(`Missing runtime clip ${id}`);
-    for (const id of roles.sockets) if (!parsed.recipe.sockets.some(socket => socket.id === id)) throw new Error(`Missing runtime socket ${id}`);
-  }
-  const compiled = compileCharacterAsset(parsed.recipe);
+  const compiled = compileCharacterAssetText(new TextDecoder('utf-8', { fatal: true }).decode(source), recipe => {
+    if (!roles) return;
+    for (const id of roles.clips) if (!recipe.clips.some(clip => clip.id === id)) throw new Error(`Missing runtime clip ${id}`);
+    for (const id of roles.sockets) if (!recipe.sockets.some(socket => socket.id === id)) throw new Error(`Missing runtime socket ${id}`);
+  });
   if (!compiled.ok) throw new Error(JSON.stringify(compiled.errors));
   const compileMs = performance.now() - startedAt;
   const { id, palette, clips, sockets } = compiled.asset.recipe;
@@ -44,17 +40,23 @@ export function prepareRuntimeModel(source: Uint8Array<ArrayBuffer>, maxPrepared
     const geometry = computeGreedyGeometry(part.voxels, false);
     const packedAt = performance.now();
     meshMs += packedAt - meshStarted;
-    const { indices: ordered, ranges } = partitionVoxelMaterials(geometry);
     const wide = geometry.positions.length / 3 > 65536;
-    const bytes = 4 * (geometry.positions.length + geometry.normals.length + geometry.colors.length) + ordered.length * (wide ? 4 : 2);
+    const normalOffset = geometry.positions.length * Float32Array.BYTES_PER_ELEMENT;
+    const colorOffset = normalOffset + geometry.normals.length * Float32Array.BYTES_PER_ELEMENT;
+    const indexOffset = colorOffset + geometry.colors.length * Float32Array.BYTES_PER_ELEMENT;
+    const bytes = indexOffset + geometry.indices.length * (wide ? 4 : 2);
+    checkQuota(geometryBytes + bytes + metadataReservation);
+    const buffer = new ArrayBuffer(bytes);
+    const indexView = wide ? new Uint32Array(buffer, indexOffset) : new Uint16Array(buffer, indexOffset);
+    const { indices, ranges } = packVoxelMaterialIndices(geometry, true, indexView);
     metadataReservation += 1 + encoder.encode(JSON.stringify({ name: part.name, ranges })).byteLength;
     checkQuota(geometryBytes + bytes + metadataReservation);
-    const positions = Float32Array.from(geometry.positions), normals = Float32Array.from(geometry.normals);
-    const colors = Float32Array.from(geometry.colors);
-    const indices = wide ? new Uint32Array(ordered.length) : new Uint16Array(ordered.length);
-    for (let i = 0; i < ordered.length; i += 3) {
-      indices[i] = ordered[i]; indices[i + 1] = ordered[i + 2]; indices[i + 2] = ordered[i + 1];
-    }
+    const positions = new Float32Array(buffer, 0, geometry.positions.length);
+    const normals = new Float32Array(buffer, normalOffset, geometry.normals.length);
+    const colors = new Float32Array(buffer, colorOffset, geometry.colors.length);
+    positions.set(geometry.positions);
+    normals.set(geometry.normals);
+    colors.set(geometry.colors);
     geometryBytes += bytes;
     parts.push({ name: part.name, positions, normals, colors, indices, ranges });
     packMs += performance.now() - packedAt;
