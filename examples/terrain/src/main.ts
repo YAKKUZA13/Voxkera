@@ -42,7 +42,7 @@ const gl = engine.webGLVersion === 2 && (useRanges || query.get('terrain-benchma
 const rangeGL = useRanges ? gl : null;
 const visibilityCooldown = query.get('visibility-cooldown') === '2' ? 2 : 0;
 const requestedUpdate = query.get('mesh-update');
-const updateMode = requestedUpdate === 'full' || requestedUpdate === 'brick' || requestedUpdate === 'mask'
+const updateMode = requestedUpdate === 'full' || requestedUpdate === 'brick' || requestedUpdate === 'mask' || requestedUpdate === 'hybrid'
   ? requestedUpdate : 'chunk';
 const mesher = createTerrainMesher(parseTerrainBackend(query.get('mesh-backend')),
   query.get('mesh-workers') === '2' ? 2 : 4);
@@ -424,6 +424,11 @@ function terrainUpdates() {
       const schedule = (id: number) => priority(id, edits), nextFrame = () => yieldFrame(signal);
       const fine = mesher.build(current, ids, nextFrame, signal, id => {
         const previous = published.get(id);
+        if (updateMode === 'hybrid' && previous) {
+          const planes = current.dirtyPlanes(id, previous.epoch);
+          const planeCount = planes?.reduce((total, axis) => total + axis.length, 0) ?? 0;
+          return planeCount >= .35 * 3 * (current.regionSide + 1) ? undefined : planes;
+        }
         return previous && current.dirtyPlanes(id, previous.epoch);
       }, schedule);
       const step = lodStep;
@@ -448,7 +453,10 @@ async function reset(fixture: Fixture, side: ChunkSide = 16, seed = 417, count =
   clear();
   lodStep = step;
   forceDetail = 'auto';
-  world = makeWorld(side, fixture, seed, count, { columns, regionSide: updateMode === 'brick' ? 8 : side, trackPlanes: updateMode === 'mask' });
+  world = makeWorld(side, fixture, seed, count, {
+    columns, regionSide: updateMode === 'brick' ? 8 : side,
+    trackPlanes: updateMode === 'mask' || updateMode === 'hybrid',
+  });
   const worldReadyAt = performance.now();
   camera.alpha = -Math.PI / 2;
   camera.beta = .95;

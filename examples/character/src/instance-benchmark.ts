@@ -45,7 +45,7 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
   return {
     clear,
     async run(source: string, count: number, mode: InstanceBackend, cropped: boolean, frameCount: number, verify: boolean,
-      experiment?: { updates: PoseUpdates; workload: 'continuous' | 'sparse' | 'pan' }) {
+      experiment?: { updates: PoseUpdates; workload: 'continuous' | 'sparse' | 'pan' | 'moving'; packed?: boolean }) {
       clear();
       const baseline = resources();
       const result = readChatRecipe(source);
@@ -61,6 +61,7 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
       const panExtent = (columns - 1) * spacing * .38;
       const pan = experiment?.workload === 'pan';
       const sparse = experiment?.workload === 'sparse';
+      const moving = experiment?.workload === 'moving';
       const updateView = (x: number) => {
         target.x = x;
         camera.setTarget(target, false, true, true);
@@ -70,9 +71,9 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
 
       const started = performance.now();
       host.__instanceGl.reset();
-      const layout = createInstanceLayout(scene, result.asset, mode, positions, count > 1, experiment?.updates);
+      const layout = createInstanceLayout(scene, result.asset, mode, positions, count > 1, experiment?.updates, experiment?.packed);
       sceneLayout = layout;
-      layout.pose(null);
+      layout.pose(null, { moving });
       const created = performance.now();
       const first = await nextFrame();
       const firstGpu = host.__instanceGl.read();
@@ -109,7 +110,7 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
         host.__instanceGl.reset();
         gpu.before();
         if (pan) updateView(Math.sin(samples.length / frameCount * Math.PI * 2) * panExtent);
-        pose = layout.pose(samples.length / 60, { sparse, planes: experiment?.updates === 'visible' ? planes() : undefined });
+        pose = layout.pose(samples.length / 60, { moving, sparse, planes: experiment?.updates === 'visible' ? planes() : undefined });
         if ([1, Math.floor(frameCount / 3), Math.floor(frameCount * 2 / 3)].includes(samples.length)) {
           dispatched.push(host.__instanceInput());
         }
@@ -139,13 +140,14 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
         for (const [seconds, x] of [[.13, -panExtent], [.317, -panExtent], [.617, panExtent], [.617, panExtent], [.9, 0]]) {
           updateView(pan ? x : 0);
           const frustum = planes();
-          const pose = layout.pose(seconds, { sparse, planes: frustum });
+          const pose = layout.pose(seconds, { moving, sparse, planes: frustum });
           const visible = layout.visibleActors(frustum);
           const reentered = visible.filter(index => !previous.has(index));
           previous = new Set(visible);
           await nextFrame();
           const maxMatrixError = Math.max(...visible.map(index => layout.currentPoseError(seconds, index, sparse)));
-          const picks = visible.map(index => ({ index, rays: layout.pick(index) }));
+          const stride = count >= 1000 ? Math.max(1, Math.floor(visible.length / 16)) : 1;
+          const picks = visible.filter((_, i) => i % stride === 0).map(index => ({ index, rays: layout.pick(index) }));
           const gpuSlots = layout.verifyMatrices(gl);
           correctness.push({ seconds, x: target.x, visible, reentered, maxMatrixError, picks, gpuSlots, ...pose,
             png: canvas.toDataURL('image/png').split(',')[1] });

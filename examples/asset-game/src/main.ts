@@ -4,6 +4,9 @@ import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
 import { Vector3, Matrix } from '@babylonjs/core/Maths/math.vector.js';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder.js';
+import { InstancedMesh } from '@babylonjs/core/Meshes/instancedMesh.js';
+import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents.js';
 import '@babylonjs/core/Culling/ray.js';
@@ -16,6 +19,7 @@ import { createTimestepTrace } from './timestep-trace.js';
 import './style.css';
 const get = <T extends HTMLElement>(id: string) => document.getElementById(id)! as T;
 const query = new URLSearchParams(location.search);
+const sharedCharacters = query.get('character-rendering') === 'instance';
 const trace = query.get('replay-trace') === '1' ? createReplayTrace() : undefined;
 const fixed = query.get('simulation') === 'fixed';
 const requestedRate = Number(query.get('frame-hz'));
@@ -41,7 +45,12 @@ for (const z of [-7.4,7.4]) box('edge',0,.12,z,19,.24,.2,dark);
 const pad = MeshBuilder.CreateCylinder('relay-pad', { diameter: 2.5, height: .1, tessellation: 8 }, scene); pad.position.set(relay.x,.05,relay.z); pad.material = burgundy; pad.isPickable = false;
 const indicators = [-.6,0,.6].map(x => box('relay-charge',x,.16,relay.z-1,.35,.18,.25,dark));
 for (const location of cellLocations) box('cell-pad',location.x,.06,location.z,1.3,.12,1.3,gold);
-type Actor = ReturnType<CharacterTemplate['instantiate']>;
+type Actor = ReturnType<CharacterTemplate['instantiate'] | CharacterTemplate['instantiateShared']>;
+const actorMeshes = (actor: Actor) => 'meshes' in actor ? actor.meshes : collectRigMeshes(actor.root);
+const geometry = (mesh: AbstractMesh) => mesh instanceof InstancedMesh ? mesh.sourceMesh.geometry :
+  mesh instanceof Mesh ? mesh.geometry : null;
+const spawnActor = (template: CharacterTemplate) =>
+  sharedCharacters ? template.instantiateShared() : template.instantiate();
 let family: AssetLease | undefined, coreFamily: AssetLease | undefined, actors: Actor[] = [], cores: (Actor | undefined)[] = [];
 const retiredActors: Actor[] = [], retiredFamilies: AssetLease[] = [], retiredTemplates: CharacterTemplate[] = [];
 const runtimeMode = query.get('game-test') === '1' ? query.get('runtime-model-pipeline') : null;
@@ -94,20 +103,20 @@ function round(next = family) {
   const nextActors: Actor[] = [], nextCores: Actor[] = [];
   try {
     for (let i = 0; i < 3; i++) {
-      const actor = next.template.instantiate();
+      const actor = spawnActor(next.template);
       nextActors.push(actor);
       actor.root.scaling.setAll(1.8);
       actor.root.position.set(i === 0 ? relay.x : i === 1 ? -7 : 7, .9, i === 0 ? relay.z : -3);
-      collectRigMeshes(actor.root).forEach(m => { stage.addMesh(m); m.isPickable = false; });
+      actorMeshes(actor).forEach(m => { stage.addMesh(m); m.isPickable = false; });
     }
     nextActors[1]!.play('scan');
     nextActors[2]!.play('flap');
     for (const p of cellLocations) {
-      const core = coreFamily.template.instantiate();
+      const core = spawnActor(coreFamily.template);
       nextCores.push(core);
       core.root.scaling.setAll(.75);
       core.root.position.set(p.x, .5, p.z);
-      collectRigMeshes(core.root).forEach(m => { stage.addMesh(m); m.isPickable = false; });
+      actorMeshes(core).forEach(m => { stage.addMesh(m); m.isPickable = false; });
     }
   } catch (error) {
     nextActors.forEach(retireActor);
@@ -374,8 +383,8 @@ window.addEventListener('pagehide', dispose, {once:true});
 if (query.get('game-test') === '1') Object.assign(window, { __relay: {
   state() {
     const point = actors[0]?.sockets.get('chest-effect'), anchor = game.carrying === null ? undefined : cores[game.carrying]?.sockets.get('anchor'); point?.computeWorldMatrix(true); anchor?.computeWorldMatrix(true);
-    const a = actors[0] && collectRigMeshes(actors[0].root), b = actors[1] && collectRigMeshes(actors[1].root);
-    return { sourceHash:family?.hash,position:{...game.position},carrying:game.carrying,delivered:[...game.delivered],won:game.won,instances:family?.template.liveInstances,geometryShared:a?.every((m,i)=>m.geometry===b?.[i]?.geometry),partCount:family?.partCount,frames:scene.getFrameId(),ready:!disposed && !contextLost && !retiredActors.length && !retiredFamilies.length && !retiredTemplates.length && scene.isReady(),point:point?.getAbsolutePosition().asArray(),anchor:anchor?.getAbsolutePosition().asArray(),animationTime,clip:currentClip,npcHead:actors[1]?.parts.get('head')?.rotation.asArray(),playerHead:actors[0]?.parts.get('head')?.rotation.asArray(),meshes:scene.meshes.length,nodes:scene.transformNodes.length,materials:scene.materials.length,geometries:scene.geometries.length,camera:{alpha:camera.alpha,beta:camera.beta},lastPick };
+    const a = actors[0] && actorMeshes(actors[0]), b = actors[1] && actorMeshes(actors[1]);
+    return { sourceHash:family?.hash,position:{...game.position},carrying:game.carrying,delivered:[...game.delivered],won:game.won,instances:family?.template.liveInstances,geometryShared:a?.every((m,i)=>b?.[i] && geometry(m)===geometry(b[i]!)),nativeInstances:actors.filter(actor => 'instanced' in actor && actor.instanced).length,partCount:family?.partCount,frames:scene.getFrameId(),ready:!disposed && !contextLost && !retiredActors.length && !retiredFamilies.length && !retiredTemplates.length && scene.isReady(),point:point?.getAbsolutePosition().asArray(),anchor:anchor?.getAbsolutePosition().asArray(),animationTime,clip:currentClip,npcHead:actors[1]?.parts.get('head')?.rotation.asArray(),playerHead:actors[0]?.parts.get('head')?.rotation.asArray(),meshes:scene.meshes.length,nodes:scene.transformNodes.length,materials:scene.materials.length,geometries:scene.geometries.length,camera:{alpha:camera.alpha,beta:camera.beta},lastPick };
   },
   project(x:number,z:number) { const r=canvas.getBoundingClientRect(),p=Vector3.Project(new Vector3(x,0,z),Matrix.Identity(),scene.getTransformMatrix(),camera.viewport.toGlobal(engine.getRenderWidth(),engine.getRenderHeight()));return{x:r.left+p.x*r.width/engine.getRenderWidth(),y:r.top+p.y*r.height/engine.getRenderHeight()}; },
   capture(size:number) { if (![64,128].includes(size)) throw new Error('Unsupported capture size'); const target=camera.target.clone(),height=camera.orthoTop!-camera.orthoBottom!; capturing=true;try{camera.target.set(game.position.x,1,game.position.z);stage.setViewHeight(3.5);engine.setSize(size,size);scene.render();return canvas.toDataURL('image/png');}finally{capturing=false;camera.target.copyFrom(target);engine.resize();stage.setViewHeight(height);} },

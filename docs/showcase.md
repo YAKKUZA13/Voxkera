@@ -1,5 +1,15 @@
 # Showcase captures
 
+## README gallery
+
+| Image in `docs/media/showcase/` | Source |
+|---|---|
+| `tower-first-descent.png` | Tower gameplay screenshot of a selected worker squad in First Descent |
+| `tower-mine-construction.png` | Tower gameplay screenshot of a mine under construction |
+| `pathofbydlo-crypt-of-ashes.png` | Crypt of Ashes combat captured from the PathOfBydlo production browser build using Voxkera 0.3.0 |
+
+## October 2026 capture archive
+
 Nine fresh browser screenshots, captured on 26 October 2026. These are actual WebGL frames, not generated mockups or imported reference artwork. Source workspaces: `D:\projeckt\Voxkera` and `D:\projeckt\Tower`. Capture servers owned fresh ephemeral ports, so an existing checkout could not substitute for the tested one.
 
 | Image in `docs/media/showcase/` | Source | Demonstrates |

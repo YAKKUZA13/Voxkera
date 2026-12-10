@@ -1,16 +1,13 @@
 import type { TerrainGeometry } from './mesh-payload.js';
 import type { Point } from './world.js';
+import type { PreparedGeometryBuffers } from '@voxkera/voxel-core';
 
 const MAGIC = 0x564f5801;
 const HEADER_BYTES = 64;
 
 export type Bounds = { min: Point; max: Point };
-export type MeshBuffers = {
+export type MeshBuffers = PreparedGeometryBuffers & {
   buffer: ArrayBuffer;
-  positions: Float32Array<ArrayBuffer>;
-  normals: Float32Array<ArrayBuffer>;
-  colors: Float32Array<ArrayBuffer>;
-  indices: Uint16Array<ArrayBuffer> | Uint32Array<ArrayBuffer>;
   materialIds: Uint16Array<ArrayBuffer>;
   bounds: Bounds;
 };

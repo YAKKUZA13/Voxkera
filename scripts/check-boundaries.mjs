@@ -23,7 +23,14 @@ for(const name of names) {
       let spec;
       if((ts.isImportDeclaration(node)||ts.isExportDeclaration(node))&&node.moduleSpecifier) spec=node.moduleSpecifier.text;
       else if(ts.isImportTypeNode(node))spec=node.argument.literal?.text;
-      else if(ts.isCallExpression(node)&&node.expression.kind===ts.SyntaxKind.ImportKeyword){assert.ok(ts.isStringLiteral(node.arguments[0]),'Computed import requires review');spec=node.arguments[0].text;}
+      else if(ts.isCallExpression(node)&&node.expression.kind===ts.SyntaxKind.ImportKeyword){
+        const argument=node.arguments[0];
+        // The Worker loads a V05 module supplied by the host application's backend configuration.
+        const wasmLoader=name==='voxel-babylon'&&path.basename(file)==='runtime-rust-kernel.ts'&&
+          ts.isIdentifier(argument)&&argument.text==='url';
+        assert.ok(ts.isStringLiteral(argument)||wasmLoader,`${file}: computed import requires review`);
+        if(ts.isStringLiteral(argument)) spec=argument.text;
+      }
       if(spec){
         assert.ok(!/(@tower\/|shared|client\/|server\/)/.test(spec),`${file}: reverse dependency ${spec}`);
         if(spec.startsWith('.')) {
