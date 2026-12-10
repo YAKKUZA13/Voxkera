@@ -45,15 +45,27 @@ export function makeCell(color: RGB, material: number): Cell {
   return { color, material, mergeBase: (colorKeyOf(color) * 65536 + material) * 8, accent: isAccentColor(color) };
 }
 
-export function mapField(voxels: readonly Voxel[]) {
-  const cells = new Map<string, Cell>();
+export function mapField(voxels: readonly Voxel[], bounds: VoxelBounds) {
+  const cells = new Map<number | string, Cell>();
+  const [minX, minY, minZ] = bounds.min;
+  const [width, height, depth] = bounds.size;
+  const keyOf = Number.isSafeInteger(bounds.volume) && bounds.volume > 0
+    ? (x: number, y: number, z: number) => {
+      const dx = x - minX, dy = y - minY, dz = z - minZ;
+      if (dx >= 0 && dx < width && dy >= 0 && dy < height && dz >= 0 && dz < depth &&
+          Number.isInteger(dx) && Number.isInteger(dy) && Number.isInteger(dz)) {
+        return dx + width * (dy + height * dz);
+      }
+      return `${x},${y},${z}`;
+    }
+    : (x: number, y: number, z: number) => `${x},${y},${z}`;
   for (const { x, y, z, color, material } of voxels) {
-    cells.set(`${Math.round(x)},${Math.round(y)},${Math.round(z)}`, makeCell(color, material ?? 0));
+    cells.set(keyOf(Math.round(x), Math.round(y), Math.round(z)), makeCell(color, material ?? 0));
   }
   return {
-    get: (x: number, y: number, z: number) => cells.get(`${x},${y},${z}`),
+    get: (x: number, y: number, z: number) => cells.get(keyOf(x, y, z)),
     set(x: number, y: number, z: number, cell: Pick<Cell, 'color' | 'material'> | undefined) {
-      const key = `${x},${y},${z}`;
+      const key = keyOf(x, y, z);
       if (cell) cells.set(key, makeCell(cell.color, cell.material));
       else cells.delete(key);
     },

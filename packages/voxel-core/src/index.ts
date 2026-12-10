@@ -1,10 +1,12 @@
 export * from './types.js';
+export type * from './runtime-contracts.js';
 export * from './rig-motion.js';
 export * from './character-asset.js';
 export * from './character-animation.js';
 export * from './character-animator.js';
 export * from './voxel-helpers.js';
-export { computeGreedyGeometry } from './voxel-greedy.js';
+export { computeGreedyGeometry, createPreparedGreedyMesher } from './voxel-greedy.js';
+export type { DenseKernelInput } from './greedy-palette.js';
 export * from './voxel-sdf.js';
 export * from './voxel-visualhull.js';
 export * from './voxel-solid-voxelization.js';

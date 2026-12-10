@@ -1,4 +1,5 @@
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import type { CharacterAnimationEvent, CharacterPartPose, RGB } from '@voxkera/voxel-core';
 
 export type CharacterVector = readonly [number, number, number];
@@ -59,6 +60,11 @@ export interface CharacterInstance {
   attach(socketId: string, child: TransformNode, modelScale?: number, anchor?: TransformNode): () => void;
   dispose(): void;
 }
+/** Shared materials and individually animated transforms for repeated character geometry. */
+export interface SharedCharacterInstance extends Omit<CharacterInstance, 'setMaterialOverrides' | 'clearMaterialOverrides'> {
+  readonly meshes: readonly AbstractMesh[];
+  readonly instanced: boolean;
+}
 export interface CharacterTemplate {
   readonly metadata: CharacterGeometryMetadata;
   readonly paletteIds: readonly string[];
@@ -67,6 +73,8 @@ export interface CharacterTemplate {
   /** Replaces shared overrides; existing isolated instances are unchanged. */
   setMaterialOverrides(overrides: CharacterMaterialOverrides): void;
   instantiate(options?: CharacterInstantiateOptions): CharacterInstance;
+  /** Uses native instance meshes for opaque shared materials where the backend supports them. */
+  instantiateShared(): SharedCharacterInstance;
   /** Closes spawning; geometry/shared surfaces survive until all instances close. */
   dispose(): void;
 }

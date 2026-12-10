@@ -13,13 +13,17 @@ import gate from './png-visual-gate.cjs';
 import { installGpuCounters } from './instance-gl-counters.mjs';
 
 const { values } = parseArgs({ options: {
-  smoke: { type: 'boolean' }, channel: { type: 'string' }, software: { type: 'boolean' }, output: { type: 'string' }, poses: { type: 'boolean' },
+  smoke: { type: 'boolean' }, channel: { type: 'string' }, software: { type: 'boolean' }, output: { type: 'string' },
+  poses: { type: 'boolean' }, packed: { type: 'boolean' },
 } });
 const blocks = values.smoke ? 1 : 7, frameCount = values.smoke ? 12 : 42;
-const task = values.poses ? 'V13' : 'V10';
-const modes = values.poses ? ['instance', 'thin', 'thin-dirty', 'thin-visible'] : ['mesh', 'instance', 'thin'];
+const poses = values.poses || values.packed;
+const task = values.packed ? 'Stage II Owl' : poses ? 'V13' : 'V10';
+const modes = values.packed ? ['thin-dirty', 'thin-packed']
+  : poses ? ['instance', 'thin', 'thin-dirty', 'thin-visible'] : ['mesh', 'instance', 'thin'];
 const poseModes = { instance: { backend: 'instance', updates: 'full' }, thin: { backend: 'thin', updates: 'full' },
-  'thin-dirty': { backend: 'thin', updates: 'dirty' }, 'thin-visible': { backend: 'thin', updates: 'visible' } };
+  'thin-dirty': { backend: 'thin', updates: 'dirty' }, 'thin-visible': { backend: 'thin', updates: 'visible' },
+  'thin-packed': { backend: 'thin', updates: 'dirty', packed: true } };
 const viewport = { width: 1280, height: 800 };
 const channel = values.channel ?? 'msedge';
 const args = values.software ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'];
@@ -28,7 +32,10 @@ const sources = {
   owl: readFileSync(path.join(root, 'examples/asset-game/public/assets/studio-owl.json'), 'utf8'),
   knight: readFileSync(path.join(character, 'dist/characters/black-gold-knight.json'), 'utf8'),
 };
-const fixtures = values.poses ? [
+const fixtures = values.packed ? [
+  { name: 'owl-64', source: 'owl', count: 64, cropped: false, workload: 'continuous' },
+  { name: 'owl-1000', source: 'owl', count: 1000, cropped: false, workload: 'moving' },
+] : poses ? [
   { name: 'owl-1', source: 'owl', count: 1, cropped: false, workload: 'continuous' },
   { name: 'owl-64', source: 'owl', count: 64, cropped: false, workload: 'continuous' },
   { name: 'knight-16-sparse', source: 'knight', count: 16, cropped: false, workload: 'sparse' },
@@ -39,7 +46,7 @@ const fixtures = values.poses ? [
   { name: 'knight-16', source: 'knight', count: 16, cropped: false },
   { name: 'owl-64-cropped', source: 'owl', count: 64, cropped: true },
 ];
-const destination = path.resolve(root, values.output ?? (values.poses ? 'artifacts/optimization/pose-buffers' : 'artifacts/optimization/character-instances'));
+const destination = path.resolve(root, values.output ?? (poses ? 'artifacts/optimization/pose-buffers' : 'artifacts/optimization/character-instances'));
 mkdirSync(destination, { recursive: true });
 const out = mkdtempSync(path.join(destination, values.smoke ? 'smoke-' : 'run-'));
 const write = (name, data) => writeFileSync(path.join(out, name), JSON.stringify(data, null, 2) + '\n');
@@ -85,12 +92,13 @@ function correctness(fixture, result) {
     const binary = Buffer.from(png, 'base64');
     const capture = gate.decodePng(binary);
     assert.ok(entry.maxMatrixError < .00004, JSON.stringify({ fixture, mode, pose: entry.seconds, error: entry.maxMatrixError }));
-    if (values.poses) {
-      assert.deepEqual(entry.picks.map(pick => pick.index), entry.visible);
+    if (poses) {
+      const stride = fixture.count >= 1000 ? Math.max(1, Math.floor(entry.visible.length / 16)) : 1;
+      assert.deepEqual(entry.picks.map(pick => pick.index), entry.visible.filter((_, i) => i % stride === 0));
       assert.ok(entry.picks.length > 0 && entry.picks.every(({ index, rays }) => rays.some(Boolean)
         && rays.every(hit => !hit || hit.actor === index)));
       assert.equal(entry.gpuSlots, result.stats.thinSlots);
-      if ((mode === 'thin-dirty' || mode === 'thin-visible') && i === 3) assert.equal(entry.matrixBytes, 0);
+      if (mode.startsWith('thin-') && i === 3) assert.equal(entry.matrixBytes, 0);
     } else {
       assert.ok(entry.picks.filter(Boolean).length >= fixture.count);
       assert.ok(entry.picks.every((hit, index) => !hit || hit.actor === Math.floor(index / 3)));
@@ -103,12 +111,12 @@ function correctness(fixture, result) {
   assert.deepEqual(proof, reference.proof);
   for (let i = 0; i < frames.length; i++) {
     const frame = frames[i], expected = reference.frames[i];
-    if (values.poses) {
+    if (poses) {
       assert.deepEqual(frame.visible, expected.visible);
       assert.deepEqual(frame.reentered, expected.reentered);
     }
-    const actualPicks = values.poses ? frame.picks.flatMap(pick => pick.rays) : frame.picks;
-    const expectedPicks = values.poses ? expected.picks.flatMap(pick => pick.rays) : expected.picks;
+    const actualPicks = poses ? frame.picks.flatMap(pick => pick.rays) : frame.picks;
+    const expectedPicks = poses ? expected.picks.flatMap(pick => pick.rays) : expected.picks;
     assert.equal(actualPicks.length, expectedPicks.length);
     for (let j = 0; j < actualPicks.length; j++) {
       const actual = actualPicks[j], original = expectedPicks[j];
@@ -142,7 +150,7 @@ function correctness(fixture, result) {
     const { capture: _, ...proof } = frame;
     checks.push({ suite: fixture.name, mode, ...proof, ...score });
   }
-  if (values.poses && fixture.workload === 'pan' && mode === 'thin-visible') {
+  if (poses && fixture.workload === 'pan' && mode === 'thin-visible') {
     assert.ok(frames.some(frame => frame.skippedActors > 0));
     assert.ok(frames[2].reentered.length && frames[2].updatedSlots > 0);
   }
@@ -150,16 +158,16 @@ function correctness(fixture, result) {
 }
 
 async function bench(page, fixture, mode, verify) {
-  const route = values.poses ? poseModes[mode] : undefined;
+  const route = poses ? poseModes[mode] : undefined;
   const result = await page.evaluate(({ source, fixture, backend, frameCount, verify, experiment }) =>
     window.__voxkeraInstances.run(source, fixture.count, backend, fixture.cropped, frameCount, verify, experiment),
   { source: sources[fixture.source], fixture, backend: route?.backend ?? mode, frameCount, verify,
-    experiment: route && { updates: route.updates, workload: fixture.workload } });
+    experiment: route && { updates: route.updates, workload: fixture.workload, packed: route.packed } });
   result.mode = mode;
   assert.equal(result.samples.length, frameCount);
   assert.equal(result.inputs.length, 3);
   assert.ok(result.inputs.every(event => event.renderedAt >= event.finishedAt));
-  if (values.poses) {
+  if (poses) {
     assert.ok(result.inputs.every(event => event.hit));
     assert.ok(result.samples.every(frame => frame.uploadBytes >= frame.matrixBytes && frame.bufferSubDataCalls >= frame.uploadCalls));
   }
@@ -177,7 +185,7 @@ function describe(values) {
 
 function summarize(results) {
   const keys = ['sceneMs', 'intervalMs', 'poseMs', 'applyMs', 'drawCalls', 'submittedIndices', 'uploadBytes', 'residentBytes'];
-  if (values.poses) keys.push('bufferSubDataCalls', 'updatedSlots', 'skippedActors', 'skippedSlots', 'uploadCalls', 'matrixBytes');
+  if (poses) keys.push('bufferSubDataCalls', 'updatedSlots', 'skippedActors', 'skippedSlots', 'uploadCalls', 'matrixBytes');
   return Object.fromEntries(fixtures.map(({ name }) => [name, Object.fromEntries(modes.map(mode => {
     const rows = results.filter(result => result.suite === name && result.mode === mode);
     const frames = rows.flatMap(row => row.samples);

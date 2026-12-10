@@ -10,6 +10,7 @@ export function createPoseBuffer(mesh: Mesh, slots: number) {
   const data = new Float32Array(slots * matrixFloats);
   const changed = new Uint8Array(slots);
   let count = 0;
+  let pickingMatrices: Matrix[] | undefined;
   mesh.thinInstanceSetBuffer('matrix', data, matrixFloats, false);
 
   function write(index: number, current: Matrix, sent?: Matrix) {
@@ -26,6 +27,18 @@ export function createPoseBuffer(mesh: Mesh, slots: number) {
     // Keep Babylon's CPU picking cache on the same matrix that is submitted.
     mesh.thinInstanceSetMatrixAt(index, sent ?? current, false);
     count++;
+  }
+
+  function writePacked(index: number, current: Matrix) {
+    const offset = index * matrixFloats;
+    for (let i = 0; i < matrixFloats; i++) {
+      if (data[offset + i] === Math.fround(current.m[i])) continue;
+      current.copyToArray(data, offset);
+      pickingMatrices?.[index].copyFrom(current);
+      changed[index] = 1;
+      count++;
+      break;
+    }
   }
 
   function flush(full: boolean) {
@@ -65,5 +78,6 @@ export function createPoseBuffer(mesh: Mesh, slots: number) {
     }
     return slots;
   }
-  return { write, flush, verify };
+  return { write, writePacked, flush, verify,
+    pickingMatrices() { return pickingMatrices ??= mesh.thinInstanceGetWorldMatrices(); } };
 }

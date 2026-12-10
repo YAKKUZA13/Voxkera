@@ -1,11 +1,13 @@
+import type { PublicationPolicy } from '@voxkera/voxel-core';
+import { RuntimeModelQuotaError } from './runtime-model-quota.js';
 type Publication = { run(): void };
 
 /** One scene's upload and instance creation steps share the same deadline. */
-export function createRuntimePublication(frameBudgetMs: number) {
+export function createRuntimePublication({ frameBudgetMs, maxQueuedSteps = Infinity }: PublicationPolicy) {
   const pending: Publication[] = [];
   let frame: number | undefined, task: ReturnType<typeof setTimeout> | undefined;
   let deadline = 0, frames = 0, steps = 0, overBudgetFrames = 0, overBudgetSteps = 0;
-  let peakStepMs = 0, peakOverrunMs = 0;
+  let peakStepMs = 0, peakOverrunMs = 0, peakQueuedSteps = 0, rejectedByQuota = 0;
 
   function run(work: () => void) {
     const start = performance.now();
@@ -47,6 +49,10 @@ export function createRuntimePublication(frameBudgetMs: number) {
     submit(work: () => void, signal: AbortSignal): void | Promise<void> {
       signal.throwIfAborted();
       if (!pending.length && performance.now() < deadline) { run(work); return; }
+      if (pending.length >= maxQueuedSteps) {
+        rejectedByQuota++;
+        throw new RuntimeModelQuotaError('Runtime publication queue is full');
+      }
       return new Promise<void>((resolve, reject) => {
         const job = { run() {
           signal.removeEventListener('abort', abort);
@@ -58,10 +64,12 @@ export function createRuntimePublication(frameBudgetMs: number) {
           reject(signal.reason);
         };
         pending.push(job);
+        peakQueuedSteps = Math.max(peakQueuedSteps, pending.length);
         signal.addEventListener('abort', abort, { once: true });
         schedule();
       });
     },
-    status() { return { frames, steps, overBudgetFrames, overBudgetSteps, peakStepMs, peakOverrunMs, queuedSteps: pending.length }; },
+    status() { return { frames, steps, overBudgetFrames, overBudgetSteps, peakStepMs, peakOverrunMs,
+      queuedSteps: pending.length, peakQueuedSteps, rejectedByQuota }; },
   };
 }

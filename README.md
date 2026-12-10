@@ -26,7 +26,7 @@ Build geometry and asset logic independently of the renderer, then connect the B
 Add the voxel renderer to an existing Babylon.js application:
 
 ```sh
-npm install @voxkera/voxel-babylon@0.2.0 @babylonjs/core@7.54.3
+npm install @voxkera/voxel-babylon @babylonjs/core@7.54.3
 ```
 
 Create a small voxel mesh in your existing `Scene`:
@@ -58,8 +58,7 @@ The Babylon adapters currently require **Babylon.js 7.54.3**. With TypeScript 6,
 | [@voxkera/voxel-babylon](https://www.npmjs.com/package/@voxkera/voxel-babylon) | Voxel meshes, material regions, character rigs, sockets and lighting stages | Babylon.js adapter |
 | [@voxkera/scene-babylon](https://www.npmjs.com/package/@voxkera/scene-babylon) | Scene-kit rendering, materials, emitters and area effects | Babylon.js adapter |
 
-Version **0.2.0**, under MIT, adds explicit character grounding and materials,
-masked pose composition, static voxel templates and continuous XZ geometry.
+Version **0.3.0**, under MIT, adds packed character batches, asynchronous model preparation and publication, and typed geometry output for greedy meshing.
 Voxkera is in early development; review the [changelog](CHANGELOG.md) and public API when upgrading.
 
 ## Showcase

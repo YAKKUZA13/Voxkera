@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 export const deliveryRoute = [[-6, 4], [0, 5], [6, 4]];
 const resourceKeys = ['meshes', 'nodes', 'materials', 'geometries'];
 
-export async function replayRelay(browser, origin, { viewport, sourceHash, frameStats }) {
+export async function replayRelay(browser, origin, { viewport, sourceHash, frameStats, characterRendering }) {
   const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
   try {
     const page = await context.newPage();
@@ -28,11 +28,14 @@ export async function replayRelay(browser, origin, { viewport, sourceHash, frame
       await drain();
     }
 
-    await page.goto(`${origin}/?game-test=1&replay-trace=1`);
+    const query = new URLSearchParams({ 'game-test': '1', 'replay-trace': '1' });
+    if (characterRendering) query.set('character-rendering', characterRendering);
+    await page.goto(`${origin}/?${query}`);
     await page.waitForFunction(hash => document.body.dataset.gameReady === hash && window.__relay?.state().ready, sourceHash);
     const timeOrigin = await drain();
     const initial = await state();
     assert.equal(initial.instances, 3);
+    if (characterRendering === 'instance') assert.equal(initial.nativeInstances, 3);
     assert.equal(initial.geometryShared, true);
     assert.deepEqual(initial.delivered, []);
     await page.locator('#game').focus();

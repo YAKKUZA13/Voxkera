@@ -5,6 +5,7 @@ import {Scene} from '@babylonjs/core/scene.js';
 import {compileCharacterAsset} from '@voxkera/voxel-core';
 import {createCharacterAssetTemplate} from '@voxkera/voxel-babylon';
 import {ResourceLeaseCache} from '../research/e6/resource-leases.mjs';
+import {createBoundedRegions} from '../research/e6/viewer/bounded-regions.js';
 let resolve;const held=new Promise<any>(ready=>{resolve=ready;});let creates=0,disposes=0,aborts=0;
 const shared=new ResourceLeaseCache(async(_key,signal)=>{creates++;signal.addEventListener('abort',()=>aborts++);return held;});
 const a=shared.acquire('one'),b=shared.acquire('one');await Promise.resolve();assert.equal(creates,1);a.release();assert.equal(aborts,0);
@@ -23,5 +24,32 @@ const engine=new NullEngine(),scene=new Scene(engine),compiled=compileCharacterA
 const resources=new ResourceLeaseCache(async()=>{const template=createCharacterAssetTemplate(scene,compiled.asset);return{value:template,costBytes:1024,inUse:()=>template.liveInstances>0,dispose:()=>template.dispose()};},{maxBytes:2048});
 const lease1=resources.acquire('scene-1:compiler-hash:warden'),lease2=resources.acquire('scene-1:compiler-hash:warden');const template1=await lease1.ready,template2=await lease2.ready;assert.equal(template1,template2);
 const actor1=template1.instantiate(),actor2=template2.instantiate(),outliving=template2.instantiate();actor2.root.position.x=10;actor1.dispose();lease1.release();resources.close();assert.equal(actor2.root.isDisposed(),false);assert.equal(template2.liveInstances,2);assert.equal(actor2.root.position.x,10);actor2.dispose();lease2.release();assert.equal(resources.stats().retainedBytes,1024);assert.equal(resources.stats().pinned,1);assert.equal(outliving.root.isDisposed(),false);outliving.dispose();resources.collect();
-assert.equal(scene.meshes.length,0);assert.equal(scene.transformNodes.length,0);assert.equal(scene.materials.length,0);assert.equal(resources.stats().retainedBytes,0);scene.dispose();engine.dispose();
+assert.equal(scene.meshes.length,0);assert.equal(scene.transformNodes.length,0);assert.equal(scene.materials.length,0);assert.equal(resources.stats().retainedBytes,0);
+const makeAsset = (id: string) => ({ id, sha256: id, bytes: 100 });
+const regionIds = ['current', 'slow', 'next'];
+let unblock: () => void = () => {}, notify: () => void = () => {};
+const started = new Promise<void>(resolve => { notify = resolve; });
+const blocked = new Promise<void>(resolve => { unblock = resolve; });
+const regions = createBoundedRegions({
+  assets: regionIds.map(makeAsset),
+  instances: regionIds.map((id, zone) => ({ id, zone, assetId: id, position: [zone, 0, 0] })),
+}, async asset => {
+  if (asset.id === 'slow') { notify(); await blocked; }
+  return createCharacterAssetTemplate(scene, compiled.asset);
+});
+const [current] = await regions.activate(0);
+const obsolete = regions.activate(1);
+await started;
+const next = regions.activate(2);
+assert.ok(current.root.isEnabled(), 'Previous region must stay visible while the next is prepared');
+unblock();
+await assert.rejects(obsolete, { name: 'AbortError' });
+const [replacement] = await next;
+assert.ok(current.root.isDisposed());
+assert.equal(replacement.root.position.x, 2);
+assert.equal(regions.stats().activeInstances, 1);
+regions.close();
+assert.equal(regions.stats().retainedBytes, 0);
+assert.deepEqual([scene.meshes.length, scene.transformNodes.length, scene.materials.length], [0, 0, 0]);
+scene.dispose();engine.dispose();
 console.log('PASS resource leases: shared cancellation isolation, late orphan disposal, preflight/actual budgets, pinned LRU, retry/cleanup failure and real live-instance ownership');

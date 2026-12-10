@@ -63,18 +63,20 @@ export function composeCharacterOverrides(base: CharacterMaterialOverrides, over
   ])) };
 }
 export function applyCharacterSurfaces(surfaces: CharacterSurfaces, palette: Palette, overrides: CharacterMaterialOverrides): void {
-  palette.forEach((entry, index) => {
-    const material = surfaces.materials[index]!;
-    const value = merged(overrides.all, overrides.palette?.[entry.id]);
-    material.diffuseColor = Color3.FromArray(value.tint ?? [1, 1, 1]);
-    material.specularColor = Color3.FromArray(entry.surface?.specular ?? [.04, .04, .04]);
-    const strength = value.emissiveStrength ?? (value.emissive ? 1 : entry.surface?.emissiveStrength ?? 0);
-    material.emissiveColor = Color3.FromArray(value.emissive ?? entry.surface?.emissive ?? [0, 0, 0]).scale(strength);
-    material.useEmissiveAsIllumination = value.useEmissiveAsIllumination ?? true;
-    material.alpha = value.alpha ?? 1;
-  });
+  palette.forEach((entry, index) => applySurface(surfaces.materials[index]!, entry, overrides));
 }
-export function createCharacterSurfaces(scene: Scene, name: string, palette: Palette, overrides: CharacterMaterialOverrides): CharacterSurfaces {
+function applySurface(material: StandardMaterial, entry: Palette[number], overrides: CharacterMaterialOverrides) {
+  const value = merged(overrides.all, overrides.palette?.[entry.id]);
+  material.diffuseColor = Color3.FromArray(value.tint ?? [1, 1, 1]);
+  material.specularColor = Color3.FromArray(entry.surface?.specular ?? [.04, .04, .04]);
+  const strength = value.emissiveStrength ?? (value.emissive ? 1 : entry.surface?.emissiveStrength ?? 0);
+  material.emissiveColor = Color3.FromArray(value.emissive ?? entry.surface?.emissive ?? [0, 0, 0]).scale(strength);
+  material.useEmissiveAsIllumination = value.useEmissiveAsIllumination ?? true;
+  material.alpha = value.alpha ?? 1;
+}
+
+export function* buildCharacterSurfaces(scene: Scene, name: string, palette: Palette,
+  overrides: CharacterMaterialOverrides, cooperative: boolean): Generator<void, CharacterSurfaces> {
   const materials: StandardMaterial[] = [];
   const multi = new MultiMaterial(`${name}:surfaces`, scene);
   let disposed = false;
@@ -87,10 +89,22 @@ export function createCharacterSurfaces(scene: Scene, name: string, palette: Pal
       materials.forEach(material => material.dispose());
     },
   };
+  let ready = false;
   try {
-    palette.forEach((_entry, index) => materials.push(createCharacterMaterial(`${name}:surface:${index}`, scene)));
+    for (const [index, entry] of palette.entries()) {
+      const material = createCharacterMaterial(`${name}:surface:${index}`, scene);
+      materials.push(material);
+      applySurface(material, entry, overrides);
+      if (cooperative) yield;
+    }
     multi.subMaterials = materials;
-    applyCharacterSurfaces(surfaces, palette, overrides);
+    ready = true;
     return surfaces;
-  } catch (error) { surfaces.dispose(); throw error; }
+  } finally { if (!ready) surfaces.dispose(); }
+}
+
+export function createCharacterSurfaces(scene: Scene, name: string, palette: Palette, overrides: CharacterMaterialOverrides): CharacterSurfaces {
+  const result = buildCharacterSurfaces(scene, name, palette, overrides, false).next();
+  if (!result.done) throw new Error('Synchronous character surfaces yielded');
+  return result.value;
 }
