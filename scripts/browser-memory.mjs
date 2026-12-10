@@ -58,10 +58,18 @@ export async function createBrowserMemoryProbe(browser, page, { gpuMemory = fals
         pageSession.send('Memory.getDOMCounters'),
         browserSession.send('SystemInfo.getProcessInfo'),
       ]);
-      const metrics = await processMetrics(processInfo, gpuMemory);
+      let metrics;
+      let processMetricsError;
+      try {
+        metrics = await processMetrics(processInfo, gpuMemory);
+      } catch (error) {
+        if (process.platform !== 'win32' || !error.killed || error.signal !== 'SIGTERM') throw error;
+        processMetricsError = 'Windows process memory sampling timed out';
+      }
       return { heap, dom, ...(gpuMemory && { gpuSource: process.platform === 'win32' ? 'Windows GPU Process Memory counters' : null }),
+        ...(processMetricsError && { processMetricsError }),
         processes: processInfo.map(({ id, type, cpuTime }) => ({
-        id, type, cpuTime, ...metrics.get(id),
+        id, type, cpuTime, ...metrics?.get(id),
       })) };
     },
     collectGarbage() { return pageSession.send('HeapProfiler.collectGarbage'); },
