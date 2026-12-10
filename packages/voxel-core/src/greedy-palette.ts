@@ -94,7 +94,7 @@ export function denseField(voxels: readonly Voxel[], bounds: VoxelBounds,
 
 export function hybridField(voxels: readonly Voxel[], bounds: VoxelBounds) {
   // Limit cost for sparse or distant scenes while keeping common chunk and model volumes contiguous.
-  return prefersDense(voxels.length, bounds) ? denseField(voxels, bounds) : mapField(voxels);
+  return prefersDense(voxels.length, bounds) ? denseField(voxels, bounds) : mapField(voxels, bounds);
 }
 
 export function prefersDense(count: number, bounds: VoxelBounds) {
