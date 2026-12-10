@@ -12,8 +12,7 @@ import { referencePlanes } from './visibility.mjs';
 import { materialColor } from './fixture.mjs';
 
 const now = () => performance.now();
-const updateMaterial = (material, id) => {
-  const [r, g, b] = materialColor(id);
+const updateMaterial = (material, [r, g, b]) => {
   material.diffuseColor.set(0, 0, 0);
   material.specularColor.set(0, 0, 0);
   material.emissiveColor.set(r, g, b);
@@ -32,7 +31,7 @@ function instancePlacement(instance, matrixArray, row) {
   matrix.decompose(instance.scaling, instance.rotationQuaternion, instance.position);
 }
 
-export function makeBabylon(canvas, world, geometry) {
+export function makeBabylon(canvas, world, geometry, materialFor = materialColor) {
   const started = now();
   const engine = new Engine(canvas, false, { preserveDrawingBuffer: true });
   const scene = new Scene(engine);
@@ -52,7 +51,7 @@ export function makeBabylon(canvas, world, geometry) {
       if (!group.count) continue;
       if (!materials.has(group.materialId)) {
         const material = new StandardMaterial('group material ' + group.materialId, scene);
-        updateMaterial(material, group.materialId);
+        updateMaterial(material, materialFor(group.materialId));
         materials.set(group.materialId, material);
       }
       const master = new Mesh('template ' + group.id, scene);
@@ -74,6 +73,7 @@ export function makeBabylon(canvas, world, geometry) {
         instance.isPickable = false;
         instance.rotationQuaternion = Quaternion.Identity();
         instancePlacement(instance, world.matrices, row);
+        instance.setEnabled(Boolean(world.live[row]));
         instances[row] = instance;
         meshRows.set(instance, row);
         stableSet.set(instance, world.live[row]);

@@ -12,7 +12,7 @@ Generated from the shipped declaration graph. Import package roots only. `npm ru
 
 ## @voxkera/engine-scene
 
-`InstantiatedSceneFragment`, `NavCell`, `OrbitalCubesEmitterSpec`, `PointGlowEmitterSpec`, `RgbTuple`, `SceneBudgetSpec`, `SceneColliderSpec`, `SceneEmitterSpec`, `SceneFragmentInstanceSpec`, `SceneFragmentSpec`, `SceneGridSpec`, `SceneKitMetrics`, `SceneKitPlacement`, `SceneKitSpec`, `SceneKitValidationError`, `SceneKitValidationResult`, `SceneMaterialSpec`, `SceneNodeSpec`, `ScenePrimitiveSpec`, `SceneQualityContract`, `SceneRandom`, `SceneTransformSpec`, `TerrainAnchorSpec`, `Vec3Tuple`, `computeSceneKitMetrics`, `createSceneRandom`, `instantiateSceneFragment`, `rasterizeNavBlockers`, `validateSceneKit`
+`InstantiatedSceneFragment`, `NavCell`, `OrbitalCubesEmitterSpec`, `PointGlowEmitterSpec`, `RenderBackend`, `RenderCapabilities`, `RenderFrameCommand`, `RenderGeometry`, `RenderInstanceGroup`, `RenderInstanceTable`, `RenderMaterial`, `RenderSubmission`, `RenderWorldPacket`, `RgbTuple`, `SceneBudgetSpec`, `SceneColliderSpec`, `SceneEmitterSpec`, `SceneFragmentInstanceSpec`, `SceneFragmentSpec`, `SceneGridSpec`, `SceneKitMetrics`, `SceneKitPlacement`, `SceneKitSpec`, `SceneKitValidationError`, `SceneKitValidationResult`, `SceneMaterialSpec`, `SceneNodeSpec`, `ScenePrimitiveSpec`, `SceneQualityContract`, `SceneRandom`, `SceneTransformSpec`, `TerrainAnchorSpec`, `Vec3Tuple`, `computeSceneKitMetrics`, `createSceneRandom`, `instantiateSceneFragment`, `rasterizeNavBlockers`, `validateSceneKit`
 
 ## @voxkera/voxel-core
 

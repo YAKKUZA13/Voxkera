@@ -30,7 +30,7 @@ const palette = Array.from({ length: 6 }, (_, direction) => colors.slice(1).flat
   Array.from({ length: 4 }, (_, level) => `vec4f(${material.map(channel => Math.fround(channel * brightness(direction, level))).join(', ')}, 1.0)`),
 )).flat();
 
-const compactSource = cameraSource + /* wgsl */ `
+const compactSource = quads => cameraSource + /* wgsl */ `
 struct Chunk {
   origin: vec3f,
   side: u32,
@@ -44,7 +44,8 @@ const PALETTE = array<vec4f, ${palette.length}>(${palette.join(',\n')});
 
 @vertex
 fn vertexMain(@builtin(vertex_index) vertex: u32, @builtin(instance_index) index: u32) -> Vertex {
-  let word = faces[index];
+  let word = faces[index * ${quads ? 2 : 1}u];
+  let spans = ${quads ? 'faces[index * 2u + 1u]' : '129u'};
   let voxel = word & 262143u;
   let side = chunk.side;
   var point = vec3f(vec3u(voxel % side, voxel / side % side, voxel / (side * side))) + chunk.origin;
@@ -60,8 +61,8 @@ fn vertexMain(@builtin(vertex_index) vertex: u32, @builtin(instance_index) index
   let flip = AOS[ao & 3u] + AOS[(ao >> 4u) & 3u] > AOS[(ao >> 2u) & 3u] + AOS[(ao >> 6u) & 3u];
   let corner = select(DEFAULT_CORNERS[triangleVertex], ALTERNATE_CORNERS[triangleVertex], flip);
   point[axis] += select(-0.5, 0.5, positive);
-  point[(axis + 1u) % 3u] += select(-0.5, 0.5, corner == 1u || corner == 2u);
-  point[(axis + 2u) % 3u] += select(-0.5, 0.5, corner >= 2u);
+  point[(axis + 1u) % 3u] += select(-0.5, f32(spans & 127u) - 0.5, corner == 1u || corner == 2u);
+  point[(axis + 2u) % 3u] += select(-0.5, f32(spans >> 7u) - 0.5, corner >= 2u);
   let paletteIndex = (direction * 3u + material - 1u) * 4u + ((ao >> (2u * corner)) & 3u);
   return project(point, PALETTE[paletteIndex]);
 }
@@ -79,7 +80,7 @@ const format = 'rgba8unorm';
 const depthFormat = 'depth32float';
 const align4 = value => Math.ceil(value / 4) * 4;
 
-export async function createRenderer(device, { width, height }) {
+export async function createRenderer(device, { width, height, greedy = false }) {
   const start = performance.now();
   const entries = [{ binding: 0, visibility: GPUShaderStage.VERTEX, buffer: { type: 'uniform' } }];
   const cameraLayout = device.createBindGroupLayout({ entries });
@@ -106,9 +107,10 @@ export async function createRenderer(device, { width, height }) {
       depthStencil: { format: depthFormat, depthWriteEnabled: true, depthCompare: 'less' },
     });
   }
-  const [compact, expanded] = await Promise.all([
-    pipeline(compactSource, [cameraLayout, faceLayout], []),
+  const [compact, expanded, greedyQuads] = await Promise.all([
+    pipeline(compactSource(false), [cameraLayout, faceLayout], []),
     pipeline(expandedSource, [cameraLayout], extraAttributes),
+    greedy ? pipeline(compactSource(true), [cameraLayout, faceLayout], []) : null,
   ]);
   const target = device.createTexture({
     size: { width, height }, format, usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
@@ -139,7 +141,8 @@ export async function createRenderer(device, { width, height }) {
     return 64;
   }
 
-  function chunkBinding(input, faces, status, count = null) {
+  function chunkBinding(input, faces, status, count = null, quads = false) {
+    if (quads && !greedyQuads) throw new Error('Greedy quad rendering is disabled');
     const params = new ArrayBuffer(16);
     new Float32Array(params, 0, 3).set(input.origin);
     new Uint32Array(params, 12, 1)[0] = input.side;
@@ -148,7 +151,7 @@ export async function createRenderer(device, { width, height }) {
     const group = device.createBindGroup({
       layout: faceLayout, entries: [{ binding: 0, resource: { buffer: faces } }, { binding: 1, resource: { buffer } }],
     });
-    return { group, status, count, bytes: 16, uploadBytes: 16, destroy() { buffer.destroy(); } };
+    return { group, status, count, quads, bytes: 16, uploadBytes: 16, destroy() { buffer.destroy(); } };
   }
 
   function compactUpload(input, words) {
@@ -195,7 +198,7 @@ export async function createRenderer(device, { width, height }) {
       pass.setBindGroup(0, cameraGroup);
       for (const entry of entries) {
         if (entry.group) {
-          pass.setPipeline(compact);
+          pass.setPipeline(entry.quads ? greedyQuads : compact);
           pass.setBindGroup(1, entry.group);
           if (entry.status) pass.drawIndirect(entry.status, 0);
           else pass.draw(6, entry.count);
