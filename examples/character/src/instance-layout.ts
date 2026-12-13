@@ -27,7 +27,8 @@ const emptyPose = new Map<string, never>();
  * overrides. Individual meshes share their source geometry just like game clones.
  */
 export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset, mode: InstanceBackend,
-  positions: readonly Vector3[], splitPalette: boolean, updates: PoseUpdates = 'full', packed = false) {
+  positions: readonly Vector3[], splitPalette: boolean, updates: PoseUpdates = 'full', packed = false,
+  bounds?: 'corners' | 'affine') {
   if (packed && (mode !== 'thin' || updates !== 'dirty')) throw new Error('Packed poses require dirty thin instances');
   const template = createCharacterAssetTemplate(scene, asset);
   const recipe = asset.recipe;
@@ -99,7 +100,7 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
         for (const range of ranges) new SubMesh(...range, mesh);
         mesh.doNotSyncBoundingInfo = true;
         mesh.isPickable = mesh.thinInstanceEnablePicking = true;
-        batches.set(mesh, createPoseBuffer(mesh, groups[i].length));
+        batches.set(mesh, createPoseBuffer(mesh, groups[i].length, bounds));
         targetMeshes.set(mesh, { actors: groups[i], part });
       }
     });
@@ -190,12 +191,14 @@ export function createInstanceLayout(scene: Scene, asset: CompiledCharacterAsset
         else batches.get(bone.source)!.write(actor.index, bone.rendered, bone.sent);
       }
     }
-    let updatedSlots = 0, uploadCalls = 0, matrixBytes = 0;
+    let updatedSlots = 0, uploadCalls = 0, matrixBytes = 0, boundsMs = 0, cornerScans = 0;
     for (const batch of batches.values()) {
       const result = batch.flush(updates === 'full');
       updatedSlots += result.slots; uploadCalls += result.writes; matrixBytes += result.matrixBytes;
+      boundsMs += result.boundsMs; cornerScans += result.cornerScans;
     }
-    return { poseMs: posedAt - workAt, applyMs: performance.now() - posedAt, updatedSlots, skippedActors, skippedSlots, uploadCalls, matrixBytes };
+    return { poseMs: posedAt - workAt, applyMs: performance.now() - posedAt, updatedSlots, skippedActors, skippedSlots,
+      uploadCalls, matrixBytes, ...(bounds && { boundsMs, cornerScans }) };
   }
 
   function pick(singleActor?: number) {

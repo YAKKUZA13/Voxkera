@@ -45,7 +45,8 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
   return {
     clear,
     async run(source: string, count: number, mode: InstanceBackend, cropped: boolean, frameCount: number, verify: boolean,
-      experiment?: { updates: PoseUpdates; workload: 'continuous' | 'sparse' | 'pan' | 'moving'; packed?: boolean }) {
+      experiment?: { updates: PoseUpdates; workload: 'continuous' | 'sparse' | 'pan' | 'moving'; packed?: boolean;
+        bounds?: 'corners' | 'affine' }) {
       clear();
       const baseline = resources();
       const result = readChatRecipe(source);
@@ -59,7 +60,7 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
       camera.orthoLeft = -halfHeight * aspect; camera.orthoRight = halfHeight * aspect;
       const target = new Vector3();
       const panExtent = (columns - 1) * spacing * .38;
-      const pan = experiment?.workload === 'pan';
+      const pan = experiment?.workload === 'pan' || Boolean(cropped && experiment?.bounds);
       const sparse = experiment?.workload === 'sparse';
       const moving = experiment?.workload === 'moving';
       const updateView = (x: number) => {
@@ -71,7 +72,8 @@ export function createInstanceBenchmark(scene: Scene, camera: ArcRotateCamera) {
 
       const started = performance.now();
       host.__instanceGl.reset();
-      const layout = createInstanceLayout(scene, result.asset, mode, positions, count > 1, experiment?.updates, experiment?.packed);
+      const layout = createInstanceLayout(scene, result.asset, mode, positions, count > 1, experiment?.updates,
+        experiment?.packed, experiment?.bounds);
       sceneLayout = layout;
       layout.pose(null, { moving });
       const created = performance.now();
