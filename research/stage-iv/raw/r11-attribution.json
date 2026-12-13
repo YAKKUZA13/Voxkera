@@ -1,0 +1,2495 @@
+{
+  "0.0.baseline": {
+    "file": "r11-allocation.json.0.0.baseline.heapprofile",
+    "total": 2935389920,
+    "routes": {
+      "receiver": 321551868,
+      "compactDecoder": 283025632,
+      "shaderDefineSerialization": 508115560,
+      "coreAnimator": 606747064,
+      "presentationAnimator": 659926404
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        496847312
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        487455516
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        283025632
+      ],
+      [
+        "next 0:0",
+        245035300
+      ],
+      [
+        "push 0:0",
+        193446252
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        109130404
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        101597044
+      ],
+      [
+        "every 0:0",
+        82159404
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        70975684
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        68669044
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        54390012
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        52429612
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        40705576
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        38493448
+      ],
+      [
+        "join 0:0",
+        29489464
+      ],
+      [
+        "set 0:0",
+        29260060
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:30:31",
+        29033040
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        28937676
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        24917768
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        21342384
+      ]
+    ]
+  },
+  "0.0.candidate": {
+    "file": "r11-allocation.json.0.0.candidate.heapprofile",
+    "total": 1561154828,
+    "routes": {
+      "receiver": 104151656,
+      "presentationAnimator": 92776452,
+      "compactDecoder": 61080708,
+      "shaderDefineSerialization": 12081152,
+      "coreAnimator": 33071556
+    },
+    "top": [
+      [
+        "push 0:0",
+        192134904
+      ],
+      [
+        "next 0:0",
+        190636940
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        114136736
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        100520100
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        71915668
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        70648184
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        58650212
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        58230188
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        43070948
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        41171640
+      ],
+      [
+        "set 0:0",
+        32119264
+      ],
+      [
+        "join 0:0",
+        29587732
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        27888972
+      ],
+      [
+        "every 0:0",
+        27757884
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        25279116
+      ],
+      [
+        "sampleBorrowed ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:161:5",
+        22712876
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        21998064
+      ],
+      [
+        "indexPalette ../../../../node_modules/@voxkera/voxel-core/dist/greedy-palette.js:10:17",
+        21308940
+      ],
+      [
+        "TransformCoordinates 1:15319 assets/math.vector-B6nP6Qky.js",
+        16974144
+      ],
+      [
+        "add 0:0",
+        16375500
+      ]
+    ]
+  },
+  "0.0.stage-iii": {
+    "file": "r11-allocation.json.0.0.stage-iii.heapprofile",
+    "total": 2863568440,
+    "routes": {
+      "receiver": 423561408,
+      "shaderDefineSerialization": 493667668,
+      "coreAnimator": 539550768
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        493667668
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        423561408
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        389581364
+      ],
+      [
+        "push 0:0",
+        191265212
+      ],
+      [
+        "next 0:0",
+        181984300
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        118348364
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        103630544
+      ],
+      [
+        "map 0:0",
+        71040588
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        70146940
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        66574852
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        59010924
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        41348968
+      ],
+      [
+        "set 0:0",
+        32659952
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        32030716
+      ],
+      [
+        "join 0:0",
+        30474280
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        29101536
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        25647936
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        23374992
+      ],
+      [
+        "ep 56:44266 assets/scalability-BKYBEFR0.js",
+        21079392
+      ],
+      [
+        "TransformCoordinates 1:15319 assets/math.vector-B6nP6Qky.js",
+        19305216
+      ]
+    ]
+  },
+  "0.1.baseline": {
+    "file": "r11-allocation.json.0.1.baseline.heapprofile",
+    "total": 4063663968,
+    "routes": {
+      "receiver": 597767164,
+      "compactDecoder": 524540840,
+      "shaderDefineSerialization": 914113348,
+      "coreAnimator": 640463124,
+      "presentationAnimator": 698239900
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        903910068
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        544873660
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        524540840
+      ],
+      [
+        "next 0:0",
+        273684676
+      ],
+      [
+        "push 0:0",
+        269869396
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        126098320
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        114991264
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        102334472
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        96643576
+      ],
+      [
+        "every 0:0",
+        92056548
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        73160764
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        68900824
+      ],
+      [
+        "join 0:0",
+        56087152
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        41598528
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        41012784
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        37903552
+      ],
+      [
+        "set 0:0",
+        33511364
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        31357156
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        30969540
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        28179500
+      ]
+    ]
+  },
+  "0.1.candidate": {
+    "file": "r11-allocation.json.0.1.candidate.heapprofile",
+    "total": 2008084936,
+    "routes": {
+      "shaderDefineSerialization": 11753956,
+      "receiver": 153468976,
+      "compactDecoder": 82986708,
+      "presentationAnimator": 104916392,
+      "coreAnimator": 35760168
+    },
+    "top": [
+      [
+        "push 0:0",
+        264846080
+      ],
+      [
+        "next 0:0",
+        219875700
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        126424280
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        118815424
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        102159408
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        99561876
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        70383912
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        67883728
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        60107384
+      ],
+      [
+        "join 0:0",
+        55300184
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        42717552
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        39740144
+      ],
+      [
+        "set 0:0",
+        33606264
+      ],
+      [
+        "every 0:0",
+        31952700
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        30570588
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        28544412
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        28122240
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        28055644
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        26955624
+      ],
+      [
+        "sampleBorrowed ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:161:5",
+        26122252
+      ]
+    ]
+  },
+  "0.1.stage-iii": {
+    "file": "r11-allocation.json.0.1.stage-iii.heapprofile",
+    "total": 3525225016,
+    "routes": {
+      "shaderDefineSerialization": 712966128,
+      "coreAnimator": 583685116,
+      "receiver": 616207340
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        712966128
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        616207340
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        404139372
+      ],
+      [
+        "push 0:0",
+        232106912
+      ],
+      [
+        "next 0:0",
+        193424272
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        118170324
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        99256068
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        98903328
+      ],
+      [
+        "map 0:0",
+        84186824
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        77269844
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        74802032
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        43833232
+      ],
+      [
+        "join 0:0",
+        43314112
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        42303296
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        33046272
+      ],
+      [
+        "set 0:0",
+        32318160
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        28216692
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        27060472
+      ],
+      [
+        "_prepareShadowDefines 59:30427 assets/scalability-BKYBEFR0.js",
+        24075016
+      ],
+      [
+        "updateForegroundWalls 99:160656 assets/scalability-BKYBEFR0.js",
+        22667296
+      ]
+    ]
+  },
+  "0.2.baseline": {
+    "file": "r11-allocation.json.0.2.baseline.heapprofile",
+    "total": 4071522184,
+    "routes": {
+      "receiver": 652890116,
+      "compactDecoder": 572004740,
+      "shaderDefineSerialization": 1007670364,
+      "coreAnimator": 508727432,
+      "presentationAnimator": 569166576
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        997497192
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        572004740
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        430892580
+      ],
+      [
+        "push 0:0",
+        281512232
+      ],
+      [
+        "next 0:0",
+        219153348
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        142441284
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        115583196
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        111559312
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        102348292
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        80852596
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        70770104
+      ],
+      [
+        "join 0:0",
+        60652828
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        48094128
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        42351464
+      ],
+      [
+        "set 0:0",
+        34687096
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        34440364
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        32158128
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        32085608
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        30523388
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        29789748
+      ]
+    ]
+  },
+  "0.2.candidate": {
+    "file": "r11-allocation.json.0.2.candidate.heapprofile",
+    "total": 2207903812,
+    "routes": {
+      "receiver": 183402300,
+      "compactDecoder": 96092352,
+      "presentationAnimator": 106293880,
+      "coreAnimator": 37496852,
+      "shaderDefineSerialization": 10330220
+    },
+    "top": [
+      [
+        "push 0:0",
+        297573872
+      ],
+      [
+        "next 0:0",
+        228398812
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        154383704
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        115361820
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        113606980
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        104682908
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        87309948
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        68113632
+      ],
+      [
+        "join 0:0",
+        68074676
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        65409016
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        51405312
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        40049476
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        38577776
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        36592360
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        33634884
+      ],
+      [
+        "set 0:0",
+        33480032
+      ],
+      [
+        "every 0:0",
+        31002312
+      ],
+      [
+        "isReady ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1067:5",
+        28751588
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        27921744
+      ],
+      [
+        "sampleBorrowed ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:161:5",
+        27367432
+      ]
+    ]
+  },
+  "0.2.stage-iii": {
+    "file": "r11-allocation.json.0.2.stage-iii.heapprofile",
+    "total": 3798983284,
+    "routes": {
+      "shaderDefineSerialization": 720374544,
+      "coreAnimator": 723981788,
+      "receiver": 623016668
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        720374544
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        623016668
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        523446804
+      ],
+      [
+        "next 0:0",
+        251859700
+      ],
+      [
+        "push 0:0",
+        232833100
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        115424056
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        100960836
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        99424308
+      ],
+      [
+        "map 0:0",
+        83661568
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        80581636
+      ],
+      [
+        "every 0:0",
+        76194900
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        72244528
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        53117004
+      ],
+      [
+        "join 0:0",
+        45415520
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        40298400
+      ],
+      [
+        "set 0:0",
+        33694864
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        32947920
+      ],
+      [
+        "(anonymous) 56:39157 assets/scalability-BKYBEFR0.js",
+        29033040
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        27561252
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        25245016
+      ]
+    ]
+  },
+  "1.0.baseline": {
+    "file": "r11-allocation.json.1.0.baseline.heapprofile",
+    "total": 2701711164,
+    "routes": {
+      "receiver": 321803972,
+      "compactDecoder": 281196188,
+      "shaderDefineSerialization": 508791768,
+      "coreAnimator": 458393080,
+      "presentationAnimator": 510692188
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        498125732
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        358385212
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        281196188
+      ],
+      [
+        "push 0:0",
+        193376988
+      ],
+      [
+        "next 0:0",
+        186242404
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        117578996
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        103591076
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        68373360
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        67036480
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        55798488
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        43473880
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        40607784
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        39271840
+      ],
+      [
+        "set 0:0",
+        32720808
+      ],
+      [
+        "join 0:0",
+        30145512
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        27856200
+      ],
+      [
+        "every 0:0",
+        26840268
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        26170324
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        24358512
+      ],
+      [
+        "indexPalette ../../../../node_modules/@voxkera/voxel-core/dist/greedy-palette.js:10:17",
+        19899592
+      ]
+    ]
+  },
+  "1.0.candidate": {
+    "file": "r11-allocation.json.1.0.candidate.heapprofile",
+    "total": 1565503376,
+    "routes": {
+      "receiver": 101982288,
+      "shaderDefineSerialization": 11646128,
+      "presentationAnimator": 92056520,
+      "coreAnimator": 33465404,
+      "compactDecoder": 63181692
+    },
+    "top": [
+      [
+        "next 0:0",
+        192865284
+      ],
+      [
+        "push 0:0",
+        192191648
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        116814448
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        104533352
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        70910772
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        66144740
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        60931240
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        57961656
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        40217288
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        38767808
+      ],
+      [
+        "set 0:0",
+        31134500
+      ],
+      [
+        "join 0:0",
+        29588648
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        28052832
+      ],
+      [
+        "every 0:0",
+        26709180
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        25771356
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        22194768
+      ],
+      [
+        "sampleBorrowed ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:161:5",
+        21926412
+      ],
+      [
+        "indexPalette ../../../../node_modules/@voxkera/voxel-core/dist/greedy-palette.js:10:17",
+        20391216
+      ],
+      [
+        "TransformCoordinates 1:15319 assets/math.vector-B6nP6Qky.js",
+        19896192
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        17700860
+      ]
+    ]
+  },
+  "1.0.stage-iii": {
+    "file": "r11-allocation.json.1.0.stage-iii.heapprofile",
+    "total": 3093187060,
+    "routes": {
+      "receiver": 423443540,
+      "shaderDefineSerialization": 499764756,
+      "coreAnimator": 659528336
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        499764756
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        474458440
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        423443540
+      ],
+      [
+        "next 0:0",
+        222519256
+      ],
+      [
+        "push 0:0",
+        195276812
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        115372864
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        103828380
+      ],
+      [
+        "map 0:0",
+        77826120
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        73391276
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        67789232
+      ],
+      [
+        "every 0:0",
+        66166668
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        57404444
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        52557532
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        40517256
+      ],
+      [
+        "set 0:0",
+        32337600
+      ],
+      [
+        "join 0:0",
+        30834728
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        29494800
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        28278008
+      ],
+      [
+        "(anonymous) 56:39157 assets/scalability-BKYBEFR0.js",
+        23665392
+      ],
+      [
+        "ep 56:44266 assets/scalability-BKYBEFR0.js",
+        22489460
+      ]
+    ]
+  },
+  "1.1.baseline": {
+    "file": "r11-allocation.json.1.1.baseline.heapprofile",
+    "total": 4007216180,
+    "routes": {
+      "shaderDefineSerialization": 904121104,
+      "receiver": 588383356,
+      "compactDecoder": 514828320,
+      "coreAnimator": 632306100,
+      "presentationAnimator": 689722320
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        893682732
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        514828320
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        514140944
+      ],
+      [
+        "next 0:0",
+        270278444
+      ],
+      [
+        "push 0:0",
+        263702076
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        125576368
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        114559036
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        99578144
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        98413212
+      ],
+      [
+        "every 0:0",
+        81897228
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        73522256
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        68933144
+      ],
+      [
+        "join 0:0",
+        55364152
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        48458996
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        43537152
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        38081120
+      ],
+      [
+        "set 0:0",
+        33857844
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        30208100
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        28837504
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        28380552
+      ]
+    ]
+  },
+  "1.1.candidate": {
+    "file": "r11-allocation.json.1.1.candidate.heapprofile",
+    "total": 2037289656,
+    "routes": {
+      "receiver": 162472116,
+      "compactDecoder": 86626392,
+      "presentationAnimator": 102519192,
+      "coreAnimator": 35399036,
+      "shaderDefineSerialization": 11190236
+    },
+    "top": [
+      [
+        "push 0:0",
+        269662376
+      ],
+      [
+        "next 0:0",
+        219612484
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        132103816
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        114258636
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        99937736
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        99036732
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        75845724
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        68571568
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        63271012
+      ],
+      [
+        "join 0:0",
+        56153924
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        44914080
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        44157280
+      ],
+      [
+        "set 0:0",
+        34250176
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        31029492
+      ],
+      [
+        "every 0:0",
+        30903996
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        28974204
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        28482264
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        28478868
+      ],
+      [
+        "sampleBorrowed ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:161:5",
+        25662732
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        25534732
+      ]
+    ]
+  },
+  "1.1.stage-iii": {
+    "file": "r11-allocation.json.1.1.stage-iii.heapprofile",
+    "total": 3760452472,
+    "routes": {
+      "receiver": 619392624,
+      "shaderDefineSerialization": 720079652,
+      "coreAnimator": 698777256
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        720079652
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        619392624
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        535051836
+      ],
+      [
+        "next 0:0",
+        246253128
+      ],
+      [
+        "push 0:0",
+        231908572
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        113663696
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        103610224
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        101424908
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        83170512
+      ],
+      [
+        "map 0:0",
+        76874736
+      ],
+      [
+        "every 0:0",
+        74523528
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        71359576
+      ],
+      [
+        "join 0:0",
+        42623484
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        39595664
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        38034036
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        33177408
+      ],
+      [
+        "set 0:0",
+        33116796
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        29593116
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        27089568
+      ],
+      [
+        "_prepareShadowDefines 59:30427 assets/scalability-BKYBEFR0.js",
+        23485736
+      ]
+    ]
+  },
+  "1.2.baseline": {
+    "file": "r11-allocation.json.1.2.baseline.heapprofile",
+    "total": 3937666864,
+    "routes": {
+      "receiver": 621821160,
+      "compactDecoder": 543699996,
+      "shaderDefineSerialization": 962473784,
+      "presentationAnimator": 568203280,
+      "coreAnimator": 510129980
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        951375676
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        543699996
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        401992576
+      ],
+      [
+        "push 0:0",
+        278526560
+      ],
+      [
+        "next 0:0",
+        224627824
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        136371940
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        113848340
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        103691084
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        102898356
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        78121164
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        69489688
+      ],
+      [
+        "join 0:0",
+        57763508
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        44424520
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        43110960
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        42231200
+      ],
+      [
+        "set 0:0",
+        33349628
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        32243544
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        32119112
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        30124144
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        29920836
+      ]
+    ]
+  },
+  "1.2.candidate": {
+    "file": "r11-allocation.json.1.2.candidate.heapprofile",
+    "total": 2210032656,
+    "routes": {
+      "receiver": 180400676,
+      "compactDecoder": 94521660,
+      "coreAnimator": 34841576,
+      "presentationAnimator": 106001496,
+      "shaderDefineSerialization": 10003904
+    },
+    "top": [
+      [
+        "push 0:0",
+        301808956
+      ],
+      [
+        "next 0:0",
+        233740928
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        158320484
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        112543412
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        111072648
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        102432960
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        85846236
+      ],
+      [
+        "join 0:0",
+        67943652
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        67819040
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        61458020
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        51536448
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        42406176
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        38541400
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        33704088
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        33403664
+      ],
+      [
+        "set 0:0",
+        32561828
+      ],
+      [
+        "every 0:0",
+        32378736
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        29035992
+      ],
+      [
+        "isReady ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1067:5",
+        27864528
+      ],
+      [
+        "readRow ../../src/snapshot-transport.ts:93:10",
+        27608332
+      ]
+    ]
+  },
+  "1.2.stage-iii": {
+    "file": "r11-allocation.json.1.2.stage-iii.heapprofile",
+    "total": 3544481752,
+    "routes": {
+      "receiver": 621941436,
+      "shaderDefineSerialization": 714933144,
+      "coreAnimator": 576002948
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        714933144
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        621941436
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        399734568
+      ],
+      [
+        "push 0:0",
+        231468712
+      ],
+      [
+        "next 0:0",
+        207420044
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        115666784
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        101132704
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        101098696
+      ],
+      [
+        "map 0:0",
+        81565844
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        78451368
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        68145952
+      ],
+      [
+        "join 0:0",
+        44200560
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        42685732
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        40913384
+      ],
+      [
+        "set 0:0",
+        35111088
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        31767696
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        28741044
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        25506856
+      ],
+      [
+        "_prepareShadowDefines 59:30427 assets/scalability-BKYBEFR0.js",
+        25125420
+      ],
+      [
+        "updateForegroundWalls 99:160656 assets/scalability-BKYBEFR0.js",
+        23885924
+      ]
+    ]
+  },
+  "2.0.baseline": {
+    "file": "r11-allocation.json.2.0.baseline.heapprofile",
+    "total": 2718294244,
+    "routes": {
+      "receiver": 326438684,
+      "compactDecoder": 285523412,
+      "shaderDefineSerialization": 508331652,
+      "presentationAnimator": 525607808,
+      "coreAnimator": 473048268
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        497896324
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        368551380
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        285523412
+      ],
+      [
+        "push 0:0",
+        194571456
+      ],
+      [
+        "next 0:0",
+        191421044
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        119685288
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        103474800
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        69498424
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        67489596
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        55831708
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        41834408
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        41515328
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        40915272
+      ],
+      [
+        "set 0:0",
+        33206064
+      ],
+      [
+        "join 0:0",
+        30473568
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        27921744
+      ],
+      [
+        "every 0:0",
+        27692340
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        26034052
+      ],
+      [
+        "indexPalette ../../../../node_modules/@voxkera/voxel-core/dist/greedy-palette.js:10:17",
+        22882376
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        22358688
+      ]
+    ]
+  },
+  "2.0.candidate": {
+    "file": "r11-allocation.json.2.0.candidate.heapprofile",
+    "total": 1540839088,
+    "routes": {
+      "receiver": 98571052,
+      "compactDecoder": 55900864,
+      "presentationAnimator": 93598032,
+      "coreAnimator": 33596780,
+      "shaderDefineSerialization": 11780708
+    },
+    "top": [
+      [
+        "push 0:0",
+        195768504
+      ],
+      [
+        "next 0:0",
+        188599772
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        106998532
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        102980120
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        70188468
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        68798064
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        57665956
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        48944532
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        42670188
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        40092640
+      ],
+      [
+        "join 0:0",
+        30112968
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        28642728
+      ],
+      [
+        "set 0:0",
+        27088744
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        26897200
+      ],
+      [
+        "every 0:0",
+        25726020
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        24024532
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        21047328
+      ],
+      [
+        "indexPalette ../../../../node_modules/@voxkera/voxel-core/dist/greedy-palette.js:10:17",
+        20063084
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        17768120
+      ],
+      [
+        "TransformCoordinates 1:15319 assets/math.vector-B6nP6Qky.js",
+        17171136
+      ]
+    ]
+  },
+  "2.0.stage-iii": {
+    "file": "r11-allocation.json.2.0.stage-iii.heapprofile",
+    "total": 2860649832,
+    "routes": {
+      "receiver": 420210556,
+      "shaderDefineSerialization": 496847380,
+      "coreAnimator": 537907816
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        496847380
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        420210556
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        369116956
+      ],
+      [
+        "push 0:0",
+        188314476
+      ],
+      [
+        "next 0:0",
+        181852816
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        117854504
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        105288172
+      ],
+      [
+        "map 0:0",
+        74581792
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        70995740
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        67103516
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        55502856
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        42128652
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        41705888
+      ],
+      [
+        "set 0:0",
+        31822076
+      ],
+      [
+        "join 0:0",
+        29192792
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        28609956
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        27811824
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        23702832
+      ],
+      [
+        "Rf 56:37992 assets/scalability-BKYBEFR0.js",
+        19539888
+      ],
+      [
+        "ep 56:44266 assets/scalability-BKYBEFR0.js",
+        19375208
+      ]
+    ]
+  },
+  "2.1.baseline": {
+    "file": "r11-allocation.json.2.1.baseline.heapprofile",
+    "total": 4039508472,
+    "routes": {
+      "receiver": 586315880,
+      "compactDecoder": 513207260,
+      "shaderDefineSerialization": 902450048,
+      "coreAnimator": 655913900,
+      "presentationAnimator": 712214640
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        891879888
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        516052216
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        513207260
+      ],
+      [
+        "next 0:0",
+        276505836
+      ],
+      [
+        "push 0:0",
+        267426548
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        123935992
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        118924508
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        103066824
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        93825060
+      ],
+      [
+        "every 0:0",
+        90712896
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        73108620
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        66735960
+      ],
+      [
+        "join 0:0",
+        56089216
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        56068380
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        42776096
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        42717552
+      ],
+      [
+        "set 0:0",
+        32374848
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:30:31",
+        31433280
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        28937676
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        28666592
+      ]
+    ]
+  },
+  "2.1.candidate": {
+    "file": "r11-allocation.json.2.1.candidate.heapprofile",
+    "total": 2011420368,
+    "routes": {
+      "receiver": 161734764,
+      "compactDecoder": 87540480,
+      "presentationAnimator": 99567352,
+      "shaderDefineSerialization": 11285468,
+      "coreAnimator": 34054840
+    },
+    "top": [
+      [
+        "push 0:0",
+        262984092
+      ],
+      [
+        "next 0:0",
+        225712292
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        136232992
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        114571292
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        103759376
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        95987036
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        74194284
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        70115384
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        64057512
+      ],
+      [
+        "join 0:0",
+        52378188
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        42848688
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        40895848
+      ],
+      [
+        "set 0:0",
+        33111216
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        30872092
+      ],
+      [
+        "every 0:0",
+        30871224
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        28667488
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        27528480
+      ],
+      [
+        "sampleBorrowed ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:161:5",
+        26350976
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        26021772
+      ],
+      [
+        " ../../../../node_modules/@babylonjs/core/Meshes/Builders/boxBuilder.js:82:31",
+        24157016
+      ]
+    ]
+  },
+  "2.1.stage-iii": {
+    "file": "r11-allocation.json.2.1.stage-iii.heapprofile",
+    "total": 3569645464,
+    "routes": {
+      "shaderDefineSerialization": 728012328,
+      "receiver": 630963916,
+      "coreAnimator": 585488540
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        728012328
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        630963916
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        402959744
+      ],
+      [
+        "push 0:0",
+        234277368
+      ],
+      [
+        "next 0:0",
+        201094048
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        113434376
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        103462172
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        101392292
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        80909260
+      ],
+      [
+        "map 0:0",
+        79465500
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        74539308
+      ],
+      [
+        "join 0:0",
+        46500268
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        44751104
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        41985984
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        34882176
+      ],
+      [
+        "set 0:0",
+        33327224
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        28380552
+      ],
+      [
+        "_prepareShadowDefines 59:30427 assets/scalability-BKYBEFR0.js",
+        24501588
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        24214624
+      ],
+      [
+        "updateForegroundWalls 99:160656 assets/scalability-BKYBEFR0.js",
+        22503604
+      ]
+    ]
+  },
+  "2.2.baseline": {
+    "file": "r11-allocation.json.2.2.baseline.heapprofile",
+    "total": 3902251112,
+    "routes": {
+      "receiver": 620554772,
+      "compactDecoder": 543396500,
+      "shaderDefineSerialization": 948866028,
+      "coreAnimator": 499516396,
+      "presentationAnimator": 558412192
+    },
+    "top": [
+      [
+        "toString ../../../../node_modules/@babylonjs/core/Materials/materialDefines.js:211:5",
+        937968560
+      ],
+      [
+        "read ../../src/snapshot-transport.ts:330:3",
+        543396500
+      ],
+      [
+        "advanceFrame ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:87:5",
+        414957244
+      ],
+      [
+        "push 0:0",
+        269382864
+      ],
+      [
+        "next 0:0",
+        216695600
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        126849828
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        114415536
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        103232628
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        100742220
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        77092712
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        67358408
+      ],
+      [
+        "join 0:0",
+        59898536
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        46127088
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        42261680
+      ],
+      [
+        "set 0:0",
+        34520528
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        34275992
+      ],
+      [
+        " ../../../../node_modules/@voxkera/voxel-core/dist/character-animator.js:2:37",
+        32654248
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        31661156
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        31338168
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        30051924
+      ]
+    ]
+  },
+  "2.2.candidate": {
+    "file": "r11-allocation.json.2.2.candidate.heapprofile",
+    "total": 2237482196,
+    "routes": {
+      "receiver": 183478372,
+      "shaderDefineSerialization": 11429016,
+      "presentationAnimator": 107311488,
+      "compactDecoder": 94935488,
+      "coreAnimator": 36810844
+    },
+    "top": [
+      [
+        "push 0:0",
+        302853892
+      ],
+      [
+        "next 0:0",
+        230759940
+      ],
+      [
+        "isReadyForSubMesh ../../../../node_modules/@babylonjs/core/Materials/standardMaterial.js:553:5",
+        153439140
+      ],
+      [
+        "updateRigs ../../../../packages/game-client/src/presentation/renderer.ts:1212:3",
+        121820276
+      ],
+      [
+        "CreateSphereVertexData ../../../../node_modules/@babylonjs/core/Meshes/Builders/sphereBuilder.js:20:17",
+        115023712
+      ],
+      [
+        "emitQuad ../../../../node_modules/@voxkera/voxel-core/dist/voxel-greedy.js:252:10",
+        104134380
+      ],
+      [
+        "Bw.o.onmessage ../../src/local-simulation.ts:40:10",
+        88510104
+      ],
+      [
+        "applyPose ../../../../node_modules/@voxkera/voxel-babylon/dist/packed-character-poses.js:105:14",
+        71261280
+      ],
+      [
+        "join 0:0",
+        69322984
+      ],
+      [
+        "shareRow ../../src/snapshot-transport.ts:110:10",
+        62349456
+      ],
+      [
+        "placeRig ../../../../packages/game-client/src/presentation/renderer.ts:913:3",
+        53765760
+      ],
+      [
+        "_getData ../../../../node_modules/@babylonjs/core/Meshes/abstractMesh.js:1342:5",
+        42031856
+      ],
+      [
+        "_prepareShadowDefines ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1044:5",
+        38539220
+      ],
+      [
+        "_internalIsSubMeshReady ../../../../node_modules/@babylonjs/core/Layers/thinEffectLayer.js:364:5",
+        35046340
+      ],
+      [
+        "updateForegroundWalls ../../../../packages/game-client/src/presentation/renderer.ts:1394:3",
+        34357872
+      ],
+      [
+        "set 0:0",
+        31474268
+      ],
+      [
+        "every 0:0",
+        30936768
+      ],
+      [
+        "extractMinAndMaxIndexed ../../../../node_modules/@babylonjs/core/Maths/math.functions.js:6:12",
+        29756976
+      ],
+      [
+        "isReady ../../../../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js:1067:5",
+        28193604
+      ],
+      [
+        "readRow ../../src/snapshot-transport.ts:93:10",
+        27910304
+      ]
+    ]
+  },
+  "2.2.stage-iii": {
+    "file": "r11-allocation.json.2.2.stage-iii.heapprofile",
+    "total": 3523635148,
+    "routes": {
+      "receiver": 618559608,
+      "shaderDefineSerialization": 715097092,
+      "coreAnimator": 570329292
+    },
+    "top": [
+      [
+        "toString @babylonjs/core/Materials/materialDefines.js:211:5",
+        715097092
+      ],
+      [
+        "i.onmessage apps/web/src/local-simulation.ts:26:3",
+        618526776
+      ],
+      [
+        "advance @voxkera/voxel-core/dist/character-animator.js:76:5",
+        399241076
+      ],
+      [
+        "push 0:0",
+        232373972
+      ],
+      [
+        "next 0:0",
+        187917304
+      ],
+      [
+        "d_ 97:117748 assets/scalability-BKYBEFR0.js",
+        115253516
+      ],
+      [
+        "Cp 56:49802 assets/scalability-BKYBEFR0.js",
+        102499640
+      ],
+      [
+        "isReadyForSubMesh 97:17691 assets/scalability-BKYBEFR0.js",
+        102149284
+      ],
+      [
+        "map 0:0",
+        81464728
+      ],
+      [
+        "updateRigs 99:156418 assets/scalability-BKYBEFR0.js",
+        80614804
+      ],
+      [
+        "F 97:72689 assets/scalability-BKYBEFR0.js",
+        72734564
+      ],
+      [
+        "join 0:0",
+        44660400
+      ],
+      [
+        "(anonymous) 56:38640 assets/scalability-BKYBEFR0.js",
+        41374312
+      ],
+      [
+        "_getData 83:86416 assets/scalability-BKYBEFR0.js",
+        40309312
+      ],
+      [
+        "placeRig 99:150238 assets/scalability-BKYBEFR0.js",
+        34193712
+      ],
+      [
+        "set 0:0",
+        32640672
+      ],
+      [
+        "extractMinAndMaxIndexed 56:69309 assets/scalability-BKYBEFR0.js",
+        27364620
+      ],
+      [
+        "(anonymous) 97:106887 assets/scalability-BKYBEFR0.js",
+        25184096
+      ],
+      [
+        "_prepareShadowDefines 59:30427 assets/scalability-BKYBEFR0.js",
+        24468760
+      ],
+      [
+        "updateForegroundWalls 99:160656 assets/scalability-BKYBEFR0.js",
+        23982280
+      ]
+    ]
+  }
+}

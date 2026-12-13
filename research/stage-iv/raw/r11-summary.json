@@ -1,0 +1,1297 @@
+{
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "logicalCores": 24,
+    "totalRamBytes": 33687650304,
+    "browser": "chromium",
+    "version": "158.0.4370.61",
+    "channel": "msedge",
+    "softwareRequested": false,
+    "headed": false,
+    "allocationSampling": true,
+    "cpuProfiling": false,
+    "heapProbeSeconds": 0,
+    "graphicsBufferProbe": false,
+    "graphics": {
+      "devices": [
+        {
+          "vendorId": 4318,
+          "deviceId": 12120,
+          "subSysId": 1049104451,
+          "revision": 161,
+          "vendorString": "",
+          "deviceString": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "driverVendor": "NVIDIA",
+          "driverVersion": "32.0.15.9191"
+        },
+        {
+          "vendorId": 32902,
+          "deviceId": 32103,
+          "subSysId": 1049104451,
+          "revision": 6,
+          "vendorString": "",
+          "deviceString": "Intel(R) Graphics",
+          "driverVendor": "",
+          "driverVersion": "32.0.101.8826"
+        },
+        {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "subSysId": 0,
+          "revision": 0,
+          "vendorString": "",
+          "deviceString": "Microsoft Basic Render Driver",
+          "driverVendor": "",
+          "driverVersion": "10.0.26100.10248"
+        }
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)"
+    },
+    "recording": false
+  },
+  "variants": [
+    {
+      "id": "stage-iii",
+      "revision": "f86fc5a8cbd46a0e844f6c57380c09acbfbbe8d6",
+      "fixture": "b6a320bf199944af427c70c2f6c1a593dbd1f16923db0bdc7c111436f81e2b1f",
+      "dependencyLock": "36c01382f41867bb49490350d21c2fc6a56b4f4728caf60d60ae0a456d0c5fac"
+    },
+    {
+      "id": "baseline",
+      "revision": "2f3bfbe445e56f9eeaa38e309e784d09faa8525f",
+      "fixture": "197c8ff466786d48e3c5fb0cda207c4c2cdee5bf1cb068691a47553201060d93",
+      "dependencyLock": "92e3498567d2bd3e37b731ec9597529f5cc85264ec2ec9a3e442599b238e7194"
+    },
+    {
+      "id": "candidate",
+      "revision": "2f3bfbe445e56f9eeaa38e309e784d09faa8525f",
+      "fixture": "197c8ff466786d48e3c5fb0cda207c4c2cdee5bf1cb068691a47553201060d93",
+      "dependencyLock": "92e3498567d2bd3e37b731ec9597529f5cc85264ec2ec9a3e442599b238e7194"
+    }
+  ],
+  "analysis": [
+    {
+      "mode": "60",
+      "gameplayHash": "db24f8352dcba978",
+      "trials": [
+        {
+          "block": 0,
+          "variant": "stage-iii",
+          "fps": 59.45401232147289,
+          "windowMs": 8014.604,
+          "frameP95Ms": 20.32999999821186,
+          "cpuP95Ms": 14.245000004768372,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "sampledBytesPerSecond": 357293815.1404611
+        },
+        {
+          "block": 0,
+          "variant": "baseline",
+          "fps": 59.54587280160205,
+          "windowMs": 8012.908299999999,
+          "frameP95Ms": 20.899999991059303,
+          "cpuP95Ms": 13.859999999403954,
+          "skippedTicks": 0,
+          "simulatedTicks": 599,
+          "reliableDelivery": {
+            "received": 4081,
+            "applied": 4081
+          },
+          "sampledBytesPerSecond": 366332648.5341159
+        },
+        {
+          "block": 0,
+          "variant": "candidate",
+          "fps": 59.84213265770929,
+          "windowMs": 8004.276199999997,
+          "frameP95Ms": 18.060000002384186,
+          "cpuP95Ms": 11.560000002384186,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 195040099.69071293
+        },
+        {
+          "block": 1,
+          "variant": "baseline",
+          "fps": 59.71481681381154,
+          "windowMs": 8010.1952000000165,
+          "frameP95Ms": 18.33500000834465,
+          "cpuP95Ms": 12.640000000596046,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 337284060.6930521
+        },
+        {
+          "block": 1,
+          "variant": "candidate",
+          "fps": 59.84903854367649,
+          "windowMs": 8006.517699999997,
+          "frameP95Ms": 18.194999992847443,
+          "cpuP95Ms": 11.230000004172325,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 195528622.38723344
+        },
+        {
+          "block": 1,
+          "variant": "stage-iii",
+          "fps": 59.429457234234626,
+          "windowMs": 8003.197599999985,
+          "frameP95Ms": 21.200000002980232,
+          "cpuP95Ms": 14.575000002980232,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "sampledBytesPerSecond": 386493900.88781583
+        },
+        {
+          "block": 2,
+          "variant": "candidate",
+          "fps": 59.82665252406255,
+          "windowMs": 8009.715499999991,
+          "frameP95Ms": 17.484999999403954,
+          "cpuP95Ms": 11.310000002384186,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 192371263.12413988
+        },
+        {
+          "block": 2,
+          "variant": "stage-iii",
+          "fps": 59.63106648712667,
+          "windowMs": 8014.994200000016,
+          "frameP95Ms": 20.259999990463257,
+          "cpuP95Ms": 14.269999995827675,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "sampledBytesPerSecond": 356912277.2415723
+        },
+        {
+          "block": 2,
+          "variant": "baseline",
+          "fps": 59.6132924661861,
+          "windowMs": 8012.448000000004,
+          "frameP95Ms": 17.96500000357628,
+          "cpuP95Ms": 12.215000003576279,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 339258893.6614626
+        }
+      ],
+      "historicalAllocationBytesPerSecond": {
+        "before": 357293815.1404611,
+        "after": 195040099.69071293,
+        "pairedDeltaPct": -46.10124801228527,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 357293815.1404611,
+            "after": 195040099.69071293
+          },
+          {
+            "block": 1,
+            "before": 386493900.88781583,
+            "after": 195528622.38723344
+          },
+          {
+            "block": 2,
+            "before": 356912277.2415723,
+            "after": 192371263.12413988
+          }
+        ]
+      },
+      "combinedAllocationBytesPerSecond": {
+        "before": 339258893.6614626,
+        "after": 195040099.69071293,
+        "pairedDeltaPct": -43.29661897792367,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 366332648.5341159,
+            "after": 195040099.69071293
+          },
+          {
+            "block": 1,
+            "before": 337284060.6930521,
+            "after": 195528622.38723344
+          },
+          {
+            "block": 2,
+            "before": 339258893.6614626,
+            "after": 192371263.12413988
+          }
+        ]
+      },
+      "combinedFrameP95Ms": {
+        "before": 18.33500000834465,
+        "after": 18.060000002384186,
+        "pairedDeltaPct": -2.671861976491907,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 20.899999991059303,
+            "after": 18.060000002384186
+          },
+          {
+            "block": 1,
+            "before": 18.33500000834465,
+            "after": 18.194999992847443
+          },
+          {
+            "block": 2,
+            "before": 17.96500000357628,
+            "after": 17.484999999403954
+          }
+        ]
+      },
+      "combinedCpuP95Ms": {
+        "before": 12.640000000596046,
+        "after": 11.310000002384186,
+        "pairedDeltaPct": -11.155063262319874,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 13.859999999403954,
+            "after": 11.560000002384186
+          },
+          {
+            "block": 1,
+            "before": 12.640000000596046,
+            "after": 11.230000004172325
+          },
+          {
+            "block": 2,
+            "before": 12.215000003576279,
+            "after": 11.310000002384186
+          }
+        ]
+      },
+      "combinedSceneP95Ms": {
+        "before": 7.245000004768372,
+        "after": 6.875,
+        "pairedDeltaPct": -7.315390141399991,
+        "wins": 2,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 7.614999994635582,
+            "after": 6.924999997019768
+          },
+          {
+            "block": 1,
+            "before": 7.245000004768372,
+            "after": 6.7149999886751175
+          },
+          {
+            "block": 2,
+            "before": 6.675000011920929,
+            "after": 6.875
+          }
+        ]
+      },
+      "combinedDecodeP50Ms": {
+        "before": 0.1599999964237213,
+        "after": 0.08499999344348907,
+        "pairedDeltaPct": -46.87500291038311,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 0.1599999964237213,
+            "after": 0.08499999344348907
+          },
+          {
+            "block": 1,
+            "before": 0.14999999105930328,
+            "after": 0.08500000834465027
+          },
+          {
+            "block": 2,
+            "before": 0.1599999964237213,
+            "after": 0.08499999344348907
+          }
+        ]
+      },
+      "combinedDecodeP95Ms": {
+        "before": 0.2549999952316284,
+        "after": 0.12999999523162842,
+        "pairedDeltaPct": -49.999994268783944,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 0.2449999898672104,
+            "after": 0.12999999523162842
+          },
+          {
+            "block": 1,
+            "before": 0.2549999952316284,
+            "after": 0.125
+          },
+          {
+            "block": 2,
+            "before": 0.25999999046325684,
+            "after": 0.1300000101327896
+          }
+        ]
+      },
+      "routes": {
+        "shaderDefineSerialization": {
+          "before": 63442739.597186744,
+          "after": 1470802.3025287243,
+          "pairedDeltaPct": -97.68168538769416,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 63412127.15488084,
+              "after": 1509337.221521667
+            },
+            {
+              "block": 1,
+              "before": 63518023.63068493,
+              "after": 1454580.9347302143
+            },
+            {
+              "block": 2,
+              "before": 63442739.597186744,
+              "after": 1470802.3025287243
+            }
+          ]
+        },
+        "coreAnimator": {
+          "before": 59039168.55373036,
+          "after": 4179770.1889799125,
+          "pairedDeltaPct": -92.89538853550636,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 75721203.9978044,
+              "after": 4131735.983823249
+            },
+            {
+              "block": 1,
+              "before": 57226205.92317139,
+              "after": 4179770.1889799125
+            },
+            {
+              "block": 2,
+              "before": 59039168.55373036,
+              "after": 4194503.537610048
+            }
+          ]
+        },
+        "presentationAnimator": {
+          "before": 65598904.10521226,
+          "after": 11590860.895080063,
+          "pairedDeltaPct": -82.18634476604952,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 82357912.91908333,
+              "after": 11590860.895080063
+            },
+            {
+              "block": 1,
+              "before": 63755273.77909579,
+              "after": 11497697.681977278
+            },
+            {
+              "block": 2,
+              "before": 65598904.10521226,
+              "after": 11685562.614552302
+            }
+          ]
+        },
+        "receiver": {
+          "before": 40174298.3741519,
+          "after": 12737408.673935741,
+          "pairedDeltaPct": -68.2946331624525,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 40129233.47693871,
+              "after": 13012001.75975937
+            },
+            {
+              "block": 1,
+              "before": 40174298.3741519,
+              "after": 12737408.673935741
+            },
+            {
+              "block": 2,
+              "before": 40741441.816533454,
+              "after": 12306436.102505777
+            }
+          ]
+        },
+        "compactDecoder": {
+          "before": 35321211.90005382,
+          "after": 7631009.534628507,
+          "pairedDeltaPct": -78.39539153916495,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 35321211.90005382,
+              "after": 7631009.534628507
+            },
+            {
+              "block": 1,
+              "before": 35104785.96077152,
+              "after": 7891282.3736091945
+            },
+            {
+              "block": 2,
+              "before": 35634978.47349522,
+              "after": 6979132.280041664
+            }
+          ]
+        }
+      }
+    },
+    {
+      "mode": "120",
+      "gameplayHash": "db24f8352dcba978",
+      "trials": [
+        {
+          "block": 0,
+          "variant": "baseline",
+          "fps": 109.41984995987178,
+          "windowMs": 8003.3557,
+          "frameP95Ms": 14.254999995231628,
+          "cpuP95Ms": 11.540000006556511,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 507745016.0062235
+        },
+        {
+          "block": 0,
+          "variant": "candidate",
+          "fps": 109.58504164187467,
+          "windowMs": 8003.7005999999965,
+          "frameP95Ms": 13.519999995827675,
+          "cpuP95Ms": 11.439999997615814,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4081,
+            "applied": 4081
+          },
+          "sampledBytesPerSecond": 250894559.4491629
+        },
+        {
+          "block": 0,
+          "variant": "stage-iii",
+          "fps": 86.26644235391919,
+          "windowMs": 8002.531499999997,
+          "frameP95Ms": 18.15999999642372,
+          "cpuP95Ms": 13.930000007152557,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "sampledBytesPerSecond": 440513731.93595064
+        },
+        {
+          "block": 1,
+          "variant": "candidate",
+          "fps": 111.28102658498716,
+          "windowMs": 8001.974500000011,
+          "frameP95Ms": 12.754999995231628,
+          "cpuP95Ms": 10.57999999821186,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 254598368.9400656
+        },
+        {
+          "block": 1,
+          "variant": "stage-iii",
+          "fps": 87.91485446356208,
+          "windowMs": 8002.1015999999945,
+          "frameP95Ms": 18.884999990463257,
+          "cpuP95Ms": 14.324999988079071,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "sampledBytesPerSecond": 469933107.572641
+        },
+        {
+          "block": 1,
+          "variant": "baseline",
+          "fps": 108.91025794750968,
+          "windowMs": 8013.209300000017,
+          "frameP95Ms": 13.900000005960464,
+          "cpuP95Ms": 11.810000002384186,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 500076315.2411346
+        },
+        {
+          "block": 2,
+          "variant": "stage-iii",
+          "fps": 90.0927475337591,
+          "windowMs": 8006.053200000024,
+          "frameP95Ms": 17.28499999642372,
+          "cpuP95Ms": 13.375,
+          "skippedTicks": 0,
+          "simulatedTicks": 599,
+          "sampledBytesPerSecond": 445868316.7381388
+        },
+        {
+          "block": 2,
+          "variant": "baseline",
+          "fps": 107.68766976169675,
+          "windowMs": 8013.610699999961,
+          "frameP95Ms": 14.709999993443489,
+          "cpuP95Ms": 12.065000012516975,
+          "skippedTicks": 0,
+          "simulatedTicks": 599,
+          "reliableDelivery": {
+            "received": 4081,
+            "applied": 4081
+          },
+          "sampledBytesPerSecond": 504080947.18152696
+        },
+        {
+          "block": 2,
+          "variant": "candidate",
+          "fps": 110.3449378758947,
+          "windowMs": 8012.766399999964,
+          "frameP95Ms": 12.895000010728836,
+          "cpuP95Ms": 10.730000004172325,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 251026957.1817305
+        }
+      ],
+      "historicalAllocationBytesPerSecond": {
+        "before": 445868316.7381388,
+        "after": 251026957.1817305,
+        "pairedDeltaPct": -43.69930588067324,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 440513731.93595064,
+            "after": 250894559.4491629
+          },
+          {
+            "block": 1,
+            "before": 469933107.572641,
+            "after": 254598368.9400656
+          },
+          {
+            "block": 2,
+            "before": 445868316.7381388,
+            "after": 251026957.1817305
+          }
+        ]
+      },
+      "combinedAllocationBytesPerSecond": {
+        "before": 504080947.18152696,
+        "after": 251026957.1817305,
+        "pairedDeltaPct": -50.201062233099634,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 507745016.0062235,
+            "after": 250894559.4491629
+          },
+          {
+            "block": 1,
+            "before": 500076315.2411346,
+            "after": 254598368.9400656
+          },
+          {
+            "block": 2,
+            "before": 504080947.18152696,
+            "after": 251026957.1817305
+          }
+        ]
+      },
+      "combinedFrameP95Ms": {
+        "before": 14.254999995231628,
+        "after": 12.895000010728836,
+        "pairedDeltaPct": -8.237410145596025,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 14.254999995231628,
+            "after": 13.519999995827675
+          },
+          {
+            "block": 1,
+            "before": 13.900000005960464,
+            "after": 12.754999995231628
+          },
+          {
+            "block": 2,
+            "before": 14.709999993443489,
+            "after": 12.895000010728836
+          }
+        ]
+      },
+      "combinedCpuP95Ms": {
+        "before": 11.810000002384186,
+        "after": 10.730000004172325,
+        "pairedDeltaPct": -10.414902658120361,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 11.540000006556511,
+            "after": 11.439999997615814
+          },
+          {
+            "block": 1,
+            "before": 11.810000002384186,
+            "after": 10.57999999821186
+          },
+          {
+            "block": 2,
+            "before": 12.065000012516975,
+            "after": 10.730000004172325
+          }
+        ]
+      },
+      "combinedSceneP95Ms": {
+        "before": 6.659999996423721,
+        "after": 6.74499998986721,
+        "pairedDeltaPct": 1.9741839067916045,
+        "wins": 1,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 6.659999996423721,
+            "after": 7.510000005364418
+          },
+          {
+            "block": 1,
+            "before": 6.584999993443489,
+            "after": 6.715000003576279
+          },
+          {
+            "block": 2,
+            "before": 6.995000004768372,
+            "after": 6.74499998986721
+          }
+        ]
+      },
+      "combinedDecodeP50Ms": {
+        "before": 0.14500001072883606,
+        "after": 0.07999999821186066,
+        "pairedDeltaPct": -44.827591522411446,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 0.14499999582767487,
+            "after": 0.07999999821186066
+          },
+          {
+            "block": 1,
+            "before": 0.14500001072883606,
+            "after": 0.07999999821186066
+          },
+          {
+            "block": 2,
+            "before": 0.15000000596046448,
+            "after": 0.07999999821186066
+          }
+        ]
+      },
+      "combinedDecodeP95Ms": {
+        "before": 0.23000000417232513,
+        "after": 0.12000000476837158,
+        "pairedDeltaPct": -45.45454976479871,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 0.23499999940395355,
+            "after": 0.14500001072883606
+          },
+          {
+            "block": 1,
+            "before": 0.2199999988079071,
+            "after": 0.11999998986721039
+          },
+          {
+            "block": 2,
+            "before": 0.23000000417232513,
+            "after": 0.12000000476837158
+          }
+        ]
+      },
+      "routes": {
+        "shaderDefineSerialization": {
+          "before": 112828839.2517088,
+          "after": 1408435.9179621222,
+          "pairedDeltaPct": -98.74933164805533,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 114216259.06243302,
+              "after": 1468565.1784625733
+            },
+            {
+              "block": 1,
+              "before": 112828839.2517088,
+              "after": 1398434.3489222545
+            },
+            {
+              "block": 2,
+              "before": 112614660.45511848,
+              "after": 1408435.9179621222
+            }
+          ]
+        },
+        "coreAnimator": {
+          "before": 80024323.29728891,
+          "after": 4423787.653909663,
+          "pairedDeltaPct": -94.41675474159165,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 80024323.29728891,
+              "after": 4467954.236069252
+            },
+            {
+              "block": 1,
+              "before": 78907972.61466746,
+              "after": 4423787.653909663
+            },
+            {
+              "block": 2,
+              "before": 81849983.05445547,
+              "after": 4250072.733931212
+            }
+          ]
+        },
+        "presentationAnimator": {
+          "before": 87243392.16861247,
+          "after": 12811736.903185563,
+          "pairedDeltaPct": -85.11529548561514,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 87243392.16861247,
+              "after": 13108485.342392748
+            },
+            {
+              "block": 1,
+              "before": 86073169.21074288,
+              "after": 12811736.903185563
+            },
+            {
+              "block": 2,
+              "before": 88875622.57048541,
+              "after": 12426089.446461393
+            }
+          ]
+        },
+        "receiver": {
+          "before": 73426680.11928737,
+          "after": 20184634.859690994,
+          "pairedDeltaPct": -72.41217381197112,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 74689566.02791001,
+              "after": 19174752.23898306
+            },
+            {
+              "block": 1,
+              "before": 73426680.11928737,
+              "after": 20304003.218205675
+            },
+            {
+              "block": 2,
+              "before": 73165006.63053207,
+              "after": 20184634.859690994
+            }
+          ]
+        },
+        "compactDecoder": {
+          "before": 64247457.00826745,
+          "after": 10825627.099911388,
+          "pairedDeltaPct": -83.15010802914996,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 65540113.38019126,
+              "after": 10368542.271558737
+            },
+            {
+              "block": 1,
+              "before": 64247457.00826745,
+              "after": 10825627.099911388
+            },
+            {
+              "block": 2,
+              "before": 64041950.52799389,
+              "after": 10925125.68443283
+            }
+          ]
+        }
+      }
+    },
+    {
+      "mode": "uncapped",
+      "gameplayHash": "db24f8352dcba978",
+      "trials": [
+        {
+          "block": 0,
+          "variant": "candidate",
+          "fps": 134.8093407184472,
+          "windowMs": 8014.877999999997,
+          "frameP95Ms": 11.965000003576279,
+          "cpuP95Ms": 9.995000004768372,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 275475660.6401246
+        },
+        {
+          "block": 0,
+          "variant": "stage-iii",
+          "fps": 89.0639736226537,
+          "windowMs": 8015.097800000003,
+          "frameP95Ms": 17.90999999642372,
+          "cpuP95Ms": 13.88000001013279,
+          "skippedTicks": 0,
+          "simulatedTicks": 599,
+          "sampledBytesPerSecond": 473978406.6016011
+        },
+        {
+          "block": 0,
+          "variant": "baseline",
+          "fps": 123.72860859289352,
+          "windowMs": 8004.400599999994,
+          "frameP95Ms": 13.090000003576279,
+          "cpuP95Ms": 11.019999995827675,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 508660471.59108996
+        },
+        {
+          "block": 1,
+          "variant": "stage-iii",
+          "fps": 88.14468920746978,
+          "windowMs": 8004.426599999992,
+          "frameP95Ms": 17.99500000476837,
+          "cpuP95Ms": 13.895000010728836,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "sampledBytesPerSecond": 442815198.28041196
+        },
+        {
+          "block": 1,
+          "variant": "baseline",
+          "fps": 114.02064163349785,
+          "windowMs": 8009.521699999983,
+          "frameP95Ms": 14.290000006556511,
+          "cpuP95Ms": 12.194999992847443,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 491623221.89601016
+        },
+        {
+          "block": 1,
+          "variant": "candidate",
+          "fps": 134.05482352440836,
+          "windowMs": 8010.071800000005,
+          "frameP95Ms": 11.504999995231628,
+          "cpuP95Ms": 9.82999999821186,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 275906722.334249
+        },
+        {
+          "block": 2,
+          "variant": "baseline",
+          "fps": 118.47263282178992,
+          "windowMs": 8011.023900000029,
+          "frameP95Ms": 14.099999994039536,
+          "cpuP95Ms": 11.694999992847443,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 487110157.2921266
+        },
+        {
+          "block": 2,
+          "variant": "candidate",
+          "fps": 137.6779715246381,
+          "windowMs": 8002.3601999999955,
+          "frameP95Ms": 11.609999999403954,
+          "cpuP95Ms": 9.659999996423721,
+          "skippedTicks": 0,
+          "simulatedTicks": 600,
+          "reliableDelivery": {
+            "received": 4085,
+            "applied": 4085
+          },
+          "sampledBytesPerSecond": 279602784.6884475
+        },
+        {
+          "block": 2,
+          "variant": "stage-iii",
+          "fps": 87.74954401219298,
+          "windowMs": 8008.894299999985,
+          "frameP95Ms": 17.99499998986721,
+          "cpuP95Ms": 13.834999993443489,
+          "skippedTicks": 0,
+          "simulatedTicks": 599,
+          "sampledBytesPerSecond": 439965245.63946444
+        }
+      ],
+      "historicalAllocationBytesPerSecond": {
+        "before": 442815198.28041196,
+        "after": 275906722.334249,
+        "pairedDeltaPct": -37.692580696037545,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 473978406.6016011,
+            "after": 275475660.6401246
+          },
+          {
+            "block": 1,
+            "before": 442815198.28041196,
+            "after": 275906722.334249
+          },
+          {
+            "block": 2,
+            "before": 439965245.63946444,
+            "after": 279602784.6884475
+          }
+        ]
+      },
+      "combinedAllocationBytesPerSecond": {
+        "before": 491623221.89601016,
+        "after": 275906722.334249,
+        "pairedDeltaPct": -43.878419479417964,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 508660471.59108996,
+            "after": 275475660.6401246
+          },
+          {
+            "block": 1,
+            "before": 491623221.89601016,
+            "after": 275906722.334249
+          },
+          {
+            "block": 2,
+            "before": 487110157.2921266,
+            "after": 279602784.6884475
+          }
+        ]
+      },
+      "combinedFrameP95Ms": {
+        "before": 14.099999994039536,
+        "after": 11.609999999403954,
+        "pairedDeltaPct": -17.659574437504787,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 13.090000003576279,
+            "after": 11.965000003576279
+          },
+          {
+            "block": 1,
+            "before": 14.290000006556511,
+            "after": 11.504999995231628
+          },
+          {
+            "block": 2,
+            "before": 14.099999994039536,
+            "after": 11.609999999403954
+          }
+        ]
+      },
+      "combinedCpuP95Ms": {
+        "before": 11.694999992847443,
+        "after": 9.82999999821186,
+        "pairedDeltaPct": -17.40059852644984,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 11.019999995827675,
+            "after": 9.995000004768372
+          },
+          {
+            "block": 1,
+            "before": 12.194999992847443,
+            "after": 9.82999999821186
+          },
+          {
+            "block": 2,
+            "before": 11.694999992847443,
+            "after": 9.659999996423721
+          }
+        ]
+      },
+      "combinedSceneP95Ms": {
+        "before": 7.28999999165535,
+        "after": 6.344999998807907,
+        "pairedDeltaPct": -12.551440229118294,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 6.754999995231628,
+            "after": 6.344999998807907
+          },
+          {
+            "block": 1,
+            "before": 7.28999999165535,
+            "after": 6.375
+          },
+          {
+            "block": 2,
+            "before": 7.424999997019768,
+            "after": 6.305000007152557
+          }
+        ]
+      },
+      "combinedDecodeP50Ms": {
+        "before": 0.13500000536441803,
+        "after": 0.07500000298023224,
+        "pairedDeltaPct": -44.444449350176875,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 0.13500000536441803,
+            "after": 0.07500000298023224
+          },
+          {
+            "block": 1,
+            "before": 0.14499999582767487,
+            "after": 0.07500000298023224
+          },
+          {
+            "block": 2,
+            "before": 0.13499999046325684,
+            "after": 0.07499998807907104
+          }
+        ]
+      },
+      "combinedDecodeP95Ms": {
+        "before": 0.20000000298023224,
+        "after": 0.12000000476837158,
+        "pairedDeltaPct": -39.9999985098839,
+        "wins": 3,
+        "pairs": [
+          {
+            "block": 0,
+            "before": 0.20000000298023224,
+            "after": 0.12000000476837158
+          },
+          {
+            "block": 1,
+            "before": 0.2199999988079071,
+            "after": 0.12000000476837158
+          },
+          {
+            "block": 2,
+            "before": 0.20000000298023224,
+            "after": 0.12000000476837158
+          }
+        ]
+      },
+      "routes": {
+        "shaderDefineSerialization": {
+          "before": 120166199.68705523,
+          "after": 1288880.5044817904,
+          "pairedDeltaPct": -98.96067642175875,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 125889546.80753995,
+              "after": 1288880.5044817904
+            },
+            {
+              "block": 1,
+              "before": 120166199.68705523,
+              "after": 1248915.6464240423
+            },
+            {
+              "block": 2,
+              "before": 118445037.71858631,
+              "after": 1428205.6436299891
+            }
+          ]
+        },
+        "coreAnimator": {
+          "before": 63555968.45065456,
+          "after": 4599998.3854763275,
+          "pairedDeltaPct": -92.63891976033504,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 63555968.45065456,
+              "after": 4678405.834748827
+            },
+            {
+              "block": 1,
+              "before": 63690442.33939726,
+              "after": 4349720.810242921
+            },
+            {
+              "block": 2,
+              "before": 62353626.98143968,
+              "after": 4599998.3854763275
+            }
+          ]
+        },
+        "presentationAnimator": {
+          "before": 70940975.16459706,
+          "after": 13262070.863711217,
+          "pairedDeltaPct": -81.34572256654864,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 71106707.97760928,
+              "after": 13262070.863711217
+            },
+            {
+              "block": 1,
+              "before": 70940975.16459706,
+              "after": 13233526.321199758
+            },
+            {
+              "block": 2,
+              "before": 69705470.73264854,
+              "after": 13409979.7207329
+            }
+          ]
+        },
+        "receiver": {
+          "before": 77635242.56386013,
+          "after": 22882731.340389717,
+          "pairedDeltaPct": -70.9903267369972,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 81566396.86424497,
+              "after": 22882731.340389717
+            },
+            {
+              "block": 1,
+              "before": 77635242.56386013,
+              "after": 22521730.2047155
+            },
+            {
+              "block": 2,
+              "before": 77462603.9999703,
+              "after": 22928032.157312803
+            }
+          ]
+        },
+        "compactDecoder": {
+          "before": 67881705.84518188,
+          "after": 11863435.989797117,
+          "pairedDeltaPct": -82.61630139375052,
+          "wins": 3,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 71461283.43451482,
+              "after": 11989246.997895667
+            },
+            {
+              "block": 1,
+              "before": 67881705.84518188,
+              "after": 11800351.15290726
+            },
+            {
+              "block": 2,
+              "before": 67831092.10297051,
+              "after": 11863435.989797117
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

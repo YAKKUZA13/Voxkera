@@ -1,6 +1,6 @@
 # Voxkera Stage IV — Memory & Data Movement
 
-Stage IV завершён как R&D. `Transfer + affine bounds` прошёл игровой A/B, S7 и проверку обычного sandbox с явными opt-in параметрами. В семи парах S3 медиана p95 кадра составила 16,25→12,73 мс, парная медиана изменения −22,13%. Из трёх целевых метрик этапа требуемое снижение подтверждено для наблюдаемого CPU транспорта. Штатный режим sandbox использует `clone` и исходные bounds.
+В R1–R10 конфигурация `Transfer + affine bounds` прошла игровой A/B, S7 и проверку обычного sandbox с явными параметрами. В семи парах S3 медиана p95 кадра составила 16,25→12,73 мс, парная медиана изменения −22,13%. Требуемое снижение подтверждено для наблюдаемого CPU транспорта. [Результаты R11–R13](#r11r13--аллокации-и-резидентность).
 
 ## Контроль и кандидаты
 
@@ -31,8 +31,11 @@ Stage IV завершён как R&D. `Transfer + affine bounds` прошёл и
 | R8 | `PROTOTYPE` | Fixed→adaptive reserve solid16/mixed16 319 384→77 392 B, −75,77%, 7/7. На solid16 paired submit+fence +30%. | [S5](raw/r7-r8-terrain.json), [lifecycle](raw/r8-resident-lifecycle.json). |
 | R9 | `REJECTED` | S3 sparse 65 536→17 280 B, −73,63%, 3/3. Правка p95 +106,52%, halo p95 +378,23%. | [R9 пары](raw/r9-trials.json). |
 | R10 | `PROTOTYPE` | Мир 10 000: пик 848 464→27 456 B, −96,76%, 3/3. Холодный переход +0,19 мс в NullEngine. | [R10 пары и eviction](raw/residency.json). |
+| R11 | `CONDITIONAL`, sandbox opt-in | S3 allocation rate к Stage III −46,10% / −43,70% / −37,69%. Все выбранные стеки снизились более чем на 50%. | [Парные метрики](raw/r11-summary.json), [удерживаемая память](raw/r11-retention.json). |
+| R12 | `CONDITIONAL`, typed architecture в Babylon WebGL | Architecture CPU −44,35%, вклад в учтённую память S3 около −39,4%. Picking, edits и WebGL restore проверены. | [Geometry owners и recovery](raw/r12-geometry-owners-heap.json). |
+| R13 | `PROTOTYPE`, paged paving | 19,41 МБ пикового рабочего набора для 200 и 2 000 плиток. Cold teleport +18,37 мс, evicted return +14,00 мс. | [WebGL proof](raw/r13/paving.json), [переходы](raw/r13/r13-summary.json). |
 
-Резерв R11–R15 свободен.
+R11 и R12 добавлены отдельным заданием. R13 активирован по замеру paving в R12. R14 и R15 не открывались.
 
 ## Архитектура и владение
 
@@ -331,3 +334,153 @@ npm run test:ui -- --stage-iv
 & research/stage-iv/run-candidates.ps1 Transport
 & research/stage-iv/run-candidates.ps1 MatrixPages
 ```
+
+## R11–R13 — аллокации и резидентность
+
+```mermaid
+flowchart LR
+  W[Simulation Worker · authoritative tick] --> T[Transfer snapshot]
+  T --> D[Decode · immutable rows]
+  D --> F[Renderer · current and previous snapshots]
+  F --> A[Animator · render pose]
+  A --> B[Babylon · thin instance matrices]
+  C[Authored paving recipes] --> P[Frustum · visible leases]
+  P --> M[MasonryBatch · transient build arrays]
+  M --> S[Babylon Geometry · CPU recovery sources]
+  S --> G[WebGL vertex and index buffers]
+  S --> R[WebGL context restore]
+  R --> G
+```
+
+### R11 — исходные call sites
+
+| Горячая точка R1 | Позиция в исходном bundle | Владелец и операция |
+|---|---|---|
+| `toString` | `90:36554` | Babylon `MaterialDefines.toString`. Вызов из `StandardMaterial.isReadyForSubMesh` при подготовке эффекта для прозрачного прохода. |
+| `advance` | `56:40654` | Voxkera `CharacterAnimator.advance` через `GameRenderer.updateRigs → CharacterPresentationAnimator.advance`. Семплирование треков, построение и копирование поз. |
+| `i.onmessage` | `104:302716` | `apps/web/src/local-simulation.ts`, главный поток, callback события Worker с уже полученным `event.data`. |
+
+Позиции восстановлены по исходному `scalability-BKYBEFR0.js` с SHA‑256 `2be1b3a8bdb62a7710161f1e2654ba2f9d901dcfeeda9ae94aef85e278079424`. Повторный 30-секундный профиль R2/R5 использует hidden source maps. В главном потоке CDP наблюдал 14,14 ГБ sampled allocations, из которых 3,34 ГБ пришлись на стек сериализации defines, 2,09 ГБ на ядро аниматора, 2,17 ГБ на приёмник и 1,90 ГБ внутри него на компактный декодер. Стек приёмника включает декодер. Эти значения характеризуют выборку V8 в изоляте страницы. [Исходный профиль R1](raw/r1-attribution.json.0.0.candidate.heapprofile.gz).
+
+В режиме borrowed только рендерер читает позу до следующей операции аниматора. Обычный `advance()` возвращает собственные массивы, которые вызывающий может удерживать. Для Transfer декодер может делить неизменившиеся immutable строки и вложенные координаты. Плотная публикация, новое поколение, новый roster и SAB идут через fresh decode. Авторитетные тики, формат wire, надёжная доставка событий и передача буфера обратно Worker сохранены.
+
+В микропробе на 1 000 строк и 32 публикации количество создаваемых entity/pose/position/facing объектов составило 128 000→4 800 при 10% dirty и повторных чтениях, 128 000→12 407 для того же режима с sidecar у 25% строк и 128 000→128 000 при сплошных обновлениях. Сайдкары продолжают декодироваться по прежней схеме. Проба считает объекты горячих строк. [Сырые счётчики](raw/r11-decode-allocations.json).
+
+В первой сравнительной серии shader defines собирались через `join`. В трёх сериях S3 на 60 / 120 / uncapped sampled allocations в стеке сериализации изменились на +11,3% / +15,4% / +22,4%. В тех же блоках ядро аниматора показало −94,3% / −93,1% / −94,7%, декодер Transfer −77,0% / −83,2% / −82,6%. Общий результат относительно Stage III составил −26,4% / −10,9% / −11,1%. Сборку строки через `join` отклонили. [Парные метрики](raw/r11-joined/summary.json), [сырые прогоны](raw/r11-joined/r11-allocation.json).
+
+В итоговом кандидате одинаковые defines делят уже сериализованную строку в кеше одного рендерера. Хеш выбирает запись, затем сравниваются все ключи, порядок и значения. Кеш вмещает до 64 записей и освобождается при dispose. Во всех девяти S3-прогонах кандидата было по шесть промахов при сотнях тысяч обращений.
+
+| S3, лимит | Фактический FPS Stage III / R2+R5 / R11 | Sampled MB/s Stage III / R2+R5 / R11 | Парная Δ к Stage III | Парная Δ к R2+R5 | p95 кадра R2+R5 → R11, мс |
+|---|---:|---:|---:|---:|---:|
+| 60 | 59,5 / 59,6 / 59,8 | 357,29 / 339,26 / 195,04 | −46,10% | −43,30% | 18,34 → 18,06 |
+| 120 | 87,9 / 108,9 / 110,3 | 445,87 / 504,08 / 251,03 | −43,70% | −50,20% | 14,25 → 12,90 |
+| Без лимита | 88,1 / 118,5 / 134,8 | 442,82 / 491,62 / 275,91 | −37,69% | −43,88% | 14,10 → 11,61 |
+
+| Стек, R2+R5 → R11 | Δ MB/s при 60 | Δ MB/s при лимите 120 | Δ MB/s без лимита |
+|---|---:|---:|---:|
+| Shader defines | −97,68% | −98,75% | −98,96% |
+| Ядро аниматора | −92,90% | −94,42% | −92,64% |
+| Приёмник снимка в главном потоке | −68,29% | −72,41% | −70,99% |
+| Компактный декодер внутри приёмника | −78,40% | −83,15% | −82,62% |
+
+Показаны медианы по трём блокам и медианы процентов внутри пар. Во всех 27 прогонах за окно S3 наблюдалось 599–600 тиков и ноль пропущенных. Снимки для V8 allocation sampling собраны в отдельных восьмисекундных окнах до teardown. Цель −25% к Stage III достигнута в каждом режиме. Установленный лимит 120 FPS в S3 — расписание подачи кадров. На этом стенде тяжёлая сцена стабильно исполнялась медленнее 120 FPS. [Парные сравнения](raw/r11-summary.json), [результаты всех окон](raw/r11-allocation.json), [атрибуция профилей](raw/r11-attribution.json).
+
+В двух дополнительных тройках на S1 все варианты выдержали 119,4–119,7 FPS. Медианы sampled MB/s Stage III / R2+R5 / R11 составили **287,2 / 290,2 / 150,3**. Это сравнение при одной фактической частоте, с 100 врагами и 720p. [Два блока при 120 FPS](raw/r11-target-120.json).
+
+В трёх парах S3 с фиксированными тиками ввода и без V8 sampling p95/p99 кадра составили 12,33/19,73 → 11,43/19,76 мс, первый кадр от навигации 681,93→683,26 мс. Сопоставились все 90 проб по ID и authoritative tick. Input-to-submit p95 составил 206,60→201,80 мс, Δ −4,80 мс, p99 244,86→266,91 мс, Δ +22,05 мс. Snapshot age p95 составил 25,26→25,10 мс, медиана парной Δ +0,99%. [Проверки по фазам](raw/r11-guards-summary.json), [трассы ввода](raw/r11-guards.json).
+
+В двух отдельных 30-секундных парах медиана десяти внутренних GC-точек составила 219,28→217,62 МБ `usedSize`. После dispose значение стабильно на трёх контрольных GC каждого прогона, 59,35→59,49 МБ по медианам прогонов. Backing storage остался около 5,33 МБ в ходе S3 и 4,83 МБ после выгрузки. Счётчики очищены до нуля в четырёх прогонах. Рост живой памяти не наблюдался в этих окнах. [GC-точки и cleanup](raw/r11-retention.json).
+
+### R12 — CPU-источники Geometry
+
+Основной владелец — `MasonryBatch.mesh()`. После построения paving, стен и прочей архитектуры Babylon удерживает позиции, нормали, цвета и индексы как CPU-источники `Geometry`. Эти источники используются при создании GPU-буферов заново. Prefab master делит геометрию со штатными клонами. Два `makeGeometryUnique()` для групп `crypt-rubble` принадлежат только S3, поскольку Babylon 7 хранит атрибуты thin instances на Geometry.
+
+Кандидат сохраняет исходные позиции для culling, bounds и picking, переводит нормали и цвета в `Float32Array` и выбирает `Uint16Array` или `Uint32Array` для индексов по диапазону. Babylon продолжает владеть CPU-источниками для восстановления. Генератор не удерживает рабочие JS-массивы после выпуска Geometry.
+
+| S3 на тике 420, B | Numbers | Typed | Изменение |
+|---|---:|---:|---:|
+| 200 paving Geometry CPU | 86 783 628 | 47 880 136 | −44,83% |
+| Walls Geometry CPU | 34 276 680 | 19 430 088 | −43,31% |
+| Вся architecture Geometry CPU | 123 203 120 | 68 565 592 | −44,35% |
+| Учтённые Geometry CPU, включая остальную сцену | 135 883 744 | 81 246 216 | −40,21% |
+| Учтённые Geometry CPU + позы и transport | 138 718 344 | 84 080 816 | −39,39% |
+| Architecture WebGL, логическая ёмкость | 50 521 904 | 50 521 904 | 0% |
+| CDP main `usedSize` после GC | 220 329 032 | 127 455 696 | −42,15% |
+| CDP main `backingStorageSize` | 7 862 241 | 44 285 007 | +463,26% |
+
+Атрибутированная экономия архитектуры составила **54 637 528 B**, около 39,4% контрольной суммы учтённых Geometry CPU, поз и транспорта. CDP показывает переход части хранения из heap в backing storage. Эту пару счётчиков и логическую ёмкость GL приводим отдельно от атрибуции владельцев. Для `crypt-rubble` найдено только два дубликата геометрии общей ёмкостью 4 128 B. Буферы матриц двух cohorts составили 160 000 + 480 000 B.
+
+Обе ветки прошли CPU picking, 16 динамических замен terrain и выгрузку до нуля мешей, геометрий и материалов. `WEBGL_lose_context` восстановил 1 096 draw calls. Контрольные хеши всех четырёх GPU-буферов выбранной плитки совпали до и после восстановления, общий нормализованный CPU upload digest архитектуры совпал между ветками. Сразу после восстановления в каждой ветке зарегистрирован один `GL_INVALID_OPERATION` перед дальнейшим успешным диагностическим чтением. [Сырые данные S3, heap owners и recovery](raw/r12-geometry-owners-heap.json).
+
+В трёх дополнительных парах Numbers → Typed на сборке с R11 p95 кадра составил 12,04→11,95 мс, p99 20,30→20,58 мс, первый кадр от навигации 664,87→670,24 мс. По 90 совпавшим пробам p95 input-to-submit составил 204,80→209,22 мс, Δ +4,42 мс. Snapshot age p95 составил 26,95→27,11 мс. Пороги пройдены, пропущенных тиков нет. [Парные кадры и ввод](raw/r12-frame-guard-summary.json), [сырые прогоны](raw/r12-frame-guard.json).
+
+### R13 — авторские paving tiles PathOfBydlo
+
+Paving составлял 86,8 МБ числовых CPU-источников и даже после R12 удерживал 47,9 МБ. Политика R13 применяется к существующим плиткам 10×10 игровых единиц. Плитка строится из того же детерминированного рецепта, получает аренду перед render submit, возвращается в ограниченный по страницам и байтам кеш и выгружается при вытеснении после окончания аренды. Prefetch прогревает одну соседнюю плитку за цикл при наличии бюджета. При переполнении видимые плитки получают приоритет, а превышение бюджета фиксируется счётчиком. Ранний AABB-prefilter оказался строже стандартного sphere culling Babylon и пропускал до двух краевых плиток. Исправленная оценка использует консервативную область для сферы Babylon. [Отрицательная проба с AABB](raw/r13/paving-aabb-rejected.json).
+
+| Edge/WebGL, первый вид или пройденный маршрут | Typed eager | Typed paged |
+|---|---:|---:|
+| Учтённый CPU payload первого вида, B | 45 557 160 | 7 918 680 |
+| Из него backing typed arrays, B | 25 677 672 | 4 463 256 |
+| Логические WebGL-буферы первого вида, B | 35 617 416 | 6 190 968 |
+| Пиковые CPU payload + GL по маршруту, B | 81 174 576 | 19 406 352 |
+| Логические плитки | 200 | 200 |
+| Пиковые резидентные страницы | 200 | 40 |
+
+При 2 000 логических дескрипторов на том же маршруте пиковый резидентный объём остался **19 406 352 B**. Дополнительные дескрипторы синтетические и используют рецепт той же геометрии. На обычном маршруте было 4 prefetch hits, 100 eviction и 0 превышений бюджета. При искусственном лимите в одну страницу сохранилось всё видимое покрытие. Во всех семи видах совпали хеши видимой геометрии и выборочное чтение GPU, включая восстановление контекста. Хеш авторитетного состояния не изменился во время камеры на паузе. Выгрузка освободила меши, геометрии и материалы. [WebGL, маршруты и lifecycle](raw/r13/paving.json), [eager](raw/r13/paving-eager.png), [paged](raw/r13/paving-paged.png).
+
+| Три пары R13 | Eager, мс | Paged, мс | Результат |
+|---|---:|---:|---|
+| Прогретый S3, p95 кадра | 12,650 | 11,630 | Парная медиана −8,06%, 2/3 |
+| Прогретый S3, p99 кадра | 20,020 | 20,245 | Парная медиана −3,93%, 2/3 |
+| Первый кадр S3 от навигации | 700,340 | 551,100 | Улучшение 3/3 |
+| Прогретый возврат, CPU до первого submit | 5,555 | 7,475 | +1,920 мс, 1/3 |
+| Вход в предзагруженную зону | 11,560 | 6,770 | 2 prefetch hits, 0 cold builds в каждом прогоне |
+| Холодный скачок камеры | 5,585 | 23,955 | +18,370 мс, 0/3, 31 cold build за переход |
+| Возврат после eviction | 7,610 | 21,610 | +14,000 мс, 0/3, 26 cold builds за переход |
+
+R13 остаётся `PROTOTYPE` с явным переключателем sandbox. Выигрыш по памяти и масштабирование от активной области подтверждены на настоящем Babylon WebGL. Синхронная сборка видимых тайлов при холодном скачке и возврате после eviction нарушает порог задержки. В серии переходов были отключены readback, скриншоты и forced loss. [По блокам S3](raw/r13/s3-screen.json), [окна переходов](raw/r13/paving-transitions.json), [сводка](raw/r13/r13-summary.json).
+
+### Интеграция PathOfBydlo
+
+Ветка `integration/stage-iv-followup` (`7195283`) включает три режима R11 и typed geometry R12 с явным включением в sandbox. Paged paving доступен для воспроизведения R13 при включённом typed geometry. Production build, 174 теста PathOfBydlo, smoke-тесты Voxkera и проверка публичного API прошли. UI smoke подтвердил Transfer и возврат буфера из игрового клиента, управление, HUD и отсутствие page errors. [UI-проверка](raw/r12-r13-integration-ui.json), [игровой кадр](raw/r12-r13-integration-desktop.png).
+
+### Воспроизведение R11–R13
+
+Контроль Stage III — `f86fc5a` с [диагностическим патчем](game-audit.patch) и исходными пакетами 0.3.0. Сборку контроля создаёт `run-game.ps1 ControlBuild`. R11 проверялся в `stage-iv-r11` на `2f3bfbe`. Итоговая игровая работа, включая tarballs, собрана в соседнем `stage-iv-followup`. [Переносимый игровой патч поверх `486297f`](game-followup.patch).
+
+```powershell
+# Корень Voxkera integration-stage-iv. Игровые worktrees находятся рядом.
+& research/stage-iv/run-game.ps1 ControlBuild
+& research/stage-iv/run-followup.ps1 R11Allocation
+& research/stage-iv/run-followup.ps1 R11Target120 -Blocks 2
+& research/stage-iv/run-followup.ps1 R11Guards
+& research/stage-iv/run-followup.ps1 R11Retained -Blocks 2
+node --import tsx tests/smoke-character-runtime.ts
+npm run check:api
+```
+
+```powershell
+# В каждом игровом checkout перед запуском. Offline подходит с заполненным npm cache.
+npm ci --offline --ignore-scripts --no-audit --no-fund
+
+# r12-game на 724b616
+node scripts/benchmark-scalability.mjs --build-only
+node scripts/check-stage-iv-geometry.mjs --heap --after-tick=420
+
+# r13-game на 02d5547
+node scripts/benchmark-scalability.mjs --channel=msedge --stage-iv=experiment --blocks=3 --case=enemies=1000,props=10000,resolution=1440,animation=partial,visible=25,terrain=mass,seconds=10 --control-flags=bounds=affine,snapshotTransport=transfer,architectureGeometry=typed,pavingResidency=eager --candidate-flags=bounds=affine,snapshotTransport=transfer,architectureGeometry=typed,pavingResidency=paged --output=artifacts/stage-iv-r13/s3-screen.json
+node scripts/check-stage-iv-paving.mjs --screenshots
+node scripts/check-stage-iv-paving.mjs --transition-blocks=3
+
+# stage-iv-followup с интегрированными API
+npm run verify
+$r12Control = 'bounds=affine,snapshotTransport=transfer,animationPose=borrowed,shaderDefines=reuse,snapshotDecode=share-unchanged,architectureGeometry=numbers'
+$r12Candidate = $r12Control.Replace('architectureGeometry=numbers', 'architectureGeometry=typed')
+node scripts/benchmark-scalability.mjs --channel=msedge --stage-iv=experiment --blocks=3 --fixed-input-ticks --input-probes=30 --case=enemies=1000,props=10000,resolution=1440,animation=partial,visible=25,terrain=mass,durability=stress,seconds=10,presentationFps=uncapped "--control-flags=$r12Control" "--candidate-flags=$r12Candidate" --output=artifacts/stage-iv-followup/r12-frame-guard.json
+npm run build
+$env:BROWSER_CHANNEL = 'msedge'
+npm run test:ui -- --stage-iv-followup
+```
+
+Для атрибуции после прогона из корня `stage-iv-r11` передайте `apps/web/dist-scalability` и файлы `*.heapprofile` команде `node scripts/summarize-allocation-profile.mjs` с `--output=<атрибуция.json>`. Затем `node research/stage-iv/r11-summary.mjs <прогоны.json> <атрибуция.json> <сводка.json>` из корня Voxkera. Архивы профилей и source maps принимаются в gzip. [Контрольные суммы исходных и сжатых данных](manifest.json).

@@ -1,0 +1,1194 @@
+{
+  "browser": "158.0.4370.61",
+  "settings": {
+    "enemies": "1000",
+    "props": "10000",
+    "resolution": "1440",
+    "animation": "partial",
+    "visible": "25",
+    "terrain": "mass",
+    "seconds": "10",
+    "clock": "worker",
+    "snapshotTransport": "transfer",
+    "bounds": "affine",
+    "geometryAudit": "on",
+    "stageIvAudit": "on"
+  },
+  "afterTick": 420,
+  "manifest": {
+    "revision": "724b6169e37a119a921300418b2a9430a1b49bf0",
+    "workingTree": [
+      "?? artifacts/stage-iv-r12/"
+    ],
+    "node": "v26.13.0",
+    "voxkeraVersion": "0.3.0",
+    "fixture": "ab769dfb5039d43a376d636b39d48c2e3d7bab3d0629733be68d5aceaa8c706e",
+    "renderer": "8e29e2abfd08d25e7c0fc22c0c4d67a3736024ab68f35157176206e07ca8671c",
+    "dependencyLock": "191968fe366b689ec00e5d0c34e4ee0d80531075decf3aeb61b8cda2da4766c1"
+  },
+  "results": {
+    "numbers": {
+      "live": {
+        "groups": {
+          "characterTemplate": {
+            "geometryCount": 154,
+            "cpuNumberArrays": 616,
+            "cpuNumberElements": 409216,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1530112
+          },
+          "architectureWalls": {
+            "geometryCount": 44,
+            "cpuNumberArrays": 176,
+            "cpuNumberElements": 3754244,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 14037608
+          },
+          "architectureOther": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 64,
+            "cpuNumberElements": 231840,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 866880
+          },
+          "architecturePaving": {
+            "geometryCount": 200,
+            "cpuNumberArrays": 800,
+            "cpuNumberElements": 9525588,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 35617416
+          },
+          "other": {
+            "geometryCount": 306,
+            "cpuNumberArrays": 1224,
+            "cpuNumberElements": 137668,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 470104
+          },
+          "prefabs": {
+            "geometryCount": 5,
+            "cpuNumberArrays": 20,
+            "cpuNumberElements": 4370,
+            "cpuTypedViews": 8,
+            "cpuTypedViewBytes": 2560000,
+            "uniqueCpuBackingBytes": 640000,
+            "logicalWebGLBytes": 656340
+          },
+          "terrainEdits": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 64,
+            "cpuNumberElements": 427616,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1598912
+          },
+          "packedCharacter": {
+            "geometryCount": 88,
+            "cpuNumberArrays": 352,
+            "cpuNumberElements": 178296,
+            "cpuTypedViews": 352,
+            "cpuTypedViewBytes": 6245376,
+            "uniqueCpuBackingBytes": 2883584,
+            "logicalWebGLBytes": 2228016
+          }
+        },
+        "largestNumberArrays": [
+          {
+            "mesh": "architecture:masonry-wall-west-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 35264
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-3",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 34496
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-1",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 34400
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33856
+          },
+          {
+            "mesh": "architecture:masonry-divider-b-south-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33760
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33632
+          },
+          {
+            "mesh": "architecture:masonry-wall-east-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33184
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-4",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 32992
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 32096
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-5",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 32032
+          },
+          {
+            "mesh": "architecture:masonry-wall-west-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31904
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-8",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31744
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-7",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31712
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-1",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31328
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31104
+          }
+        ],
+        "rubble": [
+          {
+            "names": [
+              "prefab:crypt-rubble:template"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": null
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 160000
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 480000
+          }
+        ],
+        "capturedTick": 420,
+        "packedPoseBackingBytes": 2177024,
+        "snapshotTransportBackingBytes": 657576
+      },
+      "heap": {
+        "process": {
+          "usedSize": 220329032,
+          "totalSize": 226103296,
+          "embedderHeapUsedSize": 978304,
+          "backingStorageSize": 7862241
+        },
+        "snapshotBytes": 251833303,
+        "sha256": "525092b0086d968f11ba42ba48db859180292d8ec9a97506f771e8ca06f94691",
+        "owners": {
+          "characterTemplate": {
+            "numberHeadersBytes": 9856,
+            "numberElementsBytes": 3193648,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 616,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "architectureWalls": {
+            "numberHeadersBytes": 2816,
+            "numberElementsBytes": 34273864,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 176,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "architectureOther": {
+            "numberHeadersBytes": 1024,
+            "numberElementsBytes": 2141788,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 64,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "architecturePaving": {
+            "numberHeadersBytes": 12800,
+            "numberElementsBytes": 86770828,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 800,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "other": {
+            "numberHeadersBytes": 19584,
+            "numberElementsBytes": 1100044,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 1224,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "prefabs": {
+            "numberHeadersBytes": 320,
+            "numberElementsBytes": 34468,
+            "arrayBufferBackingBytes": 640000,
+            "arrayCount": 20,
+            "arrayBufferCount": 2,
+            "missing": []
+          },
+          "terrainEdits": {
+            "numberHeadersBytes": 1024,
+            "numberElementsBytes": 3626880,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 64,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "packedCharacter": {
+            "numberHeadersBytes": 5632,
+            "numberElementsBytes": 1165584,
+            "arrayBufferBackingBytes": 2883584,
+            "arrayCount": 352,
+            "arrayBufferCount": 88,
+            "missing": []
+          }
+        }
+      },
+      "proof": {
+        "digest": "d3e61b8006fd5dc422a4706c21cc146c43c750c88acc4d9a46ba8bd8d83be771",
+        "meshCounts": {
+          "architectureWalls": 44,
+          "architectureOther": 16,
+          "architecturePaving": 200
+        },
+        "pick": {
+          "mesh": "architecture:paving--3:-5",
+          "face": 0,
+          "distance": 0.09999999999999432,
+          "point": [
+            -21.624737521803965,
+            -0.043344893328224623,
+            -44.03006979836058
+          ]
+        },
+        "gpuSample": {
+          "position": {
+            "bytes": 5760,
+            "sha256": "6172883073949caf72c1edf5aefd295b4634b8b3f15508e6a6c710738d622761"
+          },
+          "normal": {
+            "bytes": 5760,
+            "sha256": "06788915cc029d3cfc2bc789e9079121bc4308a88d9d1f7544cf97744957a1b0"
+          },
+          "color": {
+            "bytes": 7680,
+            "sha256": "9e4fd547d41037518fe9347b9820ef716194e619569f7c1ec27ecb8feeb52e79"
+          },
+          "indices": {
+            "bytes": 1440,
+            "sha256": "7860c778df02fcffb2c7b7ecdc88d71d8fe256fba74deff339c8ec02c0655156"
+          }
+        },
+        "glErrorsBeforeGpuSample": []
+      },
+      "edit": {
+        "groups": {
+          "characterTemplate": {
+            "geometryCount": 154,
+            "cpuNumberArrays": 616,
+            "cpuNumberElements": 409216,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1530112
+          },
+          "architectureWalls": {
+            "geometryCount": 44,
+            "cpuNumberArrays": 176,
+            "cpuNumberElements": 3754244,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 14037608
+          },
+          "architectureOther": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 64,
+            "cpuNumberElements": 231840,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 866880
+          },
+          "architecturePaving": {
+            "geometryCount": 200,
+            "cpuNumberArrays": 800,
+            "cpuNumberElements": 9525588,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 35617416
+          },
+          "other": {
+            "geometryCount": 306,
+            "cpuNumberArrays": 1224,
+            "cpuNumberElements": 137668,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 470104
+          },
+          "prefabs": {
+            "geometryCount": 5,
+            "cpuNumberArrays": 20,
+            "cpuNumberElements": 4370,
+            "cpuTypedViews": 8,
+            "cpuTypedViewBytes": 2560000,
+            "uniqueCpuBackingBytes": 640000,
+            "logicalWebGLBytes": 656340
+          },
+          "terrainEdits": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 64,
+            "cpuNumberElements": 427616,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1598912
+          },
+          "packedCharacter": {
+            "geometryCount": 88,
+            "cpuNumberArrays": 352,
+            "cpuNumberElements": 178296,
+            "cpuTypedViews": 352,
+            "cpuTypedViewBytes": 6245376,
+            "uniqueCpuBackingBytes": 2883584,
+            "logicalWebGLBytes": 2228016
+          }
+        },
+        "largestNumberArrays": [
+          {
+            "mesh": "architecture:masonry-wall-west-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 35264
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-3",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 34496
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-1",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 34400
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33856
+          },
+          {
+            "mesh": "architecture:masonry-divider-b-south-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33760
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33632
+          },
+          {
+            "mesh": "architecture:masonry-wall-east-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 33184
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-4",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 32992
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-6",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 32096
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-5",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 32032
+          },
+          {
+            "mesh": "architecture:masonry-wall-west-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31904
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-8",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31744
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-7",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31712
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-1",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31328
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-0",
+            "group": "architectureWalls",
+            "kind": "color",
+            "components": 31104
+          }
+        ],
+        "rubble": [
+          {
+            "names": [
+              "prefab:crypt-rubble:template"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": null
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 160000
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 480000
+          }
+        ],
+        "retiredPatches": 16
+      },
+      "restored": {
+        "supported": true,
+        "contextLost": false,
+        "drawBefore": 855,
+        "drawAfter": 856,
+        "drawCalls": 1096
+      },
+      "after": {
+        "digest": "d3e61b8006fd5dc422a4706c21cc146c43c750c88acc4d9a46ba8bd8d83be771",
+        "meshCounts": {
+          "architectureWalls": 44,
+          "architectureOther": 16,
+          "architecturePaving": 200
+        },
+        "pick": {
+          "mesh": "architecture:paving--3:-5",
+          "face": 0,
+          "distance": 0.09999999999999432,
+          "point": [
+            -21.624737521803965,
+            -0.043344893328224623,
+            -44.03006979836058
+          ]
+        },
+        "gpuSample": {
+          "position": {
+            "bytes": 5760,
+            "sha256": "6172883073949caf72c1edf5aefd295b4634b8b3f15508e6a6c710738d622761"
+          },
+          "normal": {
+            "bytes": 5760,
+            "sha256": "06788915cc029d3cfc2bc789e9079121bc4308a88d9d1f7544cf97744957a1b0"
+          },
+          "color": {
+            "bytes": 7680,
+            "sha256": "9e4fd547d41037518fe9347b9820ef716194e619569f7c1ec27ecb8feeb52e79"
+          },
+          "indices": {
+            "bytes": 1440,
+            "sha256": "7860c778df02fcffb2c7b7ecdc88d71d8fe256fba74deff339c8ec02c0655156"
+          }
+        },
+        "glErrorsBeforeGpuSample": [
+          1282
+        ]
+      },
+      "unloaded": {
+        "meshes": 0,
+        "geometries": 0,
+        "materials": 0,
+        "gl": null
+      },
+      "heapAfterUnload": {
+        "usedSize": 22992072,
+        "totalSize": 107806720,
+        "embedderHeapUsedSize": 585536,
+        "backingStorageSize": 7377980
+      },
+      "recoveryMessages": [
+        "BJS - [15:48:48]: WebGL context lost.",
+        "BJS - [15:48:49]: WebGL context successfully restored."
+      ]
+    },
+    "typed": {
+      "live": {
+        "groups": {
+          "characterTemplate": {
+            "geometryCount": 154,
+            "cpuNumberArrays": 616,
+            "cpuNumberElements": 409216,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1530112
+          },
+          "architectureWalls": {
+            "geometryCount": 44,
+            "cpuNumberArrays": 44,
+            "cpuNumberElements": 979368,
+            "cpuTypedViews": 132,
+            "cpuTypedViewBytes": 10120136,
+            "uniqueCpuBackingBytes": 10120136,
+            "logicalWebGLBytes": 14037608
+          },
+          "architectureOther": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 16,
+            "cpuNumberElements": 60480,
+            "cpuTypedViews": 48,
+            "cpuTypedViewBytes": 624960,
+            "uniqueCpuBackingBytes": 624960,
+            "logicalWebGLBytes": 866880
+          },
+          "architecturePaving": {
+            "geometryCount": 200,
+            "cpuNumberArrays": 200,
+            "cpuNumberElements": 2484936,
+            "cpuTypedViews": 600,
+            "cpuTypedViewBytes": 25677672,
+            "uniqueCpuBackingBytes": 25677672,
+            "logicalWebGLBytes": 35617416
+          },
+          "other": {
+            "geometryCount": 306,
+            "cpuNumberArrays": 1224,
+            "cpuNumberElements": 137668,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 470104
+          },
+          "prefabs": {
+            "geometryCount": 5,
+            "cpuNumberArrays": 20,
+            "cpuNumberElements": 4370,
+            "cpuTypedViews": 8,
+            "cpuTypedViewBytes": 2560000,
+            "uniqueCpuBackingBytes": 640000,
+            "logicalWebGLBytes": 656340
+          },
+          "terrainEdits": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 64,
+            "cpuNumberElements": 427616,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1598912
+          },
+          "packedCharacter": {
+            "geometryCount": 88,
+            "cpuNumberArrays": 352,
+            "cpuNumberElements": 178296,
+            "cpuTypedViews": 352,
+            "cpuTypedViewBytes": 4901376,
+            "uniqueCpuBackingBytes": 2883584,
+            "logicalWebGLBytes": 1892016
+          }
+        },
+        "largestNumberArrays": [
+          {
+            "mesh": "architecture:masonry-wall-west-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 26448
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-3",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25872
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-1",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25800
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25392
+          },
+          {
+            "mesh": "architecture:masonry-divider-b-south-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25320
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25224
+          },
+          {
+            "mesh": "architecture:masonry-wall-east-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24888
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-4",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24744
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24072
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-5",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24024
+          },
+          {
+            "mesh": "architecture:masonry-wall-west-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23928
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-8",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23808
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-7",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23784
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-1",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23496
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23328
+          }
+        ],
+        "rubble": [
+          {
+            "names": [
+              "prefab:crypt-rubble:template"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": null
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 160000
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 480000
+          }
+        ],
+        "capturedTick": 420,
+        "packedPoseBackingBytes": 2177024,
+        "snapshotTransportBackingBytes": 657576
+      },
+      "heap": {
+        "process": {
+          "usedSize": 127455696,
+          "totalSize": 138350592,
+          "embedderHeapUsedSize": 1065064,
+          "backingStorageSize": 44285007
+        },
+        "snapshotBytes": 250278688,
+        "sha256": "1b151ab59db21a5d3ca08d274d7b6a771285c7c1cea655282e0c9a3ab4af0115",
+        "owners": {
+          "characterTemplate": {
+            "numberHeadersBytes": 9856,
+            "numberElementsBytes": 3193648,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 616,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "architectureWalls": {
+            "numberHeadersBytes": 704,
+            "numberElementsBytes": 9309248,
+            "arrayBufferBackingBytes": 10120136,
+            "arrayCount": 44,
+            "arrayBufferCount": 132,
+            "missing": []
+          },
+          "architectureOther": {
+            "numberHeadersBytes": 256,
+            "numberElementsBytes": 630152,
+            "arrayBufferBackingBytes": 624960,
+            "arrayCount": 16,
+            "arrayBufferCount": 48,
+            "missing": []
+          },
+          "architecturePaving": {
+            "numberHeadersBytes": 3200,
+            "numberElementsBytes": 22199264,
+            "arrayBufferBackingBytes": 25677672,
+            "arrayCount": 200,
+            "arrayBufferCount": 600,
+            "missing": []
+          },
+          "other": {
+            "numberHeadersBytes": 19584,
+            "numberElementsBytes": 1100044,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 1224,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "prefabs": {
+            "numberHeadersBytes": 320,
+            "numberElementsBytes": 34468,
+            "arrayBufferBackingBytes": 640000,
+            "arrayCount": 20,
+            "arrayBufferCount": 2,
+            "missing": []
+          },
+          "terrainEdits": {
+            "numberHeadersBytes": 1024,
+            "numberElementsBytes": 3626880,
+            "arrayBufferBackingBytes": 0,
+            "arrayCount": 64,
+            "arrayBufferCount": 0,
+            "missing": []
+          },
+          "packedCharacter": {
+            "numberHeadersBytes": 5632,
+            "numberElementsBytes": 1165584,
+            "arrayBufferBackingBytes": 2883584,
+            "arrayCount": 352,
+            "arrayBufferCount": 88,
+            "missing": []
+          }
+        }
+      },
+      "proof": {
+        "digest": "d3e61b8006fd5dc422a4706c21cc146c43c750c88acc4d9a46ba8bd8d83be771",
+        "meshCounts": {
+          "architectureWalls": 44,
+          "architectureOther": 16,
+          "architecturePaving": 200
+        },
+        "pick": {
+          "mesh": "architecture:paving--3:-5",
+          "face": 0,
+          "distance": 0.09999999999999432,
+          "point": [
+            -21.624737521803965,
+            -0.043344893328224623,
+            -44.03006979836058
+          ]
+        },
+        "gpuSample": {
+          "position": {
+            "bytes": 5760,
+            "sha256": "6172883073949caf72c1edf5aefd295b4634b8b3f15508e6a6c710738d622761"
+          },
+          "normal": {
+            "bytes": 5760,
+            "sha256": "06788915cc029d3cfc2bc789e9079121bc4308a88d9d1f7544cf97744957a1b0"
+          },
+          "color": {
+            "bytes": 7680,
+            "sha256": "9e4fd547d41037518fe9347b9820ef716194e619569f7c1ec27ecb8feeb52e79"
+          },
+          "indices": {
+            "bytes": 1440,
+            "sha256": "7860c778df02fcffb2c7b7ecdc88d71d8fe256fba74deff339c8ec02c0655156"
+          }
+        },
+        "glErrorsBeforeGpuSample": []
+      },
+      "edit": {
+        "groups": {
+          "characterTemplate": {
+            "geometryCount": 154,
+            "cpuNumberArrays": 616,
+            "cpuNumberElements": 409216,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1530112
+          },
+          "architectureWalls": {
+            "geometryCount": 44,
+            "cpuNumberArrays": 44,
+            "cpuNumberElements": 979368,
+            "cpuTypedViews": 132,
+            "cpuTypedViewBytes": 10120136,
+            "uniqueCpuBackingBytes": 10120136,
+            "logicalWebGLBytes": 14037608
+          },
+          "architectureOther": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 16,
+            "cpuNumberElements": 60480,
+            "cpuTypedViews": 48,
+            "cpuTypedViewBytes": 624960,
+            "uniqueCpuBackingBytes": 624960,
+            "logicalWebGLBytes": 866880
+          },
+          "architecturePaving": {
+            "geometryCount": 200,
+            "cpuNumberArrays": 200,
+            "cpuNumberElements": 2484936,
+            "cpuTypedViews": 600,
+            "cpuTypedViewBytes": 25677672,
+            "uniqueCpuBackingBytes": 25677672,
+            "logicalWebGLBytes": 35617416
+          },
+          "other": {
+            "geometryCount": 306,
+            "cpuNumberArrays": 1224,
+            "cpuNumberElements": 137668,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 470104
+          },
+          "prefabs": {
+            "geometryCount": 5,
+            "cpuNumberArrays": 20,
+            "cpuNumberElements": 4370,
+            "cpuTypedViews": 8,
+            "cpuTypedViewBytes": 2560000,
+            "uniqueCpuBackingBytes": 640000,
+            "logicalWebGLBytes": 656340
+          },
+          "terrainEdits": {
+            "geometryCount": 16,
+            "cpuNumberArrays": 64,
+            "cpuNumberElements": 427616,
+            "cpuTypedViews": 0,
+            "cpuTypedViewBytes": 0,
+            "uniqueCpuBackingBytes": 0,
+            "logicalWebGLBytes": 1598912
+          },
+          "packedCharacter": {
+            "geometryCount": 88,
+            "cpuNumberArrays": 352,
+            "cpuNumberElements": 178296,
+            "cpuTypedViews": 352,
+            "cpuTypedViewBytes": 4901376,
+            "uniqueCpuBackingBytes": 2883584,
+            "logicalWebGLBytes": 1892016
+          }
+        },
+        "largestNumberArrays": [
+          {
+            "mesh": "architecture:masonry-wall-west-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 26448
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-3",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25872
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-1",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25800
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25392
+          },
+          {
+            "mesh": "architecture:masonry-divider-b-south-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25320
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 25224
+          },
+          {
+            "mesh": "architecture:masonry-wall-east-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24888
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-4",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24744
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-6",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24072
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-5",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 24024
+          },
+          {
+            "mesh": "architecture:masonry-wall-west-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23928
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-8",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23808
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-7",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23784
+          },
+          {
+            "mesh": "architecture:masonry-wall-north-1",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23496
+          },
+          {
+            "mesh": "architecture:masonry-wall-south-0",
+            "group": "architectureWalls",
+            "kind": "position",
+            "components": 23328
+          }
+        ],
+        "rubble": [
+          {
+            "names": [
+              "prefab:crypt-rubble:template"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": null
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 160000
+          },
+          {
+            "names": [
+              "prefab:crypt-rubble:clone"
+            ],
+            "staticComponents": 144,
+            "indices": 72,
+            "identicalStaticData": true,
+            "logicalStaticWebGLBytes": 2064,
+            "cpuMatrixBytes": 480000
+          }
+        ],
+        "retiredPatches": 16
+      },
+      "restored": {
+        "supported": true,
+        "contextLost": false,
+        "drawBefore": 807,
+        "drawAfter": 808,
+        "drawCalls": 1096
+      },
+      "after": {
+        "digest": "d3e61b8006fd5dc422a4706c21cc146c43c750c88acc4d9a46ba8bd8d83be771",
+        "meshCounts": {
+          "architectureWalls": 44,
+          "architectureOther": 16,
+          "architecturePaving": 200
+        },
+        "pick": {
+          "mesh": "architecture:paving--3:-5",
+          "face": 0,
+          "distance": 0.09999999999999432,
+          "point": [
+            -21.624737521803965,
+            -0.043344893328224623,
+            -44.03006979836058
+          ]
+        },
+        "gpuSample": {
+          "position": {
+            "bytes": 5760,
+            "sha256": "6172883073949caf72c1edf5aefd295b4634b8b3f15508e6a6c710738d622761"
+          },
+          "normal": {
+            "bytes": 5760,
+            "sha256": "06788915cc029d3cfc2bc789e9079121bc4308a88d9d1f7544cf97744957a1b0"
+          },
+          "color": {
+            "bytes": 7680,
+            "sha256": "9e4fd547d41037518fe9347b9820ef716194e619569f7c1ec27ecb8feeb52e79"
+          },
+          "indices": {
+            "bytes": 1440,
+            "sha256": "7860c778df02fcffb2c7b7ecdc88d71d8fe256fba74deff339c8ec02c0655156"
+          }
+        },
+        "glErrorsBeforeGpuSample": [
+          1282
+        ]
+      },
+      "unloaded": {
+        "meshes": 0,
+        "geometries": 0,
+        "materials": 0,
+        "gl": null
+      },
+      "heapAfterUnload": {
+        "usedSize": 22518868,
+        "totalSize": 26279936,
+        "embedderHeapUsedSize": 566992,
+        "backingStorageSize": 7377978
+      },
+      "recoveryMessages": [
+        "BJS - [15:49:02]: WebGL context lost.",
+        "BJS - [15:49:04]: WebGL context successfully restored."
+      ]
+    }
+  },
+  "recoveryFailures": []
+}
