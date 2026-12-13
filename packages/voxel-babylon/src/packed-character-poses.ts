@@ -1,5 +1,5 @@
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector.js';
-import type { CharacterPartPose, CompiledCharacterAsset } from '@voxkera/voxel-core';
+import type { ReadonlyCharacterPartPose, CompiledCharacterAsset } from '@voxkera/voxel-core';
 
 type SourceRecipe = CompiledCharacterAsset['recipe'];
 type Recipe = Pick<SourceRecipe, 'clips' | 'sockets'> & { parts: readonly Omit<SourceRecipe['parts'][number], 'shapes'>[] };
@@ -52,7 +52,7 @@ export function createPackedCharacterPoses(recipe: Recipe, capacity: number) {
   let highestSlot = 0;
   const local = new Matrix(), parent = new Matrix(), matrix = new Matrix();
   const rotation = new Quaternion(), translation = new Vector3(), scale = Vector3.One();
-  const poseByPart: (CharacterPartPose | undefined)[] = new Array(order.length);
+  const poseByPart: (ReadonlyCharacterPartPose | undefined)[] = new Array(order.length);
 
   function slotOf(handle: PackedCharacterHandle) {
     const slot = handle % capacity;
@@ -100,7 +100,7 @@ export function createPackedCharacterPoses(recipe: Recipe, capacity: number) {
     dirty[index] = 1;
   }
 
-  function applyPose(handle: PackedCharacterHandle, pose: readonly CharacterPartPose[]) {
+  function applyPose(handle: PackedCharacterHandle, pose: readonly ReadonlyCharacterPartPose[]) {
     const slot = slotOf(handle);
     try {
       for (const entry of pose) {

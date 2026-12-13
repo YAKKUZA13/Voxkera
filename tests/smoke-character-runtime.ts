@@ -70,3 +70,39 @@ const limited = new CharacterAnimator([tiny], ['thighL'], 8); limited.play(tiny.
 assert.throws(() => limited.advance(1), /budget/);
 assert.equal(limited.advance(0).events[0]!.type, 'started', 'Overflow leaves state/queued events intact');
 console.log('PASS animator: one-shot/loop markers, completion, rest reset, fades, interruption, seek, bounded transactional delivery');
+
+const parts = asset.recipe.parts.map(({ id }) => id);
+const owned = new CharacterAnimator(asset.recipe.clips, parts);
+const borrowed = new CharacterAnimator(asset.recipe.clips, parts);
+function sameFrame(dt: number) {
+  const expected = owned.advance(dt);
+  const frame = borrowed.advanceBorrowed(dt);
+  assert.deepEqual(frame, expected);
+  return frame;
+}
+for (const clip of ['stride', 'salute', 'stride']) {
+  for (const player of [owned, borrowed]) player.play(clip, { fadeSeconds: .4 });
+  const pose = sameFrame(0).pose;
+  for (const step of [.15, .12, .26, .5, 1]) assert.equal(sameFrame(step).pose, pose);
+}
+const retained = borrowed.advance(.13);
+const retainedCopy = structuredClone(retained);
+owned.advance(.13);
+for (const player of [owned, borrowed]) player.seek('salute', .24);
+sameFrame(.4);
+for (const player of [owned, borrowed]) player.stop();
+sameFrame(.1);
+assert.deepEqual(retained, retainedCopy, 'Owned poses and deliveries remain valid across borrowed advances');
+const malformed = structuredClone(asset.recipe.clips.find(clip => clip.id === 'salute')!);
+malformed.events = [];
+malformed.tracks[0]!.keys = [];
+const rejecting = new CharacterAnimator([malformed], parts);
+rejecting.play(malformed.id);
+assert.throws(() => rejecting.advanceBorrowed(malformed.duration), /empty track/);
+rejecting.stop();
+assert.deepEqual(rejecting.advanceBorrowed(0).events.map(event => event.type), ['started', 'interrupted']);
+rejecting.play(malformed.id);
+assert.throws(() => rejecting.advance(malformed.duration), /empty track/);
+rejecting.stop();
+assert.deepEqual(rejecting.advance(0).events.map(event => event.type), ['started', 'interrupted']);
+console.log('PASS borrowed animator: identical pose and marker sequences, reference reuse, retained owned result, seek and stop');
