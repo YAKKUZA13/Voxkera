@@ -1,0 +1,90 @@
+{
+  "output": "C:\\Users\\stead\\OneDrive\\Desktop\\Voxkera\\artifacts\\worktrees\\integration-stage-iv\\research\\stage-iv\\final\\correctness\\h23-meshing\\extended-olm5Q3",
+  "study": "H23",
+  "contract": "terrain-greedy-unit-faces/v1",
+  "verdict": "pass",
+  "seed": 417,
+  "scope": "extended",
+  "revision": "95649d48c6cee913d7dbbfe57bdf98a4dfa5bf62",
+  "gitStatus": [
+    "M research/stage-iv/README.md",
+    "?? research/stage-iv/final/",
+    "?? research/stage-iv/run-final-correctness.ps1"
+  ],
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "logicalCpus": 24
+  },
+  "elapsedMs": 4651,
+  "metrics": {
+    "ts-terrain": {
+      "passed": 10015,
+      "failures": 0,
+      "paths": {
+        "typescript": 10015
+      },
+      "byKind": {}
+    },
+    "v05-wasm-scalar": {
+      "passed": 10015,
+      "failures": 0,
+      "paths": {
+        "typescript-fallback": 1073,
+        "rust-wasm-scalar": 8942
+      },
+      "byKind": {},
+      "wasmSha256": "4277b3ae8422656f0622c30b4671c70a03b72a86a0da2f67d772c2957ea853cc",
+      "build": {
+        "rustFlags": "-C target-feature=-simd128",
+        "wasmPack": "wasm-pack 0.15.0",
+        "target": "wasm32-unknown-unknown",
+        "wasmBindgen": "0.2.106",
+        "wasmSha256": "4277b3ae8422656f0622c30b4671c70a03b72a86a0da2f67d772c2957ea853cc",
+        "cargo": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+        "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+        "rustSourceSha256": "97d853b9f9c2c57f9abe27a6d1892179ecc657969e8c7d82ef92688cf392a2d2",
+        "scriptSha256": "6cc2384f7b823d48ef7f07a79ee2543dc12fbc197b81bde26ea3fe145da4315d"
+      }
+    }
+  },
+  "invalidInputs": [
+    "short-halo",
+    "oversized-chunk",
+    "invalid-origin",
+    "unknown-material"
+  ],
+  "sensitivity": [
+    {
+      "label": "lost-face",
+      "detected": "coverage"
+    },
+    {
+      "label": "wrong-material",
+      "detected": "material"
+    },
+    {
+      "label": "bad-ao",
+      "detected": "ao"
+    },
+    {
+      "label": "out-of-bounds",
+      "detected": "bounds"
+    },
+    {
+      "label": "wrong-winding",
+      "detected": "orientation"
+    },
+    {
+      "label": "stale-publication",
+      "detected": "stale"
+    }
+  ],
+  "skippedBackends": {
+    "v05-wasm-simd": "Pass --wasm-simd after building the SIMD artifact",
+    "v05-wasm-rayon": "Requires threaded build, pinned nightly and a cross-origin isolated browser",
+    "native-rust": "Pass --native after building the optional H23 V05 native batch adapter",
+    "wgsl-greedy-mesher": "V14 WGSL covers a heightfield top surface, with no greedy mesher adapter"
+  }
+}

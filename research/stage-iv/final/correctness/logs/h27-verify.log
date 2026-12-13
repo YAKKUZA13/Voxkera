@@ -1,0 +1,217 @@
+{
+  "reference": "c15e9c543598d06c56e06af31329ea1343086ab5",
+  "candidate": "95649d48c6cee913d7dbbfe57bdf98a4dfa5bf62",
+  "trials": 14,
+  "checked": [
+    "idle",
+    "knight-unique-1",
+    "knight-shared-1",
+    "knight-unique-16",
+    "knight-shared-16",
+    "knight-unique-64",
+    "knight-shared-64",
+    "terrain-generate-and-edit",
+    "dense-owl-1000",
+    "dense-owl-5000",
+    "active-zone-revisits-and-interrupted-transition",
+    "knight-unique-16-plus-terrain",
+    "scene-dispose-during-burst",
+    "copper-relay-three-deliveries"
+  ],
+  "phases": {
+    "knight-unique-1": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 4.4000000059604645,
+          "frameIntervalMs": {
+            "n": 30,
+            "p50": 4.200000002980232,
+            "p95": 6.4000000059604645,
+            "max": 9
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 1,
+        "p50": 0.9000000059604645,
+        "p95": 0.9000000059604645,
+        "max": 0.9000000059604645
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-shared-1": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 3.9000000059604645,
+          "frameIntervalMs": {
+            "n": 27,
+            "p50": 4.100000008940697,
+            "p95": 7.699999988079071,
+            "max": 8.800000011920929
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 1,
+        "p50": 1.5999999940395355,
+        "p95": 1.5999999940395355,
+        "max": 1.5999999940395355
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-unique-16": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 3.9000000059604645,
+          "frameIntervalMs": {
+            "n": 68,
+            "p50": 4.5,
+            "p95": 8.299999997019768,
+            "max": 16.5
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 1,
+        "p50": 2.5,
+        "p95": 2.5,
+        "max": 2.5
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-shared-16": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 2,
+          "frameIntervalMs": {
+            "n": 42,
+            "p50": 4.299999997019768,
+            "p95": 5.9000000059604645,
+            "max": 31.200000002980232
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 1,
+        "p50": 3.9000000059604645,
+        "p95": 3.9000000059604645,
+        "max": 3.9000000059604645
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-unique-64": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 2.5999999940395355,
+          "frameIntervalMs": {
+            "n": 176,
+            "p50": 7.799999997019768,
+            "p95": 15.299999997019768,
+            "max": 16.799999997019768
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 1,
+        "p50": 1.7999999970197678,
+        "p95": 1.7999999970197678,
+        "max": 1.7999999970197678
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-shared-64": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 3.800000011920929,
+          "frameIntervalMs": {
+            "n": 89,
+            "p50": 4.4000000059604645,
+            "p95": 6.799999997019768,
+            "max": 79.59999999403954
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 1,
+        "p50": 1.5,
+        "p95": 1.5,
+        "max": 1.5
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    },
+    "knight-unique-16-plus-terrain": {
+      "blocks": [
+        {
+          "block": 1,
+          "firstFrameGapMs": 7.0999999940395355,
+          "frameIntervalMs": {
+            "n": 68,
+            "p50": 5.700000002980232,
+            "p95": 16.19999998807907,
+            "max": 21.599999994039536
+          }
+        }
+      ],
+      "inputDuringReadinessWork": {
+        "n": 1,
+        "p50": 1.2000000029802322,
+        "p95": 1.2000000029802322,
+        "max": 1.2000000029802322
+      },
+      "inputOutsideReadinessWork": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "inputDuringBothWorkloads": {
+        "n": 1,
+        "p50": 1.2000000029802322,
+        "p95": 1.2000000029802322,
+        "max": 1.2000000029802322
+      },
+      "inputOutsideCombinedWorkload": {
+        "n": 0,
+        "p50": null,
+        "p95": null,
+        "max": null
+      }
+    }
+  }
+}

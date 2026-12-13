@@ -1,0 +1,314 @@
+diff --git a/apps/web/src/scalability.ts b/apps/web/src/scalability.ts
+index 6c577e0..142acd4 100644
+--- a/apps/web/src/scalability.ts
++++ b/apps/web/src/scalability.ts
+@@ -22,9 +22,11 @@ import { createFixedInputProbes, fixedInputTargetTick } from './fixed-input-prob
+ import { createLocalSimulation } from './local-simulation';
+ import type { SimulationFrame } from './simulation-worker';
+ import { auditGeometryOwners, dropGeometryAuditOwners, proofGeometry, recoverGeometry } from './stage-iv-geometry-audit';
++import { observeFinalPaths, prepareCharacterQueries } from './stage-iv-final-runtime-audit';
+ import { inspectPaving } from './stage-iv-paving-probe';
+ 
+ const query = new URLSearchParams(location.search);
++const finalPaths = query.get('stageIvFinalRuntime') === 'on' ? observeFinalPaths() : undefined;
+ function choice<T extends string | number>(key: string, values: readonly T[], fallback: T): T {
+   const raw = query.get(key);
+   if (raw === null) return fallback;
+@@ -319,6 +321,7 @@ const state: { ready: boolean; result: unknown; checkpoint?: unknown; readonly w
+   armFixedInput(id) { return !state.result && (fixedInputs?.arm(id, state.workerTick!) ?? false); },
+ };
+ Object.assign(window, { pathOfBydloScalability: state });
++let finalQueries: ReturnType<typeof prepareCharacterQueries> | undefined;
+ if (config.geometryAudit === 'on') Object.assign(state, {
+   geometryR12: {
+     hold() {
+@@ -330,6 +333,15 @@ if (config.geometryAudit === 'on') Object.assign(state, {
+         packedPoseBackingBytes: renderer.stageIvPackedBatches().reduce((sum, batch) => sum + batch.poseBytes, 0),
+         snapshotTransportBackingBytes: transportSamples?.retainedBinaryBytes ?? null };
+     },
++    finalBefore() {
++      if (!finalPaths) throw new Error('Final runtime probe is disabled');
++      finalQueries = prepareCharacterQueries(renderer);
++      return { counters: finalPaths.read(), transport: worker?.transport ?? null,
++        batches: renderer.stageIvPackedBatches(), shaderDefines: renderer.stageIvShaderDefines(),
++        paving: renderer.stageIvPavingStatus(), combatIdentity, dungeonHash: dungeon.dungeonRevisionHash,
++        actors: finalQueries.check() };
++    },
++    finalAfter() { return finalQueries?.check(); },
+     proof: () => proofGeometry(renderer.scene, canvas),
+     async recover() {
+       const restored = await recoverGeometry(renderer.scene, canvas);
+@@ -353,8 +365,16 @@ if (config.geometryAudit === 'on') Object.assign(state, {
+       renderer.dispose();
+       simulation?.dispose();
+       worker?.dispose();
++      const final = finalPaths && {
++        engineDisposed: renderer.engine.isDisposed, sceneDisposed: renderer.scene.isDisposed,
++        transformNodes: renderer.scene.transformNodes.length, textures: renderer.scene.textures.length,
++        liveCharacterInstances: renderer.stats().characterLiveInstances,
++        disposedSocketAttachments: finalQueries?.disposedAttachments() ?? 0,
++        counters: finalPaths.read(),
++      };
++      finalPaths?.release();
+       return { meshes: renderer.scene.meshes.length, geometries: renderer.scene.geometries.length,
+-        materials: renderer.scene.materials.length, gl: gl?.read() ?? null };
++        materials: renderer.scene.materials.length, gl: gl?.read() ?? null, ...(final && { final }) };
+     },
+   },
+ });
+diff --git a/apps/web/src/stage-iv-final-runtime-audit.ts b/apps/web/src/stage-iv-final-runtime-audit.ts
+new file mode 100644
+index 0000000..fb21b72
+--- /dev/null
++++ b/apps/web/src/stage-iv-final-runtime-audit.ts
+@@ -0,0 +1,144 @@
++import { VertexBuffer } from '@babylonjs/core/Buffers/buffer.js';
++import { Ray } from '@babylonjs/core/Culling/ray.js';
++import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
++import { Mesh } from '@babylonjs/core/Meshes/mesh.js';
++import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
++import type { GameRenderer } from '@arpg/game-client';
++import { CHARACTER_RECIPES, CONTENT_CATALOG } from '@arpg/game-content';
++import type { CharacterRecipeV1 } from '@voxkera/engine-recipe';
++import { CharacterPresentationAnimator } from '../../../packages/game-client/src/presentation/animation';
++import { CompactSnapshotReader } from './snapshot-transport';
++
++type Entities = ReturnType<CompactSnapshotReader['read']>['snapshot']['entities'];
++const epsilon = 0.00002;
++
++/** Test-only wraps the same browser runtime and observes actual ownership and object identity. */
++export function observeFinalPaths() {
++  const counts = { borrowedPoses: 0, borrowedPoseReuses: 0, ownedPoses: 0, transferReads: 0,
++    returnedDetachedBuffers: 0, returnedBackingBytes: 0, sharedEntityObjects: 0,
++    sharedPositionObjects: 0, workerTerminations: 0 };
++  const advance = CharacterPresentationAnimator.prototype.advance;
++  const read = CompactSnapshotReader.prototype.read;
++  const postMessage = Worker.prototype.postMessage;
++  const terminate = Worker.prototype.terminate;
++  const poses = new WeakMap<CharacterPresentationAnimator, object>();
++  let prior: Entities | undefined;
++  CharacterPresentationAnimator.prototype.advance = function (this: CharacterPresentationAnimator,
++    ...args: Parameters<typeof advance>) {
++    const frame = advance.apply(this, args);
++    if (args[3]) {
++      counts.borrowedPoses++;
++      if (poses.get(this) === frame.pose) counts.borrowedPoseReuses++;
++      poses.set(this, frame.pose);
++    } else counts.ownedPoses++;
++    return frame;
++  } as typeof advance;
++  CompactSnapshotReader.prototype.read = function (input) {
++    const frame = read.call(this, input);
++    if (input.location.kind === 'transfer') {
++      counts.transferReads++;
++      if (prior && !frame.fullResync) {
++        const byId = new Map(prior.map(entity => [entity.id, entity]));
++        for (const entity of frame.snapshot.entities) {
++          const previous = byId.get(entity.id);
++          if (entity === previous) counts.sharedEntityObjects++;
++          if (entity.pose.position === previous?.pose.position) counts.sharedPositionObjects++;
++        }
++      }
++      prior = frame.snapshot.entities;
++    }
++    return frame;
++  };
++  Worker.prototype.postMessage = function(this: Worker, ...args: unknown[]) {
++    const request = args[0] as { kind?: string; snapshot?: { buffer?: ArrayBuffer } } | undefined;
++    const buffer = request?.kind === 'return' ? request.snapshot?.buffer : undefined;
++    const bytes = buffer?.byteLength ?? 0;
++    Reflect.apply(postMessage, this, args);
++    if (bytes && buffer!.byteLength === 0) {
++      counts.returnedDetachedBuffers++;
++      counts.returnedBackingBytes += bytes;
++    }
++  } as typeof postMessage;
++  Worker.prototype.terminate = function() {
++    counts.workerTerminations++;
++    return terminate.call(this);
++  };
++  return {
++    read: () => ({ ...counts }),
++    release() {
++      CharacterPresentationAnimator.prototype.advance = advance;
++      CompactSnapshotReader.prototype.read = read;
++      Worker.prototype.postMessage = postMessage;
++      Worker.prototype.terminate = terminate;
++      prior = undefined;
++    },
++  };
++}
++
++/** A short ray hits a real thin-instance triangle. The oracle uses the authored socket and rendered part matrix. */
++export function prepareCharacterQueries(renderer: GameRenderer) {
++  const packed = renderer.scene.meshes.filter((mesh): mesh is Mesh =>
++    mesh instanceof Mesh && mesh.isEnabled() && mesh.thinInstanceCount > 0 && mesh.name.startsWith('packed:'));
++  const allSockets = new Map(Object.entries(CHARACTER_RECIPES).map(([id, recipe]) =>
++    [id, (recipe as CharacterRecipeV1).sockets]));
++  const parts = new Set([...allSockets.values()].flatMap(sockets => sockets.map(socket => socket.part)));
++  const samples: Array<{ actor: string; character: string; mesh: string; row: number; ray: Ray;
++    socket: string; expected: Vector3; attachment: TransformNode }> = [];
++  for (const mesh of packed) {
++    const part = mesh.name.split(':')[1]!;
++    if (!parts.has(part)) continue;
++    const positions = mesh.getVerticesData(VertexBuffer.PositionKind), indices = mesh.getIndices();
++    if (!positions || !indices || indices.length < 3) continue;
++    const world = mesh.computeWorldMatrix(true);
++    for (const [row, thinMatrix] of mesh.thinInstanceGetWorldMatrices().entries()) {
++      const matrix = thinMatrix.multiply(world);
++      const vertex = (i: number) => Vector3.TransformCoordinates(Vector3.FromArray(positions, indices[i]! * 3), matrix);
++      const a = vertex(0), b = vertex(1), c = vertex(2);
++      const center = a.add(b).addInPlace(c).scaleInPlace(1 / 3);
++      const normal = Vector3.Cross(b.subtract(a), c.subtract(a)).normalize();
++      const ray = new Ray(center.add(normal.scale(.025)), normal.negate(), .051);
++      const hit = renderer.scene.pickWithRay(ray, candidate => candidate === mesh);
++      if (!hit?.hit || hit.thinInstanceIndex !== row) continue;
++      const actor = renderer.pickCharacter(ray);
++      if (!actor || samples.some(sample => sample.actor === actor)) continue;
++      const current = renderer.getHudEntity(actor);
++      if (!current || current.kind !== 'mob' || current.hp <= 0 ||
++        Math.hypot(center.x - current.pose.position.x, center.z - current.pose.position.z) > 2.5) continue;
++      const character = CONTENT_CATALOG.mobs[current.archetypeId]?.characterId ?? current.archetypeId;
++      const socket = allSockets.get(character)?.find(socket => socket.part === part);
++      if (!socket) continue;
++      const expected = Vector3.TransformCoordinates(Vector3.FromArray(socket.position), matrix);
++      const attachment = new TransformNode('stage-iv-query-attachment', renderer.scene);
++      const detach = renderer.attachCharacter(actor, socket.id, attachment);
++      attachment.computeWorldMatrix(true);
++      if (Vector3.Distance(attachment.getAbsolutePosition(), expected) > epsilon) {
++        attachment.dispose();
++        continue;
++      }
++      detach();
++      if (attachment.parent !== null || attachment.isDisposed()) throw new Error('Socket detach did not preserve the child');
++      renderer.attachCharacter(actor, socket.id, attachment);
++      samples.push({ actor, character, mesh: mesh.name, row, ray, socket: socket.id, expected, attachment });
++      if (samples.length === 2) break;
++    }
++    if (samples.length === 2) break;
++  }
++  if (samples.length < 2) throw new Error('Two actor/socket witnesses unavailable: ' + samples.length);
++  const empty = new Ray(new Vector3(10000, 10000, 10000), new Vector3(0, -1, 0), 1);
++  return {
++    check() {
++      if (renderer.pickCharacter(empty) !== undefined) throw new Error('Empty ray produced a character');
++      return samples.map(({ actor, character, mesh, row, ray, socket, expected, attachment }) => {
++        const picked = renderer.pickCharacter(ray);
++        attachment.computeWorldMatrix(true);
++        const position = attachment.getAbsolutePosition();
++        const error = Vector3.Distance(position, expected);
++        if (actor !== picked || error > epsilon || attachment.parent?.name !== 'packed-socket:' + socket)
++          throw new Error(JSON.stringify({ actor, picked, socket, error, expected: expected.asArray(), actual: position.asArray() }));
++        return { actor, character, mesh, row, ray: { origin: ray.origin.asArray(), direction: ray.direction.asArray(),
++          length: ray.length }, picked, socket, expected: expected.asArray(), actual: position.asArray(), error };
++      });
++    },
++    disposedAttachments: () => samples.filter(sample => sample.attachment.isDisposed()).length,
++  };
++}
+diff --git a/scripts/check-stage-iv-geometry.mjs b/scripts/check-stage-iv-geometry.mjs
+index a05d682..b2d6079 100644
+--- a/scripts/check-stage-iv-geometry.mjs
++++ b/scripts/check-stage-iv-geometry.mjs
+@@ -12,8 +12,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
+ const out = resolve(root, 'artifacts/stage-iv-r12');
+ const dist = resolve(root, 'apps/web/dist-scalability');
+ const heapProbe = process.argv.includes('--heap');
++const finalProbe = process.argv.includes('--final');
+ const skipRecovery = process.argv.includes('--skip-recovery');
+-const afterTick = Number(process.argv.find(arg => arg.startsWith('--after-tick='))?.split('=')[1] ?? 0);
++const afterTick = Number(process.argv.find(arg => arg.startsWith('--after-tick='))?.split('=')[1] ?? (finalProbe ? 180 : 0));
+ assert.ok(Number.isInteger(afterTick) && afterTick >= 0 && afterTick <= 540, 'Expected a target tick in the 10 s S3 window');
+ const contentTypes = { '.js': 'text/javascript', '.html': 'text/html', '.css': 'text/css' };
+ const server = createServer(async (req, res) => {
+@@ -36,12 +37,16 @@ try {
+   const settings = { enemies: '1000', props: '10000', resolution: '1440', animation: 'partial',
+     visible: '25', terrain: 'mass', seconds: '10', clock: 'worker', snapshotTransport: 'transfer',
+     bounds: 'affine', geometryAudit: 'on', stageIvAudit: 'on' };
++  if (finalProbe) Object.assign(settings, {
++    stageIvFinalRuntime: 'on', boundsProfile: 'on', animationPose: 'borrowed', shaderDefines: 'reuse',
++    snapshotDecode: 'share-unchanged', pavingResidency: 'eager',
++  });
+   for (const [key, value] of Object.entries(settings)) url.searchParams.set(key, value);
+   browser = await chromium.launch({ channel: process.platform === 'win32' ? 'msedge' : undefined,
+     args: process.platform === 'win32' ? ['--use-angle=d3d11'] : [] });
+   const results = {};
+   const recoveryFailures = [];
+-  for (const mode of ['numbers', 'typed']) {
++  for (const mode of finalProbe ? ['typed'] : ['numbers', 'typed']) {
+     const page = await browser.newPage({ viewport: { width: 900, height: 600 }, deviceScaleFactor: 1 });
+     const errors = [];
+     const recoveryMessages = [];
+@@ -58,8 +63,9 @@ try {
+       const cdp = await page.context().newCDPSession(page);
+       const heap = heapProbe ? await takeGeometrySnapshot(cdp) : null;
+       const proof = await page.evaluate(() => window.pathOfBydloScalability.geometryR12.proof());
++      const finalBefore = finalProbe ? await page.evaluate(() => window.pathOfBydloScalability.geometryR12.finalBefore()) : null;
+       const edit = await page.evaluate(() => window.pathOfBydloScalability.geometryR12.edit());
+-      let restored = null, after = null;
++      let restored = null, after = null, finalAfter = null;
+       if (!skipRecovery) try {
+         restored = await page.evaluate(() => Promise.race([
+           window.pathOfBydloScalability.geometryR12.recover(),
+@@ -71,6 +77,10 @@ try {
+           assert.ok(restored.drawCalls > 0, 'No Babylon draws followed WebGL context restore');
+           after = await page.evaluate(() => window.pathOfBydloScalability.geometryR12.proof());
+           assert.deepEqual({ ...after, glErrorsBeforeGpuSample: [] }, { ...proof, glErrorsBeforeGpuSample: [] });
++          if (finalProbe) {
++            finalAfter = await page.evaluate(() => window.pathOfBydloScalability.geometryR12.finalAfter());
++            assert.deepEqual(finalAfter, finalBefore.actors);
++          }
+         } else recoveryFailures.push({ mode, message: 'WEBGL_lose_context is unavailable' });
+       } catch (error) { recoveryFailures.push({ mode, message: String(error) }); }
+       const unloaded = await page.evaluate(() => window.pathOfBydloScalability.geometryR12.dispose());
+@@ -80,15 +90,17 @@ try {
+         heapAfterUnload = await cdp.send('Runtime.getHeapUsage');
+       }
+       await cdp.detach();
+-      assert.deepEqual({ ...unloaded, gl: null }, { meshes: 0, geometries: 0, materials: 0, gl: null });
++      assert.deepEqual([unloaded.meshes, unloaded.geometries, unloaded.materials], [0, 0, 0]);
+       assert.equal(edit.groups.terrainEdits.geometryCount, result.groups.terrainEdits.geometryCount);
+       assert.equal(edit.retiredPatches, result.groups.terrainEdits.geometryCount);
+       assert.deepEqual(errors, []);
+-      results[mode] = { live: result, heap, proof, edit, restored, after, unloaded, heapAfterUnload, recoveryMessages };
++      results[mode] = { live: result, heap, proof, edit, restored, after, unloaded, heapAfterUnload, recoveryMessages,
++        ...(finalProbe && { finalBefore, finalAfter }) };
+     } finally { await page.close(); }
+   }
+-  assert.deepEqual({ ...results.typed.proof, glErrorsBeforeGpuSample: [] }, { ...results.numbers.proof, glErrorsBeforeGpuSample: [] });
+-  for (const group of ['architecturePaving', 'architectureWalls', 'architectureOther']) {
++  if (!finalProbe) assert.deepEqual({ ...results.typed.proof, glErrorsBeforeGpuSample: [] },
++    { ...results.numbers.proof, glErrorsBeforeGpuSample: [] });
++  if (!finalProbe) for (const group of ['architecturePaving', 'architectureWalls', 'architectureOther']) {
+     const a = results.numbers.live.groups[group], b = results.typed.live.groups[group];
+     assert.equal(b.geometryCount, a.geometryCount);
+     assert.equal(b.logicalWebGLBytes, a.logicalWebGLBytes);
+@@ -103,10 +115,27 @@ try {
+   }
+   const manifest = JSON.parse(await readFile(resolve(dist, 'bench-manifest.json'), 'utf8'));
+   await mkdir(dirname(resolve(out, 'geometry-owners.json')), { recursive: true });
+-  const filename = heapProbe ? 'geometry-owners-heap.json' : 'geometry-owners.json';
++  const filename = finalProbe ? 'final-runtime-correctness.json' : heapProbe ? 'geometry-owners-heap.json' : 'geometry-owners.json';
+   await writeFile(resolve(out, filename), JSON.stringify({ browser: browser.version(), settings, afterTick, manifest,
+     results, recoveryFailures }, null, 2));
+   assert.deepEqual(recoveryFailures, [], 'Babylon WebGL recovery guard');
++  if (finalProbe) {
++    const { live, finalBefore, finalAfter, unloaded } = results.typed;
++    assert.equal(finalBefore.transport, 'transfer');
++    assert.ok(finalBefore.counters.transferReads > 0 && finalBefore.counters.returnedDetachedBuffers > 0);
++    assert.ok(finalBefore.counters.borrowedPoses > 0 && finalBefore.counters.borrowedPoseReuses > 0);
++    assert.ok(finalBefore.counters.sharedEntityObjects > 0 && finalBefore.counters.sharedPositionObjects > 0);
++    assert.ok(finalBefore.shaderDefines.hits > 0);
++    assert.ok(finalBefore.batches.some(({ bounds }) => bounds?.boundsRows > 0 && bounds.cornerScans < bounds.boundsUpdates));
++    assert.ok(live.groups.architecturePaving.cpuTypedViews > 0);
++    assert.equal(finalBefore.paving, null);
++    assert.equal(finalAfter.length, 2);
++    assert.equal(unloaded.final.engineDisposed, true);
++    assert.equal(unloaded.final.sceneDisposed, true);
++    assert.equal(unloaded.final.counters.workerTerminations, 1);
++    assert.equal(unloaded.final.disposedSocketAttachments, 2);
++    assert.deepEqual([unloaded.final.transformNodes, unloaded.final.textures, unloaded.final.liveCharacterInstances], [0, 0, 0]);
++  }
+   console.log(`R12 S3 Babylon owner check with exact upload bytes, CPU pick, terrain edit and unload: ${filename}`);
+ } finally {
+   await browser?.close();

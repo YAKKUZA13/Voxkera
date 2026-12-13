@@ -1,0 +1,99 @@
+diff --git a/scripts/benchmark-scalability.mjs b/scripts/benchmark-scalability.mjs
+index 71c47ef..9a17a82 100644
+--- a/scripts/benchmark-scalability.mjs
++++ b/scripts/benchmark-scalability.mjs
+@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
+ import { execFileSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+ import { createReadStream } from 'node:fs';
+-import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
++import { appendFile, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+ import { createServer } from 'node:http';
+ import { availableParallelism, cpus, platform, release, totalmem } from 'node:os';
+ import { dirname, extname, resolve, sep } from 'node:path';
+@@ -39,6 +39,7 @@ const { values } = parseArgs({
+     'input-interval': { type: 'string' },
+     'fixed-input-ticks': { type: 'boolean' },
+     'reload-probe': { type: 'boolean' },
++    'reload-seconds': { type: 'string' },
+     'stage-iii-dist': { type: 'string' },
+     'source-maps': { type: 'boolean' },
+     'profile-window': { type: 'string' },
+@@ -75,8 +76,11 @@ assert.ok(stageIv !== 'matched' || values['baseline-dist']);
+ assert.ok(stageIv !== 'experiment' || (!values['baseline-dist'] && values['candidate-flags']),
+   'Experiment pairs modes from one bundle and requires --candidate-flags');
+ assert.ok(!values['control-flags'] || stageIv === 'experiment', '--control-flags requires experiment mode');
+-assert.ok(!values['stage-iii-dist'] || stageIv === 'experiment',
+-  'The archived Stage III control is a third variant in experiment mode');
++assert.ok(!values['stage-iii-dist'] || (!values['baseline-dist'] && ['single', 'experiment'].includes(stageIv)),
++  'Use the archived Stage III control with single or experiment mode');
++const reloadSeconds = values['reload-seconds'] === undefined ? null : Number(values['reload-seconds']);
++assert.ok(reloadSeconds === null || (values['reload-probe'] && [3, 10, 30].includes(reloadSeconds)),
++  'A short reload requires --reload-probe and a 3, 10 or 30 second window');
+ assert.ok(cases.every(query => [null, '60', '120', 'uncapped'].includes(query.get('presentationFps'))),
+   'Presentation scheduling supports 60, 120 or uncapped');
+ const fixedInput = values['fixed-input-ticks'];
+@@ -93,7 +97,7 @@ const candidateFlags = Object.fromEntries(new URLSearchParams(values['candidate-
+ const controlFlags = Object.fromEntries(new URLSearchParams(values['control-flags']?.replaceAll(',', '&')));
+ const videoDir = values['video-dir'] ? resolve(values['video-dir']) : null;
+ const dist = resolve(app, 'dist-scalability');
+-const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
++const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }).trim();
+ const manifest = {
+   revision: git(['rev-parse', 'HEAD']),
+   workingTree: git(['status', '--porcelain', '--untracked-files=normal'])
+@@ -170,7 +174,7 @@ if (values['stage-iii-dist']) {
+   const baselineManifest = JSON.parse(await readFile(resolve(baseline, 'bench-manifest.json')));
+   const actual = await fileHashes(baseline);
+   for (const [file, hash] of Object.entries(baselineManifest.bundle)) assert.equal(actual[file], hash, file);
+-  variants.unshift({ id: 'stage-iii', dist: baseline, manifest: baselineManifest });
++  variants.unshift({ id: stageIv === 'single' ? 'baseline' : 'stage-iii', dist: baseline, manifest: baselineManifest });
+ }
+ 
+ // Keep the renderer, Worker clock and exact archived Stage III bundle intact.
+@@ -306,6 +310,8 @@ try {
+     recording: Boolean(videoDir),
+   };
+   await mkdir(dirname(output), { recursive: true });
++  if (cases.some(query => Number(query.get('seconds') ?? 30) >= 300))
++    await writeFile(`${output}.checkpoints.ndjson`, '');
+   for (let block = 0; block < blocks; block++) {
+     const orderOfCases = [...cases.entries()];
+     if (block % 2) orderOfCases.reverse();
+@@ -361,6 +367,8 @@ try {
+               const checkpoint = await page.evaluate(() => window.pathOfBydloScalability.checkpoint);
+               if (!checkpoint) return;
+               await writeFile(`${output}.checkpoint.json`, JSON.stringify(checkpoint, null, 2));
++              await appendFile(`${output}.checkpoints.ndjson`,
++                JSON.stringify({ block, case: index, variant: variant.id, capturedAt: new Date().toISOString(), ...checkpoint }) + '\n');
+               console.log(`endurance ${variant.id} ${(checkpoint.elapsedMs / 1000).toFixed(0)}s · ${checkpoint.simulatedTicks} ticks`);
+             } catch (error) {
+               if (!page.isClosed()) console.warn(String(error));
+@@ -462,15 +470,24 @@ try {
+           await cdp?.detach();
+           assert.deepEqual(errors, []);
+           if (values['reload-probe']) {
+-            await page.reload();
++            if (reloadSeconds === null) await page.reload();
++            else {
++              const reloadRoute = new URLSearchParams(route);
++              reloadRoute.set('seconds', String(reloadSeconds));
++              if (result.enduranceDurability) reloadRoute.set('durability', 'stress');
++              await page.goto(`${origin}/${variant.id}/scalability.html?${reloadRoute}`);
++            }
+             await page.waitForFunction(() => window.pathOfBydloScalability?.result, null,
+-              { timeout: seconds * 1000 + 180_000 });
++              { timeout: (reloadSeconds ?? seconds) * 1000 + 180_000 });
+             const reloaded = await page.evaluate(() => window.pathOfBydloScalability.result);
+             assert.deepEqual(reloaded.cleanup, result.cleanup);
+             assert.equal(reloaded.dungeonHash, result.dungeonHash);
+             assert.deepEqual(errors, []);
++            const reloadReliable = reloaded.snapshotTransport?.reliableDelivery;
++            if (reloadReliable) assert.equal(reloadReliable.applied, reloadReliable.received);
+             result.reload = { cleanup: reloaded.cleanup, simulatedTicks: reloaded.simulatedTicks,
+-              navToFirstFrameMs: reloaded.navToFirstFrameMs, stageIv: reloaded.stageIv };
++              navToFirstFrameMs: reloaded.navToFirstFrameMs, elapsedMs: reloaded.elapsedMs,
++              skippedTicks: reloaded.skippedTicks, reliableDelivery: reloadReliable ?? null, stageIv: reloaded.stageIv };
+           }
+           assert.equal(result.peakEnemies, result.config.enemies);
+           const reliable = result.snapshotTransport?.reliableDelivery;

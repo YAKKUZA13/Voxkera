@@ -1,0 +1,82 @@
+{
+  "output": "C:\\Users\\stead\\OneDrive\\Desktop\\Voxkera\\artifacts\\worktrees\\integration-stage-iv\\artifacts\\h23\\browser\\extended-JY0MdI",
+  "study": "H23",
+  "scope": "extended",
+  "revision": "95649d48c6cee913d7dbbfe57bdf98a4dfa5bf62",
+  "seed": 417,
+  "dirty": true,
+  "shaderSha256": "8cc4b0528469f04f716e3e2ad064b13e48b93df4b76c153e703692ed02959873",
+  "heightfield": {
+    "contract": "v14-heightfield-exposure-top/v1",
+    "status": "pass",
+    "adapter": {
+      "vendor": "nvidia",
+      "architecture": "blackwell",
+      "device": "",
+      "description": "",
+      "isFallbackAdapter": false
+    },
+    "passed": 1044,
+    "failed": 0,
+    "residentPassed": 3
+  },
+  "runtimeLifecycle": {
+    "contract": "runtime-model-abort-publication/v1",
+    "status": "pass",
+    "checks": [
+      "worker-2/abort",
+      "worker-2/same-pipeline-recovery",
+      "worker-2/scene-dispose",
+      "worker-4/abort",
+      "worker-4/same-pipeline-recovery",
+      "worker-4/scene-dispose"
+    ],
+    "sources": [
+      "57b417c680d1bbdc78ecc8da933cd93a618d250008fdceb6f10477fc79e3be9e",
+      "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096",
+      "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+      "22fb775fdc09ec065f72607ade212dc5b806ee6c11e0bac5fc7c43d5cc5b0934"
+    ]
+  },
+  "platform": {
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "node": "v26.13.0",
+    "browser": "158.0.4370.61",
+    "channel": "msedge",
+    "args": [],
+    "gpu": [
+      {
+        "vendorId": 4318,
+        "deviceId": 12120,
+        "subSysId": 1049104451,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.15.9191"
+      },
+      {
+        "vendorId": 32902,
+        "deviceId": 32103,
+        "subSysId": 1049104451,
+        "revision": 6,
+        "vendorString": "",
+        "deviceString": "Intel(R) Graphics",
+        "driverVendor": "",
+        "driverVersion": "32.0.101.8826"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.10248"
+      }
+    ],
+    "featureStatus": "enabled"
+  }
+}

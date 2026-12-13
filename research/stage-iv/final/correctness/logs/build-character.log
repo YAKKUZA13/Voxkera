@@ -1,0 +1,104 @@
+
+> build
+> vite build
+
+vite v5.4.20 building for production...
+transforming...
+../../node_modules/zod/v4/core/regexes.js (74:0): A comment
+System.Management.Automation.RemoteException
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+System.Management.Automation.RemoteException
+in "../../node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../node_modules/zod/v4/core/util.js (400:0): A comment
+System.Management.Automation.RemoteException
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+System.Management.Automation.RemoteException
+in "../../node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 651 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                     1.58 kB │ gzip:   0.74 kB
+dist/assets/runtime-model-worker-MLHwyJmT.js                      380.38 kB
+dist/assets/model-diagnostics-host-faEpYhdR.css                     0.48 kB │ gzip:   0.28 kB
+dist/assets/index-CUVFwPii.css                                     16.62 kB │ gzip:   4.25 kB
+dist/assets/kernelBlurVaryingDeclaration-Dwrnvoi6.js                0.17 kB │ gzip:   0.16 kB
+dist/assets/kernelBlurVaryingDeclaration-CFNA5VB2.js                0.18 kB │ gzip:   0.16 kB
+dist/assets/shadowMapFragmentSoftTransparentShadow-CM88b4UK.js      0.37 kB │ gzip:   0.27 kB
+dist/assets/shadowMapFragmentSoftTransparentShadow-BjkZuKKf.js      0.40 kB │ gzip:   0.29 kB
+dist/assets/rgbdDecode.fragment-hHRYl6-D.js                         0.41 kB │ gzip:   0.31 kB
+dist/assets/glowMapMerge.vertex-B4kXe0Qi.js                         0.43 kB │ gzip:   0.30 kB
+dist/assets/pass.fragment-DdupXUp-.js                               0.45 kB │ gzip:   0.30 kB
+dist/assets/packingFunctions-CSV67_CK.js                            0.52 kB │ gzip:   0.29 kB
+dist/assets/glowMapMerge.vertex-RhRNNGvX.js                         0.53 kB │ gzip:   0.33 kB
+dist/assets/depthBoxBlur.fragment-DKCW4Q8G.js                       0.53 kB │ gzip:   0.35 kB
+dist/assets/rgbdDecode.fragment-BLfzPdO3.js                         0.55 kB │ gzip:   0.35 kB
+dist/assets/meshUboDeclaration-DbjhqiIS.js                          0.56 kB │ gzip:   0.31 kB
+dist/assets/meshUboDeclaration-2yfBq8jm.js                          0.56 kB │ gzip:   0.32 kB
+dist/assets/postprocess.vertex-C9hfieYD.js                          0.58 kB │ gzip:   0.36 kB
+dist/assets/vertexColorMixing-DMFtYSc2.js                           0.66 kB │ gzip:   0.34 kB
+dist/assets/depthBoxBlur.fragment-BxRkqj1y.js                       0.71 kB │ gzip:   0.42 kB
+dist/assets/color.fragment-wDBhyHLy.js                              0.75 kB │ gzip:   0.37 kB
+dist/assets/kernelBlur.vertex-wGPzDABC.js                           0.76 kB │ gzip:   0.42 kB
+dist/assets/glowMapMerge.fragment-DPpXfb4y.js                       0.80 kB │ gzip:   0.43 kB
+dist/assets/passCube.fragment-DMwJqsOs.js                           0.82 kB │ gzip:   0.35 kB
+dist/assets/color.fragment-CpZ8JW1Y.js                              0.89 kB │ gzip:   0.42 kB
+dist/assets/kernelBlur.vertex-DbyX2u9k.js                           0.91 kB │ gzip:   0.46 kB
+dist/assets/mesh.vertexData.functions-BYooUupK.js                   0.92 kB │ gzip:   0.49 kB
+dist/assets/gpu-timer-9HgpJGpL.js                                   0.92 kB │ gzip:   0.53 kB
+dist/assets/vertexColorMixing-DSgjX0V0.js                           0.93 kB │ gzip:   0.39 kB
+dist/assets/instancesDeclaration-fv42xnRe.js                        1.00 kB │ gzip:   0.34 kB
+dist/assets/fogFragment-DFm_6HIy.js                                 1.02 kB │ gzip:   0.46 kB
+dist/assets/glowMapMerge.fragment-DbENW4Y6.js                       1.06 kB │ gzip:   0.50 kB
+dist/assets/glowBlurPostProcess.fragment-CdhLBr0J.js                1.12 kB │ gzip:   0.58 kB
+dist/assets/passCube.fragment-CWEHTb44.js                           1.13 kB │ gzip:   0.40 kB
+dist/assets/fogFragment-5VONVeuR.js                                 1.15 kB │ gzip:   0.50 kB
+dist/assets/clipPlaneFragment-C_ooCHUE.js                           1.21 kB │ gzip:   0.34 kB
+dist/assets/color.vertex-BlPhoNhr.js                                1.22 kB │ gzip:   0.53 kB
+dist/assets/color.vertex-BZ6VjDX3.js                                1.22 kB │ gzip:   0.55 kB
+dist/assets/depth.fragment-DTctxsAz.js                              1.26 kB │ gzip:   0.56 kB
+dist/assets/ddsTextureLoader-Boa700XR.js                            1.31 kB │ gzip:   0.64 kB
+dist/assets/glowBlurPostProcess.fragment-DEUSqnHE.js                1.41 kB │ gzip:   0.66 kB
+dist/assets/logDepthDeclaration-BgT2q_DY.js                         1.46 kB │ gzip:   0.62 kB
+dist/assets/glowMapGeneration.fragment-6GBEYoSZ.js                  1.72 kB │ gzip:   0.67 kB
+dist/assets/logDepthDeclaration-BTTj2jZP.js                         1.82 kB │ gzip:   0.60 kB
+dist/assets/runtime-model-work-BN1IH6A5.js                          1.82 kB │ gzip:   0.89 kB
+dist/assets/depth.vertex--cCtcwYN.js                                2.07 kB │ gzip:   0.77 kB
+dist/assets/glowMapGeneration.vertex-D_rNkNel.js                    2.07 kB │ gzip:   0.67 kB
+dist/assets/kernelBlur.fragment-x4wjKegD.js                         2.10 kB │ gzip:   0.70 kB
+dist/assets/glowMapGeneration.fragment-CASYg8-n.js                  2.38 kB │ gzip:   0.79 kB
+dist/assets/hdrTextureLoader-DH66hVfb.js                            2.43 kB │ gzip:   1.17 kB
+dist/assets/cubemapToSphericalPolynomial-DXk0TPW0.js                2.52 kB │ gzip:   1.16 kB
+dist/assets/dumpTools-BqVpnFAx.js                                   2.53 kB │ gzip:   1.23 kB
+dist/assets/glowMapGeneration.vertex-mp8IpQGi.js                    2.59 kB │ gzip:   0.80 kB
+dist/assets/kernelBlur.fragment-CWYQy8yX.js                         2.67 kB │ gzip:   0.79 kB
+dist/assets/iesTextureLoader-D8493YDI.js                            2.69 kB │ gzip:   1.16 kB
+dist/assets/shadowMap.fragment-BtwT1amK.js                          3.03 kB │ gzip:   1.06 kB
+dist/assets/tgaTextureLoader-D-02eV4N.js                            3.53 kB │ gzip:   1.38 kB
+dist/assets/shadowMap.fragment-DQvMMDq_.js                          3.66 kB │ gzip:   1.18 kB
+dist/assets/shadowMap.vertex-BR-DU7Mz.js                            4.38 kB │ gzip:   1.39 kB
+dist/assets/shadowMap.vertex-CxV8z4Eb.js                            4.42 kB │ gzip:   1.43 kB
+dist/assets/morphTargetsVertex-C0X26aNZ.js                          4.53 kB │ gzip:   0.96 kB
+dist/assets/helperFunctions-14tPyOyV.js                             5.30 kB │ gzip:   1.77 kB
+dist/assets/helperFunctions-B5jQPatC.js                             5.47 kB │ gzip:   1.80 kB
+dist/assets/model-diagnostics-host-EZ9MCzIq.js                      7.16 kB │ gzip:   2.84 kB
+dist/assets/envTextureLoader-DMNNIfWn.js                            7.64 kB │ gzip:   3.07 kB
+dist/assets/basisTextureLoader-dzVqMP1N.js                          8.16 kB │ gzip:   3.23 kB
+dist/assets/clipPlaneVertex-Dy6fRxKa.js                             9.57 kB │ gzip:   1.65 kB
+dist/assets/dds-CvKdpQEG.js                                         9.69 kB │ gzip:   3.70 kB
+dist/assets/model-benchmark-Bap3NC8y.js                            10.54 kB │ gzip:   4.46 kB
+dist/assets/default.vertex-QdoVvRj6.js                             13.88 kB │ gzip:   3.14 kB
+dist/assets/instance-benchmark-CFo5u9XE.js                         14.23 kB │ gzip:   6.46 kB
+dist/assets/exrTextureLoader-MO8BHWPE.js                           14.78 kB │ gzip:   5.60 kB
+dist/assets/ktxTextureLoader-Du1GisTL.js                           15.50 kB │ gzip:   4.56 kB
+dist/assets/default.vertex-BVQm076q.js                             15.72 kB │ gzip:   3.25 kB
+dist/assets/default.fragment-XucFOZrB.js                           88.81 kB │ gzip:  17.45 kB
+dist/assets/default.fragment-CzrYay67.js                           95.09 kB │ gzip:  17.40 kB
+dist/assets/index-_4Ndqm83.js                                   1,549.49 kB │ gzip: 396.16 kB
+System.Management.Automation.RemoteException
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.57s

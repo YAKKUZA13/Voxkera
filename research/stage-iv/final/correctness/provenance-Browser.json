@@ -1,0 +1,66 @@
+{
+    "phase":  "Browser",
+    "recordedUtc":  "2026-12-11T14:31:57.1453953Z",
+    "node":  "v26.13.0",
+    "gameRevision":  "a7b57e1772dad827261f465c4d2ed7e53c80ce9e",
+    "gameRuntime":  "71952832300176959bdea59fdf4542091aa49081",
+    "engineRevision":  "95649d48c6cee913d7dbbfe57bdf98a4dfa5bf62",
+    "engineRuntime":  "95649d48c6cee913d7dbbfe57bdf98a4dfa5bf62",
+    "gameVendor":  [
+                       {
+                           "name":  "@voxkera/engine-recipe",
+                           "version":  "0.3.0",
+                           "filename":  "voxkera-engine-recipe-0.3.0-1bcb08610ecc4618.tgz",
+                           "sha256":  "1bcb08610ecc4618ce334537bcd0250c992fd699eefb67a69e0665a05fcbd8e2"
+                       },
+                       {
+                           "name":  "@voxkera/engine-terrain",
+                           "version":  "0.3.0",
+                           "filename":  "voxkera-engine-terrain-0.3.0-40f28852ab47e409.tgz",
+                           "sha256":  "40f28852ab47e409a6f021628b6df49b686ac56fbd8419659d06d49596a73860"
+                       },
+                       {
+                           "name":  "@voxkera/engine-scene",
+                           "version":  "0.3.0",
+                           "filename":  "voxkera-engine-scene-0.3.0-7ee0b5118a059b5f.tgz",
+                           "sha256":  "7ee0b5118a059b5f11258b6de6a5adbfcb08df887498651fa6435e6dd44b0157"
+                       },
+                       {
+                           "name":  "@voxkera/voxel-core",
+                           "version":  "0.3.0",
+                           "filename":  "voxkera-voxel-core-0.3.0-3196fe742c59c228.tgz",
+                           "sha256":  "3196fe742c59c2289f1ac4e9ea71f91a2c5a40e150ee71c117ee7b570f8a2e25"
+                       },
+                       {
+                           "name":  "@voxkera/voxel-babylon",
+                           "version":  "0.3.0",
+                           "filename":  "voxkera-voxel-babylon-0.3.0-4f0a852c1d632a89.tgz",
+                           "sha256":  "4f0a852c1d632a89c80a1f4fc2e17e5469e037ac6d2445e0e6236a63ef0dad3f"
+                       },
+                       {
+                           "name":  "@voxkera/scene-babylon",
+                           "version":  "0.3.0",
+                           "filename":  "voxkera-scene-babylon-0.3.0-00e683709dfc057c.tgz",
+                           "sha256":  "00e683709dfc057cb7a555e6bde4560113dc35bcbeffaa1dd59b01e682467baa"
+                       }
+                   ],
+    "scalarWasmSha256":  "4277b3ae8422656f0622c30b4671c70a03b72a86a0da2f67d772c2957ea853cc",
+    "scalarWasmBuild":  {
+                            "rustFlags":  "-C target-feature=-simd128",
+                            "wasmPack":  "wasm-pack 0.15.0",
+                            "target":  "wasm32-unknown-unknown",
+                            "wasmBindgen":  "0.2.106",
+                            "wasmSha256":  "4277b3ae8422656f0622c30b4671c70a03b72a86a0da2f67d772c2957ea853cc",
+                            "cargo":  "cargo 1.95.0 (f2d3ce0bd 2026-03-21)",
+                            "rustc":  "rustc 1.95.0 (59807616e 2026-04-14)",
+                            "rustSourceSha256":  "97d853b9f9c2c57f9abe27a6d1892179ecc657969e8c7d82ef92688cf392a2d2",
+                            "scriptSha256":  "6cc2384f7b823d48ef7f07a79ee2543dc12fbc197b81bde26ea3fe145da4315d"
+                        },
+    "optionalRustTools":  {
+                              "rustc":  null,
+                              "cargo":  null,
+                              "wasm-pack":  null
+                          },
+    "checkedWasm":  "Historical accepted V05 Wasm scalar",
+    "browserChannel":  "msedge"
+}

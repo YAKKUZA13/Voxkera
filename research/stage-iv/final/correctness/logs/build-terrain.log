@@ -1,0 +1,99 @@
+
+> build
+> vite build --base=/terrain/
+
+vite v5.4.20 building for production...
+transforming...
+../../node_modules/zod/v4/core/regexes.js (74:0): A comment
+System.Management.Automation.RemoteException
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+System.Management.Automation.RemoteException
+in "../../node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../node_modules/zod/v4/core/util.js (400:0): A comment
+System.Management.Automation.RemoteException
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+System.Management.Automation.RemoteException
+in "../../node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../node_modules/zod/v4/core/regexes.js (74:0): A comment
+System.Management.Automation.RemoteException
+"/** Anchors a pattern source. The interpolation lives here rather than at the call site because
+ * esbuild will not drop a `@__PURE__` call whose own argument interpolates a variable, but it
+ * will drop `anchor(dateSource)`. Keeping it inline pinned `date` into every bundle. */"
+System.Management.Automation.RemoteException
+in "../../node_modules/zod/v4/core/regexes.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+../../node_modules/zod/v4/core/util.js (400:0): A comment
+System.Management.Automation.RemoteException
+"// Wrapped in a `@__PURE__` IIFE: esbuild never tree-shakes a top-level initializer that contains a member access on `Number`, so the bare object literal survived into every bundle."
+System.Management.Automation.RemoteException
+in "../../node_modules/zod/v4/core/util.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 640 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                           1.20 kB │ gzip:   0.52 kB
+dist/assets/meshing-worker-BwnkX_In.js                   18.21 kB
+dist/assets/runtime-model-worker-MLHwyJmT.js            380.38 kB
+dist/assets/index-CgLueFt4.css                            0.50 kB │ gzip:   0.31 kB
+dist/assets/kernelBlurVaryingDeclaration-CJQ74UvO.js      0.17 kB │ gzip:   0.16 kB
+dist/assets/kernelBlurVaryingDeclaration-DaAuR4TI.js      0.18 kB │ gzip:   0.16 kB
+dist/assets/rgbdDecode.fragment-DRzq_hIb.js               0.41 kB │ gzip:   0.31 kB
+dist/assets/glowMapMerge.vertex-Bm_8lgt8.js               0.43 kB │ gzip:   0.30 kB
+dist/assets/pass.fragment-Bwc5GE12.js                     0.45 kB │ gzip:   0.29 kB
+dist/assets/glowMapMerge.vertex-C0HdgGy8.js               0.53 kB │ gzip:   0.33 kB
+dist/assets/rgbdDecode.fragment-BBdk-Gg3.js               0.55 kB │ gzip:   0.35 kB
+dist/assets/postprocess.vertex-CAmSpDKa.js                0.58 kB │ gzip:   0.36 kB
+dist/assets/vertexColorMixing-CKUF93mN.js                 0.66 kB │ gzip:   0.34 kB
+dist/assets/color.fragment-CVXojUrk.js                    0.75 kB │ gzip:   0.37 kB
+dist/assets/kernelBlur.vertex-BLw4qgS5.js                 0.76 kB │ gzip:   0.42 kB
+dist/assets/glowMapMerge.fragment-Deg8ixm9.js             0.80 kB │ gzip:   0.42 kB
+dist/assets/passCube.fragment-C9SDfL2W.js                 0.82 kB │ gzip:   0.35 kB
+dist/assets/color.fragment-BhkTmzg7.js                    0.89 kB │ gzip:   0.42 kB
+dist/assets/kernelBlur.vertex-bB1wupLO.js                 0.91 kB │ gzip:   0.46 kB
+dist/assets/mesh.vertexData.functions-BYooUupK.js         0.92 kB │ gzip:   0.49 kB
+dist/assets/vertexColorMixing-B6TqHkts.js                 0.93 kB │ gzip:   0.39 kB
+dist/assets/fogFragment-DcX-POfr.js                       1.02 kB │ gzip:   0.46 kB
+dist/assets/glowMapMerge.fragment-m2XyqgH0.js             1.06 kB │ gzip:   0.50 kB
+dist/assets/glowBlurPostProcess.fragment-BGvJyt_2.js      1.12 kB │ gzip:   0.58 kB
+dist/assets/passCube.fragment-Cl84KdrK.js                 1.13 kB │ gzip:   0.40 kB
+dist/assets/fogFragment-YzVcV2RW.js                       1.15 kB │ gzip:   0.50 kB
+dist/assets/color.vertex-Bn8E0VQ0.js                      1.18 kB │ gzip:   0.54 kB
+dist/assets/clipPlaneFragment-DYMomN5y.js                 1.21 kB │ gzip:   0.34 kB
+dist/assets/color.vertex-BKsMr8D9.js                      1.22 kB │ gzip:   0.53 kB
+dist/assets/ddsTextureLoader-CG1GsG1H.js                  1.31 kB │ gzip:   0.64 kB
+dist/assets/glowBlurPostProcess.fragment-CEuhDdnC.js      1.41 kB │ gzip:   0.66 kB
+dist/assets/glowMapGeneration.fragment-BK9yoaaB.js        1.72 kB │ gzip:   0.67 kB
+dist/assets/logDepthDeclaration-2gekXWyO.js               1.94 kB │ gzip:   0.74 kB
+dist/assets/glowMapGeneration.vertex-CPruosrG.js          2.07 kB │ gzip:   0.67 kB
+dist/assets/kernelBlur.fragment-Cw9u7VTO.js               2.10 kB │ gzip:   0.70 kB
+dist/assets/logDepthDeclaration-DQJ9Lm8-.js               2.30 kB │ gzip:   0.74 kB
+dist/assets/glowMapGeneration.fragment-CCuL6_D9.js        2.38 kB │ gzip:   0.79 kB
+dist/assets/hdrTextureLoader-CPSWXKIM.js                  2.43 kB │ gzip:   1.17 kB
+dist/assets/cubemapToSphericalPolynomial-D8Qbb-Np.js      2.52 kB │ gzip:   1.16 kB
+dist/assets/dumpTools-BePG5FGs.js                         2.53 kB │ gzip:   1.24 kB
+dist/assets/glowMapGeneration.vertex-Bx1hkHYr.js          2.55 kB │ gzip:   0.78 kB
+dist/assets/iesTextureLoader-DwMV-3rL.js                  2.69 kB │ gzip:   1.16 kB
+dist/assets/audit-C-il-R4u.js                             2.86 kB │ gzip:   1.57 kB
+dist/assets/kernelBlur.fragment-BqdfG2CN.js               3.11 kB │ gzip:   0.93 kB
+dist/assets/tgaTextureLoader-1SkXGuDU.js                  3.53 kB │ gzip:   1.37 kB
+dist/assets/lod-audit-2zLwg5CM.js                         3.55 kB │ gzip:   1.76 kB
+dist/assets/morphTargetsVertex-C7SLVrPM.js                4.53 kB │ gzip:   0.96 kB
+dist/assets/helperFunctions-DWxVh5jJ.js                   5.30 kB │ gzip:   1.78 kB
+dist/assets/helperFunctions-TLldgiwt.js                   5.47 kB │ gzip:   1.80 kB
+dist/assets/envTextureLoader-CScGxVfV.js                  7.64 kB │ gzip:   3.07 kB
+dist/assets/basisTextureLoader-CF_mNBwh.js                8.16 kB │ gzip:   3.23 kB
+dist/assets/dds-ALeDwYVX.js                               9.69 kB │ gzip:   3.69 kB
+dist/assets/clipPlaneVertex-BCemoZoB.js                  10.53 kB │ gzip:   1.76 kB
+dist/assets/default.vertex-CCZeQE2S.js                   13.84 kB │ gzip:   3.12 kB
+dist/assets/exrTextureLoader-tmGlYbDj.js                 14.78 kB │ gzip:   5.60 kB
+dist/assets/ktxTextureLoader-Do5gSsPN.js                 15.50 kB │ gzip:   4.56 kB
+dist/assets/default.vertex-Ba0WA4xl.js                   15.64 kB │ gzip:   3.22 kB
+dist/assets/default.fragment-BaJMOaf_.js                 88.77 kB │ gzip:  17.44 kB
+dist/assets/default.fragment-COxCna4o.js                 95.05 kB │ gzip:  17.39 kB
+dist/assets/index-D2X7bld_.js                         1,258.24 kB │ gzip: 311.16 kB
+System.Management.Automation.RemoteException
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.44s

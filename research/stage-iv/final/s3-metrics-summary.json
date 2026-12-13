@@ -1,0 +1,253 @@
+{
+  "inputs": {
+    "screen": "s1-s3.json",
+    "input": null,
+    "transport": "s3-metrics.json",
+    "allocations": "s3-metrics.json",
+    "retained": "s3-retained.json",
+    "soak-control": null,
+    "soak-candidate": null
+  },
+  "sourceContracts": {
+    "archivedClone": "Zero explicit JavaScript encode/decode by protocol. The measured postMessage call remains counted.",
+    "allocationDuration": "Sampling duration preferred. Whole measurement elapsedMs is a disclosed proxy when sampling timestamps are absent.",
+    "memory": "Unique CPU Geometry payload, distinct packed pose stores and explicit transport capacity plus logical live WebGL buffer API capacity. Matrix aliases are excluded from the sum.",
+    "excluded": [
+      "browser-native structured clone internals",
+      "queue delivery latency",
+      "GPU driver and physical VRAM",
+      "textures and render target capacity",
+      "JS snapshot object graphs"
+    ]
+  },
+  "targets": {
+    "transportCpuMsPerSecond": {
+      "baselineMedian": 79.67693684146282,
+      "candidateMedian": 35.46137564762302,
+      "pairedDeltaMedian": -45.091983260346126,
+      "pairedDeltaPercentMedian": -56.59352009235482,
+      "wins": 3,
+      "comparableBlocks": 3,
+      "scheduledBlocks": 3,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 85.60578320894003,
+          "candidate": 36.47009253940043,
+          "delta": -49.13569066953959,
+          "deltaPercent": -57.3976299587295
+        },
+        {
+          "block": 1,
+          "case": 0,
+          "key": "0:1",
+          "baseline": 79.21421263272617,
+          "candidate": 35.46137564762302,
+          "delta": -43.75283698510315,
+          "deltaPercent": -55.233569243390185
+        },
+        {
+          "block": 2,
+          "case": 0,
+          "key": "0:2",
+          "baseline": 79.67693684146282,
+          "candidate": 34.58495358111669,
+          "delta": -45.091983260346126,
+          "deltaPercent": -56.59352009235482
+        }
+      ],
+      "reductionTargetPercent": 25,
+      "hit": true,
+      "status": "SCREENING_ONLY"
+    },
+    "allocationSamplingBytesPerSecond": {
+      "baselineMedian": 429614580.7450783,
+      "candidateMedian": 289651959.3816491,
+      "pairedDeltaMedian": -144645350.97867942,
+      "pairedDeltaPercentMedian": -33.793821034994345,
+      "wins": 3,
+      "comparableBlocks": 3,
+      "scheduledBlocks": 3,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 476016487.8748079,
+          "candidate": 294026579.58419037,
+          "delta": -181989908.29061753,
+          "deltaPercent": -38.23184972081908
+        },
+        {
+          "block": 1,
+          "case": 0,
+          "key": "0:1",
+          "baseline": 429614580.7450783,
+          "candidate": 289651959.3816491,
+          "delta": -139962621.36342925,
+          "deltaPercent": -32.578647847727325
+        },
+        {
+          "block": 2,
+          "case": 0,
+          "key": "0:2",
+          "baseline": 428023072.1139689,
+          "candidate": 283377721.1352895,
+          "delta": -144645350.97867942,
+          "deltaPercent": -33.793821034994345
+        }
+      ],
+      "reductionTargetPercent": 25,
+      "hit": true,
+      "status": "SCREENING_ONLY"
+    },
+    "observedEngineOwnedCapacityBytes": {
+      "baselineMedian": 196444824,
+      "candidateMedian": 142464872,
+      "pairedDeltaMedian": -53979952,
+      "pairedDeltaPercentMedian": -27.478429261134416,
+      "wins": 1,
+      "comparableBlocks": 1,
+      "scheduledBlocks": 1,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 196444824,
+          "candidate": 142464872,
+          "delta": -53979952,
+          "deltaPercent": -27.478429261134416
+        }
+      ],
+      "reductionTargetPercent": 25,
+      "hit": true,
+      "status": "SCREENING_ONLY"
+    }
+  },
+  "targetsMeasured": 3,
+  "passingTargets": 3,
+  "confirmedTargets": 0,
+  "stageTarget": "SCREENING_ONLY",
+  "memoryDomains": {
+    "geometryCpuBytes": {
+      "baselineMedian": 135883140,
+      "candidateMedian": 81245612,
+      "pairedDeltaMedian": -54637528,
+      "pairedDeltaPercentMedian": -40.20920329041557,
+      "wins": 1,
+      "comparableBlocks": 1,
+      "scheduledBlocks": 1,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 135883140,
+          "candidate": 81245612,
+          "delta": -54637528,
+          "deltaPercent": -40.20920329041557
+        }
+      ]
+    },
+    "standalonePoseBytes": {
+      "baselineMedian": 2177024,
+      "candidateMedian": 2177024,
+      "pairedDeltaMedian": 0,
+      "pairedDeltaPercentMedian": 0,
+      "wins": 0,
+      "comparableBlocks": 1,
+      "scheduledBlocks": 1,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 2177024,
+          "candidate": 2177024,
+          "delta": 0,
+          "deltaPercent": 0
+        }
+      ]
+    },
+    "matrixAliasBytes": {
+      "baselineMedian": 3523584,
+      "candidateMedian": 3523584,
+      "pairedDeltaMedian": 0,
+      "pairedDeltaPercentMedian": 0,
+      "wins": 0,
+      "comparableBlocks": 1,
+      "scheduledBlocks": 1,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 3523584,
+          "candidate": 3523584,
+          "delta": 0,
+          "deltaPercent": 0
+        }
+      ]
+    },
+    "explicitTransportBytes": {
+      "baselineMedian": 0,
+      "candidateMedian": 657576,
+      "pairedDeltaMedian": 657576,
+      "pairedDeltaPercentMedian": null,
+      "wins": 0,
+      "comparableBlocks": 1,
+      "scheduledBlocks": 1,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 0,
+          "candidate": 657576,
+          "delta": 657576,
+          "deltaPercent": null
+        }
+      ]
+    },
+    "logicalWebglBufferBytes": {
+      "baselineMedian": 58384660,
+      "candidateMedian": 58384660,
+      "pairedDeltaMedian": 0,
+      "pairedDeltaPercentMedian": 0,
+      "wins": 0,
+      "comparableBlocks": 1,
+      "scheduledBlocks": 1,
+      "samples": [
+        {
+          "block": 0,
+          "case": 0,
+          "key": "0:0",
+          "baseline": 58384660,
+          "candidate": 58384660,
+          "delta": 0,
+          "deltaPercent": 0
+        }
+      ]
+    }
+  },
+  "allocationDenominators": [
+    {
+      "key": "0:0",
+      "baseline": "samplingDuration",
+      "candidate": "samplingDuration"
+    },
+    {
+      "key": "0:1",
+      "baseline": "samplingDuration",
+      "candidate": "samplingDuration"
+    },
+    {
+      "key": "0:2",
+      "baseline": "samplingDuration",
+      "candidate": "samplingDuration"
+    }
+  ]
+}
