@@ -1,0 +1,441 @@
+{
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "logicalCores": 24,
+    "totalRamBytes": 33687650304,
+    "browser": "chromium",
+    "version": "158.0.4370.61",
+    "channel": "msedge",
+    "softwareRequested": false,
+    "headed": false,
+    "allocationSampling": true,
+    "cpuProfiling": true,
+    "heapProbeSeconds": 0,
+    "graphicsBufferProbe": false,
+    "graphicsBufferProbeSha256": null,
+    "graphics": {
+      "devices": [
+        {
+          "vendorId": 4318,
+          "deviceId": 12120,
+          "subSysId": 1049104451,
+          "revision": 161,
+          "vendorString": "",
+          "deviceString": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "driverVendor": "NVIDIA",
+          "driverVersion": "32.0.15.9191"
+        },
+        {
+          "vendorId": 32902,
+          "deviceId": 32103,
+          "subSysId": 1049104451,
+          "revision": 6,
+          "vendorString": "",
+          "deviceString": "Intel(R) Graphics",
+          "driverVendor": "",
+          "driverVersion": "32.0.101.8826"
+        },
+        {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "subSysId": 0,
+          "revision": 0,
+          "vendorString": "",
+          "deviceString": "Microsoft Basic Render Driver",
+          "driverVendor": "",
+          "driverVersion": "10.0.26100.10248"
+        }
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)"
+    },
+    "recording": false
+  },
+  "variants": [
+    {
+      "id": "candidate",
+      "manifest": {
+        "revision": "f86fc5a8cbd46a0e844f6c57380c09acbfbbe8d6",
+        "workingTree": [
+          "M apps/web/src/local-simulation.ts",
+          " M apps/web/src/scalability.ts",
+          " M apps/web/src/simulation-worker.ts",
+          " M packages/game-client/src/presentation/renderer.ts",
+          " M packages/game-simulation/src/simulation.ts",
+          " M scripts/benchmark-scalability.mjs",
+          " M scripts/engine-browser-smoke.mjs",
+          " M tests/e2e/engine-consumer/main.ts"
+        ],
+        "node": "v26.13.0",
+        "voxkeraVersion": "0.3.0",
+        "fixture": "b6a320bf199944af427c70c2f6c1a593dbd1f16923db0bdc7c111436f81e2b1f",
+        "renderer": "e9ab7daaeaa1548af2a3733d910a9393ebc4cf987a0ac5e02150518ab070ae88",
+        "dependencyLock": "36c01382f41867bb49490350d21c2fc6a56b4f4728caf60d60ae0a456d0c5fac",
+        "diff": "47d563ce93671797f5e73053fb4a2bc87d28a73c5b73ddbb1047c3c6ca487f45",
+        "bundle": {
+          "assets/basisTextureLoader-CGfJQETy.js": "89b6cbcc05e75ee9893b26255a4d3a4e5659e8d3f0ef57c9b0118aa55c922944",
+          "assets/clipPlaneFragment-CSA2ud-B.js": "41a810c7f0e1bb8ec8e1d6fd855ac815b98b1aa40b311d0f325b5f6a865b1578",
+          "assets/clipPlaneFragment-DGqZJNeS.js": "e2a2eb8e1a7be27c185862530668c8a6818dc1fa5a2acf0ee533eb60c1d90cbc",
+          "assets/clipPlaneVertex-BDxMmn2Q.js": "7e052da3de9be40bf41f941f3588d7fcf69cb74bce6caff8e41f30761974f316",
+          "assets/clipPlaneVertex-CZZIFynw.js": "9016216ca4226272a85f0a5a0afcf3d5a81a2ff3b10b111f693f3f963deaebcb",
+          "assets/color.fragment-VNuBWVcd.js": "39a39da2f689586f2274150521e5470ec278177060c9a5128a40318ed507de87",
+          "assets/color.fragment-WA-PsEra.js": "c3db26237f60380de501c2492a015ce64cfbf42cee881fe3eb0ef136d208971e",
+          "assets/color.vertex-5WsI50MO.js": "50efbde3a4437ea6948f6d46be76bc083fd2d420e8ad6c8e357eef79c05d74c1",
+          "assets/color.vertex-DA5Y2TTG.js": "935ece97b50f225cb35ca868c15de6bb8734cb0ddbf42acab36d3dfd045c58ac",
+          "assets/dataBuffer-C-wqV4qF.js": "c007bcaa2fbed442fb511da5eb0d2f4ef87958c513df075337f1049c2524bda9",
+          "assets/dds-D-7XN1o3.js": "1420912a4481cb097c94494da42750f6f0bd2df828d259858ff1ee52cc630961",
+          "assets/dds-DjMRLXbZ.js": "03c3abe0ac9e6e89ae6db82ca21d3f1e2bc8cf8956077bc4294293e6d03e5de0",
+          "assets/ddsTextureLoader-DWbfcPuW.js": "963fa5fd32c95cb2309e0bec40e65ed14035bae0681d4fffff3df39063b61465",
+          "assets/default.fragment-BKa56KEr.js": "7984fa83fb510b9b68023a63ee6a08c9232385d219bbb0872784a9da5b0ffb4a",
+          "assets/default.fragment-BMEK9rle.js": "b51d7d9774d43c56cd879c9f489feb596b6370eceb67cf42dd9d545d91a95c6d",
+          "assets/default.vertex-CeAsNWsL.js": "55f2c074292e881fb347f467536071da06e3bcb6437b243d86e8bdc66b26676a",
+          "assets/default.vertex-DXcmNIVa.js": "16cca82fdc6a6f0a4df8b9b8704f04a5def32165dd56da5060ec35fa123e3454",
+          "assets/depth.fragment-3U2A2C2_.js": "b83ae5fe7940d810b34eb3181bc6bf3880d4cfd4ed5f5136bf6fe072980d404d",
+          "assets/depth.fragment-Bq8SerHR.js": "9ef756a7ac66af70c3ea8629ee0fdef3fca56e60e89ee19da5ee4d2bc5ae62b1",
+          "assets/depth.fragment-DYqhAQDI.js": "9be9a01e0316e60b5abd740e6be01569e58195aec9c2f133fcbaf19cb8af18fd",
+          "assets/depth.vertex-B9kzpTrE.js": "ead2b5f7e503fc4e1c2e632de1a8aed620e79467b79b50d30b0e96bf0a6d1f7b",
+          "assets/depth.vertex-BcbmDaki.js": "4485be48742f08527c6ca5d241fdb27a18cd23bc2a343571e06c7596a51f714c",
+          "assets/depth.vertex-iiXPnJB5.js": "d1e017880dc40b1fca703bf9c6500427ca8714fd791eb88b24b4244f0c6648df",
+          "assets/depthBoxBlur.fragment-CLEAG5DG.js": "c1be9b5ba7990ffec29649403d4948032e12188a1cca8bac368ce1279195c119",
+          "assets/depthBoxBlur.fragment-D2KJPEQv.js": "061e3196a751953eb2a98b4e3bf13fe1b544d6a04d1fd541993e5003e6e6814d",
+          "assets/dumpTools-BbSxNN1A.js": "a0573e0cdf7d4a651ff9e93e01d9b1e0ae7973df252a8102e695fdf9ea4c36f9",
+          "assets/dumpTools-CW2qjoSd.js": "66cec49f72bb1f9289131b16e2d4576d212ef86e839befc20d239a5b7d01424e",
+          "assets/effectRenderer-D7htQX8e.js": "33e96b94c491747bb8545c21d0ab919dce1efb2d8d16080972e260469432e2b1",
+          "assets/envTextureLoader-BkNm0inz.js": "d75de5f2beedda1a5e298477efdfd5d47c4fe42ebf515abbbe0bd171a569e947",
+          "assets/exrTextureLoader-ClfNyEEx.js": "b96256d1cec6b658546c21b08909ec5c9495ebb17d05d2e1d548e5773dbe3b25",
+          "assets/fogFragment-BBcndHBz.js": "6111c20558a66387e54eaca4f823da5215dfac07433dd542c50bac7f111ff4e2",
+          "assets/fogFragment-CDrq7NOC.js": "3be65cf13b16b61a84e63a6e756092deb10c98cd02979a1d00adbd9cc550873b",
+          "assets/glowBlurPostProcess.fragment-CWHntGEt.js": "90df25865703b4bd950de8e4ad6d4f6f63491de7fabebc78c98f883f7477b6ad",
+          "assets/glowBlurPostProcess.fragment-DDN2NxnB.js": "e4a2fff350711eed6556dab621255636463ab72801be9e03c4c26b83f2669c44",
+          "assets/glowMapGeneration.fragment-C5Z7rcjO.js": "0c2152703f77aa117e7718c268e9495ebb0e26aaee35709968f5c476fd856702",
+          "assets/glowMapGeneration.fragment-DMbRwGWn.js": "bfff3df12212a4957dad771e2c52a4062a92a500016b4817c9cfa58ed5a3ee12",
+          "assets/glowMapGeneration.vertex-BfsQqE-h.js": "81793476dc67e44156ae51bb06020a6a6de0cb384ad9bbcf6ef2e15111b1cb86",
+          "assets/glowMapGeneration.vertex-zqjPZT0f.js": "584481b2ef3fbb029a1ad0cdf226c30a7cfffe73a680bcf2db99bc096a5c4b2a",
+          "assets/glowMapMerge.fragment-E4YwFGds.js": "b82f18ffcf5d0b0c53ddac06d9108e0fa3089f607b3b93cbb7b146c196b90122",
+          "assets/glowMapMerge.fragment-kUzN8f-0.js": "5e8b9c946b0548ad6ec333daf115dc76935a10cc5533b3fec7ae324e44187893",
+          "assets/glowMapMerge.vertex-WA015X5T.js": "98b26484d65cc2607f4d0c8cba204a245c853ce65a9c645a3e2b5266ef8ad7dc",
+          "assets/glowMapMerge.vertex-XcoH38fZ.js": "4093896ff2c58ee37740b7ff92009e9405f7ee02eba2196675efdae54b3695cd",
+          "assets/guid-BU282ZWh.js": "bc968ddca456b157ac4b764c471e641f32e91dc962592d008369c6b85b53a785",
+          "assets/hdrTextureLoader-BmdcBgnk.js": "86b144d7185eb65a7533e9771b34b87f04221195f5feaf2436d9c8bff029ca37",
+          "assets/helperFunctions-Dh90YL4s.js": "ae1392ab418b064682177228c9d0037e98b420d4249a9609a64622f989609a83",
+          "assets/helperFunctions-DquCMwzt.js": "e46fe2fe0e318ac743a701bf2dbff6180988e61a012055f69c66d02200b26883",
+          "assets/iesTextureLoader-C9bZZ3rv.js": "c1a4277169db886452dfc3529fd6e54fcdc100da01897f57aad280af7fe12d2e",
+          "assets/instancesDeclaration-B_vMdLHG.js": "3a4363040ad6ad8c514126c9753dc54613018f14f95446978ba50ad81ab903ef",
+          "assets/instancesDeclaration-DWorEgDR.js": "a22b31b0b8e33c603a61754c40efd2b09bb4f6394855dbd060c6ab9b8c21acae",
+          "assets/kernelBlur.fragment-Dh_kn8jM.js": "b3ad89777c541a7a58cf45920070dfe1e060e80dc0fabbd2c246bffe6813b71a",
+          "assets/kernelBlur.fragment-uyrLPubT.js": "1c350393a1fcf07aee9581e064900861af76f42ab6c041edc60396f3e36e042f",
+          "assets/kernelBlur.vertex-D3584m_G.js": "9d3f9321b154f768d1652061a45ee470d5538e59e59917d2f375a34c0a348c33",
+          "assets/kernelBlur.vertex-DQU71bCg.js": "47949f390de28f4a48dfb4bbaa93707c64eb82f2d795ae6bf0c6bd40978c3783",
+          "assets/kernelBlurVaryingDeclaration-Bcpph3LR.js": "b411d63ffea0556ac059d547ad32d02db9a3be38b6d7361beb314fdd79f6e48e",
+          "assets/kernelBlurVaryingDeclaration-DSCV0eGX.js": "31624e7af84843bec0c29ef724e1b844eccc9f6ec8f26a60940d8a0d9064979e",
+          "assets/ktxTextureLoader-Bjs_pcMk.js": "6a7b24a6c0549c3976b1987f4d9c000075aca7b3952cac2834a9d1baccd16eef",
+          "assets/logDepthDeclaration-Bz4VTEqL.js": "20b222988e03e5052959d6b665e1383c4440b007c86eb4b19d28776b0b55e08e",
+          "assets/logDepthDeclaration-DEwrmXTc.js": "ade0e35c176967e304229c68898e773d16f149762d45345dbf72a9391dfbf889",
+          "assets/logger-Cp8JTZW5.js": "784a8c5a19cb0c832cbb135da56de88ac4ec98c7bd0428d759801974e52b85e7",
+          "assets/math.scalar.functions-lnL7TJ7T.js": "4a5ef6436ef4c8fd85de14835c3bf62ccf5d1fbe38f71c727cc79760f1a1ff79",
+          "assets/math.vector-B6nP6Qky.js": "ed01f828b4a8bc3887e58a5c8b1ed2c5fca6b671eb5e0e1f791180000731c8ec",
+          "assets/mesh.vertexData.functions-C_4m3Vmo.js": "dde18d1f2cd5aaaacf6f79f2d74d5b9410a6672e5ce1f5bf994184b19d59efa6",
+          "assets/meshUboDeclaration-CCxcUd5w.js": "ccb91a860201e60a19c45fbdf03e68a739144f386193f70cda4178216f488805",
+          "assets/meshUboDeclaration-DIazIrcQ.js": "d1d2bcb9ddf35da0929b71b57a214b8c8f1c0e8bfd66471c074efb30aff81a8e",
+          "assets/morphTargetsVertex-CljAcPig.js": "567469e597a7a9357d4ad0fe1547b2865527264b3837e954082743a15e898ced",
+          "assets/morphTargetsVertex-CR9_c2Vl.js": "cf792f27ed51846c116769d6297ef06c01e64f84d13177b177d1c1f69d2f2ac3",
+          "assets/packingFunctions-0TO8zFEB.js": "b89ea3461d9f8a3c616a8895497862040ede127bf1231c60dfb0b500d7aee753",
+          "assets/packingFunctions-BaMswysC.js": "a3488ca68d4b5c64d28f16bcfd6604f4b5c3850192507cfc94b65cfbbfea7985",
+          "assets/pass.fragment-C9fRTBUH.js": "5461d3866599609aca7ec0bfa6cf3d3ffc5ccc027c40cbde4c1d38d13dd53aba",
+          "assets/pass.fragment-CHljU_AH.js": "6cde356ea11b4874b7c99d880de6ac8ce994018e31f3c7e7a2cb536355afe0ab",
+          "assets/pass.fragment-Z2Xbcktk.js": "8f166b45da284458fc9ac886a2e73a976244fc9271681e0909a58bfc6c5a7f03",
+          "assets/passCube.fragment-B9dBqbCg.js": "2846939a1fb4171a10debf0d7cb95a09b67678134237571d10e62b26772f2c18",
+          "assets/passCube.fragment-C8Bxt-YC.js": "a328bd8d8ecf6e4118def01fd6932d99a7c778d6c7393db4030eea8f97d9a132",
+          "assets/passPostProcess-Cf73IdxW.js": "d2adffb32d1cea4b0d2fbab087eeb369b3623fb4b5d5bfd77bec36a33665a4b6",
+          "assets/performanceConfigurator-DqkI6e2f.js": "bd3458c2c302e7b39dff9361cd68fada4b73be483394e8354e3f3e43f67de0b7",
+          "assets/pointCloudVertex-HymBAJeS.js": "f1481615f13eeb458b2a564790471c1ffe74c00186372fff6d8d89e217d1ad14",
+          "assets/postprocess.vertex-BZgoZaJ5.js": "84363d480647ce525bf97453150714d98d55f0f8d9df012aa4b160da0ca15b06",
+          "assets/postprocess.vertex-CmVXXq2T.js": "7f3cb8f402651e0c1378f484fdd319a6859ce17c20cb877ede973037d487ca79",
+          "assets/postprocess.vertex-D9d0Du8L.js": "3e73286f6348ff253321a3a702970ee37fcacf21cc9747fd4cc2d5af3690052b",
+          "assets/rgbdDecode.fragment-BixYOgyM.js": "ef835dd500bafcc8bde77b5b462fb2d9adb79669534ce256aa46614afed77428",
+          "assets/rgbdDecode.fragment-CnqHG-EO.js": "89ff74a9c54f478e21c907b08bfbea6347cf5f85cd0ef0e085a53455d95541ee",
+          "assets/runtime-model-worker-DmRZlSRK.js": "3f6cd41e60d1fb737c45af3ec66d1a44baef5493957a34d2870dc1eaa1330e43",
+          "assets/scalability-BKYBEFR0.js": "2be1b3a8bdb62a7710161f1e2654ba2f9d901dcfeeda9ae94aef85e278079424",
+          "assets/scene-D1OaVepk.js": "f6bc33555d2c5b78432dff7ff1cf3b166125fdaf2f0c6773e7bc83cb132d02b5",
+          "assets/shaderStore-D-XQlhUT.js": "db600316439f2fedb7bfd3bcbc61b24d30c2b2646828dcea1c7c778cd07d5e3e",
+          "assets/shadowMap.fragment-Bx0-yfVi.js": "b5d9bfc15a422357cb3fdea094f598694fa11faeeedf4699264daf9c439fdf8f",
+          "assets/shadowMap.fragment-C5p4pmx8.js": "6d801bf8b9aeed22e7b509157c8a186b5b83579838cab132ad65bdcf3fcebb39",
+          "assets/shadowMap.vertex-BMUMPREs.js": "c5a10d0d30bad99db5ac0bba8aaa06c287c35cc7a0847519bd317f8b922e4a9b",
+          "assets/shadowMap.vertex-BrCPM_EN.js": "14c21f021c8a85dbd27e4e50b1a4d62b3f2d1be8d36b57f52a7daa2be3ba171b",
+          "assets/shadowMapFragmentSoftTransparentShadow-B6k0i9Au.js": "b4bbaf3160d4fdef8454d5f8589bd759bed08860a96beec12dc5b5e6512bd1ed",
+          "assets/shadowMapFragmentSoftTransparentShadow-R_iOKnyx.js": "60d9a6c61f1cdafa13eebbcea78db9afd8d39585a20c77d6b11edf96c11896fb",
+          "assets/simulation-worker-Db8LCBIx.js": "c5deee76a50feb0901bae07b75b2d771d751c5c9403452a2bd34402fe6a2d894",
+          "assets/texture-pR6hu2AT.js": "e65a538e48236212a8af19a8023a1443f26a1ce24408eeef479e11eb90d4984d",
+          "assets/textureTools-63QQHfcG.js": "18656241a5b143f2f425dcb1eda6b21dc2b223de0c7dee4bf5bca55cfff14b7f",
+          "assets/tgaTextureLoader-BMJECkwy.js": "95f6625d15725be380c3bb9dcabc38730f482abea6c713cfa0be88dd30224b06",
+          "assets/thinEngine-CcYNbMlG.js": "e7c2374be510e72c3305a728763e6c035a2c54237122fe0ce5a6a331d1939e8c",
+          "assets/thinEngine-DiTXWQcv.js": "613ef250ff7b54e960b5ca2ff396d24ec7b6467789a14c49e29144c170366c10",
+          "assets/tools-D7w28dJM.js": "f30468140f1062a260adc2954902856be2c0c92889fe6eef6a26a39a039f334d",
+          "assets/tools.functions-BYtscO18.js": "ba3b73072423a6f0d7a4c90a2ea2bfff9dcaddf1514e5895c061e404a1d2961d",
+          "assets/typeStore-Cu_sj2zM.js": "ac5c1cd88e21454d0753d41e04c62cf8a19b88778746954785b5d32d0f1b66d8",
+          "assets/vertexColorMixing-DC5j1q3D.js": "ac25b02aef08cfc770a48e0ecbb171d929d02cb5b1a469c77cf999ac090adf34",
+          "assets/vertexColorMixing-Ol-rzny7.js": "dd24ba2745ec2232b23d50623919d77c411dcac2960266c0b439c7c79fe29b0f",
+          "favicon.svg": "1d8707de773a3be2dbe768a352376b731f14119cdb0584b189bd57073ed20ac8",
+          "scalability.html": "4dd3b80197481ce26e3758d844c636d34317354396de579263560e83fb5850f2"
+        },
+        "enginePackages": [
+          {
+            "name": "@voxkera/engine-recipe",
+            "version": "0.3.0",
+            "sha256": "1bcb08610ecc4618ce334537bcd0250c992fd699eefb67a69e0665a05fcbd8e2"
+          },
+          {
+            "name": "@voxkera/engine-terrain",
+            "version": "0.3.0",
+            "sha256": "40f28852ab47e409a6f021628b6df49b686ac56fbd8419659d06d49596a73860"
+          },
+          {
+            "name": "@voxkera/engine-scene",
+            "version": "0.3.0",
+            "sha256": "7ee0b5118a059b5f11258b6de6a5adbfcb08df887498651fa6435e6dd44b0157"
+          },
+          {
+            "name": "@voxkera/voxel-core",
+            "version": "0.3.0",
+            "sha256": "80a7a96f26fabb237fa47b451506a0a2b240ddb40bc95acc44e04954e5e0d521"
+          },
+          {
+            "name": "@voxkera/voxel-babylon",
+            "version": "0.3.0",
+            "sha256": "fb51f34986c39e38be5916b0562d4e7623b5d14e4a6f90110cef612b2f1e448d"
+          },
+          {
+            "name": "@voxkera/scene-babylon",
+            "version": "0.3.0",
+            "sha256": "00e683709dfc057cb7a555e6bde4560113dc35bcbeffaa1dd59b01e682467baa"
+          }
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "block": 0,
+      "case": 0,
+      "variant": "candidate",
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "corners",
+        "boundsProfile": "off",
+        "stageIvAudit": "off"
+      },
+      "seed": 1348,
+      "hardware": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "size": [
+        2560,
+        1440
+      ],
+      "elapsedMs": 10009.584999993443,
+      "navToFirstFrameMs": 652.4549999982119,
+      "arenaToFirstFrameMs": 580.0349999964237,
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "simulatedTicks": 600,
+      "simulationTick": 725,
+      "skippedTicks": 0,
+      "outcome": null,
+      "enduranceDurability": false,
+      "workerLateness": {
+        "samples": 897,
+        "p50": 0,
+        "p95": 1.3550000041377643,
+        "p99": 3.851666669053884
+      },
+      "renderPhases": {
+        "rigsMs": {
+          "samples": 907,
+          "p50": 0.3499999940395355,
+          "p95": 4.5899999886751175,
+          "p99": 6.730000004172325
+        },
+        "effectsMs": {
+          "samples": 907,
+          "p50": 0.1850000023841858,
+          "p95": 0.3449999988079071,
+          "p99": 0.4750000089406967
+        },
+        "uploadMs": {
+          "samples": 907,
+          "p50": 2.3900000005960464,
+          "p95": 2.820000007748604,
+          "p99": 2.9449999928474426
+        },
+        "sceneMs": {
+          "samples": 907,
+          "p50": 4.309999987483025,
+          "p95": 6.420000001788139,
+          "p99": 7.7349999994039536
+        }
+      },
+      "peakEnemies": 1000,
+      "frame": {
+        "samples": 907,
+        "p50": 9.92000000178814,
+        "p95": 16.875,
+        "p99": 26.239999994635582
+      },
+      "cpu": {
+        "samples": 907,
+        "p50": 7.71000000834465,
+        "p95": 12.989999994635582,
+        "p99": 15.79500000178814
+      },
+      "gpu": {
+        "samples": 907,
+        "p50": 3.0056,
+        "p95": 5.1584,
+        "p99": 6.640864
+      },
+      "simulation": {
+        "samples": 600,
+        "p50": 4.919999986886978,
+        "p95": 5.469999998807907,
+        "p99": 5.915000006556511
+      },
+      "snapshotSync": {
+        "samples": 573,
+        "p50": 0.4050000011920929,
+        "p95": 0.9699999988079071,
+        "p99": 2.405000001192093
+      },
+      "inputToRenderSubmission": {
+        "samples": 5,
+        "p50": 41.16499999165535,
+        "p95": 49.75,
+        "p99": 49.75
+      },
+      "terrain": {
+        "samples": 20,
+        "p50": 13.569999992847443,
+        "p95": 14.469999998807907,
+        "p99": 14.844999998807907
+      },
+      "heap": [
+        {
+          "time": 7.209999993443489,
+          "used": 453596150
+        },
+        {
+          "time": 1013.3649999946356,
+          "used": 518446289
+        },
+        {
+          "time": 2020.609999999404,
+          "used": 604867101
+        },
+        {
+          "time": 3023.3550000041723,
+          "used": 234983397
+        },
+        {
+          "time": 4032.0399999916553,
+          "used": 318541566
+        },
+        {
+          "time": 5032.929999992251,
+          "used": 468773582
+        },
+        {
+          "time": 6041.310000002384,
+          "used": 549608730
+        },
+        {
+          "time": 7047.530000001192,
+          "used": 649417262
+        },
+        {
+          "time": 8055.280000001192,
+          "used": 730156302
+        },
+        {
+          "time": 9060.989999994636,
+          "used": 799108698
+        }
+      ],
+      "budgets": [
+        {
+          "hz": 60,
+          "over": 43
+        },
+        {
+          "hz": 120,
+          "over": 633
+        },
+        {
+          "hz": 144,
+          "over": 827
+        },
+        {
+          "hz": 240,
+          "over": 907
+        }
+      ],
+      "estimatedMissedRefreshes": 32,
+      "scene": {
+        "drawCalls": 1111,
+        "estimatedTriangles": 3453690
+      },
+      "last": {
+        "renderCpuMs": 5.965000003576279,
+        "gpuFrameMs": 5.3176,
+        "fps": 83.34838234626048,
+        "spawnedVfxPeak": 71,
+        "sourceAssetBytes": 211554,
+        "disposedAssetsCount": 0,
+        "rigs": 1001,
+        "meshes": 784,
+        "materials": 135,
+        "particles": 71,
+        "characterLiveInstances": 1001,
+        "packedRigs": 1000,
+        "packedBatches": 4,
+        "renderPhases": {
+          "rigsMs": 0.3149999976158142,
+          "effectsMs": 0.18000000715255737,
+          "uploadMs": 0.9849999994039536,
+          "sceneMs": 4.4849999994039536
+        }
+      },
+      "cleanup": {
+        "meshes": 0,
+        "materials": 0,
+        "liveInstances": 0
+      },
+      "sampledAllocationBytes": 4309136784,
+      "heapAtStart": {
+        "usedSize": 419196260,
+        "totalSize": 455991296,
+        "embedderHeapUsedSize": 3317664,
+        "backingStorageSize": 56664254
+      },
+      "heapAfterDispose": {
+        "usedSize": 268372872,
+        "totalSize": 585756672,
+        "embedderHeapUsedSize": 1971384,
+        "backingStorageSize": 10862537
+      }
+    }
+  ]
+}

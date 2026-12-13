@@ -1,0 +1,191 @@
+{
+  "s7-control.json": [
+    {
+      "scenario": 0,
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 1800,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "characterShadows": "on",
+        "durability": "standard"
+      },
+      "dungeonHash": "db24f8352dcba978",
+      "variants": [
+        {
+          "id": "candidate",
+          "trials": 1
+        }
+      ],
+      "paired": null,
+      "pairedInput": null,
+      "soak": [
+        {
+          "variant": "candidate",
+          "elapsedMs": 1800005.1800000072,
+          "simulatedTicks": 108001,
+          "skippedTicks": 0,
+          "outcome": null,
+          "frame": {
+            "samples": 187037,
+            "p50": 8.74499998986721,
+            "p95": 16.21000000834465,
+            "p99": 22.78999999165535
+          },
+          "cpu": {
+            "samples": 187037,
+            "p50": 6.71000000834465,
+            "p95": 12.665000006556511,
+            "p99": 15.58500000834465
+          },
+          "gpu": {
+            "samples": 187037,
+            "p50": 2.233536,
+            "p95": 4.189376,
+            "p99": 5.79392
+          },
+          "tick": {
+            "samples": 108001,
+            "p50": 4.33500000834465,
+            "p95": 5.260000005364418,
+            "p99": 6.980000004172325
+          },
+          "scene": {
+            "drawCalls": 1018,
+            "estimatedTriangles": 3436714
+          },
+          "cleanup": {
+            "meshes": 0,
+            "materials": 0,
+            "liveInstances": 0
+          },
+          "reliableDelivery": null,
+          "workerTransport": null,
+          "heap": {
+            "samples": 1791,
+            "minimumBytes": 239331458,
+            "peakBytes": 1162720975,
+            "start": {
+              "usedSize": 248752376,
+              "totalSize": 390721536,
+              "embedderHeapUsedSize": 1427688,
+              "backingStorageSize": 5344780
+            },
+            "afterDispose": {
+              "usedSize": 956944548,
+              "totalSize": 1016922112,
+              "embedderHeapUsedSize": 5859776,
+              "backingStorageSize": 49564565
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "s7-candidate.json": [
+    {
+      "scenario": 0,
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 1800,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "snapshotTransport": "transfer",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "affine",
+        "boundsProfile": "off",
+        "stageIvAudit": "off"
+      },
+      "dungeonHash": "db24f8352dcba978",
+      "variants": [
+        {
+          "id": "candidate",
+          "trials": 1
+        }
+      ],
+      "paired": null,
+      "pairedInput": null,
+      "soak": [
+        {
+          "variant": "candidate",
+          "elapsedMs": 1800005.9150000066,
+          "simulatedTicks": 108000,
+          "skippedTicks": 0,
+          "outcome": null,
+          "frame": {
+            "samples": 288762,
+            "p50": 5.570000007748604,
+            "p95": 10.825000002980232,
+            "p99": 17.094999998807907
+          },
+          "cpu": {
+            "samples": 288762,
+            "p50": 4.975000008940697,
+            "p95": 9.629999995231628,
+            "p99": 12.030000001192093
+          },
+          "gpu": {
+            "samples": 288762,
+            "p50": 1.911808,
+            "p95": 3.320928,
+            "p99": 4.810208
+          },
+          "tick": {
+            "samples": 108000,
+            "p50": 4.325000002980232,
+            "p95": 5.044999986886978,
+            "p99": 6.580000013113022
+          },
+          "scene": {
+            "drawCalls": 1039,
+            "estimatedTriangles": 3436714
+          },
+          "cleanup": {
+            "meshes": 0,
+            "materials": 0,
+            "liveInstances": 0
+          },
+          "reliableDelivery": {
+            "received": 471148,
+            "applied": 471148
+          },
+          "workerTransport": "transfer",
+          "heap": {
+            "samples": 1794,
+            "minimumBytes": 241796898,
+            "peakBytes": 1169723870,
+            "start": {
+              "usedSize": 379255216,
+              "totalSize": 430034944,
+              "embedderHeapUsedSize": 3732072,
+              "backingStorageSize": 56567102
+            },
+            "afterDispose": {
+              "usedSize": 802052220,
+              "totalSize": 956657664,
+              "embedderHeapUsedSize": 6101328,
+              "backingStorageSize": 46741412
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
