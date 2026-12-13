@@ -1,6 +1,6 @@
 param(
   [Parameter(Mandatory)]
-  [ValidateSet('Native', 'Transport', 'Memory', 'MatrixPages')]
+  [ValidateSet('Native', 'NativeRegression', 'Transport', 'Memory', 'MemoryConfirm', 'MatrixPages')]
   [string]$Run,
   [string]$Worktrees = (Join-Path $PSScriptRoot '../../..'),
   [string]$Channel = 'msedge'
@@ -33,6 +33,13 @@ switch ($Run) {
     Invoke-Experiment $tree @('research/h25/check-scene-renderer.mjs', '--stage-iv')
     Copy-Evidence $tree 'research/stage-iv/raw/r8-resident-lifecycle.json' 'r8-resident-lifecycle.json'
   }
+  'NativeRegression' {
+    $tree = 'stage-iv-native'
+    Invoke-Experiment $tree @('research/h25/check-scene-renderer.mjs')
+    Copy-Evidence $tree 'artifacts/stage-ii-native/renderer.json' 'h25-native-regression.json'
+    Invoke-Experiment $tree @('research/h32/check-greedy.mjs')
+    Copy-Evidence $tree 'artifacts/stage-ii-native/geometry.json' 'h32-native-regression.json'
+  }
   'Transport' {
     $tree = 'stage-iv-transport-game'
     Invoke-Experiment $tree @('scripts/benchmark-snapshot-transport.mjs', '--blocks=3', '--frames=32', "--output=$raw/r2-s6.json")
@@ -55,6 +62,13 @@ switch ($Run) {
     foreach ($file in @('staging.json', 'staging-profile.json', 'r9-trials.json', 'residency.json', 'memory-paired-summary.json')) {
       Copy-Evidence $tree "artifacts/stage-iv/$file" $file
     }
+  }
+  'MemoryConfirm' {
+    $tree = 'stage-iv-memory'
+    $output = 'artifacts/stage-iv/confirmation'
+    Invoke-Experiment $tree @('--import', './research/stage-iv/memory/source-loader.mjs', 'research/stage-iv/memory/run.mjs',
+      'staging', '--blocks', '7', '--iterations', '27', '--output', $output)
+    Copy-Evidence $tree "$output/staging.json" 'staging-confirmed.json'
   }
   'MatrixPages' {
     $tree = 'stage-iv-transport-engine'

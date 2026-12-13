@@ -458,7 +458,7 @@ index b999e30..8cc937e 100644
      const stateHash = options.checksum === false ? '' : stateHashOf(this.world);
      this.world.tick = tick + 1;
 diff --git a/scripts/benchmark-scalability.mjs b/scripts/benchmark-scalability.mjs
-index 9839c6f..21ef262 100644
+index 9839c6f..96e5c56 100644
 --- a/scripts/benchmark-scalability.mjs
 +++ b/scripts/benchmark-scalability.mjs
 @@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
@@ -490,7 +490,7 @@ index 9839c6f..21ef262 100644
    },
  });
  const engine = { chromium, firefox, webkit }[values.browser];
-@@ -50,6 +57,16 @@ const heapProbe = values['heap-probe'] === undefined ? 0 : Number(values['heap-p
+@@ -50,6 +57,18 @@ const heapProbe = values['heap-probe'] === undefined ? 0 : Number(values['heap-p
  assert.ok(values['heap-probe'] === undefined || (values.browser === 'chromium' &&
    Number.isSafeInteger(heapProbe) && heapProbe >= 1), 'Heap probe requires a positive interval in seconds and Chromium');
  const output = resolve(values.output);
@@ -502,12 +502,14 @@ index 9839c6f..21ef262 100644
 +const probeInterval = Number(values['input-interval'] ?? 750);
 +assert.ok(probeCount === undefined || Number.isSafeInteger(probeCount) && probeCount >= 0);
 +assert.ok(Number.isSafeInteger(probeInterval) && probeInterval > 0);
-+const glProbe = values['gl-probe'] ? (await import(pathToFileURL(resolve(values['gl-probe'])))).installGpuCounters : null;
++const glProbePath = values['gl-probe'] ? resolve(values['gl-probe']) : null;
++const glProbe = glProbePath ? (await import(pathToFileURL(glProbePath))).installGpuCounters : null;
++const glProbeSha256 = glProbePath ? createHash('sha256').update(await readFile(glProbePath)).digest('hex') : null;
 +const candidateFlags = Object.fromEntries(new URLSearchParams(values['candidate-flags']?.replaceAll(',', '&')));
  const videoDir = values['video-dir'] ? resolve(values['video-dir']) : null;
  const dist = resolve(app, 'dist-scalability');
  const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
-@@ -83,10 +100,32 @@ await build({
+@@ -83,10 +102,32 @@ await build({
      rollupOptions: { input: resolve(app, 'scalability.html') },
    },
  });
@@ -541,7 +543,7 @@ index 9839c6f..21ef262 100644
  for (const [id, input] of [['baseline', values['baseline-dist']], ['stage-i', values['stage-i-dist']]]) {
    if (!input) continue;
    const baseline = resolve(input);
-@@ -96,7 +135,7 @@ for (const [id, input] of [['baseline', values['baseline-dist']], ['stage-i', va
+@@ -96,7 +137,7 @@ for (const [id, input] of [['baseline', values['baseline-dist']], ['stage-i', va
      manifest.fixture,
      'Baseline must use the same arena fixture',
    );
@@ -550,7 +552,7 @@ index 9839c6f..21ef262 100644
  }
  const contentTypes = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
  const server = createServer(async (req, res) => {
-@@ -142,6 +181,14 @@ try {
+@@ -142,6 +183,14 @@ try {
            ]
          : [],
    });
@@ -565,16 +567,17 @@ index 9839c6f..21ef262 100644
    const environment = {
      platform: platform(),
      release: release(),
-@@ -156,6 +203,8 @@ try {
+@@ -156,6 +205,9 @@ try {
      allocationSampling: Boolean(values.allocations),
      cpuProfiling: Boolean(values['cpu-profile']),
      heapProbeSeconds: heapProbe,
 +    graphicsBufferProbe: Boolean(glProbe),
++    graphicsBufferProbeSha256: glProbeSha256,
 +    ...(stageIv && { graphics }),
      recording: Boolean(videoDir),
    };
    await mkdir(dirname(output), { recursive: true });
-@@ -184,6 +233,9 @@ try {
+@@ -184,6 +236,9 @@ try {
          });
          try {
            const route = new URLSearchParams(query);
@@ -584,7 +587,7 @@ index 9839c6f..21ef262 100644
            if (variant.control) {
              route.set('rigs', 'objects');
              route.set('clock', 'coupled');
-@@ -237,9 +289,10 @@ try {
+@@ -237,9 +292,10 @@ try {
                includeObjectsCollectedByMinorGC: true,
              });
            const probeInput = async () => {
@@ -597,7 +600,21 @@ index 9839c6f..21ef262 100644
              }
            };
            await Promise.all([
-@@ -273,6 +326,17 @@ try {
+@@ -252,8 +308,11 @@ try {
+           const heapAfterDispose = cdp ? await cdp.send('Runtime.getHeapUsage') : null;
+           if (heapProbe) {
+             clearInterval(heapTimer);
+-            collectHeap('disposed');
+-            await heapMeasurement;
++            for (let checkpoint = 1; checkpoint <= 3; checkpoint++) {
++              if (checkpoint > 1) await new Promise(resolve => setTimeout(resolve, 150));
++              collectHeap(`disposed-${checkpoint}`);
++              await heapMeasurement;
++            }
+             if (heapError) throw heapError;
+           }
+           if (values['cpu-profile']) {
+@@ -273,6 +332,17 @@ try {
            }
            await cdp?.detach();
            assert.deepEqual(errors, []);

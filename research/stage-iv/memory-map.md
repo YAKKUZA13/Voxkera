@@ -16,7 +16,7 @@
 - `uniqueBackingBytes` считает физический backing JS один раз по identity. `viewBytes` показывает суммарное логическое адресуемое пространство view. Для `number[]` приводится длина. V8 сам определяет фактическое представление элементов.
 - `matrixCapacityBytes` считает упакованные client matrix arrays. При сравнении с инвентаризацией Babylon `Geometry` это тот же backing. Матричный GPU-буфер считается отдельно по WebGL API.
 - `Runtime.getHeapUsage` из CDP относится к главному V8 isolate. `HeapProfiler.collectGarbage` запускается в диагностическом прогоне. `performance.memory.usedJSHeapSize` из чистого прогона показывает наблюдаемую динамику браузерного heap. Эти величины нельзя складывать с `backingStorageSize` из того же источника.
-- `bufferData` и `bufferSubData` покрывают весь наблюдаемый трафик API для WebGL buffers основного контекста. Доля от полного CPU→GPU-трафика неизвестна из-за текстур, драйвера и браузерных слоёв. Объём клона Worker, browser staging, состояние GPU-процесса и full process retained не заполняются нулём.
+- `bufferData` и `bufferSubData` покрывают весь наблюдаемый трафик API для WebGL buffers основного контекста. Доля от полного CPU→GPU-трафика неизвестна из-за текстур, драйвера и браузерных слоёв. Выгрузка счётчика опирается на явные `deleteBuffer` и не отражает освобождение самим контекстом или GC. Объём клона Worker, browser staging, состояние GPU-процесса и full process retained не заполняются нулём.
 - CDP allocation sampling и CPU sampling сообщают статистическую оценку. Логические байты, байты за окно и peak high-water приводятся отдельными строками в отчёте.
 
 ## Точки контроля

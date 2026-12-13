@@ -5,7 +5,8 @@ export function installGpuCounters({ canvasId = 'canvas' } = {}) {
   function state(gl) {
     if (canvasId !== null && gl.canvas.id !== canvasId) return undefined;
     if (!states.has(gl)) {
-      live = { buffers: new Map(), bindings: new Map(), elements: new WeakMap(), vao: null, counters: counters(), bytes: 0, peakBytes: 0 };
+      live = { buffers: new WeakMap(), bindings: new Map(), elements: new WeakMap(), vao: null,
+        counters: counters(), bytes: 0, peakBytes: 0 };
       states.set(gl, live);
     }
     return states.get(gl);
