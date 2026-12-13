@@ -1,0 +1,653 @@
+diff --git a/apps/web/src/local-simulation.ts b/apps/web/src/local-simulation.ts
+index ce61192..5e30c46 100644
+--- a/apps/web/src/local-simulation.ts
++++ b/apps/web/src/local-simulation.ts
+@@ -4,7 +4,7 @@ import type { SimulationFrame, SimulationRequest, SimulationResponse } from './s
+ 
+ /** Presentation pulls one snapshot at a time while the authoritative clock runs in a worker. */
+ export function createLocalSimulation(setup: SimulationSetup, receive: (frame: SimulationFrame) => void,
+-  failure: (error: Error) => void, script?: { basicSkill: string }) {
++  failure: (error: Error) => void, script?: { basicSkill: string; stageIvAudit?: boolean }) {
+   const worker = new Worker(new URL('./simulation-worker.ts', import.meta.url), { type: 'module' });
+   let pulling = true;
+   let disposed = false;
+@@ -26,6 +26,7 @@ export function createLocalSimulation(setup: SimulationSetup, receive: (frame: S
+   worker.onmessage = ({ data }: MessageEvent<SimulationResponse>) => {
+     if (disposed) return;
+     if (data.kind === 'error') { reportFailure(new Error(data.message)); return; }
++    if (data.stageIvAudit) data.stageIvAudit.receivedAtMs = performance.timeOrigin + performance.now();
+     pulling = false;
+     tick = data.nextTick;
+     if (initialization) {
+@@ -37,8 +38,9 @@ export function createLocalSimulation(setup: SimulationSetup, receive: (frame: S
+   return {
+     initial,
+     get currentTick() { return tick; },
+-    enqueue(commands: readonly CombatCommand[]) {
+-      if (commands.length) send({ kind: 'commands', commands });
++    enqueue(commands: readonly CombatCommand[], stageIvInput?: number) {
++      if (commands.length) send({ kind: 'commands', commands,
++        ...(stageIvInput !== undefined && { stageIvInput }) });
+     },
+     pull() {
+       if (pulling || disposed) return;
+diff --git a/apps/web/src/scalability.ts b/apps/web/src/scalability.ts
+index 42b81b6..ca9582f 100644
+--- a/apps/web/src/scalability.ts
++++ b/apps/web/src/scalability.ts
+@@ -45,6 +45,9 @@ const config = {
+   clock: choice('clock', ['coupled', 'worker'], 'worker'),
+   characterShadows: choice('characterShadows', ['on', 'off'], 'on'),
+   durability: choice('durability', ['standard', 'stress'], 'standard'),
++  bounds: choice('bounds', ['corners', 'affine'], 'corners'),
++  boundsProfile: choice('boundsProfile', ['off', 'on'], 'off'),
++  stageIvAudit: choice('stageIvAudit', ['off', 'on'], 'off'),
+ };
+ const seed = 1348;
+ const endurance = config.seconds >= 300 || config.durability === 'stress';
+@@ -116,6 +119,8 @@ const rendererOptions = {
+   basicSkillId: build.basicSkillId,
+   diagnostics: true,
+   characterBackend: config.rigs,
++  characterBounds: config.bounds,
++  measureCharacterBounds: config.boundsProfile === 'on',
+   characterShadows: config.characterShadows === 'on',
+   animationRateHz:
+     config.animation === 'full'
+@@ -130,6 +135,10 @@ const rendererOptions = {
+                 : 10,
+ };
+ const renderer = GameRenderer.create(rendererOptions);
++const audit = config.stageIvAudit === 'on';
++type GlCounters = { uploadBytes: number; residentBytes: number; peakResidentBytes: number;
++  submittedInstances: number; submittedIndices: number; bufferSubDataCalls: number };
++const gl = (window as Window & { __instanceGl?: { reset(): void; read(): GlCounters } }).__instanceGl;
+ renderer.engine.setHardwareScalingLevel(1);
+ renderer.engine.setSize(Math.round((config.resolution * 16) / 9), config.resolution, true);
+ const sceneCounters = new SceneInstrumentation(renderer.scene);
+@@ -158,7 +167,10 @@ for (const [group, count] of [
+ 
+ const patches: Mesh[] = [];
+ const terrainPatchCount = config.terrain === 'local' ? 1 : config.terrain === 'mass' ? 16 : 0;
++let terrainUploadBytes = 0;
++let packedUploadsAtStart = 0;
+ function editPatches(generation: number) {
++  const uploaded = gl?.read().uploadBytes;
+   for (let patch = 0; patch < terrainPatchCount; patch++) {
+     const voxels: Voxel[] = [];
+     for (let z = 0; z < 12; z++)
+@@ -174,6 +186,7 @@ function editPatches(generation: number) {
+     previous?.dispose(false, true);
+     patches[patch] = next;
+   }
++  if (uploaded !== undefined) terrainUploadBytes += gl!.read().uploadBytes - uploaded;
+ }
+ editPatches(0);
+ 
+@@ -195,6 +208,11 @@ const frames: number[] = [],
+ const snapshots: number[] = [],
+   inputToPresent: number[] = [],
+   terrain: number[] = [];
++const inputTraces: { id: number; tick: number; commandDeliveryMs: number; receiptToTickEndMs: number;
++  tickEndToPositionObservedMs: number; positionObservedToSubmitMs: number; inputToSubmitMs: number }[] = [];
++let inputId = 0, inputSubmittedAtMs = 0, positionObservedAtMs = 0;
++type Audit = NonNullable<SimulationFrame['stageIvAudit']>;
++let inputAck: Audit['inputAcks'][number] | undefined;
+ const heap: { time: number; used: number }[] = [];
+ let last = performance.now(),
+   nextTick = last,
+@@ -217,9 +235,12 @@ const budgets = [60, 120, 144, 240].map((hz) => ({ hz, over: 0 }));
+ let workerFrame: SimulationFrame | undefined;
+ let lastPublishedTick = -1;
+ const workerLateness: number[] = [];
++const snapshotAgeMs: number[] = [], snapshotAgeTicks: number[] = [], enqueueToReceiveMs: number[] = [];
++let firstTransport: SimulationFrame['stageIvAudit'], lastTransport: SimulationFrame['stageIvAudit'];
++let renderedSnapshots = 0, coalescedTicks = 0, backlogTicksPeak = 0, appliedEvents = 0;
+ const renderPhases = { rigsMs: [] as number[], effectsMs: [] as number[], uploadMs: [] as number[], sceneMs: [] as number[] };
+ const worker = simulation ? undefined : createLocalSimulation(setup, frame => { workerFrame = frame; },
+-  error => { throw error; }, { basicSkill: build.basicSkillId });
++  error => { throw error; }, { basicSkill: build.basicSkillId, stageIvAudit: audit });
+ if (worker) {
+   workerFrame = await worker.initial;
+   worker.setPaused(false);
+@@ -228,6 +249,7 @@ function handleInput(event: KeyboardEvent) {
+   if (!event.isTrusted || event.repeat || event.code !== 'Space') return;
+   nextInput = event.timeStamp;
+   observedInput = false;
++  inputAck = undefined;
+   commandDirection *= -1;
+   const command: CombatCommand = {
+     kind: 'move',
+@@ -235,7 +257,10 @@ function handleInput(event: KeyboardEvent) {
+     tick: worker?.currentTick ?? simulation!.currentTick,
+     dir: { x: 0, z: commandDirection },
+   };
+-  if (worker) worker.enqueue([command]);
++  if (worker) {
++    if (audit) inputSubmittedAtMs = performance.timeOrigin + performance.now();
++    worker.enqueue([command], audit ? ++inputId : undefined);
++  }
+   else simulation!.enqueue(command);
+ }
+ window.addEventListener('keydown', handleInput);
+@@ -292,14 +317,18 @@ function present(frame: { snapshot: FrameSnapshot; events: readonly CombatEvent[
+       nextInput !== null &&
+       previousPlayerZ !== undefined &&
+       playerZ !== undefined &&
+-      Math.sign(playerZ - previousPlayerZ) === commandDirection
+-    )
++      Math.sign(playerZ - previousPlayerZ) === commandDirection &&
++      (!audit || !worker || inputAck !== undefined)
++    ) {
+       observedInput = true;
++      if (inputAck) positionObservedAtMs = performance.timeOrigin + performance.now();
++    }
+     previousPlayerZ = playerZ;
+ }
+ renderer.engine.runRenderLoop(() => {
+   const now = performance.now();
+   const measuring = now >= startAt;
++  let submittedSnapshot: SimulationFrame['stageIvAudit'];
+   if (simulation) {
+     let steps = 0;
+     while (now >= nextTick && steps < 4) {
+@@ -324,8 +353,22 @@ renderer.engine.runRenderLoop(() => {
+     }
+   } else {
+     if (workerFrame) {
++      if (nextInput !== null && workerFrame.stageIvAudit) {
++        inputAck ??= workerFrame.stageIvAudit.inputAcks.find(ack => ack.id === inputId);
++      }
+       if (workerFrame.snapshot.tick !== lastPublishedTick || workerFrame.events.length) {
+         present(workerFrame, workerFrame.snapshot.tick, measuring);
++        if (measuring && workerFrame.stageIvAudit) {
++          submittedSnapshot = workerFrame.stageIvAudit;
++          firstTransport ??= submittedSnapshot;
++          lastTransport = submittedSnapshot;
++          if (submittedSnapshot.receivedAtMs !== undefined)
++            enqueueToReceiveMs.push(submittedSnapshot.receivedAtMs - submittedSnapshot.enqueuedAtMs);
++          coalescedTicks += Math.max(0, workerFrame.snapshot.tick - lastPublishedTick - 1);
++          renderedSnapshots++;
++          appliedEvents += workerFrame.events.length;
++          backlogTicksPeak = Math.max(backlogTicksPeak, Math.floor(workerFrame.latenessMs * SIM_HZ / 1000));
++        }
+         lastPublishedTick = workerFrame.snapshot.tick;
+       }
+       if (measuring) {
+@@ -342,6 +385,11 @@ renderer.engine.runRenderLoop(() => {
+     worker?.pull();
+   }
+   renderer.render();
++  if (submittedSnapshot) {
++    const age = performance.timeOrigin + performance.now() - submittedSnapshot.snapshotAtMs;
++    snapshotAgeMs.push(age);
++    snapshotAgeTicks.push(age * SIM_HZ / 1000);
++  }
+   if (firstFrame === null && sceneCounters.drawCallsCounter.current > 0) {
+     firstFrame = performance.now();
+     startAt = firstFrame + warmupMs;
+@@ -349,6 +397,11 @@ renderer.engine.runRenderLoop(() => {
+   }
+   const stats = renderer.stats();
+   if (measuring) {
++    if (!frames.length) {
++      gl?.reset();
++      if (gl) packedUploadsAtStart = renderer.stageIvPackedBatches().reduce((sum, item) => sum + item.uploadedBytes, 0);
++      terrainUploadBytes = 0;
++    }
+     const delta = now - last;
+     frames.push(delta);
+     for (const budget of budgets) if (delta > 1000 / budget.hz + 0.5) budget.over++;
+@@ -363,7 +416,14 @@ renderer.engine.runRenderLoop(() => {
+     drawCalls = Math.max(drawCalls, sceneCounters.drawCallsCounter.current);
+     submittedIndices = Math.max(submittedIndices, renderer.scene.getActiveIndices());
+     if (observedInput && nextInput !== null) {
+-      inputToPresent.push(performance.now() - nextInput);
++      const submitted = performance.now();
++      inputToPresent.push(submitted - nextInput);
++      if (inputAck) inputTraces.push({ id: inputAck.id, tick: inputAck.tick,
++        commandDeliveryMs: inputAck.receivedAtMs - inputSubmittedAtMs,
++        receiptToTickEndMs: inputAck.tickFinishedAtMs - inputAck.receivedAtMs,
++        tickEndToPositionObservedMs: positionObservedAtMs - inputAck.tickFinishedAtMs,
++        positionObservedToSubmitMs: performance.timeOrigin + submitted - positionObservedAtMs,
++        inputToSubmitMs: submitted - nextInput });
+       nextInput = null;
+     }
+     if (now >= nextHeap) {
+@@ -389,6 +449,36 @@ renderer.engine.runRenderLoop(() => {
+   const elapsedMs = now - startAt;
+   const simulationTick = worker?.currentTick ?? simulation!.currentTick;
+   const peakFrameStats = { drawCalls, estimatedTriangles: submittedIndices / 3 };
++  const packedBatches = audit || config.boundsProfile === 'on' ? renderer.stageIvPackedBatches() : [];
++  const glBeforeUnload = gl?.read() ?? null;
++  const packedMatrixUploadBytes = glBeforeUnload
++    ? packedBatches.reduce((sum, item) => sum + item.uploadedBytes, 0) - packedUploadsAtStart : null;
++  const stageIv = audit || config.boundsProfile === 'on' ? {
++    combatIdentity,
++    dpr: window.devicePixelRatio,
++    packedBatches,
++    geometry: audit ? geometryInventory() : null,
++    glBeforeUnload,
++    terrainUploadBytes: gl ? terrainUploadBytes : null,
++    packedMatrixUploadBytes,
++    residualBufferUploadBytes: glBeforeUnload && packedMatrixUploadBytes !== null
++      ? glBeforeUnload.uploadBytes - terrainUploadBytes - packedMatrixUploadBytes : null,
++    inputProbesDispatched: inputId,
++    inputTraces,
++    transport: firstTransport && lastTransport ? {
++      snapshotsCreated: lastTransport.snapshots - firstTransport.snapshots,
++      snapshotCreationMs: lastTransport.snapshotMs - firstTransport.snapshotMs,
++      enqueuedMessages: lastTransport.messages - firstTransport.messages,
++      enqueueMs: lastTransport.enqueueMs - firstTransport.enqueueMs,
++      eventsEnqueued: lastTransport.events - firstTransport.events,
++      structuredCloneBytes: null,
++      decodedBytes: null,
++      enqueueToReceiveMs: metrics(enqueueToReceiveMs),
++      snapshotAgeMs: metrics(snapshotAgeMs),
++      snapshotAgeEquivalentTicks: metrics(snapshotAgeTicks),
++      renderedSnapshots, coalescedTicks, backlogTicksPeak, appliedEvents,
++    } : null,
++  } : null;
+   window.removeEventListener('keydown', handleInput);
+   sceneCounters.dispose();
+   props.dispose();
+@@ -423,6 +513,7 @@ renderer.engine.runRenderLoop(() => {
+     budgets,
+     estimatedMissedRefreshes: dropped,
+     scene: peakFrameStats,
++    ...(stageIv && { stageIv: { ...stageIv, glAfterUnload: gl?.read() ?? null } }),
+     last: stats,
+     cleanup: {
+       meshes: renderer.scene.meshes.length,
+@@ -432,3 +523,38 @@ renderer.engine.runRenderLoop(() => {
+   };
+   output.value += ' · finished';
+ });
++
++function geometryInventory() {
++  const reported = new Set<object>();
++  const backings: { group: string; mesh: string | null; bytes: number }[] = [];
++  const groups: Record<string, { geometries: number; views: number; viewBytes: number; uniqueBackingBytes: number;
++    numberArrayElements: number }> = {};
++  for (const geometry of renderer.scene.geometries) {
++    const names = geometry.meshes.map(mesh => mesh.name);
++    const group = names.some(name => name.startsWith('terrain-patch-')) ? 'terrainEdits'
++      : names.some(name => name.startsWith('packed:')) ? 'packedCharacter' : 'other';
++    const totals = (groups[group] ??= { geometries: 0, views: 0, viewBytes: 0, uniqueBackingBytes: 0,
++      numberArrayElements: 0 });
++    totals.geometries++;
++    const sources = [...Object.values(geometry.getVertexBuffers() ?? {}).map(buffer => buffer.getData()),
++      geometry.getIndices()];
++    for (const source of sources) {
++      if (ArrayBuffer.isView(source)) {
++        totals.views++;
++        totals.viewBytes += source.byteLength;
++        if (reported.has(source.buffer)) continue;
++        reported.add(source.buffer);
++        totals.uniqueBackingBytes += source.buffer.byteLength;
++        backings.push({ group, mesh: names[0] ?? null, bytes: source.buffer.byteLength });
++      } else if (source instanceof ArrayBuffer && !reported.has(source)) {
++        reported.add(source);
++        totals.uniqueBackingBytes += source.byteLength;
++        backings.push({ group, mesh: names[0] ?? null, bytes: source.byteLength });
++      } else if (Array.isArray(source) && !reported.has(source)) {
++        reported.add(source);
++        totals.numberArrayElements += source.length;
++      }
++    }
++  }
++  return { groups, largestBackings: backings.sort((a, b) => b.bytes - a.bytes).slice(0, 5) };
++}
+diff --git a/apps/web/src/simulation-worker.ts b/apps/web/src/simulation-worker.ts
+index 0bef3f2..fd650e8 100644
+--- a/apps/web/src/simulation-worker.ts
++++ b/apps/web/src/simulation-worker.ts
+@@ -1,13 +1,14 @@
+ import { SIM_HZ, type CombatCommand, type CombatEvent, type FrameSnapshot, type RunResult } from '@arpg/game-domain';
+ import { Simulation, type SimulationSetup } from '@arpg/game-simulation';
+ 
+-type Scripted = { basicSkill: string };
++type Scripted = { basicSkill: string; stageIvAudit?: boolean };
+ export type SimulationRequest =
+   | { kind: 'open'; setup: SimulationSetup; script?: Scripted }
+   | { kind: 'pause'; paused: boolean }
+-  | { kind: 'commands'; commands: readonly CombatCommand[] }
++  | { kind: 'commands'; commands: readonly CombatCommand[]; stageIvInput?: number }
+   | { kind: 'pull' };
+ 
++type InputAck = { id: number; tick: number; receivedAtMs: number; tickFinishedAtMs: number };
+ export type SimulationFrame = {
+   kind: 'frame';
+   snapshot: FrameSnapshot;
+@@ -16,6 +17,9 @@ export type SimulationFrame = {
+   result: RunResult | null;
+   steps: { at: number; ms: number }[];
+   latenessMs: number;
++  stageIvAudit?: { snapshotAtMs: number; enqueuedAtMs: number; receivedAtMs?: number;
++    snapshots: number; snapshotMs: number; messages: number; enqueueMs: number; events: number;
++    inputAcks: InputAck[] };
+ };
+ export type SimulationResponse = SimulationFrame | { kind: 'error'; message: string };
+ 
+@@ -34,13 +38,32 @@ let events: CombatEvent[] = [];
+ let steps: SimulationFrame['steps'] = [];
+ let result: RunResult | null = null;
+ let playerInputAt = -Infinity;
++const epochMs = () => performance.timeOrigin + performance.now();
++let snapshotAtMs = 0, snapshotMs = 0, snapshots = 0, messages = 0, enqueueMs = 0, publishedEvents = 0;
++let pendingInput: Omit<InputAck, 'tickFinishedAtMs'>[] = [];
++let inputAcks: InputAck[] = [];
++const measuredStep = { checksum: false, onSnapshot: (ms: number) => {
++  snapshotAtMs = epochMs();
++  snapshotMs += ms;
++  snapshots++;
++} };
+ 
+ function publish() {
+   if (!sim) return;
++  const audit = script?.stageIvAudit;
++  const enqueuedAtMs = audit ? epochMs() : 0;
+   port.postMessage({
+     kind: 'frame', snapshot: latest, events, steps, result, nextTick: sim.currentTick,
+     latenessMs: paused ? 0 : Math.max(0, performance.now() - deadline),
++    ...(audit && { stageIvAudit: { snapshotAtMs, enqueuedAtMs, snapshots, snapshotMs, messages, enqueueMs,
++      events: publishedEvents, inputAcks } }),
+   });
++  if (audit) {
++    enqueueMs += epochMs() - enqueuedAtMs;
++    messages++;
++    publishedEvents += events.length;
++    inputAcks = [];
++  }
+   events = [];
+   steps = [];
+ }
+@@ -62,8 +85,13 @@ function pump() {
+         sim.enqueue({ kind: 'action-start', tick, actorId: 'player', actionId: script.basicSkill });
+       }
+       const start = performance.now();
+-      const frame = sim.step({ checksum: false });
++      const frame = sim.step(script?.stageIvAudit ? measuredStep : { checksum: false });
+       latest = frame.snapshot;
++      if (pendingInput.length) pendingInput = pendingInput.filter(probe => {
++        if (probe.tick > tick) return true;
++        inputAcks.push({ ...probe, tickFinishedAtMs: epochMs() });
++        return false;
++      });
+       for (const event of frame.events) events.push(event);
+       if (script) steps.push({ at: performance.timeOrigin + start, ms: performance.now() - start });
+       deadline += tickMs;
+@@ -85,6 +113,7 @@ port.onmessage = ({ data }) => {
+         sim = new Simulation(data.setup);
+         script = data.script;
+         latest = sim.getSnapshot();
++        if (script?.stageIvAudit) snapshotAtMs = epochMs();
+         publish();
+         break;
+       case 'pause':
+@@ -98,6 +127,10 @@ port.onmessage = ({ data }) => {
+         break;
+       case 'commands':
+         if (!sim || result) break;
++        if (script?.stageIvAudit && data.stageIvInput !== undefined && data.commands.length === 1) {
++          pendingInput.push({ id: data.stageIvInput, tick: Math.max(sim.currentTick, data.commands[0]!.tick),
++            receivedAtMs: epochMs() });
++        }
+         for (const command of data.commands) {
+           sim.enqueue({ ...command, tick: Math.max(sim.currentTick, command.tick) });
+         }
+diff --git a/packages/game-client/src/presentation/renderer.ts b/packages/game-client/src/presentation/renderer.ts
+index 7216b91..d3b4669 100644
+--- a/packages/game-client/src/presentation/renderer.ts
++++ b/packages/game-client/src/presentation/renderer.ts
+@@ -96,6 +96,8 @@ export interface GameRendererOptions {
+   readonly assetPreparation?: { readonly playerCharacterId: string };
+   readonly animationRateHz?: (entity: Readonly<EntitySnapshot>) => number;
+   readonly characterBackend?: 'packed' | 'objects';
++  readonly characterBounds?: 'corners' | 'affine';
++  readonly measureCharacterBounds?: boolean;
+   readonly characterShadows?: boolean;
+   readonly canvas: HTMLCanvasElement;
+   readonly catalog: ContentCatalog;
+@@ -889,7 +891,9 @@ export class GameRenderer {
+     if (!batches) this.crowd.set(template, batches = []);
+     const available = batches.find(batch => batch.liveCount < batch.capacity);
+     if (available) return available;
+-    const batch = createPackedCharacterBatch(template.template, { capacity: 512, highlight: hitTint });
++    const options = { capacity: 512, highlight: hitTint, bounds: this.options.characterBounds,
++      measureBounds: this.options.measureCharacterBounds };
++    const batch = createPackedCharacterBatch(template.template, options);
+     if (!batch) return;
+     batches.push(batch);
+     this.batchEntities.set(batch, new Map());
+@@ -1476,6 +1480,13 @@ export class GameRenderer {
+     return this.entityAt(id);
+   }
+ 
++  stageIvPackedBatches() {
++    return [...this.batchEntities.keys()].map(batch => ({ ...batch.stats(),
++      capacity: batch.capacity, meshes: batch.meshes.length,
++      matrixCapacityBytes: batch.capacity * batch.meshes.length * 64,
++      bounds: 'boundsStats' in batch && typeof batch.boundsStats === 'function' ? batch.boundsStats() : null }));
++  }
++
+   stats(): {
+     rigs: number;
+     meshes: number;
+diff --git a/packages/game-simulation/src/simulation.ts b/packages/game-simulation/src/simulation.ts
+index b999e30..8cc937e 100644
+--- a/packages/game-simulation/src/simulation.ts
++++ b/packages/game-simulation/src/simulation.ts
+@@ -85,7 +85,7 @@ export class Simulation {
+     this.world.commands.push({ command, sequence: this.world.commandSequence });
+   }
+ 
+-  step(options: { checksum?: boolean } = {}): SimulationStepResult {
++  step(options: { checksum?: boolean; onSnapshot?: (ms: number) => void } = {}): SimulationStepResult {
+     if (this.disposed) throw new Error('Simulation disposed');
+     if (this.world.outcome !== null) {
+       return {
+@@ -142,7 +142,9 @@ export class Simulation {
+       [...this.world.entities.values()].filter((e) => e.kind === 'projectile').length,
+     );
+ 
++    const snapshotStarted = options.onSnapshot ? performance.now() : 0;
+     const snapshot = createSnapshot(this.world, tick);
++    options.onSnapshot?.(performance.now() - snapshotStarted);
+     const events = this.world.events;
+     const stateHash = options.checksum === false ? '' : stateHashOf(this.world);
+     this.world.tick = tick + 1;
+diff --git a/scripts/benchmark-scalability.mjs b/scripts/benchmark-scalability.mjs
+index 9839c6f..21ef262 100644
+--- a/scripts/benchmark-scalability.mjs
++++ b/scripts/benchmark-scalability.mjs
+@@ -2,12 +2,12 @@ import assert from 'node:assert/strict';
+ import { execFileSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+ import { createReadStream } from 'node:fs';
+-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
++import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+ import { createServer } from 'node:http';
+ import { availableParallelism, cpus, platform, release, totalmem } from 'node:os';
+ import { dirname, extname, resolve, sep } from 'node:path';
+ import { parseArgs } from 'node:util';
+-import { fileURLToPath } from 'node:url';
++import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { chromium, firefox, webkit } from 'playwright';
+ import { build } from 'vite';
+ 
+@@ -29,6 +29,13 @@ const { values } = parseArgs({
+     'stage-i-dist': { type: 'string' },
+     'cpu-profile': { type: 'boolean' },
+     'heap-probe': { type: 'string' },
++    'stage-iv': { type: 'string' },
++    'candidate-flags': { type: 'string' },
++    'bounds-profile': { type: 'boolean' },
++    'gl-probe': { type: 'string' },
++    'input-probes': { type: 'string' },
++    'input-interval': { type: 'string' },
++    'reload-probe': { type: 'boolean' },
+   },
+ });
+ const engine = { chromium, firefox, webkit }[values.browser];
+@@ -50,6 +57,16 @@ const heapProbe = values['heap-probe'] === undefined ? 0 : Number(values['heap-p
+ assert.ok(values['heap-probe'] === undefined || (values.browser === 'chromium' &&
+   Number.isSafeInteger(heapProbe) && heapProbe >= 1), 'Heap probe requires a positive interval in seconds and Chromium');
+ const output = resolve(values.output);
++const stageIv = values['stage-iv'];
++assert.ok(!stageIv || ['matched', 'bounds', 'audit', 'single'].includes(stageIv));
++assert.ok(!stageIv || !values['stage-i-dist']);
++assert.ok(stageIv !== 'matched' || values['baseline-dist']);
++const probeCount = values['input-probes'] === undefined ? undefined : Number(values['input-probes']);
++const probeInterval = Number(values['input-interval'] ?? 750);
++assert.ok(probeCount === undefined || Number.isSafeInteger(probeCount) && probeCount >= 0);
++assert.ok(Number.isSafeInteger(probeInterval) && probeInterval > 0);
++const glProbe = values['gl-probe'] ? (await import(pathToFileURL(resolve(values['gl-probe'])))).installGpuCounters : null;
++const candidateFlags = Object.fromEntries(new URLSearchParams(values['candidate-flags']?.replaceAll(',', '&')));
+ const videoDir = values['video-dir'] ? resolve(values['video-dir']) : null;
+ const dist = resolve(app, 'dist-scalability');
+ const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+@@ -83,10 +100,32 @@ await build({
+     rollupOptions: { input: resolve(app, 'scalability.html') },
+   },
+ });
++async function fileHashes(folder, prefix = '') {
++  const hashes = {};
++  for (const entry of (await readdir(folder, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
++    const file = resolve(folder, entry.name);
++    const label = prefix + entry.name;
++    if (entry.isDirectory()) Object.assign(hashes, await fileHashes(file, `${label}/`));
++    else if (entry.isFile()) hashes[label] = createHash('sha256').update(await readFile(file)).digest('hex');
++  }
++  return hashes;
++}
++if (stageIv) {
++  manifest.diff = createHash('sha256').update(git(['diff', 'HEAD', '--binary'])).digest('hex');
++  manifest.bundle = await fileHashes(dist);
++  manifest.enginePackages = JSON.parse(await readFile(resolve(root, 'vendor/voxkera/manifest.json'))).packages
++    .map(({ name, version, sha256 }) => ({ name, version, sha256 }));
++}
+ await writeFile(resolve(dist, 'bench-manifest.json'), JSON.stringify(manifest, null, 2));
+ if (values['build-only']) process.exit(0);
+ 
+-const variants = [{ id: 'candidate', dist, manifest, control: false }];
++const variants = stageIv === 'bounds' ? [
++  { id: 'corners', dist, manifest, flags: { bounds: 'corners' } },
++  { id: 'affine', dist, manifest, flags: { bounds: 'affine' } },
++] : stageIv === 'audit' ? [
++  { id: 'audit-off', dist, manifest, flags: { stageIvAudit: 'off' } },
++  { id: 'audit-on', dist, manifest, flags: { stageIvAudit: 'on' } },
++] : [{ id: 'candidate', dist, manifest, control: false, flags: candidateFlags }];
+ for (const [id, input] of [['baseline', values['baseline-dist']], ['stage-i', values['stage-i-dist']]]) {
+   if (!input) continue;
+   const baseline = resolve(input);
+@@ -96,7 +135,7 @@ for (const [id, input] of [['baseline', values['baseline-dist']], ['stage-i', va
+     manifest.fixture,
+     'Baseline must use the same arena fixture',
+   );
+-  variants.unshift({ id, dist: baseline, manifest: baselineManifest, control: true });
++  variants.unshift({ id, dist: baseline, manifest: baselineManifest, control: !stageIv });
+ }
+ const contentTypes = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
+ const server = createServer(async (req, res) => {
+@@ -142,6 +181,14 @@ try {
+           ]
+         : [],
+   });
++  let graphics = null;
++  if (stageIv && values.browser === 'chromium') {
++    const cdp = await browser.newBrowserCDPSession();
++    try {
++      const { gpu } = await cdp.send('SystemInfo.getInfo');
++      graphics = { devices: gpu.devices, renderer: gpu.auxAttributes?.glRenderer ?? null };
++    } finally { await cdp.detach(); }
++  }
+   const environment = {
+     platform: platform(),
+     release: release(),
+@@ -156,6 +203,8 @@ try {
+     allocationSampling: Boolean(values.allocations),
+     cpuProfiling: Boolean(values['cpu-profile']),
+     heapProbeSeconds: heapProbe,
++    graphicsBufferProbe: Boolean(glProbe),
++    ...(stageIv && { graphics }),
+     recording: Boolean(videoDir),
+   };
+   await mkdir(dirname(output), { recursive: true });
+@@ -184,6 +233,9 @@ try {
+         });
+         try {
+           const route = new URLSearchParams(query);
++          for (const [key, value] of Object.entries(variant.flags ?? {})) route.set(key, value);
++          if (values['bounds-profile']) route.set('boundsProfile', 'on');
++          if (glProbe && route.get('stageIvAudit') === 'on') await page.addInitScript(glProbe, { canvasId: null });
+           if (variant.control) {
+             route.set('rigs', 'objects');
+             route.set('clock', 'coupled');
+@@ -237,9 +289,10 @@ try {
+               includeObjectsCollectedByMinorGC: true,
+             });
+           const probeInput = async () => {
+-            for (let i = 0; i < Math.min(5, Math.max(1, Math.floor(seconds / 2))); i++) {
++            const count = probeCount ?? Math.min(5, Math.max(1, Math.floor(seconds / 2)));
++            for (let i = 0; i < count; i++) {
+               await page.keyboard.press('Space');
+-              await new Promise((resolve) => setTimeout(resolve, 750));
++              if (i + 1 < count) await new Promise((resolve) => setTimeout(resolve, probeInterval));
+             }
+           };
+           await Promise.all([
+@@ -273,6 +326,17 @@ try {
+           }
+           await cdp?.detach();
+           assert.deepEqual(errors, []);
++          if (values['reload-probe']) {
++            await page.reload();
++            await page.waitForFunction(() => window.pathOfBydloScalability?.result, null,
++              { timeout: seconds * 1000 + 180_000 });
++            const reloaded = await page.evaluate(() => window.pathOfBydloScalability.result);
++            assert.deepEqual(reloaded.cleanup, result.cleanup);
++            assert.equal(reloaded.dungeonHash, result.dungeonHash);
++            assert.deepEqual(errors, []);
++            result.reload = { cleanup: reloaded.cleanup, simulatedTicks: reloaded.simulatedTicks,
++              navToFirstFrameMs: reloaded.navToFirstFrameMs, stageIv: reloaded.stageIv };
++          }
+           assert.equal(result.peakEnemies, result.config.enemies);
+           const dungeonHash = dungeonHashes.get(index);
+           if (dungeonHash === undefined) dungeonHashes.set(index, result.dungeonHash);
+diff --git a/scripts/engine-browser-smoke.mjs b/scripts/engine-browser-smoke.mjs
+index 47f0bb2..03677f7 100644
+--- a/scripts/engine-browser-smoke.mjs
++++ b/scripts/engine-browser-smoke.mjs
+@@ -35,7 +35,9 @@ const server = await preview({
+ });
+ const address = server.httpServer.address();
+ assert.ok(address && typeof address === 'object', 'Preview did not bind');
+-const url = `http://127.0.0.1:${address.port}/`;
++const url = new URL(`http://127.0.0.1:${address.port}/`);
++const bounds = process.argv.find(arg => arg.startsWith('--bounds='))?.slice('--bounds='.length);
++if (bounds) url.searchParams.set('bounds', bounds);
+ let browser;
+ const errors = [];
+ const report = {
+@@ -76,7 +78,7 @@ try {
+   page.on('console', (message) => {
+     if (message.type() === 'error') errors.push(message.text());
+   });
+-  await page.goto(url, { waitUntil: 'networkidle' });
++  await page.goto(url.href, { waitUntil: 'networkidle' });
+   await page.waitForFunction(() => window.__engineSmoke?.diagnostics().frames > 2, undefined, {
+     timeout: 60_000,
+     polling: 'raf',
+diff --git a/tests/e2e/engine-consumer/main.ts b/tests/e2e/engine-consumer/main.ts
+index 47d5495..b17611d 100644
+--- a/tests/e2e/engine-consumer/main.ts
++++ b/tests/e2e/engine-consumer/main.ts
+@@ -108,6 +108,7 @@ function start() {
+     catalog: CONTENT_CATALOG,
+     dungeon,
+     characterRecipes: CHARACTER_RECIPES,
++    characterBounds: new URLSearchParams(location.search).get('bounds') === 'affine' ? 'affine' : undefined,
+     quality: 'low',
+   });
+   renderer.setViewHeight(22);
