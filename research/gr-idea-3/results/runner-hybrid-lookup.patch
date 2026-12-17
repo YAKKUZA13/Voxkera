@@ -1,0 +1,13 @@
+diff --git a/packages/voxel-core/src/voxel-greedy.ts b/packages/voxel-core/src/voxel-greedy.ts
+index 619ce54..4a8c140 100644
+--- a/packages/voxel-core/src/voxel-greedy.ts
++++ b/packages/voxel-core/src/voxel-greedy.ts
+@@ -74,7 +74,7 @@ function visitGreedy(voxels: readonly Voxel[], flat: boolean, bounds: VoxelBound
+     if (profile) profile.emissionMs += profile.now() - emissionStart;
+     return;
+   }
+-  const field = (options.field ?? mapField)(voxels, bounds);
++  const field = (options.field ?? hybridField)(voxels, bounds);
+   const sparse = bounds.volume > 4096 && bounds.volume > voxels.length * 16;
+   if (profile) {
+     profile.lookupMs += profile.now() - start;
