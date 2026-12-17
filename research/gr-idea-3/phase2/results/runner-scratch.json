@@ -1,0 +1,14 @@
+{
+  "edits": [
+    {
+      "first": 83,
+      "last": 83,
+      "code": "  const reserve = options.scratch ?? createGreedyScratch();\n  const [x, y, z] = bounds.size;\n  const scratch = sparse ? undefined : reserve(Math.max(x! * y!, y! * z!, z! * x!), profile);"
+    },
+    {
+      "first": 89,
+      "last": 89,
+      "code": "      const { keys, levels } = scratch!;"
+    }
+  ]
+}

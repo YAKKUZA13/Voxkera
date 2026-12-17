@@ -1,0 +1,11 @@
+{
+  "edits": [
+    {
+      "first": 140,
+      "last": 140,
+      "code": "      const lo = get(layer - 1, u, v), hi = get(layer, u, v);\n      const loAgain = get(layer - 1, u, v), hiAgain = get(layer, u, v);\n      if (lo !== loAgain || hi !== hiAgain) throw new Error('Inconsistent neighbor reads');"
+    }
+  ],
+  "metric": "median",
+  "minimumPercent": 5
+}
