@@ -1,0 +1,6824 @@
+[
+  {
+    "scenario": "empty-16",
+    "block": 0,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      32754,
+      6,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.010699999999985721,
+    "scanMs": 0.3731999999999971,
+    "editMs": [
+      0.004400000000003956,
+      0.010700000000014143,
+      0.004400000000003956,
+      0.003299999999995862,
+      0.0009000000000014552,
+      0.003199999999992542,
+      0.0030000000000143245,
+      0.0028000000000076852,
+      0.0006999999999948159,
+      0.023099999999999454
+    ],
+    "haloMs": [
+      0.1373999999999853,
+      0.11369999999999436,
+      0.06210000000001514,
+      0.036200000000008004
+    ],
+    "meshMs": [
+      0.039299999999997226,
+      0.037900000000007594,
+      0.1711999999999989,
+      0.12950000000000728
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "063392279b94a04f9ba66df7accb845aada254dd0d621be09585f9cfaa9d18d1",
+    "hashes": [
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "56cf2b1e6ae0bac637e02e21580da9bc46f2042d020b78a15b85781d84c008f6",
+        "geometrySha256": "1c28a47abd69813b34be22c5b9a9c944be42fcb31699dc1875f25a1e1dca3beb"
+      },
+      {
+        "haloSha256": "742d3121ecb3056e052fb173d250b74927ddefa8290178d4942c8e40644aeda3",
+        "geometrySha256": "9889e86385fe18b9b7c59b86e58d3bddc375301dd3134a129559abedac5c808c"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "empty-16",
+    "block": 0,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      32754,
+      6,
+      4,
+      4
+    ],
+    "buildMs": 0.828000000000003,
+    "lookupMs": 0.15510000000000446,
+    "scanMs": 0.9305999999999983,
+    "editMs": [
+      0.0020999999999844476,
+      0.005899999999996908,
+      0.0006999999999948159,
+      0.0004000000000132786,
+      0.0003999999999848569,
+      0.024500000000017508,
+      0.0005999999999914962,
+      0.0006000000000199179,
+      0.0005000000000165983,
+      0.0004999999999881766
+    ],
+    "haloMs": [
+      0.5087000000000046,
+      0.39560000000000173,
+      0.34039999999998827,
+      0.6315999999999917
+    ],
+    "meshMs": [
+      0.032299999999992224,
+      0.029200000000003,
+      0.12020000000001119,
+      0.11950000000001637
+    ],
+    "retainedBeforeEditsBytes": 8,
+    "retainedAfterEditsBytes": 8198,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": 24,
+    "conversionInputBytes": 32768,
+    "worldSha256": "063392279b94a04f9ba66df7accb845aada254dd0d621be09585f9cfaa9d18d1",
+    "hashes": [
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "56cf2b1e6ae0bac637e02e21580da9bc46f2042d020b78a15b85781d84c008f6",
+        "geometrySha256": "1c28a47abd69813b34be22c5b9a9c944be42fcb31699dc1875f25a1e1dca3beb"
+      },
+      {
+        "haloSha256": "742d3121ecb3056e052fb173d250b74927ddefa8290178d4942c8e40644aeda3",
+        "geometrySha256": "9889e86385fe18b9b7c59b86e58d3bddc375301dd3134a129559abedac5c808c"
+      }
+    ],
+    "before": [
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "empty-16",
+    "block": 1,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      32754,
+      6,
+      4,
+      4
+    ],
+    "buildMs": 0.40620000000001255,
+    "lookupMs": 0.024399999999985766,
+    "scanMs": 0.7137000000000171,
+    "editMs": [
+      0.0014999999999929514,
+      0.005699999999990268,
+      0.0005999999999914962,
+      0.0003999999999848569,
+      0.0005000000000165983,
+      0.0004000000000132786,
+      0.0004999999999881766,
+      0.0004999999999881766,
+      0.0016999999999995907,
+      0.0004000000000132786
+    ],
+    "haloMs": [
+      0.09260000000000446,
+      0.08570000000000277,
+      0.17369999999999663,
+      0.09539999999998372
+    ],
+    "meshMs": [
+      0.03119999999998413,
+      0.034100000000023556,
+      0.12350000000000705,
+      0.13629999999997722
+    ],
+    "retainedBeforeEditsBytes": 8,
+    "retainedAfterEditsBytes": 8198,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": 24,
+    "conversionInputBytes": 32768,
+    "worldSha256": "063392279b94a04f9ba66df7accb845aada254dd0d621be09585f9cfaa9d18d1",
+    "hashes": [
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "56cf2b1e6ae0bac637e02e21580da9bc46f2042d020b78a15b85781d84c008f6",
+        "geometrySha256": "1c28a47abd69813b34be22c5b9a9c944be42fcb31699dc1875f25a1e1dca3beb"
+      },
+      {
+        "haloSha256": "742d3121ecb3056e052fb173d250b74927ddefa8290178d4942c8e40644aeda3",
+        "geometrySha256": "9889e86385fe18b9b7c59b86e58d3bddc375301dd3134a129559abedac5c808c"
+      }
+    ],
+    "before": [
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "empty-16",
+    "block": 1,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      32754,
+      6,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.01290000000000191,
+    "scanMs": 0.3071999999999946,
+    "editMs": [
+      0.003500000000002501,
+      0.008000000000009777,
+      0.0033999999999991815,
+      0.002999999999985903,
+      0.0009000000000014552,
+      0.0027000000000043656,
+      0.0028000000000076852,
+      0.003299999999995862,
+      0.0005999999999914962,
+      0.0028000000000076852
+    ],
+    "haloMs": [
+      0.030699999999995953,
+      0.028899999999993042,
+      0.02760000000000673,
+      0.02940000000000964
+    ],
+    "meshMs": [
+      0.030500000000017735,
+      0.041700000000020054,
+      0.10349999999999682,
+      0.08939999999998349
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "063392279b94a04f9ba66df7accb845aada254dd0d621be09585f9cfaa9d18d1",
+    "hashes": [
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "56cf2b1e6ae0bac637e02e21580da9bc46f2042d020b78a15b85781d84c008f6",
+        "geometrySha256": "1c28a47abd69813b34be22c5b9a9c944be42fcb31699dc1875f25a1e1dca3beb"
+      },
+      {
+        "haloSha256": "742d3121ecb3056e052fb173d250b74927ddefa8290178d4942c8e40644aeda3",
+        "geometrySha256": "9889e86385fe18b9b7c59b86e58d3bddc375301dd3134a129559abedac5c808c"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "empty-16",
+    "block": 2,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      32754,
+      6,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.010100000000022646,
+    "scanMs": 0.29169999999999163,
+    "editMs": [
+      0.0018999999999778083,
+      0.005099999999998772,
+      0.003299999999995862,
+      0.002699999999975944,
+      0.0007999999999981355,
+      0.002900000000011005,
+      0.0028000000000076852,
+      0.003500000000002501,
+      0.0023999999999944066,
+      0.003199999999992542
+    ],
+    "haloMs": [
+      0.027699999999981628,
+      0.04560000000000741,
+      0.02810000000002333,
+      0.04630000000000223
+    ],
+    "meshMs": [
+      0.02930000000000632,
+      0.028600000000011505,
+      0.08640000000002601,
+      0.07450000000000045
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "063392279b94a04f9ba66df7accb845aada254dd0d621be09585f9cfaa9d18d1",
+    "hashes": [
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "56cf2b1e6ae0bac637e02e21580da9bc46f2042d020b78a15b85781d84c008f6",
+        "geometrySha256": "1c28a47abd69813b34be22c5b9a9c944be42fcb31699dc1875f25a1e1dca3beb"
+      },
+      {
+        "haloSha256": "742d3121ecb3056e052fb173d250b74927ddefa8290178d4942c8e40644aeda3",
+        "geometrySha256": "9889e86385fe18b9b7c59b86e58d3bddc375301dd3134a129559abedac5c808c"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "empty-16",
+    "block": 2,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      32754,
+      6,
+      4,
+      4
+    ],
+    "buildMs": 0.44729999999998427,
+    "lookupMs": 0.024799999999999045,
+    "scanMs": 0.7361999999999966,
+    "editMs": [
+      0.00190000000000623,
+      0.003100000000017644,
+      0.0006000000000199179,
+      0.0005000000000165983,
+      0.0003999999999848569,
+      0.0003999999999848569,
+      0.00030000000000995897,
+      0.0003999999999848569,
+      0.00030000000000995897,
+      0.00030000000000995897
+    ],
+    "haloMs": [
+      0.09559999999999036,
+      0.10970000000000368,
+      0.0922999999999945,
+      0.09610000000000696
+    ],
+    "meshMs": [
+      0.02939999999998122,
+      0.028699999999986403,
+      0.07509999999999195,
+      0.07120000000000459
+    ],
+    "retainedBeforeEditsBytes": 8,
+    "retainedAfterEditsBytes": 8198,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": 24,
+    "conversionInputBytes": 32768,
+    "worldSha256": "063392279b94a04f9ba66df7accb845aada254dd0d621be09585f9cfaa9d18d1",
+    "hashes": [
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "d1575943c8a4713d0cdfc917aff7903805fab6350d7fcdc2000ccd7839ccd134",
+        "geometrySha256": "a6039b2779759abf527b7d0659f063011d3c2435cb95467a8e1d382c1afdb5dd"
+      },
+      {
+        "haloSha256": "56cf2b1e6ae0bac637e02e21580da9bc46f2042d020b78a15b85781d84c008f6",
+        "geometrySha256": "1c28a47abd69813b34be22c5b9a9c944be42fcb31699dc1875f25a1e1dca3beb"
+      },
+      {
+        "haloSha256": "742d3121ecb3056e052fb173d250b74927ddefa8290178d4942c8e40644aeda3",
+        "geometrySha256": "9889e86385fe18b9b7c59b86e58d3bddc375301dd3134a129559abedac5c808c"
+      }
+    ],
+    "before": [
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "solid-16",
+    "block": 0,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      6,
+      32754,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.01089999999999236,
+    "scanMs": 0.31680000000000064,
+    "editMs": [
+      0.010500000000007503,
+      0.003899999999987358,
+      0.006499999999988404,
+      0.004099999999993997,
+      0.003199999999992542,
+      0.0010000000000047748,
+      0.0028000000000076852,
+      0.002600000000001046,
+      0.002600000000001046,
+      0.0006999999999948159
+    ],
+    "haloMs": [
+      0.028600000000011505,
+      0.028699999999986403,
+      0.02729999999999677,
+      0.028099999999994907
+    ],
+    "meshMs": [
+      1.0409999999999968,
+      0.9071999999999889,
+      0.768999999999977,
+      1.2839999999999918
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 524800,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "02d5cb373cd34eec42f092d088b47845955f35634728df04f6a7a624bc3e9b18",
+    "hashes": [
+      {
+        "haloSha256": "cdc5beef2e2f77c285803ebea393b51109948a41ee1324e69260ce323439f0bd",
+        "geometrySha256": "6a7641b41d23c03715c4e6499a864ea3904e8b25cf626656d1a3ca9c9227d85f"
+      },
+      {
+        "haloSha256": "c65b4cad841aa3deca77ed95e25fe29a058df5321f2a6beb6d520028dc52b925",
+        "geometrySha256": "7f156698f86559b7996453297960f6e6a25f6f70ab50bbb5bc35d327e1d46a25"
+      },
+      {
+        "haloSha256": "dcaa65dc596d5f054c1fce073df102bf9243bf6f14987110d81bf21a2d380fbb",
+        "geometrySha256": "38ebe33983354c3a0f6f898a8e3d1edd8000a98a6d771260eb726aeb9115fc8c"
+      },
+      {
+        "haloSha256": "abdf6ef3bf0bd284a61914dd35d70f0c12ba9ad12b013b5b9ee7a1fce3e08614",
+        "geometrySha256": "c7be1c83d389e1bde3edb313d38590dce128f64e98ba390deda7ec47e43e71a6"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "solid-16",
+    "block": 0,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      6,
+      32754,
+      4,
+      4
+    ],
+    "buildMs": 0.33689999999998577,
+    "lookupMs": 0.024799999999999045,
+    "scanMs": 0.6704999999999757,
+    "editMs": [
+      0.004800000000017235,
+      0.0013000000000147338,
+      0.0007999999999981355,
+      0.0005000000000165983,
+      0.0003999999999848569,
+      0.0003999999999848569,
+      0.0005000000000165983,
+      0.0004999999999881766,
+      0.0003999999999848569,
+      0.00030000000000995897
+    ],
+    "haloMs": [
+      0.09319999999999595,
+      0.09659999999999513,
+      0.09210000000001628,
+      0.15080000000000382
+    ],
+    "meshMs": [
+      0.7434000000000083,
+      0.7010999999999967,
+      1.102499999999992,
+      0.6931999999999903
+    ],
+    "retainedBeforeEditsBytes": 8,
+    "retainedAfterEditsBytes": 8198,
+    "lookup": 524800,
+    "serializedBeforeEditsBytes": 24,
+    "conversionInputBytes": 32768,
+    "worldSha256": "02d5cb373cd34eec42f092d088b47845955f35634728df04f6a7a624bc3e9b18",
+    "hashes": [
+      {
+        "haloSha256": "cdc5beef2e2f77c285803ebea393b51109948a41ee1324e69260ce323439f0bd",
+        "geometrySha256": "6a7641b41d23c03715c4e6499a864ea3904e8b25cf626656d1a3ca9c9227d85f"
+      },
+      {
+        "haloSha256": "c65b4cad841aa3deca77ed95e25fe29a058df5321f2a6beb6d520028dc52b925",
+        "geometrySha256": "7f156698f86559b7996453297960f6e6a25f6f70ab50bbb5bc35d327e1d46a25"
+      },
+      {
+        "haloSha256": "dcaa65dc596d5f054c1fce073df102bf9243bf6f14987110d81bf21a2d380fbb",
+        "geometrySha256": "38ebe33983354c3a0f6f898a8e3d1edd8000a98a6d771260eb726aeb9115fc8c"
+      },
+      {
+        "haloSha256": "abdf6ef3bf0bd284a61914dd35d70f0c12ba9ad12b013b5b9ee7a1fce3e08614",
+        "geometrySha256": "c7be1c83d389e1bde3edb313d38590dce128f64e98ba390deda7ec47e43e71a6"
+      }
+    ],
+    "before": [
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "solid-16",
+    "block": 1,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      6,
+      32754,
+      4,
+      4
+    ],
+    "buildMs": 0.31170000000000186,
+    "lookupMs": 0.024399999999985766,
+    "scanMs": 0.7372999999999763,
+    "editMs": [
+      0.003999999999990678,
+      0.0018000000000029104,
+      0.0007000000000232376,
+      0.0004000000000132786,
+      0.0003999999999848569,
+      0.0004000000000132786,
+      0.0004000000000132786,
+      0.0003999999999848569,
+      0.0004000000000132786,
+      0.0003999999999848569
+    ],
+    "haloMs": [
+      0.09279999999998267,
+      0.09590000000000032,
+      0.09809999999998809,
+      0.09559999999999036
+    ],
+    "meshMs": [
+      0.5923999999999978,
+      0.8999000000000024,
+      0.6435000000000173,
+      0.6545999999999879
+    ],
+    "retainedBeforeEditsBytes": 8,
+    "retainedAfterEditsBytes": 8198,
+    "lookup": 524800,
+    "serializedBeforeEditsBytes": 24,
+    "conversionInputBytes": 32768,
+    "worldSha256": "02d5cb373cd34eec42f092d088b47845955f35634728df04f6a7a624bc3e9b18",
+    "hashes": [
+      {
+        "haloSha256": "cdc5beef2e2f77c285803ebea393b51109948a41ee1324e69260ce323439f0bd",
+        "geometrySha256": "6a7641b41d23c03715c4e6499a864ea3904e8b25cf626656d1a3ca9c9227d85f"
+      },
+      {
+        "haloSha256": "c65b4cad841aa3deca77ed95e25fe29a058df5321f2a6beb6d520028dc52b925",
+        "geometrySha256": "7f156698f86559b7996453297960f6e6a25f6f70ab50bbb5bc35d327e1d46a25"
+      },
+      {
+        "haloSha256": "dcaa65dc596d5f054c1fce073df102bf9243bf6f14987110d81bf21a2d380fbb",
+        "geometrySha256": "38ebe33983354c3a0f6f898a8e3d1edd8000a98a6d771260eb726aeb9115fc8c"
+      },
+      {
+        "haloSha256": "abdf6ef3bf0bd284a61914dd35d70f0c12ba9ad12b013b5b9ee7a1fce3e08614",
+        "geometrySha256": "c7be1c83d389e1bde3edb313d38590dce128f64e98ba390deda7ec47e43e71a6"
+      }
+    ],
+    "before": [
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "solid-16",
+    "block": 1,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      6,
+      32754,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.013399999999990087,
+    "scanMs": 0.33039999999999736,
+    "editMs": [
+      0.01269999999999527,
+      0.004499999999978854,
+      0.0072000000000116415,
+      0.003299999999995862,
+      0.0030000000000143245,
+      0.0006999999999948159,
+      0.0027000000000043656,
+      0.002600000000001046,
+      0.0023999999999944066,
+      0.0004999999999881766
+    ],
+    "haloMs": [
+      0.026900000000011914,
+      0.026600000000001955,
+      0.026499999999998636,
+      0.029899999999997817
+    ],
+    "meshMs": [
+      0.6091999999999871,
+      0.9687000000000126,
+      0.762500000000017,
+      0.6565000000000225
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 524800,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "02d5cb373cd34eec42f092d088b47845955f35634728df04f6a7a624bc3e9b18",
+    "hashes": [
+      {
+        "haloSha256": "cdc5beef2e2f77c285803ebea393b51109948a41ee1324e69260ce323439f0bd",
+        "geometrySha256": "6a7641b41d23c03715c4e6499a864ea3904e8b25cf626656d1a3ca9c9227d85f"
+      },
+      {
+        "haloSha256": "c65b4cad841aa3deca77ed95e25fe29a058df5321f2a6beb6d520028dc52b925",
+        "geometrySha256": "7f156698f86559b7996453297960f6e6a25f6f70ab50bbb5bc35d327e1d46a25"
+      },
+      {
+        "haloSha256": "dcaa65dc596d5f054c1fce073df102bf9243bf6f14987110d81bf21a2d380fbb",
+        "geometrySha256": "38ebe33983354c3a0f6f898a8e3d1edd8000a98a6d771260eb726aeb9115fc8c"
+      },
+      {
+        "haloSha256": "abdf6ef3bf0bd284a61914dd35d70f0c12ba9ad12b013b5b9ee7a1fce3e08614",
+        "geometrySha256": "c7be1c83d389e1bde3edb313d38590dce128f64e98ba390deda7ec47e43e71a6"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "solid-16",
+    "block": 2,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      6,
+      32754,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.010400000000004184,
+    "scanMs": 0.3149999999999977,
+    "editMs": [
+      0.00719999999998322,
+      0.003999999999990678,
+      0.006199999999978445,
+      0.002900000000011005,
+      0.0027999999999792635,
+      0.0006999999999948159,
+      0.002600000000001046,
+      0.0024999999999977263,
+      0.002600000000001046,
+      0.0009999999999763531
+    ],
+    "haloMs": [
+      0.029599999999987858,
+      0.026600000000001955,
+      0.026499999999998636,
+      0.026300000000020418
+    ],
+    "meshMs": [
+      0.839100000000002,
+      0.6865999999999985,
+      0.5904999999999916,
+      0.6983000000000175
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 524800,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "02d5cb373cd34eec42f092d088b47845955f35634728df04f6a7a624bc3e9b18",
+    "hashes": [
+      {
+        "haloSha256": "cdc5beef2e2f77c285803ebea393b51109948a41ee1324e69260ce323439f0bd",
+        "geometrySha256": "6a7641b41d23c03715c4e6499a864ea3904e8b25cf626656d1a3ca9c9227d85f"
+      },
+      {
+        "haloSha256": "c65b4cad841aa3deca77ed95e25fe29a058df5321f2a6beb6d520028dc52b925",
+        "geometrySha256": "7f156698f86559b7996453297960f6e6a25f6f70ab50bbb5bc35d327e1d46a25"
+      },
+      {
+        "haloSha256": "dcaa65dc596d5f054c1fce073df102bf9243bf6f14987110d81bf21a2d380fbb",
+        "geometrySha256": "38ebe33983354c3a0f6f898a8e3d1edd8000a98a6d771260eb726aeb9115fc8c"
+      },
+      {
+        "haloSha256": "abdf6ef3bf0bd284a61914dd35d70f0c12ba9ad12b013b5b9ee7a1fce3e08614",
+        "geometrySha256": "c7be1c83d389e1bde3edb313d38590dce128f64e98ba390deda7ec47e43e71a6"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "solid-16",
+    "block": 2,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      6,
+      32754,
+      4,
+      4
+    ],
+    "buildMs": 0.3211000000000013,
+    "lookupMs": 0.02420000000000755,
+    "scanMs": 0.7112999999999943,
+    "editMs": [
+      0.004599999999982174,
+      0.0024999999999977263,
+      0.0009000000000014552,
+      0.0004999999999881766,
+      0.0004000000000132786,
+      0.0004999999999881766,
+      0.0003999999999848569,
+      0.0004000000000132786,
+      0.0003999999999848569,
+      0.0003999999999848569
+    ],
+    "haloMs": [
+      0.09219999999999118,
+      0.10429999999999495,
+      0.09530000000000882,
+      0.1133999999999844
+    ],
+    "meshMs": [
+      0.8962999999999965,
+      0.5841000000000065,
+      0.5606999999999971,
+      0.6596999999999866
+    ],
+    "retainedBeforeEditsBytes": 8,
+    "retainedAfterEditsBytes": 8198,
+    "lookup": 524800,
+    "serializedBeforeEditsBytes": 24,
+    "conversionInputBytes": 32768,
+    "worldSha256": "02d5cb373cd34eec42f092d088b47845955f35634728df04f6a7a624bc3e9b18",
+    "hashes": [
+      {
+        "haloSha256": "cdc5beef2e2f77c285803ebea393b51109948a41ee1324e69260ce323439f0bd",
+        "geometrySha256": "6a7641b41d23c03715c4e6499a864ea3904e8b25cf626656d1a3ca9c9227d85f"
+      },
+      {
+        "haloSha256": "c65b4cad841aa3deca77ed95e25fe29a058df5321f2a6beb6d520028dc52b925",
+        "geometrySha256": "7f156698f86559b7996453297960f6e6a25f6f70ab50bbb5bc35d327e1d46a25"
+      },
+      {
+        "haloSha256": "dcaa65dc596d5f054c1fce073df102bf9243bf6f14987110d81bf21a2d380fbb",
+        "geometrySha256": "38ebe33983354c3a0f6f898a8e3d1edd8000a98a6d771260eb726aeb9115fc8c"
+      },
+      {
+        "haloSha256": "abdf6ef3bf0bd284a61914dd35d70f0c12ba9ad12b013b5b9ee7a1fce3e08614",
+        "geometrySha256": "c7be1c83d389e1bde3edb313d38590dce128f64e98ba390deda7ec47e43e71a6"
+      }
+    ],
+    "before": [
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 8193,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "uniform",
+        "payloadBytes": 1,
+        "backingStoreBytes": 0,
+        "serializedBytes": 3,
+        "capacityPeakBytes": 4097,
+        "allocatedBytes": 4097,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-16",
+    "block": 0,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      14785,
+      11837,
+      2050,
+      4096
+    ],
+    "buildMs": null,
+    "lookupMs": 0.025200000000012324,
+    "scanMs": 0.3429000000000144,
+    "editMs": [
+      0.009399999999999409,
+      0.004300000000000637,
+      0.007699999999999818,
+      0.0023999999999944066,
+      0.003500000000002501,
+      0.0027999999999792635,
+      0.00190000000000623,
+      0.0027000000000043656,
+      0.0006000000000199179,
+      0.002900000000011005
+    ],
+    "haloMs": [
+      0.030100000000004457,
+      0.028500000000008185,
+      0.027699999999981628,
+      0.028699999999986403
+    ],
+    "meshMs": [
+      1.4902999999999906,
+      1.5521999999999991,
+      1.4712000000000103,
+      0.8278999999999996
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 546320,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "32d7f8e4c4a717c5b984e0f65df5daed2c127d018a61e22f433c620c13e8f753",
+    "hashes": [
+      {
+        "haloSha256": "96f0d5c2338c8cf0b6ab5d2114caf3f1b5d126874e60515b0a3d1e29cbf9114c",
+        "geometrySha256": "7bde6dac97f4a0e50791ad137e8b52706114317b7ab0157610cbc13c080173d5"
+      },
+      {
+        "haloSha256": "efc913fba735f9173bf5e6d48a596c893ad12a43a6426a7d1aff8aeb94085374",
+        "geometrySha256": "b7ce6265fe427890903f8e3477e49a3142d8b14582d2259735b9da1744bf8ea1"
+      },
+      {
+        "haloSha256": "bcb24a1062aaa9dc7b83f788494e60dafc7cb3218292ac2655d96311c1017fcc",
+        "geometrySha256": "a15b69c48928bf0be5cfe09e990fa500f7fec0149438ef96e7b7a9541be7807a"
+      },
+      {
+        "haloSha256": "b20e43ba3ba45c4946bcea5c4e943372931a6eb890534cd0f5eea1861c5dbf09",
+        "geometrySha256": "2c11e117463a4dca4b81520974587e5bc95f3d90c3acdc11683c0b0ee1754226"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-16",
+    "block": 0,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      14785,
+      11837,
+      2050,
+      4096
+    ],
+    "buildMs": 0.34199999999998454,
+    "lookupMs": 0.025400000000018963,
+    "scanMs": 0.7571000000000083,
+    "editMs": [
+      0.0030999999999892225,
+      0.003199999999992542,
+      0.0010999999999796728,
+      0.0004000000000132786,
+      0.0030000000000143245,
+      0.0004000000000132786,
+      0.0003999999999848569,
+      0.0005999999999914962,
+      0.00030000000000995897,
+      0.0004000000000132786
+    ],
+    "haloMs": [
+      0.09530000000000882,
+      0.10240000000001714,
+      0.102800000000002,
+      0.09680000000000177
+    ],
+    "meshMs": [
+      0.7592999999999961,
+      1.5404999999999802,
+      1.356800000000021,
+      1.6547000000000196
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 546320,
+    "serializedBeforeEditsBytes": 32784,
+    "conversionInputBytes": 32768,
+    "worldSha256": "32d7f8e4c4a717c5b984e0f65df5daed2c127d018a61e22f433c620c13e8f753",
+    "hashes": [
+      {
+        "haloSha256": "96f0d5c2338c8cf0b6ab5d2114caf3f1b5d126874e60515b0a3d1e29cbf9114c",
+        "geometrySha256": "7bde6dac97f4a0e50791ad137e8b52706114317b7ab0157610cbc13c080173d5"
+      },
+      {
+        "haloSha256": "efc913fba735f9173bf5e6d48a596c893ad12a43a6426a7d1aff8aeb94085374",
+        "geometrySha256": "b7ce6265fe427890903f8e3477e49a3142d8b14582d2259735b9da1744bf8ea1"
+      },
+      {
+        "haloSha256": "bcb24a1062aaa9dc7b83f788494e60dafc7cb3218292ac2655d96311c1017fcc",
+        "geometrySha256": "a15b69c48928bf0be5cfe09e990fa500f7fec0149438ef96e7b7a9541be7807a"
+      },
+      {
+        "haloSha256": "b20e43ba3ba45c4946bcea5c4e943372931a6eb890534cd0f5eea1861c5dbf09",
+        "geometrySha256": "2c11e117463a4dca4b81520974587e5bc95f3d90c3acdc11683c0b0ee1754226"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-16",
+    "block": 1,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      14785,
+      11837,
+      2050,
+      4096
+    ],
+    "buildMs": 0.3399000000000001,
+    "lookupMs": 0.02420000000000755,
+    "scanMs": 0.7769000000000119,
+    "editMs": [
+      0.0018999999999778083,
+      0.0014000000000180535,
+      0.0007999999999981355,
+      0.0004999999999881766,
+      0.0006000000000199179,
+      0.0004000000000132786,
+      0.0003999999999848569,
+      0.0004999999999881766,
+      0.0004000000000132786,
+      0.0005000000000165983
+    ],
+    "haloMs": [
+      0.09409999999999741,
+      0.10070000000001755,
+      0.10609999999999786,
+      0.11249999999998295
+    ],
+    "meshMs": [
+      0.7750999999999806,
+      0.8747000000000185,
+      0.8460999999999785,
+      0.9561999999999955
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 546320,
+    "serializedBeforeEditsBytes": 32784,
+    "conversionInputBytes": 32768,
+    "worldSha256": "32d7f8e4c4a717c5b984e0f65df5daed2c127d018a61e22f433c620c13e8f753",
+    "hashes": [
+      {
+        "haloSha256": "96f0d5c2338c8cf0b6ab5d2114caf3f1b5d126874e60515b0a3d1e29cbf9114c",
+        "geometrySha256": "7bde6dac97f4a0e50791ad137e8b52706114317b7ab0157610cbc13c080173d5"
+      },
+      {
+        "haloSha256": "efc913fba735f9173bf5e6d48a596c893ad12a43a6426a7d1aff8aeb94085374",
+        "geometrySha256": "b7ce6265fe427890903f8e3477e49a3142d8b14582d2259735b9da1744bf8ea1"
+      },
+      {
+        "haloSha256": "bcb24a1062aaa9dc7b83f788494e60dafc7cb3218292ac2655d96311c1017fcc",
+        "geometrySha256": "a15b69c48928bf0be5cfe09e990fa500f7fec0149438ef96e7b7a9541be7807a"
+      },
+      {
+        "haloSha256": "b20e43ba3ba45c4946bcea5c4e943372931a6eb890534cd0f5eea1861c5dbf09",
+        "geometrySha256": "2c11e117463a4dca4b81520974587e5bc95f3d90c3acdc11683c0b0ee1754226"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-16",
+    "block": 1,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      14785,
+      11837,
+      2050,
+      4096
+    ],
+    "buildMs": null,
+    "lookupMs": 0.011699999999990496,
+    "scanMs": 0.3453000000000088,
+    "editMs": [
+      0.011899999999997135,
+      0.006400000000013506,
+      0.00929999999999609,
+      0.0027000000000043656,
+      0.003199999999992542,
+      0.002699999999975944,
+      0.0021000000000128694,
+      0.0027000000000043656,
+      0.0007999999999981355,
+      0.0028000000000076852
+    ],
+    "haloMs": [
+      0.03289999999998372,
+      0.03280000000000882,
+      0.02740000000000009,
+      0.029799999999994498
+    ],
+    "meshMs": [
+      0.8127000000000066,
+      1.366800000000012,
+      0.8258000000000152,
+      0.834699999999998
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 546320,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "32d7f8e4c4a717c5b984e0f65df5daed2c127d018a61e22f433c620c13e8f753",
+    "hashes": [
+      {
+        "haloSha256": "96f0d5c2338c8cf0b6ab5d2114caf3f1b5d126874e60515b0a3d1e29cbf9114c",
+        "geometrySha256": "7bde6dac97f4a0e50791ad137e8b52706114317b7ab0157610cbc13c080173d5"
+      },
+      {
+        "haloSha256": "efc913fba735f9173bf5e6d48a596c893ad12a43a6426a7d1aff8aeb94085374",
+        "geometrySha256": "b7ce6265fe427890903f8e3477e49a3142d8b14582d2259735b9da1744bf8ea1"
+      },
+      {
+        "haloSha256": "bcb24a1062aaa9dc7b83f788494e60dafc7cb3218292ac2655d96311c1017fcc",
+        "geometrySha256": "a15b69c48928bf0be5cfe09e990fa500f7fec0149438ef96e7b7a9541be7807a"
+      },
+      {
+        "haloSha256": "b20e43ba3ba45c4946bcea5c4e943372931a6eb890534cd0f5eea1861c5dbf09",
+        "geometrySha256": "2c11e117463a4dca4b81520974587e5bc95f3d90c3acdc11683c0b0ee1754226"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-16",
+    "block": 2,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      14785,
+      11837,
+      2050,
+      4096
+    ],
+    "buildMs": null,
+    "lookupMs": 0.011899999999997135,
+    "scanMs": 0.31799999999998363,
+    "editMs": [
+      0.011899999999997135,
+      0.014499999999998181,
+      0.007800000000003138,
+      0.0027000000000043656,
+      0.003500000000002501,
+      0.003299999999995862,
+      0.002299999999991087,
+      0.002999999999985903,
+      0.0007999999999981355,
+      0.0027999999999792635
+    ],
+    "haloMs": [
+      0.02930000000000632,
+      0.028799999999989723,
+      0.03190000000000737,
+      0.02960000000001628
+    ],
+    "meshMs": [
+      0.8160000000000025,
+      0.9044000000000096,
+      1.2623000000000104,
+      1.0577000000000112
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 546320,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "32d7f8e4c4a717c5b984e0f65df5daed2c127d018a61e22f433c620c13e8f753",
+    "hashes": [
+      {
+        "haloSha256": "96f0d5c2338c8cf0b6ab5d2114caf3f1b5d126874e60515b0a3d1e29cbf9114c",
+        "geometrySha256": "7bde6dac97f4a0e50791ad137e8b52706114317b7ab0157610cbc13c080173d5"
+      },
+      {
+        "haloSha256": "efc913fba735f9173bf5e6d48a596c893ad12a43a6426a7d1aff8aeb94085374",
+        "geometrySha256": "b7ce6265fe427890903f8e3477e49a3142d8b14582d2259735b9da1744bf8ea1"
+      },
+      {
+        "haloSha256": "bcb24a1062aaa9dc7b83f788494e60dafc7cb3218292ac2655d96311c1017fcc",
+        "geometrySha256": "a15b69c48928bf0be5cfe09e990fa500f7fec0149438ef96e7b7a9541be7807a"
+      },
+      {
+        "haloSha256": "b20e43ba3ba45c4946bcea5c4e943372931a6eb890534cd0f5eea1861c5dbf09",
+        "geometrySha256": "2c11e117463a4dca4b81520974587e5bc95f3d90c3acdc11683c0b0ee1754226"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-16",
+    "block": 2,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      14785,
+      11837,
+      2050,
+      4096
+    ],
+    "buildMs": 0.355700000000013,
+    "lookupMs": 0.02420000000000755,
+    "scanMs": 0.672300000000007,
+    "editMs": [
+      0.002900000000011005,
+      0.004099999999993997,
+      0.0011999999999829924,
+      0.0006000000000199179,
+      0.0004999999999881766,
+      0.0004000000000132786,
+      0.0004000000000132786,
+      0.00029999999998153726,
+      0.00029999999998153726,
+      0.00029999999998153726
+    ],
+    "haloMs": [
+      0.09239999999999782,
+      0.09759999999999991,
+      0.09279999999995425,
+      0.10129999999998063
+    ],
+    "meshMs": [
+      0.8492999999999711,
+      0.8943999999999619,
+      0.7275999999999954,
+      0.84050000000002
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 546320,
+    "serializedBeforeEditsBytes": 32784,
+    "conversionInputBytes": 32768,
+    "worldSha256": "32d7f8e4c4a717c5b984e0f65df5daed2c127d018a61e22f433c620c13e8f753",
+    "hashes": [
+      {
+        "haloSha256": "96f0d5c2338c8cf0b6ab5d2114caf3f1b5d126874e60515b0a3d1e29cbf9114c",
+        "geometrySha256": "7bde6dac97f4a0e50791ad137e8b52706114317b7ab0157610cbc13c080173d5"
+      },
+      {
+        "haloSha256": "efc913fba735f9173bf5e6d48a596c893ad12a43a6426a7d1aff8aeb94085374",
+        "geometrySha256": "b7ce6265fe427890903f8e3477e49a3142d8b14582d2259735b9da1744bf8ea1"
+      },
+      {
+        "haloSha256": "bcb24a1062aaa9dc7b83f788494e60dafc7cb3218292ac2655d96311c1017fcc",
+        "geometrySha256": "a15b69c48928bf0be5cfe09e990fa500f7fec0149438ef96e7b7a9541be7807a"
+      },
+      {
+        "haloSha256": "b20e43ba3ba45c4946bcea5c4e943372931a6eb890534cd0f5eea1861c5dbf09",
+        "geometrySha256": "2c11e117463a4dca4b81520974587e5bc95f3d90c3acdc11683c0b0ee1754226"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "checkerboard-16",
+    "block": 0,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      16380,
+      16380,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.011000000000024102,
+    "scanMs": 0.30410000000000537,
+    "editMs": [
+      0.007900000000006457,
+      0.02090000000004011,
+      0.002800000000036107,
+      0.0018999999999778083,
+      0.0018000000000029104,
+      0.002299999999991087,
+      0.0013999999999896318,
+      0.0018999999999778083,
+      0.002100000000041291,
+      0.0009000000000014552
+    ],
+    "haloMs": [
+      0.028300000000001546,
+      0.035399999999981446,
+      0.041099999999971715,
+      0.03550000000001319
+    ],
+    "meshMs": [
+      9.46550000000002,
+      10.043900000000008,
+      8.857199999999978,
+      8.552500000000009
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 262656,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "466037949e39c1210b89ae200861b84bc95d2c14c46fdf678e935282d913632c",
+    "hashes": [
+      {
+        "haloSha256": "27d2a14794540008f4adacfbc52435e2c38f74a6db04fce3d0ba6df975ba8e03",
+        "geometrySha256": "a47f41ca020df133b6b2d921b18e4a1374efbaf8a8409c6a642dbbd390cade49"
+      },
+      {
+        "haloSha256": "1440a05033fb74ee5c9103b99cb2a173911973929b6c3172a1c7e29e02b3ace0",
+        "geometrySha256": "0129f1083bfc28806ccc260c8ce8d41f725e85a169b29a833adaabbac5d1ba29"
+      },
+      {
+        "haloSha256": "9460a3bbf0e077b4227133f8ea59264ab425faef01dad3e3bb5a7d9e8b111397",
+        "geometrySha256": "22e7e7567b8258d06a0f5cb7ffe6be9e86b3d515e1e207a4e2083953cf33c19c"
+      },
+      {
+        "haloSha256": "5944e2361195e9191acdace9f8fd2d817c1a18498abfaa65111aa08bd86b5ff0",
+        "geometrySha256": "2949ed512991b4e60a2c2e69a8235e1ea809e310c77babd2843a94a30e5ca724"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "checkerboard-16",
+    "block": 0,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      16380,
+      16380,
+      4,
+      4
+    ],
+    "buildMs": 0.4353999999999587,
+    "lookupMs": 0.025500000000022283,
+    "scanMs": 0.9533999999999878,
+    "editMs": [
+      0.004899999999963711,
+      0.009600000000091313,
+      0.0009000000000014552,
+      0.0008000000000265572,
+      0.0005999999999630745,
+      0.0007000000000516593,
+      0.0004999999999881766,
+      0.0004000000000132786,
+      0.0004999999999881766,
+      0.0004000000000132786
+    ],
+    "haloMs": [
+      0.09769999999997481,
+      0.11750000000000682,
+      0.10719999999992069,
+      0.12979999999993197
+    ],
+    "meshMs": [
+      9.193600000000004,
+      9.627900000000011,
+      9.163099999999986,
+      10.093900000000076
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 262656,
+    "serializedBeforeEditsBytes": 32784,
+    "conversionInputBytes": 32768,
+    "worldSha256": "466037949e39c1210b89ae200861b84bc95d2c14c46fdf678e935282d913632c",
+    "hashes": [
+      {
+        "haloSha256": "27d2a14794540008f4adacfbc52435e2c38f74a6db04fce3d0ba6df975ba8e03",
+        "geometrySha256": "a47f41ca020df133b6b2d921b18e4a1374efbaf8a8409c6a642dbbd390cade49"
+      },
+      {
+        "haloSha256": "1440a05033fb74ee5c9103b99cb2a173911973929b6c3172a1c7e29e02b3ace0",
+        "geometrySha256": "0129f1083bfc28806ccc260c8ce8d41f725e85a169b29a833adaabbac5d1ba29"
+      },
+      {
+        "haloSha256": "9460a3bbf0e077b4227133f8ea59264ab425faef01dad3e3bb5a7d9e8b111397",
+        "geometrySha256": "22e7e7567b8258d06a0f5cb7ffe6be9e86b3d515e1e207a4e2083953cf33c19c"
+      },
+      {
+        "haloSha256": "5944e2361195e9191acdace9f8fd2d817c1a18498abfaa65111aa08bd86b5ff0",
+        "geometrySha256": "2949ed512991b4e60a2c2e69a8235e1ea809e310c77babd2843a94a30e5ca724"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 10,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 4,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "checkerboard-16",
+    "block": 1,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      16380,
+      16380,
+      4,
+      4
+    ],
+    "buildMs": 0.4235000000001037,
+    "lookupMs": 0.04750000000001364,
+    "scanMs": 0.748299999999972,
+    "editMs": [
+      0.00329999999996744,
+      0.00879999999995107,
+      0.0007000000000516593,
+      0.0005999999999630745,
+      0.0004000000000132786,
+      0.0004000000000132786,
+      0.0004000000000132786,
+      0.0004000000000132786,
+      0.0004999999999881766,
+      0.0003000000000383807
+    ],
+    "haloMs": [
+      0.09769999999991796,
+      0.10220000000003893,
+      0.1028999999999769,
+      0.11239999999997963
+    ],
+    "meshMs": [
+      11.297599999999989,
+      8.746099999999956,
+      9.896200000000022,
+      9.874599999999987
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 262656,
+    "serializedBeforeEditsBytes": 32784,
+    "conversionInputBytes": 32768,
+    "worldSha256": "466037949e39c1210b89ae200861b84bc95d2c14c46fdf678e935282d913632c",
+    "hashes": [
+      {
+        "haloSha256": "27d2a14794540008f4adacfbc52435e2c38f74a6db04fce3d0ba6df975ba8e03",
+        "geometrySha256": "a47f41ca020df133b6b2d921b18e4a1374efbaf8a8409c6a642dbbd390cade49"
+      },
+      {
+        "haloSha256": "1440a05033fb74ee5c9103b99cb2a173911973929b6c3172a1c7e29e02b3ace0",
+        "geometrySha256": "0129f1083bfc28806ccc260c8ce8d41f725e85a169b29a833adaabbac5d1ba29"
+      },
+      {
+        "haloSha256": "9460a3bbf0e077b4227133f8ea59264ab425faef01dad3e3bb5a7d9e8b111397",
+        "geometrySha256": "22e7e7567b8258d06a0f5cb7ffe6be9e86b3d515e1e207a4e2083953cf33c19c"
+      },
+      {
+        "haloSha256": "5944e2361195e9191acdace9f8fd2d817c1a18498abfaa65111aa08bd86b5ff0",
+        "geometrySha256": "2949ed512991b4e60a2c2e69a8235e1ea809e310c77babd2843a94a30e5ca724"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 10,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 4,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "checkerboard-16",
+    "block": 1,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      16380,
+      16380,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.010999999999967258,
+    "scanMs": 0.30570000000000164,
+    "editMs": [
+      0.007799999999974716,
+      0.01890000000003056,
+      0.002299999999991087,
+      0.0018999999999778083,
+      0.0016000000000531145,
+      0.0009999999999763531,
+      0.0018000000000029104,
+      0.0018999999999778083,
+      0.0018000000000029104,
+      0.0012000000000398359
+    ],
+    "haloMs": [
+      0.02800000000002001,
+      0.03780000000006112,
+      0.0364999999999327,
+      0.037900000000036016
+    ],
+    "meshMs": [
+      10.070900000000051,
+      9.649000000000001,
+      9.792299999999955,
+      10.014200000000073
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 262656,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "466037949e39c1210b89ae200861b84bc95d2c14c46fdf678e935282d913632c",
+    "hashes": [
+      {
+        "haloSha256": "27d2a14794540008f4adacfbc52435e2c38f74a6db04fce3d0ba6df975ba8e03",
+        "geometrySha256": "a47f41ca020df133b6b2d921b18e4a1374efbaf8a8409c6a642dbbd390cade49"
+      },
+      {
+        "haloSha256": "1440a05033fb74ee5c9103b99cb2a173911973929b6c3172a1c7e29e02b3ace0",
+        "geometrySha256": "0129f1083bfc28806ccc260c8ce8d41f725e85a169b29a833adaabbac5d1ba29"
+      },
+      {
+        "haloSha256": "9460a3bbf0e077b4227133f8ea59264ab425faef01dad3e3bb5a7d9e8b111397",
+        "geometrySha256": "22e7e7567b8258d06a0f5cb7ffe6be9e86b3d515e1e207a4e2083953cf33c19c"
+      },
+      {
+        "haloSha256": "5944e2361195e9191acdace9f8fd2d817c1a18498abfaa65111aa08bd86b5ff0",
+        "geometrySha256": "2949ed512991b4e60a2c2e69a8235e1ea809e310c77babd2843a94a30e5ca724"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "checkerboard-16",
+    "block": 2,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      16380,
+      16380,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.011999999999943611,
+    "scanMs": 0.7862999999999829,
+    "editMs": [
+      0.008600000000001273,
+      0.013900000000035106,
+      0.002200000000016189,
+      0.0015999999999394277,
+      0.0009999999999763531,
+      0.0009000000000014552,
+      0.0012000000000398359,
+      0.001099999999951251,
+      0.0009000000000014552,
+      0.0009000000000014552
+    ],
+    "haloMs": [
+      0.028800000000046566,
+      0.03380000000004202,
+      0.032999999999901775,
+      0.04290000000003147
+    ],
+    "meshMs": [
+      8.854400000000055,
+      17.517700000000104,
+      10.8673,
+      15.212099999999964
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 262656,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "466037949e39c1210b89ae200861b84bc95d2c14c46fdf678e935282d913632c",
+    "hashes": [
+      {
+        "haloSha256": "27d2a14794540008f4adacfbc52435e2c38f74a6db04fce3d0ba6df975ba8e03",
+        "geometrySha256": "a47f41ca020df133b6b2d921b18e4a1374efbaf8a8409c6a642dbbd390cade49"
+      },
+      {
+        "haloSha256": "1440a05033fb74ee5c9103b99cb2a173911973929b6c3172a1c7e29e02b3ace0",
+        "geometrySha256": "0129f1083bfc28806ccc260c8ce8d41f725e85a169b29a833adaabbac5d1ba29"
+      },
+      {
+        "haloSha256": "9460a3bbf0e077b4227133f8ea59264ab425faef01dad3e3bb5a7d9e8b111397",
+        "geometrySha256": "22e7e7567b8258d06a0f5cb7ffe6be9e86b3d515e1e207a4e2083953cf33c19c"
+      },
+      {
+        "haloSha256": "5944e2361195e9191acdace9f8fd2d817c1a18498abfaa65111aa08bd86b5ff0",
+        "geometrySha256": "2949ed512991b4e60a2c2e69a8235e1ea809e310c77babd2843a94a30e5ca724"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "checkerboard-16",
+    "block": 2,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 16,
+    "chunks": 8,
+    "materialHistogram": [
+      16380,
+      16380,
+      4,
+      4
+    ],
+    "buildMs": 1.039299999999912,
+    "lookupMs": 0.19249999999999545,
+    "scanMs": 0.7211000000000922,
+    "editMs": [
+      0.004400000000032378,
+      0.010200000000054388,
+      0.0009000000000014552,
+      0.0006000000000767614,
+      0.0004999999999881766,
+      0.0004999999999881766,
+      0.0004999999999881766,
+      0.0005000000001018634,
+      0.0004999999999881766,
+      0.0006999999999379725
+    ],
+    "haloMs": [
+      0.5844000000000733,
+      0.3104999999999336,
+      0.24630000000001928,
+      0.40449999999998454
+    ],
+    "meshMs": [
+      10.482700000000023,
+      9.069299999999998,
+      9.316100000000006,
+      9.82809999999995
+    ],
+    "retainedBeforeEditsBytes": 32768,
+    "retainedAfterEditsBytes": 32768,
+    "lookup": 262656,
+    "serializedBeforeEditsBytes": 32784,
+    "conversionInputBytes": 32768,
+    "worldSha256": "466037949e39c1210b89ae200861b84bc95d2c14c46fdf678e935282d913632c",
+    "hashes": [
+      {
+        "haloSha256": "27d2a14794540008f4adacfbc52435e2c38f74a6db04fce3d0ba6df975ba8e03",
+        "geometrySha256": "a47f41ca020df133b6b2d921b18e4a1374efbaf8a8409c6a642dbbd390cade49"
+      },
+      {
+        "haloSha256": "1440a05033fb74ee5c9103b99cb2a173911973929b6c3172a1c7e29e02b3ace0",
+        "geometrySha256": "0129f1083bfc28806ccc260c8ce8d41f725e85a169b29a833adaabbac5d1ba29"
+      },
+      {
+        "haloSha256": "9460a3bbf0e077b4227133f8ea59264ab425faef01dad3e3bb5a7d9e8b111397",
+        "geometrySha256": "22e7e7567b8258d06a0f5cb7ffe6be9e86b3d515e1e207a4e2083953cf33c19c"
+      },
+      {
+        "haloSha256": "5944e2361195e9191acdace9f8fd2d817c1a18498abfaa65111aa08bd86b5ff0",
+        "geometrySha256": "2949ed512991b4e60a2c2e69a8235e1ea809e310c77babd2843a94a30e5ca724"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 10,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 4,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 4096,
+        "allocatedBytes": 4096,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-32",
+    "block": 0,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      129117,
+      108443,
+      8196,
+      16388
+    ],
+    "buildMs": null,
+    "lookupMs": 0.014599999999973079,
+    "scanMs": 2.736799999999903,
+    "editMs": [
+      0.008900000000039654,
+      0.0050999999999703505,
+      0.007099999999923057,
+      0.0018000000000029104,
+      0.0013000000000147338,
+      0.0003000000000383807,
+      0.001099999999951251,
+      0.001099999999951251,
+      0.0009000000000014552,
+      0.0004000000000132786
+    ],
+    "haloMs": [
+      0.227800000000002,
+      0.21529999999995653,
+      0.18019999999989977,
+      0.2054000000000542
+    ],
+    "meshMs": [
+      7.3950000000000955,
+      8.97020000000009,
+      6.2509000000000015,
+      7.970299999999952
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 362136,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "cfa86eb2ba96a1f8b962e25ed85a546e2d0f37187f7cbc980f132f1725d2f65d",
+    "hashes": [
+      {
+        "haloSha256": "f7a1570c96f1e05804fd1aac5cd2a61d421edd7d7d2d0285c45f43725ec4adf9",
+        "geometrySha256": "cd46299f55fe11c9966d583a0e8c9c4b56591449ad39009ab0cdc3a14250aa12"
+      },
+      {
+        "haloSha256": "f0850f061ef7987072f7023b69b801cede9f9f6f1e934c86ae470c49949f283b",
+        "geometrySha256": "d6ae423bcb3c057c515696fc4eab084532ab103d1768b79860d754622bb5a47f"
+      },
+      {
+        "haloSha256": "82af73f12598ef8dfafbe42654d2946fed0836af381f7313fac19a17a0fb7a17",
+        "geometrySha256": "2f979855f165a434e1e37fe38cbf76cf81b5cd7cf05ff21663fcb3ae88f989c4"
+      },
+      {
+        "haloSha256": "15825b0ab1c0d9244a16e5c3a126234092302d233618415945a68675d087b3c5",
+        "geometrySha256": "dd5f1fd0661ca2a481feff9d448a50fbc5a0c55b71c6228e548d2a18d9927eb8"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-32",
+    "block": 0,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      129117,
+      108443,
+      8196,
+      16388
+    ],
+    "buildMs": 3.802500000000009,
+    "lookupMs": 0.027000000000043656,
+    "scanMs": 5.600500000000011,
+    "editMs": [
+      0.005999999999971806,
+      0.008699999999862484,
+      0.0015000000000782165,
+      0.0005999999998493877,
+      0.0005999999998493877,
+      0.0005000000001018634,
+      0.0005000000001018634,
+      0.0004999999998744897,
+      0.0004999999998744897,
+      0.00040000000012696546
+    ],
+    "haloMs": [
+      0.6204000000000178,
+      0.6022000000000389,
+      0.6142999999999574,
+      0.6195000000000164
+    ],
+    "meshMs": [
+      7.463199999999915,
+      8.141000000000076,
+      8.565499999999929,
+      6.613499999999931
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 362136,
+    "serializedBeforeEditsBytes": 262160,
+    "conversionInputBytes": 262144,
+    "worldSha256": "cfa86eb2ba96a1f8b962e25ed85a546e2d0f37187f7cbc980f132f1725d2f65d",
+    "hashes": [
+      {
+        "haloSha256": "f7a1570c96f1e05804fd1aac5cd2a61d421edd7d7d2d0285c45f43725ec4adf9",
+        "geometrySha256": "cd46299f55fe11c9966d583a0e8c9c4b56591449ad39009ab0cdc3a14250aa12"
+      },
+      {
+        "haloSha256": "f0850f061ef7987072f7023b69b801cede9f9f6f1e934c86ae470c49949f283b",
+        "geometrySha256": "d6ae423bcb3c057c515696fc4eab084532ab103d1768b79860d754622bb5a47f"
+      },
+      {
+        "haloSha256": "82af73f12598ef8dfafbe42654d2946fed0836af381f7313fac19a17a0fb7a17",
+        "geometrySha256": "2f979855f165a434e1e37fe38cbf76cf81b5cd7cf05ff21663fcb3ae88f989c4"
+      },
+      {
+        "haloSha256": "15825b0ab1c0d9244a16e5c3a126234092302d233618415945a68675d087b3c5",
+        "geometrySha256": "dd5f1fd0661ca2a481feff9d448a50fbc5a0c55b71c6228e548d2a18d9927eb8"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 6,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-32",
+    "block": 1,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      129117,
+      108443,
+      8196,
+      16388
+    ],
+    "buildMs": 3.697400000000016,
+    "lookupMs": 0.03279999999995198,
+    "scanMs": 5.75240000000008,
+    "editMs": [
+      0.005100000000084037,
+      0.009999999999990905,
+      0.0018000000000029104,
+      0.0007000000000516593,
+      0.0005000000001018634,
+      0.0006000000000767614,
+      0.0004999999998744897,
+      0.0005000000001018634,
+      0.00040000000012696546,
+      0.0003999999998995918
+    ],
+    "haloMs": [
+      0.7066999999999553,
+      0.7195999999999003,
+      0.716899999999896,
+      0.6845000000000709
+    ],
+    "meshMs": [
+      8.480999999999995,
+      8.636899999999969,
+      7.255899999999883,
+      8.978900000000067
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 362136,
+    "serializedBeforeEditsBytes": 262160,
+    "conversionInputBytes": 262144,
+    "worldSha256": "cfa86eb2ba96a1f8b962e25ed85a546e2d0f37187f7cbc980f132f1725d2f65d",
+    "hashes": [
+      {
+        "haloSha256": "f7a1570c96f1e05804fd1aac5cd2a61d421edd7d7d2d0285c45f43725ec4adf9",
+        "geometrySha256": "cd46299f55fe11c9966d583a0e8c9c4b56591449ad39009ab0cdc3a14250aa12"
+      },
+      {
+        "haloSha256": "f0850f061ef7987072f7023b69b801cede9f9f6f1e934c86ae470c49949f283b",
+        "geometrySha256": "d6ae423bcb3c057c515696fc4eab084532ab103d1768b79860d754622bb5a47f"
+      },
+      {
+        "haloSha256": "82af73f12598ef8dfafbe42654d2946fed0836af381f7313fac19a17a0fb7a17",
+        "geometrySha256": "2f979855f165a434e1e37fe38cbf76cf81b5cd7cf05ff21663fcb3ae88f989c4"
+      },
+      {
+        "haloSha256": "15825b0ab1c0d9244a16e5c3a126234092302d233618415945a68675d087b3c5",
+        "geometrySha256": "dd5f1fd0661ca2a481feff9d448a50fbc5a0c55b71c6228e548d2a18d9927eb8"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 6,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-32",
+    "block": 1,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      129117,
+      108443,
+      8196,
+      16388
+    ],
+    "buildMs": null,
+    "lookupMs": 0.01340000000004693,
+    "scanMs": 2.4942000000000917,
+    "editMs": [
+      0.009999999999990905,
+      0.006699999999909778,
+      0.008499999999912689,
+      0.0018999999999778083,
+      0.001299999999901047,
+      0.0005000000001018634,
+      0.0009999999999763531,
+      0.0012000000001535227,
+      0.001299999999901047,
+      0.0003999999998995918
+    ],
+    "haloMs": [
+      0.22229999999990468,
+      0.21039999999993597,
+      0.22299999999995634,
+      0.19509999999991123
+    ],
+    "meshMs": [
+      6.740700000000061,
+      8.206899999999905,
+      7.833700000000135,
+      8.892200000000003
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 362136,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "cfa86eb2ba96a1f8b962e25ed85a546e2d0f37187f7cbc980f132f1725d2f65d",
+    "hashes": [
+      {
+        "haloSha256": "f7a1570c96f1e05804fd1aac5cd2a61d421edd7d7d2d0285c45f43725ec4adf9",
+        "geometrySha256": "cd46299f55fe11c9966d583a0e8c9c4b56591449ad39009ab0cdc3a14250aa12"
+      },
+      {
+        "haloSha256": "f0850f061ef7987072f7023b69b801cede9f9f6f1e934c86ae470c49949f283b",
+        "geometrySha256": "d6ae423bcb3c057c515696fc4eab084532ab103d1768b79860d754622bb5a47f"
+      },
+      {
+        "haloSha256": "82af73f12598ef8dfafbe42654d2946fed0836af381f7313fac19a17a0fb7a17",
+        "geometrySha256": "2f979855f165a434e1e37fe38cbf76cf81b5cd7cf05ff21663fcb3ae88f989c4"
+      },
+      {
+        "haloSha256": "15825b0ab1c0d9244a16e5c3a126234092302d233618415945a68675d087b3c5",
+        "geometrySha256": "dd5f1fd0661ca2a481feff9d448a50fbc5a0c55b71c6228e548d2a18d9927eb8"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-32",
+    "block": 2,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      129117,
+      108443,
+      8196,
+      16388
+    ],
+    "buildMs": null,
+    "lookupMs": 0.01319999999986976,
+    "scanMs": 2.8794000000000324,
+    "editMs": [
+      0.009600000000091313,
+      0.00959999999986394,
+      0.027700000000095315,
+      0.0019999999999527063,
+      0.0014000000001033186,
+      0.0006000000000767614,
+      0.0013000000001284207,
+      0.001299999999901047,
+      0.0009999999999763531,
+      0.0004999999998744897
+    ],
+    "haloMs": [
+      0.1934000000001106,
+      0.19180000000005748,
+      0.19339999999988322,
+      0.203899999999976
+    ],
+    "meshMs": [
+      8.7025000000001,
+      6.83439999999996,
+      7.896900000000187,
+      8.240699999999833
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 362136,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "cfa86eb2ba96a1f8b962e25ed85a546e2d0f37187f7cbc980f132f1725d2f65d",
+    "hashes": [
+      {
+        "haloSha256": "f7a1570c96f1e05804fd1aac5cd2a61d421edd7d7d2d0285c45f43725ec4adf9",
+        "geometrySha256": "cd46299f55fe11c9966d583a0e8c9c4b56591449ad39009ab0cdc3a14250aa12"
+      },
+      {
+        "haloSha256": "f0850f061ef7987072f7023b69b801cede9f9f6f1e934c86ae470c49949f283b",
+        "geometrySha256": "d6ae423bcb3c057c515696fc4eab084532ab103d1768b79860d754622bb5a47f"
+      },
+      {
+        "haloSha256": "82af73f12598ef8dfafbe42654d2946fed0836af381f7313fac19a17a0fb7a17",
+        "geometrySha256": "2f979855f165a434e1e37fe38cbf76cf81b5cd7cf05ff21663fcb3ae88f989c4"
+      },
+      {
+        "haloSha256": "15825b0ab1c0d9244a16e5c3a126234092302d233618415945a68675d087b3c5",
+        "geometrySha256": "dd5f1fd0661ca2a481feff9d448a50fbc5a0c55b71c6228e548d2a18d9927eb8"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "mixed-32",
+    "block": 2,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      129117,
+      108443,
+      8196,
+      16388
+    ],
+    "buildMs": 4.309399999999869,
+    "lookupMs": 0.03040000000009968,
+    "scanMs": 5.712600000000066,
+    "editMs": [
+      0.0061000000000603904,
+      0.006399999999985084,
+      0.0014000000001033186,
+      0.0004999999998744897,
+      0.0003999999998995918,
+      0.00029999999992469384,
+      0.0003999999998995918,
+      0.00040000000012696546,
+      0.00029999999992469384,
+      0.00040000000012696546
+    ],
+    "haloMs": [
+      0.8043999999999869,
+      0.733199999999897,
+      0.7011999999999716,
+      0.725099999999884
+    ],
+    "meshMs": [
+      7.450199999999995,
+      9.019599999999855,
+      6.361400000000003,
+      7.980599999999868
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 362136,
+    "serializedBeforeEditsBytes": 262160,
+    "conversionInputBytes": 262144,
+    "worldSha256": "cfa86eb2ba96a1f8b962e25ed85a546e2d0f37187f7cbc980f132f1725d2f65d",
+    "hashes": [
+      {
+        "haloSha256": "f7a1570c96f1e05804fd1aac5cd2a61d421edd7d7d2d0285c45f43725ec4adf9",
+        "geometrySha256": "cd46299f55fe11c9966d583a0e8c9c4b56591449ad39009ab0cdc3a14250aa12"
+      },
+      {
+        "haloSha256": "f0850f061ef7987072f7023b69b801cede9f9f6f1e934c86ae470c49949f283b",
+        "geometrySha256": "d6ae423bcb3c057c515696fc4eab084532ab103d1768b79860d754622bb5a47f"
+      },
+      {
+        "haloSha256": "82af73f12598ef8dfafbe42654d2946fed0836af381f7313fac19a17a0fb7a17",
+        "geometrySha256": "2f979855f165a434e1e37fe38cbf76cf81b5cd7cf05ff21663fcb3ae88f989c4"
+      },
+      {
+        "haloSha256": "15825b0ab1c0d9244a16e5c3a126234092302d233618415945a68675d087b3c5",
+        "geometrySha256": "dd5f1fd0661ca2a481feff9d448a50fbc5a0c55b71c6228e548d2a18d9927eb8"
+      }
+    ],
+    "before": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 6,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 7,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 32768,
+        "allocatedBytes": 32768,
+        "edits": 0,
+        "transitions": 0
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "sparse-32",
+    "block": 0,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      241786,
+      12160,
+      8194,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.01319999999986976,
+    "scanMs": 2.4866000000001804,
+    "editMs": [
+      0.004699999999957072,
+      0.003000000000156433,
+      0.004000000000132786,
+      0.0014999999998508429,
+      0.0003999999998995918,
+      0.001099999999951251,
+      0.0009999999999763531,
+      0.001199999999926149,
+      0.0003000000001520675,
+      0.0009999999999763531
+    ],
+    "haloMs": [
+      0.19100000000003092,
+      0.18240000000014334,
+      0.17610000000013315,
+      0.1777999999999338
+    ],
+    "meshMs": [
+      1.6394999999999982,
+      1.1411000000000513,
+      1.4694999999999254,
+      1.5777000000000498
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 64712,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "6f5d6be07a36ebf3ab417428bef78825ac5c79826d6b9fef6b6c8eee0e13c5e4",
+    "hashes": [
+      {
+        "haloSha256": "3b46e7bff9e499b7b4a3d2268b693d6a3ed9dfa6440ea7216513cef0b035f656",
+        "geometrySha256": "9e8e0df2757e22356ad0e26707cd316b4533404e2a63a093984074027f391872"
+      },
+      {
+        "haloSha256": "9b0ee707acd82763923c9398ac6d341cf9811ea482d94df3e00fcf237cd17c26",
+        "geometrySha256": "668e292ed93d374074e2b28f1c5349b1c353454ea68fc2677a4202b4e46d5d60"
+      },
+      {
+        "haloSha256": "f03829a204b3c978c04d4e675357b10a847a8a6768cc6968ebb773e6d162aa4b",
+        "geometrySha256": "c9a95462a65da58cb471604677263824173b0e2b2fe63639d47e10ca765137a5"
+      },
+      {
+        "haloSha256": "2fd68624bd6981e5c9a4d898a0368e30765f51081179ab57cbbe56608ee20235",
+        "geometrySha256": "955deaeee90adb083102e4db1c26d3889bcf1fe5f3bd5a075276417aec51b100"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "sparse-32",
+    "block": 0,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      241786,
+      12160,
+      8194,
+      4
+    ],
+    "buildMs": 3.68080000000009,
+    "lookupMs": 0.04980000000000473,
+    "scanMs": 9.176200000000108,
+    "editMs": [
+      0.044399999999996,
+      0.003500000000030923,
+      0.0011000000001786248,
+      0.0004999999998744897,
+      0.0003999999998995918,
+      0.00040000000012696546,
+      0.00029999999992469384,
+      0.0003000000001520675,
+      0.00029999999992469384,
+      0.00029999999992469384
+    ],
+    "haloMs": [
+      1.7630000000001473,
+      0.7238000000002103,
+      0.7081000000000586,
+      0.7175999999999476
+    ],
+    "meshMs": [
+      1.064300000000003,
+      1.138300000000072,
+      1.4874999999999545,
+      1.5797999999999774
+    ],
+    "retainedBeforeEditsBytes": 61056,
+    "retainedAfterEditsBytes": 111904,
+    "lookup": 64712,
+    "serializedBeforeEditsBytes": 61072,
+    "conversionInputBytes": 262144,
+    "worldSha256": "6f5d6be07a36ebf3ab417428bef78825ac5c79826d6b9fef6b6c8eee0e13c5e4",
+    "hashes": [
+      {
+        "haloSha256": "3b46e7bff9e499b7b4a3d2268b693d6a3ed9dfa6440ea7216513cef0b035f656",
+        "geometrySha256": "9e8e0df2757e22356ad0e26707cd316b4533404e2a63a093984074027f391872"
+      },
+      {
+        "haloSha256": "9b0ee707acd82763923c9398ac6d341cf9811ea482d94df3e00fcf237cd17c26",
+        "geometrySha256": "668e292ed93d374074e2b28f1c5349b1c353454ea68fc2677a4202b4e46d5d60"
+      },
+      {
+        "haloSha256": "f03829a204b3c978c04d4e675357b10a847a8a6768cc6968ebb773e6d162aa4b",
+        "geometrySha256": "c9a95462a65da58cb471604677263824173b0e2b2fe63639d47e10ca765137a5"
+      },
+      {
+        "haloSha256": "2fd68624bd6981e5c9a4d898a0368e30765f51081179ab57cbbe56608ee20235",
+        "geometrySha256": "955deaeee90adb083102e4db1c26d3889bcf1fe5f3bd5a075276417aec51b100"
+      }
+    ],
+    "before": [
+      {
+        "mode": "sparse",
+        "payloadBytes": 7200,
+        "backingStoreBytes": 7200,
+        "serializedBytes": 7202,
+        "capacityPeakBytes": 39968,
+        "allocatedBytes": 39968,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7488,
+        "backingStoreBytes": 7488,
+        "serializedBytes": 7490,
+        "capacityPeakBytes": 40256,
+        "allocatedBytes": 40256,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7584,
+        "backingStoreBytes": 7584,
+        "serializedBytes": 7586,
+        "capacityPeakBytes": 40352,
+        "allocatedBytes": 40352,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7968,
+        "backingStoreBytes": 7968,
+        "serializedBytes": 7970,
+        "capacityPeakBytes": 40736,
+        "allocatedBytes": 40736,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 39968,
+        "allocatedBytes": 72736,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 40256,
+        "allocatedBytes": 73024,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7584,
+        "backingStoreBytes": 7584,
+        "serializedBytes": 7586,
+        "capacityPeakBytes": 40352,
+        "allocatedBytes": 40352,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7968,
+        "backingStoreBytes": 7968,
+        "serializedBytes": 7970,
+        "capacityPeakBytes": 40736,
+        "allocatedBytes": 40736,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "sparse-32",
+    "block": 1,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      241786,
+      12160,
+      8194,
+      4
+    ],
+    "buildMs": 3.751899999999978,
+    "lookupMs": 0.04899999999997817,
+    "scanMs": 8.50500000000011,
+    "editMs": [
+      0.039800000000013824,
+      0.0029999999999290594,
+      0.0009999999999763531,
+      0.0006000000000767614,
+      0.0005000000001018634,
+      0.0003999999998995918,
+      0.0005000000001018634,
+      0.00040000000012696546,
+      0.00029999999992469384,
+      0.00029999999992469384
+    ],
+    "haloMs": [
+      0.6970000000001164,
+      0.7067000000001826,
+      0.6861999999998716,
+      2.2360000000001037
+    ],
+    "meshMs": [
+      1.4686000000001513,
+      1.1343999999999141,
+      1.5222999999998592,
+      1.6643000000001393
+    ],
+    "retainedBeforeEditsBytes": 61056,
+    "retainedAfterEditsBytes": 111904,
+    "lookup": 64712,
+    "serializedBeforeEditsBytes": 61072,
+    "conversionInputBytes": 262144,
+    "worldSha256": "6f5d6be07a36ebf3ab417428bef78825ac5c79826d6b9fef6b6c8eee0e13c5e4",
+    "hashes": [
+      {
+        "haloSha256": "3b46e7bff9e499b7b4a3d2268b693d6a3ed9dfa6440ea7216513cef0b035f656",
+        "geometrySha256": "9e8e0df2757e22356ad0e26707cd316b4533404e2a63a093984074027f391872"
+      },
+      {
+        "haloSha256": "9b0ee707acd82763923c9398ac6d341cf9811ea482d94df3e00fcf237cd17c26",
+        "geometrySha256": "668e292ed93d374074e2b28f1c5349b1c353454ea68fc2677a4202b4e46d5d60"
+      },
+      {
+        "haloSha256": "f03829a204b3c978c04d4e675357b10a847a8a6768cc6968ebb773e6d162aa4b",
+        "geometrySha256": "c9a95462a65da58cb471604677263824173b0e2b2fe63639d47e10ca765137a5"
+      },
+      {
+        "haloSha256": "2fd68624bd6981e5c9a4d898a0368e30765f51081179ab57cbbe56608ee20235",
+        "geometrySha256": "955deaeee90adb083102e4db1c26d3889bcf1fe5f3bd5a075276417aec51b100"
+      }
+    ],
+    "before": [
+      {
+        "mode": "sparse",
+        "payloadBytes": 7200,
+        "backingStoreBytes": 7200,
+        "serializedBytes": 7202,
+        "capacityPeakBytes": 39968,
+        "allocatedBytes": 39968,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7488,
+        "backingStoreBytes": 7488,
+        "serializedBytes": 7490,
+        "capacityPeakBytes": 40256,
+        "allocatedBytes": 40256,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7584,
+        "backingStoreBytes": 7584,
+        "serializedBytes": 7586,
+        "capacityPeakBytes": 40352,
+        "allocatedBytes": 40352,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7968,
+        "backingStoreBytes": 7968,
+        "serializedBytes": 7970,
+        "capacityPeakBytes": 40736,
+        "allocatedBytes": 40736,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 39968,
+        "allocatedBytes": 72736,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 40256,
+        "allocatedBytes": 73024,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7584,
+        "backingStoreBytes": 7584,
+        "serializedBytes": 7586,
+        "capacityPeakBytes": 40352,
+        "allocatedBytes": 40352,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7968,
+        "backingStoreBytes": 7968,
+        "serializedBytes": 7970,
+        "capacityPeakBytes": 40736,
+        "allocatedBytes": 40736,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "sparse-32",
+    "block": 1,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      241786,
+      12160,
+      8194,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.010800000000017462,
+    "scanMs": 2.4909999999999854,
+    "editMs": [
+      0.006799999999884676,
+      0.0027999999999792635,
+      0.004699999999957072,
+      0.0014999999998508429,
+      0.0005000000001018634,
+      0.001099999999951251,
+      0.0012000000001535227,
+      0.001099999999951251,
+      0.00040000000012696546,
+      0.0009000000000014552
+    ],
+    "haloMs": [
+      0.20199999999999818,
+      0.2138999999999669,
+      0.1774000000000342,
+      0.20279999999979736
+    ],
+    "meshMs": [
+      1.2006000000001222,
+      1.3023000000000593,
+      1.5664000000001579,
+      1.6277000000000044
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 64712,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "6f5d6be07a36ebf3ab417428bef78825ac5c79826d6b9fef6b6c8eee0e13c5e4",
+    "hashes": [
+      {
+        "haloSha256": "3b46e7bff9e499b7b4a3d2268b693d6a3ed9dfa6440ea7216513cef0b035f656",
+        "geometrySha256": "9e8e0df2757e22356ad0e26707cd316b4533404e2a63a093984074027f391872"
+      },
+      {
+        "haloSha256": "9b0ee707acd82763923c9398ac6d341cf9811ea482d94df3e00fcf237cd17c26",
+        "geometrySha256": "668e292ed93d374074e2b28f1c5349b1c353454ea68fc2677a4202b4e46d5d60"
+      },
+      {
+        "haloSha256": "f03829a204b3c978c04d4e675357b10a847a8a6768cc6968ebb773e6d162aa4b",
+        "geometrySha256": "c9a95462a65da58cb471604677263824173b0e2b2fe63639d47e10ca765137a5"
+      },
+      {
+        "haloSha256": "2fd68624bd6981e5c9a4d898a0368e30765f51081179ab57cbbe56608ee20235",
+        "geometrySha256": "955deaeee90adb083102e4db1c26d3889bcf1fe5f3bd5a075276417aec51b100"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "sparse-32",
+    "block": 2,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      241786,
+      12160,
+      8194,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.011000000000194632,
+    "scanMs": 2.506099999999833,
+    "editMs": [
+      0.005500000000211003,
+      0.0024000000000796717,
+      0.005300000000033833,
+      0.0018999999999778083,
+      0.0003999999998995918,
+      0.0014000000001033186,
+      0.001099999999951251,
+      0.0009000000000014552,
+      0.00029999999992469384,
+      0.001099999999951251
+    ],
+    "haloMs": [
+      0.18270000000006803,
+      0.1855000000000473,
+      0.1752000000001317,
+      0.19039999999995416
+    ],
+    "meshMs": [
+      1.414199999999937,
+      1.139599999999973,
+      1.4915000000000873,
+      1.6568999999999505
+    ],
+    "retainedBeforeEditsBytes": 262144,
+    "retainedAfterEditsBytes": 262144,
+    "lookup": 64712,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "6f5d6be07a36ebf3ab417428bef78825ac5c79826d6b9fef6b6c8eee0e13c5e4",
+    "hashes": [
+      {
+        "haloSha256": "3b46e7bff9e499b7b4a3d2268b693d6a3ed9dfa6440ea7216513cef0b035f656",
+        "geometrySha256": "9e8e0df2757e22356ad0e26707cd316b4533404e2a63a093984074027f391872"
+      },
+      {
+        "haloSha256": "9b0ee707acd82763923c9398ac6d341cf9811ea482d94df3e00fcf237cd17c26",
+        "geometrySha256": "668e292ed93d374074e2b28f1c5349b1c353454ea68fc2677a4202b4e46d5d60"
+      },
+      {
+        "haloSha256": "f03829a204b3c978c04d4e675357b10a847a8a6768cc6968ebb773e6d162aa4b",
+        "geometrySha256": "c9a95462a65da58cb471604677263824173b0e2b2fe63639d47e10ca765137a5"
+      },
+      {
+        "haloSha256": "2fd68624bd6981e5c9a4d898a0368e30765f51081179ab57cbbe56608ee20235",
+        "geometrySha256": "955deaeee90adb083102e4db1c26d3889bcf1fe5f3bd5a075276417aec51b100"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "sparse-32",
+    "block": 2,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": null,
+    "side": 32,
+    "chunks": 8,
+    "materialHistogram": [
+      241786,
+      12160,
+      8194,
+      4
+    ],
+    "buildMs": 3.754799999999932,
+    "lookupMs": 0.050700000000006185,
+    "scanMs": 8.035800000000108,
+    "editMs": [
+      0.021999999999934516,
+      0.0025000000000545697,
+      0.0009000000000014552,
+      0.0004999999998744897,
+      0.0003999999998995918,
+      0.00040000000012696546,
+      0.00029999999992469384,
+      0.0005000000001018634,
+      0.0004999999998744897,
+      0.0003999999998995918
+    ],
+    "haloMs": [
+      0.6858999999999469,
+      0.7139999999999418,
+      0.7052000000001044,
+      0.7118000000000393
+    ],
+    "meshMs": [
+      1.0410999999999149,
+      1.1802999999999884,
+      1.6292000000000826,
+      1.5733000000000175
+    ],
+    "retainedBeforeEditsBytes": 61056,
+    "retainedAfterEditsBytes": 111904,
+    "lookup": 64712,
+    "serializedBeforeEditsBytes": 61072,
+    "conversionInputBytes": 262144,
+    "worldSha256": "6f5d6be07a36ebf3ab417428bef78825ac5c79826d6b9fef6b6c8eee0e13c5e4",
+    "hashes": [
+      {
+        "haloSha256": "3b46e7bff9e499b7b4a3d2268b693d6a3ed9dfa6440ea7216513cef0b035f656",
+        "geometrySha256": "9e8e0df2757e22356ad0e26707cd316b4533404e2a63a093984074027f391872"
+      },
+      {
+        "haloSha256": "9b0ee707acd82763923c9398ac6d341cf9811ea482d94df3e00fcf237cd17c26",
+        "geometrySha256": "668e292ed93d374074e2b28f1c5349b1c353454ea68fc2677a4202b4e46d5d60"
+      },
+      {
+        "haloSha256": "f03829a204b3c978c04d4e675357b10a847a8a6768cc6968ebb773e6d162aa4b",
+        "geometrySha256": "c9a95462a65da58cb471604677263824173b0e2b2fe63639d47e10ca765137a5"
+      },
+      {
+        "haloSha256": "2fd68624bd6981e5c9a4d898a0368e30765f51081179ab57cbbe56608ee20235",
+        "geometrySha256": "955deaeee90adb083102e4db1c26d3889bcf1fe5f3bd5a075276417aec51b100"
+      }
+    ],
+    "before": [
+      {
+        "mode": "sparse",
+        "payloadBytes": 7200,
+        "backingStoreBytes": 7200,
+        "serializedBytes": 7202,
+        "capacityPeakBytes": 39968,
+        "allocatedBytes": 39968,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7488,
+        "backingStoreBytes": 7488,
+        "serializedBytes": 7490,
+        "capacityPeakBytes": 40256,
+        "allocatedBytes": 40256,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7584,
+        "backingStoreBytes": 7584,
+        "serializedBytes": 7586,
+        "capacityPeakBytes": 40352,
+        "allocatedBytes": 40352,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7968,
+        "backingStoreBytes": 7968,
+        "serializedBytes": 7970,
+        "capacityPeakBytes": 40736,
+        "allocatedBytes": 40736,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 39968,
+        "allocatedBytes": 72736,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 32768,
+        "backingStoreBytes": 32768,
+        "serializedBytes": 32770,
+        "capacityPeakBytes": 40256,
+        "allocatedBytes": 73024,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7584,
+        "backingStoreBytes": 7584,
+        "serializedBytes": 7586,
+        "capacityPeakBytes": 40352,
+        "allocatedBytes": 40352,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7968,
+        "backingStoreBytes": 7968,
+        "serializedBytes": 7970,
+        "capacityPeakBytes": 40736,
+        "allocatedBytes": 40736,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7776,
+        "backingStoreBytes": 7776,
+        "serializedBytes": 7778,
+        "capacityPeakBytes": 40544,
+        "allocatedBytes": 40544,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 7632,
+        "backingStoreBytes": 7632,
+        "serializedBytes": 7634,
+        "capacityPeakBytes": 40400,
+        "allocatedBytes": 40400,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "path-of-bydlo-mass-patches",
+    "block": 0,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": "f58d9914722fdaa095c0548b635e1679f15802ae1e5c596b77b60e9255026fcc",
+    "side": 16,
+    "chunks": 16,
+    "materialHistogram": [
+      59763,
+      5765,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.01269999999999527,
+    "scanMs": 0.6333999999999378,
+    "editMs": [
+      0.0014999999998508429,
+      0.004599999999982174,
+      0.001199999999926149,
+      0.0009999999999763531,
+      0.00040000000012696546,
+      0.0009000000000014552,
+      0.0009999999999763531,
+      0.0009999999999763531,
+      0.0003000000001520675,
+      0.0008000000000265572
+    ],
+    "haloMs": [
+      0.027399999999943248,
+      0.027000000000043656,
+      0.028999999999996362,
+      0.0284999999998945
+    ],
+    "meshMs": [
+      0.4552000000001044,
+      0.457300000000032,
+      0.9214000000001761,
+      0.6002000000000862
+    ],
+    "retainedBeforeEditsBytes": 65536,
+    "retainedAfterEditsBytes": 65536,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "d7d1b36d92d2ca7e81b57037df61493f58cee9eb6b8afc0deb911a2d2f8a72f9",
+    "hashes": [
+      {
+        "haloSha256": "e7c65f89776bcc4f6371f9c6b2250b54f71700f0d963252435a07c12ebcdc2d1",
+        "geometrySha256": "2cc5d3e1178e418ab137b6ad5ae6fe30e800f7fff7b2cfe57a39632db240c25d"
+      },
+      {
+        "haloSha256": "6aabf5ce16f64bd6ee376291ea3e721590f09a19525ff7aadb04bd968c08e96c",
+        "geometrySha256": "0d721a59ca9c3df5d681677baad1959eb9cceb99f56af5cd40395801aa06c346"
+      },
+      {
+        "haloSha256": "f5d175f0dd88301549c1262473d3163fb3033c1fc43cabd5bf0ab83b8700fb03",
+        "geometrySha256": "944a2386908bf06f9dca9b9a5c751bb5447695c7cafcb5345792729a7b5518bd"
+      },
+      {
+        "haloSha256": "d4160e4906e45688f7b8aa66888e1221afca6fdada3693bcfe29677ff3d7f43b",
+        "geometrySha256": "69b6c93362c2d6c25858daac47821a87c503f50ba5b03f4b740850920b4d45f1"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "path-of-bydlo-mass-patches",
+    "block": 0,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": "f58d9914722fdaa095c0548b635e1679f15802ae1e5c596b77b60e9255026fcc",
+    "side": 16,
+    "chunks": 16,
+    "materialHistogram": [
+      59763,
+      5765,
+      4,
+      4
+    ],
+    "buildMs": 1.0127999999999702,
+    "lookupMs": 0.034799999999904685,
+    "scanMs": 2.1688000000001466,
+    "editMs": [
+      0.006200000000035288,
+      0.006699999999909778,
+      0.0007000000000516593,
+      0.0006000000000767614,
+      0.001099999999951251,
+      0.009499999999889042,
+      0.00040000000012696546,
+      0.0005000000001018634,
+      0.0003999999998995918,
+      0.0003000000001520675
+    ],
+    "haloMs": [
+      0.15859999999997854,
+      0.11800000000016553,
+      0.10380000000009204,
+      0.11360000000013315
+    ],
+    "meshMs": [
+      0.4881000000000313,
+      0.46299999999996544,
+      0.6306999999999334,
+      0.6391000000000986
+    ],
+    "retainedBeforeEditsBytes": 17280,
+    "retainedAfterEditsBytes": 23312,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": 17312,
+    "conversionInputBytes": 65536,
+    "worldSha256": "d7d1b36d92d2ca7e81b57037df61493f58cee9eb6b8afc0deb911a2d2f8a72f9",
+    "hashes": [
+      {
+        "haloSha256": "e7c65f89776bcc4f6371f9c6b2250b54f71700f0d963252435a07c12ebcdc2d1",
+        "geometrySha256": "2cc5d3e1178e418ab137b6ad5ae6fe30e800f7fff7b2cfe57a39632db240c25d"
+      },
+      {
+        "haloSha256": "6aabf5ce16f64bd6ee376291ea3e721590f09a19525ff7aadb04bd968c08e96c",
+        "geometrySha256": "0d721a59ca9c3df5d681677baad1959eb9cceb99f56af5cd40395801aa06c346"
+      },
+      {
+        "haloSha256": "f5d175f0dd88301549c1262473d3163fb3033c1fc43cabd5bf0ab83b8700fb03",
+        "geometrySha256": "944a2386908bf06f9dca9b9a5c751bb5447695c7cafcb5345792729a7b5518bd"
+      },
+      {
+        "haloSha256": "d4160e4906e45688f7b8aa66888e1221afca6fdada3693bcfe29677ff3d7f43b",
+        "geometrySha256": "69b6c93362c2d6c25858daac47821a87c503f50ba5b03f4b740850920b4d45f1"
+      }
+    ],
+    "before": [
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 9272,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 9272,
+        "edits": 8,
+        "transitions": 2
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "path-of-bydlo-mass-patches",
+    "block": 1,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": "f58d9914722fdaa095c0548b635e1679f15802ae1e5c596b77b60e9255026fcc",
+    "side": 16,
+    "chunks": 16,
+    "materialHistogram": [
+      59763,
+      5765,
+      4,
+      4
+    ],
+    "buildMs": 0.9701000000000022,
+    "lookupMs": 0.0363999999999578,
+    "scanMs": 2.3183000000001357,
+    "editMs": [
+      0.005100000000084037,
+      0.005200000000058935,
+      0.0005000000001018634,
+      0.00040000000012696546,
+      0.00029999999992469384,
+      0.00040000000012696546,
+      0.00029999999992469384,
+      0.0003000000001520675,
+      0.00029999999992469384,
+      0.00040000000012696546
+    ],
+    "haloMs": [
+      0.14989999999988868,
+      0.11280000000010659,
+      0.10449999999991633,
+      0.1127000000001317
+    ],
+    "meshMs": [
+      0.48050000000012005,
+      0.46499999999991815,
+      0.6286000000000058,
+      0.6498999999998887
+    ],
+    "retainedBeforeEditsBytes": 17280,
+    "retainedAfterEditsBytes": 23312,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": 17312,
+    "conversionInputBytes": 65536,
+    "worldSha256": "d7d1b36d92d2ca7e81b57037df61493f58cee9eb6b8afc0deb911a2d2f8a72f9",
+    "hashes": [
+      {
+        "haloSha256": "e7c65f89776bcc4f6371f9c6b2250b54f71700f0d963252435a07c12ebcdc2d1",
+        "geometrySha256": "2cc5d3e1178e418ab137b6ad5ae6fe30e800f7fff7b2cfe57a39632db240c25d"
+      },
+      {
+        "haloSha256": "6aabf5ce16f64bd6ee376291ea3e721590f09a19525ff7aadb04bd968c08e96c",
+        "geometrySha256": "0d721a59ca9c3df5d681677baad1959eb9cceb99f56af5cd40395801aa06c346"
+      },
+      {
+        "haloSha256": "f5d175f0dd88301549c1262473d3163fb3033c1fc43cabd5bf0ab83b8700fb03",
+        "geometrySha256": "944a2386908bf06f9dca9b9a5c751bb5447695c7cafcb5345792729a7b5518bd"
+      },
+      {
+        "haloSha256": "d4160e4906e45688f7b8aa66888e1221afca6fdada3693bcfe29677ff3d7f43b",
+        "geometrySha256": "69b6c93362c2d6c25858daac47821a87c503f50ba5b03f4b740850920b4d45f1"
+      }
+    ],
+    "before": [
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 9272,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 9272,
+        "edits": 8,
+        "transitions": 2
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "path-of-bydlo-mass-patches",
+    "block": 1,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": "f58d9914722fdaa095c0548b635e1679f15802ae1e5c596b77b60e9255026fcc",
+    "side": 16,
+    "chunks": 16,
+    "materialHistogram": [
+      59763,
+      5765,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.012899999999945067,
+    "scanMs": 0.6876999999999498,
+    "editMs": [
+      0.0014000000001033186,
+      0.0059000000001105946,
+      0.0012000000001535227,
+      0.0007000000000516593,
+      0.0003999999998995918,
+      0.0008999999997740815,
+      0.0006999999998242856,
+      0.0008000000000265572,
+      0.0001999999999497959,
+      0.0006000000000767614
+    ],
+    "haloMs": [
+      0.03350000000000364,
+      0.029499999999870852,
+      0.026900000000068758,
+      0.030300000000124783
+    ],
+    "meshMs": [
+      0.9105999999999312,
+      0.4533999999998741,
+      0.6524999999999181,
+      0.7010999999999967
+    ],
+    "retainedBeforeEditsBytes": 65536,
+    "retainedAfterEditsBytes": 65536,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "d7d1b36d92d2ca7e81b57037df61493f58cee9eb6b8afc0deb911a2d2f8a72f9",
+    "hashes": [
+      {
+        "haloSha256": "e7c65f89776bcc4f6371f9c6b2250b54f71700f0d963252435a07c12ebcdc2d1",
+        "geometrySha256": "2cc5d3e1178e418ab137b6ad5ae6fe30e800f7fff7b2cfe57a39632db240c25d"
+      },
+      {
+        "haloSha256": "6aabf5ce16f64bd6ee376291ea3e721590f09a19525ff7aadb04bd968c08e96c",
+        "geometrySha256": "0d721a59ca9c3df5d681677baad1959eb9cceb99f56af5cd40395801aa06c346"
+      },
+      {
+        "haloSha256": "f5d175f0dd88301549c1262473d3163fb3033c1fc43cabd5bf0ab83b8700fb03",
+        "geometrySha256": "944a2386908bf06f9dca9b9a5c751bb5447695c7cafcb5345792729a7b5518bd"
+      },
+      {
+        "haloSha256": "d4160e4906e45688f7b8aa66888e1221afca6fdada3693bcfe29677ff3d7f43b",
+        "geometrySha256": "69b6c93362c2d6c25858daac47821a87c503f50ba5b03f4b740850920b4d45f1"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "path-of-bydlo-mass-patches",
+    "block": 2,
+    "mode": "control",
+    "seed": 417,
+    "sourceSha256": "f58d9914722fdaa095c0548b635e1679f15802ae1e5c596b77b60e9255026fcc",
+    "side": 16,
+    "chunks": 16,
+    "materialHistogram": [
+      59763,
+      5765,
+      4,
+      4
+    ],
+    "buildMs": null,
+    "lookupMs": 0.012499999999818101,
+    "scanMs": 0.697400000000016,
+    "editMs": [
+      0.001199999999926149,
+      0.003100000000131331,
+      0.0009000000000014552,
+      0.0006999999998242856,
+      0.0001999999999497959,
+      0.0007000000000516593,
+      0.0006999999998242856,
+      0.0005999999998493877,
+      0.00020000000017716957,
+      0.0004999999998744897
+    ],
+    "haloMs": [
+      0.029100000000198634,
+      0.028299999999944703,
+      0.028199999999969805,
+      0.029399999999895954
+    ],
+    "meshMs": [
+      0.48270000000002256,
+      0.47139999999990323,
+      0.6211000000000695,
+      0.6501000000000658
+    ],
+    "retainedBeforeEditsBytes": 65536,
+    "retainedAfterEditsBytes": 65536,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": null,
+    "conversionInputBytes": null,
+    "worldSha256": "d7d1b36d92d2ca7e81b57037df61493f58cee9eb6b8afc0deb911a2d2f8a72f9",
+    "hashes": [
+      {
+        "haloSha256": "e7c65f89776bcc4f6371f9c6b2250b54f71700f0d963252435a07c12ebcdc2d1",
+        "geometrySha256": "2cc5d3e1178e418ab137b6ad5ae6fe30e800f7fff7b2cfe57a39632db240c25d"
+      },
+      {
+        "haloSha256": "6aabf5ce16f64bd6ee376291ea3e721590f09a19525ff7aadb04bd968c08e96c",
+        "geometrySha256": "0d721a59ca9c3df5d681677baad1959eb9cceb99f56af5cd40395801aa06c346"
+      },
+      {
+        "haloSha256": "f5d175f0dd88301549c1262473d3163fb3033c1fc43cabd5bf0ab83b8700fb03",
+        "geometrySha256": "944a2386908bf06f9dca9b9a5c751bb5447695c7cafcb5345792729a7b5518bd"
+      },
+      {
+        "haloSha256": "d4160e4906e45688f7b8aa66888e1221afca6fdada3693bcfe29677ff3d7f43b",
+        "geometrySha256": "69b6c93362c2d6c25858daac47821a87c503f50ba5b03f4b740850920b4d45f1"
+      }
+    ],
+    "before": null,
+    "after": null,
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  },
+  {
+    "scenario": "path-of-bydlo-mass-patches",
+    "block": 2,
+    "mode": "adaptive",
+    "seed": 417,
+    "sourceSha256": "f58d9914722fdaa095c0548b635e1679f15802ae1e5c596b77b60e9255026fcc",
+    "side": 16,
+    "chunks": 16,
+    "materialHistogram": [
+      59763,
+      5765,
+      4,
+      4
+    ],
+    "buildMs": 0.9379999999998745,
+    "lookupMs": 0.03509999999982938,
+    "scanMs": 2.047399999999925,
+    "editMs": [
+      0.005200000000058935,
+      0.008100000000013097,
+      0.0005000000001018634,
+      0.0001999999999497959,
+      0.00029999999992469384,
+      0.0003000000001520675,
+      0.00029999999992469384,
+      0.00020000000017716957,
+      0.00029999999992469384,
+      0.00029999999992469384
+    ],
+    "haloMs": [
+      0.14059999999994943,
+      0.10869999999999891,
+      0.09829999999988104,
+      0.10529999999994288
+    ],
+    "meshMs": [
+      0.4617000000000644,
+      0.5561999999999898,
+      0.6012999999998101,
+      0.9471999999998388
+    ],
+    "retainedBeforeEditsBytes": 17280,
+    "retainedAfterEditsBytes": 23312,
+    "lookup": 0,
+    "serializedBeforeEditsBytes": 17312,
+    "conversionInputBytes": 65536,
+    "worldSha256": "d7d1b36d92d2ca7e81b57037df61493f58cee9eb6b8afc0deb911a2d2f8a72f9",
+    "hashes": [
+      {
+        "haloSha256": "e7c65f89776bcc4f6371f9c6b2250b54f71700f0d963252435a07c12ebcdc2d1",
+        "geometrySha256": "2cc5d3e1178e418ab137b6ad5ae6fe30e800f7fff7b2cfe57a39632db240c25d"
+      },
+      {
+        "haloSha256": "6aabf5ce16f64bd6ee376291ea3e721590f09a19525ff7aadb04bd968c08e96c",
+        "geometrySha256": "0d721a59ca9c3df5d681677baad1959eb9cceb99f56af5cd40395801aa06c346"
+      },
+      {
+        "haloSha256": "f5d175f0dd88301549c1262473d3163fb3033c1fc43cabd5bf0ab83b8700fb03",
+        "geometrySha256": "944a2386908bf06f9dca9b9a5c751bb5447695c7cafcb5345792729a7b5518bd"
+      },
+      {
+        "haloSha256": "d4160e4906e45688f7b8aa66888e1221afca6fdada3693bcfe29677ff3d7f43b",
+        "geometrySha256": "69b6c93362c2d6c25858daac47821a87c503f50ba5b03f4b740850920b4d45f1"
+      }
+    ],
+    "before": [
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "after": [
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 9272,
+        "edits": 7,
+        "transitions": 2
+      },
+      {
+        "mode": "dense",
+        "payloadBytes": 4096,
+        "backingStoreBytes": 4096,
+        "serializedBytes": 4098,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 9272,
+        "edits": 8,
+        "transitions": 2
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      },
+      {
+        "mode": "sparse",
+        "payloadBytes": 1080,
+        "backingStoreBytes": 1080,
+        "serializedBytes": 1082,
+        "capacityPeakBytes": 5176,
+        "allocatedBytes": 5176,
+        "edits": 0,
+        "transitions": 1
+      }
+    ],
+    "paletteBytes": null,
+    "jsMetadataBytes": null
+  }
+]

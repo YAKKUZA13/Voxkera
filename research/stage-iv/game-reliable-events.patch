@@ -1,0 +1,55 @@
+diff --git a/apps/web/src/local-simulation.ts b/apps/web/src/local-simulation.ts
+index aec7122..f82ffd1 100644
+--- a/apps/web/src/local-simulation.ts
++++ b/apps/web/src/local-simulation.ts
+@@ -87,6 +87,7 @@ export function createLocalSimulation(setup: SimulationSetup, receive: (frame: S
+   return {
+     initial,
+     transport,
++    get reliableEventsReceived() { return reader ? receivedThrough : null; },
+     get currentTick() { return tick; },
+     enqueue(commands: readonly CombatCommand[], stageIvInput?: number) {
+       if (commands.length) send({ kind: 'commands', commands,
+diff --git a/apps/web/src/scalability.ts b/apps/web/src/scalability.ts
+index aa55586..39ef910 100644
+--- a/apps/web/src/scalability.ts
++++ b/apps/web/src/scalability.ts
+@@ -244,6 +244,7 @@ let submittedIndices = 0,
+ const budgets = [60, 120, 144, 240].map((hz) => ({ hz, over: 0 }));
+ let workerFrame: SimulationFrame | undefined;
+ let lastPublishedTick = -1;
++let compactEventsApplied = 0;
+ const workerLateness: number[] = [];
+ const transportSamples = audit ? {
+   encode: [] as number[], enqueue: [] as number[], delivery: [] as number[], decode: [] as number[],
+@@ -310,6 +311,7 @@ function present(frame: { snapshot: FrameSnapshot; events: readonly CombatEvent[
+           )
+         : frame.events,
+     );
++    if (worker && worker.transport !== 'clone') compactEventsApplied += frame.events.length;
+     if (config.effects === 'heavy' && tick >= nextEffectTick) {
+       nextEffectTick = tick + 10;
+       const targets = frame.snapshot.entities
+@@ -556,6 +558,9 @@ renderer.engine.runRenderLoop(() => {
+     workerLateness: metrics(workerLateness),
+     snapshotTransport: worker ? {
+       requested: config.snapshotTransport, actual: worker.transport,
++      ...(worker.reliableEventsReceived !== null && {
++        reliableDelivery: { received: worker.reliableEventsReceived, applied: compactEventsApplied },
++      }),
+       ...(transportSamples && {
+         encodeMs: metrics(transportSamples.encode), enqueueMs: metrics(transportSamples.enqueue),
+         deliveryMs: metrics(transportSamples.delivery), decodeMs: metrics(transportSamples.decode),
+diff --git a/scripts/benchmark-scalability.mjs b/scripts/benchmark-scalability.mjs
+index ed388ec..bf6c624 100644
+--- a/scripts/benchmark-scalability.mjs
++++ b/scripts/benchmark-scalability.mjs
+@@ -402,6 +402,8 @@ try {
+               navToFirstFrameMs: reloaded.navToFirstFrameMs, stageIv: reloaded.stageIv };
+           }
+           assert.equal(result.peakEnemies, result.config.enemies);
++          const reliable = result.snapshotTransport?.reliableDelivery;
++          if (reliable) assert.equal(reliable.applied, reliable.received, 'All accepted transport events must be applied');
+           const dungeonHash = dungeonHashes.get(index);
+           if (dungeonHash === undefined) dungeonHashes.set(index, result.dungeonHash);
+           else assert.equal(result.dungeonHash, dungeonHash, 'Paired trials must have the same gameplay identity');

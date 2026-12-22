@@ -1,0 +1,3251 @@
+{
+  "browser": "158.0.4370.61",
+  "seed": 417,
+  "resolution": [
+    640,
+    360
+  ],
+  "dpr": 1,
+  "terrain": [
+    {
+      "fixture": "solid",
+      "side": 16,
+      "chunks": 2,
+      "initialCorrectness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 1240
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 80
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 80
+        }
+      },
+      "correctness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 2480
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 160
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 160
+        }
+      },
+      "trials": [
+        {
+          "block": -2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 6.700000002980232,
+              "readyMs": 8.599999994039536,
+              "uploaded": 1240,
+              "reservedBytes": 1240,
+              "geometryCapacityBytes": 1240,
+              "usedGeometryBytes": 1240,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.5999999940395355,
+              "readyMs": 33.3999999910593,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 80,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.8999999910593033,
+              "readyMs": 4.199999988079071,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": 80,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": -1,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 3.7999999970197678,
+              "readyMs": 7.299999997019768,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.29999999701976776,
+              "readyMs": 3.7999999970197678,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 160,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.19999998807907104,
+              "readyMs": 4.299999997019768,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": 160,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 0,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.7999999970197678,
+              "readyMs": 5,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 1.5,
+              "readyMs": 4.0999999940395355,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.4000000059604645,
+              "readyMs": 4.9000000059604645,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4.0999999940395355,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 1.5,
+              "readyMs": 4,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.5999999940395355,
+              "readyMs": 4,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4.0999999940395355,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 1.2999999970197678,
+              "readyMs": 4,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.5,
+              "readyMs": 6,
+              "uploaded": 2480,
+              "reservedBytes": 2480,
+              "geometryCapacityBytes": 2480,
+              "usedGeometryBytes": 2480,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "cpuMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 0.20000000298023224,
+              "candidate": 0.10000000894069672,
+              "delta": -0.09999999403953552,
+              "deltaPercent": -49.99999627470976
+            },
+            {
+              "block": 1,
+              "baseline": 0.10000000894069672,
+              "candidate": 0.10000000894069672,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.20000000298023224,
+              "delta": 0.10000000894069672,
+              "deltaPercent": 100.00001490116207
+            },
+            {
+              "block": 3,
+              "baseline": 0,
+              "candidate": 0.10000000894069672,
+              "delta": 0.10000000894069672,
+              "deltaPercent": null
+            },
+            {
+              "block": 4,
+              "baseline": 0.20000000298023224,
+              "candidate": 0.20000000298023224,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 5,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.20000000298023224,
+              "delta": 0.10000000894069672,
+              "deltaPercent": 100.00001490116207
+            },
+            {
+              "block": 6,
+              "baseline": 0.20000000298023224,
+              "candidate": 0.10000000894069672,
+              "delta": -0.09999999403953552,
+              "deltaPercent": -49.99999627470976
+            }
+          ],
+          "wins": 2,
+          "baselineMedian": 0.10000000894069672,
+          "candidateMedian": 0.10000000894069672,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "readyMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 4,
+              "candidate": 3,
+              "delta": -1,
+              "deltaPercent": -25
+            },
+            {
+              "block": 1,
+              "baseline": 2.9000000059604645,
+              "candidate": 4,
+              "delta": 1.0999999940395355,
+              "deltaPercent": 37.93103419926447
+            },
+            {
+              "block": 2,
+              "baseline": 3,
+              "candidate": 4.0999999940395355,
+              "delta": 1.0999999940395355,
+              "deltaPercent": 36.66666646798451
+            },
+            {
+              "block": 3,
+              "baseline": 2.9000000059604645,
+              "candidate": 2.9000000059604645,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 4,
+              "baseline": 3,
+              "candidate": 4.0999999940395355,
+              "delta": 1.0999999940395355,
+              "deltaPercent": 36.66666646798451
+            },
+            {
+              "block": 5,
+              "baseline": 3,
+              "candidate": 3.9000000059604645,
+              "delta": 0.9000000059604645,
+              "deltaPercent": 30.00000019868214
+            },
+            {
+              "block": 6,
+              "baseline": 4,
+              "candidate": 2.9000000059604645,
+              "delta": -1.0999999940395355,
+              "deltaPercent": -27.499999850988388
+            }
+          ],
+          "wins": 2,
+          "baselineMedian": 3,
+          "candidateMedian": 3.9000000059604645,
+          "pairedDeltaMedian": 0.9000000059604645,
+          "pairedDeltaPercentMedian": 30.00000019868214
+        },
+        "uploaded": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 1,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 4,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 5,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 6,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            }
+          ],
+          "wins": 0,
+          "baselineMedian": 11760,
+          "candidateMedian": 11760,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "reservedBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 1,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 2,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 3,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 4,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 5,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 6,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            }
+          ],
+          "wins": 7,
+          "baselineMedian": 319384,
+          "candidateMedian": 77392,
+          "pairedDeltaMedian": -241992,
+          "pairedDeltaPercentMedian": -75.76835408160709
+        },
+        "geometryCapacityBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 1,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 2,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 3,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 4,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 5,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 6,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            }
+          ],
+          "wins": 7,
+          "baselineMedian": 208896,
+          "candidateMedian": 32768,
+          "pairedDeltaMedian": -176128,
+          "pairedDeltaPercentMedian": -84.31372549019608
+        }
+      }
+    },
+    {
+      "fixture": "mixed",
+      "side": 16,
+      "chunks": 2,
+      "initialCorrectness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 134416
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 8672
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 8672
+        }
+      },
+      "correctness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 134788
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 8696
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 8696
+        }
+      },
+      "trials": [
+        {
+          "block": -2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 2.5,
+              "readyMs": 5.0999999940395355,
+              "uploaded": 134416,
+              "reservedBytes": 134416,
+              "geometryCapacityBytes": 134416,
+              "usedGeometryBytes": 134416,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 8672,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": 8672,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": -1,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.9000000059604645,
+              "readyMs": 4.9000000059604645,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3.6000000089406967,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 8696,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": 8696,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 0,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 2.1000000089406967,
+              "readyMs": 4.9000000059604645,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3.0999999940395355,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3.7999999970197678,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 3.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 3.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 1.7999999970197678,
+              "readyMs": 5.0999999940395355,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.7000000029802322,
+              "readyMs": 5,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 1.7999999970197678,
+              "readyMs": 6.0999999940395355,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.5,
+              "readyMs": 4.9000000059604645,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4.0999999940395355,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 1.5,
+              "readyMs": 5.100000008940697,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 1.5999999940395355,
+              "readyMs": 4.5,
+              "uploaded": 134788,
+              "reservedBytes": 134788,
+              "geometryCapacityBytes": 134788,
+              "usedGeometryBytes": 134788,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3.0999999940395355,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0,
+              "readyMs": 2.9000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 77392,
+              "geometryCapacityBytes": 32768,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "cpuMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.09999999403953552,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 1,
+              "baseline": 0.10000000894069672,
+              "candidate": 0.10000000894069672,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 0.10000000894069672,
+              "candidate": 0.10000000894069672,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.20000000298023224,
+              "delta": 0.10000000894069672,
+              "deltaPercent": 100.00001490116207
+            },
+            {
+              "block": 4,
+              "baseline": 0.20000000298023224,
+              "candidate": 0,
+              "delta": -0.20000000298023224,
+              "deltaPercent": -100
+            },
+            {
+              "block": 5,
+              "baseline": 0.20000000298023224,
+              "candidate": 0,
+              "delta": -0.20000000298023224,
+              "deltaPercent": -100
+            },
+            {
+              "block": 6,
+              "baseline": 0.09999999403953552,
+              "candidate": 0,
+              "delta": -0.09999999403953552,
+              "deltaPercent": -100
+            }
+          ],
+          "wins": 3,
+          "baselineMedian": 0.10000000894069672,
+          "candidateMedian": 0.09999999403953552,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "readyMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 3.0999999940395355,
+              "candidate": 3.7999999970197678,
+              "delta": 0.7000000029802322,
+              "deltaPercent": 22.580645300843337
+            },
+            {
+              "block": 1,
+              "baseline": 3.9000000059604645,
+              "candidate": 3.9000000059604645,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 2.9000000059604645,
+              "candidate": 2.9000000059604645,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 4,
+              "candidate": 3,
+              "delta": -1,
+              "deltaPercent": -25
+            },
+            {
+              "block": 4,
+              "baseline": 3,
+              "candidate": 3,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 5,
+              "baseline": 4.0999999940395355,
+              "candidate": 2.9000000059604645,
+              "delta": -1.199999988079071,
+              "deltaPercent": -29.268292434721886
+            },
+            {
+              "block": 6,
+              "baseline": 3.0999999940395355,
+              "candidate": 2.9000000059604645,
+              "delta": -0.19999998807907104,
+              "deltaPercent": -6.451612531084427
+            }
+          ],
+          "wins": 3,
+          "baselineMedian": 3.0999999940395355,
+          "candidateMedian": 3,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "uploaded": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 1,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 4,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 5,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 6,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            }
+          ],
+          "wins": 0,
+          "baselineMedian": 11760,
+          "candidateMedian": 11760,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "reservedBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 1,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 2,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 3,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 4,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 5,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            },
+            {
+              "block": 6,
+              "baseline": 319384,
+              "candidate": 77392,
+              "delta": -241992,
+              "deltaPercent": -75.76835408160709
+            }
+          ],
+          "wins": 7,
+          "baselineMedian": 319384,
+          "candidateMedian": 77392,
+          "pairedDeltaMedian": -241992,
+          "pairedDeltaPercentMedian": -75.76835408160709
+        },
+        "geometryCapacityBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 1,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 2,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 3,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 4,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 5,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            },
+            {
+              "block": 6,
+              "baseline": 208896,
+              "candidate": 32768,
+              "delta": -176128,
+              "deltaPercent": -84.31372549019608
+            }
+          ],
+          "wins": 7,
+          "baselineMedian": 208896,
+          "candidateMedian": 32768,
+          "pairedDeltaMedian": -176128,
+          "pairedDeltaPercentMedian": -84.31372549019608
+        }
+      }
+    },
+    {
+      "fixture": "checkerboard",
+      "side": 16,
+      "chunks": 2,
+      "initialCorrectness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 3047424
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 196608
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 196608
+        }
+      },
+      "correctness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 3046680
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 196560
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 196560
+        }
+      },
+      "trials": [
+        {
+          "block": -2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 21.19999998807907,
+              "readyMs": 26.5,
+              "uploaded": 3047424,
+              "reservedBytes": 3047424,
+              "geometryCapacityBytes": 3047424,
+              "usedGeometryBytes": 3047424,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3.2999999970197678,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 196608,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3.4000000059604645,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 196608,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": -1,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 17.200000002980232,
+              "readyMs": 20.80000001192093,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3.2000000029802322,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 196560,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": 196560,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 0,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 15.5,
+              "readyMs": 18.600000008940697,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.19999998807907104,
+              "readyMs": 2.8999999910593033,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 12.600000008940697,
+              "readyMs": 17.100000008940697,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 13.899999991059303,
+              "readyMs": 18,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 2.8999999910593033,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 4.100000008940697,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 4,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 12.899999991059303,
+              "readyMs": 15.899999991059303,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 20.700000002980232,
+              "readyMs": 24.700000002980232,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 3.7000000029802322,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 4.100000008940697,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3.8999999910593033,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 14.900000005960464,
+              "readyMs": 18.100000008940697,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 13.599999994039536,
+              "readyMs": 17.599999994039536,
+              "uploaded": 3046680,
+              "reservedBytes": 3046680,
+              "geometryCapacityBytes": 3046680,
+              "usedGeometryBytes": 3046680,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 2.7000000029802322,
+              "uploaded": 11760,
+              "reservedBytes": 319384,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0,
+              "readyMs": 3.0999999940395355,
+              "uploaded": 11760,
+              "reservedBytes": 253520,
+              "geometryCapacityBytes": 208896,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 32768,
+                "peakBytes": 32768,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "cpuMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 0.19999998807907104,
+              "candidate": 0.20000000298023224,
+              "delta": 1.4901161193847656e-8,
+              "deltaPercent": 0.000007450581041013038
+            },
+            {
+              "block": 1,
+              "baseline": 0.10000000894069672,
+              "candidate": 0.20000000298023224,
+              "delta": 0.09999999403953552,
+              "deltaPercent": 99.99998509884014
+            },
+            {
+              "block": 2,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.10000000894069672,
+              "delta": 1.4901161193847656e-8,
+              "deltaPercent": 0.000014901162082026076
+            },
+            {
+              "block": 3,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.10000000894069672,
+              "delta": 1.4901161193847656e-8,
+              "deltaPercent": 0.000014901162082026076
+            },
+            {
+              "block": 4,
+              "baseline": 0.10000000894069672,
+              "candidate": 0.20000000298023224,
+              "delta": 0.09999999403953552,
+              "deltaPercent": 99.99998509884014
+            },
+            {
+              "block": 5,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.10000000894069672,
+              "delta": 1.4901161193847656e-8,
+              "deltaPercent": 0.000014901162082026076
+            },
+            {
+              "block": 6,
+              "baseline": 0.09999999403953552,
+              "candidate": 0,
+              "delta": -0.09999999403953552,
+              "deltaPercent": -100
+            }
+          ],
+          "wins": 1,
+          "baselineMedian": 0.09999999403953552,
+          "candidateMedian": 0.10000000894069672,
+          "pairedDeltaMedian": 1.4901161193847656e-8,
+          "pairedDeltaPercentMedian": 0.000014901162082026076
+        },
+        "readyMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 2.8999999910593033,
+              "candidate": 3,
+              "delta": 0.10000000894069672,
+              "deltaPercent": 3.4482761809998763
+            },
+            {
+              "block": 1,
+              "baseline": 3,
+              "candidate": 4,
+              "delta": 1,
+              "deltaPercent": 33.33333333333333
+            },
+            {
+              "block": 2,
+              "baseline": 2.8999999910593033,
+              "candidate": 4,
+              "delta": 1.1000000089406967,
+              "deltaPercent": 37.93103490799985
+            },
+            {
+              "block": 3,
+              "baseline": 4,
+              "candidate": 4.100000008940697,
+              "delta": 0.10000000894069672,
+              "deltaPercent": 2.500000223517418
+            },
+            {
+              "block": 4,
+              "baseline": 3.7000000029802322,
+              "candidate": 3,
+              "delta": -0.7000000029802322,
+              "deltaPercent": -18.91891898422715
+            },
+            {
+              "block": 5,
+              "baseline": 3.8999999910593033,
+              "candidate": 4.100000008940697,
+              "delta": 0.20000001788139343,
+              "deltaPercent": 5.128205598458746
+            },
+            {
+              "block": 6,
+              "baseline": 2.7000000029802322,
+              "candidate": 3.0999999940395355,
+              "delta": 0.3999999910593033,
+              "deltaPercent": 14.814814467325466
+            }
+          ],
+          "wins": 1,
+          "baselineMedian": 3,
+          "candidateMedian": 4,
+          "pairedDeltaMedian": 0.20000001788139343,
+          "pairedDeltaPercentMedian": 5.128205598458746
+        },
+        "uploaded": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 1,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 4,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 5,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 6,
+              "baseline": 11760,
+              "candidate": 11760,
+              "delta": 0,
+              "deltaPercent": 0
+            }
+          ],
+          "wins": 0,
+          "baselineMedian": 11760,
+          "candidateMedian": 11760,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "reservedBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 319384,
+              "candidate": 253520,
+              "delta": -65864,
+              "deltaPercent": -20.622197730631463
+            },
+            {
+              "block": 1,
+              "baseline": 319384,
+              "candidate": 253520,
+              "delta": -65864,
+              "deltaPercent": -20.622197730631463
+            },
+            {
+              "block": 2,
+              "baseline": 319384,
+              "candidate": 253520,
+              "delta": -65864,
+              "deltaPercent": -20.622197730631463
+            },
+            {
+              "block": 3,
+              "baseline": 319384,
+              "candidate": 253520,
+              "delta": -65864,
+              "deltaPercent": -20.622197730631463
+            },
+            {
+              "block": 4,
+              "baseline": 319384,
+              "candidate": 253520,
+              "delta": -65864,
+              "deltaPercent": -20.622197730631463
+            },
+            {
+              "block": 5,
+              "baseline": 319384,
+              "candidate": 253520,
+              "delta": -65864,
+              "deltaPercent": -20.622197730631463
+            },
+            {
+              "block": 6,
+              "baseline": 319384,
+              "candidate": 253520,
+              "delta": -65864,
+              "deltaPercent": -20.622197730631463
+            }
+          ],
+          "wins": 7,
+          "baselineMedian": 319384,
+          "candidateMedian": 253520,
+          "pairedDeltaMedian": -65864,
+          "pairedDeltaPercentMedian": -20.622197730631463
+        },
+        "geometryCapacityBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 208896,
+              "candidate": 208896,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 1,
+              "baseline": 208896,
+              "candidate": 208896,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 208896,
+              "candidate": 208896,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 208896,
+              "candidate": 208896,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 4,
+              "baseline": 208896,
+              "candidate": 208896,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 5,
+              "baseline": 208896,
+              "candidate": 208896,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 6,
+              "baseline": 208896,
+              "candidate": 208896,
+              "delta": 0,
+              "deltaPercent": 0
+            }
+          ],
+          "wins": 0,
+          "baselineMedian": 208896,
+          "candidateMedian": 208896,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        }
+      }
+    },
+    {
+      "fixture": "mixed",
+      "side": 32,
+      "chunks": 2,
+      "initialCorrectness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 1258600
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 81200
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 81200
+        }
+      },
+      "correctness": {
+        "expanded": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 1259096
+        },
+        "fixed": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 81232
+        },
+        "adaptive": {
+          "raster": {
+            "different": 0,
+            "max": 0
+          },
+          "usedGeometryBytes": 81232
+        }
+      },
+      "trials": [
+        {
+          "block": -2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 13.099999994039536,
+              "readyMs": 17.299999997019768,
+              "uploaded": 1258600,
+              "reservedBytes": 1258600,
+              "geometryCapacityBytes": 1258600,
+              "usedGeometryBytes": 1258600,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3.5999999940395355,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": 81200,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.29999999701976776,
+              "readyMs": 3.7000000029802322,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": 81200,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": -1,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 12,
+              "readyMs": 15.399999991059303,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 3.5,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": 81232,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3.0999999940395355,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": 81232,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 0,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 14.599999994039536,
+              "readyMs": 17.700000002980232,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4.5,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.19999998807907104,
+              "readyMs": 2.8999999910593033,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 1,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4.100000008940697,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0,
+              "readyMs": 3.8999999910593033,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 12.100000008940697,
+              "readyMs": 16,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 2,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 13.600000008940697,
+              "readyMs": 16.5,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 3,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.19999998807907104,
+              "readyMs": 2.8999999910593033,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 4,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 12.200000002980232,
+              "readyMs": 15,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 4,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 12.400000005960464,
+              "readyMs": 15.200000002980232,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.09999999403953552,
+              "readyMs": 3.5,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.29999999701976776,
+              "readyMs": 2.7999999970197678,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        },
+        {
+          "block": 5,
+          "order": [
+            "adaptive",
+            "fixed",
+            "expanded"
+          ],
+          "routes": {
+            "adaptive": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 3,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            },
+            "fixed": {
+              "cpuMs": 0.10000000894069672,
+              "readyMs": 3,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "expanded": {
+              "cpuMs": 13.5,
+              "readyMs": 17.200000002980232,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            }
+          }
+        },
+        {
+          "block": 6,
+          "order": [
+            "expanded",
+            "fixed",
+            "adaptive"
+          ],
+          "routes": {
+            "expanded": {
+              "cpuMs": 9.700000002980232,
+              "readyMs": 12.799999997019768,
+              "uploaded": 1259096,
+              "reservedBytes": 1259096,
+              "geometryCapacityBytes": 1259096,
+              "usedGeometryBytes": 1259096,
+              "uploadCalls": 6,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "fixed": {
+              "cpuMs": 0.20000000298023224,
+              "readyMs": 1.5,
+              "uploaded": 78704,
+              "reservedBytes": 2489368,
+              "geometryCapacityBytes": 1622016,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": null
+            },
+            "adaptive": {
+              "cpuMs": 0.19999998807907104,
+              "readyMs": 4.399999991059303,
+              "uploaded": 78704,
+              "reservedBytes": 603088,
+              "geometryCapacityBytes": 262144,
+              "usedGeometryBytes": null,
+              "uploadCalls": 8,
+              "drawCalls": 2,
+              "gpuMs": null,
+              "scratch": {
+                "bytes": 262144,
+                "peakBytes": 262144,
+                "hits": 1,
+                "allocations": 1
+              }
+            }
+          }
+        }
+      ],
+      "summary": {
+        "cpuMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 0.20000000298023224,
+              "candidate": 0.19999998807907104,
+              "delta": -1.4901161193847656e-8,
+              "deltaPercent": -0.000007450580485901526
+            },
+            {
+              "block": 1,
+              "baseline": 0,
+              "candidate": 0.20000000298023224,
+              "delta": 0.20000000298023224,
+              "deltaPercent": null
+            },
+            {
+              "block": 2,
+              "baseline": 0.20000000298023224,
+              "candidate": 0.20000000298023224,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 0.20000000298023224,
+              "candidate": 0.19999998807907104,
+              "delta": -1.4901161193847656e-8,
+              "deltaPercent": -0.000007450580485901526
+            },
+            {
+              "block": 4,
+              "baseline": 0.09999999403953552,
+              "candidate": 0.29999999701976776,
+              "delta": 0.20000000298023224,
+              "deltaPercent": 200.00001490116207
+            },
+            {
+              "block": 5,
+              "baseline": 0.10000000894069672,
+              "candidate": 0.20000000298023224,
+              "delta": 0.09999999403953552,
+              "deltaPercent": 99.99998509884014
+            },
+            {
+              "block": 6,
+              "baseline": 0.20000000298023224,
+              "candidate": 0.19999998807907104,
+              "delta": -1.4901161193847656e-8,
+              "deltaPercent": -0.000007450580485901526
+            }
+          ],
+          "wins": 3,
+          "baselineMedian": 0.20000000298023224,
+          "candidateMedian": 0.20000000298023224,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": -0.000003725290242950763
+        },
+        "readyMs": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 4.5,
+              "candidate": 2.8999999910593033,
+              "delta": -1.6000000089406967,
+              "deltaPercent": -35.5555557542377
+            },
+            {
+              "block": 1,
+              "baseline": 3.8999999910593033,
+              "candidate": 4.100000008940697,
+              "delta": 0.20000001788139343,
+              "deltaPercent": 5.128205598458746
+            },
+            {
+              "block": 2,
+              "baseline": 3,
+              "candidate": 3,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 4,
+              "candidate": 2.8999999910593033,
+              "delta": -1.1000000089406967,
+              "deltaPercent": -27.500000223517418
+            },
+            {
+              "block": 4,
+              "baseline": 3.5,
+              "candidate": 2.7999999970197678,
+              "delta": -0.7000000029802322,
+              "deltaPercent": -20.000000085149495
+            },
+            {
+              "block": 5,
+              "baseline": 3,
+              "candidate": 3,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 6,
+              "baseline": 1.5,
+              "candidate": 4.399999991059303,
+              "delta": 2.8999999910593033,
+              "deltaPercent": 193.3333327372869
+            }
+          ],
+          "wins": 3,
+          "baselineMedian": 3.5,
+          "candidateMedian": 3,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "uploaded": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 78704,
+              "candidate": 78704,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 1,
+              "baseline": 78704,
+              "candidate": 78704,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 2,
+              "baseline": 78704,
+              "candidate": 78704,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 3,
+              "baseline": 78704,
+              "candidate": 78704,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 4,
+              "baseline": 78704,
+              "candidate": 78704,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 5,
+              "baseline": 78704,
+              "candidate": 78704,
+              "delta": 0,
+              "deltaPercent": 0
+            },
+            {
+              "block": 6,
+              "baseline": 78704,
+              "candidate": 78704,
+              "delta": 0,
+              "deltaPercent": 0
+            }
+          ],
+          "wins": 0,
+          "baselineMedian": 78704,
+          "candidateMedian": 78704,
+          "pairedDeltaMedian": 0,
+          "pairedDeltaPercentMedian": 0
+        },
+        "reservedBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 2489368,
+              "candidate": 603088,
+              "delta": -1886280,
+              "deltaPercent": -75.7734493252906
+            },
+            {
+              "block": 1,
+              "baseline": 2489368,
+              "candidate": 603088,
+              "delta": -1886280,
+              "deltaPercent": -75.7734493252906
+            },
+            {
+              "block": 2,
+              "baseline": 2489368,
+              "candidate": 603088,
+              "delta": -1886280,
+              "deltaPercent": -75.7734493252906
+            },
+            {
+              "block": 3,
+              "baseline": 2489368,
+              "candidate": 603088,
+              "delta": -1886280,
+              "deltaPercent": -75.7734493252906
+            },
+            {
+              "block": 4,
+              "baseline": 2489368,
+              "candidate": 603088,
+              "delta": -1886280,
+              "deltaPercent": -75.7734493252906
+            },
+            {
+              "block": 5,
+              "baseline": 2489368,
+              "candidate": 603088,
+              "delta": -1886280,
+              "deltaPercent": -75.7734493252906
+            },
+            {
+              "block": 6,
+              "baseline": 2489368,
+              "candidate": 603088,
+              "delta": -1886280,
+              "deltaPercent": -75.7734493252906
+            }
+          ],
+          "wins": 7,
+          "baselineMedian": 2489368,
+          "candidateMedian": 603088,
+          "pairedDeltaMedian": -1886280,
+          "pairedDeltaPercentMedian": -75.7734493252906
+        },
+        "geometryCapacityBytes": {
+          "pairs": [
+            {
+              "block": 0,
+              "baseline": 1622016,
+              "candidate": 262144,
+              "delta": -1359872,
+              "deltaPercent": -83.83838383838383
+            },
+            {
+              "block": 1,
+              "baseline": 1622016,
+              "candidate": 262144,
+              "delta": -1359872,
+              "deltaPercent": -83.83838383838383
+            },
+            {
+              "block": 2,
+              "baseline": 1622016,
+              "candidate": 262144,
+              "delta": -1359872,
+              "deltaPercent": -83.83838383838383
+            },
+            {
+              "block": 3,
+              "baseline": 1622016,
+              "candidate": 262144,
+              "delta": -1359872,
+              "deltaPercent": -83.83838383838383
+            },
+            {
+              "block": 4,
+              "baseline": 1622016,
+              "candidate": 262144,
+              "delta": -1359872,
+              "deltaPercent": -83.83838383838383
+            },
+            {
+              "block": 5,
+              "baseline": 1622016,
+              "candidate": 262144,
+              "delta": -1359872,
+              "deltaPercent": -83.83838383838383
+            },
+            {
+              "block": 6,
+              "baseline": 1622016,
+              "candidate": 262144,
+              "delta": -1359872,
+              "deltaPercent": -83.83838383838383
+            }
+          ],
+          "wins": 7,
+          "baselineMedian": 1622016,
+          "candidateMedian": 262144,
+          "pairedDeltaMedian": -1359872,
+          "pairedDeltaPercentMedian": -83.83838383838383
+        }
+      }
+    }
+  ],
+  "overflow": {
+    "previous": [
+      6,
+      6,
+      0,
+      0,
+      0,
+      10,
+      6,
+      0
+    ],
+    "exhausted": [
+      6,
+      0,
+      0,
+      0,
+      6,
+      11,
+      6,
+      0
+    ]
+  },
+  "errors": [],
+  "adapter": ""
+}

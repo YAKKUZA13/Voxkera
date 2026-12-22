@@ -1,0 +1,24 @@
+diff --git a/apps/web/src/scalability.ts b/apps/web/src/scalability.ts
+index 39ef910..97d60eb 100644
+--- a/apps/web/src/scalability.ts
++++ b/apps/web/src/scalability.ts
+@@ -211,6 +211,8 @@ function metrics(samples: number[]) {
+     p99: percentile(0.99),
+   };
+ }
++
++const totalMs = (samples: readonly number[]) => samples.reduce((sum, item) => sum + item, 0);
+ const frames: number[] = [],
+   cpu: number[] = [],
+   gpu: number[] = [],
+@@ -564,6 +566,10 @@ renderer.engine.runRenderLoop(() => {
+       ...(transportSamples && {
+         encodeMs: metrics(transportSamples.encode), enqueueMs: metrics(transportSamples.enqueue),
+         deliveryMs: metrics(transportSamples.delivery), decodeMs: metrics(transportSamples.decode),
++        observedSynchronousMs: {
++          encode: totalMs(transportSamples.encode), enqueue: totalMs(transportSamples.enqueue),
++          decode: totalMs(transportSamples.decode),
++        },
+         ageAtReceiveMs: metrics(transportSamples.age), ageAtApplyMs: metrics(transportSamples.applyAge),
+         skippedPublications: transportSamples.skippedPublications,
+         compactSamples: transportSamples.compactSamples,

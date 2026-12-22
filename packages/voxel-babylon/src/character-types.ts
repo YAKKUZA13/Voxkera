@@ -1,6 +1,6 @@
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
-import type { CharacterAnimationEvent, CharacterPartPose, RGB } from '@voxkera/voxel-core';
+import type { CharacterAnimationEvent, ReadonlyCharacterPartPose, RGB } from '@voxkera/voxel-core';
 
 export type CharacterVector = readonly [number, number, number];
 export interface CharacterBounds { readonly min: CharacterVector; readonly max: CharacterVector }
@@ -52,7 +52,7 @@ export interface CharacterInstance {
   stop(): void;
   sampleClip(id: string, time: number): void;
   /** Applies a complete or sparse rest-relative pose; omitted parts reset to rest. */
-  applyPose(pose: readonly CharacterPartPose[]): void;
+  applyPose(pose: readonly ReadonlyCharacterPartPose[]): void;
   /** Replaces instance overrides against the current template surfaces. */
   setMaterialOverrides(overrides: CharacterMaterialOverrides): void;
   /** Releases owned surfaces and resumes sharing the template surfaces. */

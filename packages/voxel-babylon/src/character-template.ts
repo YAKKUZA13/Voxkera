@@ -321,7 +321,8 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
     dispose() { scene.onDisposeObservable.remove(observer); close(); },
   };
   templateScenes.set(template, scene);
-  registerPackedCharacterBatch(template, ({ capacity, highlight }) => {
+  registerPackedCharacterBatch(template, options => {
+    const { capacity, highlight } = options;
     if (closed || scene.isDisposed) throw new Error('Character template has been disposed');
     if (!scene.getEngine().getCaps().instancedArrays || !isOpaque()) return;
     if (!Number.isInteger(capacity) || capacity < 1 || capacity * rig.parts.length > 1_000_000) {
@@ -334,7 +335,7 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
       cohorts.push({ material: owned.multi, dispose: () => owned.dispose() });
     }
     const batch = openPackedCharacterBatch(scene, rig, masters, metadata.unitsPerVoxel, offset,
-      capacity, cohorts, () => { batches.delete(batch); release(); });
+      options, cohorts, () => { batches.delete(batch); release(); });
     batches.add(batch);
     return batch;
   });

@@ -1,0 +1,23 @@
+{
+  "status": "CONDITIONAL_OPT_IN",
+  "appliedRuntimeChange": false,
+  "scope": "PathOfBydlo desktop sandbox, Babylon WebGL, Windows, Edge 158, ANGLE/D3D11",
+  "sandboxDefaults": {
+    "snapshotTransport": "clone",
+    "bounds": "corners",
+    "snapshotDecode": "fresh",
+    "animationPose": "owned",
+    "shaderDefines": "stock",
+    "architectureGeometry": "numbers",
+    "pavingResidency": "eager"
+  },
+  "reasons": [
+    "Final profile passed the measured release gates on one desktop stack.",
+    "S1 median p95 was 8.94 ms; the Stage III result on this host was 9.78 ms against an 8.33 ms target.",
+    "Comparable gameplay data on other platforms is unavailable."
+  ],
+  "candidate": "a7b57e1772dad827261f465c4d2ed7e53c80ce9e",
+  "excludedExperimentalDefaults": [
+    "paged paving residency"
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "proofPass": true,
+  "proofRevision": "0e6df517ced8003b178b66c6f78f547be6fa9224",
+  "screenRevision": "02d554776c374ec75fcf9d067cb99e36fc36ca1b",
+  "visibleTileProofsPerMode": 157,
+  "cleanS3": {
+    "frameP50Ms": {
+      "baselineMedian": 6.58500000834465,
+      "candidateMedian": 6.200000002980232,
+      "medianPairedDeltaMs": -0.38500000536441803,
+      "medianPairedDeltaPercent": -5.846621182635348,
+      "wins": 2,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 6.38000001013279,
+          "candidateMs": 6.685000002384186,
+          "deltaMs": 0.3049999922513962,
+          "deltaPercent": 4.780564134278875
+        },
+        {
+          "block": 1,
+          "baselineMs": 6.58500000834465,
+          "candidateMs": 6.200000002980232,
+          "deltaMs": -0.38500000536441803,
+          "deltaPercent": -5.846621182635348
+        },
+        {
+          "block": 2,
+          "baselineMs": 7.030000001192093,
+          "candidateMs": 6.114999994635582,
+          "deltaMs": -0.9150000065565109,
+          "deltaPercent": -13.015647317231183
+        }
+      ]
+    },
+    "frameP95Ms": {
+      "baselineMedian": 12.650000005960464,
+      "candidateMedian": 11.629999995231628,
+      "medianPairedDeltaMs": -1.020000010728836,
+      "medianPairedDeltaPercent": -8.06324118773304,
+      "wins": 2,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 11.700000002980232,
+          "candidateMs": 12.690000012516975,
+          "deltaMs": 0.9900000095367432,
+          "deltaPercent": 8.461538540893754
+        },
+        {
+          "block": 1,
+          "baselineMs": 12.650000005960464,
+          "candidateMs": 11.629999995231628,
+          "deltaMs": -1.020000010728836,
+          "deltaPercent": -8.06324118773304
+        },
+        {
+          "block": 2,
+          "baselineMs": 13.45499999821186,
+          "candidateMs": 11.284999996423721,
+          "deltaMs": -2.1700000017881393,
+          "deltaPercent": -16.127833534571
+        }
+      ]
+    },
+    "frameP99Ms": {
+      "baselineMedian": 20.019999995827675,
+      "candidateMedian": 20.24500000476837,
+      "medianPairedDeltaMs": -0.7800000011920929,
+      "medianPairedDeltaPercent": -3.9274924532502697,
+      "wins": 2,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 20.019999995827675,
+          "candidateMs": 21.105000004172325,
+          "deltaMs": 1.0850000083446503,
+          "deltaPercent": 5.419580462391482
+        },
+        {
+          "block": 1,
+          "baselineMs": 19.859999999403954,
+          "candidateMs": 19.07999999821186,
+          "deltaMs": -0.7800000011920929,
+          "deltaPercent": -3.9274924532502697
+        },
+        {
+          "block": 2,
+          "baselineMs": 22.564999997615814,
+          "candidateMs": 20.24500000476837,
+          "deltaMs": -2.3199999928474426,
+          "deltaPercent": -10.281409231520367
+        }
+      ]
+    },
+    "cpuP95Ms": {
+      "baselineMedian": 10.905000001192093,
+      "candidateMedian": 10.234999999403954,
+      "medianPairedDeltaMs": -0.6700000017881393,
+      "medianPairedDeltaPercent": -6.143970671388333,
+      "wins": 2,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 10.049999997019768,
+          "candidateMs": 10.885000005364418,
+          "deltaMs": 0.8350000083446503,
+          "deltaPercent": 8.308457796937919
+        },
+        {
+          "block": 1,
+          "baselineMs": 10.905000001192093,
+          "candidateMs": 10.234999999403954,
+          "deltaMs": -0.6700000017881393,
+          "deltaPercent": -6.143970671388333
+        },
+        {
+          "block": 2,
+          "baselineMs": 11.515000000596046,
+          "candidateMs": 9.820000007748604,
+          "deltaMs": -1.6949999928474426,
+          "deltaPercent": -14.719930462524577
+        }
+      ]
+    },
+    "gpuP95Ms": {
+      "baselineMedian": 4.640768,
+      "candidateMedian": 4.496896,
+      "medianPairedDeltaMs": -0.143872,
+      "medianPairedDeltaPercent": -3.1001765225066147,
+      "wins": 2,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 4.569568,
+          "candidateMs": 4.607136,
+          "deltaMs": 0.03756799999999938,
+          "deltaPercent": 0.8221346087857517
+        },
+        {
+          "block": 1,
+          "baselineMs": 4.640768,
+          "candidateMs": 4.496896,
+          "deltaMs": -0.143872,
+          "deltaPercent": -3.1001765225066147
+        },
+        {
+          "block": 2,
+          "baselineMs": 4.942528,
+          "candidateMs": 4.255552,
+          "deltaMs": -0.6869760000000005,
+          "deltaPercent": -13.89928392919576
+        }
+      ]
+    },
+    "navToFirstFrameMs": {
+      "baselineMedian": 700.3400000035763,
+      "candidateMedian": 551.0999999940395,
+      "medianPairedDeltaMs": -149.24000000953674,
+      "medianPairedDeltaPercent": -21.30964960001923,
+      "wins": 3,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 754.5450000017881,
+          "candidateMs": 548.065000012517,
+          "deltaMs": -206.47999998927116,
+          "deltaPercent": -27.364835760462512
+        },
+        {
+          "block": 1,
+          "baselineMs": 700.3400000035763,
+          "candidateMs": 551.0999999940395,
+          "deltaMs": -149.24000000953674,
+          "deltaPercent": -21.30964960001923
+        },
+        {
+          "block": 2,
+          "baselineMs": 679.0799999982119,
+          "candidateMs": 555.609999999404,
+          "deltaMs": -123.4699999988079,
+          "deltaPercent": -18.18195205264962
+        }
+      ]
+    },
+    "arenaToFirstFrameMs": {
+      "baselineMedian": 623.1200000047684,
+      "candidateMedian": 476.84999999403954,
+      "medianPairedDeltaMs": -146.27000001072884,
+      "medianPairedDeltaPercent": -23.473809219670294,
+      "wins": 3,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 673.4050000011921,
+          "candidateMs": 471.64500001072884,
+          "deltaMs": -201.75999999046326,
+          "deltaPercent": -29.961167498029585
+        },
+        {
+          "block": 1,
+          "baselineMs": 623.1200000047684,
+          "candidateMs": 476.84999999403954,
+          "deltaMs": -146.27000001072884,
+          "deltaPercent": -23.473809219670294
+        },
+        {
+          "block": 2,
+          "baselineMs": 595.1749999970198,
+          "candidateMs": 482.7600000053644,
+          "deltaMs": -112.41499999165535,
+          "deltaPercent": -18.88772209723497
+        }
+      ]
+    }
+  },
+  "cameraTransitions": {
+    "near-crossing": {
+      "baselineMedian": 11.560000002384186,
+      "candidateMedian": 6.769999995827675,
+      "medianPairedDeltaMs": -5.125000014901161,
+      "medianPairedDeltaPercent": -44.333910154361234,
+      "wins": 2,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 10.094999998807907,
+          "candidateMs": 12.915000006556511,
+          "deltaMs": 2.820000007748604,
+          "deltaPercent": 27.93462117960981,
+          "coldBuilds": 0,
+          "prefetchHits": 2
+        },
+        {
+          "block": 1,
+          "baselineMs": 11.560000002384186,
+          "candidateMs": 6.434999987483025,
+          "deltaMs": -5.125000014901161,
+          "deltaPercent": -44.333910154361234,
+          "coldBuilds": 0,
+          "prefetchHits": 2
+        },
+        {
+          "block": 2,
+          "baselineMs": 14.174999997019768,
+          "candidateMs": 6.769999995827675,
+          "deltaMs": -7.405000001192093,
+          "deltaPercent": -52.239858925918604,
+          "coldBuilds": 0,
+          "prefetchHits": 2
+        }
+      ]
+    },
+    "warm-return": {
+      "baselineMedian": 5.555000007152557,
+      "candidateMedian": 7.4749999940395355,
+      "medianPairedDeltaMs": 1.9199999868869781,
+      "medianPairedDeltaPercent": 34.56345606507303,
+      "wins": 1,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 7.439999997615814,
+          "candidateMs": 4.855000004172325,
+          "deltaMs": -2.584999993443489,
+          "deltaPercent": -34.74462357892292,
+          "coldBuilds": 0,
+          "prefetchHits": 0
+        },
+        {
+          "block": 1,
+          "baselineMs": 5.555000007152557,
+          "candidateMs": 7.4749999940395355,
+          "deltaMs": 1.9199999868869781,
+          "deltaPercent": 34.56345606507303,
+          "coldBuilds": 0,
+          "prefetchHits": 0
+        },
+        {
+          "block": 2,
+          "baselineMs": 5.304999992251396,
+          "candidateMs": 13.019999995827675,
+          "deltaMs": 7.715000003576279,
+          "deltaPercent": 145.42884099613542,
+          "coldBuilds": 0,
+          "prefetchHits": 0
+        }
+      ]
+    },
+    "cold-teleport": {
+      "baselineMedian": 5.584999993443489,
+      "candidateMedian": 23.95499999821186,
+      "medianPairedDeltaMs": 18.37000000476837,
+      "medianPairedDeltaPercent": 328.91674174277233,
+      "wins": 0,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 5.584999993443489,
+          "candidateMs": 23.95499999821186,
+          "deltaMs": 18.37000000476837,
+          "deltaPercent": 328.91674174277233,
+          "coldBuilds": 31,
+          "prefetchHits": 0
+        },
+        {
+          "block": 1,
+          "baselineMs": 6.75500001013279,
+          "candidateMs": 25.79500000178814,
+          "deltaMs": 19.03999999165535,
+          "deltaPercent": 281.86528442775034,
+          "coldBuilds": 31,
+          "prefetchHits": 0
+        },
+        {
+          "block": 2,
+          "baselineMs": 5.375,
+          "candidateMs": 23.359999999403954,
+          "deltaMs": 17.984999999403954,
+          "deltaPercent": 334.6046511517015,
+          "coldBuilds": 31,
+          "prefetchHits": 0
+        }
+      ]
+    },
+    "evicted-return": {
+      "baselineMedian": 7.6099999994039536,
+      "candidateMedian": 21.609999999403954,
+      "medianPairedDeltaMs": 14,
+      "medianPairedDeltaPercent": 183.96846256368642,
+      "wins": 0,
+      "blocks": 3,
+      "pairs": [
+        {
+          "block": 0,
+          "baselineMs": 5.25,
+          "candidateMs": 22.025000005960464,
+          "deltaMs": 16.775000005960464,
+          "deltaPercent": 319.5238096373422,
+          "coldBuilds": 26,
+          "prefetchHits": 0
+        },
+        {
+          "block": 1,
+          "baselineMs": 8.725000008940697,
+          "candidateMs": 20.96500000357628,
+          "deltaMs": 12.239999994635582,
+          "deltaPercent": 140.28653274605145,
+          "coldBuilds": 26,
+          "prefetchHits": 0
+        },
+        {
+          "block": 2,
+          "baselineMs": 7.6099999994039536,
+          "candidateMs": 21.609999999403954,
+          "deltaMs": 14,
+          "deltaPercent": 183.96846256368642,
+          "coldBuilds": 26,
+          "prefetchHits": 0
+        }
+      ]
+    }
+  },
+  "screenSkippedTicks": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "screenMeasuredTicks": [
+    600,
+    600,
+    600,
+    600,
+    600,
+    599
+  ],
+  "inputSamplesPerScreenTrial": [
+    5,
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "cameraScope": "Frozen scene, CPU through render submit. No input, GPU readback, forced context loss or physical presentation in the timing series."
+}

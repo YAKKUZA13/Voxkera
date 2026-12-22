@@ -1,0 +1,562 @@
+{
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "arch": "x64"
+  },
+  "data": [
+    {
+      "block": 0,
+      "mode": "control",
+      "backing": "ArrayBuffer",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.6605000000000132,
+        0.563699999999983,
+        0.6616999999999962,
+        0.6301000000000272,
+        0.536200000000008,
+        0.6596000000000117,
+        0.9253999999999678,
+        0.7105999999999995,
+        0.6399999999999864
+      ],
+      "elapsedMs": 5.987799999999993,
+      "allocatedBytes": 49686,
+      "allocationBytesPerSecond": 8297872.340425542,
+      "allocations": 93,
+      "retainedScratchBytes": 0,
+      "hits": 0,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 0,
+      "mode": "pool",
+      "backing": "ArrayBuffer",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.6530999999999949,
+        0.49160000000000537,
+        0.609800000000007,
+        0.5486999999999966,
+        0.4689000000000192,
+        0.5754999999999768,
+        0.6590000000000487,
+        0.6426000000000158,
+        1.075400000000002
+      ],
+      "elapsedMs": 5.724600000000066,
+      "allocatedBytes": 0,
+      "allocationBytesPerSecond": 0,
+      "allocations": 0,
+      "retainedScratchBytes": 16384,
+      "hits": 93,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 1,
+      "mode": "pool",
+      "backing": "ArrayBuffer",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5715000000000146,
+        0.48210000000000264,
+        0.5613999999999919,
+        0.6383999999999901,
+        0.49840000000000373,
+        0.5774000000000115,
+        0.5792999999999893,
+        0.5538000000000238,
+        0.6280000000000427
+      ],
+      "elapsedMs": 5.09030000000007,
+      "allocatedBytes": 0,
+      "allocationBytesPerSecond": 0,
+      "allocations": 0,
+      "retainedScratchBytes": 16384,
+      "hits": 93,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 1,
+      "mode": "control",
+      "backing": "ArrayBuffer",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5627000000000066,
+        0.47630000000003747,
+        0.5407000000000153,
+        0.5605999999999653,
+        0.47850000000005366,
+        0.5557000000000016,
+        0.7054999999999723,
+        0.5612999999999602,
+        0.6422000000000025
+      ],
+      "elapsedMs": 5.083500000000015,
+      "allocatedBytes": 49686,
+      "allocationBytesPerSecond": 9773974.623782799,
+      "allocations": 93,
+      "retainedScratchBytes": 0,
+      "hits": 0,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "control",
+      "backing": "ArrayBuffer",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.6581999999999653,
+        1.2259000000000242,
+        0.7228000000000065,
+        0.6727999999999952,
+        0.5550999999999817,
+        0.6732000000000085,
+        0.7198000000000206,
+        0.9502999999999702,
+        0.7627999999999702
+      ],
+      "elapsedMs": 6.940899999999942,
+      "allocatedBytes": 49686,
+      "allocationBytesPerSecond": 7158437.666585084,
+      "allocations": 93,
+      "retainedScratchBytes": 0,
+      "hits": 0,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "pool",
+      "backing": "ArrayBuffer",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5855000000000246,
+        0.5241000000000327,
+        0.5867999999999824,
+        0.8271000000000299,
+        0.45350000000001955,
+        0.5475000000000136,
+        0.5220000000000482,
+        0.4520999999999731,
+        0.5831000000000017
+      ],
+      "elapsedMs": 5.081700000000126,
+      "allocatedBytes": 0,
+      "allocationBytesPerSecond": 0,
+      "allocations": 0,
+      "retainedScratchBytes": 16384,
+      "hits": 93,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 0,
+      "mode": "control",
+      "backing": "SAB",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5396000000000072,
+        0.44729999999998427,
+        0.5361000000000331,
+        0.5357000000000198,
+        0.44659999999998945,
+        0.7133000000000038,
+        0.5370000000000346,
+        0.4637000000000171,
+        0.5871999999999957
+      ],
+      "elapsedMs": 4.806500000000085,
+      "allocatedBytes": 104832,
+      "allocationBytesPerSecond": 21810464.995318454,
+      "allocations": 102,
+      "retainedScratchBytes": 0,
+      "hits": 0,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 0,
+      "mode": "pool",
+      "backing": "SAB",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5271000000000186,
+        0.4515999999999849,
+        0.5325000000000273,
+        0.5632999999999697,
+        0.5082000000000448,
+        0.540300000000002,
+        0.5751000000000204,
+        0.445699999999988,
+        0.5296999999999912
+      ],
+      "elapsedMs": 4.673500000000047,
+      "allocatedBytes": 0,
+      "allocationBytesPerSecond": 0,
+      "allocations": 0,
+      "retainedScratchBytes": 16384,
+      "hits": 102,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 1,
+      "mode": "pool",
+      "backing": "SAB",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5266000000000304,
+        0.46949999999998226,
+        1.0274,
+        0.6077999999999975,
+        0.6178000000000452,
+        0.5617000000000303,
+        0.5551000000000386,
+        0.47570000000001755,
+        0.5581000000000245
+      ],
+      "elapsedMs": 5.399700000000166,
+      "allocatedBytes": 0,
+      "allocationBytesPerSecond": 0,
+      "allocations": 0,
+      "retainedScratchBytes": 16384,
+      "hits": 102,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 1,
+      "mode": "control",
+      "backing": "SAB",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5664999999999623,
+        0.44990000000001373,
+        0.6172000000000253,
+        0.5751999999999953,
+        0.46129999999999427,
+        0.5369999999999777,
+        0.9735000000000014,
+        0.466700000000003,
+        0.5241999999999507
+      ],
+      "elapsedMs": 5.171499999999924,
+      "allocatedBytes": 104832,
+      "allocationBytesPerSecond": 20271101.227883894,
+      "allocations": 102,
+      "retainedScratchBytes": 0,
+      "hits": 0,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "control",
+      "backing": "SAB",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5298999999999978,
+        0.4711000000000354,
+        0.5615999999999985,
+        0.5557000000000016,
+        0.4701000000000022,
+        0.563699999999983,
+        0.6413000000000011,
+        0.4911999999999921,
+        0.6059000000000196
+      ],
+      "elapsedMs": 4.890500000000031,
+      "allocatedBytes": 104832,
+      "allocationBytesPerSecond": 21435845.00562301,
+      "allocations": 102,
+      "retainedScratchBytes": 0,
+      "hits": 0,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "pool",
+      "backing": "SAB",
+      "inputs": [
+        {
+          "file": "examples/character/public/characters/copper-owl.json",
+          "bytes": 4253,
+          "sha256": "7ea22e17df8b313a2f2d1cf81b848769e6d95e1c33d9eaf32f369d20f7f8a096"
+        },
+        {
+          "file": "examples/character/public/characters/warden.json",
+          "bytes": 4067,
+          "sha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5"
+        },
+        {
+          "file": "examples/asset-game/public/assets/studio-owl.json",
+          "bytes": 10062,
+          "sha256": "af262c8b2e6ad0509de5bebaba8ae6e39493d82239dcd2d976239958c70a0508"
+        }
+      ],
+      "iterations": 9,
+      "preparedMs": [
+        0.5708999999999946,
+        0.4633000000000038,
+        0.5247999999999706,
+        0.5904999999999632,
+        0.47579999999999245,
+        0.5283999999999764,
+        0.505800000000022,
+        0.440400000000011,
+        0.5411000000000286
+      ],
+      "elapsedMs": 4.640999999999963,
+      "allocatedBytes": 0,
+      "allocationBytesPerSecond": 0,
+      "allocations": 0,
+      "retainedScratchBytes": 16384,
+      "hits": 102,
+      "oversize": 0,
+      "packetSha256": [
+        "f5e1bf72985f8ca9f93dca2c6d6a27b10981230da2ade7dc12bf52ced7d86484",
+        "94f6c510b2f93965a469ab85c7bfe1d37dcf893d1ef95264e7fbb005bc94be12",
+        "a10d6fc49a47951a1352843384306dfe9c9bf4914ac63c9b47ae36e0fc6148e4"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3222 @@
+{
+  "environment": {
+    "platform": "win32",
+    "release": "10.0.26300",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "logicalCores": 24,
+    "totalRamBytes": 33687650304,
+    "browser": "chromium",
+    "version": "158.0.4370.61",
+    "channel": "msedge",
+    "softwareRequested": false,
+    "headed": false,
+    "allocationSampling": true,
+    "cpuProfiling": false,
+    "heapProbeSeconds": 0,
+    "graphicsBufferProbe": true,
+    "graphics": {
+      "devices": [
+        {
+          "vendorId": 4318,
+          "deviceId": 12120,
+          "subSysId": 1049104451,
+          "revision": 161,
+          "vendorString": "",
+          "deviceString": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+          "driverVendor": "NVIDIA",
+          "driverVersion": "32.0.15.9191"
+        },
+        {
+          "vendorId": 32902,
+          "deviceId": 32103,
+          "subSysId": 1049104451,
+          "revision": 6,
+          "vendorString": "",
+          "deviceString": "Intel(R) Graphics",
+          "driverVendor": "",
+          "driverVersion": "32.0.101.8826"
+        },
+        {
+          "vendorId": 5140,
+          "deviceId": 140,
+          "subSysId": 0,
+          "revision": 0,
+          "vendorString": "",
+          "deviceString": "Microsoft Basic Render Driver",
+          "driverVendor": "",
+          "driverVersion": "10.0.26100.10248"
+        }
+      ],
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)"
+    },
+    "recording": false
+  },
+  "variants": [
+    {
+      "id": "baseline",
+      "manifest": {
+        "revision": "f2c9a0a64c53fcbc0fee666cecc06f3e41438601",
+        "workingTree": [
+          "M package-lock.json",
+          " M packages/game-client/package.json",
+          " M packages/game-domain/package.json",
+          " M vendor/voxkera/manifest.json",
+          "?? vendor/voxkera/voxkera-voxel-babylon-0.3.0-e761a7066c2b33ff.tgz"
+        ],
+        "node": "v26.13.0",
+        "voxkeraVersion": "0.3.0",
+        "fixture": "16ea37e697da1b5bd8a3f46ac5ed4e7a732e2918939b5d592a099c88dddcb924",
+        "renderer": "e9ab7daaeaa1548af2a3733d910a9393ebc4cf987a0ac5e02150518ab070ae88",
+        "dependencyLock": "191968fe366b689ec00e5d0c34e4ee0d80531075decf3aeb61b8cda2da4766c1",
+        "diff": "83a9a7dcbfe342c88f5c321a9fc8dfd352d4cc0a7ed093c83fce4173bceca8f2",
+        "bundle": {
+          "assets/basisTextureLoader-CGfJQETy.js": "89b6cbcc05e75ee9893b26255a4d3a4e5659e8d3f0ef57c9b0118aa55c922944",
+          "assets/clipPlaneFragment-CSA2ud-B.js": "41a810c7f0e1bb8ec8e1d6fd855ac815b98b1aa40b311d0f325b5f6a865b1578",
+          "assets/clipPlaneFragment-DGqZJNeS.js": "e2a2eb8e1a7be27c185862530668c8a6818dc1fa5a2acf0ee533eb60c1d90cbc",
+          "assets/clipPlaneVertex-BDxMmn2Q.js": "7e052da3de9be40bf41f941f3588d7fcf69cb74bce6caff8e41f30761974f316",
+          "assets/clipPlaneVertex-CZZIFynw.js": "9016216ca4226272a85f0a5a0afcf3d5a81a2ff3b10b111f693f3f963deaebcb",
+          "assets/color.fragment-VNuBWVcd.js": "39a39da2f689586f2274150521e5470ec278177060c9a5128a40318ed507de87",
+          "assets/color.fragment-WA-PsEra.js": "c3db26237f60380de501c2492a015ce64cfbf42cee881fe3eb0ef136d208971e",
+          "assets/color.vertex-5WsI50MO.js": "50efbde3a4437ea6948f6d46be76bc083fd2d420e8ad6c8e357eef79c05d74c1",
+          "assets/color.vertex-DA5Y2TTG.js": "935ece97b50f225cb35ca868c15de6bb8734cb0ddbf42acab36d3dfd045c58ac",
+          "assets/dataBuffer-C-wqV4qF.js": "c007bcaa2fbed442fb511da5eb0d2f4ef87958c513df075337f1049c2524bda9",
+          "assets/dds-D-7XN1o3.js": "1420912a4481cb097c94494da42750f6f0bd2df828d259858ff1ee52cc630961",
+          "assets/dds-DjMRLXbZ.js": "03c3abe0ac9e6e89ae6db82ca21d3f1e2bc8cf8956077bc4294293e6d03e5de0",
+          "assets/ddsTextureLoader-DWbfcPuW.js": "963fa5fd32c95cb2309e0bec40e65ed14035bae0681d4fffff3df39063b61465",
+          "assets/default.fragment-BKa56KEr.js": "7984fa83fb510b9b68023a63ee6a08c9232385d219bbb0872784a9da5b0ffb4a",
+          "assets/default.fragment-BMEK9rle.js": "b51d7d9774d43c56cd879c9f489feb596b6370eceb67cf42dd9d545d91a95c6d",
+          "assets/default.vertex-CeAsNWsL.js": "55f2c074292e881fb347f467536071da06e3bcb6437b243d86e8bdc66b26676a",
+          "assets/default.vertex-DXcmNIVa.js": "16cca82fdc6a6f0a4df8b9b8704f04a5def32165dd56da5060ec35fa123e3454",
+          "assets/depth.fragment-3U2A2C2_.js": "b83ae5fe7940d810b34eb3181bc6bf3880d4cfd4ed5f5136bf6fe072980d404d",
+          "assets/depth.fragment-Bq8SerHR.js": "9ef756a7ac66af70c3ea8629ee0fdef3fca56e60e89ee19da5ee4d2bc5ae62b1",
+          "assets/depth.fragment-DYqhAQDI.js": "9be9a01e0316e60b5abd740e6be01569e58195aec9c2f133fcbaf19cb8af18fd",
+          "assets/depth.vertex-B9kzpTrE.js": "ead2b5f7e503fc4e1c2e632de1a8aed620e79467b79b50d30b0e96bf0a6d1f7b",
+          "assets/depth.vertex-BcbmDaki.js": "4485be48742f08527c6ca5d241fdb27a18cd23bc2a343571e06c7596a51f714c",
+          "assets/depth.vertex-iiXPnJB5.js": "d1e017880dc40b1fca703bf9c6500427ca8714fd791eb88b24b4244f0c6648df",
+          "assets/depthBoxBlur.fragment-CLEAG5DG.js": "c1be9b5ba7990ffec29649403d4948032e12188a1cca8bac368ce1279195c119",
+          "assets/depthBoxBlur.fragment-D2KJPEQv.js": "061e3196a751953eb2a98b4e3bf13fe1b544d6a04d1fd541993e5003e6e6814d",
+          "assets/dumpTools-BbSxNN1A.js": "a0573e0cdf7d4a651ff9e93e01d9b1e0ae7973df252a8102e695fdf9ea4c36f9",
+          "assets/dumpTools-CW2qjoSd.js": "66cec49f72bb1f9289131b16e2d4576d212ef86e839befc20d239a5b7d01424e",
+          "assets/effectRenderer-D7htQX8e.js": "33e96b94c491747bb8545c21d0ab919dce1efb2d8d16080972e260469432e2b1",
+          "assets/envTextureLoader-BkNm0inz.js": "d75de5f2beedda1a5e298477efdfd5d47c4fe42ebf515abbbe0bd171a569e947",
+          "assets/exrTextureLoader-ClfNyEEx.js": "b96256d1cec6b658546c21b08909ec5c9495ebb17d05d2e1d548e5773dbe3b25",
+          "assets/fogFragment-BBcndHBz.js": "6111c20558a66387e54eaca4f823da5215dfac07433dd542c50bac7f111ff4e2",
+          "assets/fogFragment-CDrq7NOC.js": "3be65cf13b16b61a84e63a6e756092deb10c98cd02979a1d00adbd9cc550873b",
+          "assets/glowBlurPostProcess.fragment-CWHntGEt.js": "90df25865703b4bd950de8e4ad6d4f6f63491de7fabebc78c98f883f7477b6ad",
+          "assets/glowBlurPostProcess.fragment-DDN2NxnB.js": "e4a2fff350711eed6556dab621255636463ab72801be9e03c4c26b83f2669c44",
+          "assets/glowMapGeneration.fragment-C5Z7rcjO.js": "0c2152703f77aa117e7718c268e9495ebb0e26aaee35709968f5c476fd856702",
+          "assets/glowMapGeneration.fragment-DMbRwGWn.js": "bfff3df12212a4957dad771e2c52a4062a92a500016b4817c9cfa58ed5a3ee12",
+          "assets/glowMapGeneration.vertex-BfsQqE-h.js": "81793476dc67e44156ae51bb06020a6a6de0cb384ad9bbcf6ef2e15111b1cb86",
+          "assets/glowMapGeneration.vertex-zqjPZT0f.js": "584481b2ef3fbb029a1ad0cdf226c30a7cfffe73a680bcf2db99bc096a5c4b2a",
+          "assets/glowMapMerge.fragment-E4YwFGds.js": "b82f18ffcf5d0b0c53ddac06d9108e0fa3089f607b3b93cbb7b146c196b90122",
+          "assets/glowMapMerge.fragment-kUzN8f-0.js": "5e8b9c946b0548ad6ec333daf115dc76935a10cc5533b3fec7ae324e44187893",
+          "assets/glowMapMerge.vertex-WA015X5T.js": "98b26484d65cc2607f4d0c8cba204a245c853ce65a9c645a3e2b5266ef8ad7dc",
+          "assets/glowMapMerge.vertex-XcoH38fZ.js": "4093896ff2c58ee37740b7ff92009e9405f7ee02eba2196675efdae54b3695cd",
+          "assets/guid-BU282ZWh.js": "bc968ddca456b157ac4b764c471e641f32e91dc962592d008369c6b85b53a785",
+          "assets/hdrTextureLoader-BmdcBgnk.js": "86b144d7185eb65a7533e9771b34b87f04221195f5feaf2436d9c8bff029ca37",
+          "assets/helperFunctions-Dh90YL4s.js": "ae1392ab418b064682177228c9d0037e98b420d4249a9609a64622f989609a83",
+          "assets/helperFunctions-DquCMwzt.js": "e46fe2fe0e318ac743a701bf2dbff6180988e61a012055f69c66d02200b26883",
+          "assets/iesTextureLoader-C9bZZ3rv.js": "c1a4277169db886452dfc3529fd6e54fcdc100da01897f57aad280af7fe12d2e",
+          "assets/instancesDeclaration-B_vMdLHG.js": "3a4363040ad6ad8c514126c9753dc54613018f14f95446978ba50ad81ab903ef",
+          "assets/instancesDeclaration-DWorEgDR.js": "a22b31b0b8e33c603a61754c40efd2b09bb4f6394855dbd060c6ab9b8c21acae",
+          "assets/kernelBlur.fragment-Dh_kn8jM.js": "b3ad89777c541a7a58cf45920070dfe1e060e80dc0fabbd2c246bffe6813b71a",
+          "assets/kernelBlur.fragment-uyrLPubT.js": "1c350393a1fcf07aee9581e064900861af76f42ab6c041edc60396f3e36e042f",
+          "assets/kernelBlur.vertex-D3584m_G.js": "9d3f9321b154f768d1652061a45ee470d5538e59e59917d2f375a34c0a348c33",
+          "assets/kernelBlur.vertex-DQU71bCg.js": "47949f390de28f4a48dfb4bbaa93707c64eb82f2d795ae6bf0c6bd40978c3783",
+          "assets/kernelBlurVaryingDeclaration-Bcpph3LR.js": "b411d63ffea0556ac059d547ad32d02db9a3be38b6d7361beb314fdd79f6e48e",
+          "assets/kernelBlurVaryingDeclaration-DSCV0eGX.js": "31624e7af84843bec0c29ef724e1b844eccc9f6ec8f26a60940d8a0d9064979e",
+          "assets/ktxTextureLoader-Bjs_pcMk.js": "6a7b24a6c0549c3976b1987f4d9c000075aca7b3952cac2834a9d1baccd16eef",
+          "assets/logDepthDeclaration-Bz4VTEqL.js": "20b222988e03e5052959d6b665e1383c4440b007c86eb4b19d28776b0b55e08e",
+          "assets/logDepthDeclaration-DEwrmXTc.js": "ade0e35c176967e304229c68898e773d16f149762d45345dbf72a9391dfbf889",
+          "assets/logger-Cp8JTZW5.js": "784a8c5a19cb0c832cbb135da56de88ac4ec98c7bd0428d759801974e52b85e7",
+          "assets/math.scalar.functions-lnL7TJ7T.js": "4a5ef6436ef4c8fd85de14835c3bf62ccf5d1fbe38f71c727cc79760f1a1ff79",
+          "assets/math.vector-B6nP6Qky.js": "ed01f828b4a8bc3887e58a5c8b1ed2c5fca6b671eb5e0e1f791180000731c8ec",
+          "assets/mesh.vertexData.functions-C_4m3Vmo.js": "dde18d1f2cd5aaaacf6f79f2d74d5b9410a6672e5ce1f5bf994184b19d59efa6",
+          "assets/meshUboDeclaration-CCxcUd5w.js": "ccb91a860201e60a19c45fbdf03e68a739144f386193f70cda4178216f488805",
+          "assets/meshUboDeclaration-DIazIrcQ.js": "d1d2bcb9ddf35da0929b71b57a214b8c8f1c0e8bfd66471c074efb30aff81a8e",
+          "assets/morphTargetsVertex-CljAcPig.js": "567469e597a7a9357d4ad0fe1547b2865527264b3837e954082743a15e898ced",
+          "assets/morphTargetsVertex-CR9_c2Vl.js": "cf792f27ed51846c116769d6297ef06c01e64f84d13177b177d1c1f69d2f2ac3",
+          "assets/packingFunctions-0TO8zFEB.js": "b89ea3461d9f8a3c616a8895497862040ede127bf1231c60dfb0b500d7aee753",
+          "assets/packingFunctions-BaMswysC.js": "a3488ca68d4b5c64d28f16bcfd6604f4b5c3850192507cfc94b65cfbbfea7985",
+          "assets/pass.fragment-C9fRTBUH.js": "5461d3866599609aca7ec0bfa6cf3d3ffc5ccc027c40cbde4c1d38d13dd53aba",
+          "assets/pass.fragment-CHljU_AH.js": "6cde356ea11b4874b7c99d880de6ac8ce994018e31f3c7e7a2cb536355afe0ab",
+          "assets/pass.fragment-Z2Xbcktk.js": "8f166b45da284458fc9ac886a2e73a976244fc9271681e0909a58bfc6c5a7f03",
+          "assets/passCube.fragment-B9dBqbCg.js": "2846939a1fb4171a10debf0d7cb95a09b67678134237571d10e62b26772f2c18",
+          "assets/passCube.fragment-C8Bxt-YC.js": "a328bd8d8ecf6e4118def01fd6932d99a7c778d6c7393db4030eea8f97d9a132",
+          "assets/passPostProcess-Cf73IdxW.js": "d2adffb32d1cea4b0d2fbab087eeb369b3623fb4b5d5bfd77bec36a33665a4b6",
+          "assets/performanceConfigurator-DqkI6e2f.js": "bd3458c2c302e7b39dff9361cd68fada4b73be483394e8354e3f3e43f67de0b7",
+          "assets/pointCloudVertex-HymBAJeS.js": "f1481615f13eeb458b2a564790471c1ffe74c00186372fff6d8d89e217d1ad14",
+          "assets/postprocess.vertex-BZgoZaJ5.js": "84363d480647ce525bf97453150714d98d55f0f8d9df012aa4b160da0ca15b06",
+          "assets/postprocess.vertex-CmVXXq2T.js": "7f3cb8f402651e0c1378f484fdd319a6859ce17c20cb877ede973037d487ca79",
+          "assets/postprocess.vertex-D9d0Du8L.js": "3e73286f6348ff253321a3a702970ee37fcacf21cc9747fd4cc2d5af3690052b",
+          "assets/rgbdDecode.fragment-BixYOgyM.js": "ef835dd500bafcc8bde77b5b462fb2d9adb79669534ce256aa46614afed77428",
+          "assets/rgbdDecode.fragment-CnqHG-EO.js": "89ff74a9c54f478e21c907b08bfbea6347cf5f85cd0ef0e085a53455d95541ee",
+          "assets/runtime-model-worker-DmRZlSRK.js": "3f6cd41e60d1fb737c45af3ec66d1a44baef5493957a34d2870dc1eaa1330e43",
+          "assets/scalability-DttRfjVH.js": "2dbce03010a1149953654b6d94920a2c2466eed2127d117be08e9fb9d4db6a1b",
+          "assets/scene-D1OaVepk.js": "f6bc33555d2c5b78432dff7ff1cf3b166125fdaf2f0c6773e7bc83cb132d02b5",
+          "assets/shaderStore-D-XQlhUT.js": "db600316439f2fedb7bfd3bcbc61b24d30c2b2646828dcea1c7c778cd07d5e3e",
+          "assets/shadowMap.fragment-Bx0-yfVi.js": "b5d9bfc15a422357cb3fdea094f598694fa11faeeedf4699264daf9c439fdf8f",
+          "assets/shadowMap.fragment-C5p4pmx8.js": "6d801bf8b9aeed22e7b509157c8a186b5b83579838cab132ad65bdcf3fcebb39",
+          "assets/shadowMap.vertex-BMUMPREs.js": "c5a10d0d30bad99db5ac0bba8aaa06c287c35cc7a0847519bd317f8b922e4a9b",
+          "assets/shadowMap.vertex-BrCPM_EN.js": "14c21f021c8a85dbd27e4e50b1a4d62b3f2d1be8d36b57f52a7daa2be3ba171b",
+          "assets/shadowMapFragmentSoftTransparentShadow-B6k0i9Au.js": "b4bbaf3160d4fdef8454d5f8589bd759bed08860a96beec12dc5b5e6512bd1ed",
+          "assets/shadowMapFragmentSoftTransparentShadow-R_iOKnyx.js": "60d9a6c61f1cdafa13eebbcea78db9afd8d39585a20c77d6b11edf96c11896fb",
+          "assets/simulation-worker-D5sx65Ju.js": "36c2f4501e43c356b47c7a4ee6ee1e6adcdcf803f11af352b9bed6e4790a376b",
+          "assets/texture-pR6hu2AT.js": "e65a538e48236212a8af19a8023a1443f26a1ce24408eeef479e11eb90d4984d",
+          "assets/textureTools-63QQHfcG.js": "18656241a5b143f2f425dcb1eda6b21dc2b223de0c7dee4bf5bca55cfff14b7f",
+          "assets/tgaTextureLoader-BMJECkwy.js": "95f6625d15725be380c3bb9dcabc38730f482abea6c713cfa0be88dd30224b06",
+          "assets/thinEngine-CcYNbMlG.js": "e7c2374be510e72c3305a728763e6c035a2c54237122fe0ce5a6a331d1939e8c",
+          "assets/thinEngine-DiTXWQcv.js": "613ef250ff7b54e960b5ca2ff396d24ec7b6467789a14c49e29144c170366c10",
+          "assets/tools-D7w28dJM.js": "f30468140f1062a260adc2954902856be2c0c92889fe6eef6a26a39a039f334d",
+          "assets/tools.functions-BYtscO18.js": "ba3b73072423a6f0d7a4c90a2ea2bfff9dcaddf1514e5895c061e404a1d2961d",
+          "assets/typeStore-Cu_sj2zM.js": "ac5c1cd88e21454d0753d41e04c62cf8a19b88778746954785b5d32d0f1b66d8",
+          "assets/vertexColorMixing-DC5j1q3D.js": "ac25b02aef08cfc770a48e0ecbb171d929d02cb5b1a469c77cf999ac090adf34",
+          "assets/vertexColorMixing-Ol-rzny7.js": "dd24ba2745ec2232b23d50623919d77c411dcac2960266c0b439c7c79fe29b0f",
+          "favicon.svg": "1d8707de773a3be2dbe768a352376b731f14119cdb0584b189bd57073ed20ac8",
+          "scalability.html": "62ef9c6d700febc7fb894665ab062ce0602c5bfcf8e8ef04b63c12f555791319"
+        },
+        "enginePackages": [
+          {
+            "name": "@voxkera/engine-recipe",
+            "version": "0.3.0",
+            "sha256": "1bcb08610ecc4618ce334537bcd0250c992fd699eefb67a69e0665a05fcbd8e2"
+          },
+          {
+            "name": "@voxkera/engine-terrain",
+            "version": "0.3.0",
+            "sha256": "40f28852ab47e409a6f021628b6df49b686ac56fbd8419659d06d49596a73860"
+          },
+          {
+            "name": "@voxkera/engine-scene",
+            "version": "0.3.0",
+            "sha256": "7ee0b5118a059b5f11258b6de6a5adbfcb08df887498651fa6435e6dd44b0157"
+          },
+          {
+            "name": "@voxkera/voxel-core",
+            "version": "0.3.0",
+            "sha256": "80a7a96f26fabb237fa47b451506a0a2b240ddb40bc95acc44e04954e5e0d521"
+          },
+          {
+            "name": "@voxkera/voxel-babylon",
+            "version": "0.3.0",
+            "sha256": "e761a7066c2b33ff6772939f285e3b368a96287401162f8cce448e678f1893fb"
+          },
+          {
+            "name": "@voxkera/scene-babylon",
+            "version": "0.3.0",
+            "sha256": "00e683709dfc057cb7a555e6bde4560113dc35bcbeffaa1dd59b01e682467baa"
+          }
+        ]
+      }
+    },
+    {
+      "id": "candidate",
+      "manifest": {
+        "revision": "f2c9a0a64c53fcbc0fee666cecc06f3e41438601",
+        "workingTree": [
+          "M package-lock.json",
+          " M packages/game-client/package.json",
+          " M packages/game-domain/package.json",
+          " M vendor/voxkera/manifest.json",
+          "?? vendor/voxkera/voxkera-voxel-babylon-0.3.0-e761a7066c2b33ff.tgz"
+        ],
+        "node": "v26.13.0",
+        "voxkeraVersion": "0.3.0",
+        "fixture": "16ea37e697da1b5bd8a3f46ac5ed4e7a732e2918939b5d592a099c88dddcb924",
+        "renderer": "e9ab7daaeaa1548af2a3733d910a9393ebc4cf987a0ac5e02150518ab070ae88",
+        "dependencyLock": "191968fe366b689ec00e5d0c34e4ee0d80531075decf3aeb61b8cda2da4766c1",
+        "diff": "83a9a7dcbfe342c88f5c321a9fc8dfd352d4cc0a7ed093c83fce4173bceca8f2",
+        "bundle": {
+          "assets/basisTextureLoader-CGfJQETy.js": "89b6cbcc05e75ee9893b26255a4d3a4e5659e8d3f0ef57c9b0118aa55c922944",
+          "assets/clipPlaneFragment-CSA2ud-B.js": "41a810c7f0e1bb8ec8e1d6fd855ac815b98b1aa40b311d0f325b5f6a865b1578",
+          "assets/clipPlaneFragment-DGqZJNeS.js": "e2a2eb8e1a7be27c185862530668c8a6818dc1fa5a2acf0ee533eb60c1d90cbc",
+          "assets/clipPlaneVertex-BDxMmn2Q.js": "7e052da3de9be40bf41f941f3588d7fcf69cb74bce6caff8e41f30761974f316",
+          "assets/clipPlaneVertex-CZZIFynw.js": "9016216ca4226272a85f0a5a0afcf3d5a81a2ff3b10b111f693f3f963deaebcb",
+          "assets/color.fragment-VNuBWVcd.js": "39a39da2f689586f2274150521e5470ec278177060c9a5128a40318ed507de87",
+          "assets/color.fragment-WA-PsEra.js": "c3db26237f60380de501c2492a015ce64cfbf42cee881fe3eb0ef136d208971e",
+          "assets/color.vertex-5WsI50MO.js": "50efbde3a4437ea6948f6d46be76bc083fd2d420e8ad6c8e357eef79c05d74c1",
+          "assets/color.vertex-DA5Y2TTG.js": "935ece97b50f225cb35ca868c15de6bb8734cb0ddbf42acab36d3dfd045c58ac",
+          "assets/dataBuffer-C-wqV4qF.js": "c007bcaa2fbed442fb511da5eb0d2f4ef87958c513df075337f1049c2524bda9",
+          "assets/dds-D-7XN1o3.js": "1420912a4481cb097c94494da42750f6f0bd2df828d259858ff1ee52cc630961",
+          "assets/dds-DjMRLXbZ.js": "03c3abe0ac9e6e89ae6db82ca21d3f1e2bc8cf8956077bc4294293e6d03e5de0",
+          "assets/ddsTextureLoader-DWbfcPuW.js": "963fa5fd32c95cb2309e0bec40e65ed14035bae0681d4fffff3df39063b61465",
+          "assets/default.fragment-BKa56KEr.js": "7984fa83fb510b9b68023a63ee6a08c9232385d219bbb0872784a9da5b0ffb4a",
+          "assets/default.fragment-BMEK9rle.js": "b51d7d9774d43c56cd879c9f489feb596b6370eceb67cf42dd9d545d91a95c6d",
+          "assets/default.vertex-CeAsNWsL.js": "55f2c074292e881fb347f467536071da06e3bcb6437b243d86e8bdc66b26676a",
+          "assets/default.vertex-DXcmNIVa.js": "16cca82fdc6a6f0a4df8b9b8704f04a5def32165dd56da5060ec35fa123e3454",
+          "assets/depth.fragment-3U2A2C2_.js": "b83ae5fe7940d810b34eb3181bc6bf3880d4cfd4ed5f5136bf6fe072980d404d",
+          "assets/depth.fragment-Bq8SerHR.js": "9ef756a7ac66af70c3ea8629ee0fdef3fca56e60e89ee19da5ee4d2bc5ae62b1",
+          "assets/depth.fragment-DYqhAQDI.js": "9be9a01e0316e60b5abd740e6be01569e58195aec9c2f133fcbaf19cb8af18fd",
+          "assets/depth.vertex-B9kzpTrE.js": "ead2b5f7e503fc4e1c2e632de1a8aed620e79467b79b50d30b0e96bf0a6d1f7b",
+          "assets/depth.vertex-BcbmDaki.js": "4485be48742f08527c6ca5d241fdb27a18cd23bc2a343571e06c7596a51f714c",
+          "assets/depth.vertex-iiXPnJB5.js": "d1e017880dc40b1fca703bf9c6500427ca8714fd791eb88b24b4244f0c6648df",
+          "assets/depthBoxBlur.fragment-CLEAG5DG.js": "c1be9b5ba7990ffec29649403d4948032e12188a1cca8bac368ce1279195c119",
+          "assets/depthBoxBlur.fragment-D2KJPEQv.js": "061e3196a751953eb2a98b4e3bf13fe1b544d6a04d1fd541993e5003e6e6814d",
+          "assets/dumpTools-BbSxNN1A.js": "a0573e0cdf7d4a651ff9e93e01d9b1e0ae7973df252a8102e695fdf9ea4c36f9",
+          "assets/dumpTools-CW2qjoSd.js": "66cec49f72bb1f9289131b16e2d4576d212ef86e839befc20d239a5b7d01424e",
+          "assets/effectRenderer-D7htQX8e.js": "33e96b94c491747bb8545c21d0ab919dce1efb2d8d16080972e260469432e2b1",
+          "assets/envTextureLoader-BkNm0inz.js": "d75de5f2beedda1a5e298477efdfd5d47c4fe42ebf515abbbe0bd171a569e947",
+          "assets/exrTextureLoader-ClfNyEEx.js": "b96256d1cec6b658546c21b08909ec5c9495ebb17d05d2e1d548e5773dbe3b25",
+          "assets/fogFragment-BBcndHBz.js": "6111c20558a66387e54eaca4f823da5215dfac07433dd542c50bac7f111ff4e2",
+          "assets/fogFragment-CDrq7NOC.js": "3be65cf13b16b61a84e63a6e756092deb10c98cd02979a1d00adbd9cc550873b",
+          "assets/glowBlurPostProcess.fragment-CWHntGEt.js": "90df25865703b4bd950de8e4ad6d4f6f63491de7fabebc78c98f883f7477b6ad",
+          "assets/glowBlurPostProcess.fragment-DDN2NxnB.js": "e4a2fff350711eed6556dab621255636463ab72801be9e03c4c26b83f2669c44",
+          "assets/glowMapGeneration.fragment-C5Z7rcjO.js": "0c2152703f77aa117e7718c268e9495ebb0e26aaee35709968f5c476fd856702",
+          "assets/glowMapGeneration.fragment-DMbRwGWn.js": "bfff3df12212a4957dad771e2c52a4062a92a500016b4817c9cfa58ed5a3ee12",
+          "assets/glowMapGeneration.vertex-BfsQqE-h.js": "81793476dc67e44156ae51bb06020a6a6de0cb384ad9bbcf6ef2e15111b1cb86",
+          "assets/glowMapGeneration.vertex-zqjPZT0f.js": "584481b2ef3fbb029a1ad0cdf226c30a7cfffe73a680bcf2db99bc096a5c4b2a",
+          "assets/glowMapMerge.fragment-E4YwFGds.js": "b82f18ffcf5d0b0c53ddac06d9108e0fa3089f607b3b93cbb7b146c196b90122",
+          "assets/glowMapMerge.fragment-kUzN8f-0.js": "5e8b9c946b0548ad6ec333daf115dc76935a10cc5533b3fec7ae324e44187893",
+          "assets/glowMapMerge.vertex-WA015X5T.js": "98b26484d65cc2607f4d0c8cba204a245c853ce65a9c645a3e2b5266ef8ad7dc",
+          "assets/glowMapMerge.vertex-XcoH38fZ.js": "4093896ff2c58ee37740b7ff92009e9405f7ee02eba2196675efdae54b3695cd",
+          "assets/guid-BU282ZWh.js": "bc968ddca456b157ac4b764c471e641f32e91dc962592d008369c6b85b53a785",
+          "assets/hdrTextureLoader-BmdcBgnk.js": "86b144d7185eb65a7533e9771b34b87f04221195f5feaf2436d9c8bff029ca37",
+          "assets/helperFunctions-Dh90YL4s.js": "ae1392ab418b064682177228c9d0037e98b420d4249a9609a64622f989609a83",
+          "assets/helperFunctions-DquCMwzt.js": "e46fe2fe0e318ac743a701bf2dbff6180988e61a012055f69c66d02200b26883",
+          "assets/iesTextureLoader-C9bZZ3rv.js": "c1a4277169db886452dfc3529fd6e54fcdc100da01897f57aad280af7fe12d2e",
+          "assets/instancesDeclaration-B_vMdLHG.js": "3a4363040ad6ad8c514126c9753dc54613018f14f95446978ba50ad81ab903ef",
+          "assets/instancesDeclaration-DWorEgDR.js": "a22b31b0b8e33c603a61754c40efd2b09bb4f6394855dbd060c6ab9b8c21acae",
+          "assets/kernelBlur.fragment-Dh_kn8jM.js": "b3ad89777c541a7a58cf45920070dfe1e060e80dc0fabbd2c246bffe6813b71a",
+          "assets/kernelBlur.fragment-uyrLPubT.js": "1c350393a1fcf07aee9581e064900861af76f42ab6c041edc60396f3e36e042f",
+          "assets/kernelBlur.vertex-D3584m_G.js": "9d3f9321b154f768d1652061a45ee470d5538e59e59917d2f375a34c0a348c33",
+          "assets/kernelBlur.vertex-DQU71bCg.js": "47949f390de28f4a48dfb4bbaa93707c64eb82f2d795ae6bf0c6bd40978c3783",
+          "assets/kernelBlurVaryingDeclaration-Bcpph3LR.js": "b411d63ffea0556ac059d547ad32d02db9a3be38b6d7361beb314fdd79f6e48e",
+          "assets/kernelBlurVaryingDeclaration-DSCV0eGX.js": "31624e7af84843bec0c29ef724e1b844eccc9f6ec8f26a60940d8a0d9064979e",
+          "assets/ktxTextureLoader-Bjs_pcMk.js": "6a7b24a6c0549c3976b1987f4d9c000075aca7b3952cac2834a9d1baccd16eef",
+          "assets/logDepthDeclaration-Bz4VTEqL.js": "20b222988e03e5052959d6b665e1383c4440b007c86eb4b19d28776b0b55e08e",
+          "assets/logDepthDeclaration-DEwrmXTc.js": "ade0e35c176967e304229c68898e773d16f149762d45345dbf72a9391dfbf889",
+          "assets/logger-Cp8JTZW5.js": "784a8c5a19cb0c832cbb135da56de88ac4ec98c7bd0428d759801974e52b85e7",
+          "assets/math.scalar.functions-lnL7TJ7T.js": "4a5ef6436ef4c8fd85de14835c3bf62ccf5d1fbe38f71c727cc79760f1a1ff79",
+          "assets/math.vector-B6nP6Qky.js": "ed01f828b4a8bc3887e58a5c8b1ed2c5fca6b671eb5e0e1f791180000731c8ec",
+          "assets/mesh.vertexData.functions-C_4m3Vmo.js": "dde18d1f2cd5aaaacf6f79f2d74d5b9410a6672e5ce1f5bf994184b19d59efa6",
+          "assets/meshUboDeclaration-CCxcUd5w.js": "ccb91a860201e60a19c45fbdf03e68a739144f386193f70cda4178216f488805",
+          "assets/meshUboDeclaration-DIazIrcQ.js": "d1d2bcb9ddf35da0929b71b57a214b8c8f1c0e8bfd66471c074efb30aff81a8e",
+          "assets/morphTargetsVertex-CljAcPig.js": "567469e597a7a9357d4ad0fe1547b2865527264b3837e954082743a15e898ced",
+          "assets/morphTargetsVertex-CR9_c2Vl.js": "cf792f27ed51846c116769d6297ef06c01e64f84d13177b177d1c1f69d2f2ac3",
+          "assets/packingFunctions-0TO8zFEB.js": "b89ea3461d9f8a3c616a8895497862040ede127bf1231c60dfb0b500d7aee753",
+          "assets/packingFunctions-BaMswysC.js": "a3488ca68d4b5c64d28f16bcfd6604f4b5c3850192507cfc94b65cfbbfea7985",
+          "assets/pass.fragment-C9fRTBUH.js": "5461d3866599609aca7ec0bfa6cf3d3ffc5ccc027c40cbde4c1d38d13dd53aba",
+          "assets/pass.fragment-CHljU_AH.js": "6cde356ea11b4874b7c99d880de6ac8ce994018e31f3c7e7a2cb536355afe0ab",
+          "assets/pass.fragment-Z2Xbcktk.js": "8f166b45da284458fc9ac886a2e73a976244fc9271681e0909a58bfc6c5a7f03",
+          "assets/passCube.fragment-B9dBqbCg.js": "2846939a1fb4171a10debf0d7cb95a09b67678134237571d10e62b26772f2c18",
+          "assets/passCube.fragment-C8Bxt-YC.js": "a328bd8d8ecf6e4118def01fd6932d99a7c778d6c7393db4030eea8f97d9a132",
+          "assets/passPostProcess-Cf73IdxW.js": "d2adffb32d1cea4b0d2fbab087eeb369b3623fb4b5d5bfd77bec36a33665a4b6",
+          "assets/performanceConfigurator-DqkI6e2f.js": "bd3458c2c302e7b39dff9361cd68fada4b73be483394e8354e3f3e43f67de0b7",
+          "assets/pointCloudVertex-HymBAJeS.js": "f1481615f13eeb458b2a564790471c1ffe74c00186372fff6d8d89e217d1ad14",
+          "assets/postprocess.vertex-BZgoZaJ5.js": "84363d480647ce525bf97453150714d98d55f0f8d9df012aa4b160da0ca15b06",
+          "assets/postprocess.vertex-CmVXXq2T.js": "7f3cb8f402651e0c1378f484fdd319a6859ce17c20cb877ede973037d487ca79",
+          "assets/postprocess.vertex-D9d0Du8L.js": "3e73286f6348ff253321a3a702970ee37fcacf21cc9747fd4cc2d5af3690052b",
+          "assets/rgbdDecode.fragment-BixYOgyM.js": "ef835dd500bafcc8bde77b5b462fb2d9adb79669534ce256aa46614afed77428",
+          "assets/rgbdDecode.fragment-CnqHG-EO.js": "89ff74a9c54f478e21c907b08bfbea6347cf5f85cd0ef0e085a53455d95541ee",
+          "assets/runtime-model-worker-DmRZlSRK.js": "3f6cd41e60d1fb737c45af3ec66d1a44baef5493957a34d2870dc1eaa1330e43",
+          "assets/scalability-DttRfjVH.js": "2dbce03010a1149953654b6d94920a2c2466eed2127d117be08e9fb9d4db6a1b",
+          "assets/scene-D1OaVepk.js": "f6bc33555d2c5b78432dff7ff1cf3b166125fdaf2f0c6773e7bc83cb132d02b5",
+          "assets/shaderStore-D-XQlhUT.js": "db600316439f2fedb7bfd3bcbc61b24d30c2b2646828dcea1c7c778cd07d5e3e",
+          "assets/shadowMap.fragment-Bx0-yfVi.js": "b5d9bfc15a422357cb3fdea094f598694fa11faeeedf4699264daf9c439fdf8f",
+          "assets/shadowMap.fragment-C5p4pmx8.js": "6d801bf8b9aeed22e7b509157c8a186b5b83579838cab132ad65bdcf3fcebb39",
+          "assets/shadowMap.vertex-BMUMPREs.js": "c5a10d0d30bad99db5ac0bba8aaa06c287c35cc7a0847519bd317f8b922e4a9b",
+          "assets/shadowMap.vertex-BrCPM_EN.js": "14c21f021c8a85dbd27e4e50b1a4d62b3f2d1be8d36b57f52a7daa2be3ba171b",
+          "assets/shadowMapFragmentSoftTransparentShadow-B6k0i9Au.js": "b4bbaf3160d4fdef8454d5f8589bd759bed08860a96beec12dc5b5e6512bd1ed",
+          "assets/shadowMapFragmentSoftTransparentShadow-R_iOKnyx.js": "60d9a6c61f1cdafa13eebbcea78db9afd8d39585a20c77d6b11edf96c11896fb",
+          "assets/simulation-worker-D5sx65Ju.js": "36c2f4501e43c356b47c7a4ee6ee1e6adcdcf803f11af352b9bed6e4790a376b",
+          "assets/texture-pR6hu2AT.js": "e65a538e48236212a8af19a8023a1443f26a1ce24408eeef479e11eb90d4984d",
+          "assets/textureTools-63QQHfcG.js": "18656241a5b143f2f425dcb1eda6b21dc2b223de0c7dee4bf5bca55cfff14b7f",
+          "assets/tgaTextureLoader-BMJECkwy.js": "95f6625d15725be380c3bb9dcabc38730f482abea6c713cfa0be88dd30224b06",
+          "assets/thinEngine-CcYNbMlG.js": "e7c2374be510e72c3305a728763e6c035a2c54237122fe0ce5a6a331d1939e8c",
+          "assets/thinEngine-DiTXWQcv.js": "613ef250ff7b54e960b5ca2ff396d24ec7b6467789a14c49e29144c170366c10",
+          "assets/tools-D7w28dJM.js": "f30468140f1062a260adc2954902856be2c0c92889fe6eef6a26a39a039f334d",
+          "assets/tools.functions-BYtscO18.js": "ba3b73072423a6f0d7a4c90a2ea2bfff9dcaddf1514e5895c061e404a1d2961d",
+          "assets/typeStore-Cu_sj2zM.js": "ac5c1cd88e21454d0753d41e04c62cf8a19b88778746954785b5d32d0f1b66d8",
+          "assets/vertexColorMixing-DC5j1q3D.js": "ac25b02aef08cfc770a48e0ecbb171d929d02cb5b1a469c77cf999ac090adf34",
+          "assets/vertexColorMixing-Ol-rzny7.js": "dd24ba2745ec2232b23d50623919d77c411dcac2960266c0b439c7c79fe29b0f",
+          "favicon.svg": "1d8707de773a3be2dbe768a352376b731f14119cdb0584b189bd57073ed20ac8",
+          "scalability.html": "62ef9c6d700febc7fb894665ab062ce0602c5bfcf8e8ef04b63c12f555791319"
+        },
+        "enginePackages": [
+          {
+            "name": "@voxkera/engine-recipe",
+            "version": "0.3.0",
+            "sha256": "1bcb08610ecc4618ce334537bcd0250c992fd699eefb67a69e0665a05fcbd8e2"
+          },
+          {
+            "name": "@voxkera/engine-terrain",
+            "version": "0.3.0",
+            "sha256": "40f28852ab47e409a6f021628b6df49b686ac56fbd8419659d06d49596a73860"
+          },
+          {
+            "name": "@voxkera/engine-scene",
+            "version": "0.3.0",
+            "sha256": "7ee0b5118a059b5f11258b6de6a5adbfcb08df887498651fa6435e6dd44b0157"
+          },
+          {
+            "name": "@voxkera/voxel-core",
+            "version": "0.3.0",
+            "sha256": "80a7a96f26fabb237fa47b451506a0a2b240ddb40bc95acc44e04954e5e0d521"
+          },
+          {
+            "name": "@voxkera/voxel-babylon",
+            "version": "0.3.0",
+            "sha256": "e761a7066c2b33ff6772939f285e3b368a96287401162f8cce448e678f1893fb"
+          },
+          {
+            "name": "@voxkera/scene-babylon",
+            "version": "0.3.0",
+            "sha256": "00e683709dfc057cb7a555e6bde4560113dc35bcbeffaa1dd59b01e682467baa"
+          }
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "block": 0,
+      "case": 0,
+      "variant": "baseline",
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "snapshotTransport": "clone",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "corners",
+        "boundsProfile": "off",
+        "stageIvAudit": "on"
+      },
+      "seed": 1348,
+      "hardware": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "size": [
+        2560,
+        1440
+      ],
+      "elapsedMs": 10010.165000006557,
+      "navToFirstFrameMs": 730.1749999970198,
+      "arenaToFirstFrameMs": 652.0499999970198,
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "simulatedTicks": 600,
+      "simulationTick": 726,
+      "skippedTicks": 0,
+      "outcome": null,
+      "enduranceDurability": false,
+      "workerLateness": {
+        "samples": 926,
+        "p50": 0,
+        "p95": 2.341666663687647,
+        "p99": 4.490000009477626
+      },
+      "snapshotTransport": {
+        "requested": "clone",
+        "actual": "clone",
+        "encodeMs": {
+          "samples": 926,
+          "p50": 0,
+          "p95": 0.004999995231628418,
+          "p99": 0.005000010132789612
+        },
+        "enqueueMs": {
+          "samples": 926,
+          "p50": 0.8350000083446503,
+          "p95": 1.0900000035762787,
+          "p99": 1.2100000083446503
+        },
+        "deliveryMs": {
+          "samples": 926,
+          "p50": 8.540283203125,
+          "p95": 14.35498046875,
+          "p99": 20.935302734375
+        },
+        "decodeMs": {
+          "samples": 926,
+          "p50": 0,
+          "p95": 0.005000010132789612,
+          "p99": 0.005000010132789612
+        },
+        "observedSynchronousMs": {
+          "encode": 0.4899998903274536,
+          "enqueue": 812.7500001788139,
+          "decode": 1.4449999332427979
+        },
+        "ageAtReceiveMs": {
+          "samples": 926,
+          "p50": 13.030029296875,
+          "p95": 23.840087890625,
+          "p99": 27.685302734375
+        },
+        "ageAtApplyMs": {
+          "samples": 926,
+          "p50": 13.860107421875,
+          "p95": 24.28515625,
+          "p99": 30.820068359375
+        },
+        "skippedPublications": 0,
+        "compactSamples": 0,
+        "encodedBytes": null,
+        "transferredBackingBytes": null,
+        "sharedBytesWritten": null,
+        "sharedBytesRead": null,
+        "retainedBinaryBytes": null,
+        "dirtyRows": null,
+        "hiddenCloneBytes": null
+      },
+      "renderPhases": {
+        "rigsMs": {
+          "samples": 942,
+          "p50": 0.3800000101327896,
+          "p95": 4.439999997615814,
+          "p99": 6.719999998807907
+        },
+        "effectsMs": {
+          "samples": 942,
+          "p50": 0.17999999225139618,
+          "p95": 0.33500000834465027,
+          "p99": 0.5
+        },
+        "uploadMs": {
+          "samples": 942,
+          "p50": 2.270000010728836,
+          "p95": 2.8599999994039536,
+          "p99": 3.094999998807907
+        },
+        "sceneMs": {
+          "samples": 942,
+          "p50": 4.1400000005960464,
+          "p95": 6.959999993443489,
+          "p99": 8.444999992847443
+        }
+      },
+      "peakEnemies": 1000,
+      "frame": {
+        "samples": 942,
+        "p50": 9.714999988675117,
+        "p95": 16.155000001192093,
+        "p99": 26.140000000596046
+      },
+      "cpu": {
+        "samples": 942,
+        "p50": 7.590000003576279,
+        "p95": 12.719999998807907,
+        "p99": 15.709999993443489
+      },
+      "gpu": {
+        "samples": 942,
+        "p50": 2.655904,
+        "p95": 5.330688,
+        "p99": 6.724992
+      },
+      "simulation": {
+        "samples": 600,
+        "p50": 4.939999997615814,
+        "p95": 5.605000004172325,
+        "p99": 6.165000006556511
+      },
+      "snapshotSync": {
+        "samples": 582,
+        "p50": 0.39499999582767487,
+        "p95": 1.030000001192093,
+        "p99": 1.5050000101327896
+      },
+      "inputToRenderSubmission": {
+        "samples": 5,
+        "p50": 49.46500000357628,
+        "p95": 145.90999999642372,
+        "p99": 145.90999999642372
+      },
+      "terrain": {
+        "samples": 20,
+        "p50": 12.63000001013279,
+        "p95": 14.694999992847443,
+        "p99": 15.734999999403954
+      },
+      "heap": [
+        {
+          "time": 0.9200000017881393,
+          "used": 443208667
+        },
+        {
+          "time": 1002.7450000047684,
+          "used": 520732946
+        },
+        {
+          "time": 2011.0400000065565,
+          "used": 619728442
+        },
+        {
+          "time": 3012.3850000053644,
+          "used": 296847146
+        },
+        {
+          "time": 4018.7100000083447,
+          "used": 392233466
+        },
+        {
+          "time": 5024.090000003576,
+          "used": 526943406
+        },
+        {
+          "time": 6030.320000007749,
+          "used": 613730822
+        },
+        {
+          "time": 7037.245000004768,
+          "used": 711932662
+        },
+        {
+          "time": 8048.140000000596,
+          "used": 806132530
+        },
+        {
+          "time": 9052.445000007749,
+          "used": 293439181
+        }
+      ],
+      "budgets": [
+        {
+          "hz": 60,
+          "over": 40
+        },
+        {
+          "hz": 120,
+          "over": 614
+        },
+        {
+          "hz": 144,
+          "over": 823
+        },
+        {
+          "hz": 240,
+          "over": 939
+        }
+      ],
+      "estimatedMissedRefreshes": 17,
+      "scene": {
+        "drawCalls": 1228,
+        "estimatedTriangles": 3453914
+      },
+      "stageIv": {
+        "combatIdentity": "8297eefbebebce49",
+        "dpr": 1,
+        "packedBatches": [
+          {
+            "renderedActors": 12,
+            "uploads": 12332,
+            "uploadedBytes": 60054400,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 12,
+            "uploads": 9942,
+            "uploadedBytes": 53760896,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 6384,
+            "uploadedBytes": 51277312,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 4937,
+            "uploadedBytes": 45739712,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          }
+        ],
+        "geometry": {
+          "groups": {
+            "other": {
+              "geometries": 680,
+              "views": 17,
+              "viewBytes": 2566528,
+              "uniqueBackingBytes": 646528,
+              "numberArrayElements": 14060354
+            },
+            "terrainEdits": {
+              "geometries": 16,
+              "views": 0,
+              "viewBytes": 0,
+              "uniqueBackingBytes": 0,
+              "numberArrayElements": 427616
+            },
+            "packedCharacter": {
+              "geometries": 88,
+              "views": 352,
+              "viewBytes": 4675584,
+              "uniqueBackingBytes": 2883584,
+              "numberArrayElements": 178296
+            }
+          },
+          "largestBackings": [
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 480000
+            },
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 160000
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:hips:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:spine:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:head:0",
+              "bytes": 32768
+            }
+          ]
+        },
+        "glBeforeUnload": {
+          "drawCalls": 782393,
+          "instancedCalls": 196349,
+          "submittedInstances": 63633044,
+          "submittedIndices": 9661264542,
+          "uploadBytes": 240405808,
+          "bufferSubDataCalls": 34466,
+          "residentBytes": 58390732,
+          "peakResidentBytes": 58537464
+        },
+        "terrainUploadBytes": 49826560,
+        "packedMatrixUploadBytes": 177346304,
+        "residualBufferUploadBytes": 13232944,
+        "inputProbesDispatched": 5,
+        "inputTraces": [
+          {
+            "id": 1,
+            "tick": 138,
+            "commandDeliveryMs": 0.094970703125,
+            "receiptToTickEndMs": 6.764892578125,
+            "tickEndToPositionObservedMs": 113.355224609375,
+            "positionObservedToSubmitMs": 16.56005859375,
+            "inputToSubmitMs": 145.90999999642372
+          },
+          {
+            "id": 2,
+            "tick": 185,
+            "commandDeliveryMs": 0.119873046875,
+            "receiptToTickEndMs": 5.080078125,
+            "tickEndToPositionObservedMs": 22.5,
+            "positionObservedToSubmitMs": 9.920166015625,
+            "inputToSubmitMs": 48.50500001013279
+          },
+          {
+            "id": 3,
+            "tick": 232,
+            "commandDeliveryMs": 4.419677734375,
+            "receiptToTickEndMs": 20.324951171875,
+            "tickEndToPositionObservedMs": 13.455322265625,
+            "positionObservedToSubmitMs": 8.2548828125,
+            "inputToSubmitMs": 49.46500000357628
+          },
+          {
+            "id": 4,
+            "tick": 277,
+            "commandDeliveryMs": 0.06494140625,
+            "receiptToTickEndMs": 7.159912109375,
+            "tickEndToPositionObservedMs": 25.26025390625,
+            "positionObservedToSubmitMs": 6.489990234375,
+            "inputToSubmitMs": 39.85999999940395
+          },
+          {
+            "id": 5,
+            "tick": 324,
+            "commandDeliveryMs": 3.064697265625,
+            "receiptToTickEndMs": 16.239990234375,
+            "tickEndToPositionObservedMs": 74.51513671875,
+            "positionObservedToSubmitMs": 6.35009765625,
+            "inputToSubmitMs": 106.1550000011921
+          }
+        ],
+        "transport": {
+          "snapshotsCreated": 600,
+          "snapshotCreationMs": 109.0149999409914,
+          "enqueuedMessages": 925,
+          "enqueueMs": 811.7300001680851,
+          "eventsEnqueued": 4145,
+          "structuredCloneBytes": null,
+          "decodedBytes": null,
+          "enqueueToReceiveMs": {
+            "samples": 582,
+            "p50": 8.43994140625,
+            "p95": 14.480224609375,
+            "p99": 23.625
+          },
+          "snapshotAgeMs": {
+            "samples": 582,
+            "p50": 19.47021484375,
+            "p95": 32.750244140625,
+            "p99": 44.6201171875
+          },
+          "snapshotAgeEquivalentTicks": {
+            "samples": 582,
+            "p50": 1.168212890625,
+            "p95": 1.9650146484375,
+            "p99": 2.67720703125
+          },
+          "renderedSnapshots": 582,
+          "coalescedTicks": 19,
+          "backlogTicksPeak": 0,
+          "appliedEvents": 4154
+        },
+        "glAfterUnload": {
+          "drawCalls": 782393,
+          "instancedCalls": 196349,
+          "submittedInstances": 63633044,
+          "submittedIndices": 9661264542,
+          "uploadBytes": 240405808,
+          "bufferSubDataCalls": 34466,
+          "residentBytes": 3523584,
+          "peakResidentBytes": 58537464
+        }
+      },
+      "last": {
+        "renderCpuMs": 12.599999994039536,
+        "gpuFrameMs": 3.784704,
+        "fps": 93.25748391377525,
+        "spawnedVfxPeak": 71,
+        "sourceAssetBytes": 211554,
+        "disposedAssetsCount": 0,
+        "rigs": 1001,
+        "meshes": 834,
+        "materials": 135,
+        "particles": 71,
+        "characterLiveInstances": 1001,
+        "packedRigs": 1000,
+        "packedBatches": 4,
+        "renderPhases": {
+          "rigsMs": 3.959999993443489,
+          "effectsMs": 0.2199999988079071,
+          "uploadMs": 2.695000007748604,
+          "sceneMs": 5.7249999940395355
+        }
+      },
+      "cleanup": {
+        "meshes": 0,
+        "materials": 0,
+        "liveInstances": 0
+      },
+      "sampledAllocationBytes": 4539902232,
+      "heapAtStart": {
+        "usedSize": 395743712,
+        "totalSize": 450813952,
+        "embedderHeapUsedSize": 3399832,
+        "backingStorageSize": 56692483
+      },
+      "heapAfterDispose": {
+        "usedSize": 354858180,
+        "totalSize": 578424832,
+        "embedderHeapUsedSize": 2517144,
+        "backingStorageSize": 19184023
+      }
+    },
+    {
+      "block": 0,
+      "case": 0,
+      "variant": "candidate",
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "snapshotTransport": "transfer",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "affine",
+        "boundsProfile": "off",
+        "stageIvAudit": "on"
+      },
+      "seed": 1348,
+      "hardware": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "size": [
+        2560,
+        1440
+      ],
+      "elapsedMs": 10003.875,
+      "navToFirstFrameMs": 637.6599999964237,
+      "arenaToFirstFrameMs": 564.7000000029802,
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "simulatedTicks": 599,
+      "simulationTick": 725,
+      "skippedTicks": 0,
+      "outcome": null,
+      "enduranceDurability": false,
+      "workerLateness": {
+        "samples": 1246,
+        "p50": 0,
+        "p95": 1.10999999948217,
+        "p99": 3.5416666666405945
+      },
+      "snapshotTransport": {
+        "requested": "transfer",
+        "actual": "transfer",
+        "reliableDelivery": {
+          "received": 4794,
+          "applied": 4794
+        },
+        "encodeMs": {
+          "samples": 1246,
+          "p50": 0.06000000238418579,
+          "p95": 0.10500000417232513,
+          "p99": 0.14499999582767487
+        },
+        "enqueueMs": {
+          "samples": 1246,
+          "p50": 0.09999999403953552,
+          "p95": 0.1600000113248825,
+          "p99": 0.22999998927116394
+        },
+        "deliveryMs": {
+          "samples": 1246,
+          "p50": 5.7099609375,
+          "p95": 11.364990234375,
+          "p99": 15.940185546875
+        },
+        "decodeMs": {
+          "samples": 1246,
+          "p50": 0.15000000596046448,
+          "p95": 0.26500000059604645,
+          "p99": 1.5349999964237213
+        },
+        "observedSynchronousMs": {
+          "encode": 84.7050002515316,
+          "enqueue": 137.14999955892563,
+          "decode": 233.85500013828278
+        },
+        "ageAtReceiveMs": {
+          "samples": 1246,
+          "p50": 9.93994140625,
+          "p95": 19.934814453125,
+          "p99": 23.06005859375
+        },
+        "ageAtApplyMs": {
+          "samples": 1246,
+          "p50": 10.51025390625,
+          "p95": 20.434814453125,
+          "p99": 24.2548828125
+        },
+        "skippedPublications": 0,
+        "compactSamples": 1246,
+        "encodedBytes": 100063768,
+        "transferredBackingBytes": 204852368,
+        "sharedBytesWritten": null,
+        "sharedBytesRead": null,
+        "retainedBinaryBytes": 657576,
+        "dirtyRows": 158536,
+        "hiddenCloneBytes": null
+      },
+      "renderPhases": {
+        "rigsMs": {
+          "samples": 1277,
+          "p50": 0.32999999821186066,
+          "p95": 5.155000001192093,
+          "p99": 7.209999993443489
+        },
+        "effectsMs": {
+          "samples": 1277,
+          "p50": 0.16500000655651093,
+          "p95": 0.3199999928474426,
+          "p99": 0.4299999922513962
+        },
+        "uploadMs": {
+          "samples": 1277,
+          "p50": 1.3700000047683716,
+          "p95": 1.7849999964237213,
+          "p99": 2.0699999928474426
+        },
+        "sceneMs": {
+          "samples": 1277,
+          "p50": 3.7550000101327896,
+          "p95": 6.394999995827675,
+          "p99": 8.269999995827675
+        }
+      },
+      "peakEnemies": 1000,
+      "frame": {
+        "samples": 1277,
+        "p50": 6.920000001788139,
+        "p95": 13.685000002384186,
+        "p99": 22.79500000178814
+      },
+      "cpu": {
+        "samples": 1277,
+        "p50": 6.144999995827675,
+        "p95": 11.560000002384186,
+        "p99": 15.195000007748604
+      },
+      "gpu": {
+        "samples": 1277,
+        "p50": 2.501728,
+        "p95": 4.850272,
+        "p99": 6.16032
+      },
+      "simulation": {
+        "samples": 599,
+        "p50": 4.945000007748604,
+        "p95": 5.649999991059303,
+        "p99": 6.33500000834465
+      },
+      "snapshotSync": {
+        "samples": 591,
+        "p50": 0.23499999940395355,
+        "p95": 0.8700000047683716,
+        "p99": 1.729999989271164
+      },
+      "inputToRenderSubmission": {
+        "samples": 5,
+        "p50": 43.685000002384186,
+        "p95": 107.52500000596046,
+        "p99": 107.52500000596046
+      },
+      "terrain": {
+        "samples": 20,
+        "p50": 12.655000001192093,
+        "p95": 13.909999996423721,
+        "p99": 14.635000005364418
+      },
+      "heap": [
+        {
+          "time": 4.625,
+          "used": 423142488
+        },
+        {
+          "time": 1009.1850000023842,
+          "used": 305709828
+        },
+        {
+          "time": 2011.594999998808,
+          "used": 384388984
+        },
+        {
+          "time": 3012.4800000041723,
+          "used": 481976448
+        },
+        {
+          "time": 4018.814999997616,
+          "used": 568277940
+        },
+        {
+          "time": 5024.445000007749,
+          "used": 712829668
+        },
+        {
+          "time": 6031.280000001192,
+          "used": 767947932
+        },
+        {
+          "time": 7032.5400000065565,
+          "used": 863604400
+        },
+        {
+          "time": 8034.79999999702,
+          "used": 276847675
+        },
+        {
+          "time": 9035.769999995828,
+          "used": 345593715
+        }
+      ],
+      "budgets": [
+        {
+          "hz": 60,
+          "over": 32
+        },
+        {
+          "hz": 120,
+          "over": 311
+        },
+        {
+          "hz": 144,
+          "over": 526
+        },
+        {
+          "hz": 240,
+          "over": 1236
+        }
+      ],
+      "estimatedMissedRefreshes": 7,
+      "scene": {
+        "drawCalls": 1123,
+        "estimatedTriangles": 3454306
+      },
+      "stageIv": {
+        "combatIdentity": "8297eefbebebce49",
+        "dpr": 1,
+        "packedBatches": [
+          {
+            "renderedActors": 12,
+            "uploads": 15346,
+            "uploadedBytes": 72424192,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 12,
+            "uploads": 12553,
+            "uploadedBytes": 64562560,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 7960,
+            "uploadedBytes": 60156416,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 6330,
+            "uploadedBytes": 53539712,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          }
+        ],
+        "geometry": {
+          "groups": {
+            "other": {
+              "geometries": 631,
+              "views": 14,
+              "viewBytes": 2564352,
+              "uniqueBackingBytes": 644352,
+              "numberArrayElements": 14036074
+            },
+            "terrainEdits": {
+              "geometries": 16,
+              "views": 0,
+              "viewBytes": 0,
+              "uniqueBackingBytes": 0,
+              "numberArrayElements": 427616
+            },
+            "packedCharacter": {
+              "geometries": 88,
+              "views": 352,
+              "viewBytes": 3325952,
+              "uniqueBackingBytes": 2883584,
+              "numberArrayElements": 178296
+            }
+          },
+          "largestBackings": [
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 480000
+            },
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 160000
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:hips:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:spine:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:head:0",
+              "bytes": 32768
+            }
+          ]
+        },
+        "glBeforeUnload": {
+          "drawCalls": 1029810,
+          "instancedCalls": 265606,
+          "submittedInstances": 86256204,
+          "submittedIndices": 13093035120,
+          "uploadBytes": 272748376,
+          "bufferSubDataCalls": 43172,
+          "residentBytes": 58305596,
+          "peakResidentBytes": 58538304
+        },
+        "terrainUploadBytes": 49826560,
+        "packedMatrixUploadBytes": 208696896,
+        "residualBufferUploadBytes": 14224920,
+        "inputProbesDispatched": 5,
+        "inputTraces": [
+          {
+            "id": 1,
+            "tick": 139,
+            "commandDeliveryMs": 0.119873046875,
+            "receiptToTickEndMs": 6.10009765625,
+            "tickEndToPositionObservedMs": 87.64501953125,
+            "positionObservedToSubmitMs": 5.7099609375,
+            "inputToSubmitMs": 107.52500000596046
+          },
+          {
+            "id": 2,
+            "tick": 186,
+            "commandDeliveryMs": 0.06494140625,
+            "receiptToTickEndMs": 8.2548828125,
+            "tickEndToPositionObservedMs": 20.260009765625,
+            "positionObservedToSubmitMs": 7.304931640625,
+            "inputToSubmitMs": 41.554999992251396
+          },
+          {
+            "id": 3,
+            "tick": 233,
+            "commandDeliveryMs": 3.375,
+            "receiptToTickEndMs": 15.83984375,
+            "tickEndToPositionObservedMs": 4.219970703125,
+            "positionObservedToSubmitMs": 8.2001953125,
+            "inputToSubmitMs": 43.685000002384186
+          },
+          {
+            "id": 4,
+            "tick": 279,
+            "commandDeliveryMs": 3.619873046875,
+            "receiptToTickEndMs": 13.400146484375,
+            "tickEndToPositionObservedMs": 4.98486328125,
+            "positionObservedToSubmitMs": 4.75,
+            "inputToSubmitMs": 31.75499999523163
+          },
+          {
+            "id": 5,
+            "tick": 325,
+            "commandDeliveryMs": 2.454833984375,
+            "receiptToTickEndMs": 16.9599609375,
+            "tickEndToPositionObservedMs": 34.55517578125,
+            "positionObservedToSubmitMs": 5.69482421875,
+            "inputToSubmitMs": 67.21500000357628
+          }
+        ],
+        "transport": {
+          "snapshotsCreated": 599,
+          "snapshotCreationMs": 106.15500023961067,
+          "enqueuedMessages": 1244,
+          "enqueueMs": 136.91499955952168,
+          "eventsEnqueued": 4105,
+          "structuredCloneBytes": null,
+          "decodedBytes": null,
+          "enqueueToReceiveMs": {
+            "samples": 591,
+            "p50": 4.659912109375,
+            "p95": 10.849853515625,
+            "p99": 15.4951171875
+          },
+          "snapshotAgeMs": {
+            "samples": 591,
+            "p50": 13.244873046875,
+            "p95": 26.8349609375,
+            "p99": 36.755126953125
+          },
+          "snapshotAgeEquivalentTicks": {
+            "samples": 591,
+            "p50": 0.7946923828125,
+            "p95": 1.61009765625,
+            "p99": 2.2053076171875
+          },
+          "renderedSnapshots": 591,
+          "coalescedTicks": 9,
+          "backlogTicksPeak": 0,
+          "appliedEvents": 4113
+        },
+        "glAfterUnload": {
+          "drawCalls": 1029810,
+          "instancedCalls": 265606,
+          "submittedInstances": 86256204,
+          "submittedIndices": 13093035120,
+          "uploadBytes": 272748376,
+          "bufferSubDataCalls": 43172,
+          "residentBytes": 3523584,
+          "peakResidentBytes": 58538304
+        }
+      },
+      "last": {
+        "renderCpuMs": 10.285000011324883,
+        "gpuFrameMs": 4.445472,
+        "fps": 97.56573491408722,
+        "spawnedVfxPeak": 71,
+        "sourceAssetBytes": 211554,
+        "disposedAssetsCount": 0,
+        "rigs": 1001,
+        "meshes": 775,
+        "materials": 135,
+        "particles": 61,
+        "characterLiveInstances": 1001,
+        "packedRigs": 1000,
+        "packedBatches": 4,
+        "renderPhases": {
+          "rigsMs": 0.33500000834465027,
+          "effectsMs": 0.29500000178813934,
+          "uploadMs": 0.9649999886751175,
+          "sceneMs": 8.690000012516975
+        }
+      },
+      "cleanup": {
+        "meshes": 0,
+        "materials": 0,
+        "liveInstances": 0
+      },
+      "sampledAllocationBytes": 5463984916,
+      "heapAtStart": {
+        "usedSize": 252704296,
+        "totalSize": 408555520,
+        "embedderHeapUsedSize": 1477672,
+        "backingStorageSize": 5355341
+      },
+      "heapAfterDispose": {
+        "usedSize": 406720328,
+        "totalSize": 619454464,
+        "embedderHeapUsedSize": 3161320,
+        "backingStorageSize": 22579256
+      }
+    },
+    {
+      "block": 1,
+      "case": 0,
+      "variant": "candidate",
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "snapshotTransport": "transfer",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "affine",
+        "boundsProfile": "off",
+        "stageIvAudit": "on"
+      },
+      "seed": 1348,
+      "hardware": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "size": [
+        2560,
+        1440
+      ],
+      "elapsedMs": 10007.859999999404,
+      "navToFirstFrameMs": 671.6350000053644,
+      "arenaToFirstFrameMs": 593.0050000101328,
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "simulatedTicks": 600,
+      "simulationTick": 726,
+      "skippedTicks": 0,
+      "outcome": null,
+      "enduranceDurability": false,
+      "workerLateness": {
+        "samples": 1067,
+        "p50": 0,
+        "p95": 1.276666666037272,
+        "p99": 3.488333334471463
+      },
+      "snapshotTransport": {
+        "requested": "transfer",
+        "actual": "transfer",
+        "reliableDelivery": {
+          "received": 4808,
+          "applied": 4808
+        },
+        "encodeMs": {
+          "samples": 1067,
+          "p50": 0.07499998807907104,
+          "p95": 0.12999999523162842,
+          "p99": 0.21000000834465027
+        },
+        "enqueueMs": {
+          "samples": 1067,
+          "p50": 0.12000000476837158,
+          "p95": 0.1899999976158142,
+          "p99": 0.32500000298023224
+        },
+        "deliveryMs": {
+          "samples": 1067,
+          "p50": 6.770263671875,
+          "p95": 13.054931640625,
+          "p99": 19.25
+        },
+        "decodeMs": {
+          "samples": 1067,
+          "p50": 0.16500000655651093,
+          "p95": 0.28999999165534973,
+          "p99": 1.709999993443489
+        },
+        "observedSynchronousMs": {
+          "encode": 86.05999971926212,
+          "enqueue": 137.77000015974045,
+          "decode": 223.18500013649464
+        },
+        "ageAtReceiveMs": {
+          "samples": 1067,
+          "p50": 10.77001953125,
+          "p95": 20.960205078125,
+          "p99": 26.510009765625
+        },
+        "ageAtApplyMs": {
+          "samples": 1067,
+          "p50": 11.7001953125,
+          "p95": 22.005126953125,
+          "p99": 28.3349609375
+        },
+        "skippedPublications": 0,
+        "compactSamples": 1067,
+        "encodedBytes": 85688636,
+        "transferredBackingBytes": 175423336,
+        "sharedBytesWritten": null,
+        "sharedBytesRead": null,
+        "retainedBinaryBytes": 657576,
+        "dirtyRows": 157976,
+        "hiddenCloneBytes": null
+      },
+      "renderPhases": {
+        "rigsMs": {
+          "samples": 1088,
+          "p50": 0.38500000536441803,
+          "p95": 5.149999991059303,
+          "p99": 7.264999985694885
+        },
+        "effectsMs": {
+          "samples": 1088,
+          "p50": 0.1899999976158142,
+          "p95": 0.39000000059604645,
+          "p99": 0.6449999958276749
+        },
+        "uploadMs": {
+          "samples": 1088,
+          "p50": 1.4249999970197678,
+          "p95": 1.9800000041723251,
+          "p99": 2.730000004172325
+        },
+        "sceneMs": {
+          "samples": 1088,
+          "p50": 4.545000001788139,
+          "p95": 8.144999995827675,
+          "p99": 10.905000001192093
+        }
+      },
+      "peakEnemies": 1000,
+      "frame": {
+        "samples": 1088,
+        "p50": 8.21000000834465,
+        "p95": 15.859999999403954,
+        "p99": 26.984999999403954
+      },
+      "cpu": {
+        "samples": 1088,
+        "p50": 7.079999998211861,
+        "p95": 13.08500000834465,
+        "p99": 16.695000007748604
+      },
+      "gpu": {
+        "samples": 1088,
+        "p50": 3.071392,
+        "p95": 6.119264,
+        "p99": 8.88336
+      },
+      "simulation": {
+        "samples": 600,
+        "p50": 5.225000008940697,
+        "p95": 6.394999995827675,
+        "p99": 7.504999995231628
+      },
+      "snapshotSync": {
+        "samples": 589,
+        "p50": 0.2550000101327896,
+        "p95": 0.9700000137090683,
+        "p99": 2.074999988079071
+      },
+      "inputToRenderSubmission": {
+        "samples": 5,
+        "p50": 49.81999999284744,
+        "p95": 96.76500000059605,
+        "p99": 96.76500000059605
+      },
+      "terrain": {
+        "samples": 20,
+        "p50": 13.520000010728836,
+        "p95": 16.935000002384186,
+        "p99": 18.640000000596046
+      },
+      "heap": [
+        {
+          "time": 4.149999991059303,
+          "used": 413194376
+        },
+        {
+          "time": 1009.7199999988079,
+          "used": 488825811
+        },
+        {
+          "time": 2010.8699999898672,
+          "used": 284547956
+        },
+        {
+          "time": 3023.140000000596,
+          "used": 345165980
+        },
+        {
+          "time": 4024.045000001788,
+          "used": 424436040
+        },
+        {
+          "time": 5028,
+          "used": 543398704
+        },
+        {
+          "time": 6034.219999998808,
+          "used": 602234340
+        },
+        {
+          "time": 7052.104999989271,
+          "used": 681606844
+        },
+        {
+          "time": 8062.0849999934435,
+          "used": 755521660
+        },
+        {
+          "time": 9066.045000001788,
+          "used": 840367176
+        }
+      ],
+      "budgets": [
+        {
+          "hz": 60,
+          "over": 40
+        },
+        {
+          "hz": 120,
+          "over": 439
+        },
+        {
+          "hz": 144,
+          "over": 673
+        },
+        {
+          "hz": 240,
+          "over": 1078
+        }
+      ],
+      "estimatedMissedRefreshes": 18,
+      "scene": {
+        "drawCalls": 1118,
+        "estimatedTriangles": 3454306
+      },
+      "stageIv": {
+        "combatIdentity": "8297eefbebebce49",
+        "dpr": 1,
+        "packedBatches": [
+          {
+            "renderedActors": 12,
+            "uploads": 13382,
+            "uploadedBytes": 63204224,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 12,
+            "uploads": 11035,
+            "uploadedBytes": 57232384,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 7214,
+            "uploadedBytes": 55948928,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 5760,
+            "uploadedBytes": 50144000,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          }
+        ],
+        "geometry": {
+          "groups": {
+            "other": {
+              "geometries": 654,
+              "views": 14,
+              "viewBytes": 2564352,
+              "uniqueBackingBytes": 644352,
+              "numberArrayElements": 14050622
+            },
+            "terrainEdits": {
+              "geometries": 16,
+              "views": 0,
+              "viewBytes": 0,
+              "uniqueBackingBytes": 0,
+              "numberArrayElements": 427616
+            },
+            "packedCharacter": {
+              "geometries": 88,
+              "views": 296,
+              "viewBytes": 3019776,
+              "uniqueBackingBytes": 2424832,
+              "numberArrayElements": 178296
+            }
+          },
+          "largestBackings": [
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 480000
+            },
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 160000
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:hips:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:spine:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:head:0",
+              "bytes": 32768
+            }
+          ]
+        },
+        "glBeforeUnload": {
+          "drawCalls": 885762,
+          "instancedCalls": 230836,
+          "submittedInstances": 73483926,
+          "submittedIndices": 11153626038,
+          "uploadBytes": 253945712,
+          "bufferSubDataCalls": 38510,
+          "residentBytes": 58354116,
+          "peakResidentBytes": 58538304
+        },
+        "terrainUploadBytes": 49826560,
+        "packedMatrixUploadBytes": 190300096,
+        "residualBufferUploadBytes": 13819056,
+        "inputProbesDispatched": 5,
+        "inputTraces": [
+          {
+            "id": 1,
+            "tick": 141,
+            "commandDeliveryMs": 1.840087890625,
+            "receiptToTickEndMs": 20.800048828125,
+            "tickEndToPositionObservedMs": 60,
+            "positionObservedToSubmitMs": 6.455078125,
+            "inputToSubmitMs": 96.76500000059605
+          },
+          {
+            "id": 2,
+            "tick": 187,
+            "commandDeliveryMs": 2.434814453125,
+            "receiptToTickEndMs": 16.22509765625,
+            "tickEndToPositionObservedMs": 21.2001953125,
+            "positionObservedToSubmitMs": 8.02978515625,
+            "inputToSubmitMs": 50.13000001013279
+          },
+          {
+            "id": 3,
+            "tick": 233,
+            "commandDeliveryMs": 0.139892578125,
+            "receiptToTickEndMs": 10.455078125,
+            "tickEndToPositionObservedMs": 20.710205078125,
+            "positionObservedToSubmitMs": 9.434814453125,
+            "inputToSubmitMs": 49.81999999284744
+          },
+          {
+            "id": 4,
+            "tick": 279,
+            "commandDeliveryMs": 0.239990234375,
+            "receiptToTickEndMs": 13.929931640625,
+            "tickEndToPositionObservedMs": 17.715087890625,
+            "positionObservedToSubmitMs": 7.090087890625,
+            "inputToSubmitMs": 40.63499999046326
+          },
+          {
+            "id": 5,
+            "tick": 326,
+            "commandDeliveryMs": 0.175048828125,
+            "receiptToTickEndMs": 6.014892578125,
+            "tickEndToPositionObservedMs": 25.320068359375,
+            "positionObservedToSubmitMs": 7.440185546875,
+            "inputToSubmitMs": 49.17000000178814
+          }
+        ],
+        "transport": {
+          "snapshotsCreated": 600,
+          "snapshotCreationMs": 123.04999981820583,
+          "enqueuedMessages": 1065,
+          "enqueueMs": 137.49000015854836,
+          "eventsEnqueued": 4113,
+          "structuredCloneBytes": null,
+          "decodedBytes": null,
+          "enqueueToReceiveMs": {
+            "samples": 589,
+            "p50": 6.360107421875,
+            "p95": 13.39013671875,
+            "p99": 19.505126953125
+          },
+          "snapshotAgeMs": {
+            "samples": 589,
+            "p50": 16.4951171875,
+            "p95": 32.565185546875,
+            "p99": 42.7451171875
+          },
+          "snapshotAgeEquivalentTicks": {
+            "samples": 589,
+            "p50": 0.98970703125,
+            "p95": 1.9539111328125,
+            "p99": 2.56470703125
+          },
+          "renderedSnapshots": 589,
+          "coalescedTicks": 12,
+          "backlogTicksPeak": 0,
+          "appliedEvents": 4127
+        },
+        "glAfterUnload": {
+          "drawCalls": 885762,
+          "instancedCalls": 230836,
+          "submittedInstances": 73483926,
+          "submittedIndices": 11153626038,
+          "uploadBytes": 253945712,
+          "bufferSubDataCalls": 38510,
+          "residentBytes": 3523584,
+          "peakResidentBytes": 58538304
+        }
+      },
+      "last": {
+        "renderCpuMs": 10.650000005960464,
+        "gpuFrameMs": 3.98832,
+        "fps": 121.70879142699224,
+        "spawnedVfxPeak": 71,
+        "sourceAssetBytes": 211554,
+        "disposedAssetsCount": 0,
+        "rigs": 1001,
+        "meshes": 802,
+        "materials": 135,
+        "particles": 71,
+        "characterLiveInstances": 1001,
+        "packedRigs": 1000,
+        "packedBatches": 4,
+        "renderPhases": {
+          "rigsMs": 3.885000005364418,
+          "effectsMs": 0.17499999701976776,
+          "uploadMs": 1.3800000101327896,
+          "sceneMs": 5.209999993443489
+        }
+      },
+      "cleanup": {
+        "meshes": 0,
+        "materials": 0,
+        "liveInstances": 0
+      },
+      "sampledAllocationBytes": 4625633180,
+      "heapAtStart": {
+        "usedSize": 357260984,
+        "totalSize": 422559744,
+        "embedderHeapUsedSize": 3590744,
+        "backingStorageSize": 56699900
+      },
+      "heapAfterDispose": {
+        "usedSize": 828127828,
+        "totalSize": 892379136,
+        "embedderHeapUsedSize": 7248504,
+        "backingStorageSize": 60852285
+      }
+    },
+    {
+      "block": 1,
+      "case": 0,
+      "variant": "baseline",
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "snapshotTransport": "clone",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "corners",
+        "boundsProfile": "off",
+        "stageIvAudit": "on"
+      },
+      "seed": 1348,
+      "hardware": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "size": [
+        2560,
+        1440
+      ],
+      "elapsedMs": 10009.040000006557,
+      "navToFirstFrameMs": 676.0349999964237,
+      "arenaToFirstFrameMs": 586.5549999922514,
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "simulatedTicks": 601,
+      "simulationTick": 726,
+      "skippedTicks": 0,
+      "outcome": null,
+      "enduranceDurability": false,
+      "workerLateness": {
+        "samples": 901,
+        "p50": 0,
+        "p95": 1.5666666577544675,
+        "p99": 4.134999990476899
+      },
+      "snapshotTransport": {
+        "requested": "clone",
+        "actual": "clone",
+        "encodeMs": {
+          "samples": 901,
+          "p50": 0,
+          "p95": 0.004999995231628418,
+          "p99": 0.005000010132789612
+        },
+        "enqueueMs": {
+          "samples": 901,
+          "p50": 0.8550000041723251,
+          "p95": 1.1199999898672104,
+          "p99": 1.2549999952316284
+        },
+        "deliveryMs": {
+          "samples": 901,
+          "p50": 8.715087890625,
+          "p95": 14.53515625,
+          "p99": 18.89013671875
+        },
+        "decodeMs": {
+          "samples": 901,
+          "p50": 0,
+          "p95": 0.005000010132789612,
+          "p99": 0.009999990463256836
+        },
+        "observedSynchronousMs": {
+          "encode": 0.49999992549419403,
+          "enqueue": 812.3450003117323,
+          "decode": 1.5250000357627869
+        },
+        "ageAtReceiveMs": {
+          "samples": 901,
+          "p50": 12.925048828125,
+          "p95": 23.22998046875,
+          "p99": 29.050048828125
+        },
+        "ageAtApplyMs": {
+          "samples": 901,
+          "p50": 13.830078125,
+          "p95": 23.974853515625,
+          "p99": 30.094970703125
+        },
+        "skippedPublications": 0,
+        "compactSamples": 0,
+        "encodedBytes": null,
+        "transferredBackingBytes": null,
+        "sharedBytesWritten": null,
+        "sharedBytesRead": null,
+        "retainedBinaryBytes": null,
+        "dirtyRows": null,
+        "hiddenCloneBytes": null
+      },
+      "renderPhases": {
+        "rigsMs": {
+          "samples": 913,
+          "p50": 0.3799999952316284,
+          "p95": 4.990000009536743,
+          "p99": 7.295000001788139
+        },
+        "effectsMs": {
+          "samples": 913,
+          "p50": 0.1900000125169754,
+          "p95": 0.3399999886751175,
+          "p99": 0.4300000071525574
+        },
+        "uploadMs": {
+          "samples": 913,
+          "p50": 2.334999993443489,
+          "p95": 2.9749999940395355,
+          "p99": 3.4750000089406967
+        },
+        "sceneMs": {
+          "samples": 913,
+          "p50": 4.2349999994039536,
+          "p95": 7.145000010728836,
+          "p99": 8.659999996423721
+        }
+      },
+      "peakEnemies": 1000,
+      "frame": {
+        "samples": 913,
+        "p50": 10.209999993443489,
+        "p95": 17.510000005364418,
+        "p99": 25.65999999642372
+      },
+      "cpu": {
+        "samples": 913,
+        "p50": 7.7650000005960464,
+        "p95": 12.984999999403954,
+        "p99": 16.480000004172325
+      },
+      "gpu": {
+        "samples": 913,
+        "p50": 2.723104,
+        "p95": 5.443872,
+        "p99": 7.301312
+      },
+      "simulation": {
+        "samples": 601,
+        "p50": 5.240000009536743,
+        "p95": 6.0999999940395355,
+        "p99": 6.715000003576279
+      },
+      "snapshotSync": {
+        "samples": 584,
+        "p50": 0.4050000011920929,
+        "p95": 1.0399999916553497,
+        "p99": 2.0050000101327896
+      },
+      "inputToRenderSubmission": {
+        "samples": 5,
+        "p50": 56.79000000655651,
+        "p95": 107.11999998986721,
+        "p99": 107.11999998986721
+      },
+      "terrain": {
+        "samples": 20,
+        "p50": 12.984999999403954,
+        "p95": 15.090000003576279,
+        "p99": 17.04500000178814
+      },
+      "heap": [
+        {
+          "time": 5.780000001192093,
+          "used": 441524779
+        },
+        {
+          "time": 1006.609999999404,
+          "used": 306125198
+        },
+        {
+          "time": 2011.8799999952316,
+          "used": 379137858
+        },
+        {
+          "time": 3012.280000001192,
+          "used": 470478314
+        },
+        {
+          "time": 4018.7100000083447,
+          "used": 575183402
+        },
+        {
+          "time": 5021.689999997616,
+          "used": 693936874
+        },
+        {
+          "time": 6036.564999997616,
+          "used": 232916681
+        },
+        {
+          "time": 7039.019999995828,
+          "used": 313471561
+        },
+        {
+          "time": 8041.07500000298,
+          "used": 419794081
+        },
+        {
+          "time": 9048.545000001788,
+          "used": 492184985
+        }
+      ],
+      "budgets": [
+        {
+          "hz": 60,
+          "over": 47
+        },
+        {
+          "hz": 120,
+          "over": 633
+        },
+        {
+          "hz": 144,
+          "over": 827
+        },
+        {
+          "hz": 240,
+          "over": 912
+        }
+      ],
+      "estimatedMissedRefreshes": 15,
+      "scene": {
+        "drawCalls": 1121,
+        "estimatedTriangles": 3454234
+      },
+      "stageIv": {
+        "combatIdentity": "8297eefbebebce49",
+        "dpr": 1,
+        "packedBatches": [
+          {
+            "renderedActors": 12,
+            "uploads": 11936,
+            "uploadedBytes": 59190912,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 12,
+            "uploads": 9694,
+            "uploadedBytes": 53101312,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 6182,
+            "uploadedBytes": 49364096,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 4888,
+            "uploadedBytes": 44506048,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          }
+        ],
+        "geometry": {
+          "groups": {
+            "other": {
+              "geometries": 650,
+              "views": 14,
+              "viewBytes": 2564352,
+              "uniqueBackingBytes": 644352,
+              "numberArrayElements": 14045982
+            },
+            "terrainEdits": {
+              "geometries": 16,
+              "views": 0,
+              "viewBytes": 0,
+              "uniqueBackingBytes": 0,
+              "numberArrayElements": 427616
+            },
+            "packedCharacter": {
+              "geometries": 88,
+              "views": 352,
+              "viewBytes": 3325952,
+              "uniqueBackingBytes": 2883584,
+              "numberArrayElements": 178296
+            }
+          },
+          "largestBackings": [
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 480000
+            },
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 160000
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:hips:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:spine:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:head:0",
+              "bytes": 32768
+            }
+          ]
+        },
+        "glBeforeUnload": {
+          "drawCalls": 740650,
+          "instancedCalls": 190572,
+          "submittedInstances": 61654078,
+          "submittedIndices": 9358220652,
+          "uploadBytes": 236239952,
+          "bufferSubDataCalls": 33607,
+          "residentBytes": 58339012,
+          "peakResidentBytes": 58534528
+        },
+        "terrainUploadBytes": 49826560,
+        "packedMatrixUploadBytes": 173030464,
+        "residualBufferUploadBytes": 13382928,
+        "inputProbesDispatched": 5,
+        "inputTraces": [
+          {
+            "id": 1,
+            "tick": 140,
+            "commandDeliveryMs": 0.0849609375,
+            "receiptToTickEndMs": 10.429931640625,
+            "tickEndToPositionObservedMs": 82.114990234375,
+            "positionObservedToSubmitMs": 7.25,
+            "inputToSubmitMs": 107.11999998986721
+          },
+          {
+            "id": 2,
+            "tick": 187,
+            "commandDeliveryMs": 0.0849609375,
+            "receiptToTickEndMs": 11.280029296875,
+            "tickEndToPositionObservedMs": 28.18994140625,
+            "positionObservedToSubmitMs": 8.78515625,
+            "inputToSubmitMs": 56.79000000655651
+          },
+          {
+            "id": 3,
+            "tick": 233,
+            "commandDeliveryMs": 0.085205078125,
+            "receiptToTickEndMs": 9.949951171875,
+            "tickEndToPositionObservedMs": 18.81982421875,
+            "positionObservedToSubmitMs": 7.705078125,
+            "inputToSubmitMs": 41.99499998986721
+          },
+          {
+            "id": 4,
+            "tick": 279,
+            "commandDeliveryMs": 0.074951171875,
+            "receiptToTickEndMs": 9.855224609375,
+            "tickEndToPositionObservedMs": 15.60498046875,
+            "positionObservedToSubmitMs": 6.0498046875,
+            "inputToSubmitMs": 33.73499999940395
+          },
+          {
+            "id": 5,
+            "tick": 325,
+            "commandDeliveryMs": 0.070068359375,
+            "receiptToTickEndMs": 15.570068359375,
+            "tickEndToPositionObservedMs": 42.7099609375,
+            "positionObservedToSubmitMs": 11.919921875,
+            "inputToSubmitMs": 70.64500001072884
+          }
+        ],
+        "transport": {
+          "snapshotsCreated": 600,
+          "snapshotCreationMs": 117.67000019550323,
+          "enqueuedMessages": 899,
+          "enqueueMs": 810.7000003159046,
+          "eventsEnqueued": 4113,
+          "structuredCloneBytes": null,
+          "decodedBytes": null,
+          "enqueueToReceiveMs": {
+            "samples": 584,
+            "p50": 8.360107421875,
+            "p95": 14.304931640625,
+            "p99": 20.28515625
+          },
+          "snapshotAgeMs": {
+            "samples": 584,
+            "p50": 19.724853515625,
+            "p95": 31.079833984375,
+            "p99": 41.72998046875
+          },
+          "snapshotAgeEquivalentTicks": {
+            "samples": 584,
+            "p50": 1.1834912109375,
+            "p95": 1.8647900390625,
+            "p99": 2.503798828125
+          },
+          "renderedSnapshots": 584,
+          "coalescedTicks": 17,
+          "backlogTicksPeak": 0,
+          "appliedEvents": 4127
+        },
+        "glAfterUnload": {
+          "drawCalls": 740650,
+          "instancedCalls": 190572,
+          "submittedInstances": 61654078,
+          "submittedIndices": 9358220652,
+          "uploadBytes": 236239952,
+          "bufferSubDataCalls": 33607,
+          "residentBytes": 3523584,
+          "peakResidentBytes": 58534528
+        }
+      },
+      "last": {
+        "renderCpuMs": 7.3599999994039536,
+        "gpuFrameMs": 4.07904,
+        "fps": 86.16356717241841,
+        "spawnedVfxPeak": 71,
+        "sourceAssetBytes": 211554,
+        "disposedAssetsCount": 0,
+        "rigs": 1001,
+        "meshes": 798,
+        "materials": 135,
+        "particles": 67,
+        "characterLiveInstances": 1001,
+        "packedRigs": 1000,
+        "packedBatches": 4,
+        "renderPhases": {
+          "rigsMs": 0.32500000298023224,
+          "effectsMs": 0.1850000023841858,
+          "uploadMs": 2.209999993443489,
+          "sceneMs": 4.6400000005960464
+        }
+      },
+      "cleanup": {
+        "meshes": 0,
+        "materials": 0,
+        "liveInstances": 0
+      },
+      "sampledAllocationBytes": 4347443820,
+      "heapAtStart": {
+        "usedSize": 234941740,
+        "totalSize": 395972608,
+        "embedderHeapUsedSize": 1486264,
+        "backingStorageSize": 5355291
+      },
+      "heapAfterDispose": {
+        "usedSize": 553765812,
+        "totalSize": 603328512,
+        "embedderHeapUsedSize": 3730608,
+        "backingStorageSize": 31541390
+      }
+    },
+    {
+      "block": 2,
+      "case": 0,
+      "variant": "baseline",
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "snapshotTransport": "clone",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "corners",
+        "boundsProfile": "off",
+        "stageIvAudit": "on"
+      },
+      "seed": 1348,
+      "hardware": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "size": [
+        2560,
+        1440
+      ],
+      "elapsedMs": 10009.060000002384,
+      "navToFirstFrameMs": 655.6749999970198,
+      "arenaToFirstFrameMs": 583.794999986887,
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "simulatedTicks": 600,
+      "simulationTick": 726,
+      "skippedTicks": 0,
+      "outcome": null,
+      "enduranceDurability": false,
+      "workerLateness": {
+        "samples": 910,
+        "p50": 0,
+        "p95": 1.92500001191911,
+        "p99": 4.313333337480799
+      },
+      "snapshotTransport": {
+        "requested": "clone",
+        "actual": "clone",
+        "encodeMs": {
+          "samples": 910,
+          "p50": 0,
+          "p95": 0.004999995231628418,
+          "p99": 0.005000010132789612
+        },
+        "enqueueMs": {
+          "samples": 910,
+          "p50": 0.8549999892711639,
+          "p95": 1.1050000041723251,
+          "p99": 1.2100000083446503
+        },
+        "deliveryMs": {
+          "samples": 910,
+          "p50": 8.64990234375,
+          "p95": 15.894775390625,
+          "p99": 19.679931640625
+        },
+        "decodeMs": {
+          "samples": 910,
+          "p50": 0,
+          "p95": 0.005000010132789612,
+          "p99": 0.005000010132789612
+        },
+        "observedSynchronousMs": {
+          "encode": 0.6400000005960464,
+          "enqueue": 812.0850003808737,
+          "decode": 1.3650000840425491
+        },
+        "ageAtReceiveMs": {
+          "samples": 910,
+          "p50": 13.409912109375,
+          "p95": 23.81494140625,
+          "p99": 28.35986328125
+        },
+        "ageAtApplyMs": {
+          "samples": 910,
+          "p50": 14.340087890625,
+          "p95": 25.059814453125,
+          "p99": 30.869873046875
+        },
+        "skippedPublications": 0,
+        "compactSamples": 0,
+        "encodedBytes": null,
+        "transferredBackingBytes": null,
+        "sharedBytesWritten": null,
+        "sharedBytesRead": null,
+        "retainedBinaryBytes": null,
+        "dirtyRows": null,
+        "hiddenCloneBytes": null
+      },
+      "renderPhases": {
+        "rigsMs": {
+          "samples": 923,
+          "p50": 0.39499999582767487,
+          "p95": 6.180000007152557,
+          "p99": 7.939999997615814
+        },
+        "effectsMs": {
+          "samples": 923,
+          "p50": 0.1850000023841858,
+          "p95": 0.3399999886751175,
+          "p99": 0.4399999976158142
+        },
+        "uploadMs": {
+          "samples": 923,
+          "p50": 2.2650000005960464,
+          "p95": 2.9500000029802322,
+          "p99": 3.2749999910593033
+        },
+        "sceneMs": {
+          "samples": 923,
+          "p50": 4.254999995231628,
+          "p95": 7.055000007152557,
+          "p99": 9.45499999821186
+        }
+      },
+      "peakEnemies": 1000,
+      "frame": {
+        "samples": 923,
+        "p50": 9.82999999821186,
+        "p95": 17.66500000655651,
+        "p99": 25.730000004172325
+      },
+      "cpu": {
+        "samples": 923,
+        "p50": 7.674999997019768,
+        "p95": 14.5,
+        "p99": 17.189999997615814
+      },
+      "gpu": {
+        "samples": 923,
+        "p50": 2.773088,
+        "p95": 5.245216,
+        "p99": 7.801568
+      },
+      "simulation": {
+        "samples": 600,
+        "p50": 4.9849999994039536,
+        "p95": 5.7750000059604645,
+        "p99": 7.280000001192093
+      },
+      "snapshotSync": {
+        "samples": 584,
+        "p50": 0.4050000011920929,
+        "p95": 1.0600000023841858,
+        "p99": 2.6700000017881393
+      },
+      "inputToRenderSubmission": {
+        "samples": 5,
+        "p50": 50.42000000178814,
+        "p95": 73.58999998867512,
+        "p99": 73.58999998867512
+      },
+      "terrain": {
+        "samples": 20,
+        "p50": 13,
+        "p95": 16.25,
+        "p99": 17.825000002980232
+      },
+      "heap": [
+        {
+          "time": 1.7750000059604645,
+          "used": 435243515
+        },
+        {
+          "time": 1010.1700000017881,
+          "used": 341234626
+        },
+        {
+          "time": 2020.9600000083447,
+          "used": 416302670
+        },
+        {
+          "time": 3022.030000001192,
+          "used": 526831438
+        },
+        {
+          "time": 4023.0550000071526,
+          "used": 631803190
+        },
+        {
+          "time": 5026.625,
+          "used": 762975798
+        },
+        {
+          "time": 6030.565000012517,
+          "used": 315117501
+        },
+        {
+          "time": 7036.655000001192,
+          "used": 412685909
+        },
+        {
+          "time": 8037.660000011325,
+          "used": 497990493
+        },
+        {
+          "time": 9044.285000011325,
+          "used": 600685693
+        }
+      ],
+      "budgets": [
+        {
+          "hz": 60,
+          "over": 53
+        },
+        {
+          "hz": 120,
+          "over": 613
+        },
+        {
+          "hz": 144,
+          "over": 813
+        },
+        {
+          "hz": 240,
+          "over": 922
+        }
+      ],
+      "estimatedMissedRefreshes": 15,
+      "scene": {
+        "drawCalls": 1100,
+        "estimatedTriangles": 3453922
+      },
+      "stageIv": {
+        "combatIdentity": "8297eefbebebce49",
+        "dpr": 1,
+        "packedBatches": [
+          {
+            "renderedActors": 12,
+            "uploads": 11938,
+            "uploadedBytes": 59491328,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 12,
+            "uploads": 9533,
+            "uploadedBytes": 52803072,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 6176,
+            "uploadedBytes": 49233152,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 4817,
+            "uploadedBytes": 44295616,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          }
+        ],
+        "geometry": {
+          "groups": {
+            "other": {
+              "geometries": 665,
+              "views": 17,
+              "viewBytes": 2566528,
+              "uniqueBackingBytes": 646528,
+              "numberArrayElements": 14050414
+            },
+            "terrainEdits": {
+              "geometries": 16,
+              "views": 0,
+              "viewBytes": 0,
+              "uniqueBackingBytes": 0,
+              "numberArrayElements": 427616
+            },
+            "packedCharacter": {
+              "geometries": 88,
+              "views": 320,
+              "viewBytes": 3303936,
+              "uniqueBackingBytes": 2621440,
+              "numberArrayElements": 178296
+            }
+          },
+          "largestBackings": [
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 480000
+            },
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 160000
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:hips:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:spine:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:head:0",
+              "bytes": 32768
+            }
+          ]
+        },
+        "glBeforeUnload": {
+          "drawCalls": 751686,
+          "instancedCalls": 191743,
+          "submittedInstances": 62333943,
+          "submittedIndices": 9468100656,
+          "uploadBytes": 234903648,
+          "bufferSubDataCalls": 33300,
+          "residentBytes": 58357620,
+          "peakResidentBytes": 58512480
+        },
+        "terrainUploadBytes": 49826560,
+        "packedMatrixUploadBytes": 171848448,
+        "residualBufferUploadBytes": 13228640,
+        "inputProbesDispatched": 5,
+        "inputTraces": [
+          {
+            "id": 1,
+            "tick": 141,
+            "commandDeliveryMs": 0.090087890625,
+            "receiptToTickEndMs": 8.47509765625,
+            "tickEndToPositionObservedMs": 57.889892578125,
+            "positionObservedToSubmitMs": 6.5,
+            "inputToSubmitMs": 73.58999998867512
+          },
+          {
+            "id": 2,
+            "tick": 188,
+            "commandDeliveryMs": 0.1201171875,
+            "receiptToTickEndMs": 15.760009765625,
+            "tickEndToPositionObservedMs": 16.999755859375,
+            "positionObservedToSubmitMs": 8.400146484375,
+            "inputToSubmitMs": 49.49500000476837
+          },
+          {
+            "id": 3,
+            "tick": 235,
+            "commandDeliveryMs": 1.3798828125,
+            "receiptToTickEndMs": 21.03515625,
+            "tickEndToPositionObservedMs": 7.479736328125,
+            "positionObservedToSubmitMs": 9.53515625,
+            "inputToSubmitMs": 42.27999998629093
+          },
+          {
+            "id": 4,
+            "tick": 282,
+            "commandDeliveryMs": 3.1650390625,
+            "receiptToTickEndMs": 16.4599609375,
+            "tickEndToPositionObservedMs": 11.719970703125,
+            "positionObservedToSubmitMs": 12.1201171875,
+            "inputToSubmitMs": 50.42000000178814
+          },
+          {
+            "id": 5,
+            "tick": 327,
+            "commandDeliveryMs": 0.070068359375,
+            "receiptToTickEndMs": 5.965087890625,
+            "tickEndToPositionObservedMs": 40.139892578125,
+            "positionObservedToSubmitMs": 7.81005859375,
+            "inputToSubmitMs": 57.38500000536442
+          }
+        ],
+        "transport": {
+          "snapshotsCreated": 600,
+          "snapshotCreationMs": 107.38500039279461,
+          "enqueuedMessages": 908,
+          "enqueueMs": 810.455000385642,
+          "eventsEnqueued": 4168,
+          "structuredCloneBytes": null,
+          "decodedBytes": null,
+          "enqueueToReceiveMs": {
+            "samples": 584,
+            "p50": 8.454833984375,
+            "p95": 15.894775390625,
+            "p99": 23.574951171875
+          },
+          "snapshotAgeMs": {
+            "samples": 584,
+            "p50": 20.14501953125,
+            "p95": 33.43505859375,
+            "p99": 48.96484375
+          },
+          "snapshotAgeEquivalentTicks": {
+            "samples": 584,
+            "p50": 1.208701171875,
+            "p95": 2.006103515625,
+            "p99": 2.937890625
+          },
+          "renderedSnapshots": 584,
+          "coalescedTicks": 17,
+          "backlogTicksPeak": 0,
+          "appliedEvents": 4185
+        },
+        "glAfterUnload": {
+          "drawCalls": 751686,
+          "instancedCalls": 191743,
+          "submittedInstances": 62333943,
+          "submittedIndices": 9468100656,
+          "uploadBytes": 234903648,
+          "bufferSubDataCalls": 33300,
+          "residentBytes": 3523584,
+          "peakResidentBytes": 58512480
+        }
+      },
+      "last": {
+        "renderCpuMs": 6.219999998807907,
+        "gpuFrameMs": 6.288064,
+        "fps": 93.36777566766504,
+        "spawnedVfxPeak": 71,
+        "sourceAssetBytes": 211554,
+        "disposedAssetsCount": 0,
+        "rigs": 1001,
+        "meshes": 818,
+        "materials": 135,
+        "particles": 64,
+        "characterLiveInstances": 1001,
+        "packedRigs": 1000,
+        "packedBatches": 4,
+        "renderPhases": {
+          "rigsMs": 0.3399999886751175,
+          "effectsMs": 0.3100000023841858,
+          "uploadMs": 0.9200000017881393,
+          "sceneMs": 4.6500000059604645
+        }
+      },
+      "cleanup": {
+        "meshes": 0,
+        "materials": 0,
+        "liveInstances": 0
+      },
+      "sampledAllocationBytes": 4790584372,
+      "heapAtStart": {
+        "usedSize": 236032056,
+        "totalSize": 392564736,
+        "embedderHeapUsedSize": 1485600,
+        "backingStorageSize": 5574699
+      },
+      "heapAfterDispose": {
+        "usedSize": 668891756,
+        "totalSize": 720769024,
+        "embedderHeapUsedSize": 4417384,
+        "backingStorageSize": 36846302
+      }
+    },
+    {
+      "block": 2,
+      "case": 0,
+      "variant": "candidate",
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "snapshotTransport": "transfer",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "affine",
+        "boundsProfile": "off",
+        "stageIvAudit": "on"
+      },
+      "seed": 1348,
+      "hardware": {
+        "vendor": "Google Inc. (NVIDIA)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "size": [
+        2560,
+        1440
+      ],
+      "elapsedMs": 10003.219999998808,
+      "navToFirstFrameMs": 644.5199999958277,
+      "arenaToFirstFrameMs": 564.9799999892712,
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "simulatedTicks": 599,
+      "simulationTick": 725,
+      "skippedTicks": 0,
+      "outcome": null,
+      "enduranceDurability": false,
+      "workerLateness": {
+        "samples": 1279,
+        "p50": 0,
+        "p95": 1.7416666695999083,
+        "p99": 3.711666668460566
+      },
+      "snapshotTransport": {
+        "requested": "transfer",
+        "actual": "transfer",
+        "reliableDelivery": {
+          "received": 4826,
+          "applied": 4826
+        },
+        "encodeMs": {
+          "samples": 1279,
+          "p50": 0.06000000238418579,
+          "p95": 0.10999999940395355,
+          "p99": 0.14999999105930328
+        },
+        "enqueueMs": {
+          "samples": 1279,
+          "p50": 0.10500000417232513,
+          "p95": 0.16499999165534973,
+          "p99": 0.2150000035762787
+        },
+        "deliveryMs": {
+          "samples": 1279,
+          "p50": 5.684814453125,
+          "p95": 10.6650390625,
+          "p99": 13.280029296875
+        },
+        "decodeMs": {
+          "samples": 1279,
+          "p50": 0.15000000596046448,
+          "p95": 0.19500000774860382,
+          "p99": 1.2999999970197678
+        },
+        "observedSynchronousMs": {
+          "encode": 87.5000001937151,
+          "enqueue": 145.33500009775162,
+          "decode": 217.13000048696995
+        },
+        "ageAtReceiveMs": {
+          "samples": 1279,
+          "p50": 9.684814453125,
+          "p95": 19.669921875,
+          "p99": 23.514892578125
+        },
+        "ageAtApplyMs": {
+          "samples": 1279,
+          "p50": 10.514892578125,
+          "p95": 20.119873046875,
+          "p99": 23.90478515625
+        },
+        "skippedPublications": 0,
+        "compactSamples": 1279,
+        "encodedBytes": 102713932,
+        "transferredBackingBytes": 210277832,
+        "sharedBytesWritten": null,
+        "sharedBytesRead": null,
+        "retainedBinaryBytes": 657576,
+        "dirtyRows": 161240,
+        "hiddenCloneBytes": null
+      },
+      "renderPhases": {
+        "rigsMs": {
+          "samples": 1310,
+          "p50": 0.29999999701976776,
+          "p95": 4.009999990463257,
+          "p99": 5.829999998211861
+        },
+        "effectsMs": {
+          "samples": 1310,
+          "p50": 0.1599999964237213,
+          "p95": 0.26500000059604645,
+          "p99": 0.3449999988079071
+        },
+        "uploadMs": {
+          "samples": 1310,
+          "p50": 1.3949999958276749,
+          "p95": 1.8050000071525574,
+          "p99": 2.030000001192093
+        },
+        "sceneMs": {
+          "samples": 1310,
+          "p50": 3.7549999952316284,
+          "p95": 6.435000002384186,
+          "p99": 7.680000007152557
+        }
+      },
+      "peakEnemies": 1000,
+      "frame": {
+        "samples": 1310,
+        "p50": 6.805000007152557,
+        "p95": 12.730000004172325,
+        "p99": 21.07999999821186
+      },
+      "cpu": {
+        "samples": 1310,
+        "p50": 5.995000004768372,
+        "p95": 10.834999993443489,
+        "p99": 13.215000003576279
+      },
+      "gpu": {
+        "samples": 1310,
+        "p50": 2.489856,
+        "p95": 4.766688,
+        "p99": 6.038752
+      },
+      "simulation": {
+        "samples": 599,
+        "p50": 4.930000007152557,
+        "p95": 5.614999994635582,
+        "p99": 7.1099999994039536
+      },
+      "snapshotSync": {
+        "samples": 595,
+        "p50": 0.23499999940395355,
+        "p95": 0.8400000035762787,
+        "p99": 1.4650000035762787
+      },
+      "inputToRenderSubmission": {
+        "samples": 5,
+        "p50": 38.945000007748604,
+        "p95": 96.92499999701977,
+        "p99": 96.92499999701977
+      },
+      "terrain": {
+        "samples": 20,
+        "p50": 11.625,
+        "p95": 14.780000001192093,
+        "p99": 14.834999993443489
+      },
+      "heap": [
+        {
+          "time": 2.070000007748604,
+          "used": 422274056
+        },
+        {
+          "time": 1003.2950000017881,
+          "used": 505317819
+        },
+        {
+          "time": 2006.3250000029802,
+          "used": 268058168
+        },
+        {
+          "time": 3008.905000001192,
+          "used": 347376568
+        },
+        {
+          "time": 4013.770000010729,
+          "used": 438803720
+        },
+        {
+          "time": 5016.605000004172,
+          "used": 572204892
+        },
+        {
+          "time": 6020.82500000298,
+          "used": 618773592
+        },
+        {
+          "time": 7026.285000011325,
+          "used": 707621436
+        },
+        {
+          "time": 8030.245000004768,
+          "used": 790262772
+        },
+        {
+          "time": 9030.35000000894,
+          "used": 853282856
+        }
+      ],
+      "budgets": [
+        {
+          "hz": 60,
+          "over": 23
+        },
+        {
+          "hz": 120,
+          "over": 287
+        },
+        {
+          "hz": 144,
+          "over": 511
+        },
+        {
+          "hz": 240,
+          "over": 1256
+        }
+      ],
+      "estimatedMissedRefreshes": 7,
+      "scene": {
+        "drawCalls": 1226,
+        "estimatedTriangles": 3453962
+      },
+      "stageIv": {
+        "combatIdentity": "8297eefbebebce49",
+        "dpr": 1,
+        "packedBatches": [
+          {
+            "renderedActors": 12,
+            "uploads": 15966,
+            "uploadedBytes": 74068096,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 12,
+            "uploads": 12952,
+            "uploadedBytes": 65977088,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 8432,
+            "uploadedBytes": 63517056,
+            "poseBytes": 590336,
+            "capacity": 512,
+            "meshes": 24,
+            "matrixCapacityBytes": 786432
+          },
+          {
+            "renderedActors": 488,
+            "uploads": 6626,
+            "uploadedBytes": 56625024,
+            "poseBytes": 498176,
+            "capacity": 512,
+            "meshes": 20,
+            "matrixCapacityBytes": 655360
+          }
+        ],
+        "geometry": {
+          "groups": {
+            "other": {
+              "geometries": 668,
+              "views": 20,
+              "viewBytes": 2568704,
+              "uniqueBackingBytes": 648704,
+              "numberArrayElements": 14053866
+            },
+            "terrainEdits": {
+              "geometries": 16,
+              "views": 0,
+              "viewBytes": 0,
+              "uniqueBackingBytes": 0,
+              "numberArrayElements": 427616
+            },
+            "packedCharacter": {
+              "geometries": 88,
+              "views": 264,
+              "viewBytes": 2999808,
+              "uniqueBackingBytes": 2162688,
+              "numberArrayElements": 178296
+            }
+          },
+          "largestBackings": [
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 480000
+            },
+            {
+              "group": "other",
+              "mesh": "prefab:crypt-rubble:clone",
+              "bytes": 160000
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:hips:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:spine:0",
+              "bytes": 32768
+            },
+            {
+              "group": "packedCharacter",
+              "mesh": "packed:head:0",
+              "bytes": 32768
+            }
+          ]
+        },
+        "glBeforeUnload": {
+          "drawCalls": 1084889,
+          "instancedCalls": 272749,
+          "submittedInstances": 88515140,
+          "submittedIndices": 13439733546,
+          "uploadBytes": 282500856,
+          "bufferSubDataCalls": 45157,
+          "residentBytes": 58370748,
+          "peakResidentBytes": 58537464
+        },
+        "terrainUploadBytes": 49826560,
+        "packedMatrixUploadBytes": 218616384,
+        "residualBufferUploadBytes": 14057912,
+        "inputProbesDispatched": 5,
+        "inputTraces": [
+          {
+            "id": 1,
+            "tick": 140,
+            "commandDeliveryMs": 0.110107421875,
+            "receiptToTickEndMs": 15.300048828125,
+            "tickEndToPositionObservedMs": 70.134765625,
+            "positionObservedToSubmitMs": 5.18505859375,
+            "inputToSubmitMs": 96.92499999701977
+          },
+          {
+            "id": 2,
+            "tick": 187,
+            "commandDeliveryMs": 1.780029296875,
+            "receiptToTickEndMs": 14.385009765625,
+            "tickEndToPositionObservedMs": 5,
+            "positionObservedToSubmitMs": 6.68994140625,
+            "inputToSubmitMs": 37.729999989271164
+          },
+          {
+            "id": 3,
+            "tick": 233,
+            "commandDeliveryMs": 0.080078125,
+            "receiptToTickEndMs": 10.864990234375,
+            "tickEndToPositionObservedMs": 17.429931640625,
+            "positionObservedToSubmitMs": 7.5048828125,
+            "inputToSubmitMs": 38.945000007748604
+          },
+          {
+            "id": 4,
+            "tick": 279,
+            "commandDeliveryMs": 0.28515625,
+            "receiptToTickEndMs": 15.635009765625,
+            "tickEndToPositionObservedMs": 2.329833984375,
+            "positionObservedToSubmitMs": 5.10498046875,
+            "inputToSubmitMs": 25.569999992847443
+          },
+          {
+            "id": 5,
+            "tick": 324,
+            "commandDeliveryMs": 0.065185546875,
+            "receiptToTickEndMs": 7.974853515625,
+            "tickEndToPositionObservedMs": 68,
+            "positionObservedToSubmitMs": 6.2900390625,
+            "inputToSubmitMs": 84.46500000357628
+          }
+        ],
+        "transport": {
+          "snapshotsCreated": 599,
+          "snapshotCreationMs": 100.36999987065792,
+          "enqueuedMessages": 1277,
+          "enqueueMs": 145.1050000935793,
+          "eventsEnqueued": 4133,
+          "structuredCloneBytes": null,
+          "decodedBytes": null,
+          "enqueueToReceiveMs": {
+            "samples": 595,
+            "p50": 4.554931640625,
+            "p95": 10.3798828125,
+            "p99": 13.280029296875
+          },
+          "snapshotAgeMs": {
+            "samples": 595,
+            "p50": 12.85498046875,
+            "p95": 25.08984375,
+            "p99": 32.224853515625
+          },
+          "snapshotAgeEquivalentTicks": {
+            "samples": 595,
+            "p50": 0.771298828125,
+            "p95": 1.505390625,
+            "p99": 1.9334912109375
+          },
+          "renderedSnapshots": 595,
+          "coalescedTicks": 5,
+          "backlogTicksPeak": 0,
+          "appliedEvents": 4145
+        },
+        "glAfterUnload": {
+          "drawCalls": 1084889,
+          "instancedCalls": 272749,
+          "submittedInstances": 88515140,
+          "submittedIndices": 13439733546,
+          "uploadBytes": 282500856,
+          "bufferSubDataCalls": 45157,
+          "residentBytes": 3523584,
+          "peakResidentBytes": 58537464
+        }
+      },
+      "last": {
+        "renderCpuMs": 9.310000002384186,
+        "gpuFrameMs": 4.03872,
+        "fps": 113.75917183168633,
+        "spawnedVfxPeak": 71,
+        "sourceAssetBytes": 211554,
+        "disposedAssetsCount": 0,
+        "rigs": 1001,
+        "meshes": 819,
+        "materials": 135,
+        "particles": 67,
+        "characterLiveInstances": 1001,
+        "packedRigs": 1000,
+        "packedBatches": 4,
+        "renderPhases": {
+          "rigsMs": 1.8100000023841858,
+          "effectsMs": 0.3149999976158142,
+          "uploadMs": 1.4399999976158142,
+          "sceneMs": 5.745000004768372
+        }
+      },
+      "cleanup": {
+        "meshes": 0,
+        "materials": 0,
+        "liveInstances": 0
+      },
+      "sampledAllocationBytes": 5247341108,
+      "heapAtStart": {
+        "usedSize": 364311812,
+        "totalSize": 432078848,
+        "embedderHeapUsedSize": 3729656,
+        "backingStorageSize": 56708044
+      },
+      "heapAfterDispose": {
+        "usedSize": 867502812,
+        "totalSize": 915443712,
+        "embedderHeapUsedSize": 7388888,
+        "backingStorageSize": 58496033
+      }
+    }
+  ]
+}

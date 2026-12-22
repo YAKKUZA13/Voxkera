@@ -1,0 +1,1024 @@
+{
+  "r1-overhead.json": [
+    {
+      "scenario": 0,
+      "config": {
+        "enemies": 100,
+        "props": 1000,
+        "resolution": 720,
+        "animation": "full",
+        "visible": 100,
+        "terrain": "static",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "corners",
+        "boundsProfile": "off",
+        "stageIvAudit": "off"
+      },
+      "dungeonHash": "a95321d0d6d31389",
+      "variants": [
+        {
+          "id": "audit-off",
+          "trials": 3
+        },
+        {
+          "id": "audit-on",
+          "trials": 3
+        }
+      ],
+      "paired": {
+        "frameP50Ms": {
+          "before": 4.165000006556511,
+          "after": 4.165000006556511,
+          "medianDelta": 0,
+          "medianDeltaPct": 0,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 4.165000006556511,
+              "after": 4.165000006556511,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 1,
+              "before": 4.165000006556511,
+              "after": 4.165000006556511,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 2,
+              "before": 4.165000006556511,
+              "after": 4.170000001788139,
+              "delta": 0.004999995231628418,
+              "deltaPct": 0.12004790453199195
+            }
+          ]
+        },
+        "frameP95Ms": {
+          "before": 4.53999999165535,
+          "after": 4.704999998211861,
+          "medianDelta": 0.16500000655651093,
+          "medianDeltaPct": 3.6343613845767773,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 4.53999999165535,
+              "after": 4.704999998211861,
+              "delta": 0.16500000655651093,
+              "deltaPct": 3.6343613845767773
+            },
+            {
+              "block": 1,
+              "before": 4.584999993443489,
+              "after": 4.655000001192093,
+              "delta": 0.07000000774860382,
+              "deltaPct": 1.5267177284340945
+            },
+            {
+              "block": 2,
+              "before": 4.469999998807907,
+              "after": 5.219999998807907,
+              "delta": 0.75,
+              "deltaPct": 16.77852349440751
+            }
+          ]
+        },
+        "frameP99Ms": {
+          "before": 5.0999999940395355,
+          "after": 5.784999996423721,
+          "medianDelta": 0.6949999928474426,
+          "medianDeltaPct": 13.65422381845048,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 5.090000003576279,
+              "after": 5.784999996423721,
+              "delta": 0.6949999928474426,
+              "deltaPct": 13.65422381845048
+            },
+            {
+              "block": 1,
+              "before": 5.189999997615814,
+              "after": 5.344999998807907,
+              "delta": 0.1550000011920929,
+              "deltaPct": 2.9865125484257593
+            },
+            {
+              "block": 2,
+              "before": 5.0999999940395355,
+              "after": 6.719999998807907,
+              "delta": 1.6200000047683716,
+              "deltaPct": 31.764706012974425
+            }
+          ]
+        },
+        "cpuP95Ms": {
+          "before": 3.804999992251396,
+          "after": 3.9849999994039536,
+          "medianDelta": 0.1850000023841858,
+          "medianDeltaPct": 4.868421119191475,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 3.7999999970197678,
+              "after": 3.9849999994039536,
+              "delta": 0.1850000023841858,
+              "deltaPct": 4.868421119191475
+            },
+            {
+              "block": 1,
+              "before": 3.834999993443489,
+              "after": 3.9099999964237213,
+              "delta": 0.07500000298023224,
+              "deltaPct": 1.9556715282517876
+            },
+            {
+              "block": 2,
+              "before": 3.804999992251396,
+              "after": 4.530000001192093,
+              "delta": 0.7250000089406967,
+              "deltaPct": 19.053876752092144
+            }
+          ]
+        },
+        "gpuP95Ms": {
+          "before": 2.869376,
+          "after": 2.898656,
+          "medianDelta": 0.04390399999999994,
+          "medianDeltaPct": 1.5300887719141705,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 2.851872,
+              "after": 2.898656,
+              "delta": 0.046783999999999715,
+              "deltaPct": 1.6404663322897983
+            },
+            {
+              "block": 1,
+              "before": 2.869376,
+              "after": 2.91328,
+              "delta": 0.04390399999999994,
+              "deltaPct": 1.5300887719141705
+            },
+            {
+              "block": 2,
+              "before": 2.898496,
+              "after": 2.8664,
+              "delta": -0.032096000000000124,
+              "deltaPct": -1.107332906445278
+            }
+          ]
+        },
+        "firstFrameMs": {
+          "before": 556.4049999862909,
+          "after": 539.8100000023842,
+          "medianDelta": -8.859999984502792,
+          "medianDeltaPct": -1.5923652707508185,
+          "decreased": 2,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 601,
+              "after": 521.7149999886751,
+              "delta": -79.28500001132488,
+              "deltaPct": -13.192179702383507
+            },
+            {
+              "block": 1,
+              "before": 556.4049999862909,
+              "after": 547.5450000017881,
+              "delta": -8.859999984502792,
+              "deltaPct": -1.5923652707508185
+            },
+            {
+              "block": 2,
+              "before": 529.0049999952316,
+              "after": 539.8100000023842,
+              "delta": 10.805000007152557,
+              "deltaPct": 2.04251377723272
+            }
+          ]
+        },
+        "drawCalls": {
+          "before": 770,
+          "after": 773,
+          "medianDelta": 3,
+          "medianDeltaPct": 0.38961038961038963,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 770,
+              "after": 773,
+              "delta": 3,
+              "deltaPct": 0.38961038961038963
+            },
+            {
+              "block": 1,
+              "before": 765,
+              "after": 773,
+              "delta": 8,
+              "deltaPct": 1.045751633986928
+            },
+            {
+              "block": 2,
+              "before": 773,
+              "after": 770,
+              "delta": -3,
+              "deltaPct": -0.38809831824062097
+            }
+          ]
+        },
+        "triangles": {
+          "before": 781350,
+          "after": 781350,
+          "medianDelta": 0,
+          "medianDeltaPct": 0,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 781350,
+              "after": 781350,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 1,
+              "before": 781350,
+              "after": 781350,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 2,
+              "before": 781350,
+              "after": 781350,
+              "delta": 0,
+              "deltaPct": 0
+            }
+          ]
+        },
+        "ticks": {
+          "before": 600,
+          "after": 600,
+          "medianDelta": 0,
+          "medianDeltaPct": 0,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 600,
+              "after": 599,
+              "delta": -1,
+              "deltaPct": -0.16666666666666669
+            },
+            {
+              "block": 1,
+              "before": 600,
+              "after": 600,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 2,
+              "before": 600,
+              "after": 600,
+              "delta": 0,
+              "deltaPct": 0
+            }
+          ]
+        },
+        "skippedTicks": {
+          "before": 0,
+          "after": 0,
+          "medianDelta": 0,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "deltaPct": null
+            },
+            {
+              "block": 1,
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "deltaPct": null
+            },
+            {
+              "block": 2,
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "deltaPct": null
+            }
+          ]
+        },
+        "tickP95Ms": {
+          "before": 1,
+          "after": 1.030000001192093,
+          "medianDelta": 0.04999999701976776,
+          "medianDeltaPct": 5.102040490499393,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 0.9800000041723251,
+              "after": 1.030000001192093,
+              "delta": 0.04999999701976776,
+              "deltaPct": 5.102040490499393
+            },
+            {
+              "block": 1,
+              "before": 1,
+              "after": 1.0249999910593033,
+              "delta": 0.024999991059303284,
+              "deltaPct": 2.4999991059303284
+            },
+            {
+              "block": 2,
+              "before": 1.0550000071525574,
+              "after": 1.1850000023841858,
+              "delta": 0.12999999523162842,
+              "deltaPct": 12.32227434599722
+            }
+          ]
+        },
+        "tickP99Ms": {
+          "before": 1.2049999982118607,
+          "after": 1.3499999940395355,
+          "medianDelta": 0.14499999582767487,
+          "medianDeltaPct": 12.033194692352295,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 1.2049999982118607,
+              "after": 1.3499999940395355,
+              "delta": 0.14499999582767487,
+              "deltaPct": 12.033194692352295
+            },
+            {
+              "block": 1,
+              "before": 1.2549999952316284,
+              "after": 1.2300000041723251,
+              "delta": -0.024999991059303284,
+              "deltaPct": -1.9920311676725682
+            },
+            {
+              "block": 2,
+              "before": 1.1500000059604645,
+              "after": 1.3899999856948853,
+              "delta": 0.23999997973442078,
+              "deltaPct": 20.869563346999815
+            }
+          ]
+        },
+        "snapshotAgeP95Ms": {
+          "before": null,
+          "after": null,
+          "medianDelta": null,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": []
+        },
+        "snapshotAgeP99Ms": {
+          "before": null,
+          "after": null,
+          "medianDelta": null,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": []
+        },
+        "inputP95Ms": {
+          "before": 67.17499999701977,
+          "after": 76.27500000596046,
+          "medianDelta": 10.690000012516975,
+          "medianDeltaPct": 16.299458738409164,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 102.08500000834465,
+              "after": 68.73499999940395,
+              "delta": -33.3500000089407,
+              "deltaPct": -32.668854392138506
+            },
+            {
+              "block": 1,
+              "before": 67.17499999701977,
+              "after": 101.35999999940395,
+              "delta": 34.185000002384186,
+              "deltaPct": 50.889467813771205
+            },
+            {
+              "block": 2,
+              "before": 65.58499999344349,
+              "after": 76.27500000596046,
+              "delta": 10.690000012516975,
+              "deltaPct": 16.299458738409164
+            }
+          ]
+        },
+        "inputP99Ms": {
+          "before": 67.17499999701977,
+          "after": 76.27500000596046,
+          "medianDelta": 10.690000012516975,
+          "medianDeltaPct": 16.299458738409164,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 102.08500000834465,
+              "after": 68.73499999940395,
+              "delta": -33.3500000089407,
+              "deltaPct": -32.668854392138506
+            },
+            {
+              "block": 1,
+              "before": 67.17499999701977,
+              "after": 101.35999999940395,
+              "delta": 34.185000002384186,
+              "deltaPct": 50.889467813771205
+            },
+            {
+              "block": 2,
+              "before": 65.58499999344349,
+              "after": 76.27500000596046,
+              "delta": 10.690000012516975,
+              "deltaPct": 16.299458738409164
+            }
+          ]
+        },
+        "inputCount": {
+          "before": 5,
+          "after": 5,
+          "medianDelta": 0,
+          "medianDeltaPct": 0,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 1,
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 2,
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "deltaPct": 0
+            }
+          ]
+        },
+        "boundsMsPerUpdate": {
+          "before": null,
+          "after": null,
+          "medianDelta": null,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": []
+        }
+      },
+      "pairedInput": null
+    },
+    {
+      "scenario": 1,
+      "config": {
+        "enemies": 1000,
+        "props": 10000,
+        "resolution": 1440,
+        "animation": "partial",
+        "visible": 25,
+        "terrain": "mass",
+        "effects": "normal",
+        "seconds": 10,
+        "budgetHz": 60,
+        "backend": "babylon",
+        "rigs": "packed",
+        "clock": "worker",
+        "characterShadows": "on",
+        "durability": "standard",
+        "bounds": "corners",
+        "boundsProfile": "off",
+        "stageIvAudit": "on"
+      },
+      "dungeonHash": "ec32aa63c82ef2ab",
+      "variants": [
+        {
+          "id": "audit-off",
+          "trials": 3
+        },
+        {
+          "id": "audit-on",
+          "trials": 3
+        }
+      ],
+      "paired": {
+        "frameP50Ms": {
+          "before": 8.45499999821186,
+          "after": 8.209999993443489,
+          "medianDelta": 0.07500000298023224,
+          "medianDeltaPct": 0.8833922618094358,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 8.45499999821186,
+              "after": 8.20499999821186,
+              "delta": -0.25,
+              "deltaPct": -2.9568302785673835
+            },
+            {
+              "block": 1,
+              "before": 8.114999994635582,
+              "after": 8.209999993443489,
+              "delta": 0.0949999988079071,
+              "deltaPct": 1.1706715818941074
+            },
+            {
+              "block": 2,
+              "before": 8.489999994635582,
+              "after": 8.564999997615814,
+              "delta": 0.07500000298023224,
+              "deltaPct": 0.8833922618094358
+            }
+          ]
+        },
+        "frameP95Ms": {
+          "before": 13.875,
+          "after": 14.485000014305115,
+          "medianDelta": 0.24500000476837158,
+          "medianDeltaPct": 1.8483591464089641,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 13.254999995231628,
+              "after": 13.5,
+              "delta": 0.24500000476837158,
+              "deltaPct": 1.8483591464089641
+            },
+            {
+              "block": 1,
+              "before": 13.875,
+              "after": 14.485000014305115,
+              "delta": 0.6100000143051147,
+              "deltaPct": 4.396396499496323
+            },
+            {
+              "block": 2,
+              "before": 14.584999993443489,
+              "after": 14.674999997019768,
+              "delta": 0.09000000357627869,
+              "deltaPct": 0.6170723593879816
+            }
+          ]
+        },
+        "frameP99Ms": {
+          "before": 21.689999997615814,
+          "after": 22.445000007748604,
+          "medianDelta": 0.7550000101327896,
+          "medianDeltaPct": 3.4808668059740895,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 21.689999997615814,
+              "after": 22.445000007748604,
+              "delta": 0.7550000101327896,
+              "deltaPct": 3.4808668059740895
+            },
+            {
+              "block": 1,
+              "before": 21.29500000178814,
+              "after": 21.304999992251396,
+              "delta": 0.009999990463256836,
+              "deltaPct": 0.04695933534828428
+            },
+            {
+              "block": 2,
+              "before": 21.804999992251396,
+              "after": 23.12000000476837,
+              "delta": 1.3150000125169754,
+              "deltaPct": 6.030726957047799
+            }
+          ]
+        },
+        "cpuP95Ms": {
+          "before": 11.099999994039536,
+          "after": 11.364999994635582,
+          "medianDelta": 0.26999999582767487,
+          "medianDeltaPct": 2.530459191962762,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 10.67000000178814,
+              "after": 10.939999997615814,
+              "delta": 0.26999999582767487,
+              "deltaPct": 2.530459191962762
+            },
+            {
+              "block": 1,
+              "before": 11.099999994039536,
+              "after": 11.510000005364418,
+              "delta": 0.4100000113248825,
+              "deltaPct": 3.6936937977030975
+            },
+            {
+              "block": 2,
+              "before": 11.709999993443489,
+              "after": 11.364999994635582,
+              "delta": -0.3449999988079071,
+              "deltaPct": -2.946199820675278
+            }
+          ]
+        },
+        "gpuP95Ms": {
+          "before": 3.964288,
+          "after": 4.230688,
+          "medianDelta": 0.3165119999999999,
+          "medianDeltaPct": 8.086299645187133,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 4.308928,
+              "after": 4.087296,
+              "delta": -0.2216319999999996,
+              "deltaPct": -5.1435531064803035
+            },
+            {
+              "block": 1,
+              "before": 3.914176,
+              "after": 4.230688,
+              "delta": 0.3165119999999999,
+              "deltaPct": 8.086299645187133
+            },
+            {
+              "block": 2,
+              "before": 3.964288,
+              "after": 4.758976,
+              "delta": 0.7946879999999998,
+              "deltaPct": 20.046172225630425
+            }
+          ]
+        },
+        "firstFrameMs": {
+          "before": 609.765000000596,
+          "after": 603.4949999898672,
+          "medianDelta": -7.150000020861626,
+          "medianDeltaPct": -1.1708930754752764,
+          "decreased": 2,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 603.4549999982119,
+              "after": 585.7399999946356,
+              "delta": -17.71500000357628,
+              "deltaPct": -2.935595861104601
+            },
+            {
+              "block": 1,
+              "before": 610.6450000107288,
+              "after": 603.4949999898672,
+              "delta": -7.150000020861626,
+              "deltaPct": -1.1708930754752764
+            },
+            {
+              "block": 2,
+              "before": 609.765000000596,
+              "after": 620.8550000041723,
+              "delta": 11.090000003576279,
+              "deltaPct": 1.8187334470764045
+            }
+          ]
+        },
+        "drawCalls": {
+          "before": 1116,
+          "after": 1215,
+          "medianDelta": 104,
+          "medianDeltaPct": 9.31899641577061,
+          "decreased": 1,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 1226,
+              "after": 1121,
+              "delta": -105,
+              "deltaPct": -8.564437194127244
+            },
+            {
+              "block": 1,
+              "before": 1091,
+              "after": 1215,
+              "delta": 124,
+              "deltaPct": 11.365719523373052
+            },
+            {
+              "block": 2,
+              "before": 1116,
+              "after": 1220,
+              "delta": 104,
+              "deltaPct": 9.31899641577061
+            }
+          ]
+        },
+        "triangles": {
+          "before": 3453962,
+          "after": 3453914,
+          "medianDelta": -40,
+          "medianDeltaPct": -0.0011581225212558912,
+          "decreased": 2,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 3453962,
+              "after": 3454306,
+              "delta": 344,
+              "deltaPct": 0.009959576856954418
+            },
+            {
+              "block": 1,
+              "before": 3453866,
+              "after": 3453826,
+              "delta": -40,
+              "deltaPct": -0.0011581225212558912
+            },
+            {
+              "block": 2,
+              "before": 3454234,
+              "after": 3453914,
+              "delta": -320,
+              "deltaPct": -0.009263993116853114
+            }
+          ]
+        },
+        "ticks": {
+          "before": 600,
+          "after": 599,
+          "medianDelta": -1,
+          "medianDeltaPct": -0.16666666666666669,
+          "decreased": 2,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 600,
+              "after": 599,
+              "delta": -1,
+              "deltaPct": -0.16666666666666669
+            },
+            {
+              "block": 1,
+              "before": 600,
+              "after": 600,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 2,
+              "before": 600,
+              "after": 599,
+              "delta": -1,
+              "deltaPct": -0.16666666666666669
+            }
+          ]
+        },
+        "skippedTicks": {
+          "before": 0,
+          "after": 0,
+          "medianDelta": 0,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "deltaPct": null
+            },
+            {
+              "block": 1,
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "deltaPct": null
+            },
+            {
+              "block": 2,
+              "before": 0,
+              "after": 0,
+              "delta": 0,
+              "deltaPct": null
+            }
+          ]
+        },
+        "tickP95Ms": {
+          "before": 5.584999993443489,
+          "after": 5.519999995827675,
+          "medianDelta": -0.11499999463558197,
+          "medianDeltaPct": -2.0590867461161366,
+          "decreased": 2,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 5.584999993443489,
+              "after": 5.469999998807907,
+              "delta": -0.11499999463558197,
+              "deltaPct": -2.0590867461161366
+            },
+            {
+              "block": 1,
+              "before": 5.375,
+              "after": 5.530000001192093,
+              "delta": 0.1550000011920929,
+              "deltaPct": 2.8837209524110308
+            },
+            {
+              "block": 2,
+              "before": 5.675000011920929,
+              "after": 5.519999995827675,
+              "delta": -0.1550000160932541,
+              "deltaPct": -2.7312778108838836
+            }
+          ]
+        },
+        "tickP99Ms": {
+          "before": 6.384999990463257,
+          "after": 6.094999998807907,
+          "medianDelta": -0.09000000357627869,
+          "medianDeltaPct": -1.4095536994628692,
+          "decreased": 2,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 6.465000003576279,
+              "after": 5.899999991059303,
+              "delta": -0.5650000125169754,
+              "deltaPct": -8.739366004708915
+            },
+            {
+              "block": 1,
+              "before": 6.00500001013279,
+              "after": 6.094999998807907,
+              "delta": 0.08999998867511749,
+              "deltaPct": 1.4987508496794708
+            },
+            {
+              "block": 2,
+              "before": 6.384999990463257,
+              "after": 6.294999986886978,
+              "delta": -0.09000000357627869,
+              "deltaPct": -1.4095536994628692
+            }
+          ]
+        },
+        "snapshotAgeP95Ms": {
+          "before": null,
+          "after": null,
+          "medianDelta": null,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": []
+        },
+        "snapshotAgeP99Ms": {
+          "before": null,
+          "after": null,
+          "medianDelta": null,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": []
+        },
+        "inputP95Ms": {
+          "before": 96.03500001132488,
+          "after": 105.0949999988079,
+          "medianDelta": 10.635000005364418,
+          "medianDeltaPct": 10.27188873881467,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 96.03500001132488,
+              "after": 101.01500000059605,
+              "delta": 4.979999989271164,
+              "deltaPct": 5.18560940145145
+            },
+            {
+              "block": 1,
+              "before": 35.75999999046326,
+              "after": 105.0949999988079,
+              "delta": 69.33500000834465,
+              "deltaPct": 193.88982110412593
+            },
+            {
+              "block": 2,
+              "before": 103.53499999642372,
+              "after": 114.17000000178814,
+              "delta": 10.635000005364418,
+              "deltaPct": 10.27188873881467
+            }
+          ]
+        },
+        "inputP99Ms": {
+          "before": 96.03500001132488,
+          "after": 105.0949999988079,
+          "medianDelta": 10.635000005364418,
+          "medianDeltaPct": 10.27188873881467,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 96.03500001132488,
+              "after": 101.01500000059605,
+              "delta": 4.979999989271164,
+              "deltaPct": 5.18560940145145
+            },
+            {
+              "block": 1,
+              "before": 35.75999999046326,
+              "after": 105.0949999988079,
+              "delta": 69.33500000834465,
+              "deltaPct": 193.88982110412593
+            },
+            {
+              "block": 2,
+              "before": 103.53499999642372,
+              "after": 114.17000000178814,
+              "delta": 10.635000005364418,
+              "deltaPct": 10.27188873881467
+            }
+          ]
+        },
+        "inputCount": {
+          "before": 5,
+          "after": 5,
+          "medianDelta": 0,
+          "medianDeltaPct": 0,
+          "decreased": 0,
+          "pairs": [
+            {
+              "block": 0,
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 1,
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "deltaPct": 0
+            },
+            {
+              "block": 2,
+              "before": 5,
+              "after": 5,
+              "delta": 0,
+              "deltaPct": 0
+            }
+          ]
+        },
+        "boundsMsPerUpdate": {
+          "before": null,
+          "after": null,
+          "medianDelta": null,
+          "medianDeltaPct": null,
+          "decreased": 0,
+          "pairs": []
+        }
+      },
+      "pairedInput": null
+    }
+  ]
+}

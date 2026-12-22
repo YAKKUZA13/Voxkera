@@ -61,6 +61,38 @@ object.dispose();
 assert.equal(template.liveInstances, 0);
 assert.equal(scene.meshes.length, 0);
 assert.equal(scene.materials.length, 0);
+
+const comparison = createCharacterAssetTemplate(scene, source.asset, { origin: 'ground', targetHeight: 1.8 });
+const options = { capacity: 4, highlight: { all: { tint: [1, .4, .4] as const } }, measureBounds: true };
+const reference = createPackedCharacterBatch(comparison, options)!;
+const projected = createPackedCharacterBatch(comparison, { ...options, bounds: 'affine' })!;
+const batches = [reference, projected];
+const actors = batches.map(batch => [batch.spawn(-12, 0, 0), batch.spawn(10, -1, 8)]);
+for (let frame = 0; frame < 12; frame++) {
+  for (const [index, batch] of batches.entries()) {
+    const [first, second] = actors[index]!;
+    batch.place(first!, frame === 5 ? 500 : 2 * frame - 12, Math.sin(frame), -frame, frame * 1.3, .25 + frame * .4);
+    batch.place(second!, -2 * frame + 10, -1, 8, -frame * .6, 2);
+    batch.setHighlighted(second!, frame % 3 === 0);
+    batch.applyPose(first!, sampleCharacterClip(clip, frame * .137));
+    batch.applyPose(second!, sampleCharacterClip(clip, frame * .079));
+    batch.sync();
+  }
+  for (const [index, expected] of reference.meshes.entries()) {
+    const actual = projected.meshes[index]!;
+    assert.equal(actual.thinInstanceCount, expected.thinInstanceCount);
+    if (!actual.thinInstanceCount) continue;
+    const box = actual.getBoundingInfo().boundingBox;
+    const referenceBox = expected.getBoundingInfo().boundingBox;
+    assert.ok(box.minimum.subtract(referenceBox.minimum).length() < 1e-10);
+    assert.ok(box.maximum.subtract(referenceBox.maximum).length() < 1e-10);
+    assert.equal(projected.resolvePick(actual, 0), reference.resolvePick(expected, 0));
+  }
+}
+assert.equal(projected.boundsStats()!.boundsRows, reference.boundsStats()!.boundsRows);
+assert.ok(projected.boundsStats()!.cornerScans < reference.boundsStats()!.cornerScans / 2);
+for (const batch of batches) batch.dispose();
+comparison.dispose();
 scene.dispose();
 engine.dispose();
 console.log('PASS packed character cohorts, socket parity, attachment ownership, picking identity, dirty uploads, and disposal');

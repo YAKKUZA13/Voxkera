@@ -1,11 +1,12 @@
-export function installGpuCounters() {
+export function installGpuCounters({ canvasId = 'canvas' } = {}) {
   const states = new WeakMap();
   let live;
   const counters = () => ({ drawCalls: 0, instancedCalls: 0, submittedInstances: 0, submittedIndices: 0, uploadBytes: 0, bufferSubDataCalls: 0 });
   function state(gl) {
-    if (gl.canvas.id !== 'canvas') return undefined;
+    if (canvasId !== null && gl.canvas.id !== canvasId) return undefined;
     if (!states.has(gl)) {
-      live = { buffers: new Map(), bindings: new Map(), elements: new WeakMap(), vao: null, counters: counters(), bytes: 0 };
+      live = { buffers: new WeakMap(), bindings: new Map(), elements: new WeakMap(), vao: null,
+        counters: counters(), bytes: 0, peakBytes: 0 };
       states.set(gl, live);
     }
     return states.get(gl);
@@ -38,6 +39,7 @@ export function installGpuCounters() {
       if (!buffer) return;
       const size = typeof data === 'number' ? data : data ? bytes(data, offset, length) : 0;
       s.bytes += size - (s.buffers.get(buffer) ?? 0);
+      s.peakBytes = Math.max(s.bytes, s.peakBytes);
       s.buffers.set(buffer, size);
       if (typeof data !== 'number') s.counters.uploadBytes += size;
     });
@@ -61,7 +63,7 @@ export function installGpuCounters() {
     }
   }
   window.__instanceGl = {
-    reset() { if (live) live.counters = counters(); },
-    read() { return { ...(live?.counters ?? counters()), residentBytes: live?.bytes ?? 0 }; },
+    reset() { if (live) { live.counters = counters(); live.peakBytes = live.bytes; } },
+    read() { return { ...(live?.counters ?? counters()), residentBytes: live?.bytes ?? 0, peakResidentBytes: live?.peakBytes ?? 0 }; },
   };
 }

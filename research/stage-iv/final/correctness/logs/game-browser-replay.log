@@ -1,0 +1,34 @@
+{
+  ok: true,
+  scenarios: [
+    {
+      name: 'ordered waves',
+      ticks: 9559,
+      commandCount: 31366,
+      checkpoints: 32,
+      finalHash: '262311468b59f5fa',
+      outcome: 'victory',
+      serverMatched: true
+    },
+    {
+      name: 'open court',
+      ticks: 5499,
+      commandCount: 16721,
+      checkpoints: 19,
+      finalHash: '68d0cd6979a933ed',
+      outcome: 'victory',
+      serverMatched: true
+    },
+    {
+      name: 'north gallery',
+      ticks: 7002,
+      commandCount: 20342,
+      checkpoints: 24,
+      finalHash: 'f9b749385dcd60fc',
+      outcome: 'victory',
+      serverMatched: true
+    }
+  ],
+  browser: '158.0.4370.61',
+  comparison: 'exact canonical dynamic state checksums (1e-4 number precision) and transport snapshot'
+}

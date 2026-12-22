@@ -14,16 +14,19 @@ import { installGpuCounters } from './instance-gl-counters.mjs';
 
 const { values } = parseArgs({ options: {
   smoke: { type: 'boolean' }, channel: { type: 'string' }, software: { type: 'boolean' }, output: { type: 'string' },
-  poses: { type: 'boolean' }, packed: { type: 'boolean' },
+  poses: { type: 'boolean' }, packed: { type: 'boolean' }, bounds: { type: 'boolean' }, blocks: { type: 'string' },
 } });
-const blocks = values.smoke ? 1 : 7, frameCount = values.smoke ? 12 : 42;
-const poses = values.poses || values.packed;
-const task = values.packed ? 'Stage II Owl' : poses ? 'V13' : 'V10';
-const modes = values.packed ? ['thin-dirty', 'thin-packed']
+const blocks = Number(values.blocks ?? (values.smoke ? 1 : 7)), frameCount = values.smoke ? 12 : 42;
+assert.ok(Number.isInteger(blocks) && blocks >= 1 && blocks <= 100);
+const poses = values.poses || values.packed || values.bounds;
+const task = values.bounds ? 'Stage IV R5 Owl' : values.packed ? 'Stage II Owl' : poses ? 'V13' : 'V10';
+const modes = values.bounds ? ['packed-corners', 'packed-affine'] : values.packed ? ['thin-dirty', 'thin-packed']
   : poses ? ['instance', 'thin', 'thin-dirty', 'thin-visible'] : ['mesh', 'instance', 'thin'];
 const poseModes = { instance: { backend: 'instance', updates: 'full' }, thin: { backend: 'thin', updates: 'full' },
   'thin-dirty': { backend: 'thin', updates: 'dirty' }, 'thin-visible': { backend: 'thin', updates: 'visible' },
-  'thin-packed': { backend: 'thin', updates: 'dirty', packed: true } };
+  'thin-packed': { backend: 'thin', updates: 'dirty', packed: true },
+  'packed-corners': { backend: 'thin', updates: 'dirty', packed: true, bounds: 'corners' },
+  'packed-affine': { backend: 'thin', updates: 'dirty', packed: true, bounds: 'affine' } };
 const viewport = { width: 1280, height: 800 };
 const channel = values.channel ?? 'msedge';
 const args = values.software ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : ['--use-angle=d3d11'];
@@ -32,7 +35,10 @@ const sources = {
   owl: readFileSync(path.join(root, 'examples/asset-game/public/assets/studio-owl.json'), 'utf8'),
   knight: readFileSync(path.join(character, 'dist/characters/black-gold-knight.json'), 'utf8'),
 };
-const fixtures = values.packed ? [
+const fixtures = values.bounds ? [
+  { name: 'owl-1000', source: 'owl', count: 1000, cropped: false, workload: 'moving' },
+  { name: 'owl-1000-frustum', source: 'owl', count: 1000, cropped: true, workload: 'moving' },
+] : values.packed ? [
   { name: 'owl-64', source: 'owl', count: 64, cropped: false, workload: 'continuous' },
   { name: 'owl-1000', source: 'owl', count: 1000, cropped: false, workload: 'moving' },
 ] : poses ? [
@@ -162,7 +168,7 @@ async function bench(page, fixture, mode, verify) {
   const result = await page.evaluate(({ source, fixture, backend, frameCount, verify, experiment }) =>
     window.__voxkeraInstances.run(source, fixture.count, backend, fixture.cropped, frameCount, verify, experiment),
   { source: sources[fixture.source], fixture, backend: route?.backend ?? mode, frameCount, verify,
-    experiment: route && { updates: route.updates, workload: fixture.workload, packed: route.packed } });
+    experiment: route && { updates: route.updates, workload: fixture.workload, packed: route.packed, bounds: route.bounds } });
   result.mode = mode;
   assert.equal(result.samples.length, frameCount);
   assert.equal(result.inputs.length, 3);
@@ -186,6 +192,7 @@ function describe(values) {
 function summarize(results) {
   const keys = ['sceneMs', 'intervalMs', 'poseMs', 'applyMs', 'drawCalls', 'submittedIndices', 'uploadBytes', 'residentBytes'];
   if (poses) keys.push('bufferSubDataCalls', 'updatedSlots', 'skippedActors', 'skippedSlots', 'uploadCalls', 'matrixBytes');
+  if (values.bounds) keys.push('boundsMs', 'cornerScans');
   return Object.fromEntries(fixtures.map(({ name }) => [name, Object.fromEntries(modes.map(mode => {
     const rows = results.filter(result => result.suite === name && result.mode === mode);
     const frames = rows.flatMap(row => row.samples);
@@ -215,7 +222,7 @@ try {
   for (let block = 0; block < blocks; block++) {
     const shift = block % modes.length;
     const order = [...modes.slice(shift), ...modes.slice(0, shift)];
-    for (const mode of block < modes.length || block % 2 === 0 ? order : order.toReversed()) await inPage(browser, async page => {
+    for (const mode of values.bounds || block < modes.length || block % 2 === 0 ? order : order.toReversed()) await inPage(browser, async page => {
       for (const fixture of fixtures) {
         const result = await bench(page, fixture, mode, block === 0);
         const after = await page.evaluate(() => window.__voxkeraInstances.clear());
@@ -229,7 +236,7 @@ try {
   }
   await browser.close(); browser = undefined;
   const memory = [];
-  if (!values.smoke && !values.poses) for (let block = 0; block < 3; block++) for (const mode of [...modes.slice(block), ...modes.slice(0, block)]) {
+  if (!values.smoke && !values.poses && !values.bounds) for (let block = 0; block < 3; block++) for (const mode of [...modes.slice(block), ...modes.slice(0, block)]) {
     browser = await launch();
     try {
       memory.push(await inPage(browser, async page => {

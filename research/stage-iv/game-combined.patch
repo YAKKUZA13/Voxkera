@@ -1,0 +1,1899 @@
+diff --git a/apps/web/src/fixed-input-probes.ts b/apps/web/src/fixed-input-probes.ts
+new file mode 100644
+index 0000000..e0f4057
+--- /dev/null
++++ b/apps/web/src/fixed-input-probes.ts
+@@ -0,0 +1,96 @@
++import type { SimulationFrame } from './simulation-worker';
++
++export const fixedInputLeadTicks = 6;
++export const fixedInputTargetTick = (id: number) => 200 + (id - 1) * 12;
++
++type InputAck = NonNullable<SimulationFrame['stageIvAudit']>['inputAcks'][number];
++type Probe = {
++  id: number;
++  targetTick: number;
++  direction: number;
++  armedAtTick: number | null;
++  keyAtMs: number | null;
++  enqueuedAtMs: number | null;
++  acknowledged: InputAck | null;
++  observedAtMs: number | null;
++  observationTick: number | null;
++  submittedAtMs: number | null;
++  overwrittenById: number | null;
++};
++
++/** Tracks trusted input dispatch separately from authoritative acknowledgement and presentation. */
++export function createFixedInputProbes(count: number) {
++  const probes: Probe[] = Array.from({ length: count }, (_, index) => {
++    const id = index + 1;
++    return { id, targetTick: fixedInputTargetTick(id), direction: id % 2 ? 1 : -1,
++      armedAtTick: null, keyAtMs: null, enqueuedAtMs: null, acknowledged: null,
++      observedAtMs: null, observationTick: null, submittedAtMs: null, overwrittenById: null };
++  });
++  let armed: Probe | undefined, active: Probe | undefined;
++  return {
++    arm(id: number, currentTick: number) {
++      const probe = probes[id - 1];
++      if (!probe || probe.armedAtTick !== null) return false;
++      if (armed) armed.overwrittenById = id;
++      probe.armedAtTick = currentTick;
++      armed = probe;
++      return true;
++    },
++    dispatch(keyAtMs: number, enqueuedAtMs: number) {
++      const probe = armed;
++      armed = undefined;
++      if (!probe) return;
++      probe.keyAtMs = keyAtMs;
++      probe.enqueuedAtMs = enqueuedAtMs;
++      return probe;
++    },
++    acknowledge(acknowledgements: readonly InputAck[]) {
++      for (const ack of acknowledgements) {
++        const probe = probes[ack.id - 1];
++        if (!probe || probe.acknowledged) continue;
++        if (active && active.observedAtMs === null) active.overwrittenById = probe.id;
++        probe.acknowledged = ack;
++        active = probe;
++      }
++    },
++    observe(tick: number, direction: number, now: () => number) {
++      if (!active || active.observedAtMs !== null || active.direction !== direction ||
++          tick < active.acknowledged!.appliedTick) return;
++      active.observationTick = tick;
++      active.observedAtMs = now();
++    },
++    submit(now: () => number) {
++      if (!active || active.observedAtMs === null || active.submittedAtMs !== null) return;
++      active.submittedAtMs = now();
++      if (active.acknowledged!.tick === active.targetTick &&
++          active.acknowledged!.appliedTick === active.targetTick && active.keyAtMs !== null)
++        return active.submittedAtMs - active.keyAtMs;
++    },
++    report() {
++      return {
++        planned: probes.length,
++        armed: probes.filter(probe => probe.armedAtTick !== null).length,
++        dispatched: probes.filter(probe => probe.keyAtMs !== null).length,
++        acknowledged: probes.filter(probe => probe.acknowledged).length,
++        lateAccepted: probes.filter(probe => probe.acknowledged && probe.acknowledged.tick > probe.targetTick).length,
++        lateApplied: probes.filter(probe => probe.acknowledged && probe.acknowledged.appliedTick > probe.targetTick).length,
++        unobserved: probes.filter(probe => probe.acknowledged && probe.observedAtMs === null).length,
++        overwritten: probes.filter(probe => probe.overwrittenById !== null).length,
++        submitted: probes.filter(probe => probe.submittedAtMs !== null).length,
++        probes: probes.map(probe => ({
++          ...probe,
++          commandDeliveryMs: probe.acknowledged && probe.enqueuedAtMs !== null
++            ? probe.acknowledged.receivedAtMs - probe.enqueuedAtMs : null,
++          receiptToTickEndMs: probe.acknowledged
++            ? probe.acknowledged.tickFinishedAtMs - probe.acknowledged.receivedAtMs : null,
++          tickEndToPositionObservedMs: probe.acknowledged && probe.observedAtMs !== null
++            ? probe.observedAtMs - probe.acknowledged.tickFinishedAtMs : null,
++          positionObservedToSubmitMs: probe.submittedAtMs !== null && probe.observedAtMs !== null
++            ? probe.submittedAtMs - probe.observedAtMs : null,
++          inputToSubmitMs: probe.submittedAtMs !== null && probe.keyAtMs !== null
++            ? probe.submittedAtMs - probe.keyAtMs : null,
++        })),
++      };
++    },
++  };
++}
+diff --git a/apps/web/src/local-simulation.ts b/apps/web/src/local-simulation.ts
+index ce61192..aec7122 100644
+--- a/apps/web/src/local-simulation.ts
++++ b/apps/web/src/local-simulation.ts
+@@ -1,13 +1,20 @@
+ import type { CombatCommand } from '@arpg/game-domain';
+ import type { SimulationSetup } from '@arpg/game-simulation';
+-import type { SimulationFrame, SimulationRequest, SimulationResponse } from './simulation-worker';
++import { CompactSnapshotReader, resolveSnapshotMode, type SnapshotTransportMode } from './snapshot-transport';
++import type { SimulationAck, SimulationFrame, SimulationRequest, SimulationResponse, SimulationScript } from './simulation-worker';
+ 
+ /** Presentation pulls one snapshot at a time while the authoritative clock runs in a worker. */
+ export function createLocalSimulation(setup: SimulationSetup, receive: (frame: SimulationFrame) => void,
+-  failure: (error: Error) => void, script?: { basicSkill: string }) {
++  failure: (error: Error) => void, script?: SimulationScript,
++  requestedTransport: SnapshotTransportMode = 'clone') {
+   const worker = new Worker(new URL('./simulation-worker.ts', import.meta.url), { type: 'module' });
++  const transport = resolveSnapshotMode(requestedTransport, globalThis.crossOriginIsolated, typeof SharedArrayBuffer === 'function');
++  const reader = transport === 'clone' ? undefined : new CompactSnapshotReader();
+   let pulling = true;
+   let disposed = false;
++  let failed = false;
++  let ack: SimulationAck | undefined;
++  let receivedThrough = 0;
+   let tick = 0;
+   let paused = true;
+   let initialization: ((frame: SimulationFrame) => void) | undefined;
+@@ -16,9 +23,14 @@ export function createLocalSimulation(setup: SimulationSetup, receive: (frame: S
+     initialization = resolve;
+     initializationError = reject;
+   });
+-  const send = (request: SimulationRequest) => { if (!disposed) worker.postMessage(request); };
++  const send = (request: SimulationRequest, transfers?: Transferable[]) => {
++    if (disposed || failed) return;
++    if (transfers) worker.postMessage(request, transfers);
++    else worker.postMessage(request);
++  };
+   const reportFailure = (error: Error) => {
+-    if (disposed) return;
++    if (disposed || failed) return;
++    failed = true;
+     if (initializationError) initializationError(error);
+     else failure(error);
+   };
+@@ -27,23 +39,64 @@ export function createLocalSimulation(setup: SimulationSetup, receive: (frame: S
+     if (disposed) return;
+     if (data.kind === 'error') { reportFailure(new Error(data.message)); return; }
+     pulling = false;
+-    tick = data.nextTick;
++    if (data.kind === 'skip') return;
++    const arrival = data.stageIvAudit ? performance.now() : undefined;
++    let frame: SimulationFrame;
++    let sharedBytesRead: number | null = null;
++    let dirtyRows: number | null = null;
++    let returned: Extract<SimulationRequest, { kind: 'return' }> | undefined;
++    if (data.kind === 'compact') {
++      const { state, ...control } = data;
++      try {
++        const eventThrough = receivedThrough + data.events.length;
++        if (!reader || eventThrough !== state.eventThrough) throw new Error('Compact event sequence gap');
++        const read = reader.read(state);
++        const { location, sequence, revision } = state;
++        receivedThrough = eventThrough;
++        ack = { epoch: location.epoch, sequence, revision, eventThrough };
++        frame = { ...control, kind: 'frame', snapshot: read.snapshot };
++        dirtyRows = read.dirtyRows;
++        if (location.kind === 'transfer') {
++          returned = { kind: 'return', snapshot: { ...location, sequence } };
++        } else {
++          sharedBytesRead = read.bytes;
++        }
++      } catch (error) {
++        reportFailure(error instanceof Error ? error : new Error(String(error)));
++        return;
++      }
++    } else {
++      frame = data;
++    }
++    if (arrival !== undefined && frame.stageIvAudit) {
++      const arrivedAt = performance.timeOrigin + arrival;
++      frame.stageIvAudit.receivedAtMs = arrivedAt;
++      if (frame.transport) {
++        frame.received = { deliveryMs: arrivedAt - frame.transport.postedAt, decodeMs: performance.now() - arrival,
++          ageMs: arrivedAt - frame.transport.generatedAt, sharedBytesRead, dirtyRows };
++      }
++    }
++    if (returned) send(returned, [returned.snapshot.buffer]);
++    tick = frame.nextTick;
+     if (initialization) {
+-      initialization(data);
++      initialization(frame);
+       initialization = initializationError = undefined;
+-    } else receive(data);
++    } else receive(frame);
+   };
+-  send({ kind: 'open', setup, script });
++  send({ kind: 'open', setup, script, transport });
+   return {
+     initial,
++    transport,
+     get currentTick() { return tick; },
+-    enqueue(commands: readonly CombatCommand[]) {
+-      if (commands.length) send({ kind: 'commands', commands });
++    enqueue(commands: readonly CombatCommand[], stageIvInput?: number) {
++      if (commands.length) send({ kind: 'commands', commands,
++        ...(stageIvInput !== undefined && { stageIvInput }) });
+     },
+     pull() {
+-      if (pulling || disposed) return;
++      if (pulling || disposed || failed) return;
+       pulling = true;
+-      send({ kind: 'pull' });
++      send(ack ? { kind: 'pull', ack } : { kind: 'pull' });
++      ack = undefined;
+     },
+     setPaused(value: boolean) {
+       if (value === paused) return;
+diff --git a/apps/web/src/scalability.ts b/apps/web/src/scalability.ts
+index 42b81b6..aa55586 100644
+--- a/apps/web/src/scalability.ts
++++ b/apps/web/src/scalability.ts
+@@ -18,6 +18,7 @@ import {
+ } from '@arpg/game-domain';
+ import { Simulation, type SimulationSetup } from '@arpg/game-simulation';
+ import { buildVoxelMeshGreedy, type Voxel } from '@voxkera/voxel-babylon';
++import { createFixedInputProbes, fixedInputTargetTick } from './fixed-input-probes';
+ import { createLocalSimulation } from './local-simulation';
+ import type { SimulationFrame } from './simulation-worker';
+ 
+@@ -43,9 +44,21 @@ const config = {
+   backend: choice('backend', ['babylon'], 'babylon'),
+   rigs: choice('rigs', ['objects', 'packed'], 'packed'),
+   clock: choice('clock', ['coupled', 'worker'], 'worker'),
++  snapshotTransport: choice('snapshotTransport', ['clone', 'transfer', 'shared'], 'clone'),
+   characterShadows: choice('characterShadows', ['on', 'off'], 'on'),
+   durability: choice('durability', ['standard', 'stress'], 'standard'),
++  bounds: choice('bounds', ['corners', 'affine'], 'corners'),
++  boundsProfile: choice('boundsProfile', ['off', 'on'], 'off'),
++  stageIvAudit: choice('stageIvAudit', ['off', 'on'], 'off'),
+ };
++const fixedInputCount = Number(query.get('fixedInputCount') ?? 0);
++if (!Number.isSafeInteger(fixedInputCount) || fixedInputCount < 0 || fixedInputCount > 130 ||
++    (fixedInputCount > 0 && (config.clock !== 'worker' || config.stageIvAudit !== 'on' ||
++      fixedInputTargetTick(fixedInputCount) >= config.seconds * SIM_HZ))) {
++  throw new RangeError('Fixed-tick input probes require a measured Worker case and enough ticks');
++}
++const fixedInputs = fixedInputCount > 0 ? createFixedInputProbes(fixedInputCount) : undefined;
++const epochMs = () => performance.timeOrigin + performance.now();
+ const seed = 1348;
+ const endurance = config.seconds >= 300 || config.durability === 'stress';
+ const warmupMs = 2000;
+@@ -116,6 +129,8 @@ const rendererOptions = {
+   basicSkillId: build.basicSkillId,
+   diagnostics: true,
+   characterBackend: config.rigs,
++  characterBounds: config.bounds,
++  measureCharacterBounds: config.boundsProfile === 'on',
+   characterShadows: config.characterShadows === 'on',
+   animationRateHz:
+     config.animation === 'full'
+@@ -130,6 +145,10 @@ const rendererOptions = {
+                 : 10,
+ };
+ const renderer = GameRenderer.create(rendererOptions);
++const audit = config.stageIvAudit === 'on';
++type GlCounters = { uploadBytes: number; residentBytes: number; peakResidentBytes: number;
++  submittedInstances: number; submittedIndices: number; bufferSubDataCalls: number };
++const gl = (window as Window & { __instanceGl?: { reset(): void; read(): GlCounters } }).__instanceGl;
+ renderer.engine.setHardwareScalingLevel(1);
+ renderer.engine.setSize(Math.round((config.resolution * 16) / 9), config.resolution, true);
+ const sceneCounters = new SceneInstrumentation(renderer.scene);
+@@ -158,7 +177,10 @@ for (const [group, count] of [
+ 
+ const patches: Mesh[] = [];
+ const terrainPatchCount = config.terrain === 'local' ? 1 : config.terrain === 'mass' ? 16 : 0;
++let terrainUploadBytes = 0;
++let packedUploadsAtStart = 0;
+ function editPatches(generation: number) {
++  const uploaded = gl?.read().uploadBytes;
+   for (let patch = 0; patch < terrainPatchCount; patch++) {
+     const voxels: Voxel[] = [];
+     for (let z = 0; z < 12; z++)
+@@ -174,6 +196,7 @@ function editPatches(generation: number) {
+     previous?.dispose(false, true);
+     patches[patch] = next;
+   }
++  if (uploaded !== undefined) terrainUploadBytes += gl!.read().uploadBytes - uploaded;
+ }
+ editPatches(0);
+ 
+@@ -195,6 +218,11 @@ const frames: number[] = [],
+ const snapshots: number[] = [],
+   inputToPresent: number[] = [],
+   terrain: number[] = [];
++const inputTraces: { id: number; tick: number; commandDeliveryMs: number; receiptToTickEndMs: number;
++  tickEndToPositionObservedMs: number; positionObservedToSubmitMs: number; inputToSubmitMs: number }[] = [];
++let inputId = 0, inputSubmittedAtMs = 0, positionObservedAtMs = 0;
++type Audit = NonNullable<SimulationFrame['stageIvAudit']>;
++let inputAck: Audit['inputAcks'][number] | undefined;
+ const heap: { time: number; used: number }[] = [];
+ let last = performance.now(),
+   nextTick = last,
+@@ -217,17 +245,35 @@ const budgets = [60, 120, 144, 240].map((hz) => ({ hz, over: 0 }));
+ let workerFrame: SimulationFrame | undefined;
+ let lastPublishedTick = -1;
+ const workerLateness: number[] = [];
++const transportSamples = audit ? {
++  encode: [] as number[], enqueue: [] as number[], delivery: [] as number[], decode: [] as number[],
++  age: [] as number[], applyAge: [] as number[], binaryBytes: 0, transferredBackingBytes: 0,
++  sharedBytesWritten: 0, sharedBytesRead: 0, retainedBinaryBytes: null as number | null,
++  compactSamples: 0, skippedPublications: 0, dirtyRows: 0,
++} : undefined;
++const snapshotAgeMs: number[] = [], snapshotAgeTicks: number[] = [], enqueueToReceiveMs: number[] = [];
++let firstTransport: SimulationFrame['stageIvAudit'], lastTransport: SimulationFrame['stageIvAudit'];
++let renderedSnapshots = 0, coalescedTicks = 0, backlogTicksPeak = 0, appliedEvents = 0;
+ const renderPhases = { rigsMs: [] as number[], effectsMs: [] as number[], uploadMs: [] as number[], sceneMs: [] as number[] };
+ const worker = simulation ? undefined : createLocalSimulation(setup, frame => { workerFrame = frame; },
+-  error => { throw error; }, { basicSkill: build.basicSkillId });
++  error => { throw error; }, { basicSkill: build.basicSkillId, stageIvAudit: audit,
++    ...(fixedInputs && { fixedInputWindow: { firstTick: fixedInputTargetTick(1), lastTick: fixedInputTargetTick(fixedInputCount) } }),
++  }, config.snapshotTransport);
+ if (worker) {
+   workerFrame = await worker.initial;
+   worker.setPaused(false);
+ }
+ function handleInput(event: KeyboardEvent) {
+   if (!event.isTrusted || event.repeat || event.code !== 'Space') return;
++  if (fixedInputs) {
++    const probe = fixedInputs.dispatch(performance.timeOrigin + event.timeStamp, epochMs());
++    if (probe) worker!.enqueue([{ kind: 'move', actorId: 'player', tick: probe.targetTick,
++      dir: { x: 0, z: probe.direction } }], probe.id);
++    return;
++  }
+   nextInput = event.timeStamp;
+   observedInput = false;
++  inputAck = undefined;
+   commandDirection *= -1;
+   const command: CombatCommand = {
+     kind: 'move',
+@@ -235,12 +281,20 @@ function handleInput(event: KeyboardEvent) {
+     tick: worker?.currentTick ?? simulation!.currentTick,
+     dir: { x: 0, z: commandDirection },
+   };
+-  if (worker) worker.enqueue([command]);
++  if (worker) {
++    if (audit) inputSubmittedAtMs = performance.timeOrigin + performance.now();
++    worker.enqueue([command], audit ? ++inputId : undefined);
++  }
+   else simulation!.enqueue(command);
+ }
+ window.addEventListener('keydown', handleInput);
+ 
+-const state: { ready: boolean; result: unknown; checkpoint?: unknown } = { ready: false, result: null };
++const state: { ready: boolean; result: unknown; checkpoint?: unknown; readonly workerTick: number | null;
++  armFixedInput(id: number): boolean } = {
++  ready: false, result: null,
++  get workerTick() { return worker?.currentTick ?? null; },
++  armFixedInput(id) { return !state.result && (fixedInputs?.arm(id, state.workerTick!) ?? false); },
++};
+ Object.assign(window, { pathOfBydloScalability: state });
+ let previousPlayerZ: number | undefined;
+ let outcome: FrameSnapshot['outcome'] = null;
+@@ -288,18 +342,25 @@ function present(frame: { snapshot: FrameSnapshot; events: readonly CombatEvent[
+     );
+     const playerZ = frame.snapshot.entities.find((entity) => entity.kind === 'player')?.pose
+       .position.z;
++    if (fixedInputs && previousPlayerZ !== undefined && playerZ !== undefined) {
++      fixedInputs.observe(frame.snapshot.tick, Math.sign(playerZ - previousPlayerZ), epochMs);
++    }
+     if (
+       nextInput !== null &&
+       previousPlayerZ !== undefined &&
+       playerZ !== undefined &&
+-      Math.sign(playerZ - previousPlayerZ) === commandDirection
+-    )
++      Math.sign(playerZ - previousPlayerZ) === commandDirection &&
++      (!audit || !worker || inputAck !== undefined)
++    ) {
+       observedInput = true;
++      if (inputAck) positionObservedAtMs = performance.timeOrigin + performance.now();
++    }
+     previousPlayerZ = playerZ;
+ }
+ renderer.engine.runRenderLoop(() => {
+   const now = performance.now();
+   const measuring = now >= startAt;
++  let submittedSnapshot: SimulationFrame['stageIvAudit'];
+   if (simulation) {
+     let steps = 0;
+     while (now >= nextTick && steps < 4) {
+@@ -324,11 +385,45 @@ renderer.engine.runRenderLoop(() => {
+     }
+   } else {
+     if (workerFrame) {
++      if (fixedInputs && workerFrame.stageIvAudit) fixedInputs.acknowledge(workerFrame.stageIvAudit.inputAcks);
++      if (nextInput !== null && workerFrame.stageIvAudit) {
++        inputAck ??= workerFrame.stageIvAudit.inputAcks.find(ack => ack.id === inputId);
++      }
+       if (workerFrame.snapshot.tick !== lastPublishedTick || workerFrame.events.length) {
+         present(workerFrame, workerFrame.snapshot.tick, measuring);
++        if (measuring && workerFrame.stageIvAudit) {
++          submittedSnapshot = workerFrame.stageIvAudit;
++          firstTransport ??= submittedSnapshot;
++          lastTransport = submittedSnapshot;
++          if (submittedSnapshot.receivedAtMs !== undefined)
++            enqueueToReceiveMs.push(submittedSnapshot.receivedAtMs - submittedSnapshot.enqueuedAtMs);
++          coalescedTicks += Math.max(0, workerFrame.snapshot.tick - lastPublishedTick - 1);
++          renderedSnapshots++;
++          appliedEvents += workerFrame.events.length;
++          backlogTicksPeak = Math.max(backlogTicksPeak, Math.floor(workerFrame.latenessMs * SIM_HZ / 1000));
++        }
+         lastPublishedTick = workerFrame.snapshot.tick;
+       }
+       if (measuring) {
++        const { transport, received } = workerFrame;
++        if (transportSamples && transport && received) {
++          transportSamples.encode.push(transport.encodeMs);
++          if (transport.previousEnqueueMs !== null) transportSamples.enqueue.push(transport.previousEnqueueMs);
++          transportSamples.delivery.push(received.deliveryMs);
++          transportSamples.decode.push(received.decodeMs);
++          transportSamples.age.push(received.ageMs);
++          transportSamples.applyAge.push(performance.timeOrigin + performance.now() - transport.generatedAt);
++          transportSamples.skippedPublications = transport.skippedPublications;
++          if (transport.binaryBytes !== null) {
++            transportSamples.compactSamples++;
++            transportSamples.binaryBytes += transport.binaryBytes;
++            transportSamples.transferredBackingBytes += transport.transferredBackingBytes ?? 0;
++            transportSamples.sharedBytesWritten += transport.sharedBytesWritten ?? 0;
++            transportSamples.sharedBytesRead += received.sharedBytesRead ?? 0;
++            transportSamples.retainedBinaryBytes = transport.retainedBinaryBytes;
++            transportSamples.dirtyRows += received.dirtyRows ?? 0;
++          }
++        }
+         workerLateness.push(workerFrame.latenessMs);
+         for (const step of workerFrame.steps) {
+           const at = step.at - performance.timeOrigin;
+@@ -342,6 +437,12 @@ renderer.engine.runRenderLoop(() => {
+     worker?.pull();
+   }
+   renderer.render();
++  const fixedLatency = measuring ? fixedInputs?.submit(epochMs) : undefined;
++  if (submittedSnapshot) {
++    const age = performance.timeOrigin + performance.now() - submittedSnapshot.snapshotAtMs;
++    snapshotAgeMs.push(age);
++    snapshotAgeTicks.push(age * SIM_HZ / 1000);
++  }
+   if (firstFrame === null && sceneCounters.drawCallsCounter.current > 0) {
+     firstFrame = performance.now();
+     startAt = firstFrame + warmupMs;
+@@ -349,6 +450,11 @@ renderer.engine.runRenderLoop(() => {
+   }
+   const stats = renderer.stats();
+   if (measuring) {
++    if (!frames.length) {
++      gl?.reset();
++      if (gl) packedUploadsAtStart = renderer.stageIvPackedBatches().reduce((sum, item) => sum + item.uploadedBytes, 0);
++      terrainUploadBytes = 0;
++    }
+     const delta = now - last;
+     frames.push(delta);
+     for (const budget of budgets) if (delta > 1000 / budget.hz + 0.5) budget.over++;
+@@ -362,8 +468,16 @@ renderer.engine.runRenderLoop(() => {
+     }
+     drawCalls = Math.max(drawCalls, sceneCounters.drawCallsCounter.current);
+     submittedIndices = Math.max(submittedIndices, renderer.scene.getActiveIndices());
++    if (fixedLatency !== undefined) inputToPresent.push(fixedLatency);
+     if (observedInput && nextInput !== null) {
+-      inputToPresent.push(performance.now() - nextInput);
++      const submitted = performance.now();
++      inputToPresent.push(submitted - nextInput);
++      if (inputAck) inputTraces.push({ id: inputAck.id, tick: inputAck.tick,
++        commandDeliveryMs: inputAck.receivedAtMs - inputSubmittedAtMs,
++        receiptToTickEndMs: inputAck.tickFinishedAtMs - inputAck.receivedAtMs,
++        tickEndToPositionObservedMs: positionObservedAtMs - inputAck.tickFinishedAtMs,
++        positionObservedToSubmitMs: performance.timeOrigin + submitted - positionObservedAtMs,
++        inputToSubmitMs: submitted - nextInput });
+       nextInput = null;
+     }
+     if (now >= nextHeap) {
+@@ -389,6 +503,36 @@ renderer.engine.runRenderLoop(() => {
+   const elapsedMs = now - startAt;
+   const simulationTick = worker?.currentTick ?? simulation!.currentTick;
+   const peakFrameStats = { drawCalls, estimatedTriangles: submittedIndices / 3 };
++  const packedBatches = audit || config.boundsProfile === 'on' ? renderer.stageIvPackedBatches() : [];
++  const glBeforeUnload = gl?.read() ?? null;
++  const packedMatrixUploadBytes = glBeforeUnload
++    ? packedBatches.reduce((sum, item) => sum + item.uploadedBytes, 0) - packedUploadsAtStart : null;
++  const stageIv = audit || config.boundsProfile === 'on' ? {
++    combatIdentity,
++    dpr: window.devicePixelRatio,
++    packedBatches,
++    geometry: audit ? geometryInventory() : null,
++    glBeforeUnload,
++    terrainUploadBytes: gl ? terrainUploadBytes : null,
++    packedMatrixUploadBytes,
++    residualBufferUploadBytes: glBeforeUnload && packedMatrixUploadBytes !== null
++      ? glBeforeUnload.uploadBytes - terrainUploadBytes - packedMatrixUploadBytes : null,
++    inputProbesDispatched: inputId,
++    inputTraces,
++    transport: firstTransport && lastTransport ? {
++      snapshotsCreated: lastTransport.snapshots - firstTransport.snapshots,
++      snapshotCreationMs: lastTransport.snapshotMs - firstTransport.snapshotMs,
++      enqueuedMessages: lastTransport.messages - firstTransport.messages,
++      enqueueMs: lastTransport.enqueueMs - firstTransport.enqueueMs,
++      eventsEnqueued: lastTransport.events - firstTransport.events,
++      structuredCloneBytes: null,
++      decodedBytes: null,
++      enqueueToReceiveMs: metrics(enqueueToReceiveMs),
++      snapshotAgeMs: metrics(snapshotAgeMs),
++      snapshotAgeEquivalentTicks: metrics(snapshotAgeTicks),
++      renderedSnapshots, coalescedTicks, backlogTicksPeak, appliedEvents,
++    } : null,
++  } : null;
+   window.removeEventListener('keydown', handleInput);
+   sceneCounters.dispose();
+   props.dispose();
+@@ -410,6 +554,23 @@ renderer.engine.runRenderLoop(() => {
+     outcome,
+     enduranceDurability: endurance,
+     workerLateness: metrics(workerLateness),
++    snapshotTransport: worker ? {
++      requested: config.snapshotTransport, actual: worker.transport,
++      ...(transportSamples && {
++        encodeMs: metrics(transportSamples.encode), enqueueMs: metrics(transportSamples.enqueue),
++        deliveryMs: metrics(transportSamples.delivery), decodeMs: metrics(transportSamples.decode),
++        ageAtReceiveMs: metrics(transportSamples.age), ageAtApplyMs: metrics(transportSamples.applyAge),
++        skippedPublications: transportSamples.skippedPublications,
++        compactSamples: transportSamples.compactSamples,
++        encodedBytes: transportSamples.compactSamples ? transportSamples.binaryBytes : null,
++        transferredBackingBytes: worker.transport === 'transfer' ? transportSamples.transferredBackingBytes : null,
++        sharedBytesWritten: worker.transport === 'shared' ? transportSamples.sharedBytesWritten : null,
++        sharedBytesRead: worker.transport === 'shared' ? transportSamples.sharedBytesRead : null,
++        retainedBinaryBytes: transportSamples.retainedBinaryBytes,
++        dirtyRows: transportSamples.compactSamples ? transportSamples.dirtyRows : null,
++        hiddenCloneBytes: null,
++      }),
++    } : null,
+     renderPhases: Object.fromEntries(Object.entries(renderPhases).map(([name, values]) => [name, metrics(values)])),
+     peakEnemies,
+     frame: metrics(frames),
+@@ -418,11 +579,13 @@ renderer.engine.runRenderLoop(() => {
+     simulation: metrics(simulations),
+     snapshotSync: metrics(snapshots),
+     inputToRenderSubmission: metrics(inputToPresent),
++    ...(fixedInputs && { fixedInput: fixedInputs.report() }),
+     terrain: metrics(terrain),
+     heap,
+     budgets,
+     estimatedMissedRefreshes: dropped,
+     scene: peakFrameStats,
++    ...(stageIv && { stageIv: { ...stageIv, glAfterUnload: gl?.read() ?? null } }),
+     last: stats,
+     cleanup: {
+       meshes: renderer.scene.meshes.length,
+@@ -432,3 +595,38 @@ renderer.engine.runRenderLoop(() => {
+   };
+   output.value += ' · finished';
+ });
++
++function geometryInventory() {
++  const reported = new Set<object>();
++  const backings: { group: string; mesh: string | null; bytes: number }[] = [];
++  const groups: Record<string, { geometries: number; views: number; viewBytes: number; uniqueBackingBytes: number;
++    numberArrayElements: number }> = {};
++  for (const geometry of renderer.scene.geometries) {
++    const names = geometry.meshes.map(mesh => mesh.name);
++    const group = names.some(name => name.startsWith('terrain-patch-')) ? 'terrainEdits'
++      : names.some(name => name.startsWith('packed:')) ? 'packedCharacter' : 'other';
++    const totals = (groups[group] ??= { geometries: 0, views: 0, viewBytes: 0, uniqueBackingBytes: 0,
++      numberArrayElements: 0 });
++    totals.geometries++;
++    const sources = [...Object.values(geometry.getVertexBuffers() ?? {}).map(buffer => buffer.getData()),
++      geometry.getIndices()];
++    for (const source of sources) {
++      if (ArrayBuffer.isView(source)) {
++        totals.views++;
++        totals.viewBytes += source.byteLength;
++        if (reported.has(source.buffer)) continue;
++        reported.add(source.buffer);
++        totals.uniqueBackingBytes += source.buffer.byteLength;
++        backings.push({ group, mesh: names[0] ?? null, bytes: source.buffer.byteLength });
++      } else if (source instanceof ArrayBuffer && !reported.has(source)) {
++        reported.add(source);
++        totals.uniqueBackingBytes += source.byteLength;
++        backings.push({ group, mesh: names[0] ?? null, bytes: source.byteLength });
++      } else if (Array.isArray(source) && !reported.has(source)) {
++        reported.add(source);
++        totals.numberArrayElements += source.length;
++      }
++    }
++  }
++  return { groups, largestBackings: backings.sort((a, b) => b.bytes - a.bytes).slice(0, 5) };
++}
+diff --git a/apps/web/src/simulation-worker.ts b/apps/web/src/simulation-worker.ts
+index 0bef3f2..2bdf727 100644
+--- a/apps/web/src/simulation-worker.ts
++++ b/apps/web/src/simulation-worker.ts
+@@ -1,32 +1,52 @@
+ import { SIM_HZ, type CombatCommand, type CombatEvent, type FrameSnapshot, type RunResult } from '@arpg/game-domain';
+ import { Simulation, type SimulationSetup } from '@arpg/game-simulation';
++import { CompactSnapshotWriter, type CompactState, type ReturnedSnapshot, type SnapshotTransportMode } from './snapshot-transport';
+ 
+-type Scripted = { basicSkill: string };
++export type SimulationScript = { basicSkill: string; stageIvAudit?: boolean;
++  fixedInputWindow?: { firstTick: number; lastTick: number } };
++export type SimulationAck = { epoch: number; sequence: number; revision: number; eventThrough: number };
+ export type SimulationRequest =
+-  | { kind: 'open'; setup: SimulationSetup; script?: Scripted }
++  | { kind: 'open'; setup: SimulationSetup; script?: SimulationScript; transport?: SnapshotTransportMode }
+   | { kind: 'pause'; paused: boolean }
+-  | { kind: 'commands'; commands: readonly CombatCommand[] }
+-  | { kind: 'pull' };
++  | { kind: 'commands'; commands: readonly CombatCommand[]; stageIvInput?: number }
++  | { kind: 'pull'; ack?: SimulationAck }
++  | { kind: 'return'; snapshot: ReturnedSnapshot };
+ 
+-export type SimulationFrame = {
+-  kind: 'frame';
+-  snapshot: FrameSnapshot;
++type InputAck = { id: number; requestedTick: number; tick: number; appliedTick: number;
++  receivedAtMs: number; tickFinishedAtMs: number };
++type FrameControl = {
+   events: CombatEvent[];
+   nextTick: number;
+   result: RunResult | null;
+   steps: { at: number; ms: number }[];
+   latenessMs: number;
++  stageIvAudit?: { snapshotAtMs: number; enqueuedAtMs: number; receivedAtMs?: number;
++    snapshots: number; snapshotMs: number; messages: number; enqueueMs: number; events: number;
++    inputAcks: InputAck[] };
++  transport?: {
++    generatedAt: number; postedAt: number; encodeMs: number; previousEnqueueMs: number | null;
++    binaryBytes: number | null; transferredBackingBytes: number | null; sharedBytesWritten: number | null;
++    retainedBinaryBytes: number | null; skippedPublications: number; eventThrough: number | null;
++  };
++};
++export type SimulationFrame = FrameControl & {
++  kind: 'frame';
++  snapshot: FrameSnapshot;
++  received?: { deliveryMs: number; decodeMs: number; ageMs: number; sharedBytesRead: number | null; dirtyRows: number | null };
+ };
+-export type SimulationResponse = SimulationFrame | { kind: 'error'; message: string };
++export type SimulationResponse = SimulationFrame
++  | (FrameControl & { kind: 'compact'; state: CompactState })
++  | { kind: 'skip' }
++  | { kind: 'error'; message: string };
+ 
+ const port = self as unknown as {
+-  postMessage(message: SimulationResponse): void;
++  postMessage(message: SimulationResponse, transfers?: Transferable[]): void;
+   onmessage: ((message: MessageEvent<SimulationRequest>) => void) | null;
+ };
+ const tickMs = 1000 / SIM_HZ;
+ let sim: Simulation | undefined;
+ let latest: FrameSnapshot;
+-let script: Scripted | undefined;
++let script: SimulationScript | undefined;
+ let timer: ReturnType<typeof setTimeout>;
+ let paused = true;
+ let deadline = 0;
+@@ -34,17 +54,112 @@ let events: CombatEvent[] = [];
+ let steps: SimulationFrame['steps'] = [];
+ let result: RunResult | null = null;
+ let playerInputAt = -Infinity;
++let compact: CompactSnapshotWriter | undefined;
++const epochMs = () => performance.timeOrigin + performance.now();
++let snapshotAtMs = 0, snapshotMs = 0, snapshots = 0, messages = 0, enqueueMs = 0, publishedEvents = 0;
++let pendingInput: Omit<InputAck, 'appliedTick' | 'tickFinishedAtMs'>[] = [];
++let inputAcks: InputAck[] = [];
++const measuredStep = { checksum: false, onSnapshot: (ms: number) => {
++  snapshotAtMs = epochMs();
++  snapshotMs += ms;
++  snapshots++;
++} };
++let previousEnqueueMs: number | null = null;
++let skippedPublications = 0;
++let lastAcknowledgedEvent = 0;
++let awaitingAck: SimulationAck | undefined;
++let inFlightEvents = 0;
++let transportFailed = false;
++let topologyChanged = false;
++const MAX_PENDING_EVENTS = 16384;
+ 
+ function publish() {
+-  if (!sim) return;
+-  port.postMessage({
+-    kind: 'frame', snapshot: latest, events, steps, result, nextTick: sim.currentTick,
+-    latenessMs: paused ? 0 : Math.max(0, performance.now() - deadline),
+-  });
++  if (!sim || transportFailed) return;
++  const audit = script?.stageIvAudit;
++  const start = audit ? performance.now() : 0;
++  const eventThrough = lastAcknowledgedEvent + events.length;
++  const state = compact?.write(latest, eventThrough, topologyChanged);
++  if (compact && !state) {
++    skippedPublications++;
++    port.postMessage({ kind: 'skip' });
++    return;
++  }
++  const encodedAt = !paused || audit ? performance.now() : 0;
++  const location = state?.location;
++  const control: FrameControl = {
++    events, steps, result, nextTick: sim.currentTick,
++    latenessMs: paused ? 0 : Math.max(0, encodedAt - deadline),
++    ...(audit && { stageIvAudit: { snapshotAtMs, enqueuedAtMs: 0, snapshots, snapshotMs, messages, enqueueMs,
++      events: publishedEvents, inputAcks }, transport: {
++      generatedAt: snapshotAtMs, postedAt: 0, encodeMs: encodedAt - start, previousEnqueueMs,
++      binaryBytes: state?.binaryBytes ?? null,
++      transferredBackingBytes: location?.kind === 'transfer' ? location.buffer.byteLength : null,
++      sharedBytesWritten: location?.kind === 'shared' ? state!.binaryBytes : null,
++      retainedBinaryBytes: compact?.retainedBytes ?? null,
++      skippedPublications, eventThrough: state?.eventThrough ?? null,
++    } }),
++  };
++  if (state) {
++    awaitingAck = { epoch: state.location.epoch, sequence: state.sequence, revision: state.revision, eventThrough };
++    inFlightEvents = events.length;
++  }
++  const message: SimulationResponse = state ? { kind: 'compact', state, ...control }
++    : { kind: 'frame', snapshot: latest, ...control };
++  const transfers = location?.kind === 'transfer' ? [location.buffer] : undefined;
++  const enqueueStart = audit ? performance.now() : 0;
++  if (control.stageIvAudit && control.transport) {
++    control.stageIvAudit.enqueuedAtMs = control.transport.postedAt = performance.timeOrigin + enqueueStart;
++  }
++  port.postMessage(message, transfers);
++  if (audit) {
++    previousEnqueueMs = performance.now() - enqueueStart;
++    enqueueMs += previousEnqueueMs;
++    messages++;
++    publishedEvents += events.length;
++    inputAcks = [];
++  }
++  topologyChanged = false;
+   events = [];
+   steps = [];
+ }
+ 
++function acknowledge(received?: SimulationAck): void {
++  if (!compact || transportFailed) return;
++  if (!awaitingAck && !received) return;
++  if (!awaitingAck || !received || awaitingAck.epoch !== received.epoch
++    || awaitingAck.sequence !== received.sequence || awaitingAck.revision !== received.revision
++    || awaitingAck.eventThrough !== received.eventThrough) {
++    throw new Error('Compact snapshot acknowledgement gap');
++  }
++  lastAcknowledgedEvent = received.eventThrough;
++  compact.acknowledge(received.epoch, received.revision);
++  awaitingAck = undefined;
++  inFlightEvents = 0;
++}
++
++function collectEvents(produced: readonly CombatEvent[]): void {
++  if (transportFailed) return;
++  if (!compact) {
++    for (const event of produced) events.push(event);
++    return;
++  }
++  if (events.length + inFlightEvents + produced.length > MAX_PENDING_EVENTS) {
++    events = [];
++    steps = [];
++    pendingInput = [];
++    inputAcks = [];
++    transportFailed = true;
++    port.postMessage({ kind: 'error', message: 'Compact event backlog exhausted; restart the presentation session' });
++    return;
++  }
++  for (const event of produced) {
++    events.push(event);
++    if (event.kind === 'CheckpointReset' || (event.kind === 'EntityDespawned' && event.entityId.startsWith('mob_'))) {
++      topologyChanged = true;
++    }
++  }
++}
++
+ function fail(error: unknown) {
+   paused = true;
+   clearTimeout(timer);
+@@ -57,15 +172,22 @@ function pump() {
+     // Keep outstanding ticks on the fixed clock. Yield to input and snapshots during catch-up.
+     for (let count = 0; count < 4 && performance.now() >= deadline; count++) {
+       const tick = sim.currentTick;
+-      if (script && tick % 120 === 0 && tick > playerInputAt + 60) {
++      const fixedWindow = script?.fixedInputWindow;
++      if (script && tick % 120 === 0 && (fixedWindow
++        ? tick < fixedWindow.firstTick || tick > fixedWindow.lastTick + 60 : tick > playerInputAt + 60)) {
+         sim.enqueue({ kind: 'move', tick, actorId: 'player', dir: { x: 0, z: tick % 240 === 0 ? .22 : -.22 } });
+         sim.enqueue({ kind: 'action-start', tick, actorId: 'player', actionId: script.basicSkill });
+       }
+       const start = performance.now();
+-      const frame = sim.step({ checksum: false });
++      const frame = sim.step(script?.stageIvAudit ? measuredStep : { checksum: false });
+       latest = frame.snapshot;
+-      for (const event of frame.events) events.push(event);
+-      if (script) steps.push({ at: performance.timeOrigin + start, ms: performance.now() - start });
++      if (pendingInput.length) pendingInput = pendingInput.filter(probe => {
++        if (probe.tick > tick) return true;
++        inputAcks.push({ ...probe, appliedTick: tick, tickFinishedAtMs: epochMs() });
++        return false;
++      });
++      collectEvents(frame.events);
++      if (script && !transportFailed) steps.push({ at: performance.timeOrigin + start, ms: performance.now() - start });
+       deadline += tickMs;
+       if (latest.outcome) {
+         result = sim.getResult();
+@@ -84,7 +206,9 @@ port.onmessage = ({ data }) => {
+         if (sim) throw new Error('Simulation worker is already initialized');
+         sim = new Simulation(data.setup);
+         script = data.script;
++        if (data.transport && data.transport !== 'clone') compact = new CompactSnapshotWriter(data.transport);
+         latest = sim.getSnapshot();
++        if (script?.stageIvAudit) snapshotAtMs = epochMs();
+         publish();
+         break;
+       case 'pause':
+@@ -98,14 +222,23 @@ port.onmessage = ({ data }) => {
+         break;
+       case 'commands':
+         if (!sim || result) break;
++        if (script?.stageIvAudit && !transportFailed && data.stageIvInput !== undefined && data.commands.length === 1) {
++          const requestedTick = data.commands[0]!.tick;
++          pendingInput.push({ id: data.stageIvInput, requestedTick, tick: Math.max(sim.currentTick, requestedTick),
++            receivedAtMs: epochMs() });
++        }
+         for (const command of data.commands) {
+           sim.enqueue({ ...command, tick: Math.max(sim.currentTick, command.tick) });
+         }
+         if (script && data.commands.length) playerInputAt = sim.currentTick;
+         break;
+       case 'pull':
++        acknowledge(data.ack);
+         publish();
+         break;
++      case 'return':
++        compact?.release(data.snapshot);
++        break;
+     }
+   } catch (error) { fail(error); }
+ };
+diff --git a/apps/web/src/snapshot-transport.ts b/apps/web/src/snapshot-transport.ts
+new file mode 100644
+index 0000000..c9846f0
+--- /dev/null
++++ b/apps/web/src/snapshot-transport.ts
+@@ -0,0 +1,367 @@
++import type { EntitySnapshot, FrameSnapshot } from '@arpg/game-domain';
++
++export type SnapshotTransportMode = 'clone' | 'transfer' | 'shared';
++export const SNAPSHOT_VERSION = 1;
++const MAX_CAPACITY = 8192;
++const HEADER_WORDS = 14;
++const PAGE_ROWS = 16;
++const ROW_VALUES = 10;
++const SLOT_COUNT = 3;
++const FREE = 0, WRITING = 1, PUBLISHED = 2, READING = 3;
++const locomotion = ['idle', 'walk', 'sprint', 'dodge', 'knockback'] as const;
++const headerBytes = HEADER_WORDS * Uint32Array.BYTES_PER_ELEMENT;
++const rowBytes = ROW_VALUES * Float64Array.BYTES_PER_ELEMENT;
++const emptyStatuses = Object.freeze([] as string[]);
++const emptyRecord = Object.freeze({} as Record<string, number>);
++
++type MobStatic = Pick<EntitySnapshot, 'archetypeId' | 'faction' | 'radius' | 'maxHp' | 'maxMana'
++  | 'maxSecondary' | 'energyShieldMax' | 'encounterId'>;
++type RosterEntry = MobStatic & { id: string };
++type MobExtras = Pick<EntitySnapshot, 'action' | 'statusIds' | 'statusStacks' | 'cooldowns' | 'dodgeStartTick'>;
++type SlotViews = ReturnType<typeof viewsOf>;
++type Backing = ArrayBuffer | SharedArrayBuffer;
++type StateLocation =
++  | { kind: 'transfer'; epoch: number; capacity: number; index: number; buffer: ArrayBuffer }
++  | { kind: 'shared'; epoch: number; capacity: number; index: number;
++      arena?: { states: SharedArrayBuffer; buffers: SharedArrayBuffer[] } };
++export type ReturnedSnapshot = Extract<StateLocation, { kind: 'transfer' }> & { sequence: number };
++export type CompactState = {
++  location: StateLocation;
++  sequence: number;
++  revision: number;
++  eventThrough: number;
++  binaryBytes: number;
++  roster?: RosterEntry[];
++  frame: Omit<FrameSnapshot, 'entities'>;
++  generic: [number, Readonly<EntitySnapshot>][];
++  extras: [number, MobExtras][];
++};
++
++function viewsOf(buffer: Backing, capacity: number) {
++  return {
++    header: new Uint32Array(buffer, 0, HEADER_WORDS),
++    rows: new Float64Array(buffer, headerBytes, capacity * ROW_VALUES),
++    pages: new Uint32Array(buffer, headerBytes + capacity * rowBytes),
++  };
++}
++
++function capacityFor(count: number, current: number): number {
++  let capacity = Math.max(128, current);
++  while (capacity < count && capacity < MAX_CAPACITY) capacity *= 2;
++  if (capacity < count) throw new RangeError('Compact snapshot capacity exhausted');
++  return capacity;
++}
++
++function backingBytes(capacity: number): number {
++  return headerBytes + capacity * rowBytes + Math.ceil(capacity / PAGE_ROWS) * 4;
++}
++
++function supportsMob(entity: Readonly<EntitySnapshot>): boolean {
++  return entity.kind === 'mob' && entity.form === undefined && entity.aim === undefined
++    && entity.healCharges === undefined && entity.boss === undefined && entity.summonOwnerId === undefined
++    && entity.summonRemainingTicks === undefined && entity.zone === undefined && entity.projectile === undefined
++    && entity.destructible === undefined && entity.cooldowns !== undefined;
++}
++
++function rosterMatches(entry: RosterEntry | undefined, entity: Readonly<EntitySnapshot>): boolean {
++  return Boolean(entry && entry.id === entity.id && entry.archetypeId === entity.archetypeId
++    && entry.faction === entity.faction && Object.is(entry.radius, entity.radius)
++    && Object.is(entry.maxHp, entity.maxHp) && Object.is(entry.maxMana, entity.maxMana)
++    && Object.is(entry.maxSecondary, entity.maxSecondary) && Object.is(entry.energyShieldMax, entity.energyShieldMax)
++    && entry.encounterId === entity.encounterId);
++}
++
++function rosterEntry(entity: Readonly<EntitySnapshot>): RosterEntry {
++  const { id, archetypeId, faction, radius, maxHp, maxMana, maxSecondary, energyShieldMax, encounterId } = entity;
++  return { id, archetypeId, faction, radius, maxHp, maxMana, maxSecondary, energyShieldMax, encounterId };
++}
++
++function writeRow(rows: Float64Array, offset: number, entity: Readonly<EntitySnapshot>): void {
++  rows[offset] = entity.pose.position.x;
++  rows[offset + 1] = entity.pose.position.y;
++  rows[offset + 2] = entity.pose.position.z;
++  rows[offset + 3] = entity.pose.facing.x;
++  rows[offset + 4] = entity.pose.facing.z;
++  rows[offset + 5] = entity.hp;
++  rows[offset + 6] = entity.mana;
++  rows[offset + 7] = entity.secondary;
++  rows[offset + 8] = entity.energyShield;
++  rows[offset + 9] = locomotion.indexOf(entity.locomotion);
++}
++
++function readRow(rows: Float64Array, offset: number, entry: RosterEntry, extras?: MobExtras): EntitySnapshot {
++  return {
++    ...entry, kind: 'mob',
++    form: undefined, aim: undefined, healCharges: undefined,
++    pose: {
++      position: { x: rows[offset]!, y: rows[offset + 1]!, z: rows[offset + 2]! },
++      facing: { x: rows[offset + 3]!, z: rows[offset + 4]! },
++    },
++    hp: rows[offset + 5]!, mana: rows[offset + 6]!, secondary: rows[offset + 7]!,
++    energyShield: rows[offset + 8]!, locomotion: locomotion[rows[offset + 9]!]!,
++    dodgeStartTick: extras?.dodgeStartTick, action: extras?.action,
++    statusIds: extras?.statusIds ?? emptyStatuses, statusStacks: extras?.statusStacks ?? emptyRecord,
++    cooldowns: extras?.cooldowns ?? emptyRecord,
++  };
++}
++
++function nextU32(value: number, name: string): number {
++  if (value >= 0xffff_ffff) throw new RangeError(`Compact snapshot ${name} exhausted`);
++  return value + 1;
++}
++
++export function resolveSnapshotMode(requested: SnapshotTransportMode, isolated: boolean,
++  sharedSupported: boolean): SnapshotTransportMode {
++  return requested === 'shared' && (!isolated || !sharedSupported) ? 'transfer' : requested;
++}
++
++/** Every epoch has its own slots. A released old epoch cannot free a new slot. */
++export class CompactSnapshotWriter {
++  private capacity = 0;
++  private epoch = 0;
++  private sequence = 0;
++  private revision = 0;
++  private lastRun = '';
++  private roster: RosterEntry[] = [];
++  private slots: (SlotViews | undefined)[] = [];
++  private buffers: (Backing | undefined)[] = [];
++  private readonly leasedSequences = new Uint32Array(SLOT_COUNT);
++  private states?: Int32Array<SharedArrayBuffer>;
++  private previous = new Float64Array(0);
++  private pageVersions = new Uint32Array(0);
++  private lastAnnouncedEpoch = 0;
++  private acknowledgedRevision = 0;
++  private acknowledgedEpoch = 0;
++
++  readonly mode: Exclude<SnapshotTransportMode, 'clone'>;
++
++  constructor(mode: Exclude<SnapshotTransportMode, 'clone'>) {
++    this.mode = mode;
++  }
++
++  get retainedBytes(): number {
++    return this.capacity * rowBytes + this.pageVersions.byteLength + SLOT_COUNT * backingBytes(this.capacity)
++      + (this.states?.byteLength ?? 0);
++  }
++
++  acknowledge(epoch: number, revision: number): void {
++    if (epoch !== this.epoch || revision > this.revision) return;
++    this.acknowledgedEpoch = epoch;
++    this.acknowledgedRevision = Math.max(this.acknowledgedRevision, revision);
++  }
++
++  release(returned: ReturnedSnapshot): boolean {
++    if (this.mode !== 'transfer' || returned.epoch !== this.epoch || returned.capacity !== this.capacity
++      || returned.index < 0 || returned.index >= SLOT_COUNT || this.buffers[returned.index]
++      || returned.sequence !== this.leasedSequences[returned.index]
++      || returned.buffer.byteLength !== backingBytes(this.capacity)) return false;
++    this.buffers[returned.index] = returned.buffer;
++    this.slots[returned.index] = viewsOf(returned.buffer, this.capacity);
++    return true;
++  }
++
++  write(snapshot: Readonly<FrameSnapshot>, eventThrough: number, forceTopology = false): CompactState | undefined {
++    const capacity = capacityFor(snapshot.entities.length, this.capacity);
++    if (this.lastRun !== snapshot.runId || capacity !== this.capacity) this.reset(snapshot.runId, capacity);
++    const index = this.acquire();
++    if (index < 0) return undefined;
++    try {
++      const { header, rows, pages } = this.slots[index]!;
++      const sequence = this.sequence = nextU32(this.sequence, 'sequence');
++      let topologyChanged = forceTopology || this.revision === 0;
++      if (!topologyChanged) {
++        let hotOrdinal = 0;
++        topologyChanged = snapshot.entities.some(entity =>
++          supportsMob(entity) && !rosterMatches(this.roster[hotOrdinal++], entity)) || hotOrdinal !== this.roster.length;
++      }
++      if (topologyChanged) {
++        const roster: RosterEntry[] = [];
++        for (const entity of snapshot.entities) if (supportsMob(entity)) roster.push(rosterEntry(entity));
++        this.roster = roster;
++        this.revision = nextU32(this.revision, 'map revision');
++      }
++
++      const generic: CompactState['generic'] = [];
++      const extras: CompactState['extras'] = [];
++      let hotCount = 0;
++      for (let ordinal = 0; ordinal < snapshot.entities.length; ordinal++) {
++        const entity = snapshot.entities[ordinal]!;
++        if (this.roster[hotCount]?.id !== entity.id) {
++          generic.push([ordinal, entity]);
++          continue;
++        }
++        const offset = hotCount * ROW_VALUES;
++        writeRow(rows, offset, entity);
++        let changed = topologyChanged;
++        for (let component = offset; component < offset + ROW_VALUES; component++) {
++          if (!Object.is(this.previous[component], rows[component])) changed = true;
++          this.previous[component] = rows[component]!;
++        }
++        if (changed) this.pageVersions[Math.floor(hotCount / PAGE_ROWS)] = sequence;
++        const { action, dodgeStartTick, statusIds, statusStacks, cooldowns } = entity;
++        if (action || dodgeStartTick !== undefined || statusIds.length || hasEntries(statusStacks) || hasEntries(cooldowns!)) {
++          extras.push([hotCount, { action, dodgeStartTick, statusIds, statusStacks, cooldowns }]);
++        }
++        hotCount++;
++      }
++      const pageCount = Math.ceil(hotCount / PAGE_ROWS);
++      for (let page = 0; page < pageCount; page++) pages[page] = this.pageVersions[page]!;
++      header[0] = SNAPSHOT_VERSION;
++      header[1] = this.epoch;
++      header[2] = sequence;
++      header[3] = snapshot.tick;
++      header[4] = hotCount;
++      header[5] = this.capacity;
++      header[6] = this.revision;
++      header[7] = snapshot.eventSequence;
++      header[8] = headerBytes;
++      header[9] = headerBytes + this.capacity * rowBytes;
++      header[10] = pageCount;
++      header[11] = snapshot.entities.length;
++      header[12] = eventThrough;
++      header[13] = 0;
++
++      const { entities: _entities, ...frame } = snapshot;
++      const announce = this.lastAnnouncedEpoch !== this.epoch;
++      const includeRoster = this.acknowledgedEpoch !== this.epoch || this.acknowledgedRevision !== this.revision;
++      const location: StateLocation = this.states
++        ? { kind: 'shared', epoch: this.epoch, capacity: this.capacity, index, ...(announce && {
++            arena: { states: this.states.buffer, buffers: this.buffers as SharedArrayBuffer[] },
++          }) }
++        : { kind: 'transfer', epoch: this.epoch, capacity: this.capacity, index, buffer: this.buffers[index] as ArrayBuffer };
++      if (this.states) Atomics.store(this.states, index, PUBLISHED);
++      else {
++        this.leasedSequences[index] = sequence;
++        this.slots[index] = undefined;
++        this.buffers[index] = undefined;
++      }
++      this.lastAnnouncedEpoch = this.epoch;
++      return { location, sequence, revision: this.revision, eventThrough,
++        binaryBytes: headerBytes + hotCount * rowBytes + pageCount * 4,
++        roster: includeRoster ? this.roster : undefined, frame, generic, extras };
++    } catch (error) {
++      if (this.states) Atomics.store(this.states, index, FREE);
++      throw error;
++    }
++  }
++
++  private acquire(): number {
++    if (!this.states) return this.slots.findIndex(Boolean);
++    for (let index = 0; index < SLOT_COUNT; index++) {
++      if (Atomics.compareExchange(this.states, index, FREE, WRITING) === FREE) return index;
++    }
++    return -1;
++  }
++
++  private reset(run: string, capacity: number): void {
++    this.lastRun = run;
++    this.capacity = capacity;
++    this.epoch = nextU32(this.epoch, 'epoch');
++    this.revision = this.acknowledgedEpoch = this.acknowledgedRevision = 0;
++    this.sequence = 0;
++    this.roster = [];
++    this.previous = new Float64Array(capacity * ROW_VALUES);
++    this.pageVersions = new Uint32Array(Math.ceil(capacity / PAGE_ROWS));
++    const shared = this.mode === 'shared';
++    this.states = shared ? new Int32Array(new SharedArrayBuffer(SLOT_COUNT * 4)) : undefined;
++    this.buffers = Array.from({ length: SLOT_COUNT }, () => shared
++      ? new SharedArrayBuffer(backingBytes(capacity)) : new ArrayBuffer(backingBytes(capacity)));
++    this.slots = this.buffers.map((buffer) => viewsOf(buffer!, capacity));
++  }
++}
++
++function hasEntries(values: Readonly<Record<string, number>>): boolean {
++  for (const key in values) if (Object.hasOwn(values, key)) return true;
++  return false;
++}
++
++export type SnapshotRead = {
++  snapshot: FrameSnapshot;
++  bytes: number;
++  dirtyRows: number;
++  fullResync: boolean;
++};
++
++export class CompactSnapshotReader {
++  private epoch = 0;
++  private sequence = 0;
++  private revision = 0;
++  private roster: RosterEntry[] = [];
++  private states?: Int32Array<SharedArrayBuffer>;
++  private sharedSlots: SlotViews[] = [];
++
++  read(message: CompactState): SnapshotRead {
++    const { location, sequence, revision, frame, generic, extras } = message;
++    if (location.epoch < this.epoch || (location.epoch === this.epoch && sequence <= this.sequence)) {
++      if (location.epoch === this.epoch && location.kind === 'shared') this.discardShared(location.index, sequence);
++      throw new Error('Stale compact snapshot');
++    }
++    const newEpoch = location.epoch !== this.epoch;
++    if (location.kind === 'shared' && location.arena) {
++      this.states = new Int32Array(location.arena.states);
++      this.sharedSlots = location.arena.buffers.map(buffer => viewsOf(buffer, location.capacity));
++    }
++    if (location.kind === 'shared' && (!this.states || (newEpoch && !location.arena)
++      || Atomics.compareExchange(this.states, location.index, PUBLISHED, READING) !== PUBLISHED)) {
++      throw new Error('Shared snapshot slot is not published');
++    }
++    let ownsPublishedSlot = location.kind === 'shared';
++    try {
++      const { header, rows, pages } = location.kind === 'shared' ? this.sharedSlots[location.index]!
++        : viewsOf(location.buffer, location.capacity);
++      const count = header[4]!;
++      const pageCount = header[10]!;
++      // An old notification must never release the currently published generation.
++      if (location.kind === 'shared' && (header[1] !== location.epoch || header[2] !== sequence)) {
++        ownsPublishedSlot = false;
++        throw new Error('Shared snapshot token mismatch');
++      }
++      if (header[0] !== SNAPSHOT_VERSION || header[1] !== location.epoch || header[2] !== sequence
++        || header[3] !== frame.tick || header[5] !== location.capacity || header[6] !== revision
++        || header[7] !== frame.eventSequence || header[8] !== headerBytes
++        || header[9] !== headerBytes + location.capacity * rowBytes || count > location.capacity
++        || pageCount !== Math.ceil(count / PAGE_ROWS) || header[12] !== message.eventThrough
++        || message.binaryBytes !== headerBytes + count * rowBytes + pageCount * 4) {
++        throw new Error('Invalid compact snapshot header');
++      }
++
++      const fullResync = newEpoch || this.revision !== revision;
++      const roster = message.roster ?? this.roster;
++      if ((fullResync && !message.roster) || roster.length !== count || roster.length + generic.length !== header[11]) {
++        throw new Error('Unknown snapshot roster revision');
++      }
++      let dirtyRows = 0;
++      for (let page = 0; page < pageCount; page++) {
++        if (fullResync || pages[page]! > this.sequence) dirtyRows += Math.min(PAGE_ROWS, count - page * PAGE_ROWS);
++      }
++      let hot = 0, cold = 0, extra = 0;
++      const entities = new Array<Readonly<EntitySnapshot>>(header[11]!);
++      for (let ordinal = 0; ordinal < entities.length; ordinal++) {
++        if (generic[cold]?.[0] === ordinal) {
++          entities[ordinal] = generic[cold++]![1];
++          continue;
++        }
++        const entry = roster[hot];
++        if (!entry) throw new Error('Missing hot snapshot row');
++        const sidecar = extras[extra]?.[0] === hot ? extras[extra++]![1] : undefined;
++        entities[ordinal] = readRow(rows, hot * ROW_VALUES, entry, sidecar);
++        hot++;
++      }
++      if (hot !== count || cold !== generic.length || extra !== extras.length) throw new Error('Compact snapshot count mismatch');
++      this.roster = roster;
++      this.epoch = location.epoch;
++      this.sequence = sequence;
++      this.revision = revision;
++      return { snapshot: { ...frame, entities }, bytes: message.binaryBytes,
++        dirtyRows, fullResync };
++    } finally {
++      if (location.kind === 'shared') Atomics.store(this.states!, location.index, ownsPublishedSlot ? FREE : PUBLISHED);
++    }
++  }
++
++  private discardShared(index: number, sequence: number): void {
++    if (!this.states || Atomics.compareExchange(this.states, index, PUBLISHED, READING) !== PUBLISHED) return;
++    const header = this.sharedSlots[index]!.header;
++    Atomics.store(this.states, index, header[1] === this.epoch && header[2] === sequence ? FREE : PUBLISHED);
++  }
++}
+diff --git a/packages/game-client/src/presentation/renderer.ts b/packages/game-client/src/presentation/renderer.ts
+index 7216b91..d3b4669 100644
+--- a/packages/game-client/src/presentation/renderer.ts
++++ b/packages/game-client/src/presentation/renderer.ts
+@@ -96,6 +96,8 @@ export interface GameRendererOptions {
+   readonly assetPreparation?: { readonly playerCharacterId: string };
+   readonly animationRateHz?: (entity: Readonly<EntitySnapshot>) => number;
+   readonly characterBackend?: 'packed' | 'objects';
++  readonly characterBounds?: 'corners' | 'affine';
++  readonly measureCharacterBounds?: boolean;
+   readonly characterShadows?: boolean;
+   readonly canvas: HTMLCanvasElement;
+   readonly catalog: ContentCatalog;
+@@ -889,7 +891,9 @@ export class GameRenderer {
+     if (!batches) this.crowd.set(template, batches = []);
+     const available = batches.find(batch => batch.liveCount < batch.capacity);
+     if (available) return available;
+-    const batch = createPackedCharacterBatch(template.template, { capacity: 512, highlight: hitTint });
++    const options = { capacity: 512, highlight: hitTint, bounds: this.options.characterBounds,
++      measureBounds: this.options.measureCharacterBounds };
++    const batch = createPackedCharacterBatch(template.template, options);
+     if (!batch) return;
+     batches.push(batch);
+     this.batchEntities.set(batch, new Map());
+@@ -1476,6 +1480,13 @@ export class GameRenderer {
+     return this.entityAt(id);
+   }
+ 
++  stageIvPackedBatches() {
++    return [...this.batchEntities.keys()].map(batch => ({ ...batch.stats(),
++      capacity: batch.capacity, meshes: batch.meshes.length,
++      matrixCapacityBytes: batch.capacity * batch.meshes.length * 64,
++      bounds: 'boundsStats' in batch && typeof batch.boundsStats === 'function' ? batch.boundsStats() : null }));
++  }
++
+   stats(): {
+     rigs: number;
+     meshes: number;
+diff --git a/packages/game-simulation/src/simulation.ts b/packages/game-simulation/src/simulation.ts
+index b999e30..8cc937e 100644
+--- a/packages/game-simulation/src/simulation.ts
++++ b/packages/game-simulation/src/simulation.ts
+@@ -85,7 +85,7 @@ export class Simulation {
+     this.world.commands.push({ command, sequence: this.world.commandSequence });
+   }
+ 
+-  step(options: { checksum?: boolean } = {}): SimulationStepResult {
++  step(options: { checksum?: boolean; onSnapshot?: (ms: number) => void } = {}): SimulationStepResult {
+     if (this.disposed) throw new Error('Simulation disposed');
+     if (this.world.outcome !== null) {
+       return {
+@@ -142,7 +142,9 @@ export class Simulation {
+       [...this.world.entities.values()].filter((e) => e.kind === 'projectile').length,
+     );
+ 
++    const snapshotStarted = options.onSnapshot ? performance.now() : 0;
+     const snapshot = createSnapshot(this.world, tick);
++    options.onSnapshot?.(performance.now() - snapshotStarted);
+     const events = this.world.events;
+     const stateHash = options.checksum === false ? '' : stateHashOf(this.world);
+     this.world.tick = tick + 1;
+diff --git a/scripts/benchmark-scalability.mjs b/scripts/benchmark-scalability.mjs
+index 9839c6f..ed388ec 100644
+--- a/scripts/benchmark-scalability.mjs
++++ b/scripts/benchmark-scalability.mjs
+@@ -2,14 +2,15 @@ import assert from 'node:assert/strict';
+ import { execFileSync } from 'node:child_process';
+ import { createHash } from 'node:crypto';
+ import { createReadStream } from 'node:fs';
+-import { mkdir, readFile, stat, writeFile } from 'node:fs/promises';
++import { mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+ import { createServer } from 'node:http';
+ import { availableParallelism, cpus, platform, release, totalmem } from 'node:os';
+ import { dirname, extname, resolve, sep } from 'node:path';
+ import { parseArgs } from 'node:util';
+-import { fileURLToPath } from 'node:url';
++import { fileURLToPath, pathToFileURL } from 'node:url';
+ import { chromium, firefox, webkit } from 'playwright';
+ import { build } from 'vite';
++import { fixedInputLeadTicks, fixedInputTargetTick } from '../apps/web/src/fixed-input-probes.ts';
+ 
+ const root = fileURLToPath(new URL('../', import.meta.url));
+ const app = resolve(root, 'apps/web');
+@@ -29,6 +30,15 @@ const { values } = parseArgs({
+     'stage-i-dist': { type: 'string' },
+     'cpu-profile': { type: 'boolean' },
+     'heap-probe': { type: 'string' },
++    'stage-iv': { type: 'string' },
++    'candidate-flags': { type: 'string' },
++    'control-flags': { type: 'string' },
++    'bounds-profile': { type: 'boolean' },
++    'gl-probe': { type: 'string' },
++    'input-probes': { type: 'string' },
++    'input-interval': { type: 'string' },
++    'fixed-input-ticks': { type: 'boolean' },
++    'reload-probe': { type: 'boolean' },
+   },
+ });
+ const engine = { chromium, firefox, webkit }[values.browser];
+@@ -50,6 +60,25 @@ const heapProbe = values['heap-probe'] === undefined ? 0 : Number(values['heap-p
+ assert.ok(values['heap-probe'] === undefined || (values.browser === 'chromium' &&
+   Number.isSafeInteger(heapProbe) && heapProbe >= 1), 'Heap probe requires a positive interval in seconds and Chromium');
+ const output = resolve(values.output);
++const stageIv = values['stage-iv'];
++assert.ok(!stageIv || ['matched', 'bounds', 'audit', 'single', 'experiment'].includes(stageIv));
++assert.ok(!stageIv || !values['stage-i-dist']);
++assert.ok(stageIv !== 'matched' || values['baseline-dist']);
++assert.ok(stageIv !== 'experiment' || (!values['baseline-dist'] && values['candidate-flags']),
++  'Experiment pairs modes from one bundle and requires --candidate-flags');
++assert.ok(!values['control-flags'] || stageIv === 'experiment', '--control-flags requires experiment mode');
++const fixedInput = values['fixed-input-ticks'];
++const probeCount = values['input-probes'] === undefined ? undefined : Number(values['input-probes']);
++const probeInterval = Number(values['input-interval'] ?? 750);
++assert.ok(probeCount === undefined || Number.isSafeInteger(probeCount) && probeCount >= 0);
++assert.ok(Number.isSafeInteger(probeInterval) && probeInterval > 0);
++const fixedCount = fixedInput ? probeCount ?? 130 : 0;
++assert.ok(!fixedInput || (fixedCount > 0 && fixedCount <= 130 &&
++  cases.every(query => fixedInputTargetTick(fixedCount) < Number(query.get('seconds') ?? 30) * 60)),
++  'Fixed input needs 1–130 probes and a measurement window covering the last target');
++const glProbe = values['gl-probe'] ? (await import(pathToFileURL(resolve(values['gl-probe'])))).installGpuCounters : null;
++const candidateFlags = Object.fromEntries(new URLSearchParams(values['candidate-flags']?.replaceAll(',', '&')));
++const controlFlags = Object.fromEntries(new URLSearchParams(values['control-flags']?.replaceAll(',', '&')));
+ const videoDir = values['video-dir'] ? resolve(values['video-dir']) : null;
+ const dist = resolve(app, 'dist-scalability');
+ const git = (args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+@@ -83,10 +112,35 @@ await build({
+     rollupOptions: { input: resolve(app, 'scalability.html') },
+   },
+ });
++async function fileHashes(folder, prefix = '') {
++  const hashes = {};
++  for (const entry of (await readdir(folder, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
++    const file = resolve(folder, entry.name);
++    const label = prefix + entry.name;
++    if (entry.isDirectory()) Object.assign(hashes, await fileHashes(file, `${label}/`));
++    else if (entry.isFile()) hashes[label] = createHash('sha256').update(await readFile(file)).digest('hex');
++  }
++  return hashes;
++}
++if (stageIv) {
++  manifest.diff = createHash('sha256').update(git(['diff', 'HEAD', '--binary'])).digest('hex');
++  manifest.bundle = await fileHashes(dist);
++  manifest.enginePackages = JSON.parse(await readFile(resolve(root, 'vendor/voxkera/manifest.json'))).packages
++    .map(({ name, version, sha256 }) => ({ name, version, sha256 }));
++}
+ await writeFile(resolve(dist, 'bench-manifest.json'), JSON.stringify(manifest, null, 2));
+ if (values['build-only']) process.exit(0);
+ 
+-const variants = [{ id: 'candidate', dist, manifest, control: false }];
++const variants = stageIv === 'bounds' ? [
++  { id: 'corners', dist, manifest, flags: { bounds: 'corners' } },
++  { id: 'affine', dist, manifest, flags: { bounds: 'affine' } },
++] : stageIv === 'audit' ? [
++  { id: 'audit-off', dist, manifest, flags: { stageIvAudit: 'off' } },
++  { id: 'audit-on', dist, manifest, flags: { stageIvAudit: 'on' } },
++] : stageIv === 'experiment' ? [
++  { id: 'baseline', dist, manifest, flags: { bounds: 'corners', snapshotTransport: 'clone', ...controlFlags } },
++  { id: 'candidate', dist, manifest, flags: { bounds: 'corners', snapshotTransport: 'clone', ...candidateFlags } },
++] : [{ id: 'candidate', dist, manifest, control: false, flags: candidateFlags }];
+ for (const [id, input] of [['baseline', values['baseline-dist']], ['stage-i', values['stage-i-dist']]]) {
+   if (!input) continue;
+   const baseline = resolve(input);
+@@ -96,9 +150,35 @@ for (const [id, input] of [['baseline', values['baseline-dist']], ['stage-i', va
+     manifest.fixture,
+     'Baseline must use the same arena fixture',
+   );
+-  variants.unshift({ id, dist: baseline, manifest: baselineManifest, control: true });
++  variants.unshift({ id, dist: baseline, manifest: baselineManifest, control: !stageIv });
+ }
+ const contentTypes = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
++function fixedInputPairs(results) {
++  const pairs = [];
++  for (const baseline of results.filter(result => result.variant === 'baseline' && result.fixedInput)) {
++    const candidate = results.find(result => result.variant === 'candidate' && result.block === baseline.block
++      && result.case === baseline.case && result.fixedInput);
++    if (!candidate) continue;
++    const a = baseline.fixedInput.probes, b = candidate.fixedInput.probes;
++    const onTarget = probe => probe.acknowledged?.tick === probe.targetTick
++      && probe.acknowledged.appliedTick === probe.targetTick;
++    const samples = [];
++    for (const [index, control] of a.entries()) {
++      const variant = b[index];
++      if (!variant || variant.id !== control.id || variant.targetTick !== control.targetTick ||
++          !onTarget(control) || !onTarget(variant) ||
++          control.inputToSubmitMs === null || variant.inputToSubmitMs === null) continue;
++      samples.push({ id: control.id, tick: control.targetTick,
++        baselineInputToSubmitMs: control.inputToSubmitMs, candidateInputToSubmitMs: variant.inputToSubmitMs,
++        baselineTickEndToSubmitMs: control.submittedAtMs - control.acknowledged.tickFinishedAtMs,
++        candidateTickEndToSubmitMs: variant.submittedAtMs - variant.acknowledged.tickFinishedAtMs });
++    }
++    pairs.push({ case: baseline.case, block: baseline.block, planned: a.length, matchedCount: samples.length,
++      fullTargetScheduleApplied: a.length === b.length && a.every(onTarget) && b.every(onTarget),
++      meetsObservationTarget: samples.length >= 100, samples });
++  }
++  return pairs;
++}
+ const server = createServer(async (req, res) => {
+   try {
+     const [, id, ...pieces] = new URL(req.url, 'http://localhost').pathname.split('/');
+@@ -142,6 +222,14 @@ try {
+           ]
+         : [],
+   });
++  let graphics = null;
++  if (stageIv && values.browser === 'chromium') {
++    const cdp = await browser.newBrowserCDPSession();
++    try {
++      const { gpu } = await cdp.send('SystemInfo.getInfo');
++      graphics = { devices: gpu.devices, renderer: gpu.auxAttributes?.glRenderer ?? null };
++    } finally { await cdp.detach(); }
++  }
+   const environment = {
+     platform: platform(),
+     release: release(),
+@@ -156,6 +244,8 @@ try {
+     allocationSampling: Boolean(values.allocations),
+     cpuProfiling: Boolean(values['cpu-profile']),
+     heapProbeSeconds: heapProbe,
++    graphicsBufferProbe: Boolean(glProbe),
++    ...(stageIv && { graphics }),
+     recording: Boolean(videoDir),
+   };
+   await mkdir(dirname(output), { recursive: true });
+@@ -184,6 +274,14 @@ try {
+         });
+         try {
+           const route = new URLSearchParams(query);
++          for (const [key, value] of Object.entries(variant.flags ?? {})) route.set(key, value);
++          if (values['bounds-profile']) route.set('boundsProfile', 'on');
++          if (fixedInput) {
++            assert.ok(!variant.control && route.get('clock') !== 'coupled', 'Fixed input needs a Worker case');
++            route.set('stageIvAudit', 'on');
++            route.set('fixedInputCount', String(fixedCount));
++          }
++          if (glProbe && route.get('stageIvAudit') === 'on') await page.addInitScript(glProbe, { canvasId: null });
+           if (variant.control) {
+             route.set('rigs', 'objects');
+             route.set('clock', 'coupled');
+@@ -237,9 +335,25 @@ try {
+               includeObjectsCollectedByMinorGC: true,
+             });
+           const probeInput = async () => {
+-            for (let i = 0; i < Math.min(5, Math.max(1, Math.floor(seconds / 2))); i++) {
++            if (fixedInput) {
++              for (let id = 1; id <= fixedCount; id++) {
++                const handle = await page.waitForFunction(({ id, due }) => {
++                  const state = window.pathOfBydloScalability;
++                  if (state.result) return 'finished';
++                  if (state.workerTick === null || state.workerTick < due) return false;
++                  return state.armFixedInput(id) ? 'armed' : 'finished';
++                }, { id, due: fixedInputTargetTick(id) - fixedInputLeadTicks }, { timeout: 15_000 });
++                const armed = await handle.jsonValue();
++                await handle.dispose();
++                if (armed !== 'armed') break;
++                await page.keyboard.press('Space');
++              }
++              return;
++            }
++            const count = probeCount ?? Math.min(5, Math.max(1, Math.floor(seconds / 2)));
++            for (let i = 0; i < count; i++) {
+               await page.keyboard.press('Space');
+-              await new Promise((resolve) => setTimeout(resolve, 750));
++              if (i + 1 < count) await new Promise((resolve) => setTimeout(resolve, probeInterval));
+             }
+           };
+           await Promise.all([
+@@ -252,8 +366,11 @@ try {
+           const heapAfterDispose = cdp ? await cdp.send('Runtime.getHeapUsage') : null;
+           if (heapProbe) {
+             clearInterval(heapTimer);
+-            collectHeap('disposed');
+-            await heapMeasurement;
++            for (let checkpoint = 1; checkpoint <= 3; checkpoint++) {
++              if (checkpoint > 1) await new Promise(resolve => setTimeout(resolve, 150));
++              collectHeap(`disposed-${checkpoint}`);
++              await heapMeasurement;
++            }
+             if (heapError) throw heapError;
+           }
+           if (values['cpu-profile']) {
+@@ -273,6 +390,17 @@ try {
+           }
+           await cdp?.detach();
+           assert.deepEqual(errors, []);
++          if (values['reload-probe']) {
++            await page.reload();
++            await page.waitForFunction(() => window.pathOfBydloScalability?.result, null,
++              { timeout: seconds * 1000 + 180_000 });
++            const reloaded = await page.evaluate(() => window.pathOfBydloScalability.result);
++            assert.deepEqual(reloaded.cleanup, result.cleanup);
++            assert.equal(reloaded.dungeonHash, result.dungeonHash);
++            assert.deepEqual(errors, []);
++            result.reload = { cleanup: reloaded.cleanup, simulatedTicks: reloaded.simulatedTicks,
++              navToFirstFrameMs: reloaded.navToFirstFrameMs, stageIv: reloaded.stageIv };
++          }
+           assert.equal(result.peakEnemies, result.config.enemies);
+           const dungeonHash = dungeonHashes.get(index);
+           if (dungeonHash === undefined) dungeonHashes.set(index, result.dungeonHash);
+@@ -319,6 +447,8 @@ try {
+                 environment,
+                 variants: variants.map(({ id, manifest }) => ({ id, manifest })),
+                 results,
++                ...(fixedInput && { fixedInput: { count: fixedCount, leadTicks: fixedInputLeadTicks,
++                  pairs: fixedInputPairs(results) } }),
+               },
+               null,
+               2,
+diff --git a/scripts/engine-browser-smoke.mjs b/scripts/engine-browser-smoke.mjs
+index 47f0bb2..03677f7 100644
+--- a/scripts/engine-browser-smoke.mjs
++++ b/scripts/engine-browser-smoke.mjs
+@@ -35,7 +35,9 @@ const server = await preview({
+ });
+ const address = server.httpServer.address();
+ assert.ok(address && typeof address === 'object', 'Preview did not bind');
+-const url = `http://127.0.0.1:${address.port}/`;
++const url = new URL(`http://127.0.0.1:${address.port}/`);
++const bounds = process.argv.find(arg => arg.startsWith('--bounds='))?.slice('--bounds='.length);
++if (bounds) url.searchParams.set('bounds', bounds);
+ let browser;
+ const errors = [];
+ const report = {
+@@ -76,7 +78,7 @@ try {
+   page.on('console', (message) => {
+     if (message.type() === 'error') errors.push(message.text());
+   });
+-  await page.goto(url, { waitUntil: 'networkidle' });
++  await page.goto(url.href, { waitUntil: 'networkidle' });
+   await page.waitForFunction(() => window.__engineSmoke?.diagnostics().frames > 2, undefined, {
+     timeout: 60_000,
+     polling: 'raf',
+diff --git a/tests/e2e/engine-consumer/main.ts b/tests/e2e/engine-consumer/main.ts
+index 47d5495..b17611d 100644
+--- a/tests/e2e/engine-consumer/main.ts
++++ b/tests/e2e/engine-consumer/main.ts
+@@ -108,6 +108,7 @@ function start() {
+     catalog: CONTENT_CATALOG,
+     dungeon,
+     characterRecipes: CHARACTER_RECIPES,
++    characterBounds: new URLSearchParams(location.search).get('bounds') === 'affine' ? 'affine' : undefined,
+     quality: 'low',
+   });
+   renderer.setViewHeight(22);
+diff --git a/tests/integration/simulation-worker-transport.test.ts b/tests/integration/simulation-worker-transport.test.ts
+new file mode 100644
+index 0000000..17ede76
+--- /dev/null
++++ b/tests/integration/simulation-worker-transport.test.ts
+@@ -0,0 +1,188 @@
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { CRYPT_OF_ASHES_COURTYARD } from '@arpg/game-content';
++import { makeSim } from '../../packages/game-simulation/test/helpers';
++import { createFixedInputProbes, fixedInputTargetTick } from '../../apps/web/src/fixed-input-probes';
++import { CompactSnapshotReader } from '../../apps/web/src/snapshot-transport';
++import type { SimulationAck, SimulationRequest, SimulationResponse } from '../../apps/web/src/simulation-worker';
++
++afterEach(() => {
++  vi.useRealTimers();
++  vi.unstubAllGlobals();
++  vi.resetModules();
++});
++
++describe('Stage IV simulation Worker protocol', () => {
++  it('records matched observations, late accepted probes, overwritten movement and missing dispatch', () => {
++    const tracker = createFixedInputProbes(4);
++    const ack = (id: number, lateness: number) => ({
++      id, requestedTick: fixedInputTargetTick(id), tick: fixedInputTargetTick(id) + lateness,
++      appliedTick: fixedInputTargetTick(id) + lateness, receivedAtMs: 102, tickFinishedAtMs: 104,
++    });
++    tracker.arm(1, 194);
++    tracker.dispatch(100, 101);
++    tracker.acknowledge([ack(1, 0)]);
++    tracker.observe(199, 1, () => 105);
++    expect(tracker.submit(() => 106)).toBeUndefined();
++    tracker.observe(200, 1, () => 105);
++    expect(tracker.submit(() => 106)).toBe(6);
++    tracker.arm(2, 206);
++    tracker.dispatch(100, 101);
++    tracker.acknowledge([ack(2, 1)]);
++    tracker.arm(3, 218);
++    tracker.dispatch(100, 101);
++    tracker.acknowledge([ack(3, 0)]);
++    expect(tracker.report()).toMatchObject({ planned: 4, dispatched: 3, acknowledged: 3,
++      lateAccepted: 1, lateApplied: 1, unobserved: 2, overwritten: 1, submitted: 1 });
++    expect(tracker.report().probes[1]).toMatchObject({ id: 2, overwrittenById: 3, inputToSubmitMs: null });
++  });
++
++  for (const mode of ['transfer', 'shared'] as const) {
++    it(`keeps fixed ticks and reliable event acknowledgement active with ${mode}`, async () => {
++      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
++      const responses: SimulationResponse[] = [];
++      const port = {
++        onmessage: null as ((message: MessageEvent<SimulationRequest>) => void) | null,
++        postMessage(message: SimulationResponse, transfer: Transferable[] = []) {
++          responses.push(structuredClone(message, { transfer }));
++        },
++      };
++      vi.stubGlobal('self', port);
++      await import('../../apps/web/src/simulation-worker');
++      const send = (data: SimulationRequest, transfer: Transferable[] = []) => {
++        port.onmessage!({ data: structuredClone(data, { transfer }) } as MessageEvent<SimulationRequest>);
++      };
++      const control = makeSim({ dungeon: CRYPT_OF_ASHES_COURTYARD, seed: 1348 });
++      send({ kind: 'open', setup: control.setUp, transport: mode, script: { basicSkill: 'witch.basic_void_bolt' } });
++      const reader = new CompactSnapshotReader();
++      let eventThrough = 0;
++      function receive() {
++        const reply = responses.shift();
++        if (reply?.kind !== 'compact') throw new Error(`Expected compact Worker response, received ${reply?.kind}`);
++        expect(reply.stageIvAudit).toBeUndefined();
++        expect(reply.transport).toBeUndefined();
++        const { state } = reply;
++        const snapshot = reader.read(state).snapshot;
++        eventThrough += reply.events.length;
++        expect(state.eventThrough).toBe(eventThrough);
++        const ack: SimulationAck = { epoch: state.location.epoch, sequence: state.sequence,
++          revision: state.revision, eventThrough };
++        if (state.location.kind === 'transfer') {
++          const { location, sequence } = state;
++          send({ kind: 'return', snapshot: { ...location, sequence } }, [location.buffer]);
++        }
++        return { snapshot, ack, events: reply.events, nextTick: reply.nextTick };
++      }
++
++      const initial = receive();
++      expect(initial.snapshot).toStrictEqual(control.getSnapshot());
++      expect(initial.events).toEqual([]);
++      send({ kind: 'pause', paused: false });
++      const command = { kind: 'move', tick: 0, actorId: 'player', dir: { x: .3, z: 0 } } as const;
++      send({ kind: 'commands', commands: [command] });
++      control.enqueue(command);
++      await vi.advanceTimersByTimeAsync(180);
++      expect(responses).toEqual([]);
++      send({ kind: 'pull', ack: initial.ack });
++      const later = receive();
++      expect(later.nextTick).toBeGreaterThan(6);
++      const expectedEvents = [];
++      for (let tick = 0; tick < later.nextTick; tick++) expectedEvents.push(...control.step().events);
++      expect(later.events).toEqual(expectedEvents);
++      expect(later.events.length).toBeGreaterThan(0);
++      expect(later.snapshot).toStrictEqual(control.getSnapshot());
++      send({ kind: 'pull', ack: later.ack });
++      const repeated = receive();
++      expect(repeated.events.length).toBe(0);
++      expect(repeated.snapshot).toStrictEqual(later.snapshot);
++      send({ kind: 'pull', ack: later.ack });
++      expect(responses.shift()).toMatchObject({ kind: 'error', message: /acknowledgement gap/ });
++      control.dispose();
++    });
++  }
++
++  it('keeps diagnostic input acknowledgement independent of the reliable event watermark', async () => {
++    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
++    const responses: SimulationResponse[] = [];
++    const port = {
++      onmessage: null as ((message: MessageEvent<SimulationRequest>) => void) | null,
++      postMessage(message: SimulationResponse) { responses.push(structuredClone(message)); },
++    };
++    vi.stubGlobal('self', port);
++    await import('../../apps/web/src/simulation-worker');
++    const send = (data: SimulationRequest) => port.onmessage!({ data } as MessageEvent<SimulationRequest>);
++    const control = makeSim({ dungeon: CRYPT_OF_ASHES_COURTYARD, seed: 1348 });
++    try {
++      send({ kind: 'open', setup: control.setUp, transport: 'shared',
++        script: { basicSkill: 'witch.basic_void_bolt', stageIvAudit: true } });
++      const initial = responses.shift();
++      if (initial?.kind !== 'compact') throw new Error('Expected compact open response');
++      expect(initial.stageIvAudit?.inputAcks).toEqual([]);
++      const initialState = initial.state;
++      send({ kind: 'pause', paused: false });
++      send({ kind: 'commands', stageIvInput: 42, commands: [
++        { kind: 'move', tick: 2, actorId: 'player', dir: { x: .3, z: 0 } },
++      ] });
++      await vi.advanceTimersByTimeAsync(70);
++      send({ kind: 'pull', ack: { epoch: initialState.location.epoch, sequence: initialState.sequence,
++        revision: initialState.revision, eventThrough: initialState.eventThrough } });
++      const latest = responses.shift();
++      if (latest?.kind !== 'compact') throw new Error('Expected compact tick response');
++      expect(latest.state.eventThrough).toBe(latest.events.length);
++      expect(latest.transport?.eventThrough).toBe(latest.state.eventThrough);
++      expect(latest.stageIvAudit?.inputAcks).toEqual([
++        { id: 42, requestedTick: 2, tick: 2, appliedTick: 2,
++          receivedAtMs: expect.any(Number), tickFinishedAtMs: expect.any(Number) },
++      ]);
++      expect(latest.stageIvAudit?.enqueuedAtMs).toBe(latest.transport?.postedAt);
++      expect(latest.stageIvAudit?.snapshotAtMs).toBe(latest.transport?.generatedAt);
++      const state = latest.state;
++      send({ kind: 'pull', ack: { epoch: state.location.epoch, sequence: state.sequence,
++        revision: state.revision, eventThrough: state.eventThrough } });
++      const repeated = responses.shift();
++      if (repeated?.kind !== 'compact') throw new Error('Expected compact repeat response');
++      expect(repeated.stageIvAudit?.inputAcks).toEqual([]);
++      expect(repeated.state.eventThrough).toBe(state.eventThrough);
++    } finally { control.dispose(); }
++  });
++
++  it('reports reliable backlog exhaustion while the authoritative clock advances', async () => {
++    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'performance'] });
++    const sim = makeSim({ dungeon: CRYPT_OF_ASHES_COURTYARD, seed: 1348 });
++    const snapshot = sim.getSnapshot();
++    const overflow = Array.from({ length: 16385 }, () => ({
++      kind: 'EncounterStarted', tick: 0, encounterId: 'overflow-test',
++    }));
++    let simulatedTicks = 0;
++    vi.doMock('@arpg/game-simulation', () => ({
++      Simulation: class {
++        get currentTick() { return simulatedTicks; }
++        getSnapshot() { return snapshot; }
++        step() {
++          simulatedTicks++;
++          return { snapshot, events: simulatedTicks === 1 ? overflow : [] };
++        }
++      },
++    }));
++    const responses: SimulationResponse[] = [];
++    const port = {
++      onmessage: null as ((message: MessageEvent<SimulationRequest>) => void) | null,
++      postMessage(message: SimulationResponse) { responses.push(message); },
++    };
++    vi.stubGlobal('self', port);
++    try {
++      await import('../../apps/web/src/simulation-worker');
++      const send = (data: SimulationRequest) => port.onmessage!({ data } as MessageEvent<SimulationRequest>);
++      send({ kind: 'open', setup: sim.setUp, transport: 'shared' });
++      expect(responses.shift()?.kind).toBe('compact');
++      send({ kind: 'pause', paused: false });
++      await vi.advanceTimersByTimeAsync(200);
++      expect(simulatedTicks).toBeGreaterThan(6);
++      expect(responses).toEqual([{ kind: 'error', message: expect.stringMatching(/backlog exhausted/) }]);
++      send({ kind: 'pull' });
++      expect(responses.length).toBe(1);
++    } finally {
++      vi.doUnmock('@arpg/game-simulation');
++      sim.dispose();
++    }
++  });
++});
+diff --git a/tests/integration/snapshot-transport.test.ts b/tests/integration/snapshot-transport.test.ts
+new file mode 100644
+index 0000000..8a69614
+--- /dev/null
++++ b/tests/integration/snapshot-transport.test.ts
+@@ -0,0 +1,142 @@
++import { describe, expect, it } from 'vitest';
++import { CRYPT_OF_ASHES_COURTYARD } from '@arpg/game-content';
++import type { CombatEvent, EntitySnapshot, FrameSnapshot } from '@arpg/game-domain';
++import { makeSim } from '../../packages/game-simulation/test/helpers';
++import {
++  CompactSnapshotReader, CompactSnapshotWriter, resolveSnapshotMode,
++  type CompactState,
++} from '../../apps/web/src/snapshot-transport';
++
++function handoff(state: CompactState) {
++  if (state.location.kind === 'shared') return structuredClone(state);
++  const { buffer } = state.location;
++  const next = structuredClone(state, { transfer: [buffer] });
++  expect(buffer.byteLength).toBe(0);
++  return next;
++}
++
++function returnBuffer(writer: CompactSnapshotWriter, state: CompactState): boolean {
++  if (state.location.kind !== 'transfer') return false;
++  const location = { ...state.location, sequence: state.sequence };
++  const returned = structuredClone(location, { transfer: [location.buffer] });
++  return writer.release(returned);
++}
++
++describe('Stage IV compact snapshot transport', () => {
++  const createSim = () => makeSim({ dungeon: CRYPT_OF_ASHES_COURTYARD, seed: 1348 });
++  for (const mode of ['transfer', 'shared'] as const) {
++    it(`round-trips the real game snapshot, event watermark and deterministic replay with ${mode}`, () => {
++      const control = createSim();
++      const candidate = createSim();
++      const reader = new CompactSnapshotReader();
++      const writer = new CompactSnapshotWriter(mode);
++      let allEvents = 0;
++      let pending: CombatEvent[] = [];
++      let lastConsumed = 0;
++      let retained = 0;
++      for (let tick = 0; tick < 240; tick++) {
++        for (const sim of [control, candidate]) {
++          sim.enqueue({ kind: 'move', tick, actorId: 'player', dir: { x: .5, z: (tick % 120 < 60 ? 1 : -1) * .2 } });
++          if (tick % 15 === 0) sim.enqueue({ kind: 'action-start', tick, actorId: 'player', actionId: 'witch.basic_void_bolt' });
++        }
++        const baseline = control.step();
++        const next = candidate.step();
++        expect(next.stateHash).toBe(baseline.stateHash);
++        expect(next.events).toEqual(baseline.events);
++        pending.push(...next.events);
++        allEvents += baseline.events.length;
++        if (tick % 7 !== 0 && tick !== 239) continue;
++
++        const source = writer.write(next.snapshot, lastConsumed + pending.length)!;
++        const held = handoff(source);
++        const result = reader.read(held);
++        expect(result.snapshot).toStrictEqual(baseline.snapshot);
++        expect(held.eventThrough - lastConsumed).toBe(pending.length);
++        lastConsumed = held.eventThrough;
++        pending = [];
++        writer.acknowledge(held.location.epoch, held.revision);
++        if (mode === 'transfer') expect(returnBuffer(writer, held)).toBe(true);
++        retained = retained || writer.retainedBytes;
++        expect(writer.retainedBytes).toBe(retained);
++      }
++      expect(lastConsumed).toBe(allEvents);
++      expect(allEvents).toBeGreaterThan(0);
++      control.dispose();
++      candidate.dispose();
++    });
++
++    it(`marks pages relative to applied state through a missed publish and resets after topology changes with ${mode}`, () => {
++      const sim = createSim();
++      const base = sim.getSnapshot();
++      const mob = base.entities.find((e) => e.kind === 'mob' && e.form === undefined && e.boss === undefined);
++      expect(mob).toBeDefined();
++      const entities = Array.from({ length: 48 }, (_, index) => ({ ...mob!, id: `mob-${index}` }));
++      const snapshot = (tick: number, rows: EntitySnapshot[] = entities): FrameSnapshot => ({ ...base, tick, entities: rows });
++      const writer = new CompactSnapshotWriter(mode);
++      const reader = new CompactSnapshotReader();
++      const take = (state: CompactState) => {
++        const held = handoff(state);
++        const result = reader.read(held);
++        writer.acknowledge(held.location.epoch, held.revision);
++        if (mode === 'transfer') expect(returnBuffer(writer, held)).toBe(true);
++        return result;
++      };
++      expect(take(writer.write(snapshot(0), 0)!).dirtyRows).toBe(48);
++      entities[2] = { ...entities[2]!, hp: 123 };
++      const missed = writer.write(snapshot(1), 0)!;
++      entities[44] = { ...entities[44]!, hp: 456 };
++      const latest = take(writer.write(snapshot(2), 1)!);
++      expect(latest.dirtyRows).toBe(32);
++      expect(latest.snapshot.entities[2]?.hp).toBe(123);
++      expect(latest.snapshot.entities[44]?.hp).toBe(456);
++      if (mode === 'transfer') expect(returnBuffer(writer, handoff(missed))).toBe(true);
++      else expect(() => reader.read(handoff(missed))).toThrow('Stale');
++      expect(take(writer.write(snapshot(3), 1)!).dirtyRows).toBe(0);
++      const restored = take(writer.write(snapshot(4), 2, true)!);
++      expect(restored.fullResync).toBe(true);
++      expect(restored.dirtyRows).toBe(48);
++      expect(take(writer.write(snapshot(5, entities.toReversed()), 2)!).fullResync).toBe(true);
++      sim.dispose();
++    });
++  }
++
++  it('respects slot ownership across starvation, epoch changes and a stale notification', () => {
++    const sim = createSim();
++    const base = sim.getSnapshot();
++    const writer = new CompactSnapshotWriter('shared');
++    const reader = new CompactSnapshotReader();
++    const initial = handoff(writer.write(base, 0)!);
++    const mid = handoff(writer.write(base, 0)!);
++    const last = handoff(writer.write(base, 0)!);
++    expect(writer.write(base, 0)).toBeUndefined();
++    reader.read(initial);
++    reader.read(last);
++    expect(() => reader.read(mid)).toThrow('Stale');
++    const next = handoff(writer.write(base, 0)!);
++    expect(() => reader.read(initial)).toThrow('Stale');
++    reader.read(next);
++    const stale = handoff(writer.write(base, 0)!);
++    const resized = { ...base, runId: 'next-zone', entities: Array.from({ length: 300 }, (_, index) => ({
++      ...base.entities[0]!, id: `next-zone-${index}` })) };
++    const fresh = handoff(writer.write(resized, 0)!);
++    expect(fresh.location.epoch).toBeGreaterThan(stale.location.epoch);
++    expect(reader.read(fresh).snapshot.entities.length).toBe(300);
++    expect(() => reader.read(stale)).toThrow('Stale');
++    expect(resolveSnapshotMode('shared', false, true)).toBe('transfer');
++    expect(resolveSnapshotMode('shared', true, true)).toBe('shared');
++    sim.dispose();
++  });
++
++  it('never returns an obsolete transferable lease to a new epoch', () => {
++    const sim = createSim();
++    const base = sim.getSnapshot();
++    const writer = new CompactSnapshotWriter('transfer');
++    const reader = new CompactSnapshotReader();
++    const old = handoff(writer.write(base, 0)!);
++    const fresh = handoff(writer.write({ ...base, runId: 'new-scene' }, 0)!);
++    expect(returnBuffer(writer, old)).toBe(false);
++    reader.read(fresh);
++    expect(returnBuffer(writer, fresh)).toBe(true);
++    sim.dispose();
++  });
++});

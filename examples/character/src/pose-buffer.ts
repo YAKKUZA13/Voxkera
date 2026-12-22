@@ -1,16 +1,18 @@
 import type { Matrix } from '@babylonjs/core/Maths/math.vector.js';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh.js';
+import { createAffineThinInstanceBounds } from '../../../packages/voxel-babylon/src/thin-instance-bounds.js';
 
 const matrixFloats = 16;
 const matrixBytes = matrixFloats * Float32Array.BYTES_PER_ELEMENT;
 const maxRanges = 8;
 
 /** Owns the client-side view of a Babylon thin-instance matrix buffer. */
-export function createPoseBuffer(mesh: Mesh, slots: number) {
+export function createPoseBuffer(mesh: Mesh, slots: number, bounds?: 'corners' | 'affine') {
   const data = new Float32Array(slots * matrixFloats);
   const changed = new Uint8Array(slots);
   let count = 0;
   let pickingMatrices: Matrix[] | undefined;
+  const updateAffineBounds = bounds === 'affine' ? createAffineThinInstanceBounds() : undefined;
   mesh.thinInstanceSetBuffer('matrix', data, matrixFloats, false);
 
   function write(index: number, current: Matrix, sent?: Matrix) {
@@ -42,7 +44,7 @@ export function createPoseBuffer(mesh: Mesh, slots: number) {
   }
 
   function flush(full: boolean) {
-    if (!count) return { slots: 0, writes: 0, matrixBytes: 0 };
+    if (!count) return { slots: 0, writes: 0, matrixBytes: 0, boundsMs: 0, cornerScans: 0 };
     const updated = count;
     count = 0;
     let runs = 0;
@@ -60,8 +62,11 @@ export function createPoseBuffer(mesh: Mesh, slots: number) {
       first = end;
     }
     changed.fill(0);
-    mesh.thinInstanceRefreshBoundingInfo();
-    return { slots: updated, writes: uploadAll ? 1 : runs, matrixBytes: (uploadAll ? slots : updated) * matrixBytes };
+    const started = bounds ? performance.now() : 0;
+    const projected = updateAffineBounds?.(mesh, data, slots);
+    if (!projected) mesh.thinInstanceRefreshBoundingInfo();
+    return { slots: updated, writes: uploadAll ? 1 : runs, matrixBytes: (uploadAll ? slots : updated) * matrixBytes,
+      boundsMs: bounds ? performance.now() - started : 0, cornerScans: Number(!projected) };
   }
 
   function verify(gl: WebGL2RenderingContext) {

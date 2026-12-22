@@ -1,5 +1,5 @@
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js';
-import { CharacterAnimator, type CompiledCharacterAsset, type CharacterPartPose } from '@voxkera/voxel-core';
+import { CharacterAnimator, type CompiledCharacterAsset, type ReadonlyCharacterPartPose } from '@voxkera/voxel-core';
 import { attachToCharacterSocket } from './character-attachment.js';
 import type { CharacterGeometryMetadata, CharacterInstance, CharacterMaterialOverrides } from './character-types.js';
 
@@ -28,7 +28,7 @@ export function createCharacterRigHandle(rig: RigDefinition, root: TransformNode
     live();
     for (const [id, node] of parts) { node.position.copyFrom(rest.get(id)!); node.rotationQuaternion = null; node.rotation.setAll(0); }
   }
-  function apply(pose: readonly CharacterPartPose[]) {
+  function apply(pose: readonly ReadonlyCharacterPartPose[]) {
     live();
     if (!Array.isArray(pose)) throw new Error('Character pose must be an array');
     const seen = new Set<string>();

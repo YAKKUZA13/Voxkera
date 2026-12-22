@@ -9,10 +9,13 @@ import type { MultiMaterial } from '@babylonjs/core/Materials/multiMaterial.js';
 import type { CharacterMaterialOverrides, CharacterTemplate } from './character-types.js';
 import { attachToCharacterSocket } from './character-attachment.js';
 import { createPackedCharacterPoses, type PackedCharacterHandle } from './packed-character-poses.js';
+import { createAffineThinInstanceBounds } from './thin-instance-bounds.js';
 
 export interface PackedCharacterBatchOptions {
   readonly capacity: number;
   readonly highlight?: CharacterMaterialOverrides;
+  readonly bounds?: 'corners' | 'affine';
+  readonly measureBounds?: boolean;
 }
 
 type Rig = Parameters<typeof createPackedCharacterPoses>[0];
@@ -32,7 +35,9 @@ export function createPackedCharacterBatch(template: CharacterTemplate, options:
 export type PackedCharacterBatch = ReturnType<typeof openPackedCharacterBatch>;
 
 export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: ReadonlyMap<string, Mesh>,
-  scale: number, offset: readonly number[], capacity: number, surfaces: readonly SurfaceGroup[], onClose: () => void) {
+  scale: number, offset: readonly number[], options: PackedCharacterBatchOptions,
+  surfaces: readonly SurfaceGroup[], onClose: () => void) {
+  const { capacity, bounds, measureBounds } = options;
   const poses = createPackedCharacterPoses(rig, capacity);
   const handles = new Float64Array(capacity);
   const highlights = new Uint8Array(capacity);
@@ -41,8 +46,10 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
   normalization.setTranslationFromFloats(offset[0]!, offset[1]!, offset[2]!);
   const root = new Matrix(), normalized = new Matrix(), world = new Matrix(), rendered = new Matrix();
   const socketMatrix = new Matrix();
+  const updateAffineBounds = bounds === 'affine' ? createAffineThinInstanceBounds() : undefined;
   const meshes: Mesh[] = [];
   let closed = false, uploads = 0, uploadedBytes = 0, renderedActors = 0;
+  let boundsMs = 0, boundsUpdates = 0, cornerScans = 0, boundsRows = 0;
   try {
     const groups = surfaces.map(({ material }, cohort) => {
       const members = new Float64Array(capacity);
@@ -145,7 +152,17 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
         }
         if (countChanged || last >= 0) {
           part.version++;
-          if (count) mesh.thinInstanceRefreshBoundingInfo();
+          if (count) {
+            const started = measureBounds ? performance.now() : 0;
+            const projected = updateAffineBounds?.(mesh, data, count);
+            if (!projected) mesh.thinInstanceRefreshBoundingInfo();
+            if (measureBounds) {
+              boundsMs += performance.now() - started;
+              boundsUpdates++;
+              cornerScans += Number(!projected);
+              boundsRows += count;
+            }
+          }
         }
       }
       for (const [handle, sockets] of attachments) for (const [id, socket] of sockets) {
@@ -212,6 +229,7 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
         }
       },
       stats: () => ({ renderedActors, uploads, uploadedBytes, poseBytes: poses.storageBytes }),
+      boundsStats: () => measureBounds ? { boundsMs, boundsUpdates, cornerScans, boundsRows } : undefined,
     };
   } catch (error) {
     meshes.forEach(mesh => mesh.dispose(false, false));
