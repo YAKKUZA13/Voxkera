@@ -13,10 +13,19 @@ struct Group {
 @group(0) @binding(2) var<storage, read> visible: array<u32>;
 @group(1) @binding(0) var<uniform> group: Group;
 
-@vertex
-fn drawVertex(@location(0) p: vec3f, @builtin(instance_index) index: u32) -> @builtin(position) vec4f {
+fn transformed(p: vec3f, index: u32) -> vec4f {
   let row = visible[group.slot.x + index];
   return scene.vp * transforms[row] * vec4f(p, 1.0);
+}
+
+@vertex
+fn drawVertex(@location(0) p: vec3f, @builtin(instance_index) index: u32) -> @builtin(position) vec4f {
+  return transformed(p, index);
+}
+
+@vertex
+fn drawCompactVertex(@location(0) p: vec4f, @builtin(instance_index) index: u32) -> @builtin(position) vec4f {
+  return transformed(p.xyz, index);
 }
 
 @fragment

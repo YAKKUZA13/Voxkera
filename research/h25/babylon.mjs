@@ -10,10 +10,10 @@ import { Scene } from '@babylonjs/core/scene.js';
 import '@babylonjs/core/Meshes/instancedMesh.js';
 import { referencePlanes } from './visibility.mjs';
 import { materialColor } from './fixture.mjs';
+import { meshChunk } from '../../examples/terrain/src/mesh.ts';
 
 const now = () => performance.now();
-const updateMaterial = (material, id) => {
-  const [r, g, b] = materialColor(id);
+const updateMaterial = (material, [r, g, b]) => {
   material.diffuseColor.set(0, 0, 0);
   material.specularColor.set(0, 0, 0);
   material.emissiveColor.set(r, g, b);
@@ -32,7 +32,7 @@ function instancePlacement(instance, matrixArray, row) {
   matrix.decompose(instance.scaling, instance.rotationQuaternion, instance.position);
 }
 
-export function makeBabylon(canvas, world, geometry) {
+export function makeBabylon(canvas, world, geometry, materialFor = materialColor) {
   const started = now();
   const engine = new Engine(canvas, false, { preserveDrawingBuffer: true });
   const scene = new Scene(engine);
@@ -47,12 +47,49 @@ export function makeBabylon(canvas, world, geometry) {
   const instances = new Array(world.ids.length);
   const meshRows = new WeakMap();
   const stableSet = new WeakMap();
+  const terrain = new Map();
+  let terrainMaterial;
+  function stageTerrain(updates) {
+    if (!updates.length) return;
+    if (!terrainMaterial) {
+      terrainMaterial = new StandardMaterial('resident terrain fallback', scene);
+      terrainMaterial.disableLighting = true;
+      terrainMaterial.emissiveColor.set(1, 1, 1);
+      terrainMaterial.backFaceCulling = false;
+    }
+    const staged = new Map();
+    try {
+      for (const chunk of updates) {
+        const { geometry } = meshChunk(chunk);
+        const mesh = new Mesh(`terrain:${chunk.id}`, scene);
+        staged.set(chunk.id, mesh);
+        mesh.setEnabled(false);
+        if (geometry.indices.length) {
+          const vertices = new VertexData();
+          vertices.positions = geometry.positions;
+          vertices.indices = geometry.indices;
+          vertices.colors = geometry.colors;
+          vertices.normals = geometry.normals;
+          vertices.applyToMesh(mesh);
+        }
+        mesh.material = terrainMaterial;
+      }
+    } catch (error) {
+      staged.forEach(mesh => mesh.dispose());
+      throw error;
+    }
+    for (const [id, mesh] of staged) {
+      terrain.get(id)?.dispose();
+      terrain.set(id, mesh);
+      mesh.setEnabled(mesh.getTotalIndices() > 0);
+    }
+  }
   try {
     for (const group of world.groups) {
       if (!group.count) continue;
       if (!materials.has(group.materialId)) {
         const material = new StandardMaterial('group material ' + group.materialId, scene);
-        updateMaterial(material, group.materialId);
+        updateMaterial(material, materialFor(group.materialId));
         materials.set(group.materialId, material);
       }
       const master = new Mesh('template ' + group.id, scene);
@@ -74,6 +111,7 @@ export function makeBabylon(canvas, world, geometry) {
         instance.isPickable = false;
         instance.rotationQuaternion = Quaternion.Identity();
         instancePlacement(instance, world.matrices, row);
+        instance.setEnabled(Boolean(world.live[row]));
         instances[row] = instance;
         meshRows.set(instance, row);
         stableSet.set(instance, world.live[row]);
@@ -124,7 +162,7 @@ export function makeBabylon(canvas, world, geometry) {
       return { timed };
     }
 
-    return { outcome: 'ready', mode: 'babylon', support, frame, setup: { totalMs: setupMs },
+    return { outcome: 'ready', mode: 'babylon', support, frame, stageTerrain, setup: { totalMs: setupMs },
       resources() { return { meshes: scene.meshes.length, materials: scene.materials.length, geometries: scene.geometries.length }; },
       close() {
         instrumentation.dispose();

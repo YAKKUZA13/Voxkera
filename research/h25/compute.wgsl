@@ -1,6 +1,7 @@
 struct CullingParams {
   planes: array<vec4f, 6>,
   shape: vec4u,
+  lod: vec4f,
 }
 
 struct Bounds {
@@ -40,12 +41,16 @@ fn compact(@builtin(global_invocation_id) index: vec3u) {
   if (row >= params.shape.x) { return; }
   let bound = bounds[row];
   if (bound.flags.y == 0u) { return; }
-  let group = bound.flags.x;
+  var group = bound.flags.x;
   if (group >= params.shape.y) { atomicAdd(&overflow, 1u); return; }
   for (var plane = 0u; plane < 6u; plane++) {
     if (dot(params.planes[plane], vec4f(bound.sphere.xyz, 1.0)) < -bound.sphere.w - 0.001) {
       return;
     }
+  }
+  let distant = groups[group].w;
+  if distant != 0u && distance(params.lod.xyz, bound.sphere.xyz) >= params.lod.w {
+    group = distant - 1u;
   }
   let span = groups[group];
   let slot = atomicAdd(&drawArgs[group].instanceCount, 1u);

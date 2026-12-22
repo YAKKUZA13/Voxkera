@@ -1,5 +1,4 @@
 import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js';
-import { Engine } from '@babylonjs/core/Engines/engine.js';
 import { BoundingBox } from '@babylonjs/core/Culling/boundingBox.js';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
@@ -20,6 +19,7 @@ import { SupersededMesh, type MeshPriority } from './meshing-window.js';
 import { createTerrainVisibility, type TerrainVisibilityMode } from './visibility.js';
 import { useDistantTerrain, type LodStep } from './lod-grid.js';
 import { chunkIds, makeWorld, type ChunkSide, type Fixture, type Point, type World } from './world.js';
+import { createTerrainEngine } from './render-engine.js';
 import './style.css';
 
 type Motion = 'walk' | 'sprint' | 'teleport' | 'oscillate';
@@ -31,14 +31,15 @@ type LodResource = { mesh: Mesh; geometry: TerrainMesh; geometryBytes: number; o
 type ChunkResource = { mesh: Mesh | undefined; geometry: TerrainMesh; geometryBytes: number; epoch: number; slot?: RangeSlot; lod?: LodResource };
 type EditCommand = { points: Point[]; material?: number };
 
-const canvas = document.querySelector<HTMLCanvasElement>('#terrain')!;
-const engine = new Engine(canvas, true);
-const scene = new Scene(engine);
 const query = new URLSearchParams(location.search);
+const { canvas, engine, webgl } = await createTerrainEngine(
+  document.querySelector<HTMLCanvasElement>('#terrain')!, query.get('renderer'),
+);
+const scene = new Scene(engine);
 const measureVisibility = query.get('terrain-benchmark') === '1' && query.get('terrain-culling-test') === '1';
 const measureLod = query.get('terrain-benchmark') === '1' && query.get('terrain-lod-test') === '1';
 const useRanges = query.get('mesh-upload') === 'ranges';
-const gl = engine.webGLVersion === 2 && (useRanges || query.get('terrain-benchmark') === '1') ? canvas.getContext('webgl2') : null;
+const gl = webgl?.webGLVersion === 2 && (useRanges || query.get('terrain-benchmark') === '1') ? canvas.getContext('webgl2') : null;
 const rangeGL = useRanges ? gl : null;
 const visibilityCooldown = query.get('visibility-cooldown') === '2' ? 2 : 0;
 const requestedUpdate = query.get('mesh-update');

@@ -1,7 +1,9 @@
 import computeSource from './compute.wgsl?raw';
 import drawSource from './draw.wgsl?raw';
+import animationSource from './animate.wgsl?raw';
 import { createCpuCull, generationLatch } from './visibility.mjs';
 import { materialColor, proxyGeometry } from './fixture.mjs';
+import { createResidentTerrain } from './resident-terrain.mjs';
 
 const now = () => performance.now();
 const align = (n, to) => Math.ceil(n / to) * to;
@@ -19,7 +21,7 @@ export async function makeNative(canvas, world, mode, workload) {
   const deviceAt = now();
   const memory = {}, buffers = [], textures = [], errors = [];
   const generation = generationLatch();
-  let context, loss = null, disposed = false;
+  let context, terrain, loss = null, disposed = false;
   const lost = device.lost.then(info => {
     loss = { reason: info.reason, message: info.message };
     generation.close();
@@ -42,6 +44,7 @@ export async function makeNative(canvas, world, mode, workload) {
     disposed = true;
     generation.close();
     context?.unconfigure();
+    terrain?.dispose();
     for (const buffer of buffers) buffer.destroy();
     for (const texture of textures) texture.destroy();
     device.destroy();
@@ -49,11 +52,14 @@ export async function makeNative(canvas, world, mode, workload) {
 
   try {
     const count = world.ids.length, groups = world.groups.length;
+    const slots = world.visibleSlots ?? count;
     const compute = mode !== 'cpu';
     const resident = mode === 'resident';
-    const rendererIDs = allocator('render-visible-indices', count * 4, usage.STORAGE | usage.COPY_DST |
+    const rendererIDs = allocator('render-visible-indices', slots * 4, usage.STORAGE | usage.COPY_DST |
       (resident ? usage.COPY_SRC : 0));
-    const matrices = allocator('transforms', count * 64, usage.STORAGE | usage.COPY_DST);
+    const gpuMotion = resident && workload.gpuMotion;
+    const matrices = allocator('transforms', count * 64, usage.STORAGE | usage.COPY_DST |
+      (workload.audit && world.articulation ? usage.COPY_SRC : 0));
     const renderUniform = allocator('render-uniform', 80, usage.UNIFORM | usage.COPY_DST);
     const stride = align(32, device.limits.minUniformBufferOffsetAlignment);
     const uniforms = allocator('group-render-uniform', stride * groups, usage.UNIFORM | usage.COPY_DST);
@@ -61,18 +67,51 @@ export async function makeNative(canvas, world, mode, workload) {
     const groupInt = new Uint32Array(groupData);
     const groupFloat = new Float32Array(groupData);
     const geometry = new Map();
-    for (const group of world.groups) {
-      const id = group.geometryId;
-      if (!geometry.has(id)) {
-        const { positions, indices } = (workload.geometry ?? proxyGeometry)(id);
-        const vertices = allocator('vertices-' + id, positions.byteLength, usage.VERTEX | usage.COPY_DST);
-        const elements = allocator('indices-' + id, indices.byteLength, usage.INDEX | usage.COPY_DST);
-        device.queue.writeBuffer(vertices, 0, positions);
-        device.queue.writeBuffer(elements, 0, indices);
-        geometry.set(id, { vertices, elements, indexCount: indices.length });
+    for (const { geometryId } of world.groups) {
+      if (geometry.has(geometryId)) continue;
+      const { positions, indices } = (workload.geometry ?? proxyGeometry)(geometryId);
+      if (!(positions instanceof Float32Array) || !(indices instanceof Uint32Array) || positions.length % 3 ||
+        positions.some(value => !Number.isFinite(value)) ||
+        indices.some(index => index >= positions.length / 3)) {
+        throw new RangeError('Invalid native geometry packet');
       }
+      geometry.set(geometryId, { positions, indices, indexCount: indices.length });
+    }
+    const compactVertices = workload.compactGeometry && typeof Math.f16round === 'function' &&
+      typeof DataView.prototype.setFloat16 === 'function' &&
+      [...geometry.values()].every(({ positions }) => positions.every(value => Math.f16round(value) === value));
+    let vertexBytes = 0, indexBytes = 0;
+    for (const range of geometry.values()) {
+      if (compactVertices) {
+        const packed = new DataView(new ArrayBuffer(range.positions.length / 3 * 8));
+        range.positions.forEach((value, i) => packed.setFloat16(Math.floor(i / 3) * 8 + (i % 3) * 2, value, true));
+        range.positions = packed;
+      }
+      const shortIndices = workload.compactGeometry && range.positions.byteLength / (compactVertices ? 8 : 12) <= 65536;
+      if (shortIndices) {
+        const indices = new Uint16Array(align(range.indexCount, 2));
+        indices.set(range.indices);
+        range.indices = indices;
+      }
+      range.vertexOffset = vertexBytes;
+      range.indexOffset = indexBytes;
+      range.vertexBytes = range.positions.byteLength;
+      range.indexBytes = range.indices.byteLength;
+      range.indexFormat = shortIndices ? 'uint16' : 'uint32';
+      vertexBytes += range.vertexBytes;
+      indexBytes += range.indexBytes;
+    }
+    const vertexArena = allocator('geometry-vertex-arena', vertexBytes, usage.VERTEX | usage.COPY_DST);
+    const indexArena = allocator('geometry-index-arena', indexBytes, usage.INDEX | usage.COPY_DST);
+    for (const range of geometry.values()) {
+      if (range.vertexBytes) device.queue.writeBuffer(vertexArena, range.vertexOffset, range.positions);
+      if (range.indexBytes) device.queue.writeBuffer(indexArena, range.indexOffset, range.indices);
+      delete range.positions;
+      delete range.indices;
+    }
+    for (const group of world.groups) {
       groupInt[group.id * stride / 4] = resident ? group.start : 0;
-      groupFloat.set(materialColor(group.materialId), group.id * stride / 4 + 4);
+      groupFloat.set((workload.material ?? materialColor)(group.materialId), group.id * stride / 4 + 4);
     }
     device.queue.writeBuffer(matrices, 0, world.matrices);
     device.queue.writeBuffer(uniforms, 0, groupData);
@@ -86,6 +125,10 @@ export async function makeNative(canvas, world, mode, workload) {
     if (!context) throw new Error('Canvas WebGPU context unavailable');
     const format = navigator.gpu.getPreferredCanvasFormat();
     context.configure({ device, format, alphaMode: 'opaque' });
+    if (workload.terrain) {
+      terrain = await createResidentTerrain(device, format, renderUniform);
+      terrain.stage(workload.terrain);
+    }
     const diagnosticTexture = workload.audit ? device.createTexture({
       label: 'diagnostic raster target', size: [canvas.width, canvas.height], format,
       usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC,
@@ -100,8 +143,9 @@ export async function makeNative(canvas, world, mode, workload) {
     const depthCompare = 'less-equal';
     const pipeline = await device.createRenderPipelineAsync({
       layout: 'auto',
-      vertex: { module, entryPoint: 'drawVertex',
-        buffers: [{ arrayStride: 12, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] }] },
+      vertex: { module, entryPoint: compactVertices ? 'drawCompactVertex' : 'drawVertex',
+        buffers: [{ arrayStride: compactVertices ? 8 : 12, attributes: [{ shaderLocation: 0, offset: 0,
+          format: compactVertices ? 'float16x4' : 'float32x3' }] }] },
       fragment: { module, entryPoint: 'drawFragment', targets: [{ format }] },
       primitive: { topology: 'triangle-list', cullMode: 'none' },
       depthStencil: { format: 'depth24plus', depthWriteEnabled: true, depthCompare },
@@ -119,13 +163,17 @@ export async function makeNative(canvas, world, mode, workload) {
     }));
 
     let args, visibleGPU, boundGPU, groupGPU, overflow, stage, scope, reset, compact, computeBind;
+    let animate, animationBind, animationFrame, animationReadback;
+    const animationParams = new ArrayBuffer(16);
+    const animationFloats = new Float32Array(animationParams);
+    const animationInts = new Uint32Array(animationParams);
     const templateArgs = new Uint32Array(groups * 5);
     const groupShape = new Uint32Array(groups * 4);
-    const normalCaps = world.groups.map(group => group.count);
+    const normalCaps = world.groups.map(group => group.capacity ?? group.count);
     const capacities = normalCaps.map((size, id) => workload.capacityTest && id === 0 ? Math.max(0, Math.min(7, size - 1)) : size);
     for (const group of world.groups) {
       templateArgs[group.id * 5] = geometry.get(group.geometryId).indexCount;
-      groupShape.set([group.start, capacities[group.id], group.count, 0], group.id * 4);
+      groupShape.set([group.start, capacities[group.id], group.count, group.distantGroup === undefined ? 0 : group.distantGroup + 1], group.id * 4);
     }
     const boundsPacket = new ArrayBuffer(compute ? count * sphereBytes : 0);
     const boundFloat = new Float32Array(boundsPacket);
@@ -142,14 +190,14 @@ export async function makeNative(canvas, world, mode, workload) {
       }
     }
 
-    const readbackLength = count * 4 + groups * argBytes + 4;
+    const readbackLength = slots * 4 + groups * argBytes + 4;
     if (compute) {
       if (Math.ceil(count / 64) > device.limits.maxComputeWorkgroupsPerDimension) throw new RangeError('Compaction dispatch exceeds limits');
-      scope = allocator('cull-uniform', 112, usage.UNIFORM | usage.COPY_DST);
+      scope = allocator('cull-uniform', 128, usage.UNIFORM | usage.COPY_DST);
       boundGPU = allocator('sphere-bounds', count * sphereBytes, usage.STORAGE | usage.COPY_DST);
       groupGPU = allocator('cull-groups', groups * 16, usage.STORAGE | usage.COPY_DST);
       args = allocator('indirect-arguments', groups * argBytes, usage.STORAGE | usage.INDIRECT | usage.COPY_DST | usage.COPY_SRC);
-      visibleGPU = resident ? rendererIDs : allocator('compute-visible-indices', count * 4, usage.STORAGE | usage.COPY_SRC);
+      visibleGPU = resident ? rendererIDs : allocator('compute-visible-indices', slots * 4, usage.STORAGE | usage.COPY_SRC);
       overflow = allocator('overflow-counter', 4, usage.STORAGE | usage.COPY_SRC);
       if (!resident || workload.audit) stage = allocator(resident ? 'diagnostic-visibility-readback' : 'visible-list-readback',
         readbackLength, usage.COPY_DST | usage.MAP_READ);
@@ -169,6 +217,28 @@ export async function makeNative(canvas, world, mode, workload) {
       })));
       computeBind = device.createBindGroup({ layout: computeLayout,
         entries: [scope, boundGPU, groupGPU, args, visibleGPU, overflow].map((buffer, i) => entry(i, buffer)) });
+      if (gpuMotion) {
+        if (world.span !== 0) throw new RangeError('GPU motion requires an immutable base instance table');
+        const baseTransforms = allocator('base-transforms', count * 64, usage.STORAGE | usage.COPY_DST);
+        const baseBounds = allocator('base-bounds', count * sphereBytes, usage.STORAGE | usage.COPY_DST);
+        const parents = allocator('animation-parents', world.articulation ? count * 4 : 4, usage.STORAGE | usage.COPY_DST);
+        const joints = allocator('animation-joints', world.articulation ? count * 16 : 16, usage.STORAGE | usage.COPY_DST);
+        animationFrame = allocator('animation-frame', 16, usage.UNIFORM | usage.COPY_DST);
+        device.queue.writeBuffer(baseTransforms, 0, world.matrices);
+        device.queue.writeBuffer(baseBounds, 0, boundsPacket);
+        animationInts[1] = count;
+        animationFloats[2] = workload.gpuMotion.amplitude;
+        if (world.articulation) {
+          animationInts[3] = 1;
+          device.queue.writeBuffer(parents, 0, world.articulation.parents);
+          device.queue.writeBuffer(joints, 0, world.articulation.joints);
+          if (workload.audit) animationReadback = allocator('diagnostic-articulation', count * 64, usage.COPY_DST | usage.MAP_READ);
+        }
+        animate = await device.createComputePipelineAsync({ layout: 'auto',
+          compute: { module: device.createShaderModule({ code: animationSource }), entryPoint: 'animate' } });
+        animationBind = device.createBindGroup({ layout: animate.getBindGroupLayout(0),
+          entries: [animationFrame, baseTransforms, baseBounds, matrices, boundGPU, parents, joints].map((buffer, i) => entry(i, buffer)) });
+      }
     }
     const validation = await device.popErrorScope();
     if (validation) throw new Error(validation.message);
@@ -176,8 +246,9 @@ export async function makeNative(canvas, world, mode, workload) {
 
     const cameraPackets = new Float32Array(20);
     const workParams = new Uint32Array(cameraPackets.buffer, 64);
-    const cullPacket = new Float32Array(28);
-    new Uint32Array(cullPacket.buffer, 96).set([count, groups, 0, 0]);
+    const cullPacket = new Float32Array(32);
+    new Uint32Array(cullPacket.buffer, 96, 4).set([count, groups, 0, 0]);
+    cullPacket[31] = workload.lodDistance ?? 0;
     const dense = new Uint32Array(count);
     const offsets = new Uint32Array(groups);
     const cpuCull = createCpuCull(world, world.chunks);
@@ -190,6 +261,13 @@ export async function makeNative(canvas, world, mode, workload) {
     }
 
     function encodeCompute(encoder) {
+      if (animate) {
+        const animation = encoder.beginComputePass({ label: 'update resident transforms and culling bounds' });
+        animation.setPipeline(animate);
+        animation.setBindGroup(0, animationBind);
+        animation.dispatchWorkgroups(Math.ceil(count / 64));
+        animation.end();
+      }
       const clear = encoder.beginComputePass({ label: 'reset draw counts', timestampWrites: timestamps(0, 1) });
       clear.setPipeline(reset);
       clear.setBindGroup(0, computeBind);
@@ -203,9 +281,9 @@ export async function makeNative(canvas, world, mode, workload) {
     }
 
     function encodeCopy(encoder) {
-      encoder.copyBufferToBuffer(visibleGPU, 0, stage, 0, count * 4);
-      encoder.copyBufferToBuffer(args, 0, stage, count * 4, groups * argBytes);
-      encoder.copyBufferToBuffer(overflow, 0, stage, count * 4 + groups * argBytes, 4);
+      encoder.copyBufferToBuffer(visibleGPU, 0, stage, 0, slots * 4);
+      encoder.copyBufferToBuffer(args, 0, stage, slots * 4, groups * argBytes);
+      encoder.copyBufferToBuffer(overflow, 0, stage, slots * 4 + groups * argBytes, 4);
     }
 
     async function readVisibility() {
@@ -214,8 +292,8 @@ export async function makeNative(canvas, world, mode, workload) {
       const mapWaitMs = now() - requestedAt;
       try {
         const words = new Uint32Array(stage.getMappedRange());
-        const indices = words.slice(0, count);
-        const argumentsWords = words.slice(count, -1);
+        const indices = words.slice(0, slots);
+        const argumentsWords = words.slice(slots, -1);
         const counts = Uint32Array.from(world.groups, group => argumentsWords[group.id * 5 + 1]);
         for (const group of world.groups) {
           const index = group.id * 5;
@@ -249,6 +327,11 @@ export async function makeNative(canvas, world, mode, workload) {
       cameraPackets.set(camera.matrix);
       workParams[0] = workload.gpuStress ?? 0;
       device.queue.writeBuffer(renderUniform, 0, cameraPackets);
+      if (animate) {
+        animationFloats[0] = options.seconds ?? 0;
+        device.queue.writeBuffer(animationFrame, 0, animationParams);
+        uploadBytes += animationParams.byteLength;
+      }
       if (world.span) {
         device.queue.writeBuffer(matrices, 0, world.matrices, 0, world.span * 16);
         uploadBytes += world.span * 64;
@@ -262,8 +345,9 @@ export async function makeNative(canvas, world, mode, workload) {
       if (compute) {
         const uploadAt = now();
         cullPacket.set(camera.planes);
+        if (workload.lodDistance) cullPacket.set(camera.eye, 28);
         device.queue.writeBuffer(scope, 0, cullPacket);
-        uploadBytes += 112;
+        uploadBytes += cullPacket.byteLength;
         encoder = device.createCommandEncoder();
         encodeCompute(encoder);
         if (!resident) encodeCopy(encoder);
@@ -297,6 +381,8 @@ export async function makeNative(canvas, world, mode, workload) {
       const packUploadMs = visibility ? now() - packStart : null;
       const renderStart = now();
       encoder ??= device.createCommandEncoder();
+      const terrainPreparation = terrain?.prepare(encoder);
+      uploadBytes += terrainPreparation?.uploaded ?? 0;
       const target = options.audit ? diagnosticTexture : context.getCurrentTexture();
       const pass = encoder.beginRenderPass({
         colorAttachments: [{ view: target.createView(), loadOp: 'clear', storeOp: 'store',
@@ -311,13 +397,15 @@ export async function makeNative(canvas, world, mode, workload) {
         const amount = visibility?.counts[group.id];
         if (!resident && amount === 0) continue;
         const mesh = geometry.get(group.geometryId);
-        pass.setVertexBuffer(0, mesh.vertices);
-        pass.setIndexBuffer(mesh.elements, 'uint32');
+        if (!mesh.indexCount) continue;
+        pass.setVertexBuffer(0, vertexArena, mesh.vertexOffset, mesh.vertexBytes);
+        pass.setIndexBuffer(indexArena, mesh.indexFormat, mesh.indexOffset, mesh.indexBytes);
         pass.setBindGroup(1, groupBinds[group.id]);
         if (resident) pass.drawIndexedIndirect(args, group.id * argBytes);
         else pass.drawIndexed(mesh.indexCount, amount, 0, 0, offsets[group.id]);
         drawCalls++;
       }
+      const terrainDraws = terrain?.draw(pass) ?? 0;
       pass.setPipeline(marker);
       pass.setViewport(options.marker ? 28 : 10, 10, 8, 8, 0, 1);
       pass.draw(3);
@@ -325,6 +413,7 @@ export async function makeNative(canvas, world, mode, workload) {
       if (options.audit) {
         encoder.copyTextureToBuffer({ texture: target }, { buffer: pixels, bytesPerRow }, [canvas.width, canvas.height]);
         if (resident) encodeCopy(encoder);
+        if (animationReadback) encoder.copyBufferToBuffer(matrices, 0, animationReadback, 0, count * 64);
       }
       if (timerSet) {
         const from = compute ? 0 : 4;
@@ -343,7 +432,9 @@ export async function makeNative(canvas, world, mode, workload) {
         token, enteredAt: start, submitAt, renderEncodeMs: renderEncodedAt - renderStart, renderSubmitMs: submitAt - renderEncodedAt,
         wallToSubmitMs: submitAt - start, cpuWorkMs: submitAt - start - (mapWaitMs ?? 0),
         cpuCullMs, computeEncodeMs, computeSubmitMs, packUploadMs, stageReadMs, mapWaitMs, readbackHostMs, submissions, uploadBytes,
-        readbackBytes: stageReadBytes, drawCalls, indirectDrawCalls: resident ? drawCalls : 0, dispatches: compute ? 2 : 0,
+        readbackBytes: stageReadBytes, drawCalls: drawCalls + terrainDraws, terrainDraws,
+        indirectDrawCalls: (resident ? drawCalls : 0) + terrainDraws,
+        dispatches: (animate ? 3 : compute ? 2 : 0) + (terrainPreparation?.dispatches ?? 0),
         visibleCount: resident ? null : compacted, tested: visibility?.tested ?? null, skipped: visibility?.skipped ?? null,
       };
       if (options.audit) {
@@ -355,6 +446,11 @@ export async function makeNative(canvas, world, mode, workload) {
           timed.pixelHash = Array.from(hash, byte => byte.toString(16).padStart(2, '0')).join('');
         } finally { pixels.unmap(); }
         timed.auditVisibility = visibility;
+        if (animationReadback) {
+          await animationReadback.mapAsync(GPUMapMode.READ);
+          try { timed.auditTransforms = new Float32Array(animationReadback.getMappedRange()).slice(); }
+          finally { animationReadback.unmap(); }
+        }
       }
       if (timerSet) {
         await timerRead.mapAsync(GPUMapMode.READ);
@@ -372,6 +468,11 @@ export async function makeNative(canvas, world, mode, workload) {
     const limits = Object.fromEntries(['maxBufferSize', 'maxStorageBufferBindingSize', 'maxComputeWorkgroupsPerDimension',
       'minUniformBufferOffsetAlignment', 'maxTextureDimension2D'].map(key => [key, device.limits[key]]));
     return { outcome: 'ready', device, lost, frame, close, errors, memory, identity, limits, timestampsSupported,
+      stageTerrain(updates) {
+        if (!terrain) throw new Error('Resident terrain was not configured');
+        terrain.stage(updates);
+        memory.terrainBytes = terrain.bytes;
+      },
       features: [...adapter.features].sort(), mode, setup: { adapterMs: acquiredAt - started, deviceMs: deviceAt - acquiredAt,
         resourcesAndPipelinesMs: readyAt - deviceAt, totalMs: readyAt - started }, invalidate() { generation.next(); }, };
   } catch (error) {
