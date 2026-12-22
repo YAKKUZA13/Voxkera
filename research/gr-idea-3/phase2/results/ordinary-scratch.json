@@ -1,0 +1,16 @@
+{
+  "edits": [
+    {
+      "first": 83,
+      "last": 83,
+      "code": "  const [x, y, z] = bounds.size;\n  const scratch = sparse ? undefined : (options.scratch ?? createGreedyScratch())(Math.max(x! * y!, y! * z!, z! * x!), profile);"
+    },
+    {
+      "first": 89,
+      "last": 89,
+      "code": "      const { keys, levels } = scratch!;"
+    }
+  ],
+  "metric": "median",
+  "minimumPercent": 1
+}

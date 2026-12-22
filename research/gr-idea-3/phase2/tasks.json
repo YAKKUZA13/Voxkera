@@ -1,0 +1,12 @@
+[
+  ["hybrid",64,96,"Use the existing hybridField instead of mapField as default for internal meshGreedy. Preserve explicit overrides. Positive control."],
+  ["brightness",250,289,"Remove the temporary brightness array from emitQuad by accumulating the two diagonal sums. Preserve the exact comparison."],
+  ["mask",131,184,"Optimize clearing of consumed single-cell rectangles in the dense mask, retaining fill for larger spans."],
+  ["ao",118,131,"Skip diagonal lookups in faceLevels when both incident edges already occlude a corner. Preserve all packed bits."],
+  ["sparse",185,245,"Avoid allocating the temporary point array for every sparse voxel. Retain rounding and arbitrary axis order."],
+  ["scratch",34,96,"Reuse the largest scratch across axes by reserving the largest plane once before the dense loop. Preserve sparse behavior."],
+  ["empty",131,184,"Replace boolean coercion in the neighbor equality check with direct undefined tests."],
+  ["offset",131,184,"Avoid division and modulo for every non-empty cell in dense merge traversal, preserving row-major traversal."],
+  ["normals",250,289,"Hoist normal axis selection outside the corner loop while keeping exactly four normal triples and preserving GeometryWriter push arity."],
+  ["negative",131,184,"Negative performance control: deliberately duplicate both neighbor reads for each mask cell, checking equality and throwing on inconsistency. Keep geometry unchanged."]
+]

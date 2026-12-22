@@ -1,0 +1,12 @@
+[
+  {
+    "id": "hybrid-lookup",
+    "before": "(options.field ?? mapField)(voxels, bounds)",
+    "after": "(options.field ?? hybridField)(voxels, bounds)"
+  },
+  {
+    "id": "explicit-empty",
+    "before": "Boolean(lo) === Boolean(hi)",
+    "after": "(lo === undefined) === (hi === undefined)"
+  }
+]

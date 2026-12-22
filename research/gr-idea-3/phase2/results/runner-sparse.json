@@ -1,0 +1,9 @@
+{
+  "edits": [
+    {
+      "first": 191,
+      "last": 192,
+      "code": "    const x = Math.round(voxel.x), y = Math.round(voxel.y), z = Math.round(voxel.z);\n    const own = sweep.axis === 0 ? x : sweep.axis === 1 ? y : z;\n    const u = ua === 0 ? x : ua === 1 ? y : z;\n    const v = va === 0 ? x : va === 1 ? y : z;"
+    }
+  ]
+}

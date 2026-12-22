@@ -1,0 +1,19 @@
+{
+  "edits": [
+    {
+      "first": 264,
+      "last": 264,
+      "code": "  let diagonal02 = 0, diagonal13 = 0;"
+    },
+    {
+      "first": 279,
+      "last": 279,
+      "code": "    if (corner & 1) diagonal13 += factor;\n    else diagonal02 += factor;"
+    },
+    {
+      "first": 283,
+      "last": 283,
+      "code": "  const corners = diagonal02 > diagonal13 ? alternateTriangles : defaultTriangles;"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "edits": [
+    {
+      "first": 125,
+      "last": 128,
+      "code": "  return (left && down ? 0 : shade(left, down, get(layer, u - 1, v - 1) !== undefined)) |\n    (right && down ? 0 : shade(right, down, get(layer, u + 1, v - 1) !== undefined)) << 2 |\n    (right && up ? 0 : shade(right, up, get(layer, u + 1, v + 1) !== undefined)) << 4 |\n    (left && up ? 0 : shade(left, up, get(layer, u - 1, v + 1) !== undefined)) << 6;"
+    }
+  ]
+}

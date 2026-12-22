@@ -1,0 +1,9 @@
+{
+  "edits": [
+    {
+      "first": 140,
+      "last": 140,
+      "code": "      const lo = get(layer - 1, u, v), hi = get(layer, u, v);\n      const lo2 = get(layer - 1, u, v), hi2 = get(layer, u, v);\n      if (lo !== lo2 || hi !== hi2) throw new Error('Inconsistent neighbor reads');"
+    }
+  ]
+}
