@@ -1,4 +1,4 @@
-﻿# GR-IDEA-8 — генерация геометрии в общих GPU-буферах
+# GR-IDEA-8 — генерация геометрии в общих GPU-буферах
 
 **Решение — оставить эксперимент изолированным.** Здесь p95 улучшился на 8–10% в двух процессах относительно scalar при идентичном результате. Общую гипотезу о выигрыше именно от сокращения передач и эффект в Studio оставляем открытыми. Время проходов GPU и объём выделенных буферов выросли, оба исходных алгоритма уже обходились без обратного чтения геометрии.
 
@@ -50,18 +50,17 @@ GPU time берётся из timestamp-query от начала первого п
 
 ## Воспроизведение
 
-Команды PowerShell из корня изолированного worktree. Контейнер gr8-a со смонтированным корнем /work и готовыми зависимостями Linux. Вне этого окружения нужны зависимости репозитория в Linux, Playwright на Windows и установленный Edge. Каждый запуск пишет отдельный UTC JSONL в игнорируемый каталог `research/gr-idea-8/out`. Неполные файлы отбрасываются анализатором. В журнале сохраняются все прогревы, заголовок с идентификаторами входов, проверки до и после и маркер завершения.
+Команды PowerShell из корня изолированного worktree. Контейнер gr8-a со смонтированным корнем /work и готовыми зависимостями Linux. Вне этого окружения нужны зависимости репозитория в Linux, Playwright на Windows и установленный Edge. Каждый запуск пишет отдельный UTC JSONL в игнорируемый каталог `research/gr-idea-8-a/out`. Неполные файлы отбрасываются анализатором. В журнале сохраняются все прогревы, заголовок с идентификаторами входов, проверки до и после и маркер завершения.
 
 ```powershell
 docker exec gr8-a npm run build -w @voxkera/engine-recipe
-docker exec gr8-a node research/gr-idea-8/build.mjs
-$env:NODE_PATH=(Resolve-Path ../../stage-i/game/node_modules).Path
-node research/gr-idea-8/run.cjs 8 scalar
-node research/gr-idea-8/run.cjs 8 scalar
-node research/gr-idea-8/run.cjs 8 prepared
-$logs = Get-ChildItem research/gr-idea-8/out/*.jsonl | Where-Object { (Get-Content -LiteralPath $_.FullName -Tail 1) -eq '{"complete":true}' } | Sort-Object Name | ForEach-Object { $_.FullName }
-node research/gr-idea-8/stats.mjs @logs
+docker exec gr8-a node research/gr-idea-8-a/build.mjs
+$env:NODE_PATH=(Resolve-Path node_modules).Path
+node research/gr-idea-8-a/run.cjs 8 scalar
+node research/gr-idea-8-a/run.cjs 8 scalar
+node research/gr-idea-8-a/run.cjs 8 prepared
+$logs = Get-ChildItem research/gr-idea-8-a/out/*.jsonl | Where-Object { (Get-Content -LiteralPath $_.FullName -Tail 1) -eq '{"complete":true}' } | Sort-Object Name | ForEach-Object { $_.FullName }
+node research/gr-idea-8-a/stats.mjs @logs
 ```
 
 Анализатор выводит p50, p95 и максимум. В первой серии использована предыдущая сборка эксперимента. Финальные команды повторяют обе серии с актуальными защитными проверками. `out/smoke-attempts.txt` описывает ошибки запуска, исправленные до сбора результатов. Тестировать отдельно от других GPU-нагрузок.
-

@@ -8,7 +8,7 @@ const common = {bundle:true, write:false, alias}
 const fixture = await build({...common, entryPoints:['scripts/benchmark-models.mjs'], platform:'node', format:'esm'})
 const {modelFixtures} = await import('data:text/javascript;base64,'+Buffer.from(fixture.outputFiles[0].contents).toString('base64'))
 const {sourceHash, variants} = modelFixtures(readFileSync('examples/character/public/characters/black-gold-knight.json'),16)
-const browser = await build({...common,entryPoints:['research/gr-idea-8/experiment.js'],plugins:[{
+const browser = await build({...common,entryPoints:['research/gr-idea-8-b/experiment.js'],plugins:[{
   name:'expose-rectangle-visitor',
   setup(b) {
     b.onLoad({filter:/voxel-greedy\.ts$/}, ({path})=>({

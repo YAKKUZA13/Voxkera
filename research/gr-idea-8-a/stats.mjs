@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const oracle=JSON.parse(fs.readFileSync(new URL('./out/oracle.json',import.meta.url)))
-const input=JSON.parse(fs.readFileSync(new URL('./out/input.json',import.meta.url)))
+const oracle=JSON.parse(fs.readFileSync(new URL('./evidence/oracle.json',import.meta.url)))
+const input=JSON.parse(fs.readFileSync(new URL('./evidence/input.json',import.meta.url)))
 const q=(xs,f=.95)=>[...xs].sort((a,b)=>a-b)[Math.ceil(xs.length*f)-1]
 let seed
 const rand=n=>Math.floor(n*((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32))

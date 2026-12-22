@@ -1,4 +1,4 @@
-# GR-IDEA-8 вЂ” GPU expansion of greedy rectangles
+# GR-IDEA-8 — GPU expansion of greedy rectangles
 
 Research only, revision `b486ed13b0d0f4cce38aa8b1f02b9b0459469343`. No engine changes or solver.
 
@@ -9,11 +9,11 @@ container named gr8-b mounted at /work, Windows host with Node, Edge and Playwri
 PowerShell commands for the pilot (choose a fresh raw filename on repeats).
 
 ```powershell
-docker exec gr8-b node research/gr-idea-8/build.mjs
+docker exec gr8-b node research/gr-idea-8-b/build.mjs
 docker cp gr8-b:/tmp/bundle.json "$env:TEMP/gr8-b-bundle.json"
-$env:NODE_PATH=(Resolve-Path ../../stage-i/game/node_modules).Path
-node research/gr-idea-8/run.cjs "$env:TEMP/gr8-b-bundle.json" "$env:TEMP/gr8-b-3.json" 3
-node research/gr-idea-8/analyze.cjs "$env:TEMP/gr8-b-3.json"
+$env:NODE_PATH=(Resolve-Path node_modules).Path
+node research/gr-idea-8-b/run.cjs "$env:TEMP/gr8-b-bundle.json" "$env:TEMP/gr8-b-3.json" 3
+node research/gr-idea-8-b/analyze.cjs "$env:TEMP/gr8-b-3.json"
 ```
 
 Outside this workspace set NODE_PATH to the host node_modules containing Playwright.
@@ -134,4 +134,3 @@ Median CPU meshing changed from 226.1 to 214.8 ms, encoding from 5.4 to
 The main observed change is CPU work. No causal claim about synchronization
 alone is warranted. Next isolate one packed CPU upload with identical material
 rendering, then repeat across independent browser sessions and devices.
-
