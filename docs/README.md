@@ -35,6 +35,8 @@ Start with the [root README](../README.md#quick-start) to install the published 
 
 ## Package guides
 
+[![voxel-babylon depends on voxel-core and engine-recipe. voxel-core also depends on engine-recipe. scene-babylon uses engine-scene. engine-terrain is independent.](media/package-dependencies.svg)](media/package-dependencies.svg)
+
 - [engine-recipe](../packages/engine-recipe/README.md): recipe and character validation.
 - [engine-terrain](../packages/engine-terrain/README.md): grid transforms, heights and navigation.
 - [engine-scene](../packages/engine-scene/README.md): scene contracts and deterministic composition.

@@ -49,6 +49,8 @@ The Babylon adapters currently require **Babylon.js 7.54.3**. With TypeScript 6,
 
 ## Packages
 
+[![The voxel-babylon adapter uses voxel-core and engine-recipe. The scene-babylon adapter uses engine-scene. All four TypeScript packages work without a renderer.](docs/media/package-layers.svg)](docs/media/package-layers.svg)
+
 | Package | What it provides | Runtime |
 | --- | --- | --- |
 | [@voxkera/engine-recipe](https://www.npmjs.com/package/@voxkera/engine-recipe) | Recipe compilation, character schemas and validation | Renderer independent |
