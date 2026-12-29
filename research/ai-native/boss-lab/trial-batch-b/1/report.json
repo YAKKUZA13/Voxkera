@@ -1,0 +1,107 @@
+{
+  "file": "5-astra/first.json",
+  "browser": "141.0.7390.37",
+  "sha256": "303929646e8f6042716e8f568d21af23502b6463f9c00eb6ecf649c4ab5e3fa9",
+  "id": "othryne-spindle-widow",
+  "metrics": {
+    "parts": 128,
+    "voxels": 65060,
+    "candidateCells": 177293,
+    "meshingCells": 214993
+  },
+  "shapes": 4506,
+  "preview": {
+    "size": [
+      1.8,
+      3,
+      1.1513513513513514
+    ],
+    "restFloor": 0,
+    "motion": {
+      "idle": {
+        "minFloorPct": 0,
+        "maxFloorPct": 0.866,
+        "changedParts": 27
+      },
+      "walk": {
+        "minFloorPct": -0.948,
+        "maxFloorPct": 1.081,
+        "changedParts": 43
+      },
+      "hurt": {
+        "minFloorPct": -0.179,
+        "maxFloorPct": 1.037,
+        "changedParts": 15
+      },
+      "die": {
+        "minFloorPct": -4.346,
+        "maxFloorPct": 4.78,
+        "changedParts": 46
+      },
+      "boss-slam": {
+        "minFloorPct": -1.478,
+        "maxFloorPct": 2.984,
+        "changedParts": 41
+      },
+      "boss-sweep": {
+        "minFloorPct": 0,
+        "maxFloorPct": 1.943,
+        "changedParts": 41
+      },
+      "boss-ring": {
+        "minFloorPct": -0.425,
+        "maxFloorPct": 3.383,
+        "changedParts": 43
+      },
+      "boss-channel": {
+        "minFloorPct": 0,
+        "maxFloorPct": 3.803,
+        "changedParts": 45
+      }
+    }
+  },
+  "combat": {
+    "role": "frost-warden",
+    "seed": 42,
+    "revision": "aeb5fcb4af94db8a",
+    "clip": "boss-slam",
+    "poseDelta": 9.663888888888891,
+    "damage": [
+      {
+        "kind": "DamageDealt",
+        "tick": 20,
+        "sourceId": "player",
+        "targetId": "boss",
+        "actionInstanceId": "player:1",
+        "amount": 12.803225806451616,
+        "toShield": 12.803225806451616,
+        "toHp": 0,
+        "critical": false,
+        "damageTypes": [
+          "physical"
+        ]
+      },
+      {
+        "kind": "DamageDealt",
+        "tick": 96,
+        "sourceId": "boss",
+        "targetId": "player",
+        "actionInstanceId": "boss:1",
+        "amount": 24.439999999999998,
+        "toShield": 0,
+        "toHp": 24.439999999999998,
+        "critical": false,
+        "damageTypes": [
+          "cold"
+        ]
+      }
+    ],
+    "remaining": {
+      "instances": 0,
+      "meshes": 0,
+      "materials": 0,
+      "nodes": 0
+    }
+  },
+  "ok": true
+}

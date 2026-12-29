@@ -1,0 +1,15 @@
+{
+  "kind": "character-design",
+  "formatVersion": 1,
+  "id": "ember-harrier",
+  "palette": { "shadow": "#1a1627", "armor": "#3b475f", "cloth": "#7b2822", "trim": "#be7b33", "light": "#e75723" },
+  "torso": [[20, 8, 6], [35, 5, 4], [50, 12, 6], [56, 9, 5]],
+  "coreY": 36,
+  "helm": { "radius": 5, "crown": 4, "halo": 8 },
+  "limbs": [
+    { "id": "plume", "kind": "blade", "pair": true, "radius": 2, "path": [[8, 48, -3], [23, 54, -7], [31, 78, -7]] },
+    { "id": "talon", "kind": "arm", "pair": true, "radius": 2, "path": [[10, 49, 2], [22, 33, 4], [29, 41, 6]], "weapon": { "kind": "sword", "reach": 18, "lean": 7 } },
+    { "id": "spur", "kind": "stilt", "pair": true, "radius": 3, "path": [[5, 21, 0], [13, 12, 1], [15, 0, 2]] }
+  ],
+  "features": ["Paired copper feathers", "Single sword", "Hollow waist between wide shoulders and talons"]
+}

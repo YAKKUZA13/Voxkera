@@ -1,0 +1,224 @@
+{
+  "kind": "character-design",
+  "formatVersion": 2,
+  "base": {
+    "kind": "character-design",
+    "formatVersion": 1,
+    "id": "Luna5IronWidowRev4",
+    "palette": {
+      "shadow": "#17171D",
+      "armor": "#41434A",
+      "cloth": "#33222D",
+      "trim": "#87858A",
+      "light": "#B84F65"
+    },
+    "torso": [
+      [
+        44,
+        6,
+        6
+      ],
+      [
+        52,
+        8,
+        7
+      ],
+      [
+        64,
+        7,
+        7
+      ],
+      [
+        77,
+        5,
+        6
+      ],
+      [
+        84,
+        5,
+        5
+      ]
+    ],
+    "coreY": 67,
+    "helm": {
+      "radius": 6,
+      "crown": 10,
+      "halo": 0
+    },
+    "robe": {
+      "hemY": 29,
+      "width": 6,
+      "depth": 7,
+      "folds": 4
+    },
+    "limbs": [
+      {
+        "id": "upper-arch",
+        "kind": "stilt",
+        "pair": true,
+        "path": [
+          [
+            8,
+            75,
+            -9
+          ],
+          [
+            18,
+            91,
+            -14
+          ],
+          [
+            28,
+            121,
+            -15
+          ],
+          [
+            31,
+            158,
+            -15
+          ]
+        ],
+        "radius": 2
+      },
+      {
+        "id": "high-sweep",
+        "kind": "stilt",
+        "pair": true,
+        "path": [
+          [
+            13,
+            70,
+            15
+          ],
+          [
+            28,
+            80,
+            18
+          ],
+          [
+            39,
+            92,
+            18
+          ],
+          [
+            46,
+            87,
+            18
+          ]
+        ],
+        "radius": 2
+      },
+      {
+        "id": "lower-sweep",
+        "kind": "stilt",
+        "pair": true,
+        "path": [
+          [
+            9,
+            60,
+            9
+          ],
+          [
+            18,
+            51,
+            16
+          ],
+          [
+            29,
+            37,
+            17
+          ],
+          [
+            33,
+            19,
+            17
+          ]
+        ],
+        "radius": 2
+      },
+      {
+        "id": "rear-brace",
+        "kind": "stilt",
+        "pair": true,
+        "path": [
+          [
+            8,
+            54,
+            -15
+          ],
+          [
+            18,
+            35,
+            -20
+          ],
+          [
+            24,
+            18,
+            -20
+          ],
+          [
+            26,
+            5,
+            -20
+          ]
+        ],
+        "radius": 2
+      }
+    ],
+    "features": [
+      "A sealed, crown-crested helm makes the queen read as armored from head to foot.",
+      "Four mirrored stilt pairs build an eight-legged spider frame around the narrow central body.",
+      "High arched outer legs, separated mid-level supports, and low braces leave visible windows around the queen.",
+      "A muted wine mantle, steel edge accents, and a small rose-red core punctuate the charcoal silhouette."
+    ]
+  },
+  "geometry": [
+    {
+      "kind": "scythe",
+      "part": "limb_upper-arch_a_3",
+      "pair": true,
+      "reach": 37,
+      "sweep": 3,
+      "bend": -3,
+      "width": 7,
+      "thickness": 4,
+      "accent": "edge"
+    },
+    {
+      "kind": "scythe",
+      "part": "limb_upper-arch_a_3",
+      "pair": true,
+      "offset": [
+        1,
+        12,
+        0
+      ],
+      "axis": "right",
+      "reach": 13,
+      "sweep": 0,
+      "bend": 6,
+      "width": 4,
+      "thickness": 3,
+      "accent": "edge"
+    },
+    {
+      "kind": "claw",
+      "part": "limb_upper-arch_a_3",
+      "pair": true,
+      "offset": [
+        -2,
+        0,
+        0
+      ],
+      "reach": 22,
+      "bend": -10,
+      "width": 6,
+      "thickness": 3,
+      "accent": "trim"
+    }
+  ],
+  "detail": {
+    "profile": "rich",
+    "silhouette": 0
+  }
+}

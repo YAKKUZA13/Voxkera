@@ -1,0 +1,20 @@
+{
+  "source": "Manual annotation of artifacts/boss-lab/refs/5.jpg (SHA-256 4b07b63de8ec4bc5d2434abd4960e298fbb8700e4fe8eeed4e4afe3d1b88f893). Upper scythes widen to a dark web below the tips, left x≈310–580 at y≈300, right x≈1260–1540, height ≈3170 px. Allow a narrower arc under foreshortening and taper, 3–5% of ~200 px combat height. Measure the weaker of both arena blades in px/row.",
+  "feature": "Видны ли оба верхних лезвия на дистанции и сохраняется ли просвет при ударе?",
+  "metric": "minimum",
+  "regions": [
+    {"view":"arena","box":[504,118,532,170]},
+    {"view":"arena","box":[568,140,590,178]}
+  ],
+  "range":[6,10],
+  "minGain":1,
+  "edit":{"limb":"upper-arch","steps":[1,2,3]},
+  "guards":[
+    {"view":"front","box":[150,90,490,206],"range":[10,60]},
+    {"view":"side","box":[202,90,320,206],"range":[5,33]},
+    {"view":"quarter","box":[150,90,430,206],"range":[10,70]},
+    {"view":"back","box":[150,90,490,206],"range":[10,60]},
+    {"view":"impact","box":[520,100,562,164],"range":[4,14]},
+    {"view":"impact","box":[602,120,640,174],"range":[3.8,14]}
+  ]
+}

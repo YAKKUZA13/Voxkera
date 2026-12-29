@@ -1,0 +1,1063 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "type": "string",
+      "const": "character-design"
+    },
+    "formatVersion": {
+      "type": "number",
+      "const": 2
+    },
+    "base": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "const": "character-design"
+        },
+        "formatVersion": {
+          "type": "number",
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_-]{0,63}$"
+        },
+        "palette": {
+          "type": "object",
+          "properties": {
+            "shadow": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "armor": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "cloth": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "trim": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            },
+            "light": {
+              "type": "string",
+              "pattern": "^#[0-9a-fA-F]{6}$"
+            }
+          },
+          "required": [
+            "shadow",
+            "armor",
+            "cloth",
+            "trim",
+            "light"
+          ],
+          "additionalProperties": false
+        },
+        "torso": {
+          "minItems": 2,
+          "maxItems": 9,
+          "type": "array",
+          "items": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 175
+              },
+              {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 22
+              },
+              {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 18
+              }
+            ],
+            "items": false,
+            "minItems": 3,
+            "maxItems": 3
+          }
+        },
+        "coreY": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 175
+        },
+        "helm": {
+          "type": "object",
+          "properties": {
+            "radius": {
+              "type": "integer",
+              "minimum": 4,
+              "maximum": 10
+            },
+            "crown": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 18
+            },
+            "halo": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 24
+            }
+          },
+          "required": [
+            "radius",
+            "crown",
+            "halo"
+          ],
+          "additionalProperties": false
+        },
+        "robe": {
+          "type": "object",
+          "properties": {
+            "hemY": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 150
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 3,
+              "maximum": 32
+            },
+            "depth": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 18
+            },
+            "folds": {
+              "type": "integer",
+              "minimum": 2,
+              "maximum": 10
+            }
+          },
+          "required": [
+            "hemY",
+            "width",
+            "depth",
+            "folds"
+          ],
+          "additionalProperties": false
+        },
+        "limbs": {
+          "minItems": 1,
+          "maxItems": 14,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,29}$"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "arm",
+                  "stilt",
+                  "blade",
+                  "ribbon"
+                ]
+              },
+              "pair": {
+                "type": "boolean"
+              },
+              "path": {
+                "minItems": 3,
+                "maxItems": 7,
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": -150,
+                      "maximum": 150
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 200
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": -80,
+                      "maximum": 80
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 3,
+                  "maxItems": 3
+                }
+              },
+              "radius": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 6
+              },
+              "weapon": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "staff",
+                      "sword",
+                      "axe",
+                      "spear"
+                    ]
+                  },
+                  "reach": {
+                    "type": "integer",
+                    "minimum": 12,
+                    "maximum": 65
+                  },
+                  "lean": {
+                    "type": "integer",
+                    "minimum": -35,
+                    "maximum": 35
+                  }
+                },
+                "required": [
+                  "kind",
+                  "reach",
+                  "lean"
+                ],
+                "additionalProperties": false
+              },
+              "opposite": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "staff",
+                      "sword",
+                      "axe",
+                      "spear"
+                    ]
+                  },
+                  "reach": {
+                    "type": "integer",
+                    "minimum": 12,
+                    "maximum": 65
+                  },
+                  "lean": {
+                    "type": "integer",
+                    "minimum": -35,
+                    "maximum": 35
+                  }
+                },
+                "required": [
+                  "kind",
+                  "reach",
+                  "lean"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "pair",
+              "path",
+              "radius"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "features": {
+          "minItems": 1,
+          "maxItems": 12,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 180
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "formatVersion",
+        "id",
+        "palette",
+        "torso",
+        "coreY",
+        "helm",
+        "limbs",
+        "features"
+      ],
+      "additionalProperties": false
+    },
+    "geometry": {
+      "maxItems": 32,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "scythe"
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^(torso|helm|robe|limb_[a-z][a-z0-9-]{0,29}_[ab]_([1-6]|gear))$"
+              },
+              "offset": {
+                "default": [
+                  0,
+                  0,
+                  0
+                ],
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pair": {
+                "default": false,
+                "type": "boolean"
+              },
+              "thickness": {
+                "default": 2,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "accent": {
+                "default": "edge",
+                "type": "string",
+                "enum": [
+                  "shadow",
+                  "armor",
+                  "cloth",
+                  "trim",
+                  "light",
+                  "lip",
+                  "edge",
+                  "patina",
+                  "fold",
+                  "flare",
+                  "steel"
+                ]
+              },
+              "axis": {
+                "default": "up",
+                "type": "string",
+                "enum": [
+                  "up",
+                  "down",
+                  "right",
+                  "left"
+                ]
+              },
+              "reach": {
+                "type": "integer",
+                "minimum": 6,
+                "maximum": 80
+              },
+              "sweep": {
+                "default": 0,
+                "type": "integer",
+                "minimum": -48,
+                "maximum": 48
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 24
+              },
+              "bend": {
+                "type": "integer",
+                "minimum": -24,
+                "maximum": 24
+              }
+            },
+            "required": [
+              "kind",
+              "part",
+              "reach",
+              "width",
+              "bend"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "claw"
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^(torso|helm|robe|limb_[a-z][a-z0-9-]{0,29}_[ab]_([1-6]|gear))$"
+              },
+              "offset": {
+                "default": [
+                  0,
+                  0,
+                  0
+                ],
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pair": {
+                "default": false,
+                "type": "boolean"
+              },
+              "thickness": {
+                "default": 2,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "accent": {
+                "default": "edge",
+                "type": "string",
+                "enum": [
+                  "shadow",
+                  "armor",
+                  "cloth",
+                  "trim",
+                  "light",
+                  "lip",
+                  "edge",
+                  "patina",
+                  "fold",
+                  "flare",
+                  "steel"
+                ]
+              },
+              "axis": {
+                "default": "down",
+                "type": "string",
+                "enum": [
+                  "up",
+                  "down",
+                  "right",
+                  "left"
+                ]
+              },
+              "reach": {
+                "type": "integer",
+                "minimum": 5,
+                "maximum": 48
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 12
+              },
+              "bend": {
+                "type": "integer",
+                "minimum": -24,
+                "maximum": 24
+              }
+            },
+            "required": [
+              "kind",
+              "part",
+              "reach",
+              "width",
+              "bend"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "pauldron"
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^(torso|helm|robe|limb_[a-z][a-z0-9-]{0,29}_[ab]_([1-6]|gear))$"
+              },
+              "offset": {
+                "default": [
+                  0,
+                  0,
+                  0
+                ],
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pair": {
+                "default": false,
+                "type": "boolean"
+              },
+              "thickness": {
+                "default": 6,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 18
+              },
+              "accent": {
+                "default": "edge",
+                "type": "string",
+                "enum": [
+                  "shadow",
+                  "armor",
+                  "cloth",
+                  "trim",
+                  "light",
+                  "lip",
+                  "edge",
+                  "patina",
+                  "fold",
+                  "flare",
+                  "steel"
+                ]
+              },
+              "radius": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 18
+              },
+              "rise": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 14
+              }
+            },
+            "required": [
+              "kind",
+              "part",
+              "radius",
+              "rise"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "armor"
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^(torso|helm|robe|limb_[a-z][a-z0-9-]{0,29}_[ab]_([1-6]|gear))$"
+              },
+              "offset": {
+                "default": [
+                  0,
+                  0,
+                  0
+                ],
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pair": {
+                "default": false,
+                "type": "boolean"
+              },
+              "thickness": {
+                "default": 2,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "accent": {
+                "default": "edge",
+                "type": "string",
+                "enum": [
+                  "shadow",
+                  "armor",
+                  "cloth",
+                  "trim",
+                  "light",
+                  "lip",
+                  "edge",
+                  "patina",
+                  "fold",
+                  "flare",
+                  "steel"
+                ]
+              },
+              "face": {
+                "default": "front",
+                "type": "string",
+                "enum": [
+                  "front",
+                  "back"
+                ]
+              },
+              "halfWidth": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 32
+              },
+              "layers": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              },
+              "step": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 12
+              },
+              "bend": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              },
+              "taper": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 4
+              }
+            },
+            "required": [
+              "kind",
+              "part",
+              "halfWidth",
+              "layers",
+              "step"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "wing"
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^(torso|helm|robe|limb_[a-z][a-z0-9-]{0,29}_[ab]_([1-6]|gear))$"
+              },
+              "offset": {
+                "default": [
+                  0,
+                  0,
+                  0
+                ],
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pair": {
+                "default": false,
+                "type": "boolean"
+              },
+              "thickness": {
+                "default": 2,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "accent": {
+                "default": "edge",
+                "type": "string",
+                "enum": [
+                  "shadow",
+                  "armor",
+                  "cloth",
+                  "trim",
+                  "light",
+                  "lip",
+                  "edge",
+                  "patina",
+                  "fold",
+                  "flare",
+                  "steel"
+                ]
+              },
+              "span": {
+                "type": "integer",
+                "minimum": 12,
+                "maximum": 72
+              },
+              "rise": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 48
+              },
+              "drop": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 40
+              },
+              "feathers": {
+                "type": "integer",
+                "minimum": 3,
+                "maximum": 9
+              }
+            },
+            "required": [
+              "kind",
+              "part",
+              "span",
+              "rise",
+              "drop",
+              "feathers"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "chain"
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^(torso|helm|robe|limb_[a-z][a-z0-9-]{0,29}_[ab]_([1-6]|gear))$"
+              },
+              "offset": {
+                "default": [
+                  0,
+                  0,
+                  0
+                ],
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pair": {
+                "default": false,
+                "type": "boolean"
+              },
+              "thickness": {
+                "default": 1,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 3
+              },
+              "accent": {
+                "default": "edge",
+                "type": "string",
+                "enum": [
+                  "shadow",
+                  "armor",
+                  "cloth",
+                  "trim",
+                  "light",
+                  "lip",
+                  "edge",
+                  "patina",
+                  "fold",
+                  "flare",
+                  "steel"
+                ]
+              },
+              "links": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 16
+              },
+              "radius": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              }
+            },
+            "required": [
+              "kind",
+              "part",
+              "links",
+              "radius"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "const": "skull"
+              },
+              "part": {
+                "type": "string",
+                "pattern": "^(torso|helm|robe|limb_[a-z][a-z0-9-]{0,29}_[ab]_([1-6]|gear))$"
+              },
+              "offset": {
+                "default": [
+                  0,
+                  0,
+                  0
+                ],
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": -256,
+                    "maximum": 256
+                  }
+                ],
+                "items": false,
+                "minItems": 3,
+                "maxItems": 3
+              },
+              "pair": {
+                "default": false,
+                "type": "boolean"
+              },
+              "thickness": {
+                "default": 2,
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "accent": {
+                "default": "edge",
+                "type": "string",
+                "enum": [
+                  "shadow",
+                  "armor",
+                  "cloth",
+                  "trim",
+                  "light",
+                  "lip",
+                  "edge",
+                  "patina",
+                  "fold",
+                  "flare",
+                  "steel"
+                ]
+              },
+              "radius": {
+                "type": "integer",
+                "minimum": 4,
+                "maximum": 12
+              },
+              "jaw": {
+                "type": "integer",
+                "minimum": 2,
+                "maximum": 8
+              }
+            },
+            "required": [
+              "kind",
+              "part",
+              "radius",
+              "jaw"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "detail": {
+      "type": "object",
+      "properties": {
+        "profile": {
+          "type": "string",
+          "enum": [
+            "readable",
+            "balanced",
+            "rich"
+          ]
+        },
+        "silhouette": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "surface": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "ornament": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "materials": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "budget": {
+          "type": "object",
+          "properties": {
+            "parts": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 128
+            },
+            "shapes": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 8192
+            },
+            "voxels": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 100000
+            },
+            "candidateCells": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 250000
+            },
+            "meshingCells": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 250000
+            },
+            "bytes": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 1000000
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "profile"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "kind",
+    "formatVersion",
+    "base",
+    "geometry"
+  ],
+  "additionalProperties": false
+}

@@ -6,16 +6,24 @@ import {preview} from 'vite';
 import {chromium} from 'playwright';
 import {root,walk} from '../lib.mjs';
 import gate from '../png-visual-gate.cjs';
-import {createReviewPlan,REVIEW_LIMITS} from './review-plan.mjs';
+import {createReviewPlan,createShoulderPlan,REVIEW_LIMITS} from './review-plan.mjs';
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const fail=(code,message,exitCode=4)=>{throw Object.assign(new Error(message),{code,exitCode});};
 const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
 /** One bounded browser job; original render command and its profile stay separate. */
 export async function reviewRecipe(input,options,runtimeVersion){
+ return capturePlan(input,options,runtimeVersion,createReviewPlan);
+}
+
+export async function reviewShoulder(input,options,runtimeVersion){
+ return capturePlan(input,options,runtimeVersion,createShoulderPlan);
+}
+
+async function capturePlan(input,options,runtimeVersion,makePlan){
  if(!options.out||/^[a-z][a-z\d+.-]*:\/\//i.test(options.out))fail('InvalidOutput','Provide --out <local-directory>',2);
  if(['force','views','clip','time'].some(key=>Object.hasOwn(options,key)))fail('InvalidArguments','Review uses its fixed matrix and immutable outputs; use render for custom views/pose',2);
- const plan=createReviewPlan(input.asset.recipe),dist=path.join(root,'examples/character/dist');
+ const plan=makePlan(input.asset.recipe),dist=path.join(root,'examples/character/dist');
  if(!fs.existsSync(path.join(dist,'index.html')))fail('MissingPreviewBuild','Run npm run build before review',5);
  const bundleHash=hash(walk(dist).filter(file=>/\.(js|html)$/.test(file)).map(file=>path.relative(dist,file)+':'+hash(fs.readFileSync(file))).join('\n'));
  const sourceHash=hash(input.text),errors=[],captures=[];let browser,page,destination,totalBytes=0;
@@ -60,7 +68,7 @@ export async function reviewRecipe(input,options,runtimeVersion){
   // Contact sheet contains original captured PNGs; captions are escaped data.
   const groups=new Map();for(const shot of captures){const key=shot.category==='motion'?`Motion / ${shot.pose.clip??'rest pose'}`:shot.category==='views'?`Views / ${shot.pass}`:`Game readability / ${shot.size} px`;if(!groups.has(key))groups.set(key,[]);groups.get(key).push(shot);}
   const sections=[...groups].map(([label,shots])=>`<section><h2>${escape(label)}</h2><div class="grid">${shots.map(shot=>`<figure><img width="144" height="144" src="data:image/png;base64,${fs.readFileSync(path.join(destination,shot.file)).toString('base64')}" alt="${escape(shot.file)}"><figcaption>${escape(shot.pass)} / ${escape(shot.view)}<br>${escape(shot.pose.clip??'rest')} t=${Number(shot.pose.time.toFixed(4))} / ${shot.size}px</figcaption></figure>`).join('')}</div></section>`).join('');
-  const html=`<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Voxkera review</title><style>body{margin:0;padding:20px;background:#e8e9e6;color:#18252b;font:12px system-ui}h1{font-size:20px}h2{font-size:14px;margin:22px 0 8px}p{max-width:850px}.grid{display:grid;grid-template-columns:repeat(5,156px);gap:10px}figure{margin:0;padding:6px;background:white}img{display:block;object-fit:contain;image-rendering:pixelated}figcaption{font-size:10px;line-height:1.4;overflow-wrap:anywhere}</style><h1>${escape(input.asset.recipe.id)} / capture-review-v1</h1><p>Source ${sourceHash}. Actual Babylon captures; visual fidelity and human approval not evaluated. Magenta cubes in motion captures are dummy socket attachments. Game views are orthographic RTS review views. Motion camera follows each pose center at a fixed scale; world positions remain in the manifest.</p>${sections}</html>`;
+  const html=`<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="data:,"><title>Voxkera review</title><style>body{margin:0;padding:20px;background:#e8e9e6;color:#18252b;font:12px system-ui}h1{font-size:20px}h2{font-size:14px;margin:22px 0 8px}p{max-width:850px}.grid{display:grid;grid-template-columns:repeat(5,156px);gap:10px}figure{margin:0;padding:6px;background:white}img{display:block;object-fit:contain;image-rendering:pixelated}figcaption{font-size:10px;line-height:1.4;overflow-wrap:anywhere}</style><h1>${escape(input.asset.recipe.id)} / ${escape(plan.version)}</h1><p>Source ${sourceHash}. Actual Babylon captures; visual fidelity and human approval not evaluated. Magenta cubes in motion captures are dummy socket attachments. Game views are orthographic RTS review views. Motion camera follows each pose center at a fixed scale; world positions remain in the manifest.</p>${sections}</html>`;
   write('contact-sheet.html',html);
   await page.setViewportSize({width:900,height:700});await page.setContent(html,{waitUntil:'load'});await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode())));write('contact-sheet.png',await page.screenshot({fullPage:true}));assert.deepEqual(errors,[]);
   const result={...input.report,stage:'review',rendered:true,visualStatus:'notEvaluated',humanApproval:'notEvaluated',sourceHash,runtimeVersion,profileHash,profile,captures,restResetSha256:resetHash,cleanup,consoleErrors:errors,output:destination,manifest:path.join(destination,'summary.json'),contactSheet:path.join(destination,'contact-sheet.html'),contactSheetPng:path.join(destination,'contact-sheet.png')};

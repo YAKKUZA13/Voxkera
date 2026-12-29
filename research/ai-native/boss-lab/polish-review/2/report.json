@@ -1,0 +1,107 @@
+{
+  "file": "variants/6-astra.json",
+  "browser": "141.0.7390.37",
+  "sha256": "e5bab675cc6b06c6be477e677ada6cdcd9fd4ce57e8ee0d6a5dbd772f27dad36",
+  "id": "vesper-bellarch",
+  "metrics": {
+    "parts": 118,
+    "voxels": 99422,
+    "candidateCells": 206920,
+    "meshingCells": 242774
+  },
+  "shapes": 2559,
+  "preview": {
+    "size": [
+      2.35,
+      3,
+      1.125
+    ],
+    "restFloor": 0,
+    "motion": {
+      "idle": {
+        "minFloorPct": 0.191,
+        "maxFloorPct": 1.337,
+        "changedParts": 50
+      },
+      "walk": {
+        "minFloorPct": 0.2,
+        "maxFloorPct": 3.677,
+        "changedParts": 50
+      },
+      "hurt": {
+        "minFloorPct": 0,
+        "maxFloorPct": 1.507,
+        "changedParts": 20
+      },
+      "die": {
+        "minFloorPct": -6.667,
+        "maxFloorPct": 2.893,
+        "changedParts": 29
+      },
+      "boss-slam": {
+        "minFloorPct": 0,
+        "maxFloorPct": 5.34,
+        "changedParts": 18
+      },
+      "boss-sweep": {
+        "minFloorPct": 0,
+        "maxFloorPct": 2.253,
+        "changedParts": 15
+      },
+      "boss-ring": {
+        "minFloorPct": 0,
+        "maxFloorPct": 5.833,
+        "changedParts": 33
+      },
+      "boss-channel": {
+        "minFloorPct": 0,
+        "maxFloorPct": 4.663,
+        "changedParts": 23
+      }
+    }
+  },
+  "combat": {
+    "role": "frost-warden",
+    "seed": 42,
+    "revision": "aeb5fcb4af94db8a",
+    "clip": "boss-slam",
+    "poseDelta": 7.549382716049383,
+    "damage": [
+      {
+        "kind": "DamageDealt",
+        "tick": 20,
+        "sourceId": "player",
+        "targetId": "boss",
+        "actionInstanceId": "player:1",
+        "amount": 12.803225806451616,
+        "toShield": 12.803225806451616,
+        "toHp": 0,
+        "critical": false,
+        "damageTypes": [
+          "physical"
+        ]
+      },
+      {
+        "kind": "DamageDealt",
+        "tick": 96,
+        "sourceId": "boss",
+        "targetId": "player",
+        "actionInstanceId": "boss:1",
+        "amount": 24.439999999999998,
+        "toShield": 0,
+        "toHp": 24.439999999999998,
+        "critical": false,
+        "damageTypes": [
+          "cold"
+        ]
+      }
+    ],
+    "remaining": {
+      "instances": 0,
+      "meshes": 0,
+      "materials": 0,
+      "nodes": 0
+    }
+  },
+  "ok": true
+}

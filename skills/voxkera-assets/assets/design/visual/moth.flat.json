@@ -1,0 +1,53 @@
+{
+  "source": "Original lantern-moth art direction, before rendering. Each upright feeler must read as a separate band about 4% of 577 px studio height (19–31 px mean horizontal foreground per row). Retain the gap, keep the profile under 36 px/row. For the flat variant the profile must remain below 19 px/row (at most one 3-cell strip plus antialiasing).",
+  "feature": "Читаются ли оба усика над крыльями и сохраняется ли тонкий профиль?",
+  "metric": "minimum",
+  "regions": [
+    {
+      "view": "front",
+      "box": [
+        103,
+        100,
+        217,
+        169
+      ]
+    },
+    {
+      "view": "front",
+      "box": [
+        423,
+        100,
+        537,
+        169
+      ]
+    }
+  ],
+  "range": [
+    19,
+    31
+  ],
+  "minGain": 2,
+  "edit": {
+    "limb": "feeler",
+    "steps": [
+      1,
+      2,
+      3
+    ]
+  },
+  "guards": [
+    {
+      "view": "side",
+      "box": [
+        237,
+        100,
+        392,
+        169
+      ],
+      "range": [
+        4,
+        18.99
+      ]
+    }
+  ]
+}

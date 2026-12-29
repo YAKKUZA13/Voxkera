@@ -1,3 +1,5 @@
+import { cacheAdmission, runtimeKey, type RuntimeModelCache } from './runtime-model-cache.js';
+import { checkRoles, runtimePacketVersion, snapshotGeometry, type RuntimeGeometry } from './runtime-model-work.js';
 import type { ComputeBackendCapability, PreparationPriority, PreparedResourceLease } from '@voxkera/voxel-core';
 import { RuntimeModelQuotaError } from './runtime-model-quota.js';
 import type { RuntimePreparation, RuntimeRoles, RuntimeWorkReply, RuntimeWorkRequest } from './runtime-model-work.js';
@@ -8,15 +10,16 @@ type Lane = { busy: boolean; worker?: Worker };
 type Config = {
   workers: number; maxModelBytes: number; maxPreparedBytes: number;
   maxSourceBytes: number; maxQueuedJobs: number; workerUrl?: string | URL;
-  wasmKernels?: RuntimeWasmKernels;
+  wasmKernels?: RuntimeWasmKernels; cache?: RuntimeModelCache;
 };
 type JobOptions = {
-  signal: AbortSignal; roles?: RuntimeRoles;
+  signal: AbortSignal; roles?: RuntimeRoles; geometry?: RuntimeGeometry;
   backend: RuntimeModelComputeBackend; priority?: PreparationPriority;
   ownership?: 'snapshot' | 'owned' | 'transfer';
 };
 type Job = { priority: PreparationPriority; receive(lane: Lane): void };
 type Result = PreparedResourceLease<RuntimePreparation> & {
+  cache: 'hit' | 'miss' | 'off'; cacheKey?: string; cacheMs: number;
   backend: RuntimeModelComputeBackend; inputBytes: number; queueMs: number;
   dispatchedAt: number; preparedAt: number; transportMs: number;
 };
@@ -109,7 +112,7 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
   }
 
   function dispatchWorker(lane: Lane, source: Uint8Array<ArrayBufferLike>, roles: RuntimeRoles | undefined, signal: AbortSignal,
-    backend: RuntimeModelComputeBackend) {
+    backend: RuntimeModelComputeBackend, profile?: RuntimeGeometry) {
     const dispatchedAt = now();
     if (!lane.worker) {
       lane.worker = workerLocation ? new Worker(workerLocation, { type: 'module' }) :
@@ -142,7 +145,7 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         const wasmKernel = isWasm(backend) ? {
           backend, url: new URL(config.wasmKernels![backend]!, globalThis.location?.href ?? import.meta.url).href,
         } : undefined;
-        const request = { id, source, roles, maxPreparedBytes: maxModelBytes, wasmKernel } satisfies RuntimeWorkRequest;
+        const request = { id, source, roles, profile, maxPreparedBytes: maxModelBytes, wasmKernel } satisfies RuntimeWorkRequest;
         if (source.buffer instanceof ArrayBuffer) {
           worker.postMessage(request, [source.buffer]);
           if (source.byteLength !== 0) throw new Error('Recipe ownership did not transfer');
@@ -161,7 +164,7 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         peakPreparedBytes, peakSourceBytes, peakWaiting, rejectedByQuota,
         cost: structuredClone(cost) };
     },
-    async prepare(input: Uint8Array, { signal, backend, priority = 'normal', roles, ownership = 'snapshot' }: JobOptions): Promise<Result> {
+    async prepare(input: Uint8Array, { signal, backend, priority = 'normal', roles, geometry, ownership = 'snapshot' }: JobOptions): Promise<Result> {
       const enqueuedAt = now();
       signal.throwIfAborted();
       if (!runtimeModelBackendAvailable(backend, config.wasmKernels)) {
@@ -170,6 +173,9 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
       if (!Object.hasOwn(priorities, priority)) throw new RangeError('Invalid preparation priority');
       if (input.byteLength > maxSourceBytes) throw quota(`Recipe exceeds ${maxSourceBytes} source bytes`);
       if (waiting.length >= maxQueuedJobs && lanes.every(lane => lane.busy)) throw quota('Runtime model queue is full');
+      const profile = snapshotGeometry(geometry);
+      if (profile && isWasm(backend)) throw new Error('Optimized geometry requires a TypeScript or JS worker backend');
+      const cache = config.cache && !isWasm(backend) && globalThis.crypto?.subtle ? cacheAdmission(config.cache) : undefined;
       const inputBytes = input.byteLength;
       const source = backend === 'worker-shared' ? new Uint8Array(new SharedArrayBuffer(inputBytes)) :
         ownership === 'snapshot' ? new Uint8Array(input) :
@@ -187,12 +193,25 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         lane = await acquire(signal, priority);
         signal.throwIfAborted();
         const selectedLane = lane;
+        const lookupAt = now();
+        const key = cache ? await runtimeKey(source, profile) : undefined;
+        signal.throwIfAborted();
+        let hit: RuntimePreparation | undefined;
+        if (cache && key) {
+          try { hit = cache.read(key, maxModelBytes); }
+          catch (error) {
+            if (error instanceof RuntimeModelQuotaError) rejectedByQuota++;
+            throw error;
+          }
+          if (hit) checkRoles(hit.rig, roles);
+        }
+        let cacheMs = cache ? now() - lookupAt : 0;
         const runScalar = async () => {
           const { prepareRuntimeModel } = await import('./runtime-model-work.js');
           signal.throwIfAborted();
           const dispatchedAt = now();
           try {
-            const prepared = prepareRuntimeModel(source, maxModelBytes, roles);
+            const prepared = prepareRuntimeModel(source, maxModelBytes, roles, undefined, profile);
             return { prepared, dispatchedAt, preparedAt: now(), transportMs: 0 };
           } catch (error) {
             if (error instanceof RuntimeModelQuotaError) rejectedByQuota++;
@@ -202,7 +221,8 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         preparing++;
         const result = await (async () => {
           try {
-            const running = backend === 'typescript' ? runScalar() : dispatchWorker(selectedLane, source, roles, signal, backend);
+            if (hit) return { prepared: hit, dispatchedAt: lookupAt, preparedAt: now(), transportMs: 0 };
+            const running = backend === 'typescript' ? runScalar() : dispatchWorker(selectedLane, source, roles, signal, backend, profile);
             sourceBytes -= queuedBytes;
             queuedBytes = 0;
             return await running;
@@ -210,18 +230,29 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         })();
         signal.throwIfAborted();
         const packet = result.prepared;
+        if ((cache || profile) && packet.version !== runtimePacketVersion)
+          throw new Error('Incompatible runtime worker packet version');
+        if (Boolean(packet.lod) !== (profile?.kind === 'lod') || Boolean(packet.rigid) !== (profile?.kind === 'rigid'))
+          throw new Error('Incompatible runtime worker geometry profile');
         const byteLength = packet.geometryBytes + packet.metadataBytes;
         if (byteLength > maxModelBytes) throw quota(`Worker packet exceeds ${maxModelBytes} prepared bytes`);
-        const queueMs = result.dispatchedAt - enqueuedAt;
-        const totals = cost[backend];
-        totals.completed++;
-        totals.computeMs += packet.compileMs + packet.meshMs + packet.packMs;
-        totals.queueMs += queueMs;
-        totals.transportMs += result.transportMs;
-        if (backend === 'worker-transfer' || isWasm(backend)) totals.transferredBytes += inputBytes + packet.geometryBytes;
-        else if (backend === 'worker-shared') {
-          totals.sharedInputBytes += inputBytes;
-          totals.transferredBytes += packet.geometryBytes;
+        const queueMs = (cache ? lookupAt : result.dispatchedAt) - enqueuedAt;
+        if (cache && key && !hit) {
+          const start = now();
+          cache.write(key, packet);
+          cacheMs += now() - start;
+        }
+        if (!hit) {
+          const totals = cost[backend];
+          totals.completed++;
+          totals.computeMs += packet.compileMs + packet.meshMs + packet.packMs;
+          totals.queueMs += queueMs;
+          totals.transportMs += result.transportMs;
+          if (backend === 'worker-transfer' || isWasm(backend)) totals.transferredBytes += inputBytes + packet.geometryBytes;
+          else if (backend === 'worker-shared') {
+            totals.sharedInputBytes += inputBytes;
+            totals.transferredBytes += packet.geometryBytes;
+          }
         }
         preparedCount++;
         preparedBytes += byteLength;
@@ -230,6 +261,7 @@ export function createRuntimeComputeManager(config: Config, lifetime: AbortSigna
         leased = true;
         let closed = false;
         return { packet, byteLength, backend, inputBytes, queueMs,
+          cache: hit ? 'hit' : cache ? 'miss' : 'off', cacheKey: key, cacheMs,
           dispatchedAt: result.dispatchedAt, preparedAt: result.preparedAt, transportMs: result.transportMs,
           release() {
             if (closed) return;

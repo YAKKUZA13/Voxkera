@@ -1,7 +1,12 @@
+import type { RuntimeModelCache } from './runtime-model-cache.js';
+import type { CharacterLodOptions } from './character-lod.js';
+import { snapshotGeometry, type RuntimeGeometry } from './runtime-model-work.js';
+export { createRuntimeModelCache, precompileRuntimeModel, type RuntimeModelCache, type RuntimeModelArtifact } from './runtime-model-cache.js';
+export type { RuntimeGeometry } from './runtime-model-work.js';
 import type { Scene } from '@babylonjs/core/scene.js';
 import type { PreparationPolicy, PreparationPriority, PublicationPolicy } from '@voxkera/voxel-core';
 import { characterTemplateScene, publishPreparedCharacter, stageCharacterInstance } from './character-template.js';
-import type { CharacterInstance, CharacterInstantiateOptions, CharacterTemplate, CharacterTemplateOptions,
+import type { CharacterInstance, CharacterInstantiateOptions, CharacterTemplate,
   CharacterVector } from './character-types.js';
 import { createRuntimePublication } from './runtime-model-publication.js';
 import { createRuntimeComputeManager, runtimeModelBackendAvailable, type RuntimeModelComputeBackend } from './runtime-compute-manager.js';
@@ -15,6 +20,7 @@ export type { RuntimeRoles } from './runtime-model-work.js';
 export type { RuntimeWasmBackend, RuntimeWasmKernels } from './runtime-rust-kernel.js';
 
 export interface RuntimeModelPipelineOptions {
+  readonly cache?: RuntimeModelCache;
   readonly workers?: 1 | 2 | 4;
   readonly frameBudgetMs?: number;
   readonly maxModelBytes?: number;
@@ -29,7 +35,8 @@ export interface RuntimeModelPipelineOptions {
 }
 
 export interface RuntimeModelRequest {
-  readonly template?: CharacterTemplateOptions;
+  readonly template?: CharacterLodOptions;
+  readonly geometry?: RuntimeGeometry;
   readonly roles?: RuntimeRoles;
   readonly signal?: AbortSignal;
   readonly backend?: RuntimeModelComputeBackend;
@@ -101,7 +108,7 @@ export function createRuntimeModelPipeline(scene: Scene, options: RuntimeModelPi
   if (maxModelBytes > maxPreparedBytes) throw new RangeError('maxModelBytes exceeds maxPreparedBytes');
   const lifetime = new AbortController();
   const compute = createRuntimeComputeManager({ workers, maxModelBytes, maxPreparedBytes,
-    maxSourceBytes, maxQueuedJobs, workerUrl, wasmKernels }, lifetime.signal);
+    maxSourceBytes, maxQueuedJobs, workerUrl, wasmKernels, cache: options.cache }, lifetime.signal);
   const publication = createRuntimePublication({ frameBudgetMs, maxQueuedSteps });
   let spawns = 0, batches = 0, batchSourceBytes = 0;
   const observer = scene.onDisposeObservable.addOnce(dispose);
@@ -125,13 +132,24 @@ export function createRuntimeModelPipeline(scene: Scene, options: RuntimeModelPi
     const isCurrent = request.isCurrent;
     assertCurrent(signal, isCurrent);
     const templateOptions = structuredClone(request.template ?? {});
+    // RC-02 skips rigid merging when initially transparent. A merged packet
+    // cannot be split during publication, so select the unmerged key first.
+    const materials = templateOptions.materials;
+    const transparent = templateOptions.compactMaterials && request.geometry?.kind === 'rigid' &&
+      ((materials?.all?.alpha ?? 1) !== 1 || Object.values(materials?.palette ?? {}).some(m => (m.alpha ?? 1) !== 1));
+    const skipped = transparent ? snapshotGeometry(request.geometry) : undefined;
     const result = await compute.prepare(source, {
       signal, ownership, backend: request.backend ?? defaultBackend,
-      priority: request.priority, roles: structuredClone(request.roles),
+      priority: request.priority, roles: structuredClone(request.roles), geometry: transparent ? undefined : request.geometry,
     });
     try {
       assertCurrent(signal, isCurrent);
       const { packet } = result;
+      if (skipped?.kind === 'rigid') {
+        const ids = new Set(packet.rig.parts.map(p => p.id));
+        if (skipped.leaves.some(id => !ids.has(id))) throw new Error('Expected known rigid part ids');
+        packet.rigid = { merged: [], skipped: skipped.leaves.map(part => ({ part, reason: 'transparent' })) };
+      }
       let submitMs = 0, publishWaitMs = 0;
       const template = await publishPreparedCharacter(scene, packet, templateOptions, signal, work => {
         const waitingAt = performance.now();
@@ -145,7 +163,9 @@ export function createRuntimeModelPipeline(scene: Scene, options: RuntimeModelPi
       });
       try { assertCurrent(signal, isCurrent); }
       catch (error) { template.dispose(); throw error; }
-      return { template, id: packet.rig.id, partCount: packet.rig.parts.length, timings: {
+      return { template, id: packet.rig.id, partCount: packet.rig.parts.length,
+        lod: packet.lod, rigid: packet.rigid, timings: {
+        cache: result.cache, cacheKey: result.cacheKey, cacheMs: result.cacheMs,
         ...packet.metrics, compileMs: packet.compileMs, meshMs: packet.meshMs, packMs: packet.packMs,
         inputBytes: result.inputBytes, outputBytes: result.byteLength, geometryBytes: packet.geometryBytes,
         metadataBytes: packet.metadataBytes, transportMs: result.transportMs, queueMs: result.queueMs,
@@ -176,7 +196,7 @@ export function createRuntimeModelPipeline(scene: Scene, options: RuntimeModelPi
       }
       const levels = dependencyLevels(requests.map(({ source, dependsOn, roles, template, ...entry }) => ({
         ...entry, source: new Uint8Array(source), dependsOn: dependsOn?.slice(),
-        roles: structuredClone(roles), template: structuredClone(template),
+        roles: structuredClone(roles), template: structuredClone(template), geometry: structuredClone(entry.geometry),
       })));
       const results = new Map<string, Awaited<ReturnType<typeof create>>>();
       batches++;

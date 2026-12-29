@@ -13,3 +13,18 @@ export function createReviewPlan(recipe){
  if(shots.length>REVIEW_LIMITS.shots||pixels>REVIEW_LIMITS.pixels)throw Object.assign(new Error('Review capture budget exceeded'),{code:'ReviewBudget',exitCode:2});
  return{version:'capture-review-v1',passes,views:REVIEW_VIEWS,shots,poses,pixels,limits:REVIEW_LIMITS,endpointSemantics:recipe.clips.map(clip=>({clip:clip.id,duration:clip.duration,end:clip.loop?'wraps to start':'samples final pose'}))};
 }
+
+// Focused correction compares rest silhouettes. Keep a separate plan identity
+// so this evidence cannot be mistaken for the full clip matrix.
+export function createShoulderPlan(recipe) {
+  const plan = createReviewPlan(recipe);
+  const shots = plan.shots.filter(shot =>
+    (shot.category === 'views' && shot.view === 'front' && shot.pass !== 'albedo') ||
+    (shot.category === 'motion' && shot.pose.clip === null));
+  return {
+    ...plan, version: 'shoulder-rest-v1', shots, poses: plan.poses.slice(0, 1),
+    passes: ['neutral', 'silhouette'], endpointSemantics: [],
+    views: { front: REVIEW_VIEWS.front, 'three-quarter': REVIEW_VIEWS['three-quarter'] },
+    pixels: shots.reduce((total, shot) => total + shot.size ** 2, 0),
+  };
+}

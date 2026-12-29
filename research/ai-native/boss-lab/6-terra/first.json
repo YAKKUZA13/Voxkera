@@ -1,0 +1,3030 @@
+{
+  "formatVersion": 1,
+  "kind": "character",
+  "id": "cinder-vigil-sovereign",
+  "palette": [
+    {
+      "id": "void",
+      "color": [
+        0.075,
+        0.08,
+        0.09
+      ]
+    },
+    {
+      "id": "iron",
+      "color": [
+        0.17,
+        0.18,
+        0.19
+      ]
+    },
+    {
+      "id": "edge",
+      "color": [
+        0.34,
+        0.35,
+        0.34
+      ]
+    },
+    {
+      "id": "shadow",
+      "color": [
+        0.105,
+        0.12,
+        0.13
+      ]
+    },
+    {
+      "id": "cloth",
+      "color": [
+        0.115,
+        0.12,
+        0.14
+      ]
+    },
+    {
+      "id": "gold",
+      "color": [
+        0.48,
+        0.37,
+        0.22
+      ]
+    },
+    {
+      "id": "goldlight",
+      "color": [
+        0.68,
+        0.56,
+        0.34
+      ]
+    },
+    {
+      "id": "bone",
+      "color": [
+        0.56,
+        0.55,
+        0.48
+      ]
+    },
+    {
+      "id": "ember",
+      "color": [
+        0.37,
+        0.77,
+        0.73
+      ]
+    },
+    {
+      "id": "glow",
+      "color": [
+        0.65,
+        0.95,
+        0.85
+      ],
+      "surface": {
+        "emissive": [
+          0.65,
+          0.95,
+          0.85
+        ],
+        "emissiveStrength": 1.5
+      }
+    }
+  ],
+  "parts": [
+    {
+      "id": "body",
+      "pivot": [
+        0,
+        29,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            33,
+            0
+          ],
+          "radii": [
+            10,
+            11,
+            5
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            30,
+            -2
+          ],
+          "radii": [
+            12,
+            9,
+            5
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            25,
+            -4
+          ],
+          "max": [
+            7,
+            27,
+            5
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            26,
+            6
+          ],
+          "max": [
+            6,
+            28,
+            6
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            34,
+            4
+          ],
+          "radii": [
+            7,
+            7,
+            3
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -6,
+            36,
+            6
+          ],
+          "max": [
+            6,
+            38,
+            7
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            31,
+            7
+          ],
+          "max": [
+            5,
+            35,
+            7
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            33,
+            7
+          ],
+          "radii": [
+            4,
+            4,
+            2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            33,
+            9
+          ],
+          "radii": [
+            2.6,
+            2.6,
+            1.3
+          ],
+          "color": "void"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            32,
+            10
+          ],
+          "max": [
+            1,
+            34,
+            10
+          ],
+          "color": "glow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            29,
+            7
+          ],
+          "max": [
+            1,
+            30,
+            7
+          ],
+          "color": "goldlight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            39,
+            -3
+          ],
+          "max": [
+            -6,
+            41,
+            4
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            6,
+            39,
+            -3
+          ],
+          "max": [
+            9,
+            41,
+            4
+          ],
+          "color": "edge"
+        }
+      ]
+    },
+    {
+      "id": "skirt",
+      "parent": "body",
+      "pivot": [
+        0,
+        26,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            16,
+            -1
+          ],
+          "radii": [
+            11,
+            12,
+            6
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -9,
+            7,
+            -5
+          ],
+          "max": [
+            9,
+            16,
+            4
+          ],
+          "color": "cloth"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -11,
+            5,
+            -4
+          ],
+          "max": [
+            -7,
+            14,
+            4
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            7,
+            5,
+            -4
+          ],
+          "max": [
+            11,
+            14,
+            4
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            4,
+            -4
+          ],
+          "max": [
+            -4,
+            9,
+            5
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            4,
+            4,
+            -4
+          ],
+          "max": [
+            7,
+            9,
+            5
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            6,
+            5
+          ],
+          "max": [
+            3,
+            24,
+            6
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            6,
+            7
+          ],
+          "max": [
+            3,
+            7,
+            7
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            13,
+            7
+          ],
+          "max": [
+            3,
+            14,
+            7
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            21,
+            7
+          ],
+          "max": [
+            3,
+            22,
+            7
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            20,
+            5
+          ],
+          "max": [
+            -4,
+            24,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            4,
+            20,
+            5
+          ],
+          "max": [
+            5,
+            24,
+            6
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -10,
+            8,
+            -5
+          ],
+          "max": [
+            -9,
+            19,
+            -5
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            9,
+            8,
+            -5
+          ],
+          "max": [
+            10,
+            19,
+            -5
+          ],
+          "color": "edge"
+        }
+      ]
+    },
+    {
+      "id": "rightleg",
+      "parent": "body",
+      "pivot": [
+        -5,
+        21,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            7,
+            -2
+          ],
+          "max": [
+            -3,
+            21,
+            3
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -7,
+            5,
+            -1
+          ],
+          "max": [
+            -3,
+            11,
+            4
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            3,
+            -2
+          ],
+          "max": [
+            -3,
+            6,
+            6
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -8,
+            3,
+            4
+          ],
+          "max": [
+            -3,
+            4,
+            7
+          ],
+          "color": "iron"
+        }
+      ]
+    },
+    {
+      "id": "rightarm",
+      "parent": "body",
+      "pivot": [
+        -9,
+        38,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            -11,
+            38,
+            0
+          ],
+          "radii": [
+            4,
+            4,
+            4
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -14,
+            39,
+            -4
+          ],
+          "max": [
+            -10,
+            40,
+            4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -15,
+            32,
+            -2
+          ],
+          "max": [
+            -12,
+            38,
+            3
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -16,
+            28,
+            -1
+          ],
+          "max": [
+            -13,
+            32,
+            4
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -17,
+            27,
+            -2
+          ],
+          "max": [
+            -13,
+            29,
+            4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            -15,
+            26,
+            1
+          ],
+          "radii": [
+            2.5,
+            3,
+            2.5
+          ],
+          "color": "iron"
+        }
+      ]
+    },
+    {
+      "id": "rightouter",
+      "parent": "body",
+      "pivot": [
+        -8,
+        34,
+        -3
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -15,
+            33,
+            -5
+          ],
+          "max": [
+            -9,
+            35,
+            -2
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -19,
+            31,
+            -5
+          ],
+          "max": [
+            -15,
+            34,
+            -2
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -21,
+            29,
+            -5
+          ],
+          "max": [
+            -19,
+            32,
+            -1
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            -21,
+            29,
+            -3
+          ],
+          "radii": [
+            2,
+            2,
+            2
+          ],
+          "color": "iron"
+        }
+      ]
+    },
+    {
+      "id": "rightpauldron",
+      "parent": "body",
+      "pivot": [
+        -9,
+        40,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            -10,
+            40,
+            0
+          ],
+          "radii": [
+            5,
+            3,
+            5
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -12,
+            42,
+            -3
+          ],
+          "max": [
+            -8,
+            43,
+            3
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -15,
+            40,
+            -2
+          ],
+          "max": [
+            -12,
+            42,
+            2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -14,
+            41,
+            -1
+          ],
+          "max": [
+            -13,
+            45,
+            1
+          ],
+          "color": "edge"
+        }
+      ]
+    },
+    {
+      "id": "leftleg",
+      "parent": "body",
+      "pivot": [
+        5,
+        21,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            3,
+            7,
+            -2
+          ],
+          "max": [
+            7,
+            21,
+            3
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            5,
+            -1
+          ],
+          "max": [
+            7,
+            11,
+            4
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            3,
+            -2
+          ],
+          "max": [
+            8,
+            6,
+            6
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            3,
+            4
+          ],
+          "max": [
+            8,
+            4,
+            7
+          ],
+          "color": "iron"
+        }
+      ]
+    },
+    {
+      "id": "leftarm",
+      "parent": "body",
+      "pivot": [
+        9,
+        38,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            11,
+            38,
+            0
+          ],
+          "radii": [
+            4,
+            4,
+            4
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            39,
+            -4
+          ],
+          "max": [
+            14,
+            40,
+            4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            32,
+            -2
+          ],
+          "max": [
+            15,
+            38,
+            3
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            28,
+            -1
+          ],
+          "max": [
+            16,
+            32,
+            4
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            27,
+            -2
+          ],
+          "max": [
+            17,
+            29,
+            4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            15,
+            26,
+            1
+          ],
+          "radii": [
+            2.5,
+            3,
+            2.5
+          ],
+          "color": "iron"
+        }
+      ]
+    },
+    {
+      "id": "leftouter",
+      "parent": "body",
+      "pivot": [
+        8,
+        34,
+        -3
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            9,
+            33,
+            -5
+          ],
+          "max": [
+            15,
+            35,
+            -2
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            15,
+            31,
+            -5
+          ],
+          "max": [
+            19,
+            34,
+            -2
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            19,
+            29,
+            -5
+          ],
+          "max": [
+            21,
+            32,
+            -1
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            21,
+            29,
+            -3
+          ],
+          "radii": [
+            2,
+            2,
+            2
+          ],
+          "color": "iron"
+        }
+      ]
+    },
+    {
+      "id": "leftpauldron",
+      "parent": "body",
+      "pivot": [
+        9,
+        40,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            10,
+            40,
+            0
+          ],
+          "radii": [
+            5,
+            3,
+            5
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            8,
+            42,
+            -3
+          ],
+          "max": [
+            12,
+            43,
+            3
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            12,
+            40,
+            -2
+          ],
+          "max": [
+            15,
+            42,
+            2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            41,
+            -1
+          ],
+          "max": [
+            14,
+            45,
+            1
+          ],
+          "color": "edge"
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "parent": "body",
+      "pivot": [
+        0,
+        42,
+        0
+      ],
+      "shapes": [
+        {
+          "kind": "ellipsoid",
+          "center": [
+            0,
+            46,
+            0
+          ],
+          "radii": [
+            5,
+            6,
+            4
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            44,
+            3
+          ],
+          "max": [
+            4,
+            48,
+            4
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            47,
+            5
+          ],
+          "max": [
+            -1,
+            48,
+            5
+          ],
+          "color": "glow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            1,
+            47,
+            5
+          ],
+          "max": [
+            3,
+            48,
+            5
+          ],
+          "color": "glow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            43,
+            5
+          ],
+          "max": [
+            1,
+            46,
+            5
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            42,
+            4
+          ],
+          "max": [
+            3,
+            43,
+            5
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -4,
+            41,
+            3
+          ],
+          "max": [
+            -3,
+            44,
+            4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            3,
+            41,
+            3
+          ],
+          "max": [
+            4,
+            44,
+            4
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            50,
+            -2
+          ],
+          "max": [
+            5,
+            51,
+            3
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -5,
+            51,
+            -1
+          ],
+          "max": [
+            -4,
+            55,
+            2
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            4,
+            51,
+            -1
+          ],
+          "max": [
+            5,
+            55,
+            2
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -1,
+            51,
+            1
+          ],
+          "max": [
+            1,
+            57,
+            3
+          ],
+          "color": "goldlight"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -3,
+            52,
+            1
+          ],
+          "max": [
+            -2,
+            54,
+            2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            2,
+            52,
+            1
+          ],
+          "max": [
+            3,
+            54,
+            2
+          ],
+          "color": "gold"
+        }
+      ]
+    },
+    {
+      "id": "reliquary",
+      "parent": "leftarm",
+      "pivot": [
+        15,
+        26,
+        1
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            14,
+            14,
+            0
+          ],
+          "max": [
+            16,
+            34,
+            2
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            13,
+            19,
+            -1
+          ],
+          "max": [
+            17,
+            21,
+            3
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            15,
+            36,
+            1
+          ],
+          "radii": [
+            4,
+            4,
+            3
+          ],
+          "color": "iron"
+        },
+        {
+          "kind": "ellipsoid",
+          "center": [
+            15,
+            36,
+            4
+          ],
+          "radii": [
+            2.5,
+            2.5,
+            1.2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            35,
+            5
+          ],
+          "max": [
+            16,
+            37,
+            5
+          ],
+          "color": "glow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            14,
+            40,
+            0
+          ],
+          "max": [
+            16,
+            43,
+            2
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            10,
+            35,
+            0
+          ],
+          "max": [
+            12,
+            37,
+            2
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            18,
+            35,
+            0
+          ],
+          "max": [
+            20,
+            37,
+            2
+          ],
+          "color": "edge"
+        }
+      ]
+    },
+    {
+      "id": "blade",
+      "parent": "rightarm",
+      "pivot": [
+        -15,
+        26,
+        1
+      ],
+      "shapes": [
+        {
+          "kind": "box",
+          "min": [
+            -16,
+            18,
+            0
+          ],
+          "max": [
+            -14,
+            31,
+            2
+          ],
+          "color": "shadow"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -19,
+            29,
+            0
+          ],
+          "max": [
+            -11,
+            30,
+            2
+          ],
+          "color": "gold"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -17,
+            31,
+            0
+          ],
+          "max": [
+            -13,
+            40,
+            2
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -16,
+            41,
+            0
+          ],
+          "max": [
+            -14,
+            48,
+            2
+          ],
+          "color": "edge"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -15,
+            49,
+            0
+          ],
+          "max": [
+            -15,
+            51,
+            2
+          ],
+          "color": "bone"
+        },
+        {
+          "kind": "box",
+          "min": [
+            -15,
+            32,
+            3
+          ],
+          "max": [
+            -15,
+            44,
+            3
+          ],
+          "color": "gold"
+        }
+      ]
+    }
+  ],
+  "sockets": [
+    {
+      "id": "core",
+      "part": "body",
+      "position": [
+        0,
+        33,
+        10
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "duration": 2,
+      "loop": true,
+      "tracks": [
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0.025,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0.35,
+                0
+              ]
+            },
+            {
+              "time": 2,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "head",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                -0.06,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0.06,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 2,
+              "rotation": [
+                0,
+                -0.06,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "leftouter",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                -0.08
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0.06
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 2,
+              "rotation": [
+                0,
+                0,
+                -0.08
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "walk",
+      "duration": 1,
+      "loop": true,
+      "tracks": [
+        {
+          "part": "leftleg",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                -0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "rightleg",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                -0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                -0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0.035
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0,
+                0,
+                -0.035
+              ],
+              "translation": [
+                0,
+                0.35,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0.035
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "leftarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                -0.18,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0.18,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                -0.18,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "rightarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0.18,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                -0.18,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0.18,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hurt",
+      "duration": 0.6,
+      "loop": false,
+      "tracks": [
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.15,
+              "rotation": [
+                -0.2,
+                0,
+                0.13
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.6,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "head",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.15,
+              "rotation": [
+                -0.25,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.6,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "die",
+      "duration": 1.8,
+      "loop": false,
+      "tracks": [
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0.15,
+                0,
+                0.12
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1.4,
+              "rotation": [
+                1.2,
+                0,
+                0.2
+              ],
+              "translation": [
+                0,
+                -10,
+                3
+              ]
+            },
+            {
+              "time": 1.8,
+              "rotation": [
+                1.25,
+                0,
+                0.2
+              ],
+              "translation": [
+                0,
+                -11,
+                3
+              ]
+            }
+          ]
+        },
+        {
+          "part": "leftarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1.4,
+              "rotation": [
+                0.4,
+                0,
+                -0.8
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1.8,
+              "rotation": [
+                0.4,
+                0,
+                -0.8
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "rightarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1.4,
+              "rotation": [
+                0.4,
+                0,
+                0.8
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1.8,
+              "rotation": [
+                0.4,
+                0,
+                0.8
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boss-slam",
+      "duration": 1,
+      "loop": false,
+      "events": [
+        {
+          "id": "impact",
+          "time": 0.5
+        }
+      ],
+      "tracks": [
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.22,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                -2,
+                1
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "leftarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -2.1,
+                0,
+                -0.15
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                1,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.7,
+              "rotation": [
+                0.55,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "reliquary",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.2,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0.35,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.75,
+              "rotation": [
+                0.2,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boss-sweep",
+      "duration": 1,
+      "loop": false,
+      "events": [
+        {
+          "id": "impact",
+          "time": 0.5
+        }
+      ],
+      "tracks": [
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                0,
+                -0.45,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0,
+                0.45,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "rightarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.65,
+                -0.5,
+                0.8
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                -0.5,
+                0.7,
+                -0.35
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.75,
+              "rotation": [
+                -0.2,
+                0.85,
+                -0.15
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "blade",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                0,
+                -0.25,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0,
+                0.45,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.75,
+              "rotation": [
+                0,
+                0.6,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boss-ring",
+      "duration": 1,
+      "loop": false,
+      "events": [
+        {
+          "id": "impact",
+          "time": 0.5
+        }
+      ],
+      "tracks": [
+        {
+          "part": "leftouter",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                0,
+                0,
+                0.5
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0,
+                0,
+                -0.7
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "rightouter",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                0,
+                0,
+                -0.5
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0,
+                0,
+                0.7
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.12,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0.1,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                1,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "boss-channel",
+      "duration": 1,
+      "loop": false,
+      "events": [
+        {
+          "id": "impact",
+          "time": 0.5
+        }
+      ],
+      "tracks": [
+        {
+          "part": "head",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.25,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                0.18,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "leftarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.5,
+                0,
+                -0.4
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                -1.3,
+                0,
+                -0.8
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "rightarm",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.5,
+                0,
+                0.4
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                -1.3,
+                0,
+                0.8
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "part": "body",
+          "interpolation": "linear",
+          "keys": [
+            {
+              "time": 0,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.3,
+              "rotation": [
+                -0.1,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "time": 0.5,
+              "rotation": [
+                -0.15,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                2,
+                0
+              ]
+            },
+            {
+              "time": 1,
+              "rotation": [
+                0,
+                0,
+                0
+              ],
+              "translation": [
+                0,
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "maxCandidateCells": 250000,
+    "maxMeshingCells": 250000,
+    "maxVoxels": 100000
+  },
+  "quality": {
+    "criticalFeatures": [
+      "Tiered crown and luminous visor",
+      "Broad armored torso with luminous central reliquary",
+      "Four articulated arms, distinct staff and blade",
+      "Layered flared dark skirt and readable feet",
+      "Restrained aged gold edges against dark iron"
+    ],
+    "requiredViews": [
+      "front",
+      "side",
+      "back",
+      "three-quarter"
+    ]
+  }
+}

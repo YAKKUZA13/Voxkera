@@ -1,3 +1,5 @@
+import { paletteEmission } from './compact-materials.js';
+import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import { Camera } from '@babylonjs/core/Cameras/camera.js';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
@@ -72,7 +74,21 @@ export function createVoxelStage(scene: Scene, camera: Camera, options: VoxelSta
   shadows.bias = 0.0005;
   shadows.normalBias = 0.015;
   const glow = glowIntensity > 0 ? new GlowLayer('voxel-stage:glow', scene, { mainTextureRatio: 0.5, blurKernelSize: 16 }) : undefined;
-  if (glow) glow.intensity = glowIntensity;
+  if (glow) {
+    glow.intensity = glowIntensity;
+    // StandardMaterial adds colour and texture, but GlowLayer multiplies
+    // them. The packed palette already stores the complete emissive RGB.
+    // Preserve Babylon 7's default selection on all other stage materials.
+    glow.customEmissiveColorSelector = (_mesh, _subMesh, material, result) => {
+      const m = material as StandardMaterial & { emissiveIntensity?: number };
+      if (paletteEmission.has(m)) result.set(1, 1, 1, m.alpha);
+      else if (m.emissiveColor) {
+        const scale = (glow.customEmissiveTextureSelector != null ? 1 : m.emissiveTexture?.level ?? 1) * (m.emissiveIntensity ?? 1);
+        const { r, g, b } = m.emissiveColor;
+        result.set(r * scale, g * scale, b * scale, m.alpha);
+      } else result.copyFrom(glow.neutralColor);
+    };
+  }
   const receivers = new Map<AbstractMesh, { receive: boolean; observer: Observer<import('@babylonjs/core/node.js').Node> }>();
   const points: PointLight[] = [];
   let pass: PassPostProcess | undefined;

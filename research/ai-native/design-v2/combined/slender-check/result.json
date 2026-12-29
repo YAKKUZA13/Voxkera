@@ -1,0 +1,211 @@
+{
+  "status": "control",
+  "goalMet": true,
+  "selected": 0,
+  "attempts": 0,
+  "humanApproval": "notEvaluated",
+  "sourceSha256": "b21c06b5fa2768c79ea1477dc757b895937902a3ea4503b68a582dffe8e6e136",
+  "designSha256": "b21c06b5fa2768c79ea1477dc757b895937902a3ea4503b68a582dffe8e6e136",
+  "recipeSha256": "54bfa1f04dfcd2df1202358b615aea031156f215fdc30b5dc8aec5b7c33dfb8b",
+  "reviewSha256": "125c2dd25ef99cf9c342c54ecf81bbd9e01fe51f3e8c6d4b989e2ca63c724ad5",
+  "report": {
+    "id": "Luna5IronWidowRev4",
+    "metrics": {
+      "parts": 51,
+      "voxels": 16650,
+      "candidateCells": 16650,
+      "meshingCells": 82017
+    },
+    "costs": [
+      {
+        "id": "torso",
+        "shapes": 587,
+        "parts": 10
+      },
+      {
+        "id": "robe",
+        "shapes": 119,
+        "parts": 2
+      },
+      {
+        "id": "helm",
+        "shapes": 320,
+        "parts": 5
+      },
+      {
+        "id": "limb_upper-arch_a_1",
+        "shapes": 78,
+        "parts": 2
+      },
+      {
+        "id": "limb_upper-arch_a_2",
+        "shapes": 57,
+        "parts": 1
+      },
+      {
+        "id": "limb_upper-arch_a_3",
+        "shapes": 142,
+        "parts": 3
+      },
+      {
+        "id": "limb_upper-arch_b_1",
+        "shapes": 78,
+        "parts": 2
+      },
+      {
+        "id": "limb_upper-arch_b_2",
+        "shapes": 57,
+        "parts": 1
+      },
+      {
+        "id": "limb_upper-arch_b_3",
+        "shapes": 133,
+        "parts": 3
+      },
+      {
+        "id": "limb_high-sweep_a_1",
+        "shapes": 88,
+        "parts": 2
+      },
+      {
+        "id": "limb_high-sweep_a_2",
+        "shapes": 51,
+        "parts": 1
+      },
+      {
+        "id": "limb_high-sweep_a_3",
+        "shapes": 28,
+        "parts": 1
+      },
+      {
+        "id": "limb_high-sweep_b_1",
+        "shapes": 83,
+        "parts": 2
+      },
+      {
+        "id": "limb_high-sweep_b_2",
+        "shapes": 51,
+        "parts": 1
+      },
+      {
+        "id": "limb_high-sweep_b_3",
+        "shapes": 28,
+        "parts": 1
+      },
+      {
+        "id": "limb_lower-sweep_a_1",
+        "shapes": 58,
+        "parts": 1
+      },
+      {
+        "id": "limb_lower-sweep_a_2",
+        "shapes": 53,
+        "parts": 1
+      },
+      {
+        "id": "limb_lower-sweep_a_3",
+        "shapes": 34,
+        "parts": 1
+      },
+      {
+        "id": "limb_lower-sweep_b_1",
+        "shapes": 60,
+        "parts": 1
+      },
+      {
+        "id": "limb_lower-sweep_b_2",
+        "shapes": 56,
+        "parts": 1
+      },
+      {
+        "id": "limb_lower-sweep_b_3",
+        "shapes": 34,
+        "parts": 1
+      },
+      {
+        "id": "limb_rear-brace_a_1",
+        "shapes": 75,
+        "parts": 2
+      },
+      {
+        "id": "limb_rear-brace_a_2",
+        "shapes": 41,
+        "parts": 1
+      },
+      {
+        "id": "limb_rear-brace_a_3",
+        "shapes": 29,
+        "parts": 1
+      },
+      {
+        "id": "limb_rear-brace_b_1",
+        "shapes": 74,
+        "parts": 2
+      },
+      {
+        "id": "limb_rear-brace_b_2",
+        "shapes": 41,
+        "parts": 1
+      },
+      {
+        "id": "limb_rear-brace_b_3",
+        "shapes": 29,
+        "parts": 1
+      }
+    ],
+    "contacts": {
+      "components": 1,
+      "largestFraction": 1,
+      "largestDetached": []
+    },
+    "visualReview": "notEvaluated",
+    "detail": {
+      "profile": "rich",
+      "requested": {
+        "silhouette": 0,
+        "surface": 2,
+        "ornament": 2,
+        "materials": 2
+      },
+      "budget": {
+        "parts": 128,
+        "shapes": 8192,
+        "voxels": 100000,
+        "candidateCells": 250000,
+        "meshingCells": 250000,
+        "bytes": 1000000
+      },
+      "attempts": [
+        {
+          "levels": {
+            "silhouette": 0,
+            "surface": 2,
+            "ornament": 2,
+            "materials": 2
+          },
+          "changes": {
+            "silhouette": {},
+            "raised": 144,
+            "inlaid": 47
+          },
+          "cost": {
+            "parts": 51,
+            "voxels": 16650,
+            "candidateCells": 16650,
+            "meshingCells": 82017,
+            "shapes": 2484,
+            "bytes": 241037
+          },
+          "reasons": []
+        }
+      ],
+      "applied": {
+        "silhouette": 0,
+        "surface": 2,
+        "ornament": 2,
+        "materials": 2
+      },
+      "inactive": []
+    }
+  }
+}

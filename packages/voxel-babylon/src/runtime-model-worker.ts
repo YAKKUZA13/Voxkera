@@ -6,7 +6,7 @@ const worker = self as unknown as { onmessage: (event: MessageEvent<RuntimeWorkR
   postMessage(reply: RuntimeWorkReply, buffers?: Transferable[]): void };
 
 const kernels = new Map<string, ReturnType<typeof openRustGreedyMesher>>();
-worker.onmessage = async ({ data: { id, source, roles, maxPreparedBytes, wasmKernel } }) => {
+worker.onmessage = async ({ data: { id, source, roles, maxPreparedBytes, profile, wasmKernel } }) => {
   try {
     const beganAt = performance.timeOrigin + performance.now();
     const key = wasmKernel && `${wasmKernel.backend}:${wasmKernel.url}`;
@@ -17,7 +17,7 @@ worker.onmessage = async ({ data: { id, source, roles, maxPreparedBytes, wasmKer
     }
     const kernel = key ? await kernels.get(key) : undefined;
     const before = kernel?.stats();
-    const prepared = prepareRuntimeModel(source, maxPreparedBytes, roles, kernel?.mesher);
+    const prepared = prepareRuntimeModel(source, maxPreparedBytes, roles, kernel?.mesher, profile);
     const after = kernel?.stats();
     if (before && after) prepared.kernel = { dispatches: after.dispatches - before.dispatches,
       copiedInputBytes: after.copiedInputBytes - before.copiedInputBytes, residentBytes: after.residentBytes };

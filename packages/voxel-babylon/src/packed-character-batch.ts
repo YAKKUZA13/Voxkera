@@ -1,3 +1,5 @@
+import { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine.js';
+import type { ReadonlyCharacterPartPose } from '@voxkera/voxel-core';
 import '@babylonjs/core/Meshes/thinInstanceMesh.js';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh.js';
@@ -9,6 +11,8 @@ import type { MultiMaterial } from '@babylonjs/core/Materials/multiMaterial.js';
 import type { CharacterMaterialOverrides, CharacterTemplate } from './character-types.js';
 import { attachToCharacterSocket } from './character-attachment.js';
 import { createPackedCharacterPoses, type PackedCharacterHandle } from './packed-character-poses.js';
+import { lodKey } from './character-lod.js';
+import { createPackedLod, packedRows, type PackedLod } from './packed-character-lod.js';
 import { createAffineThinInstanceBounds } from './thin-instance-bounds.js';
 
 export interface PackedCharacterBatchOptions {
@@ -36,10 +40,15 @@ export type PackedCharacterBatch = ReturnType<typeof openPackedCharacterBatch>;
 
 export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: ReadonlyMap<string, Mesh>,
   scale: number, offset: readonly number[], options: PackedCharacterBatchOptions,
-  surfaces: readonly SurfaceGroup[], onClose: () => void) {
+  surfaces: readonly SurfaceGroup[], onClose: () => void, track?: (source: Mesh, mesh: Mesh) => void, lod?: PackedLod) {
   const { capacity, bounds, measureBounds } = options;
   const poses = createPackedCharacterPoses(rig, capacity);
   const handles = new Float64Array(capacity);
+  const selector = lod && createPackedLod(scene, lod, handles);
+  // Keep the original slot order for legacy batches. Compact materials
+  // and LOD can move a hit actor without shifting every following row.
+  const stableRows = Boolean(selector || track);
+  let membershipChanged = true, pending = true;
   const highlights = new Uint8Array(capacity);
   const attachments = new Map<PackedCharacterHandle, Map<string, TransformNode>>();
   const normalization = Matrix.Scaling(scale, scale, scale);
@@ -51,43 +60,70 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
   let closed = false, uploads = 0, uploadedBytes = 0, renderedActors = 0;
   let boundsMs = 0, boundsUpdates = 0, cornerScans = 0, boundsRows = 0;
   try {
-    const groups = surfaces.map(({ material }, cohort) => {
-      const members = new Float64Array(capacity);
-      const parts = rig.parts.flatMap(({ id, pivot }) => {
-        const source = masters.get(id);
-        if (!source) return [];
-        const mesh = source.clone(`packed:${id}:${cohort}`, null, true)!;
-        meshes.push(mesh);
-        const ranges = mesh.subMeshes.map(range => [range.materialIndex, range.verticesStart, range.verticesCount,
-          range.indexStart, range.indexCount] as const);
-        mesh.makeGeometryUnique();
-        mesh.releaseSubMeshes();
-        for (const range of ranges) new SubMesh(...range, mesh);
-        mesh.material = material;
-        mesh.isPickable = mesh.thinInstanceEnablePicking = true;
-        mesh.doNotSyncBoundingInfo = true;
-        const data = new Float32Array(capacity * 16);
-        mesh.thinInstanceSetBuffer('matrix', data, 16, false);
-        mesh.thinInstanceCount = 0;
-        mesh.setEnabled(false);
-        const pickMatrices: Matrix[] = [];
-        let pickVersion = -1;
-        const part = { mesh, data, ordinal: poses.partIndex(id)!, fromPivot: Matrix.Translation(-pivot[0], -pivot[1], -pivot[2]), version: 0 };
-        // Babylon caches world matrix objects for ray tests. Populate them only on demand.
-        mesh.thinInstanceGetWorldMatrices = () => {
-          if (part.version !== pickVersion) {
-            for (let row = 0; row < mesh.thinInstanceCount; row++) {
-              const matrix = pickMatrices[row] ??= new Matrix();
-              Matrix.FromArrayToRef(data, row * 16, matrix);
-            }
-            pickMatrices.length = mesh.thinInstanceCount;
-            pickVersion = part.version;
-          }
-          return pickMatrices;
-        };
-        return [part];
+    function makePart(id: string, pivot: readonly number[], source: Mesh, name: string, material: MultiMaterial) {
+      const mesh = source.clone(name, null, true)!;
+      meshes.push(mesh);
+      const ranges = mesh.subMeshes.map(range => [range.materialIndex, range.verticesStart, range.verticesCount,
+        range.indexStart, range.indexCount] as const);
+      mesh.makeGeometryUnique();
+      mesh.releaseSubMeshes();
+      for (const range of ranges) new SubMesh(...range, mesh);
+      mesh.material = material;
+      track?.(source, mesh);
+      mesh.isPickable = mesh.thinInstanceEnablePicking = true;
+      mesh.doNotSyncBoundingInfo = true;
+      const data = new Float32Array(capacity * 16);
+      mesh.thinInstanceSetBuffer('matrix', data, 16, false);
+      // Babylon 7.54 counts four world-column bindings on the private
+      // geometry, but its non-owning VertexBuffers release none. Mesh.dispose
+      // releases one. Balance only the known remaining references after both
+      // the mesh and its geometry have relinquished this exact buffer.
+      const geometry = mesh.geometry;
+      const buffer = mesh.getVertexBuffer('world0')?.getWrapperBuffer();
+      const storage = buffer?.getBuffer();
+      if (AbstractEngine.Version === '7.54.3' && buffer && storage?.references === 4 && geometry) mesh.onDisposeObservable.addOnce(() => {
+        if (geometry.isDisposed() && buffer.getBuffer() === storage && storage.references === 3) {
+          for (let i = 0; i < 3; i++) buffer.dispose();
+        }
       });
-      return { members, parts, count: 0 };
+      mesh.thinInstanceCount = 0;
+      mesh.setEnabled(false);
+      const pickMatrices: Matrix[] = [];
+      let pickVersion = -1;
+      const part = { mesh, data, ordinal: poses.partIndex(id)!, fromPivot: Matrix.Translation(-pivot[0], -pivot[1], -pivot[2]), version: 0 };
+      // Babylon caches world matrix objects for ray tests. Populate them only on demand.
+      mesh.thinInstanceGetWorldMatrices = () => {
+        if (part.version !== pickVersion) {
+          for (let row = 0; row < mesh.thinInstanceCount; row++) {
+            const matrix = pickMatrices[row] ??= new Matrix();
+            Matrix.FromArrayToRef(data, row * 16, matrix);
+          }
+          pickMatrices.length = mesh.thinInstanceCount;
+          pickVersion = part.version;
+        }
+        return pickMatrices;
+      };
+      return part;
+    }
+    // One mesh per prepared visual and tint, even if all three LODs
+    // are visible. Unchanged joints stay in a single group.
+    const groups = surfaces.flatMap(({ material }, cohort) => {
+      const buckets = new Map<number, ReturnType<typeof makePart>[]>();
+      function add(key: number, part: ReturnType<typeof makePart>) {
+        if (!buckets.has(key)) buckets.set(key, []);
+        buckets.get(key)!.push(part);
+      }
+      for (const { id, pivot } of rig.parts) {
+        const source = masters.get(id);
+        if (!source) continue;
+        const at = lod?.plan.switches.get(id) ?? 0;
+        add(at, makePart(id, pivot, source, `packed:${id}:${cohort}`, material));
+        if (at) add(-at, makePart(id, pivot, masters.get(lodKey(id))!, `packed:${id}:lod:${cohort}`, material));
+      }
+      return Array.from(buckets, ([key, parts]) => {
+        const rows = stableRows ? packedRows(capacity, cohort, Math.abs(key), key < 0) : undefined;
+        return { parts, rows, members: rows?.members ?? new Float64Array(capacity), count: 0 };
+      });
     });
 
     function slot(handle: PackedCharacterHandle) {
@@ -96,11 +132,13 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
       return index;
     }
     function place(handle: PackedCharacterHandle, x: number, y: number, z: number, yaw: number, size = 1) {
-      slot(handle);
+      const index = slot(handle);
       if (![x, y, z, yaw, size].every(Number.isFinite) || size <= 0) throw new RangeError('Invalid packed character transform');
       Matrix.RotationYToRef(yaw, root);
       if (size !== 1) root.scaleInPlace(size);
       root.setRowFromFloats(3, x, y, z, 1);
+      pending = true;
+      selector?.place(index, root);
       normalization.multiplyToRef(root, normalized);
       poses.setRoot(handle, normalized);
     }
@@ -110,19 +148,31 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
       attachments.delete(handle);
       handles[index] = 0;
       highlights[index] = 0;
+      selector?.release(index);
+      pending = membershipChanged = true;
       poses.release(handle);
     }
     function sync() {
       if (closed) return;
       poses.flush();
-      renderedActors = 0;
-      for (const group of groups) group.count = 0;
-      for (let index = 0; index < handles.length; index++) {
-        const handle = handles[index] as PackedCharacterHandle;
-        if (!handle) continue;
-        const group = groups[highlights[index]!]!;
-        group.members[group.count++] = handle;
-        renderedActors++;
+      pending = false;
+      renderedActors = poses.liveCount;
+      if (stableRows) {
+        if (selector?.update() || membershipChanged) {
+          for (const group of groups) {
+            group.rows!.update(handles, highlights, selector?.levels);
+            group.count = group.rows!.count;
+          }
+          membershipChanged = false;
+        }
+      } else {
+        for (const group of groups) group.count = 0;
+        for (let index = 0; index < handles.length; index++) {
+          const handle = handles[index]!;
+          if (!handle) continue;
+          const group = groups[highlights[index]!]!;
+          group.members[group.count++] = handle;
+        }
       }
       for (const { count, members, parts } of groups) for (const part of parts) {
         const { mesh, data } = part;
@@ -175,11 +225,20 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
       for (const handle of handles) if (handle) retire(handle as PackedCharacterHandle);
       closed = true;
       scene.onDisposeObservable.remove(observer);
+      if (cameraObserver) scene.onBeforeRenderObservable.remove(cameraObserver);
       meshes.forEach(mesh => mesh.dispose(false, false));
       surfaces.forEach(group => group.dispose?.());
       onClose();
     }
     const observer = scene.onDisposeObservable.addOnce(dispose);
+    // A camera-only change can occur after the game's explicit sync.
+    // Never implicitly publish a half-written simulation frame.
+    const cameraObserver = selector && scene.onBeforeRenderObservable.add(() => {
+      if (!closed && !pending && selector.update()) {
+        membershipChanged = true;
+        sync();
+      }
+    });
     return {
       meshes: Object.freeze(meshes),
       get liveCount() { return poses.liveCount; },
@@ -188,15 +247,23 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
         if (closed) throw new Error('Packed character batch was disposed');
         const handle = poses.spawn(normalization);
         handles[handle % capacity] = handle;
+        membershipChanged = true;
         try { place(handle, x, y, z, yaw, size); }
         catch (error) { retire(handle); throw error; }
         return handle;
       },
       place, release: retire, sync, dispose,
       setHighlighted(handle: PackedCharacterHandle, highlighted: boolean) {
-        highlights[slot(handle)] = Number(highlighted && groups.length > 1);
+        const index = slot(handle), next = Number(highlighted && surfaces.length > 1);
+        if (next !== highlights[index]) {
+          highlights[index] = next;
+          pending = membershipChanged = true;
+        }
       },
-      applyPose: poses.applyPose,
+      applyPose(handle: PackedCharacterHandle, pose: readonly ReadonlyCharacterPartPose[]) {
+        poses.applyPose(handle, pose);
+        pending = true;
+      },
       socketPosition(handle: PackedCharacterHandle, id: string, target: Vector3): boolean {
         slot(handle);
         if (!poses.hasSocket(id)) return false;
@@ -221,6 +288,7 @@ export function openPackedCharacterBatch(scene: Scene, rig: Rig, masters: Readon
         return attachToCharacterSocket(socket, child, modelScale, anchor);
       },
       resolvePick(mesh: AbstractMesh, index: number): PackedCharacterHandle | undefined {
+        if (!Number.isInteger(index)) return;
         for (const group of groups) {
           if (index >= 0 && index < group.count && group.parts.some(part => part.mesh === mesh)) {
             const handle = group.members[index] as PackedCharacterHandle;

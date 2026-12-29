@@ -1,3 +1,7 @@
+import { bindLod, type LodPair } from './character-lod-view.js';
+import { createLodPlan, lodKey, type LodPlan, type CharacterLodOptions, type CharacterLodTemplate, type CharacterLodReport } from './character-lod.js';
+import { buildCompactMaterials, type CompactMaterials } from './compact-materials.js';
+import { rigidPlan, requireOpaque, type RigidCharacterReport } from './rigid-character.js';
 import type { Scene } from '@babylonjs/core/scene.js';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh.js';
 import '@babylonjs/core/Meshes/instancedMesh.js';
@@ -59,6 +63,38 @@ export function getCharacterTemplateFootprint(template: CharacterTemplate): Char
 
 /** Geometry/material owner. Closing spawning never invalidates live instances. */
 export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharacterAsset, options: CharacterTemplateOptions = {}): CharacterTemplate {
+  return buildTemplate(scene, input, options);
+}
+
+/** Opt-in opaque template. Listed leaves may lose their independent transform
+ * and picking identity. Only declare parts never moved by external poses. */
+export function createRigidCharacterTemplate(scene: Scene, input: CompiledCharacterAsset,
+  rigidLeaves: readonly string[], options: CharacterTemplateOptions & { compactMaterials?: boolean } = {}):
+  { template: CharacterTemplate; report: RigidCharacterReport } {
+  let plan = rigidPlan(input, rigidLeaves);
+  if (options.compactMaterials) {
+    const { all, palette } = snapshotCharacterOverrides(options.materials ?? {}, input.recipe.palette);
+    if ((all?.alpha ?? 1) !== 1 || Object.values(palette ?? {}).some(v => (v.alpha ?? 1) !== 1)) {
+      plan = rigidPlan(input, []);
+      for (const part of rigidLeaves) plan.report.skipped.push({ part, reason: 'transparent' });
+    }
+    plan.report.materials = { originalRanges: 0, compactRanges: 0, uvBytes: 0, paletteBytes: 0 };
+  }
+  return { template: buildTemplate(scene, input, options, plan), report: plan.report };
+}
+
+/** Prepare all LODs once. Uses a single rig and retains the original mesh for close views. */
+export function createCharacterLodTemplate(scene: Scene, input: CompiledCharacterAsset, options: CharacterLodOptions = {}):
+  { template: CharacterLodTemplate; report: CharacterLodReport } {
+  const lod = createLodPlan(options);
+  const plan = rigidPlan(input, []);
+  if (options.compactMaterials) plan.report.materials = { originalRanges: 0, compactRanges: 0, uvBytes: 0, paletteBytes: 0 };
+  const template = buildTemplate(scene, input, options, plan, lod) as CharacterLodTemplate;
+  return { template, report: lod.finish(plan.report.materials?.paletteBytes ?? 0) };
+}
+
+function buildTemplate(scene: Scene, input: CompiledCharacterAsset, options: CharacterTemplateOptions,
+  plan?: ReturnType<typeof rigidPlan>, lod?: LodPlan): CharacterTemplate {
   const placement = characterPlacement(scene, options);
   const recordTiming = (scene.metadata as { [templateTiming]?: (timing: TemplateTiming) => void } | null)?.[templateTiming];
   const timing = recordTiming && { cloneMs: 0, meshingMs: 0, partitionMs: 0, submitMs: 0 };
@@ -70,30 +106,42 @@ export function createCharacterAssetTemplate(scene: Scene, input: CompiledCharac
   });
   if (timing) timing.cloneMs = performance.now() - step;
   const minimum = [Infinity, Infinity, Infinity], maximum = [-Infinity, -Infinity, -Infinity];
-  const partsWithGeometry: CompiledCharacterAsset['character']['root'][] = [];
+  const sourceParts: CompiledCharacterAsset['character']['root'][] = [];
   const walk = (part: CompiledCharacterAsset['character']['root']) => {
     for (const voxel of part.voxels) [voxel.x, voxel.y, voxel.z].forEach((v, axis) => {
       minimum[axis] = Math.min(minimum[axis]!, v - .5); maximum[axis] = Math.max(maximum[axis]!, v + .5);
     });
-    if (part.voxels.length) partsWithGeometry.push(part);
+    if (plan || part.voxels.length) sourceParts.push(part);
     part.children.forEach(walk);
   };
   walk(input.character.root);
   if (![...minimum, ...maximum].every(Number.isFinite)) throw new Error('Character template requires occupied finite geometry');
   const builder = openTemplate(scene, rig, minimum, maximum, options, placement);
   try {
-    for (const part of partsWithGeometry) {
+    for (const part of sourceParts) {
       if (timing) step = performance.now();
-      const geometry = computeGreedyGeometry(part.voxels, false);
+      const geometry = plan ? plan.geometry(part) : computeGreedyGeometry(part.voxels, false);
+      if (!geometry) continue;
       if (timing) { const now = performance.now(); timing.meshingMs += now - step; step = now; }
       const partition = partitionVoxelMaterials(geometry);
       if (timing) { const now = performance.now(); timing.partitionMs += now - step; step = now; }
       builder.add(part.name, partition.ranges, mesh => applyGreedyGeometry(mesh, { ...geometry, indices: partition.indices }),
         geometry.positions.length + geometry.normals.length + geometry.colors.length, partition.indices.length);
+      const reduced = lod?.prepare(part, geometry);
+      if (reduced) {
+        const packed = partitionVoxelMaterials(reduced);
+        builder.add(lodKey(part.name), packed.ranges, mesh => applyGreedyGeometry(mesh, { ...reduced, indices: packed.indices }),
+          reduced.positions.length + reduced.normals.length + reduced.colors.length, packed.indices.length);
+      }
       if (timing) timing.submitMs += performance.now() - step;
     }
     if (timing) recordTiming?.(timing);
-    return builder.finish();
+    if (plan?.removed.size) {
+      // Keep logical transform nodes. External animators submit dense poses,
+      // including identity entries for rigid leaves without keyframes.
+      requireOpaque(options.materials ?? {});
+    }
+    return builder.finish(Boolean(plan?.removed.size), plan?.report.materials, lod);
   } catch (error) { builder.dispose(); throw error; }
 }
 
@@ -146,6 +194,16 @@ function openTemplate(scene: Scene, rig: Rig, minimum: number[], maximum: number
   function addRange(mesh: Mesh, range: ReturnType<typeof partitionVoxelMaterials>['ranges'][number]) {
     new SubMesh(range.material, 0, mesh.getTotalVertices(), range.indexStart, range.indexCount, mesh);
   }
+  function* finishSteps(cooperative: boolean, opaqueOnly = false, report?: RigidCharacterReport['materials'], lod?: LodPlan) {
+    const compact = report && (yield* buildCompactMaterials(scene, masters.values(), surfaces, report, cooperative));
+    if (report) {
+      footprint.geometryBytes += report.uvBytes;
+      footprint.cpuComponents += report.uvBytes; // UNORM8
+    }
+    const template = ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides, opaqueOnly, compact, lod);
+    footprints.set(template, Object.freeze(footprint));
+    return template;
+  }
   return {
     beginPart, finishAttributes, addRange,
     add(name: string, ranges: ReturnType<typeof partitionVoxelMaterials>['ranges'], upload: (mesh: Mesh) => void, vertices: number, indices: number) {
@@ -154,10 +212,11 @@ function openTemplate(scene: Scene, rig: Rig, minimum: number[], maximum: number
       finishAttributes(mesh, vertices, indices);
       for (const range of ranges) addRange(mesh, range);
     },
-    finish() {
-      const template = ownCharacterTemplate(scene, rig, metadata, offset, masters, surfaces, overrides);
-      footprints.set(template, Object.freeze(footprint));
-      return template;
+    finishSteps,
+    finish(opaqueOnly = false, report?: RigidCharacterReport['materials'], lod?: LodPlan) {
+      const result = finishSteps(false, opaqueOnly, report, lod).next();
+      if (!result.done) throw new Error('Synchronous template finalization yielded');
+      return result.value;
     },
     dispose() { masters.forEach(mesh => mesh.dispose(false, false)); surfaces.dispose(); },
   };
@@ -165,7 +224,7 @@ function openTemplate(scene: Scene, rig: Rig, minimum: number[], maximum: number
 
 /** Internal sink for prepared packets. Every renderer operation shares the caller's publication budget. */
 export async function publishPreparedCharacter(scene: Scene, source: RuntimePreparation,
-  options: CharacterTemplateOptions, signal: AbortSignal, submit: (work: () => void) => void | Promise<void>) {
+  options: CharacterLodOptions, signal: AbortSignal, submit: (work: () => void) => void | Promise<void>) {
   let builder: ReturnType<typeof openTemplate> | undefined;
   try {
     for (const part of source.parts) {
@@ -176,12 +235,12 @@ export async function publishPreparedCharacter(scene: Scene, source: RuntimePrep
       });
       if (pending) await pending;
       const attributes = [
-        [VertexBuffer.PositionKind, part.positions],
-        [VertexBuffer.NormalKind, part.normals],
-        [VertexBuffer.ColorKind, part.colors],
+        [VertexBuffer.PositionKind, 'positions'],
+        [VertexBuffer.NormalKind, 'normals'],
+        [VertexBuffer.ColorKind, 'colors'],
       ] as const;
-      for (const [kind, data] of attributes) {
-        const upload = submit(() => { mesh.setVerticesData(kind, data, false); });
+      for (const [kind, attribute] of attributes) {
+        const upload = submit(() => { mesh.setVerticesData(kind, part[attribute], false); });
         if (upload) await upload;
       }
       const topology = submit(() => {
@@ -197,17 +256,32 @@ export async function publishPreparedCharacter(scene: Scene, source: RuntimePrep
     }
     signal.throwIfAborted();
     if (!builder) throw new Error('Character template requires occupied finite geometry');
-    let template!: CharacterTemplate;
-    const pending = submit(() => { template = builder!.finish(); });
-    if (pending) await pending;
-    return template;
+    const lod = source.lod && createLodPlan(options);
+    if (lod) for (const { part, level } of source.lod!.switches) lod.switches.set(part, level);
+    const opaque = Boolean(source.rigid?.merged.length);
+    if (opaque) requireOpaque(options.materials ?? {});
+    const ranges = options.compactMaterials ? { originalRanges: 0, compactRanges: 0, uvBytes: 0, paletteBytes: 0 } : undefined;
+    const steps = builder.finishSteps(true, opaque, ranges, lod);
+    let state: IteratorResult<void, CharacterTemplate> | undefined;
+    try {
+      do {
+        const pending = submit(() => { state = steps.next(); });
+        if (pending) await pending;
+      } while (!state?.done);
+      if (ranges && source.rigid) source.rigid.materials = ranges;
+      if (ranges && source.lod) source.lod = { ...source.lod, paletteBytes: ranges.paletteBytes };
+      return state.value;
+    } finally {
+      if (!state?.done) steps.return(undefined as never);
+    }
   } catch (error) { builder?.dispose(); throw error; }
 }
 
 // Keep the runtime closure outside the compiler/upload frame. Only rig metadata and Babylon owners cross this boundary.
 function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometryMetadata,
   offset: number[], masters: Map<string, Mesh>, surfaces: CharacterSurfaces,
-  sharedOverrides: import('./character-types.js').CharacterMaterialOverrides): CharacterTemplate {
+  sharedOverrides: import('./character-types.js').CharacterMaterialOverrides, opaqueOnly: boolean,
+  compact?: CompactMaterials, lod?: LodPlan): CharacterTemplate {
   const paletteIds = Object.freeze(rig.palette.map(entry => entry.id));
   const definitions = new Map(rig.parts.map(part => [part.id, part]));
   const geometryCount = masters.size;
@@ -215,7 +289,7 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
   let references = 0, closed = false, released = false;
   const release = () => {
     if (!closed || references || batches.size || released) return;
-    released = true; masters.forEach(mesh => mesh.dispose(false, false)); masters.clear(); surfaces.dispose();
+    released = true; compact?.dispose(); masters.forEach(mesh => mesh.dispose(false, false)); masters.clear(); surfaces.dispose();
   };
   const close = () => { closed = true; release(); };
   const observer = scene.onDisposeObservable.addOnce(close);
@@ -227,6 +301,7 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
       const overrides = instanceOptions.materials === undefined ? undefined : snapshotCharacterOverrides(instanceOptions.materials, rig.palette);
       let owned: CharacterSurfaces | undefined;
       const visuals: Mesh[] = [];
+      const pairs: LodPair[] | undefined = lod && [];
       const renderMeshes: AbstractMesh[] = [];
       const root = new TransformNode(`${rig.id}:instance`, scene);
       if (staged) root.setEnabled(false);
@@ -241,24 +316,35 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
       try {
         const norm = new TransformNode(`${rig.id}:normalized`, scene); norm.parent = root;
         norm.scaling.setAll(metadata.unitsPerVoxel); norm.position.set(...offset as [number, number, number]);
+        function visual(master: Mesh, node: TransformNode, definition: Rig['parts'][number], full: boolean) {
+          const name = definition.id + (full ? ':visual' : ':lod');
+          let mesh: AbstractMesh;
+          if (instanced) {
+            mesh = master.createInstance(name);
+            mesh.parent = node;
+          } else {
+            const clone = master.clone(name, node, true)!;
+            visuals.push(clone);
+            compact?.track(master, clone);
+            mesh = clone;
+          }
+          renderMeshes.push(mesh);
+          mesh.setEnabled(full);
+          mesh.position.set(...definition.pivot.map(v => -v) as [number, number, number]);
+          mesh.isPickable = false;
+          return mesh;
+        }
         const parts = new Map<string, TransformNode>();
         for (const definition of rig.parts) {
           const node = new TransformNode(definition.id, scene); node.parent = norm; parts.set(definition.id, node);
           const master = masters.get(definition.id);
           if (master) {
-            const name = `${definition.id}:visual`;
-            let mesh: AbstractMesh;
-            if (instanced) {
-              mesh = master.createInstance(name);
-              mesh.parent = node;
-            } else {
-              const clone = master.clone(name, node, true)!;
-              visuals.push(clone);
-              mesh = clone;
+            const full = visual(master, node, definition, true);
+            const at = lod?.switches.get(definition.id);
+            if (at && pairs) {
+              const reduced = visual(masters.get(lodKey(definition.id))!, node, definition, false);
+              pairs.push({ full, reduced, at });
             }
-            renderMeshes.push(mesh);
-            mesh.setEnabled(true); mesh.position.set(...definition.pivot.map(v => -v) as [number, number, number]);
-            mesh.isPickable = false;
           }
           if (staged) yield;
         }
@@ -269,22 +355,31 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
           if (staged) yield;
         }
         const clearMaterialOverrides = () => {
-          visuals.forEach(mesh => { mesh.material = surfaces.multi; }); owned?.dispose(); owned = undefined;
+          visuals.forEach(mesh => { mesh.material = surfaces.multi; compact?.refresh(mesh); }); owned?.dispose(); owned = undefined;
         };
         const setMaterialOverrides = (value: import('./character-types.js').CharacterMaterialOverrides) => {
           const next = snapshotCharacterOverrides(value, rig.palette);
+          if (opaqueOnly) requireOpaque(next);
           const combined = composeCharacterOverrides(sharedOverrides, next, rig.palette);
-          if (owned) { applyCharacterSurfaces(owned, rig.palette, combined); return; }
+          if (owned) {
+            applyCharacterSurfaces(owned, rig.palette, combined);
+            if (compact) { compact.configure(owned); visuals.forEach(compact.refresh); }
+            return;
+          }
           const replacement = createCharacterSurfaces(scene, `${rig.id}:instance`, rig.palette, combined);
-          visuals.forEach(mesh => { mesh.material = replacement.multi; });
           owned = replacement;
+          compact?.configure(replacement);
+          visuals.forEach(mesh => { mesh.material = replacement.multi; compact?.refresh(mesh); });
         };
         if (overrides && staged) {
+          if (opaqueOnly) requireOpaque(overrides);
           const combined = composeCharacterOverrides(sharedOverrides, overrides, rig.palette);
           owned = yield* buildCharacterSurfaces(scene, `${rig.id}:instance`, rig.palette, combined, true);
-          for (const mesh of visuals) { mesh.material = owned.multi; yield; }
+          compact?.configure(owned);
+          for (const mesh of visuals) { mesh.material = owned.multi; compact?.refresh(mesh); yield; }
         } else if (overrides) setMaterialOverrides(overrides);
         const handle = createCharacterRigHandle(rig, root, parts, metadata, { setMaterialOverrides, clearMaterialOverrides }, () => {});
+        if (lod && pairs) bindLod(handle, pairs, lod);
         completed = true;
         return { handle, renderMeshes };
       } finally { if (!completed) root.dispose(false, false); }
@@ -305,11 +400,13 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
     setMaterialOverrides(overrides) {
       if (closed || scene.isDisposed) throw new Error('Character template has been disposed');
       const next = snapshotCharacterOverrides(overrides, rig.palette);
+      if (opaqueOnly) requireOpaque(next);
       if ((sharedNativeReferences || batches.size) && rig.palette.some(({ id }) =>
         (next.palette?.[id]?.alpha ?? next.all?.alpha ?? 1) !== 1)) {
         throw new Error('Dispose native character instances before enabling transparency on their shared material');
       }
       applyCharacterSurfaces(surfaces, rig.palette, next); sharedOverrides = next;
+      if (compact) { compact.configure(surfaces); compact.refreshAll(); }
     },
     instantiate(options = {}) { return spawn(options, false).handle; },
     instantiateShared() {
@@ -331,11 +428,13 @@ function ownCharacterTemplate(scene: Scene, rig: Rig, metadata: CharacterGeometr
     const cohorts: { material: typeof surfaces.multi; dispose?(): void }[] = [{ material: surfaces.multi }];
     if (highlight) {
       const overrides = composeCharacterOverrides(sharedOverrides, snapshotCharacterOverrides(highlight, rig.palette), rig.palette);
+      if (opaqueOnly) requireOpaque(overrides);
       const owned = createCharacterSurfaces(scene, `${rig.id}:packed-highlight`, rig.palette, overrides);
+      compact?.configure(owned);
       cohorts.push({ material: owned.multi, dispose: () => owned.dispose() });
     }
     const batch = openPackedCharacterBatch(scene, rig, masters, metadata.unitsPerVoxel, offset,
-      options, cohorts, () => { batches.delete(batch); release(); });
+      options, cohorts, () => { batches.delete(batch); release(); }, compact?.track, lod && { plan: lod, metadata });
     batches.add(batch);
     return batch;
   });

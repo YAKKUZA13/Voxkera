@@ -1,0 +1,23 @@
+{
+  "source":"Manual annotation of artifacts/boss-lab/refs/6.png (SHA-256 1005c9020cf2142f1f4bd3d51caad0d0e98b489555b3f5900c859584ca1ef749). Central armour excluding arms, chest x≈345–700 at y≈465 vs belt x≈415–645 at y≈735, ratio ≈1.54. Compare corresponding front bands in px/row, dimensionless quotient. Keep three levels of hands and the back of the belt visible.",
+  "feature":"Отличается ли ширина нагрудника от пояса при сохранении шести рук?",
+  "metric":"ratio",
+  "regions":[
+    {"view":"front","box":[250,280,450,302]},
+    {"view":"front","box":[250,418,450,442]}
+  ],
+  "range":[1.4,1.75],
+  "minGain":0.18,
+  "edit":{"waist":1,"steps":[2,4,6]},
+  "guards":[
+    {"view":"back","box":[192,418,388,442],"range":[90,155]},
+    {"view":"side","box":[230,410,408,440],"range":[95,145]},
+    {"view":"front","box":[124,148,208,205],"range":[20,60]},
+    {"view":"front","box":[486,148,568,205],"range":[20,60]},
+    {"view":"front","box":[122,337,204,412],"range":[18,60]},
+    {"view":"front","box":[486,337,570,412],"range":[10,60]},
+    {"view":"front","box":[124,497,205,566],"range":[15,60]},
+    {"view":"front","box":[486,497,573,566],"range":[15,60]},
+    {"view":"impact","box":[546,191,590,234],"range":[12,44]}
+  ]
+}

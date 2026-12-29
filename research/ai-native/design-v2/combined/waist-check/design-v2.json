@@ -1,0 +1,242 @@
+{
+  "kind": "character-design",
+  "formatVersion": 2,
+  "base": {
+    "kind": "character-design",
+    "formatVersion": 1,
+    "id": "luna-six-ashen-regent",
+    "palette": {
+      "shadow": "#17191B",
+      "armor": "#555451",
+      "cloth": "#242323",
+      "trim": "#8A704B",
+      "light": "#D2C49A"
+    },
+    "torso": [
+      [
+        47,
+        12,
+        10
+      ],
+      [
+        48,
+        9,
+        12
+      ],
+      [
+        78,
+        16,
+        12
+      ],
+      [
+        104,
+        11,
+        10
+      ]
+    ],
+    "coreY": 69,
+    "helm": {
+      "radius": 7,
+      "crown": 12,
+      "halo": 0
+    },
+    "robe": {
+      "hemY": 20,
+      "width": 32,
+      "depth": 14,
+      "folds": 4
+    },
+    "limbs": [
+      {
+        "id": "high-arms",
+        "kind": "arm",
+        "pair": true,
+        "path": [
+          [
+            10,
+            92,
+            -3
+          ],
+          [
+            20,
+            105,
+            -5
+          ],
+          [
+            31,
+            116,
+            -8
+          ],
+          [
+            39,
+            114,
+            -8
+          ]
+        ],
+        "radius": 3,
+        "weapon": {
+          "kind": "spear",
+          "reach": 24,
+          "lean": 9
+        },
+        "opposite": {
+          "kind": "staff",
+          "reach": 30,
+          "lean": -5
+        }
+      },
+      {
+        "id": "middle-arms",
+        "kind": "arm",
+        "pair": true,
+        "path": [
+          [
+            14,
+            73,
+            5
+          ],
+          [
+            25,
+            81,
+            11
+          ],
+          [
+            35,
+            77,
+            11
+          ],
+          [
+            43,
+            69,
+            9
+          ]
+        ],
+        "radius": 3,
+        "weapon": {
+          "kind": "sword",
+          "reach": 28,
+          "lean": 12
+        },
+        "opposite": {
+          "kind": "axe",
+          "reach": 22,
+          "lean": -11
+        }
+      },
+      {
+        "id": "low-arms",
+        "kind": "arm",
+        "pair": true,
+        "path": [
+          [
+            10,
+            52,
+            -6
+          ],
+          [
+            22,
+            49,
+            -11
+          ],
+          [
+            34,
+            43,
+            -12
+          ],
+          [
+            42,
+            34,
+            -12
+          ]
+        ],
+        "radius": 3,
+        "weapon": {
+          "kind": "axe",
+          "reach": 20,
+          "lean": 12
+        },
+        "opposite": {
+          "kind": "spear",
+          "reach": 18,
+          "lean": -7
+        }
+      }
+    ],
+    "features": [
+      "A six-armed, fully plated colossus with three paired arm levels and open windows between them.",
+      "Long charcoal mantle flares to the ground below a broad layered cuirass.",
+      "Small iron helm under a restrained spiked crown.",
+      "Pale central chest light framed by muted bronze armor trim.",
+      "Unequal spear, staff, sword and axe silhouettes create an asymmetric outer frame."
+    ]
+  },
+  "geometry": [
+    {
+      "kind": "pauldron",
+      "part": "limb_high-arms_a_1",
+      "pair": true,
+      "offset": [
+        5,
+        5,
+        1
+      ],
+      "radius": 10,
+      "rise": 8,
+      "thickness": 12,
+      "accent": "edge"
+    },
+    {
+      "kind": "armor",
+      "part": "torso",
+      "offset": [
+        0,
+        24,
+        10
+      ],
+      "halfWidth": 18,
+      "layers": 3,
+      "step": 6,
+      "bend": 5,
+      "taper": 1,
+      "thickness": 5,
+      "accent": "trim"
+    },
+    {
+      "kind": "armor",
+      "part": "torso",
+      "offset": [
+        0,
+        -10,
+        12
+      ],
+      "halfWidth": 10,
+      "layers": 2,
+      "step": 5,
+      "bend": 1,
+      "thickness": 4,
+      "accent": "edge",
+      "taper": 1
+    },
+    {
+      "kind": "armor",
+      "part": "torso",
+      "offset": [
+        0,
+        -10,
+        -12
+      ],
+      "halfWidth": 10,
+      "layers": 2,
+      "step": 5,
+      "bend": 1,
+      "thickness": 3,
+      "accent": "edge",
+      "face": "back",
+      "taper": 1
+    }
+  ],
+  "detail": {
+    "profile": "rich",
+    "silhouette": 0
+  }
+}

@@ -12,12 +12,84 @@ mandatory-capability negative cases. These simple original illustrations are
 controlled pilot inputs, not a representative dataset of photographs/user images.
 They have not been used for recipe-generation prompt iteration.
 
-All identity inventories are explicitly **agent-draft**. An independent human
-must review/replace and freeze 3–10 features per reference **before** generation.
+All committed identity inventories are explicitly **agent-draft**. An independent
+human must write and freeze 3–10 features per reference **before** generation.
 The protocol's model name/version remain null. No generations or real human
 ratings have been performed; no timings, token costs or success rates are reported.
 
-## Commands
+## Independent registration for PathOfBydlo
+
+Keep the committed dataset and protocol unchanged. The separate registration
+tool uses the existing SPEC-22 harness. PathOfBydlo identifies the intended game
+in the private registration. The controlled corpus, prompts and capture profile
+stay the same. A pilot registration cannot establish in-game compatibility.
+
+### Prepare the reviewer packet
+
+```sh
+node scripts/ai-native/pilot-registration.mjs template --out artifacts/ai-native/pilot-inventory
+```
+
+Give the inventory reviewer **only this directory**. It contains 12 PNGs,
+the license, instructions and a blank `review.json`. Keep the draft preview,
+prompts and private plans away from the reviewer. The command reports both
+draft plan hashes, `registration-incomplete` and the open gates. It runs no
+model. Use a fresh output directory under `artifacts/ai-native` for each command
+that writes files.
+
+One independent human inspects all 12 images, enters a stable `reviewerId`,
+sets `reviewerKind` to `human` and writes 3–10 distinct observable features
+per image, up to 240 characters each. Exclude unseen surfaces. Keep every
+`caseId` and PNG `referenceSha256` intact. Set `independent`, `beforeGeneration`
+and `noOutputsSeen` to true only when each statement is true. Return the
+completed JSON privately. These inventories are separate from later ratings.
+
+### Freeze and verify
+
+The operator supplies the returned workspace file, provider model name and
+exact revision in the shell variables below. Leave the registration open
+if any of these are unknown.
+
+```sh
+node scripts/ai-native/pilot-registration.mjs register \
+  --review "$REVIEW_FILE" --model "$MODEL_NAME" --model-version "$MODEL_VERSION" \
+  --out artifacts/ai-native/pilot-registered
+```
+
+The tool checks the source PNG/SVG hashes and binds each list by ID and PNG
+hash. Missing attestations, repeated IDs, duplicate fields, duplicate features
+and entire lists matching the corresponding draft (including reordered or
+case-only edits) fail closed. There is no approval switch. The tool rejects
+common model placeholders such as `latest`. A human operator still needs to
+verify authorship, independence, timing and the actual provider revision.
+Text comparisons cannot detect paraphrased drafts.
+
+Keep the returned `registrationSha256` separately in a trusted record **before
+generation**. Pass that saved value as `REGISTRATION_SHA256` to recheck the
+private directory. A hash kept solely beside mutable inputs cannot establish
+when or by whom they were frozen.
+
+```sh
+node scripts/ai-native/pilot-registration.mjs verify \
+  --registration artifacts/ai-native/pilot-registered/registration.json \
+  --hash "$REGISTRATION_SHA256"
+node scripts/ai-native/pilot-cli.mjs status --plan artifacts/ai-native/pilot-registered/portable-private-plan.json
+node scripts/ai-native/pilot-cli.mjs status --plan artifacts/ai-native/pilot-registered/tools-private-plan.json
+```
+
+`verify` rebuilds both plans from the archived review, current drafts, Skill
+and recorded model. It checks the registration tool and harness hashes and
+verifies both on-disk plans against the rebuilt hashes. Keep the matching
+code revision. Use each plan's exact task prompt, sample ID, reference PNG
+and plan hash when collecting rows. Keep the manifest, review and both plans
+private. The existing `status` and `blind` commands accept these plans directly.
+
+`ready: true` covers registration only. The initial snapshot still reports
+`evidence-incomplete`, 72 missing A/B runs, 36 missing separate C runs, no
+ratings and null gains. Check the isolated TypeScript baseline and comparable
+captures before trials. Use `status` with actual rows for subsequent progress.
+
+## Draft preparation and mechanical checks
 
 ```text
 node scripts/ai-native/pilot-cli.mjs prepare --out artifacts/ai-native/pilot-new
@@ -107,6 +179,17 @@ pilot, 40-reference main/holdout study, adjudication, cost/effort analysis and
 per-class statistical comparison from SPEC-22 remain outstanding.
 
 ## Validation
+
+```sh
+node tests/smoke-pilot-registration.mjs
+node --import tsx tests/smoke-pilot-evaluation.ts
+node scripts/smoke-pilot-review.mjs
+```
+
+`tests/smoke-pilot-registration.mjs` checks the blank packet, original draft
+hashes, attestation and duplicate checks, wrong reference hashes, draft copying,
+repeatability, tampering, plan substitution and compatibility with status and
+blind packaging. Its synthetic registrations are deleted after the test.
 
 `tests/smoke-pilot-evaluation.ts` covers source/hash parity, stratification,
 deterministic 72/36 plans, draft admission gates, identity/profile/budget/path

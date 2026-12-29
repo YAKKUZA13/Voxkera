@@ -19,6 +19,8 @@ Start with the [root README](../README.md#quick-start) to install the published 
 | Place scene instances and inspect their generated hierarchy | [Scene manifest and Outliner](ai-native/scene-outliner.md) |
 | Check implementation stages, commits and remaining gates | [AI-native development progress](ai-native/development-progress.md) |
 | Compare every specification area with actual code and next work | [Full specification coverage audit](ai-native/spec-coverage-audit.md) |
+| Plan reference evaluation, corrections, geometry, scenes and in-game checks | [PathOfBydlo implementation plan (RU)](ai-native/reference-to-game-plan.md) |
+| Review the AI-native epic, boss trials and runtime measurements | [Epic 3.1](ai-native/epic-3-1-outcomes.md), [design V2](ai-native/character-design-v2-plan.md), [runtime compiler](ai-native/runtime-compiler.md), [sprint audit](ai-native/sprint-audit.md) |
 | Review geometry limitations and an isolated sweep prototype | [Geometry analysis](ai-native/geometry-failure-analysis.md), [spike](ai-native/geometry-spike.md), [dialect RFC](ai-native/geometry-dialect-rfc.md) |
 | Compare actual eager/lazy/predictive measurements | [Streaming benchmark and graphs](ai-native/streaming-benchmark.md) |
 | Validate local content manifests and compiled caching | [Content cache](ai-native/content-cache.md) |
