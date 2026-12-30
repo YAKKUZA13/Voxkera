@@ -1,0 +1,476 @@
+{
+  "bracer": {
+    "report": {
+      "sourceSha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+      "editSha256": "0b176da2f07519382577ad91c951c9142f4000ddc8962d4c853d58d214de226a",
+      "sourceBytes": 4067,
+      "editBytes": 1146,
+      "replacedShapes": 1,
+      "part": "forearmR",
+      "available": 64,
+      "steps": [
+        {
+          "kind": "loft",
+          "color": "steel",
+          "candidates": 60,
+          "tests": 264,
+          "min": [
+            2,
+            7,
+            -2
+          ],
+          "max": [
+            5,
+            9,
+            2
+          ]
+        },
+        {
+          "kind": "extrude",
+          "color": "gold",
+          "candidates": 20,
+          "tests": 80,
+          "min": [
+            2,
+            9,
+            -2
+          ],
+          "max": [
+            5,
+            9,
+            2
+          ]
+        }
+      ],
+      "candidates": 80,
+      "tests": 344,
+      "unchanged": false,
+      "recipeSha256": "924d13e9c32bdae00425792c5e346b996756f39d41878ca54101fa6def73c2d4",
+      "recipeBytes": 3270,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "loft",
+        "extrude"
+      ],
+      "metrics": {
+        "parts": 11,
+        "voxels": 373,
+        "candidateCells": 640,
+        "meshingCells": 688
+      },
+      "loftConnectivity": [
+        {
+          "index": 0,
+          "voxels": 38,
+          "components": 1
+        }
+      ],
+      "replacement": {
+        "boxes": 3,
+        "voxels": 38
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 0,
+        "extra": 20,
+        "recolored": 18
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      4,
+      3,
+      5
+    ],
+    "operationBytes": 328,
+    "boxBytes": 180,
+    "before": {
+      "parts": 11,
+      "voxels": 353,
+      "candidateCells": 620,
+      "meshingCells": 646,
+      "triangles": 486,
+      "geometryBytes": 41796
+    },
+    "after": {
+      "parts": 11,
+      "voxels": 373,
+      "candidateCells": 640,
+      "meshingCells": 688,
+      "triangles": 538,
+      "geometryBytes": 46268
+    }
+  },
+  "shell": {
+    "report": {
+      "sourceSha256": "22fb775fdc09ec065f72607ade212dc5b806ee6c11e0bac5fc7c43d5cc5b0934",
+      "editSha256": "63f058c3220fc33127adc70adc277ddf7e20941a12c272a330c82b821b219f1f",
+      "sourceBytes": 2984,
+      "editBytes": 1612,
+      "replacedShapes": 1,
+      "part": "body",
+      "available": 64,
+      "steps": [
+        {
+          "kind": "loft",
+          "color": "shell",
+          "candidates": 567,
+          "tests": 4704,
+          "min": [
+            -4,
+            1,
+            -4
+          ],
+          "max": [
+            4,
+            7,
+            4
+          ]
+        },
+        {
+          "kind": "sweep",
+          "color": "lantern",
+          "candidates": 135,
+          "tests": 270,
+          "min": [
+            -1,
+            4,
+            -5
+          ],
+          "max": [
+            1,
+            8,
+            3
+          ]
+        }
+      ],
+      "candidates": 702,
+      "tests": 4974,
+      "unchanged": false,
+      "recipeSha256": "fa9260df7a5545e5c56aa161ce095db0c222a8b0923d6b606a4fd1617d4ee7b3",
+      "recipeBytes": 4276,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "loft",
+        "sweep"
+      ],
+      "metrics": {
+        "parts": 7,
+        "voxels": 355,
+        "candidateCells": 476,
+        "meshingCells": 749
+      },
+      "loftConnectivity": [
+        {
+          "index": 0,
+          "voxels": 287,
+          "components": 1
+        }
+      ],
+      "replacement": {
+        "boxes": 31,
+        "voxels": 291
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 0,
+        "extra": 192,
+        "recolored": 0
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      9,
+      7,
+      9
+    ],
+    "operationBytes": 474,
+    "boxBytes": 1898,
+    "before": {
+      "parts": 7,
+      "voxels": 163,
+      "candidateCells": 500,
+      "meshingCells": 497,
+      "triangles": 464,
+      "geometryBytes": 39904
+    },
+    "after": {
+      "parts": 7,
+      "voxels": 355,
+      "candidateCells": 476,
+      "meshingCells": 749,
+      "triangles": 702,
+      "geometryBytes": 60372
+    }
+  },
+  "blade": {
+    "report": {
+      "sourceSha256": "ac494fd67147b95b3bbcf2cce821a919898609281581e3c25805f1deb89420be",
+      "editSha256": "2b0a96cd857321ca6e0badb88c55cf3c06f2b5ca76d827f87571fd6f50635f57",
+      "sourceBytes": 1143,
+      "editBytes": 1415,
+      "replacedShapes": 3,
+      "part": "blade",
+      "available": 62,
+      "steps": [
+        {
+          "kind": "loft",
+          "color": "steel",
+          "candidates": 162,
+          "tests": 684,
+          "min": [
+            -2,
+            4,
+            -1
+          ],
+          "max": [
+            3,
+            12,
+            1
+          ]
+        },
+        {
+          "kind": "sweep",
+          "color": "rune",
+          "candidates": 108,
+          "tests": 216,
+          "min": [
+            -1,
+            4,
+            0
+          ],
+          "max": [
+            2,
+            12,
+            2
+          ]
+        },
+        {
+          "kind": "sweep",
+          "color": "steel",
+          "candidates": 45,
+          "tests": 45,
+          "min": [
+            1,
+            11,
+            -1
+          ],
+          "max": [
+            3,
+            15,
+            1
+          ]
+        }
+      ],
+      "candidates": 315,
+      "tests": 945,
+      "unchanged": false,
+      "recipeSha256": "b2fefabdf84ae2a0b3b4cb4f2c8ba1a50ea04e61768c9f34c558299c76821f26",
+      "recipeBytes": 1483,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "loft",
+        "sweep"
+      ],
+      "metrics": {
+        "parts": 1,
+        "voxels": 63,
+        "candidateCells": 63,
+        "meshingCells": 270
+      },
+      "loftConnectivity": [
+        {
+          "index": 0,
+          "voxels": 49,
+          "components": 1
+        }
+      ],
+      "replacement": {
+        "boxes": 12,
+        "voxels": 55
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 4,
+        "extra": 28,
+        "recolored": 0
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      6,
+      11,
+      3
+    ],
+    "operationBytes": 435,
+    "boxBytes": 728,
+    "before": {
+      "parts": 1,
+      "voxels": 39,
+      "candidateCells": 39,
+      "meshingCells": 140,
+      "triangles": 106,
+      "geometryBytes": 9116
+    },
+    "after": {
+      "parts": 1,
+      "voxels": 63,
+      "candidateCells": 63,
+      "meshingCells": 270,
+      "triangles": 244,
+      "geometryBytes": 20984
+    }
+  },
+  "knight": {
+    "report": {
+      "sourceSha256": "25d52d8bedca757a086c303d9d83286906034bec11f80deff30eeebf2219e8ba",
+      "editSha256": "b717de40847e9a0fb2829e373bfc17aaac1657e25e8ca0401fa11a25e3d74c79",
+      "sourceBytes": 195358,
+      "editBytes": 2053,
+      "replacedShapes": 3,
+      "part": "left-gauntlet",
+      "available": 64,
+      "steps": [
+        {
+          "kind": "loft",
+          "color": "armor",
+          "candidates": 1089,
+          "tests": 8880,
+          "min": [
+            10,
+            29,
+            -1
+          ],
+          "max": [
+            20,
+            39,
+            7
+          ]
+        },
+        {
+          "kind": "revolve",
+          "color": "goldShade",
+          "candidates": 242,
+          "tests": 968,
+          "min": [
+            10,
+            37,
+            -2
+          ],
+          "max": [
+            20,
+            38,
+            8
+          ]
+        },
+        {
+          "kind": "extrude",
+          "color": "gold",
+          "candidates": 25,
+          "tests": 100,
+          "min": [
+            13,
+            34,
+            7
+          ],
+          "max": [
+            17,
+            38,
+            7
+          ]
+        },
+        {
+          "kind": "sweep",
+          "color": "facet",
+          "candidates": 120,
+          "tests": 240,
+          "min": [
+            14,
+            29,
+            5
+          ],
+          "max": [
+            16,
+            38,
+            8
+          ]
+        }
+      ],
+      "candidates": 1476,
+      "tests": 10188,
+      "unchanged": false,
+      "recipeSha256": "41ea56366337e8ea0b67ea2665f6edffd8ccf0cf40bed66ace734db36d424a89",
+      "recipeBytes": 55441,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "loft",
+        "revolve",
+        "extrude",
+        "sweep"
+      ],
+      "metrics": {
+        "parts": 23,
+        "voxels": 39047,
+        "candidateCells": 43904,
+        "meshingCells": 75045
+      },
+      "loftConnectivity": [
+        {
+          "index": 0,
+          "voxels": 641,
+          "components": 1
+        }
+      ],
+      "replacement": {
+        "boxes": 50,
+        "voxels": 656
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 34,
+        "extra": 127,
+        "recolored": 26
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      11,
+      11,
+      11
+    ],
+    "operationBytes": 709,
+    "boxBytes": 3220,
+    "before": {
+      "parts": 23,
+      "voxels": 38954,
+      "candidateCells": 43811,
+      "meshingCells": 74330,
+      "triangles": 15632,
+      "geometryBytes": 1344352
+    },
+    "after": {
+      "parts": 23,
+      "voxels": 39047,
+      "candidateCells": 43904,
+      "meshingCells": 75045,
+      "triangles": 16112,
+      "geometryBytes": 1385632
+    }
+  }
+}

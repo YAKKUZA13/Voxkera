@@ -1,0 +1,21 @@
+{
+  "formatVersion": 1, "kind": "character", "id": "crypt-plinth",
+  "palette": [
+    {"id":"basalt","color":[0.16,0.18,0.22]},
+    {"id":"stone","color":[0.48,0.52,0.54]},
+    {"id":"bronze","color":[0.69,0.39,0.14]}
+  ],
+  "parts": [
+    {"id":"base","pivot":[0,0,0],"shapes":[
+      {"kind":"box","min":[-5,0,-5],"max":[5,0,5],"color":"basalt"},
+      {"kind":"box","min":[-4,1,-4],"max":[4,1,4],"color":"stone"}
+    ]},
+    {"id":"ornament","parent":"base","pivot":[0,2,0],"shapes":[
+      {"kind":"box","min":[-2,2,-2],"max":[2,4,2],"color":"bronze"}
+    ]}
+  ],
+  "sockets":[{"id":"mount","part":"base","position":[0,1,0]}],
+  "clips":[],
+  "budget":{"maxCandidateCells":12000,"maxMeshingCells":12000,"maxVoxels":4000},
+  "quality":{"criticalFeatures":["Stepped base and centered ornament"],"requiredViews":["front","side","back","three-quarter"]}
+}

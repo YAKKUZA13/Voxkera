@@ -1,10 +1,12 @@
-import { loadCharacterRecipe, type CharacterRecipeV1, type CharacterAssetIssue } from '@voxkera/engine-recipe';
+import { compileEdit } from '../../../research/geometry/compiler.mjs';
+import { CHARACTER_LIMITS, loadCharacterRecipe, type CharacterRecipeV1, type CharacterAssetIssue } from '@voxkera/engine-recipe';
 import { compileCharacterAsset, type CompiledCharacterAsset } from '@voxkera/voxel-core';
 import { animationCommandFields, applyAnimationEdit } from './animation-edits.js';
 import { structureCommandFields, applyStructureEdit, invertSelection, type SelectionRemap } from './structure-edits.js';
 import { topologyCommandFields, applyTopologyEdit } from './topology-edits.js';
 
-export interface RecipeSnapshot { readonly recipe: CharacterRecipeV1; readonly text: string; readonly hash: string }
+export interface GeometrySource { readonly base: string; readonly edit: string }
+export interface RecipeSnapshot { readonly original?: string; readonly geometry?: GeometrySource; readonly recipe: CharacterRecipeV1; readonly text: string; readonly hash: string }
 export type EditResult = { ok: true; snapshot: RecipeSnapshot; asset: CompiledCharacterAsset; selection: SelectionRemap }
   | { ok: false; errors: CharacterAssetIssue[] };
 const rejected = (code: string, message: string): EditResult => ({ ok: false, errors: [{ path: '/', code, message }] });
@@ -14,10 +16,15 @@ function freeze<T>(value: T): T {
   }
   return value;
 }
-async function snapshot(recipe: CharacterRecipeV1): Promise<RecipeSnapshot> {
-  const clone = structuredClone(recipe), text = JSON.stringify(clone, null, 2) + '\n';
+function historySize(s: RecipeSnapshot) {
+  return s.text.length + (s.original?.length ?? 0) + (s.geometry ? s.geometry.base.length + s.geometry.edit.length : 0);
+}
+async function snapshot(recipe: CharacterRecipeV1, metadata: Pick<RecipeSnapshot, 'original'|'geometry'> = {}): Promise<RecipeSnapshot> {
+  const clone = structuredClone(recipe);
+  let text = JSON.stringify(clone, null, 2) + '\n';
+  if (text.length > CHARACTER_LIMITS.jsonChars) text = JSON.stringify(clone);
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return freeze({ recipe: clone, text, hash: [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('') });
+  return freeze({ ...metadata, recipe: clone, text, hash: [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('') });
 }
 const commandFields: Record<string, string[]> = {
   ...animationCommandFields,
@@ -41,17 +48,56 @@ export class RecipeStore {
   get undoCount() { return this.past.length; }
   get redoCount() { return this.future.length; }
   cancelPending() { this.generation++; }
-  static async fromCompiled(asset: CompiledCharacterAsset) { return new RecipeStore(await snapshot(asset.recipe)); }
+  static async fromCompiled(asset: CompiledCharacterAsset, original?: string) {
+    return new RecipeStore(await snapshot(asset.recipe, original ? {original} : {}));
+  }
+  get geometryBase() { return this.current.geometry?.base ?? this.current.original ?? this.current.text; }
+  async applyGeometry(edit: string, expected: RecipeSnapshot): Promise<EditResult> {
+    if (expected !== this.current) return rejected('SourceConflict', 'The preview changed');
+    const generation = this.generation, base = this.geometryBase;
+    const result = await compileEdit(base, edit);
+    if (!result.ok) return result;
+    if (!result.report.replacement) return rejected('EmptyEdit', 'Add an operation before applying');
+    const loaded = loadCharacterRecipe(result.text);
+    if (!loaded.ok) return loaded;
+    const compiled = compileCharacterAsset(loaded.recipe);
+    if (!compiled.ok) return compiled;
+    const next = await snapshot(compiled.asset.recipe, {geometry: {base, edit}});
+    if (generation !== this.generation || this.current !== expected) return rejected('SourceConflict', 'The preview changed');
+    const selection: SelectionRemap = freeze({parts: [], sockets: []});
+    // A parameter-only change can keep the same occupied cells.
+    if (expected.geometry?.edit !== edit) {
+      this.past.push({snapshot:expected, selection});
+      this.current = next; this.future = []; this.generation++; this.trimHistory();
+    }
+    return {ok:true, snapshot:this.current, asset:compiled.asset, selection};
+  }
+  static async openGeometry(text: string) {
+    if (text.length > 6_500_000) throw new Error('Geometry file exceeds the size limit');
+    const source = JSON.parse(text);
+    if (source?.kind !== 'studio-geometry' || source.version !== 1 ||
+        Object.keys(source).length !== 4 || typeof source.base !== 'string' || typeof source.edit !== 'string')
+      throw new Error('Expected a Studio geometry source');
+    const created = await RecipeStore.create(source.base);
+    if (!created.ok) return created;
+    const {store} = created;
+    const result = await store.applyGeometry(source.edit,store.snapshot);
+    return result.ok ? {ok:true as const,store,asset:result.asset} : result;
+  }
+  geometryFile() {
+    if (!this.current.geometry) throw new Error('Apply a geometry edit first');
+    return JSON.stringify({kind:'studio-geometry',version:1,...this.current.geometry}) + '\n';
+  }
   static async create(text: string) {
     const loaded = loadCharacterRecipe(text);
     if (!loaded.ok) return loaded;
     const compiled = compileCharacterAsset(loaded.recipe);
     if (!compiled.ok) return compiled;
-    return { ok: true as const, store: await RecipeStore.fromCompiled(compiled.asset), asset: compiled.asset };
+    return { ok: true as const, store: await RecipeStore.fromCompiled(compiled.asset, text), asset: compiled.asset };
   }
   private trimHistory() {
-    let chars = this.past.reduce((sum, item) => sum + item.snapshot.text.length, 0);
-    while (this.past.length > 100 || chars > 4_000_000) chars -= this.past.shift()!.snapshot.text.length;
+    let chars = this.past.reduce((sum, item) => sum + historySize(item.snapshot), 0);
+    while (this.past.length > 100 || chars > 4_000_000) chars -= historySize(this.past.shift()!.snapshot);
   }
   async apply(commands: unknown, baseHash = this.current.hash): Promise<EditResult> {
     if (baseHash !== this.current.hash) return rejected('SourceConflict', 'Source changed; obtain a new source hash before applying edits');

@@ -1,0 +1,77 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "ac494fd67147b95b3bbcf2cce821a919898609281581e3c25805f1deb89420be",
+  "range": {
+    "part": "blade",
+    "start": 2,
+    "count": 3,
+    "sha256": "d908e1fd69a3f1dd5a192c8e86a1940ad921eb1f9876ae194d7b0e184eda79e3"
+  },
+  "operations": [
+    {
+      "kind": "loft",
+      "axis": "y",
+      "color": "steel",
+      "sections": [
+        {
+          "at": 4,
+          "start": 0,
+          "polygon": [
+            [0, -1],
+            [2, 0],
+            [0, 1],
+            [-2, 0]
+          ]
+        },
+        {
+          "at": 7,
+          "start": 0,
+          "polygon": [
+            [0, -1],
+            [2, 0],
+            [0, 1],
+            [-2, 0]
+          ]
+        },
+        {
+          "at": 11,
+          "start": 0,
+          "polygon": [
+            [1, -1],
+            [2, 0],
+            [1, 1],
+            [0, 0]
+          ]
+        },
+        {
+          "at": 12,
+          "start": 0,
+          "polygon": [
+            [2, -1],
+            [3, 0],
+            [2, 1],
+            [1, 0]
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "sweep",
+      "color": "rune",
+      "knots": [
+        [0, 5, 1, 0.6],
+        [0, 7, 1, 0.6],
+        [1, 11, 1, 0.6]
+      ]
+    },
+    {
+      "kind": "sweep",
+      "color": "steel",
+      "knots": [
+        [2, 12, 0, 0.55],
+        [2, 14, 0, 0.55]
+      ]
+    }
+  ]
+}

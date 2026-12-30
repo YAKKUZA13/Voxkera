@@ -1,0 +1,84 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "fabcb4149d84109fd6f78b33028c2e8812264009fd6903361f3ef3031492ce18",
+  "range": {
+    "part": "ornament",
+    "start": 0,
+    "count": 1,
+    "sha256": "146b86a148e8eec29a9ed19ae89a96b3f764435a34a059b9e1287d6d969e8826"
+  },
+  "operations": [
+    {
+      "kind": "linearArray",
+      "count": {"param":"bays"},
+      "step": [
+        {"param":"pitch"},
+        0,
+        0
+      ],
+      "input": {
+        "kind": "csg",
+        "op": "union",
+        "left": {
+          "kind": "csg",
+          "op": "difference",
+          "left": {
+            "kind": "extrude",
+            "color": "stone",
+            "polygon": [
+              [-12, 2],
+              [-4, 2],
+              [-4, 13],
+              [-12, 13]
+            ],
+            "interval": [-1, 1],
+            "axis": "z"
+          },
+          "right": {
+            "kind": "extrude",
+            "color": "basalt",
+            "polygon": [
+              [-10, 1],
+              [-6, 1],
+              [-6, 8],
+              [-7, 10],
+              [-9, 10],
+              [-10, 8]
+            ],
+            "interval": [-2, 2],
+            "axis": "z"
+          }
+        },
+        "right": {
+          "kind": "extrude",
+          "color": "bronze",
+          "polygon": [
+            [-12, 12],
+            [-4, 12],
+            [-4, 13],
+            [-12, 13]
+          ],
+          "interval": [2, 2],
+          "axis": "z"
+        }
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "bays",
+      "type": "integer",
+      "min": 2,
+      "max": 4,
+      "value": 3
+    },
+    {
+      "id": "pitch",
+      "type": "integer",
+      "min": 7,
+      "max": 9,
+      "value": 8
+    }
+  ]
+}

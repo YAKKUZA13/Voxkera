@@ -1,0 +1,67 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "fabcb4149d84109fd6f78b33028c2e8812264009fd6903361f3ef3031492ce18",
+  "range": {
+    "part": "ornament",
+    "start": 0,
+    "count": 1,
+    "sha256": "146b86a148e8eec29a9ed19ae89a96b3f764435a34a059b9e1287d6d969e8826"
+  },
+  "operations": [
+    {
+      "kind": "revolve",
+      "axis": "y",
+      "color": "stone",
+      "center": [0, 2, 0],
+      "profile": [
+        [0, 0],
+        [3, 0],
+        [3, 10],
+        [0, 10]
+      ]
+    },
+    {
+      "kind": "circularArray",
+      "axis": "y",
+      "center": [0, 2, 0],
+      "count": {"param":"ribs"},
+      "input": {
+        "kind": "loft",
+        "axis": "y",
+        "color": "bronze",
+        "sections": [
+          {
+            "at": 2,
+            "start": 0,
+            "polygon": [
+              [3, -1],
+              [7, -1],
+              [7, 1],
+              [3, 1]
+            ]
+          },
+          {
+            "at": 12,
+            "start": 0,
+            "polygon": [
+              [3, -1],
+              [6, -1],
+              [6, 1],
+              [3, 1]
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "ribs",
+      "type": "integer",
+      "min": 3,
+      "max": 10,
+      "value": 8
+    }
+  ]
+}

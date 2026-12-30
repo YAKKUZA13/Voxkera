@@ -1,0 +1,37 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "ac494fd67147b95b3bbcf2cce821a919898609281581e3c25805f1deb89420be",
+  "range": {
+    "part": "blade",
+    "start": 0,
+    "count": 1,
+    "sha256": "d0e8cbc854bdaf558fec0d57dfc0640ca98919d9fac8c15e6a13c4d1c7a726e4"
+  },
+  "operations": [
+    {
+      "kind": "revolve",
+      "color": "steel",
+      "axis": "y",
+      "center": [0, 0, 0],
+      "profile": [
+        [0, -3],
+        [1, -3],
+        [2, -2],
+        [1, -1],
+        [0, 0]
+      ]
+    },
+    {
+      "kind": "revolve",
+      "color": "grip",
+      "axis": "y",
+      "center": [0, 0, 0],
+      "profile": [
+        [0, 0],
+        [1, 0],
+        [0, 2]
+      ]
+    }
+  ]
+}

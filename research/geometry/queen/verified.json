@@ -1,0 +1,554 @@
+{
+  "node": "v24.23.0",
+  "repeats": 5,
+  "results": {
+    "original": {
+      "sha256": "303929646e8f6042716e8f568d21af23502b6463f9c00eb6ecf649c4ab5e3fa9",
+      "bytes": 495767,
+      "editBytes": 0,
+      "metrics": {
+        "parts": 128,
+        "voxels": 65060,
+        "candidateCells": 177293,
+        "meshingCells": 214993
+      },
+      "bladeShapes": 62,
+      "shapes": 4506,
+      "triangles": 97782,
+      "geometryBytes": 8409252,
+      "contact": {
+        "bladeCells": 824,
+        "bladeComponents": 1,
+        "plateCells": 313,
+        "tipGroup": 5,
+        "combinedComponents": 2,
+        "overlap": 0,
+        "contacts": 27,
+        "tipFaces": 0,
+        "poses": 104,
+        "maxGap": 0,
+        "maxTipError": 1.1886040821286427e-7,
+        "maxSocketError": 0
+      },
+      "medianMs": {
+        "compileV1": 32.811,
+        "template": 160.643
+      },
+      "images": {
+        "front": {
+          "sha256": "6f1fefe8bc4083840a88092f4845f68bf5353191fcd9e9fbabbecb5a6cdbc494"
+        },
+        "side": {
+          "sha256": "a62c988855c47d1fa83e068fd7a0e3a4ca0734f7e9bfb54433c05f77e465f6f7"
+        },
+        "quarter": {
+          "sha256": "e715f5fb5a5227d1ffffc7dbe9f7dc766cf0acf2cac97d62ce2737072af52ed9"
+        },
+        "windup": {
+          "sha256": "4df4896655cb69be228b5174e6f6f289b1b2f13e947d5dbe30eccac300ea30bb"
+        },
+        "impact": {
+          "sha256": "7c4262f531ff41b8e7d4426d0acc2f69b736f259f1d4e09b4174c4bc5906a263"
+        }
+      }
+    },
+    "crescent": {
+      "sha256": "3df8536db2acdd7f07cdd66334e45196184ec214ed473fd480b88d8b106ff3c9",
+      "bytes": 484239,
+      "editBytes": 2161,
+      "export": {
+        "sourceSha256": "303929646e8f6042716e8f568d21af23502b6463f9c00eb6ecf649c4ab5e3fa9",
+        "editSha256": "f92ffddd0d3b943b184c7567acf118f844d3e4cd627a10c6bedd35550ff26dd5",
+        "sourceBytes": 495767,
+        "editBytes": 2161,
+        "replacedShapes": 26,
+        "part": "blade-dawn",
+        "available": 28,
+        "steps": [
+          {
+            "kind": "extrude",
+            "color": "ink",
+            "candidates": 256,
+            "tests": 256,
+            "min": [
+              18,
+              150,
+              -1
+            ],
+            "max": [
+              25,
+              157,
+              2
+            ]
+          },
+          {
+            "kind": "extrude",
+            "color": "slate",
+            "candidates": 756,
+            "tests": 4158,
+            "min": [
+              11,
+              129,
+              3
+            ],
+            "max": [
+              24,
+              155,
+              4
+            ]
+          },
+          {
+            "kind": "extrude",
+            "color": "iron",
+            "candidates": 8,
+            "tests": 32,
+            "min": [
+              23,
+              129,
+              5
+            ],
+            "max": [
+              23,
+              130,
+              8
+            ]
+          },
+          {
+            "kind": "sweep",
+            "color": "edge",
+            "candidates": 621,
+            "tests": 1863,
+            "min": [
+              11,
+              133,
+              4
+            ],
+            "max": [
+              19,
+              155,
+              6
+            ]
+          }
+        ],
+        "candidates": 1641,
+        "tests": 6309,
+        "unchanged": false,
+        "recipeSha256": "3df8536db2acdd7f07cdd66334e45196184ec214ed473fd480b88d8b106ff3c9",
+        "recipeBytes": 484239,
+        "target": "CharacterRecipeV1",
+        "lostControls": [
+          "extrude",
+          "sweep"
+        ],
+        "metrics": {
+          "parts": 128,
+          "voxels": 65365,
+          "candidateCells": 177345,
+          "meshingCells": 221209
+        },
+        "replacement": {
+          "boxes": 28,
+          "voxels": 638
+        },
+        "delta": {
+          "missing": 0,
+          "extra": 0,
+          "recolored": 0
+        },
+        "sourceDelta": {
+          "missing": 65,
+          "extra": 370,
+          "recolored": 38
+        },
+        "retainEditSource": true
+      },
+      "metrics": {
+        "parts": 128,
+        "voxels": 65365,
+        "candidateCells": 177345,
+        "meshingCells": 221209
+      },
+      "bladeShapes": 64,
+      "shapes": 4508,
+      "triangles": 98120,
+      "geometryBytes": 8438320,
+      "contact": {
+        "bladeCells": 1129,
+        "bladeComponents": 1,
+        "plateCells": 313,
+        "tipGroup": 5,
+        "combinedComponents": 1,
+        "overlap": 0,
+        "contacts": 36,
+        "tipFaces": 1,
+        "poses": 104,
+        "maxGap": 0,
+        "maxTipError": 1.1886040821286427e-7,
+        "maxSocketError": 0
+      },
+      "medianMs": {
+        "bake": 188.98,
+        "compileV1": 35.619,
+        "template": 172.847
+      },
+      "images": {
+        "front": {
+          "sha256": "515183005aeab584a5703980471bec1b1ef0b23d2d663fd1005ca7a86cfa83ba",
+          "changedRgbPixels": 1610
+        },
+        "side": {
+          "sha256": "29f2392f8eda373757b4a7d9a6f94fdcb09528eb9b25bc2a8adf1adba6c995de",
+          "changedRgbPixels": 266
+        },
+        "quarter": {
+          "sha256": "4b9b67a8036bfc9d6329d4b4304cc6bd98086269184a8ad0b38b08542312d718",
+          "changedRgbPixels": 1434
+        },
+        "windup": {
+          "sha256": "6231a6d7bb122826cead47318b3d4dc0b72ff8b236a6f770b1973c24e46689a6",
+          "changedRgbPixels": 120
+        },
+        "impact": {
+          "sha256": "94773c0461efcfd025faf3afb671e33c3ed3910d81335f527a23bfb7b8f460af",
+          "changedRgbPixels": 104
+        }
+      }
+    },
+    "hook": {
+      "sha256": "aeec8ef7732f8cd4e9b73d66e538cb21fb179145be355dff87854f3afb911852",
+      "bytes": 484175,
+      "editBytes": 2161,
+      "export": {
+        "sourceSha256": "303929646e8f6042716e8f568d21af23502b6463f9c00eb6ecf649c4ab5e3fa9",
+        "editSha256": "ff7fac0eb6e80c85f2de43751786e01ac8e62109259da7cd013c5d4ea07462c3",
+        "sourceBytes": 495767,
+        "editBytes": 2161,
+        "replacedShapes": 26,
+        "part": "blade-dawn",
+        "available": 28,
+        "steps": [
+          {
+            "kind": "extrude",
+            "color": "ink",
+            "candidates": 256,
+            "tests": 256,
+            "min": [
+              18,
+              150,
+              -1
+            ],
+            "max": [
+              25,
+              157,
+              2
+            ]
+          },
+          {
+            "kind": "extrude",
+            "color": "slate",
+            "candidates": 810,
+            "tests": 4455,
+            "min": [
+              20,
+              129,
+              3
+            ],
+            "max": [
+              34,
+              155,
+              4
+            ]
+          },
+          {
+            "kind": "extrude",
+            "color": "iron",
+            "candidates": 8,
+            "tests": 32,
+            "min": [
+              23,
+              129,
+              5
+            ],
+            "max": [
+              23,
+              130,
+              8
+            ]
+          },
+          {
+            "kind": "sweep",
+            "color": "edge",
+            "candidates": 567,
+            "tests": 1701,
+            "min": [
+              26,
+              134,
+              4
+            ],
+            "max": [
+              34,
+              154,
+              6
+            ]
+          }
+        ],
+        "candidates": 1641,
+        "tests": 6444,
+        "unchanged": false,
+        "recipeSha256": "aeec8ef7732f8cd4e9b73d66e538cb21fb179145be355dff87854f3afb911852",
+        "recipeBytes": 484175,
+        "target": "CharacterRecipeV1",
+        "lostControls": [
+          "extrude",
+          "sweep"
+        ],
+        "metrics": {
+          "parts": 128,
+          "voxels": 65346,
+          "candidateCells": 177329,
+          "meshingCells": 221209
+        },
+        "replacement": {
+          "boxes": 27,
+          "voxels": 622
+        },
+        "delta": {
+          "missing": 0,
+          "extra": 0,
+          "recolored": 0
+        },
+        "sourceDelta": {
+          "missing": 74,
+          "extra": 360,
+          "recolored": 29
+        },
+        "retainEditSource": true
+      },
+      "metrics": {
+        "parts": 128,
+        "voxels": 65346,
+        "candidateCells": 177329,
+        "meshingCells": 221209
+      },
+      "bladeShapes": 63,
+      "shapes": 4507,
+      "triangles": 98086,
+      "geometryBytes": 8435396,
+      "contact": {
+        "bladeCells": 1110,
+        "bladeComponents": 1,
+        "plateCells": 313,
+        "tipGroup": 5,
+        "combinedComponents": 1,
+        "overlap": 0,
+        "contacts": 26,
+        "tipFaces": 1,
+        "poses": 104,
+        "maxGap": 0,
+        "maxTipError": 1.1886040821286427e-7,
+        "maxSocketError": 0
+      },
+      "medianMs": {
+        "bake": 178.035,
+        "compileV1": 29.739,
+        "template": 156.615
+      },
+      "images": {
+        "front": {
+          "sha256": "d0088cef5645856ca54d43ade9d6616c2df90ab7e6d61ce5c13f12a046aad7b6",
+          "changedRgbPixels": 1201
+        },
+        "side": {
+          "sha256": "c3b9a40ca9bb197eab0a31ddea4964d0c4340b9ff10d6d9a42b2d9c5f3087f30",
+          "changedRgbPixels": 678
+        },
+        "quarter": {
+          "sha256": "bd52a7f6f559d0de946f7791e0eaf3468077c9e584e29c13df683d617759862d",
+          "changedRgbPixels": 1118
+        },
+        "windup": {
+          "sha256": "be92201398387f33f4e9e9ecc8941e06e361879aeab0af0b2cfbae5c64d328c3",
+          "changedRgbPixels": 228
+        },
+        "impact": {
+          "sha256": "ed42522cfee7dfd3bf155d4c56ee00ec943d91e9925defbe2d873da2b0e53e15",
+          "changedRgbPixels": 120
+        }
+      }
+    }
+  },
+  "rejected": {
+    "overBudget": {
+      "editSha256": "23fbd0275a4b87c9e7757110eaeabed3fafa2aff73a42e54409c70a9662001fc",
+      "errors": [
+        {
+          "path": "/operations",
+          "code": "ShapeBudget",
+          "message": "Required 30, limit 28",
+          "value": 30,
+          "limit": 28
+        }
+      ]
+    },
+    "disconnected": {
+      "editSha256": "c54d514643bed2b61abe320174dbdd9569babd6a9dc2f5ac899d80c1062ebb53",
+      "recipeSha256": "234da6e27801ecb2d5c7d7c09e732a3098aeb17e5fa2bf3348a56e5bf478f6e1",
+      "bladeCells": 1000,
+      "bladeComponents": 2,
+      "plateCells": 313,
+      "tipGroup": 5,
+      "combinedComponents": 3,
+      "overlap": 10,
+      "contacts": 82,
+      "tipFaces": 0
+    }
+  },
+  "game": {
+    "browser": "141.0.7390.37",
+    "preview": {
+      "size": [
+        1.8,
+        3,
+        1.1513513513513514
+      ],
+      "restFloor": 0,
+      "motion": {
+        "idle": {
+          "minFloorPct": 0,
+          "maxFloorPct": 0.866,
+          "changedParts": 27
+        },
+        "walk": {
+          "minFloorPct": -0.948,
+          "maxFloorPct": 1.081,
+          "changedParts": 43
+        },
+        "hurt": {
+          "minFloorPct": -0.179,
+          "maxFloorPct": 1.037,
+          "changedParts": 15
+        },
+        "die": {
+          "minFloorPct": -4.346,
+          "maxFloorPct": 4.78,
+          "changedParts": 46
+        },
+        "boss-slam": {
+          "minFloorPct": -1.478,
+          "maxFloorPct": 2.984,
+          "changedParts": 41
+        },
+        "boss-sweep": {
+          "minFloorPct": 0,
+          "maxFloorPct": 1.943,
+          "changedParts": 41
+        },
+        "boss-ring": {
+          "minFloorPct": -0.425,
+          "maxFloorPct": 3.383,
+          "changedParts": 43
+        },
+        "boss-channel": {
+          "minFloorPct": 0,
+          "maxFloorPct": 3.803,
+          "changedParts": 45
+        }
+      }
+    },
+    "combat": {
+      "role": "frost-warden",
+      "seed": 42,
+      "revision": "aeb5fcb4af94db8a",
+      "clip": "boss-slam",
+      "poseDelta": 9.663888888888891,
+      "damage": [
+        {
+          "kind": "DamageDealt",
+          "tick": 20,
+          "sourceId": "player",
+          "targetId": "boss",
+          "actionInstanceId": "player:1",
+          "amount": 12.803225806451616,
+          "toShield": 12.803225806451616,
+          "toHp": 0,
+          "critical": false,
+          "damageTypes": [
+            "physical"
+          ]
+        },
+        {
+          "kind": "DamageDealt",
+          "tick": 96,
+          "sourceId": "boss",
+          "targetId": "player",
+          "actionInstanceId": "boss:1",
+          "amount": 24.439999999999998,
+          "toShield": 0,
+          "toHp": 24.439999999999998,
+          "critical": false,
+          "damageTypes": [
+            "cold"
+          ]
+        }
+      ],
+      "remaining": {
+        "instances": 0,
+        "meshes": 0,
+        "materials": 0,
+        "nodes": 0
+      }
+    }
+  },
+  "regions": {
+    "front": {
+      "width": 640,
+      "height": 640,
+      "bounds": [
+        212,
+        116,
+        287,
+        203
+      ]
+    },
+    "side": {
+      "width": 640,
+      "height": 640,
+      "bounds": [
+        331,
+        112,
+        355,
+        174
+      ]
+    },
+    "quarter": {
+      "width": 640,
+      "height": 640,
+      "bounds": [
+        243,
+        136,
+        309,
+        231
+      ]
+    },
+    "windup": {
+      "width": 960,
+      "height": 720,
+      "bounds": [
+        562,
+        110,
+        627,
+        221
+      ]
+    },
+    "impact": {
+      "width": 960,
+      "height": 720,
+      "bounds": [
+        484,
+        198,
+        513,
+        245
+      ]
+    }
+  }
+}

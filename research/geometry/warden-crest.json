@@ -1,0 +1,78 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+  "range": {
+    "part": "head",
+    "start": 2,
+    "count": 1,
+    "sha256": "7d4137f82ad3cd4753bfa726302d8bcc5835a597458f860662c7572939cbbe0c"
+  },
+  "operations": [
+    {
+      "kind": "extrude",
+      "axis": "x",
+      "interval": [
+        0,
+        0
+      ],
+      "polygon": [
+        [
+          19,
+          -1
+        ],
+        [
+          19,
+          1
+        ],
+        [
+          21,
+          1
+        ],
+        [
+          22,
+          -1
+        ],
+        [
+          21,
+          -3
+        ],
+        [
+          20,
+          -2
+        ]
+      ],
+      "color": "gold"
+    },
+    {
+      "kind": "sweep",
+      "knots": [
+        [
+          0,
+          20,
+          1,
+          0.55
+        ],
+        [
+          0,
+          21,
+          1,
+          0.6
+        ],
+        [
+          0,
+          22,
+          -1,
+          0.8
+        ],
+        [
+          0,
+          21,
+          -3,
+          0.6
+        ]
+      ],
+      "color": "cloth"
+    }
+  ]
+}

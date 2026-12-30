@@ -1,0 +1,33 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "25d52d8bedca757a086c303d9d83286906034bec11f80deff30eeebf2219e8ba",
+  "range": {
+    "part": "helmet",
+    "start": 0,
+    "count": 16,
+    "sha256": "af57d9fa81805e08efcce33532f7b50d8d2ad97432cfb9f19679651756dbcfdf"
+  },
+  "operations": [
+    {
+      "kind": "csg",
+      "op": "difference",
+      "left": {
+        "kind": "selected",
+        "part": "helmet"
+      },
+      "right": {
+        "kind": "extrude",
+        "color": "abyss",
+        "axis": "z",
+        "polygon": [
+          [-3, 69],
+          [3, 69],
+          [3, 70],
+          [-3, 70]
+        ],
+        "interval": [-6, 9]
+      }
+    }
+  ]
+}

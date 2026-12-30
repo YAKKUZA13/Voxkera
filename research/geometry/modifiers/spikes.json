@@ -1,0 +1,72 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+  "range": {
+    "part": "upperArmR",
+    "start": 0,
+    "count": 1,
+    "sha256": "98305fe78a7bf7a681421038e0b76bdfcd8d179701305576d8a6a50035b7ba59"
+  },
+  "operations": [
+    {
+      "kind": "csg",
+      "op": "union",
+      "left": {
+        "kind": "selected",
+        "part": "upperArmR"
+      },
+      "right": {
+        "kind": "extrude",
+        "color": "gold",
+        "polygon": [
+          [3, 12],
+          [6, 12],
+          [6, 13],
+          [3, 13]
+        ],
+        "interval": [-2, 2],
+        "axis": "z"
+      }
+    },
+    {
+      "kind": "linearArray",
+      "count": 2,
+      "step": [0, 0, 3],
+      "input": {
+        "kind": "sweep",
+        "color": "steel",
+        "knots": [
+          [
+            5,
+            13,
+            -1,
+            {"param":"radius"}
+          ],
+          [
+            6,
+            {"param":"tip"},
+            -1,
+            0.6
+          ]
+        ]
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "tip",
+      "type": "integer",
+      "min": 15,
+      "max": 18,
+      "value": 16
+    },
+    {
+      "id": "radius",
+      "type": "number",
+      "min": 0.8,
+      "max": 1.7,
+      "value": 1.2
+    }
+  ]
+}

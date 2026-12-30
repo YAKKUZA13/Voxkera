@@ -1,0 +1,966 @@
+{
+  "spikes": {
+    "report": {
+      "sourceSha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+      "editSha256": "95e8e511821ca0b01e506a59dfb25ec1ad57b9ce89b15be60663cc0bbfe6220b",
+      "sourceBytes": 4067,
+      "editBytes": 1317,
+      "replacedShapes": 1,
+      "part": "upperArmR",
+      "parameters": [
+        {
+          "id": "tip",
+          "type": "integer",
+          "min": 15,
+          "max": 18,
+          "value": 16
+        },
+        {
+          "id": "radius",
+          "type": "number",
+          "min": 0.8,
+          "max": 1.7,
+          "value": 1.2
+        }
+      ],
+      "available": 64,
+      "steps": [
+        {
+          "kind": "csg",
+          "op": "union",
+          "candidates": 80,
+          "tests": 144,
+          "min": [
+            3,
+            10,
+            -2
+          ],
+          "max": [
+            6,
+            13,
+            2
+          ]
+        },
+        {
+          "kind": "linearArray",
+          "copies": 2,
+          "candidates": 350,
+          "tests": 525,
+          "min": [
+            3,
+            11,
+            -3
+          ],
+          "max": [
+            7,
+            17,
+            4
+          ]
+        }
+      ],
+      "candidates": 669,
+      "tests": 900,
+      "expandedNodes": 6,
+      "operationNodes": [
+        {
+          "path": "/operations/0/left",
+          "kind": "selected",
+          "box": {
+            "min": [
+              3,
+              10,
+              -1
+            ],
+            "max": [
+              4,
+              13,
+              1
+            ]
+          },
+          "candidates": 24,
+          "tests": 24,
+          "capacity": 24
+        },
+        {
+          "path": "/operations/0/right",
+          "kind": "extrude",
+          "color": "gold",
+          "box": {
+            "min": [
+              3,
+              12,
+              -2
+            ],
+            "max": [
+              6,
+              13,
+              2
+            ]
+          },
+          "candidates": 40,
+          "tests": 32,
+          "capacity": 40
+        },
+        {
+          "path": "/operations/0",
+          "kind": "csg",
+          "op": "union",
+          "box": {
+            "min": [
+              3,
+              10,
+              -2
+            ],
+            "max": [
+              6,
+              13,
+              2
+            ]
+          },
+          "candidates": 80,
+          "tests": 144,
+          "capacity": 64
+        },
+        {
+          "path": "/operations/1/input",
+          "kind": "sweep",
+          "color": "steel",
+          "box": {
+            "min": [
+              3,
+              11,
+              -3
+            ],
+            "max": [
+              7,
+              17,
+              1
+            ]
+          },
+          "candidates": 175,
+          "tests": 175,
+          "capacity": 175
+        },
+        {
+          "path": "/operations/1",
+          "kind": "linearArray",
+          "copies": 2,
+          "box": {
+            "min": [
+              3,
+              11,
+              -3
+            ],
+            "max": [
+              7,
+              17,
+              4
+            ]
+          },
+          "candidates": 350,
+          "tests": 525,
+          "capacity": 280
+        }
+      ],
+      "unchanged": false,
+      "recipeSha256": "ffff6ee5367ae78c52357550c77dd8659dd3cc4b55444ba95d484e7634015ec6",
+      "recipeBytes": 4258,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "csg",
+        "linearArray",
+        "selected",
+        "extrude",
+        "sweep"
+      ],
+      "modifiers": [
+        {
+          "path": "/operations/1",
+          "kind": "linearArray",
+          "source": 11,
+          "counts": [
+            11,
+            11
+          ],
+          "overlaps": 0,
+          "voxels": 22
+        }
+      ],
+      "operationOccupancy": [
+        {
+          "path": "/operations/0/left",
+          "voxels": 24
+        },
+        {
+          "path": "/operations/0/right",
+          "voxels": 40
+        },
+        {
+          "path": "/operations/0",
+          "voxels": 52
+        },
+        {
+          "path": "/operations/1/input",
+          "voxels": 11
+        },
+        {
+          "path": "/operations/1",
+          "voxels": 22
+        }
+      ],
+      "metrics": {
+        "parts": 11,
+        "voxels": 392,
+        "candidateCells": 659,
+        "meshingCells": 790
+      },
+      "replacement": {
+        "boxes": 19,
+        "voxels": 63
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 0,
+        "extra": 39,
+        "recolored": 11
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      4,
+      7,
+      6
+    ],
+    "operationBytes": 341,
+    "boxBytes": 1170,
+    "before": {
+      "parts": 11,
+      "voxels": 353,
+      "candidateCells": 620,
+      "meshingCells": 646,
+      "triangles": 486,
+      "geometryBytes": 41796
+    },
+    "after": {
+      "parts": 11,
+      "voxels": 392,
+      "candidateCells": 659,
+      "meshingCells": 790,
+      "triangles": 624,
+      "geometryBytes": 53664
+    }
+  },
+  "ribs": {
+    "report": {
+      "sourceSha256": "fabcb4149d84109fd6f78b33028c2e8812264009fd6903361f3ef3031492ce18",
+      "editSha256": "476b8d052bc4b1b5e9be008ac247e0075b4713e4e4717165fb71c6253d072476",
+      "sourceBytes": 856,
+      "editBytes": 1287,
+      "replacedShapes": 1,
+      "part": "ornament",
+      "parameters": [
+        {
+          "id": "ribs",
+          "type": "integer",
+          "min": 3,
+          "max": 10,
+          "value": 8
+        }
+      ],
+      "available": 64,
+      "steps": [
+        {
+          "kind": "revolve",
+          "color": "stone",
+          "candidates": 539,
+          "tests": 2156,
+          "min": [
+            -3,
+            2,
+            -3
+          ],
+          "max": [
+            3,
+            12,
+            3
+          ]
+        },
+        {
+          "kind": "circularArray",
+          "copies": 8,
+          "candidates": 2244,
+          "tests": 2409,
+          "min": [
+            -7,
+            2,
+            -7
+          ],
+          "max": [
+            7,
+            12,
+            7
+          ]
+        }
+      ],
+      "candidates": 2948,
+      "tests": 5237,
+      "expandedNodes": 10,
+      "operationNodes": [
+        {
+          "path": "/operations/1/input",
+          "kind": "loft",
+          "color": "bronze",
+          "box": {
+            "min": [
+              3,
+              2,
+              -1
+            ],
+            "max": [
+              7,
+              12,
+              1
+            ]
+          },
+          "candidates": 165,
+          "tests": 672,
+          "capacity": 165
+        },
+        {
+          "path": "/operations/1",
+          "kind": "circularArray",
+          "copies": 8,
+          "box": {
+            "min": [
+              -7,
+              2,
+              -7
+            ],
+            "max": [
+              7,
+              12,
+              7
+            ]
+          },
+          "candidates": 2244,
+          "tests": 2409,
+          "capacity": 2244
+        }
+      ],
+      "unchanged": false,
+      "recipeSha256": "61a4a7440f61fef33ec93b31d77439d54db9fe4fde4ee5c67c013b1d7bf187d9",
+      "recipeBytes": 2765,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "revolve",
+        "circularArray",
+        "loft"
+      ],
+      "modifiers": [
+        {
+          "path": "/operations/1",
+          "kind": "circularArray",
+          "source": 135,
+          "counts": [
+            135,
+            168,
+            135,
+            168,
+            135,
+            168,
+            135,
+            168
+          ],
+          "overlaps": 88,
+          "voxels": 1124
+        }
+      ],
+      "operationOccupancy": [
+        {
+          "path": "/operations/1/input",
+          "voxels": 135
+        },
+        {
+          "path": "/operations/1",
+          "voxels": 1124
+        }
+      ],
+      "metrics": {
+        "parts": 2,
+        "voxels": 1557,
+        "candidateCells": 1557,
+        "meshingCells": 2717
+      },
+      "loftConnectivity": [
+        {
+          "index": 1,
+          "path": "/operations/1/input",
+          "voxels": 135,
+          "components": 1
+        }
+      ],
+      "replacement": {
+        "boxes": 33,
+        "voxels": 1355
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 0,
+        "extra": 1280,
+        "recolored": 63
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      15,
+      11,
+      15
+    ],
+    "operationBytes": 360,
+    "boxBytes": 2063,
+    "before": {
+      "parts": 2,
+      "voxels": 277,
+      "candidateCells": 277,
+      "meshingCells": 317,
+      "triangles": 176,
+      "geometryBytes": 15136
+    },
+    "after": {
+      "parts": 2,
+      "voxels": 1557,
+      "candidateCells": 1557,
+      "meshingCells": 2717,
+      "triangles": 1052,
+      "geometryBytes": 90472
+    }
+  },
+  "arcade": {
+    "report": {
+      "sourceSha256": "fabcb4149d84109fd6f78b33028c2e8812264009fd6903361f3ef3031492ce18",
+      "editSha256": "4158b996009126862b2bda1aebeaf3f8ad367fc57cecd720edd9d590801fde78",
+      "sourceBytes": 856,
+      "editBytes": 1732,
+      "replacedShapes": 1,
+      "part": "ornament",
+      "parameters": [
+        {
+          "id": "bays",
+          "type": "integer",
+          "min": 2,
+          "max": 4,
+          "value": 3
+        },
+        {
+          "id": "pitch",
+          "type": "integer",
+          "min": 7,
+          "max": 9,
+          "value": 8
+        }
+      ],
+      "available": 64,
+      "steps": [
+        {
+          "kind": "linearArray",
+          "copies": 3,
+          "candidates": 1296,
+          "tests": 1638,
+          "min": [
+            -12,
+            2,
+            -1
+          ],
+          "max": [
+            12,
+            13,
+            2
+          ]
+        }
+      ],
+      "candidates": 2644,
+      "tests": 4114,
+      "expandedNodes": 16,
+      "operationNodes": [
+        {
+          "path": "/operations/0/input/left/left",
+          "kind": "extrude",
+          "color": "stone",
+          "box": {
+            "min": [
+              -12,
+              2,
+              -1
+            ],
+            "max": [
+              -4,
+              13,
+              1
+            ]
+          },
+          "candidates": 324,
+          "tests": 432,
+          "capacity": 324
+        },
+        {
+          "path": "/operations/0/input/left/right",
+          "kind": "extrude",
+          "color": "basalt",
+          "box": {
+            "min": [
+              -10,
+              1,
+              -2
+            ],
+            "max": [
+              -6,
+              10,
+              2
+            ]
+          },
+          "candidates": 250,
+          "tests": 300,
+          "capacity": 250
+        },
+        {
+          "path": "/operations/0/input/left",
+          "kind": "csg",
+          "op": "difference",
+          "box": {
+            "min": [
+              -12,
+              2,
+              -1
+            ],
+            "max": [
+              -4,
+              13,
+              1
+            ]
+          },
+          "candidates": 324,
+          "tests": 898,
+          "capacity": 324
+        },
+        {
+          "path": "/operations/0/input/right",
+          "kind": "extrude",
+          "color": "bronze",
+          "box": {
+            "min": [
+              -12,
+              12,
+              2
+            ],
+            "max": [
+              -4,
+              13,
+              2
+            ]
+          },
+          "candidates": 18,
+          "tests": 72,
+          "capacity": 18
+        },
+        {
+          "path": "/operations/0/input",
+          "kind": "csg",
+          "op": "union",
+          "box": {
+            "min": [
+              -12,
+              2,
+              -1
+            ],
+            "max": [
+              -4,
+              13,
+              2
+            ]
+          },
+          "candidates": 432,
+          "tests": 774,
+          "capacity": 342
+        },
+        {
+          "path": "/operations/0",
+          "kind": "linearArray",
+          "copies": 3,
+          "box": {
+            "min": [
+              -12,
+              2,
+              -1
+            ],
+            "max": [
+              12,
+              13,
+              2
+            ]
+          },
+          "candidates": 1296,
+          "tests": 1638,
+          "capacity": 1026
+        }
+      ],
+      "unchanged": false,
+      "recipeSha256": "fb30ef803c5b13c0429c6bc9d1f9877a87147bacc03150b975089f79c585993e",
+      "recipeBytes": 1333,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "linearArray",
+        "extrude",
+        "csg"
+      ],
+      "modifiers": [
+        {
+          "path": "/operations/0",
+          "kind": "linearArray",
+          "source": 219,
+          "counts": [
+            219,
+            219,
+            219
+          ],
+          "overlaps": 76,
+          "voxels": 581
+        }
+      ],
+      "operationOccupancy": [
+        {
+          "path": "/operations/0/input/left/left",
+          "voxels": 324
+        },
+        {
+          "path": "/operations/0/input/left/right",
+          "voxels": 230
+        },
+        {
+          "path": "/operations/0/input/left",
+          "voxels": 201
+        },
+        {
+          "path": "/operations/0/input/right",
+          "voxels": 18
+        },
+        {
+          "path": "/operations/0/input",
+          "voxels": 219
+        },
+        {
+          "path": "/operations/0",
+          "voxels": 581
+        }
+      ],
+      "metrics": {
+        "parts": 2,
+        "voxels": 783,
+        "candidateCells": 783,
+        "meshingCells": 1442
+      },
+      "replacement": {
+        "boxes": 10,
+        "voxels": 581
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 75,
+        "extra": 581,
+        "recolored": 0
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      25,
+      12,
+      4
+    ],
+    "operationBytes": 520,
+    "boxBytes": 631,
+    "before": {
+      "parts": 2,
+      "voxels": 277,
+      "candidateCells": 277,
+      "meshingCells": 317,
+      "triangles": 176,
+      "geometryBytes": 15136
+    },
+    "after": {
+      "parts": 2,
+      "voxels": 783,
+      "candidateCells": 783,
+      "meshingCells": 1442,
+      "triangles": 494,
+      "geometryBytes": 42484
+    }
+  },
+  "knight": {
+    "report": {
+      "sourceSha256": "25d52d8bedca757a086c303d9d83286906034bec11f80deff30eeebf2219e8ba",
+      "editSha256": "ad7dea134609f183df4b88c26becb61e9c48ccadcd4a977678d2f73417e3103c",
+      "sourceBytes": 195358,
+      "editBytes": 1449,
+      "replacedShapes": 1,
+      "part": "left-pauldron",
+      "parameters": [
+        {
+          "id": "tip",
+          "type": "integer",
+          "min": 65,
+          "max": 73,
+          "value": 69
+        },
+        {
+          "id": "radius",
+          "type": "number",
+          "min": 1,
+          "max": 2,
+          "value": 1.55
+        },
+        {
+          "id": "spacing",
+          "type": "integer",
+          "min": 3,
+          "max": 5,
+          "value": 4
+        }
+      ],
+      "available": 47,
+      "steps": [
+        {
+          "kind": "csg",
+          "op": "union",
+          "candidates": 1386,
+          "tests": 2353,
+          "min": [
+            12,
+            60,
+            -6
+          ],
+          "max": [
+            20,
+            70,
+            7
+          ]
+        }
+      ],
+      "candidates": 3013,
+      "tests": 4530,
+      "expandedNodes": 9,
+      "operationNodes": [
+        {
+          "path": "/operations/0/left",
+          "kind": "selected",
+          "box": {
+            "min": [
+              12,
+              61,
+              -6
+            ],
+            "max": [
+              20,
+              62,
+              7
+            ]
+          },
+          "candidates": 252,
+          "tests": 252,
+          "capacity": 252
+        },
+        {
+          "path": "/operations/0/right/input/input",
+          "kind": "sweep",
+          "color": "brass",
+          "box": {
+            "min": [
+              15,
+              60,
+              -6
+            ],
+            "max": [
+              19,
+              70,
+              -2
+            ]
+          },
+          "candidates": 275,
+          "tests": 275,
+          "capacity": 275
+        },
+        {
+          "path": "/operations/0/right/input",
+          "kind": "mirror",
+          "copies": 1,
+          "box": {
+            "min": [
+              15,
+              60,
+              -6
+            ],
+            "max": [
+              19,
+              70,
+              -2
+            ]
+          },
+          "candidates": 275,
+          "tests": 550,
+          "capacity": 275
+        },
+        {
+          "path": "/operations/0/right",
+          "kind": "linearArray",
+          "copies": 3,
+          "box": {
+            "min": [
+              15,
+              60,
+              -6
+            ],
+            "max": [
+              19,
+              70,
+              6
+            ]
+          },
+          "candidates": 825,
+          "tests": 1100,
+          "capacity": 715
+        },
+        {
+          "path": "/operations/0",
+          "kind": "csg",
+          "op": "union",
+          "box": {
+            "min": [
+              12,
+              60,
+              -6
+            ],
+            "max": [
+              20,
+              70,
+              7
+            ]
+          },
+          "candidates": 1386,
+          "tests": 2353,
+          "capacity": 967
+        }
+      ],
+      "unchanged": false,
+      "recipeSha256": "47bfc1a6bb9c515db29bfcf5d7c5722ebaaf6b2c5bbce06f1abd4e7f4ac81606",
+      "recipeBytes": 55224,
+      "target": "CharacterRecipeV1",
+      "lostControls": [
+        "csg",
+        "selected",
+        "sweep",
+        "mirror",
+        "linearArray"
+      ],
+      "modifiers": [
+        {
+          "path": "/operations/0/right/input",
+          "kind": "mirror",
+          "source": 38,
+          "counts": [
+            38
+          ],
+          "overlaps": 0,
+          "voxels": 38
+        },
+        {
+          "path": "/operations/0/right",
+          "kind": "linearArray",
+          "source": 38,
+          "counts": [
+            38,
+            38,
+            38
+          ],
+          "overlaps": 0,
+          "voxels": 114
+        }
+      ],
+      "operationOccupancy": [
+        {
+          "path": "/operations/0/left",
+          "voxels": 252
+        },
+        {
+          "path": "/operations/0/right/input/input",
+          "voxels": 38
+        },
+        {
+          "path": "/operations/0/right/input",
+          "voxels": 38
+        },
+        {
+          "path": "/operations/0/right",
+          "voxels": 114
+        },
+        {
+          "path": "/operations/0",
+          "voxels": 324
+        }
+      ],
+      "metrics": {
+        "parts": 23,
+        "voxels": 39026,
+        "candidateCells": 43883,
+        "meshingCells": 75905
+      },
+      "replacement": {
+        "boxes": 45,
+        "voxels": 324
+      },
+      "delta": {
+        "missing": 0,
+        "extra": 0,
+        "recolored": 0
+      },
+      "sourceDelta": {
+        "missing": 0,
+        "extra": 72,
+        "recolored": 31
+      },
+      "retainEditSource": true
+    },
+    "dimensions": [
+      9,
+      9,
+      14
+    ],
+    "operationBytes": 307,
+    "boxBytes": 2875,
+    "before": {
+      "parts": 23,
+      "voxels": 38954,
+      "candidateCells": 43811,
+      "meshingCells": 74330,
+      "triangles": 15632,
+      "geometryBytes": 1344352
+    },
+    "after": {
+      "parts": 23,
+      "voxels": 39026,
+      "candidateCells": 43883,
+      "meshingCells": 75905,
+      "triangles": 16012,
+      "geometryBytes": 1377032
+    }
+  }
+}

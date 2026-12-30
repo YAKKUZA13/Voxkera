@@ -35,7 +35,7 @@ export function createStudioWorkspace(inspector: HTMLElement) {
   move(pages.get('reference')!, '#reference-review');
   move(pages.get('review')!, '#review-project');
   const source = pages.get('source')!;
-  for (const [id, selector] of [['source-json', '#source-json-pane'], ['source-changes', '#source-comparison'], ['source-agent', '#agent-edits'], ['source-chat', '#source-chat-pane'], ['source-selection', '#source-inspect-pane']]) {
+  for (const [id, selector] of [['source-json', '#source-json-pane'], ['source-geometry', '#geometry-panel'], ['source-changes', '#source-comparison'], ['source-agent', '#agent-edits'], ['source-chat', '#source-chat-pane'], ['source-selection', '#source-inspect-pane']]) {
     const sub = make('section', 'source-page', source); sub.dataset.page = id; move(sub, selector);
   }
   inspector.append(notice);
@@ -47,7 +47,7 @@ export function createStudioWorkspace(inspector: HTMLElement) {
     model: [['model-transform', 'Joint'], ['model-shape', 'Shape'], ['model-color', 'Color'], ['model-parts', 'Parts'], ['model-socket', 'Points'], ['model-equipment', 'Equip']],
     animate: [['animate-clip', 'Clips'], ['animate-track', 'Tracks'], ['animate-key', 'Keys'], ['animate-event', 'Events']],
     review: [['review-notes', 'Notes'], ['review-features', 'Features'], ['review-issues', 'Issues'], ['review-evidence', 'Captures'], ['review-decision', 'Decision']],
-    source: [['source-json', 'JSON'], ['source-changes', 'Changes'], ['source-agent', 'Agent'], ['source-chat', 'Chat'], ['source-selection', 'Selection']],
+    source: [['source-json', 'JSON'], ['source-geometry', 'Geometry'], ['source-changes', 'Changes'], ['source-agent', 'Agent'], ['source-chat', 'Chat'], ['source-selection', 'Selection']],
   };
   function button(label: string, host: HTMLElement, click: () => void) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.onclick = click; host.append(b); return b;

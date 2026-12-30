@@ -3,8 +3,9 @@
 ## E3-01: source transactions
 
 `examples/character/src/recipe-store.ts` owns immutable CharacterRecipeV1 source,
-canonical two-space JSON with a final newline, and SHA-256 of those exact export
-bytes. It does not own Babylon meshes. Clipboard/file source hashes from a
+canonical Studio JSON and SHA-256 of those exact export bytes. It uses two-space
+indentation with a final newline, switching to compact JSON when indentation
+would exceed the one-million-character V1 limit. It does not own Babylon meshes. Clipboard/file source hashes from a
 differently formatted input must be refreshed from the editor's current export
 before applying an agent edit.
 
@@ -27,6 +28,23 @@ fields into v1 JSON. A failing transaction preserves the previous source/hash.
 Unit verification: `tests/smoke-character-store.ts` executes 100 seeded randomized
 edit/undo/redo/export/reimport sequences, runtime immutability, invalid atomic
 batch, stale hash, overlapping async edits, cancelled edit and unsupported command.
+
+## Local geometry editing
+
+Open **Source → Geometry** after importing the original V1 file. Load a bound
+CLI edit or choose a part, zero-based shape range and operation under **Start
+from selected part**. The controls and JSON edit one draft. **Check cost** runs
+the planner, attempts exact packing and checks the resulting whole V1. **Apply**
+commits one revision to the shared history. Save before other V1 edits, which
+detach procedural controls. Undo restores the associated base and edit. The
+history size budget includes both strings.
+
+**Save editable source** keeps the original base text and edit in a local
+Studio file. **Open Studio source** validates both and rebuilds the model in a
+fresh review project. **Save CLI edit** needs the original base alongside it.
+**Bake V1** exports the exact geometry CLI bytes. **Export JSON** exports the
+current Studio serialization. A review project contains the latter. Neither
+runtime export embeds controls. See the [worked examples and checks](geometry-kernel.md).
 
 ## E3-02 / WO-04: source inspector and round-trip
 

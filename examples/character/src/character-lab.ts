@@ -12,7 +12,8 @@ import { collectRigMeshes, createCharacterAssetRig, createRuntimeModelPipeline, 
   type CharacterInstance, type RuntimeModelPipeline } from '@voxkera/voxel-babylon';
 import type { LabScene } from './types.js';
 import { downloadText, readChatRecipe } from './chat-io.js';
-import { RecipeStore, type EditResult } from './recipe-store.js';
+import { createGeometryPanel } from './geometry-panel.js';
+import { RecipeStore, type EditResult, type RecipeSnapshot } from './recipe-store.js';
 import { createCharacterInspector } from './character-inspector.js';
 import { createAnimationInspector } from './animation-inspector.js';
 import { createReferenceReview } from './reference-review.js';
@@ -131,6 +132,9 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   const inspector = createCharacterInspector(document.querySelector<HTMLElement>('#editor-inspector')!, {
     store: () => store, edit: applyEdit, history: changeHistory, navigate,
   });
+  const geometryHost=document.createElement('div'); geometryHost.id='geometry-panel';
+  document.querySelector('#editor-errors')!.after(geometryHost);
+  const geometry=createGeometryPanel(geometryHost,{apply:applyGeometry,open:openGeometry});
   const structure = createStructureInspector({ store: () => store, edit: applyEdit,
     selectPart: id => { partSelect.value = id; inspect(); },
     selectSocket: id => { socketSelect.value = id; inspect(); },
@@ -182,6 +186,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     const socket = asset?.recipe.sockets.find(socket => socket.id === socketSelect.value);
     document.querySelector('#character-inspect')!.textContent = JSON.stringify({ part, socket }, null, 2);
     inspector.refresh(store, partSelect.value, socketSelect.value, dirty, busy);
+    geometry.refresh(store, partSelect.value, dirty || busy);
     structure.refresh(store, partSelect.value, socketSelect.value, dirty || busy);
     topology.refresh(store, partSelect.value, dirty || busy);
     animation.refresh(store, clips.value, partSelect.value, dirty || busy);
@@ -189,7 +194,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     projectPanel.refresh(project,dirty||busy,dirty);reference.setDisabled(busy);
     updateAttachment();
   }
-  async function rebuild(newProject=false, trace?: ImportTrace): Promise<boolean> {
+  async function rebuild(newProject=false, trace?: ImportTrace, original=textarea.value): Promise<boolean> {
     const version = nextRequest();
     store?.cancelPending(); dirty = true; busy = true; inspect();
     errors.textContent = '';
@@ -200,11 +205,12 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
       validation.textContent = 'Rejected · previous preview preserved'; dirty = true; busy = false; inspect(); return false;
     }
     let preparedRig: CharacterInstance | undefined;
+    let directPreview = false;
     try {
       const changed=!store||JSON.stringify(store.snapshot.recipe)!==JSON.stringify(result.asset.recipe);
       if(changed&&!newProject)project?.assertCanChange();reference.cancelPending();
-      const next = store && JSON.stringify(store.snapshot.recipe) === JSON.stringify(result.asset.recipe)
-        ? store : await RecipeStore.fromCompiled(result.asset);
+      const next = !newProject && store && JSON.stringify(store.snapshot.recipe) === JSON.stringify(result.asset.recipe)
+        ? store : await RecipeStore.fromCompiled(result.asset, original.trimStart().startsWith('{') ? original : undefined);
       if (disposed || version !== requestVersion) return false;
       const nextProject=newProject||!project?ReviewProject.create(next.snapshot):project;
       if (!measureImports && typeof Worker === 'function' &&
@@ -213,13 +219,23 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
         const controller = new AbortController();
         previewAbort = controller;
         const source = new TextEncoder().encode(JSON.stringify(result.asset.recipe));
-        const { template } = await runtime.create(source, { signal: controller.signal });
         try {
+          const { template } = await runtime.create(source, { signal: controller.signal });
+          try {
+            if (disposed || version !== requestVersion) return false;
+            preparedRig = template.instantiate();
+          } finally { template.dispose(); }
+        } catch (error) {
           if (disposed || version !== requestVersion) return false;
-          preparedRig = template.instantiate();
-        } finally { template.dispose(); }
+          // Already validated. Only a too-large worker packet can fall back
+          // to the same direct Studio path used by inspector transactions.
+          if (!(error instanceof Error && error.name === 'RuntimeModelQuotaError' &&
+                error.message.startsWith('Prepared model exceeds '))) throw error;
+          directPreview = true;
+        }
       }
       mountAsset(result.asset, false, undefined, preparedRig);
+      if (directPreview) validation.textContent = 'Direct preview · prepared model exceeds worker quota';
       preparedRig = undefined;
       if (trace) trace.mountedAt = performance.now();
       if(nextProject===project)nextProject.syncSource(next.snapshot,'source','Validated source JSON draft');else{reference.reset();projectPanel.clearError();}
@@ -318,6 +334,34 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     if(baseHash!==undefined&&baseHash===priorHash&&(!result.ok||result.snapshot.hash===priorHash))project?.recordAgentAttempt('Agent attempt without source change: '+JSON.stringify(result.ok?commands:result.errors.map(issue=>({code:issue.code,path:issue.path}))));
     busy = false; acceptEdit(result,baseHash!==undefined?'agent':'source',(baseHash!==undefined?'Agent commands: ':'Inspector commands: ')+JSON.stringify(commands)); lastEditMs = performance.now() - start; inspect();
   }
+  async function applyGeometry(edit:string,expected:RecipeSnapshot) {
+    if (!store || dirty || busy || store.snapshot !== expected || textarea.value !== builtText) return;
+    try {project?.assertCanChange();} catch(error) {projectPanel.error(error);return;}
+    const owner=store,version=nextRequest();
+    reference.cancelPending();busy=true;inspect();
+    try {
+      const result=await owner.applyGeometry(edit,expected);
+      if(!disposed && version===requestVersion && owner===store)acceptEdit(result,'source','Applied geometry edit');
+    } catch(error) { if(!disposed && version===requestVersion)inspector.error(String(error)); }
+    finally { if(!disposed && version===requestVersion){busy=false;inspect();} }
+  }
+  async function openGeometry(file:File) {
+    if(dirty||busy)return;
+    const version=nextRequest();
+    store?.cancelPending();reference.cancelPending();busy=true;inspect();
+    try {
+      if(file.size>8_000_000)throw new Error('Geometry file exceeds the byte limit');
+      const loaded=await RecipeStore.openGeometry(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+      if(disposed||version!==requestVersion)return;
+      if(!loaded.ok){inspector.showResult(loaded);return;}
+      const nextProject=ReviewProject.create(loaded.store.snapshot);
+      mountAsset(loaded.asset,false);
+      store=loaded.store;project=nextProject;reference.reset();projectPanel.clearError();
+      textarea.value=store.snapshot.text;builtText=textarea.value;
+      comparison.reset(store.snapshot);
+    } catch(error) { if(!disposed && version===requestVersion)inspector.error(String(error)); }
+    finally { if(!disposed && version===requestVersion){busy=false;inspect();} }
+  }
   function changeHistory(direction: 'undo' | 'redo') {
     if (!store || dirty || busy) return;
     try{project?.assertCanChange();}catch(error){projectPanel.error(error);return;}reference.cancelPending();
@@ -355,7 +399,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     try {
       const text = await file.text();
       if (trace) trace.fileReadAt = performance.now();
-      if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(true, trace); }
+      if (!disposed && version === requestVersion) { textarea.value = text; textarea.setSelectionRange(0, 0); textarea.scrollTop = 0; rebuild(true, trace, text); }
     } catch (error) { if (!disposed && version === requestVersion) errors.textContent = String(error); }
   };
   function changeClip() {
@@ -412,7 +456,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   void fetch(`/characters/${id}.json`, { signal: abort.signal }).then(response => {
     if (!response.ok) throw new Error(`Character fixture HTTP ${response.status}`);
     return response.text();
-  }).then(json => { if (!disposed && version === requestVersion) { textarea.value = json; rebuild(true); } })
+  }).then(json => { if (!disposed && version === requestVersion) { textarea.value = json; rebuild(true, undefined, json); } })
     .catch(error => { if (!disposed && version === requestVersion) errors.textContent = String(error); });
   }
   document.querySelector<HTMLSelectElement>('#character-fixture')!.onchange = event => { loadFixture((event.target as HTMLSelectElement).value); closeLibrary(); };
@@ -511,7 +555,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
     importRenderObserver?.remove();
     scene.getEngine().onResizeObservable.remove(fitObserver);
-    store?.cancelPending(); comparison.dispose(); animation.dispose(); topology.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);
+    store?.cancelPending(); geometry.dispose(); comparison.dispose(); animation.dispose(); topology.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);
     equipment?.dispose(); rig?.dispose(); stage.dispose(); delete document.body.dataset.characterReady; delete document.body.dataset.equipmentReady;
     delete document.body.dataset.characterRevision; delete document.body.dataset.reviewProfile;
     camera.alpha = previous.alpha; camera.beta = previous.beta; camera.radius = previous.radius; camera.target = previous.target;

@@ -1,0 +1,207 @@
+{
+  "original": "25d52d8bedca757a086c303d9d83286906034bec11f80deff30eeebf2219e8ba",
+  "edited": "47bfc1a6bb9c515db29bfcf5d7c5722ebaaf6b2c5bbce06f1abd4e7f4ac81606",
+  "evidence": {
+    "browser": "141.0.7390.37",
+    "frames": [
+      {
+        "name": "idle",
+        "tick": 0,
+        "hp": 165,
+        "position": {
+          "x": -18,
+          "y": 0,
+          "z": 0
+        },
+        "locomotion": "idle",
+        "tip": [
+          -17.25450897216797,
+          -0.0012883851304650307,
+          0.787359893321991
+        ],
+        "reach": 1.6054833665874528,
+        "tinted": false
+      },
+      {
+        "name": "walk",
+        "tick": 11,
+        "hp": 165,
+        "position": {
+          "x": -17.400000000000002,
+          "y": 0,
+          "z": 0
+        },
+        "locomotion": "walk",
+        "tip": [
+          -18.571603775024414,
+          2.039736270904541,
+          0.290469765663147
+        ],
+        "reach": 1.6054837314676849,
+        "tinted": false
+      },
+      {
+        "name": "windup",
+        "tick": 21,
+        "hp": 165,
+        "position": {
+          "x": -17.1,
+          "y": 0,
+          "z": 0
+        },
+        "locomotion": "idle",
+        "action": "knight.basic_cut",
+        "tip": [
+          -17.33929443359375,
+          1.626765251159668,
+          2.3284318447113037
+        ],
+        "reach": 1.6054838377987217,
+        "tinted": false
+      },
+      {
+        "name": "strike",
+        "tick": 26,
+        "hp": 165,
+        "position": {
+          "x": -17.1,
+          "y": 0,
+          "z": 0
+        },
+        "locomotion": "idle",
+        "action": "knight.basic_cut",
+        "tip": [
+          -14.873086929321289,
+          1.1046518087387085,
+          -0.1321047693490982
+        ],
+        "reach": 1.605483623072834,
+        "tinted": false
+      },
+      {
+        "name": "hurt",
+        "tick": 57,
+        "hp": 151.08790000000002,
+        "position": {
+          "x": -17.400000000000002,
+          "y": 0,
+          "z": 0
+        },
+        "locomotion": "knockback",
+        "tip": [
+          -16.258665084838867,
+          0.21783804893493652,
+          -0.6003971099853516
+        ],
+        "reach": 1.6054835484269216,
+        "tinted": true
+      },
+      {
+        "name": "recovered",
+        "tick": 70,
+        "hp": 151.08790000000002,
+        "position": {
+          "x": -17.6,
+          "y": 0,
+          "z": 0
+        },
+        "locomotion": "idle",
+        "tip": [
+          -16.742557525634766,
+          0.008475691080093384,
+          -0.7212824821472168
+        ],
+        "reach": 1.6054840980282672,
+        "tinted": false
+      }
+    ],
+    "motion": {
+      "walkPoseDelta": 0.48837209302325846,
+      "swingDistance": 3.522644224161488,
+      "hurtPoseDelta": 0.28896638083571524
+    },
+    "damage": [
+      {
+        "kind": "DamageDealt",
+        "tick": 26,
+        "sourceId": "player",
+        "targetId": "mob_0001",
+        "actionInstanceId": "player:1",
+        "amount": 16.31095890410959,
+        "toShield": 0,
+        "toHp": 16.31095890410959,
+        "critical": false,
+        "damageTypes": [
+          "physical"
+        ]
+      },
+      {
+        "kind": "DamageDealt",
+        "tick": 54,
+        "sourceId": "mob_0001",
+        "targetId": "player",
+        "actionInstanceId": "mob_0001:2",
+        "amount": 13.912087912087912,
+        "toShield": 0,
+        "toHp": 13.912087912087912,
+        "critical": false,
+        "damageTypes": [
+          "physical",
+          "blood"
+        ]
+      }
+    ],
+    "remaining": {
+      "liveInstances": 0,
+      "engines": 0,
+      "meshes": 0,
+      "geometries": 0,
+      "nodes": 0,
+      "materials": 0,
+      "textures": 0,
+      "cameras": 0,
+      "lights": 0
+    },
+    "dungeonId": "crypt-of-ashes",
+    "dungeonRevisionHash": "8583f91ca7a72f50",
+    "seed": 42
+  },
+  "images": [
+    {
+      "name": "idle",
+      "changedRgbPixels": 328,
+      "original": "648701dc97e2dc4966d79394bb6163b00ddfb91b6a2abf1383ded8c727869f35",
+      "edited": "ed53a505f7c8d5ed281cab367ce838c4bc1941f7b776aa438c0e0389e076e090"
+    },
+    {
+      "name": "walk",
+      "changedRgbPixels": 328,
+      "original": "0e494397ab7f59e02efc6c95337110f94adf0471b430068ce66addf6d52e29fc",
+      "edited": "30ed0362b572ea282afbaf1777daa280a57a1ff8b11b41afa7fcbde6875300e4"
+    },
+    {
+      "name": "windup",
+      "changedRgbPixels": 360,
+      "original": "f1045316d72a9d78ee699e8db7609d4227b2b57dcf849ee93fe2d3ba5920ba57",
+      "edited": "c79bc96f5bfa4414e31b59b5b8b1cfa2612d6b4716b760675225eb72aa21d72b"
+    },
+    {
+      "name": "strike",
+      "changedRgbPixels": 516,
+      "original": "c7fd613e87ba17bff6daf420c1f57ac30eb4145e9ff625df58b6494b1df7b686",
+      "edited": "ba6af79bed40c93e29f0cce30f9cf0fd2c7c44edf3296bd8d6e085266e3ad13c"
+    },
+    {
+      "name": "hurt",
+      "changedRgbPixels": 1144,
+      "original": "0ec270724f938717a92a8b8ff4a77ac4b77d97a6d2110575c0c05aaaccc2bae3",
+      "edited": "44de83b9f301eb71fc50a99162bdd5186d9a4678da9ad2357f5b95af745f7dd2"
+    },
+    {
+      "name": "recovered",
+      "changedRgbPixels": 404,
+      "original": "6c51b56c9b7e2865f4f1f84c3d5dc1291a40457f18036e759b0360b4d04841a2",
+      "edited": "b979200bc2973e72ac5d63d21059133e2f4b0859d4798468df76c86ac5060848"
+    }
+  ]
+}

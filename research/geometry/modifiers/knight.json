@@ -1,0 +1,76 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "25d52d8bedca757a086c303d9d83286906034bec11f80deff30eeebf2219e8ba",
+  "range": {
+    "part": "left-pauldron",
+    "start": 3,
+    "count": 1,
+    "sha256": "ac5e9d915d279e019b0f8f7567573ccd518fa99b2959def4cc59623cd060077d"
+  },
+  "operations": [
+    {
+      "kind": "csg",
+      "op": "union",
+      "left": {
+        "kind": "selected",
+        "part": "left-pauldron"
+      },
+      "right": {
+        "kind": "linearArray",
+        "count": 3,
+        "step": [
+          0,
+          0,
+          {"param":"spacing"}
+        ],
+        "input": {
+          "kind": "mirror",
+          "axis": "x",
+          "at": 17,
+          "input": {
+            "kind": "sweep",
+            "color": "brass",
+            "knots": [
+              [
+                17,
+                62,
+                -4,
+                {"param":"radius"}
+              ],
+              [
+                18,
+                {"param":"tip"},
+                -4,
+                0.6
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "parameters": [
+    {
+      "id": "tip",
+      "type": "integer",
+      "min": 65,
+      "max": 73,
+      "value": 69
+    },
+    {
+      "id": "radius",
+      "type": "number",
+      "min": 1,
+      "max": 2,
+      "value": 1.55
+    },
+    {
+      "id": "spacing",
+      "type": "integer",
+      "min": 3,
+      "max": 5,
+      "value": 4
+    }
+  ]
+}

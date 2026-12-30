@@ -1,0 +1,18 @@
+{
+  "format_version": 3,
+  "name": "portico",
+  "palette": "audit",
+  "seed": 7,
+  "units": [
+    {
+      "type": "Volume", "id": "hall", "footprint": [12,8], "height": 6,
+      "at": {"type":"At","pos":[0,0,0]}, "walls":{"material":"stone"},
+      "roof":{"kind":"Hip","height":3,"material":"slate"}
+    },
+    {
+      "type": "Row", "id": "columns", "asset": "box",
+      "params": {"w":{"Float":1},"d":{"Float":1},"h":{"Float":5}},
+      "start": {"type":"At","pos":[-5,0,6]}, "dir":[1,0,0], "count":3, "step":5
+    }
+  ]
+}

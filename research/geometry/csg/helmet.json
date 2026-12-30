@@ -1,0 +1,51 @@
+{
+  "kind": "geometry-edit",
+  "version": 1,
+  "sourceSha256": "fb15b4de13c6a8d0f5c95220a50d37813e8d8d53d5868bdcc640f1328a27aff5",
+  "range": {
+    "part": "head",
+    "start": 0,
+    "count": 3,
+    "sha256": "b2202839edc0978c24cbaff101a3f4e716a4bd7d22b4fdab7ec63811f65b1a93"
+  },
+  "operations": [
+    {
+      "kind": "csg",
+      "op": "difference",
+      "left": {
+        "kind": "csg",
+        "op": "union",
+        "left": {
+          "kind": "extrude",
+          "color": "steel",
+          "axis": "z",
+          "polygon": [
+            [-2, 15],
+            [2, 15],
+            [2, 18],
+            [1, 19],
+            [-1, 19],
+            [-2, 18]
+          ],
+          "interval": [-1, 1]
+        },
+        "right": {
+          "kind": "selected",
+          "part": "head"
+        }
+      },
+      "right": {
+        "kind": "extrude",
+        "color": "cloth",
+        "axis": "z",
+        "polygon": [
+          [-1, 16],
+          [1, 16],
+          [1, 17],
+          [-1, 17]
+        ],
+        "interval": [-4, 4]
+      }
+    }
+  ]
+}
