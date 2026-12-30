@@ -1,0 +1,5 @@
+{
+ "profile_format":1, "name":"spectrum", "entry":"dist/abi.ts", "emission":"llvm",
+ "abi":{"prefix":"rf_","init_symbol":"rf_init","sink_register_symbol":"rf_sink","collect_symbol":"rf_collect","result_reset_symbol":null},
+ "exports":[{"export":"powerSpectrum","symbol":"rf_power","params":["bytes"],"returns":"bytes"}]
+}

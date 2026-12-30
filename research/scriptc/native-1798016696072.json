@@ -1,0 +1,931 @@
+{
+  "date": "2026-12-23T09:04:56.111Z",
+  "node": "v26.13.0",
+  "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+  "runs": [
+    {
+      "id": "4191ff5b-1139-4541-9939-28693fed06e0",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "cf32le",
+        "samples": 4096,
+        "sampleRateHz": 160000
+      },
+      "rate": {
+        "bytes": 131072,
+        "fps": 39.0625,
+        "inputMbps": 40.96,
+        "base64Mbps": 54.613749999999996,
+        "maxFps": 953.67431640625
+      },
+      "offered": 117,
+      "linkDrops": 0,
+      "queueDrops": 0,
+      "gaps": 0,
+      "sent": 117,
+      "processed": 117,
+      "errors": 0,
+      "highWater": 1,
+      "latencyMs": 19.034770085469717,
+      "stages": {
+        "observation": {
+          "count": 117,
+          "totalMs": 180
+        },
+        "candidate": {
+          "count": 117,
+          "totalMs": 299
+        },
+        "sen": {
+          "count": 117,
+          "totalMs": 381
+        },
+        "det": {
+          "count": 117,
+          "totalMs": 112
+        },
+        "decision": {
+          "count": 117,
+          "totalMs": 103
+        },
+        "execution": {
+          "count": 117,
+          "totalMs": 100
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3014.3788999999997,
+      "inputMs": 3004.4946,
+      "lastResult": "completed",
+      "inputMbps": 40.83328756856477,
+      "outputMbps": 54.26627156924434,
+      "processedFps": 38.813965954976666,
+      "cpuPercent": 3.0852126784725042,
+      "rssMiB": 99.66015625
+    },
+    {
+      "id": "c2a281a5-7262-4278-8bce-c3657242e717",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "cf32le",
+        "samples": 4096,
+        "sampleRateHz": 2400000
+      },
+      "rate": {
+        "bytes": 131072,
+        "fps": 585.9375,
+        "inputMbps": 614.4,
+        "base64Mbps": 819.20625,
+        "maxFps": 953.67431640625
+      },
+      "offered": 1757,
+      "linkDrops": 0,
+      "queueDrops": 1485,
+      "gaps": 0,
+      "sent": 272,
+      "processed": 272,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 106.9257825980391,
+      "stages": {
+        "observation": {
+          "count": 272,
+          "totalMs": 361
+        },
+        "candidate": {
+          "count": 272,
+          "totalMs": 708
+        },
+        "sen": {
+          "count": 272,
+          "totalMs": 914
+        },
+        "det": {
+          "count": 272,
+          "totalMs": 208
+        },
+        "decision": {
+          "count": 272,
+          "totalMs": 160
+        },
+        "execution": {
+          "count": 272,
+          "totalMs": 160
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3113.612399999999,
+      "inputMs": 3000.227,
+      "lastResult": "completed",
+      "inputMbps": 614.069546071014,
+      "outputMbps": 122.13673866406754,
+      "processedFps": 87.35833657394224,
+      "cpuPercent": 15.062889651904012,
+      "rssMiB": 117.61328125
+    },
+    {
+      "id": "480a6f7a-5bd8-4df8-aa21-c1e108499fb1",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci16le",
+        "samples": 4096,
+        "sampleRateHz": 2400000
+      },
+      "rate": {
+        "bytes": 65536,
+        "fps": 585.9375,
+        "inputMbps": 307.2,
+        "base64Mbps": 819.20625,
+        "maxFps": 1907.3486328125
+      },
+      "offered": 1757,
+      "linkDrops": 0,
+      "queueDrops": 1412,
+      "gaps": 0,
+      "sent": 345,
+      "processed": 345,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 83.95007246376852,
+      "stages": {
+        "observation": {
+          "count": 345,
+          "totalMs": 365
+        },
+        "candidate": {
+          "count": 345,
+          "totalMs": 758
+        },
+        "sen": {
+          "count": 345,
+          "totalMs": 910
+        },
+        "det": {
+          "count": 345,
+          "totalMs": 61
+        },
+        "decision": {
+          "count": 345,
+          "totalMs": 37
+        },
+        "execution": {
+          "count": 345,
+          "totalMs": 33
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3075.1378999999997,
+      "inputMs": 3004.1563000000006,
+      "lastResult": "completed",
+      "inputMbps": 306.6331854970395,
+      "outputMbps": 156.85431212694562,
+      "processedFps": 112.1900907273134,
+      "cpuPercent": 14.731046695499412,
+      "rssMiB": 125.5859375
+    },
+    {
+      "id": "2bd5f483-2398-46a9-b78c-6da04c0d5733",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci12le",
+        "samples": 4096,
+        "sampleRateHz": 2400000
+      },
+      "rate": {
+        "bytes": 49152,
+        "fps": 585.9375,
+        "inputMbps": 230.39999999999998,
+        "base64Mbps": 819.20625,
+        "maxFps": 2543.1315104166665
+      },
+      "offered": 1757,
+      "linkDrops": 0,
+      "queueDrops": 1371,
+      "gaps": 0,
+      "sent": 386,
+      "processed": 386,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 75.90275759930829,
+      "stages": {
+        "observation": {
+          "count": 386,
+          "totalMs": 389
+        },
+        "candidate": {
+          "count": 386,
+          "totalMs": 808
+        },
+        "sen": {
+          "count": 386,
+          "totalMs": 901
+        },
+        "det": {
+          "count": 386,
+          "totalMs": 11
+        },
+        "decision": {
+          "count": 386,
+          "totalMs": 6
+        },
+        "execution": {
+          "count": 386,
+          "totalMs": 0
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3070.268899999999,
+      "inputMs": 3000.257600000001,
+      "lastResult": "completed",
+      "inputMbps": 230.27373116228412,
+      "outputMbps": 175.77327901148988,
+      "processedFps": 125.72188709594789,
+      "cpuPercent": 15.796661979672209,
+      "rssMiB": 138.00390625
+    },
+    {
+      "id": "8d5cf6d8-ca3a-4a21-bdd9-62f1831b7d1a",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "cf32le",
+        "samples": 4096,
+        "sampleRateHz": 5000000
+      },
+      "rate": {
+        "bytes": 131072,
+        "fps": 1220.703125,
+        "inputMbps": 1280,
+        "base64Mbps": 1706.6796875,
+        "maxFps": 953.67431640625
+      },
+      "offered": 3662,
+      "linkDrops": 802,
+      "queueDrops": 2483,
+      "gaps": 0,
+      "sent": 377,
+      "processed": 377,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 77.84677839787939,
+      "stages": {
+        "observation": {
+          "count": 377,
+          "totalMs": 378
+        },
+        "candidate": {
+          "count": 377,
+          "totalMs": 796
+        },
+        "sen": {
+          "count": 377,
+          "totalMs": 918
+        },
+        "det": {
+          "count": 377,
+          "totalMs": 22
+        },
+        "decision": {
+          "count": 377,
+          "totalMs": 10
+        },
+        "execution": {
+          "count": 377,
+          "totalMs": 10
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3072.102700000003,
+      "inputMs": 3003.576000000001,
+      "lastResult": "completed",
+      "inputMbps": 998.4522981938859,
+      "outputMbps": 171.57246207947392,
+      "processedFps": 122.71725160750636,
+      "cpuPercent": 12.174072175386573,
+      "rssMiB": 127.41796875
+    },
+    {
+      "id": "b0f13301-5e5b-40b5-a491-50a2c70d700d",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci16le",
+        "samples": 4096,
+        "sampleRateHz": 5000000
+      },
+      "rate": {
+        "bytes": 65536,
+        "fps": 1220.703125,
+        "inputMbps": 640,
+        "base64Mbps": 1706.6796875,
+        "maxFps": 1907.3486328125
+      },
+      "offered": 3662,
+      "linkDrops": 0,
+      "queueDrops": 3262,
+      "gaps": 0,
+      "sent": 400,
+      "processed": 400,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 73.29102475000003,
+      "stages": {
+        "observation": {
+          "count": 400,
+          "totalMs": 400
+        },
+        "candidate": {
+          "count": 400,
+          "totalMs": 813
+        },
+        "sen": {
+          "count": 400,
+          "totalMs": 866
+        },
+        "det": {
+          "count": 400,
+          "totalMs": 7
+        },
+        "decision": {
+          "count": 400,
+          "totalMs": 1
+        },
+        "execution": {
+          "count": 400,
+          "totalMs": 2
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3071.2726000000002,
+      "inputMs": 3005.243200000001,
+      "lastResult": "completed",
+      "inputMbps": 638.8643208642812,
+      "outputMbps": 182.08894905649208,
+      "processedFps": 130.23917186641134,
+      "cpuPercent": 17.81020675273175,
+      "rssMiB": 121.42578125
+    },
+    {
+      "id": "d62b590f-073d-4d96-9a24-224f5374f1f6",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci12le",
+        "samples": 4096,
+        "sampleRateHz": 5000000
+      },
+      "rate": {
+        "bytes": 49152,
+        "fps": 1220.703125,
+        "inputMbps": 480,
+        "base64Mbps": 1706.6796875,
+        "maxFps": 2543.1315104166665
+      },
+      "offered": 3662,
+      "linkDrops": 0,
+      "queueDrops": 3249,
+      "gaps": 0,
+      "sent": 413,
+      "processed": 413,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 71.03953559321896,
+      "stages": {
+        "observation": {
+          "count": 413,
+          "totalMs": 414
+        },
+        "candidate": {
+          "count": 413,
+          "totalMs": 846
+        },
+        "sen": {
+          "count": 413,
+          "totalMs": 878
+        },
+        "det": {
+          "count": 413,
+          "totalMs": 4
+        },
+        "decision": {
+          "count": 413,
+          "totalMs": 1
+        },
+        "execution": {
+          "count": 413,
+          "totalMs": 2
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3064.1535000000003,
+      "inputMs": 3003.0337,
+      "lastResult": "completed",
+      "inputMbps": 479.50077683110914,
+      "outputMbps": 188.44364552885486,
+      "processedFps": 134.7843702999866,
+      "cpuPercent": 14.29432304876371,
+      "rssMiB": 128.71875
+    },
+    {
+      "id": "06e6e07f-8255-4166-8347-e5edd949b69c",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "cf32le",
+        "samples": 16384,
+        "sampleRateHz": 160000
+      },
+      "rate": {
+        "bytes": 524288,
+        "fps": 9.765625,
+        "inputMbps": 40.96,
+        "base64Mbps": 54.613437499999996,
+        "maxFps": 238.4185791015625
+      },
+      "offered": 29,
+      "linkDrops": 0,
+      "queueDrops": 0,
+      "gaps": 0,
+      "sent": 29,
+      "processed": 29,
+      "errors": 0,
+      "highWater": 1,
+      "latencyMs": 32.13440000000101,
+      "stages": {
+        "observation": {
+          "count": 29,
+          "totalMs": 90
+        },
+        "candidate": {
+          "count": 29,
+          "totalMs": 183
+        },
+        "sen": {
+          "count": 29,
+          "totalMs": 257
+        },
+        "det": {
+          "count": 29,
+          "totalMs": 5
+        },
+        "decision": {
+          "count": 29,
+          "totalMs": 2
+        },
+        "execution": {
+          "count": 29,
+          "totalMs": 1
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3008.405600000002,
+      "inputMs": 3008.3964000000014,
+      "lastResult": "completed",
+      "inputMbps": 40.43177820582419,
+      "outputMbps": 53.90897557164496,
+      "processedFps": 9.639657631271522,
+      "cpuPercent": 5.684073982577345,
+      "rssMiB": 141.62890625
+    },
+    {
+      "id": "376f12f0-8b9f-400c-b8e4-eac9ea4f8706",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "cf32le",
+        "samples": 16384,
+        "sampleRateHz": 2400000
+      },
+      "rate": {
+        "bytes": 524288,
+        "fps": 146.484375,
+        "inputMbps": 614.4,
+        "base64Mbps": 819.2015624999999,
+        "maxFps": 238.4185791015625
+      },
+      "offered": 439,
+      "linkDrops": 0,
+      "queueDrops": 307,
+      "gaps": 0,
+      "sent": 132,
+      "processed": 132,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 214.3406585858604,
+      "stages": {
+        "observation": {
+          "count": 132,
+          "totalMs": 370
+        },
+        "candidate": {
+          "count": 132,
+          "totalMs": 839
+        },
+        "sen": {
+          "count": 132,
+          "totalMs": 1175
+        },
+        "det": {
+          "count": 132,
+          "totalMs": 17
+        },
+        "decision": {
+          "count": 132,
+          "totalMs": 6
+        },
+        "execution": {
+          "count": 132,
+          "totalMs": 13
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3217.062700000002,
+      "inputMs": 3003.004100000002,
+      "lastResult": "completed",
+      "inputMbps": 613.1524948633933,
+      "outputMbps": 229.46363836800555,
+      "processedFps": 41.03121770054401,
+      "cpuPercent": 12.185028286828222,
+      "rssMiB": 127.7890625
+    },
+    {
+      "id": "86899fe8-9533-489e-b462-6e1cfdd6324e",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci16le",
+        "samples": 16384,
+        "sampleRateHz": 2400000
+      },
+      "rate": {
+        "bytes": 262144,
+        "fps": 146.484375,
+        "inputMbps": 307.2,
+        "base64Mbps": 819.2015624999999,
+        "maxFps": 476.837158203125
+      },
+      "offered": 439,
+      "linkDrops": 0,
+      "queueDrops": 314,
+      "gaps": 0,
+      "sent": 125,
+      "processed": 125,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 225.21389440000104,
+      "stages": {
+        "observation": {
+          "count": 125,
+          "totalMs": 359
+        },
+        "candidate": {
+          "count": 125,
+          "totalMs": 813
+        },
+        "sen": {
+          "count": 125,
+          "totalMs": 1133
+        },
+        "det": {
+          "count": 125,
+          "totalMs": 30
+        },
+        "decision": {
+          "count": 125,
+          "totalMs": 11
+        },
+        "execution": {
+          "count": 125,
+          "totalMs": 34
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3197.7956000000013,
+      "inputMs": 3014.9753999999994,
+      "lastResult": "completed",
+      "inputMbps": 305.35895185081785,
+      "outputMbps": 218.6043410654514,
+      "processedFps": 39.08942772952716,
+      "cpuPercent": 12.6649745843668,
+      "rssMiB": 130.90234375
+    },
+    {
+      "id": "9505e7c7-0799-44d4-a457-8558b9dc0fc8",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci12le",
+        "samples": 16384,
+        "sampleRateHz": 2400000
+      },
+      "rate": {
+        "bytes": 196608,
+        "fps": 146.484375,
+        "inputMbps": 230.39999999999998,
+        "base64Mbps": 819.2015624999999,
+        "maxFps": 635.7828776041666
+      },
+      "offered": 439,
+      "linkDrops": 0,
+      "queueDrops": 304,
+      "gaps": 0,
+      "sent": 135,
+      "processed": 135,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 210.38458518518777,
+      "stages": {
+        "observation": {
+          "count": 135,
+          "totalMs": 345
+        },
+        "candidate": {
+          "count": 135,
+          "totalMs": 860
+        },
+        "sen": {
+          "count": 135,
+          "totalMs": 1179
+        },
+        "det": {
+          "count": 135,
+          "totalMs": 26
+        },
+        "decision": {
+          "count": 135,
+          "totalMs": 9
+        },
+        "execution": {
+          "count": 135,
+          "totalMs": 25
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3231.731599999999,
+      "inputMs": 3003.8536999999997,
+      "lastResult": "completed",
+      "inputMbps": 229.86715231837027,
+      "outputMbps": 233.6135092406808,
+      "processedFps": 41.77327102287827,
+      "cpuPercent": 11.634629558964615,
+      "rssMiB": 131.78125
+    },
+    {
+      "id": "f9108093-a111-418a-b0f8-6fef69a75020",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "cf32le",
+        "samples": 16384,
+        "sampleRateHz": 5000000
+      },
+      "rate": {
+        "bytes": 524288,
+        "fps": 305.17578125,
+        "inputMbps": 1280,
+        "base64Mbps": 1706.669921875,
+        "maxFps": 238.4185791015625
+      },
+      "offered": 915,
+      "linkDrops": 201,
+      "queueDrops": 584,
+      "gaps": 0,
+      "sent": 130,
+      "processed": 130,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 221.9810170461573,
+      "stages": {
+        "observation": {
+          "count": 130,
+          "totalMs": 371
+        },
+        "candidate": {
+          "count": 130,
+          "totalMs": 835
+        },
+        "sen": {
+          "count": 130,
+          "totalMs": 1200
+        },
+        "det": {
+          "count": 130,
+          "totalMs": 26
+        },
+        "decision": {
+          "count": 130,
+          "totalMs": 8
+        },
+        "execution": {
+          "count": 130,
+          "totalMs": 32
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3258.423300000002,
+      "inputMs": 3001.3012000000017,
+      "lastResult": "completed",
+      "inputMbps": 997.8115678626318,
+      "outputMbps": 223.11836525352598,
+      "processedFps": 39.896596614687816,
+      "cpuPercent": 14.362774781287616,
+      "rssMiB": 133.05078125
+    },
+    {
+      "id": "3ac77e19-0cce-4753-bb60-8d2dedf5a15f",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci16le",
+        "samples": 16384,
+        "sampleRateHz": 5000000
+      },
+      "rate": {
+        "bytes": 262144,
+        "fps": 305.17578125,
+        "inputMbps": 640,
+        "base64Mbps": 1706.669921875,
+        "maxFps": 476.837158203125
+      },
+      "offered": 915,
+      "linkDrops": 0,
+      "queueDrops": 789,
+      "gaps": 0,
+      "sent": 126,
+      "processed": 126,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 225.86995317460455,
+      "stages": {
+        "observation": {
+          "count": 126,
+          "totalMs": 358
+        },
+        "candidate": {
+          "count": 126,
+          "totalMs": 790
+        },
+        "sen": {
+          "count": 126,
+          "totalMs": 1188
+        },
+        "det": {
+          "count": 126,
+          "totalMs": 32
+        },
+        "decision": {
+          "count": 126,
+          "totalMs": 11
+        },
+        "execution": {
+          "count": 126,
+          "totalMs": 36
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3194.556499999999,
+      "inputMs": 3000.3891000000003,
+      "lastResult": "completed",
+      "inputMbps": 639.5484105711489,
+      "outputMbps": 220.57660147817083,
+      "processedFps": 39.44209470078243,
+      "cpuPercent": 12.740422653347974,
+      "rssMiB": 126.34375
+    },
+    {
+      "id": "5a09a863-9e05-4b72-89fb-b18d6a70cfa2",
+      "config": {
+        "source": "tone",
+        "channels": 4,
+        "loHz": 450500000,
+        "linkMbps": 1000,
+        "capacity": 8,
+        "seconds": 3,
+        "format": "ci12le",
+        "samples": 16384,
+        "sampleRateHz": 5000000
+      },
+      "rate": {
+        "bytes": 196608,
+        "fps": 305.17578125,
+        "inputMbps": 480,
+        "base64Mbps": 1706.669921875,
+        "maxFps": 635.7828776041666
+      },
+      "offered": 915,
+      "linkDrops": 0,
+      "queueDrops": 785,
+      "gaps": 0,
+      "sent": 130,
+      "processed": 130,
+      "errors": 0,
+      "highWater": 8,
+      "latencyMs": 220.35978538461816,
+      "stages": {
+        "observation": {
+          "count": 130,
+          "totalMs": 371
+        },
+        "candidate": {
+          "count": 130,
+          "totalMs": 825
+        },
+        "sen": {
+          "count": 130,
+          "totalMs": 1142
+        },
+        "det": {
+          "count": 130,
+          "totalMs": 18
+        },
+        "decision": {
+          "count": 130,
+          "totalMs": 3
+        },
+        "execution": {
+          "count": 130,
+          "totalMs": 23
+        }
+      },
+      "state": "done",
+      "queued": 0,
+      "elapsedMs": 3210.5169000000024,
+      "inputMs": 3004.9491000000053,
+      "lastResult": "completed",
+      "inputMbps": 478.93342353119976,
+      "outputMbps": 226.44767264735455,
+      "processedFps": 40.49192203286639,
+      "cpuPercent": 14.109877446837288,
+      "rssMiB": 130.7265625
+    }
+  ]
+}

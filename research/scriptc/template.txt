@@ -1,0 +1,84 @@
+// FFT
+function mesh(cells: Uint8Array, keys: Float64Array, levels: Uint8Array, out: Uint32Array): number {
+  const sizeU = 32, sizeV = 32, offset = 1024
+  let count = 0
+  for (let axis = 0; axis < 3; axis++) {
+    const stride = axis === 0 ? 1 : axis === 1 ? 32 : 1024
+    const du = axis === 0 ? 32 : axis === 1 ? 1024 : 1
+    const dv = axis === 0 ? 1024 : axis === 1 ? 1 : 32
+    for (let layer = 0; layer <= 32; layer++) {
+      for (let i = 0; i < 32; i++) {
+        for (let j = 0; j < 32; j++) {
+          const p = layer * stride + i * du + j * dv
+          const a = layer === 0 ? 0 : cells[p-stride]
+          const b = layer === 32 ? 0 : cells[p]
+          keys[i*32+j] = (a === 0) === (b === 0) ? 0 : a ? a*2+1 : b*2
+          levels[i*32+j] = 255
+        }
+      }
+      // MERGE
+        out[count++] = ((axis*33+layer)*1024+start)*8192+((height-1)*32+width-1)*8+key
+      }
+    }
+  }
+  return count
+}
+function iq(raw: Int16Array, x: Float32Array, y: Float32Array): number {
+  for (let i=0;i<65536;i++) x[i]=raw[i]/32768
+  let power=0, re=0, im=0
+  for (let i=0;i<32768;i+=2) {
+    const a=x[i], b=x[i+1], c=x[i+32768], d=x[i+32769]
+    power+=a*a+b*b
+    re+=a*c+b*d
+    im+=b*c-a*d
+    const r=a*c-b*d, q=b*c+a*d
+    y[i]=0.8*r-0.6*q
+    y[i+1]=0.6*r+0.8*q
+  }
+  for(let i=14;i<32768;i++) {
+    let v=0
+    for(let k=0;k<8;k++) v+=y[i-2*k]*(k+1)/36
+    x[i]=v
+  }
+  return power+re+im
+}
+function bench() {
+  const raw=new Int16Array(65536), x=new Float32Array(65536), y=new Float32Array(32768)
+  const real=new Float64Array(16384), imag=new Float64Array(16384)
+  const cells=new Uint8Array(32768), keys=new Float64Array(1024), levels=new Uint8Array(1024), out=new Uint32Array(98304)
+  for(let i=0;i<65536;i++) raw[i]=((i*7919+Math.floor(i*i/31))%65536)-32768
+  for(let i=0;i<32768;i++) {
+    const u=i%32, v=Math.floor(i/1024), h=Math.floor(i/32)%32
+    cells[i]=h<8+((u*u+v*3)%17) ? 1+(h%3) : 0
+  }
+  for(let mode=0;mode<3;mode++) {
+    let check=0, n=0
+    const times=new Float64Array(240)
+    for(let t=0;t<240;t++) {
+      raw[0]=t
+      cells[0]=t%2
+      const begin=performance.now()
+      if(mode===0) n=mesh(cells,keys,levels,out)
+      else if(mode===1) check+=iq(raw,x,y)
+      else {
+        for(let i=0;i<16384;i++) {
+          real[i]=raw[i*2]/32768
+          imag[i]=raw[i*2+1]/32768
+        }
+        fft(real,imag)
+      }
+      times[t]=performance.now()-begin
+      if(mode===0) {
+        check+=n
+        for(let i=0;i<n;i++) check=(check*31+out[i])%1000000007
+      } else if(mode===1) {
+        for(let i=14;i<32768;i++) check+=x[i]*(i%17)
+      } else {
+        for(let i=0;i<16384;i++) check+=real[i]*(i%17)+imag[i]*(i%31)
+      }
+    }
+    console.log(check)
+    for(let i=40;i<240;i++) console.log(times[i])
+  }
+}
+bench()

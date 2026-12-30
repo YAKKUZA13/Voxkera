@@ -1,0 +1,3166 @@
+{
+  "schemaVersion": 2,
+  "recordedAt": "2026-12-23T09:06:44.935Z",
+  "commitAtRun": "d099ad8a72842e8c637b36b081384948fb5e413e",
+  "sourceHash": "d749faee1a9a5aacee209c0ce3f3531c10d730502e03d4ba18c8fbf4bd92006e",
+  "sourceDirty": false,
+  "files": {
+    "assets/abstractMesh-Be6UdtYU.js": "6c9345cd18fa0409cbd51fb592b8476d1a7e5b649775b2becbb73851fd6f11df",
+    "assets/audit-BkiIsiog.js": "8ea447d7df7c3c780bc728154662569810855c080e1eb37c7288f039e9521591",
+    "assets/bakedVertexAnimation-BrkuIHLY.js": "52ee9ed89dbda8e2f48822964a005d17de5574ad1701651a15f92a85e77545a6",
+    "assets/basisTextureLoader-B3SFdVuN.js": "4e1a4c26171ac50f89c8e42eff94b06c466df2b37556e79e9ab1eab41509d6a2",
+    "assets/clipPlaneFragment-CLj8SnVW.js": "1c87c2d4b7407fbd672ea300aed9841c7ffbb2136da94a1f0ce058c446f3982d",
+    "assets/clipPlaneFragment-DjqCPbQE.js": "c46930eff14bbef4aba13a776b3f5328ae2245691bccfc46265a4959463e187d",
+    "assets/clipPlaneVertex-CcFuawDX.js": "a4df9bd9d8690a52f91e5dd27a0a6315bc36e0b2aa5af92c2cc25630fabf5a7f",
+    "assets/clipPlaneVertex-CGZlZ6D1.js": "732dd30dde603a29690996195e674184c9cc6cb86ca504d66770dea780f11e6f",
+    "assets/color.fragment--_XlNHFS.js": "f23edf0902a044edab75d939f1cddccd767676fc62589010818b528908ea3f2f",
+    "assets/color.fragment-D-IcOtZn.js": "76d9b454390e63d3abf320c33cc7267fab05ea84fc60704b4fe60197c13fd7fd",
+    "assets/color.vertex-BeHtQbBr.js": "f5391414c12ef595ab78cdc654e1eef2797371ab97fc906a98f9ac70607af759",
+    "assets/color.vertex-UPSw41CJ.js": "709926561415ab0f868706eb8331953154a07021a653e673ca5abe703f989f51",
+    "assets/cubemapToSphericalPolynomial-DVW9Yy09.js": "1ffb9b542dcdc2c6c687c47fe1f8fcbab0c24c110f1856993b9b8848f13fa7a3",
+    "assets/dds-CxiEdrcf.js": "f0ba73eea03ce0bda0ecdbf210db49d396fe39bd024e90b1f2d05bff7c9cadf7",
+    "assets/ddsTextureLoader-DGfi8eZD.js": "160f8fc78ee285fe211d385e7f36ef484ba3753c82f54a3536eab7c558df8436",
+    "assets/decalFragment-DwN2yedk.js": "67bd8b1f73e429c68bcbaee64f0dc509cdbf46c97b9832191c6395055d7c1d20",
+    "assets/default.fragment-CbW0lqk9.js": "584078a7baee497df48ed716887405bafda01da5c974708bb63d7e89895df8dc",
+    "assets/default.fragment-DICDS8Fi.js": "ce3602429c67b3b5c32c7a638fc6a020aedeb5078f1cc8fa029cc05a7187b248",
+    "assets/default.vertex-Dd2NZSdi.js": "f44e41093d982403afea92a06935f258068e6eddeb2b6888e390221cddec35ac",
+    "assets/default.vertex-DTAtuw0G.js": "199cca4734352a39f6d6df1b2ea58a461d48da2fe2014c53e7665fde65d78565",
+    "assets/dumpTools-CUBEZP4Y.js": "2aa383d2f6ec84fedc58119ac2146ed65bb0731febfff58f346bd6079cbde9c9",
+    "assets/effectRenderer-Di64NWYn.js": "48d3884f5b4f7e0cc50f05eee7781414a09974e80414c559090fd5e1a8609e0f",
+    "assets/engineStore-Dq_3Vt64.js": "17ba1b5b34be68dd278c2e2c707160cf02af68900d349cd2e17b3433548a42bd",
+    "assets/envTextureLoader-D0fK2jAs.js": "a9082a0c8d1de1a90c319e1e9de8bafd718939c50eccd780f67d907d6b41845d",
+    "assets/exrTextureLoader-D-Ds-0DJ.js": "af5599ead1319158ca53f2ded0190993987a0563918192ae72a0eb7d25f39036",
+    "assets/fogFragment-pWJAT0xp.js": "fa598ae50e839b63dc3a16c2669fd7eb22e9d8797eeb301a802e63b9bc280b47",
+    "assets/fogFragment-X8Eb37LW.js": "0eafe4e27645526dda380ad31ff1e780574075fbf3b74983ce4e8241e11263b3",
+    "assets/glowBlurPostProcess.fragment-BRb6iCsb.js": "65d2c518bf7f8e2c147b6556044bc74c3eb5c1412f3a42f786913721b6d24b1a",
+    "assets/glowBlurPostProcess.fragment-BzkZ4Ipn.js": "68c48b1b9fe70294248cadca517abf4c6d1a1947a46653002147837d2c222f81",
+    "assets/glowMapGeneration.fragment-CuEfM9oH.js": "fbfb926b390925279d8e820cdb22274681a5be87195e7407207962fadfd11e4f",
+    "assets/glowMapGeneration.fragment-CYmKeQZ5.js": "2784f841a6b02f6e1ccc8df9f8b3181e43cfc9189c0700e7a34dc24102f68738",
+    "assets/glowMapGeneration.vertex-CPZ8aRAJ.js": "2e328868779681b22e7b38ce01f7c6c6c7ac29ee560ea7db074853a8cd488a5b",
+    "assets/glowMapGeneration.vertex-DDbBgla3.js": "679e8dbfbc6a9938426f29ace68d6cb51e2571d6c329a4eb4b74ac58a60d1f54",
+    "assets/glowMapMerge.fragment-C1oMr3kS.js": "5f21beef9a30ef41eddbc414cacdfc096e946da14fecdf6080d8f3c243bdd99f",
+    "assets/glowMapMerge.fragment-YP5z_H1J.js": "7df7c38d89b9475e59e672119b2c36b55c74d276e2a1119017ebe86d3c09fd9d",
+    "assets/glowMapMerge.vertex-Bl7_mEM8.js": "2834c0bab0da92d9bf3510fe227c08a67c3cc9b30e992906afc85f28ed6cad03",
+    "assets/glowMapMerge.vertex-CBYTEt-K.js": "3a7e8b8b991cc2bc4c0616e025392f6655d68f0db93a7bdd0c2e32f251a2019f",
+    "assets/hdrTextureLoader-BZrvAGMJ.js": "852a4854cab6dacc0a3198f9227591d6fd9d5004846594ffd8979066e013bbd0",
+    "assets/helperFunctions-BI8ryTtz.js": "723afad45142b59bb11ad7fa9ea66e27f966d8ad3b121aa68e7ad222532f480c",
+    "assets/helperFunctions-BQ8V3q10.js": "37b143a4afb846ef9477bfeb6697ff9b198651aa581dacc00ae852ac5a2a7c60",
+    "assets/iesTextureLoader-BfVLVHzd.js": "3c91f9a4c8a55d1ca330c6f90dc7ad12ed1a43f503150e8464ffd57bcecf4b63",
+    "assets/index-CgLueFt4.css": "9097512344aee598e4561f5961afcc19441d6b94627a9ce9200ee61e24265517",
+    "assets/index-iGXJzcEJ.js": "9a27de870c8cfbcf45e23086a6c9707792116485911905ee310c366342906f25",
+    "assets/kernelBlur.fragment-CxSMazsa.js": "40df797fb18e8f18edaac6f91b11544be4b133ee8cee03b6777c324eb6ae3366",
+    "assets/kernelBlur.fragment-XhuU0QVP.js": "fb2ef08a83d385fb1c2dda2eac7a45b6e90c12c18b8a7cc38ba490326c961b9d",
+    "assets/kernelBlur.vertex-BzNHYBnZ.js": "3a485de08fab2485f5e91bb5a5964709cae0b4aac8d777c985bb7f2ec00da7e3",
+    "assets/kernelBlur.vertex-DsXkIs8P.js": "49acb1acf4a6f5f921c7be47fb33225c4c71748a14d3fd240a26bb4ddbea86b7",
+    "assets/kernelBlurVaryingDeclaration-BPcl24eA.js": "0f379d3c946157c2494f5f580dc423d30a309dd7085afdd8df8784f2c5e9023a",
+    "assets/kernelBlurVaryingDeclaration-engcv0NS.js": "33b0e3a79140c84e4f31e81f005bd987d2ff48bbbfd4e7ab3754dda4ce69fc8b",
+    "assets/ktxTextureLoader-C_lkEOX4.js": "b0c41cd30d64a86090f17c27b6eefe4efdc9f56ffa97e74fb962cad5de5f317f",
+    "assets/lod-audit-DktcOkNl.js": "6f076827acfb45f6342c283b856c890f06f1610e36e9ad4f47515bf54c8d0654",
+    "assets/lod-grid-DsROSnOn.js": "d3c372c5dca0faac42ca8a2f91d6e310cc570dcd7b5f695a15381e32ef5467bb",
+    "assets/logDepthDeclaration-CfDhTPJ2.js": "5ebfba04819870b023d4ba90d81c1da4a88fabfdb39403bc72b17f481b9047f3",
+    "assets/logDepthDeclaration-hze0pMvm.js": "0c9f5c99547723cbbb65f9789e686a361ccefddfe280076e2d9e37e8ca7663f9",
+    "assets/logger-BPusaeNT.js": "c062614437e06d80e726fbe64557d52bf73b0e123ad1bf4e39a06e7e0680f76f",
+    "assets/math.scalar.functions-Gai77MJj.js": "18c62778a6d05b1f17190c32a00adc4c5c5cb06a6b7ad8daed464e28e8e33282",
+    "assets/math.vector-SbUxxuHW.js": "beef53cb840672ed258e70e6d9af7d76156859cefeb664e14d7b8123a30984ca",
+    "assets/mesh.vertexData.functions-BYooUupK.js": "17952013954237dfa781885aeafc2079c599e39dc1a1ad27053e2dd842fd5a23",
+    "assets/meshing-worker-d8Cm_Erg.js": "679a6d5503b1565834ad21b116c1f9cb9bf571e38c34b5153cf063afe2473c16",
+    "assets/meshUboDeclaration-uM3D7CTT.js": "4d7854d50fc002b3165f911b964816328cf6e7b4123ce7392c611c0fa6ebd5cf",
+    "assets/morphTargetsVertex-DgCrgU6P.js": "60efa8d3ad3097a4f65982489285caee73f4d7e780f4ec349b2b67ca847eb15c",
+    "assets/morphTargetsVertex-Dn3iED33.js": "445361af56e6eee9ea894bfc81a4fcc98f69229f0a79f69ccc016427e3631294",
+    "assets/packingFunctions-0JoTOcQj.js": "77448d1a0d1e37fc54a86cfd0ea9ce36516d2c6f344ebd7a3582bb0b087491bc",
+    "assets/pass.fragment-9NgWYLhH.js": "63bfa1bb5ede56d33af491364ecbfea85ba28f51d95e422d36c1ad4ac3c3c30a",
+    "assets/pass.fragment-COuJW92X.js": "2a5d503018f59d351e8117cb8e54c1a2d715f626bb30a16d936aa81d0fa6b162",
+    "assets/passCube.fragment-Dkdw6k_i.js": "499150236b24a5596182b586bc8096982a57a0781734dc825c475179acc91738",
+    "assets/passCube.fragment-DULLJ3s8.js": "9579f4d9a20d3f57023faef0101ec27564f2ec510e32ac6eb91c04629606b958",
+    "assets/passPostProcess-DBv0q-B3.js": "c7fd652a28f7edbe363453e5f3e3668c54c21ec32c7c966ce76aaec2ad630b38",
+    "assets/pointCloudVertex-DRJBeYsq.js": "3aae6d2571ed14e9438fd1bda4fdd49c2bc318f4651a3b05c470656879f97f9a",
+    "assets/postprocess.vertex-D09nW_-F.js": "89ec1234dd224a4da93e1f9a88e9c8d555e7f429f8e529752ddb8b7303e9eba5",
+    "assets/postprocess.vertex-OxK_33qh.js": "ebe9d8872ed1c265ab8ce18256e82c8d54ac1c1faceed619e0ef2b989d695c15",
+    "assets/rgbdDecode.fragment-DsXg45TA.js": "82c583e184c79caebd4c49aa0a50dde4b3e90a9778263d5372f7bf5adb38f7b4",
+    "assets/rgbdDecode.fragment-DwfY0dQ4.js": "1567d05269886077a6e5048b2628aec7b867a361cbd11e45458fa835bb21bde5",
+    "assets/runtime-model-worker-DgONsf3E.js": "c7a8ac3a14b6f6c75cfa7492da84ebbb10c558b2e44dfc23e77a92679b5cd174",
+    "assets/scene-x1xHXRSL.js": "94eb5c6bf7803f7b03019ae7bc1e6e98782c3e01b39607592e0333b957ef02b3",
+    "assets/shaderStore-D7CeNWBX.js": "d5c0870d19bfdb221967ed9b56687d185cb2eaad491bc5816715a5deac5927da",
+    "assets/texture-Dj9dr0Om.js": "4d42be173c69b6d46b83209c11312a64352acdb9e3f33c665cb92b59c7039d3f",
+    "assets/textureTools-D8DfLJQO.js": "c0701035503e5eeb7c61451b23e8904d12ac7ff7a3697e63e86a2d4c0bbd583b",
+    "assets/tgaTextureLoader-COWX1hGP.js": "0d512d11a068e4078d8df32123c3a23db151dcc75bae11531d2f6c4a41b96c95",
+    "assets/tools-CAKywfCV.js": "4c39a1b5dacaeedb1c883b2f420fdfba17024b8d7119a2748eb151266f7e413b",
+    "assets/tools.functions-C5KY1XMF.js": "b816ae57bf4be51fb07d2c02564287f43579b86d6d88e72b49066864ff90b84a",
+    "assets/uniformBuffer-B48wzq2G.js": "5f0577cb818e59b51779b1cfafaf19dc0bc25547541ffa362b4a9c9964373f86",
+    "assets/vertexColorMixing-_-dVhjQj.js": "b390dbb1429c6e5f0937b96d28dcc117947c0eae069dd12c4d8e948799b6f7c6",
+    "assets/vertexColorMixing-TNDwoWt3.js": "46a81b3c384e56f9ddc0af338f3aaefdf6777a2204a4fe23209eee5264b4ac42",
+    "assets/webgpuEngine-CrJdEjs_.js": "9e0e1161d5c5cc298e3e5d831a5e51bdc3d3fb33627973c7c3e993e3c6db82d3",
+    "assets/world-DFup-ApK.js": "3221f8eb7a15e06b1c22fa283684b33a945cfd0e34f546a2a36399ea7468879b",
+    "index.html": "f34ea9a9102a088ada11dece79292b84e197559fecf47144851b2569a99ceb4e"
+  },
+  "settings": {
+    "blocks": 3,
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "terrainCases": [
+      {
+        "fixture": "empty",
+        "side": 16
+      },
+      {
+        "fixture": "solid",
+        "side": 16
+      },
+      {
+        "fixture": "checkerboard",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 16
+      },
+      {
+        "fixture": "mixed",
+        "side": 32
+      }
+    ],
+    "seed": 417,
+    "checkEachEdit": false,
+    "diagnostics": true,
+    "motionSteps": {
+      "walk": 36,
+      "sprint": 12,
+      "teleport": 6,
+      "oscillate": 18
+    },
+    "brushSteps": 10
+  },
+  "environment": {
+    "node": "v26.13.0",
+    "os": "Windows 11 Pro",
+    "arch": "x64",
+    "cpu": "Intel(R) Core(TM) Ultra 9 275HX",
+    "browser": "chromium",
+    "browserVersion": "159.0.4402.78",
+    "channel": "msedge",
+    "args": [],
+    "glRenderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5070 Ti Laptop GPU (0x00002F58) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.15.9191)",
+    "glVendor": "Google Inc. (NVIDIA)"
+  },
+  "blocks": [
+    {
+      "block": 1,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "meshHashes": {
+            "0": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "1": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "2": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "3": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "4": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "5": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "6": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "7": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936"
+          },
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "meshHashes": {
+            "0": "98fd9d2371ee12617ecd63839540faa878c626d7015e04d457a1b12d2f75ac93",
+            "1": "92cec0f0b6ae9bdd38012b43f806f8b1750b0866e597caf58c8e7e0a93ac3bb8",
+            "2": "2fb8540df223d3ec21395e73f3c82ffe0a7ed56c519041585f4a79a927f5beb5",
+            "3": "0b7bc01af13ecb193f7151103f06819604f20845e33cbbd47c12e965d9d71c70",
+            "4": "148bd5eef13f217cedbe383e39b0dd21ca71e62843fe6ba2d8adaf6681306b6d",
+            "5": "5acf20b0969de27e4d548764b34997d7716852932e2caef6182702083ba3c00a",
+            "6": "2dc4559dd637a5ed89fa38f3e585db29a790ca79f6a9c40ab213b74cfc9b0a36",
+            "7": "1a1a189a0c8ebfbcc6352b299b089d476b022007427f4103149f1b73f56e2d83"
+          },
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "meshHashes": {
+            "0": "26821958a891bca0318d9ed4aa3ea3ed0536a38df3bee36c9c0c511c20224b54",
+            "1": "df42bf138331d1e89f38c21fc9c285be77a38b1112043a2117c0d7f0d6e89277",
+            "2": "f4e6224c22315114ae55faf5f1396c19b5c28dc707d3d3a966f91d2ace9667bb",
+            "3": "0a974491a07fb8dad8885edb978c6a6bb04a7c58c15e74f73aba01fbb3baffab",
+            "4": "5da52ff197a4b1edefb0c87567c948316b39f5d30a0f57973e1c449ca472df86",
+            "5": "ce7dccf12b3ce8ce965bd815200f3ca30f15d51fcc0db7b0a5d67056f8e07ee0",
+            "6": "795979b2507c2aafd935a9c296188d73aa85b70b72fe2c1befb5c6d87a93c360",
+            "7": "eb49a44268b7bdd62107d77ebb87b6a399162e6d62feb54b616d89571b9e71f8"
+          },
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "meshHashes": {
+            "0": "3a023b849e692ee1c31b654e5d25455ef89c6886ee22da273b52ccf0554ae245",
+            "1": "f5d33cc4d7671d664ef8ed8b3118631137403a3f2837d361a6536c388a249dd4",
+            "2": "c152eeeefd0e6e88f864cb78b50aab52aa947d446fe03ba7d00ee116c5cde9f8",
+            "3": "16d96675fe72f5b46184177b23bc3aed68f61b61d7b242045e8e256943ae8498",
+            "4": "3b0c4d0fb825fe0e2cbc10fe654f52b9eba950a05a806430d4a33d21c8d2fd41",
+            "5": "2d13b91a706c609fedfa1c0bb36ad782ece000b00bd67810803c3d3e926d5959",
+            "6": "64e35ce3361b0c8bd6e92b8476de7ae89d20006733ca4f3e7abc881b112fcd23",
+            "7": "3f4a71e379c6ce97d579a8d8ea17bf1b9e96991135fab74745bfe323043cc365"
+          },
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "meshHashes": {
+              "0": "5d2f3067dd98d119942995d064e20818626d0427d8a226d4cdbdb20bd3a1d31f",
+              "1": "11ef42f515db0b2a8c773a066cfc7d574a06a7e06d7cb4ed0c5e6dae0c1cddc0",
+              "2": "c152eeeefd0e6e88f864cb78b50aab52aa947d446fe03ba7d00ee116c5cde9f8",
+              "3": "16d96675fe72f5b46184177b23bc3aed68f61b61d7b242045e8e256943ae8498",
+              "4": "8976cc9d9f1f7ca12239b9ccc5158480e2b1170710608da724cc95845d710ca4",
+              "5": "36daf76e08fae3f389a72b8d67c1fe93e782f5b9d9191fd14d2dc391b1aa104a",
+              "6": "64e35ce3361b0c8bd6e92b8476de7ae89d20006733ca4f3e7abc881b112fcd23",
+              "7": "3f4a71e379c6ce97d579a8d8ea17bf1b9e96991135fab74745bfe323043cc365"
+            },
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "meshHashes": {
+            "0": "0d64699199de373cbbead1763a9a9da0516b38950396c67af849efcef3e667c9",
+            "1": "560be7c7defeb4d21f6852e84231987893c05196275135f7395cada45d70e1db",
+            "2": "b009d41ebebba97b6962c11b5d0cfc4ea9a5dd135c468f421c7f537312444b62",
+            "3": "6e3958cc569ec279a7dd131d50eac6d147f235053c106d55f98cd4b29579dcb3",
+            "4": "6ee9e9d879fa2d55f6a6a9dfbd2e9cbb8f42e4f4c70bdee8a63f26221d8a655c",
+            "5": "e455f86dcc7b417f9f2bffd8f5ce903360a4aafd654a71daac5e6e81979a87fa",
+            "6": "996741f64035a890d0c596e5e51879fec06904b1da7d828d17451713c9c57828",
+            "7": "f967989670ae0ab0347157d5ff00c88f05bfed64607b6bf0ad72c60639b5f696"
+          },
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "meshHashes": {
+              "0": "91de3419c5fb1bae4f43758242afbb011754d35702bd2906730c1b8ab12bc658",
+              "1": "baf035ecc536b79f7533c7dc1ec48535d7e5e6f850476c09c8c48df89c58f39e",
+              "2": "b009d41ebebba97b6962c11b5d0cfc4ea9a5dd135c468f421c7f537312444b62",
+              "3": "6e3958cc569ec279a7dd131d50eac6d147f235053c106d55f98cd4b29579dcb3",
+              "4": "fda3cec3c1eb8a4f730cf5a2a9f61ca64435f0b083a58463bf06f57a661d3fc8",
+              "5": "33ba882741975fd3cda23f2d5675d3de6b90752fa2e35f9a09425c244e408552",
+              "6": "996741f64035a890d0c596e5e51879fec06904b1da7d828d17451713c9c57828",
+              "7": "f967989670ae0ab0347157d5ff00c88f05bfed64607b6bf0ad72c60639b5f696"
+            },
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ],
+      "diagnostic": {
+        "memory": [
+          {
+            "label": "start",
+            "terrain": {
+              "meshes": 0,
+              "geometries": 0,
+              "geometryBytes": 0
+            },
+            "heap": {
+              "usedSize": 4635572,
+              "totalSize": 7114752,
+              "embedderHeapUsedSize": 1740704,
+              "backingStorageSize": 1264467
+            },
+            "dom": {
+              "documents": 3,
+              "nodes": 146,
+              "jsEventListeners": 52
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 0.810674,
+                "privateBytes": 52314112,
+                "residentBytes": 156340224,
+                "peakResidentBytes": 156340224
+              },
+              {
+                "id": 6972,
+                "type": "renderer",
+                "cpuTime": 0.032387,
+                "privateBytes": 16384000,
+                "residentBytes": 32333824,
+                "peakResidentBytes": 32333824
+              },
+              {
+                "id": 36044,
+                "type": "renderer",
+                "cpuTime": 0.127456,
+                "privateBytes": 38375424,
+                "residentBytes": 78528512,
+                "peakResidentBytes": 78528512
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 0.53537,
+                "privateBytes": 212226048,
+                "residentBytes": 91402240,
+                "peakResidentBytes": 105287680
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.114481,
+                "privateBytes": 13565952,
+                "residentBytes": 42905600,
+                "peakResidentBytes": 42905600
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.021979,
+                "privateBytes": 7704576,
+                "residentBytes": 20590592,
+                "peakResidentBytes": 20590592
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077294,
+                "privateBytes": 9904128,
+                "residentBytes": 31674368,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.016488,
+                "privateBytes": 7471104,
+                "residentBytes": 18673664,
+                "peakResidentBytes": 18673664
+              }
+            ]
+          },
+          {
+            "label": "mixed-16-edited",
+            "terrain": {
+              "meshes": 8,
+              "geometries": 8,
+              "geometryBytes": 839532
+            },
+            "heap": {
+              "usedSize": 80822832,
+              "totalSize": 141856768,
+              "embedderHeapUsedSize": 1380232,
+              "backingStorageSize": 41164578
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 144,
+              "jsEventListeners": 77
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 0.974112,
+                "privateBytes": 53088256,
+                "residentBytes": 165044224,
+                "peakResidentBytes": 168370176
+              },
+              {
+                "id": 6972,
+                "type": "renderer",
+                "cpuTime": 0.032732,
+                "privateBytes": 16375808,
+                "residentBytes": 32342016,
+                "peakResidentBytes": 32342016
+              },
+              {
+                "id": 36044,
+                "type": "renderer",
+                "cpuTime": 1.017654,
+                "privateBytes": 251088896,
+                "residentBytes": 301756416,
+                "peakResidentBytes": 304599040
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 1.128936,
+                "privateBytes": 240189440,
+                "residentBytes": 126099456,
+                "peakResidentBytes": 129007616
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.140133,
+                "privateBytes": 12877824,
+                "residentBytes": 42831872,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.022015,
+                "privateBytes": 7700480,
+                "residentBytes": 20586496,
+                "peakResidentBytes": 20590592
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077378,
+                "privateBytes": 9838592,
+                "residentBytes": 31608832,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.016511,
+                "privateBytes": 7471104,
+                "residentBytes": 18673664,
+                "peakResidentBytes": 18673664
+              }
+            ]
+          },
+          {
+            "label": "mixed-32-edited",
+            "terrain": {
+              "meshes": 8,
+              "geometries": 8,
+              "geometryBytes": 6974256
+            },
+            "heap": {
+              "usedSize": 101174132,
+              "totalSize": 160731136,
+              "embedderHeapUsedSize": 1102904,
+              "backingStorageSize": 22983172
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 142,
+              "jsEventListeners": 59
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.002008,
+                "privateBytes": 52346880,
+                "residentBytes": 164327424,
+                "peakResidentBytes": 168370176
+              },
+              {
+                "id": 6972,
+                "type": "renderer",
+                "cpuTime": 0.032732,
+                "privateBytes": 16375808,
+                "residentBytes": 32342016,
+                "peakResidentBytes": 32342016
+              },
+              {
+                "id": 36044,
+                "type": "renderer",
+                "cpuTime": 1.551087,
+                "privateBytes": 278753280,
+                "residentBytes": 317157376,
+                "peakResidentBytes": 419340288
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 1.33306,
+                "privateBytes": 247533568,
+                "residentBytes": 131985408,
+                "peakResidentBytes": 131985408
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.140133,
+                "privateBytes": 12877824,
+                "residentBytes": 42831872,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.022015,
+                "privateBytes": 7700480,
+                "residentBytes": 20586496,
+                "peakResidentBytes": 20590592
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077378,
+                "privateBytes": 9838592,
+                "residentBytes": 31608832,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.016511,
+                "privateBytes": 7491584,
+                "residentBytes": 19034112,
+                "peakResidentBytes": 19034112
+              }
+            ]
+          },
+          {
+            "label": "cleared",
+            "terrain": {
+              "meshes": 0,
+              "geometries": 0,
+              "geometryBytes": 0
+            },
+            "heap": {
+              "usedSize": 101604844,
+              "totalSize": 160731136,
+              "embedderHeapUsedSize": 1112664,
+              "backingStorageSize": 22983172
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 142,
+              "jsEventListeners": 59
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.0081,
+                "privateBytes": 52346880,
+                "residentBytes": 164331520,
+                "peakResidentBytes": 168370176
+              },
+              {
+                "id": 6972,
+                "type": "renderer",
+                "cpuTime": 0.032732,
+                "privateBytes": 16375808,
+                "residentBytes": 32342016,
+                "peakResidentBytes": 32342016
+              },
+              {
+                "id": 36044,
+                "type": "renderer",
+                "cpuTime": 1.614092,
+                "privateBytes": 278753280,
+                "residentBytes": 317218816,
+                "peakResidentBytes": 419340288
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 1.441071,
+                "privateBytes": 247177216,
+                "residentBytes": 131756032,
+                "peakResidentBytes": 131997696
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.140133,
+                "privateBytes": 12877824,
+                "residentBytes": 42831872,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.022015,
+                "privateBytes": 7700480,
+                "residentBytes": 20586496,
+                "peakResidentBytes": 20590592
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077378,
+                "privateBytes": 9838592,
+                "residentBytes": 31608832,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.016917,
+                "privateBytes": 7491584,
+                "residentBytes": 19034112,
+                "peakResidentBytes": 19034112
+              }
+            ]
+          }
+        ],
+        "gpu": {
+          "resolved": 531,
+          "zero": 102,
+          "disjoint": 0,
+          "unresolved": 0,
+          "saturated": 0
+        },
+        "inputDuringBuild": {
+          "total": 20,
+          "queued": 20
+        },
+        "expectedBytes": 55827244
+      }
+    },
+    {
+      "block": 2,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "meshHashes": {
+            "0": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "1": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "2": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "3": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "4": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "5": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "6": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "7": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936"
+          },
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "meshHashes": {
+            "0": "98fd9d2371ee12617ecd63839540faa878c626d7015e04d457a1b12d2f75ac93",
+            "1": "92cec0f0b6ae9bdd38012b43f806f8b1750b0866e597caf58c8e7e0a93ac3bb8",
+            "2": "2fb8540df223d3ec21395e73f3c82ffe0a7ed56c519041585f4a79a927f5beb5",
+            "3": "0b7bc01af13ecb193f7151103f06819604f20845e33cbbd47c12e965d9d71c70",
+            "4": "148bd5eef13f217cedbe383e39b0dd21ca71e62843fe6ba2d8adaf6681306b6d",
+            "5": "5acf20b0969de27e4d548764b34997d7716852932e2caef6182702083ba3c00a",
+            "6": "2dc4559dd637a5ed89fa38f3e585db29a790ca79f6a9c40ab213b74cfc9b0a36",
+            "7": "1a1a189a0c8ebfbcc6352b299b089d476b022007427f4103149f1b73f56e2d83"
+          },
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "meshHashes": {
+            "0": "26821958a891bca0318d9ed4aa3ea3ed0536a38df3bee36c9c0c511c20224b54",
+            "1": "df42bf138331d1e89f38c21fc9c285be77a38b1112043a2117c0d7f0d6e89277",
+            "2": "f4e6224c22315114ae55faf5f1396c19b5c28dc707d3d3a966f91d2ace9667bb",
+            "3": "0a974491a07fb8dad8885edb978c6a6bb04a7c58c15e74f73aba01fbb3baffab",
+            "4": "5da52ff197a4b1edefb0c87567c948316b39f5d30a0f57973e1c449ca472df86",
+            "5": "ce7dccf12b3ce8ce965bd815200f3ca30f15d51fcc0db7b0a5d67056f8e07ee0",
+            "6": "795979b2507c2aafd935a9c296188d73aa85b70b72fe2c1befb5c6d87a93c360",
+            "7": "eb49a44268b7bdd62107d77ebb87b6a399162e6d62feb54b616d89571b9e71f8"
+          },
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "meshHashes": {
+            "0": "3a023b849e692ee1c31b654e5d25455ef89c6886ee22da273b52ccf0554ae245",
+            "1": "f5d33cc4d7671d664ef8ed8b3118631137403a3f2837d361a6536c388a249dd4",
+            "2": "c152eeeefd0e6e88f864cb78b50aab52aa947d446fe03ba7d00ee116c5cde9f8",
+            "3": "16d96675fe72f5b46184177b23bc3aed68f61b61d7b242045e8e256943ae8498",
+            "4": "3b0c4d0fb825fe0e2cbc10fe654f52b9eba950a05a806430d4a33d21c8d2fd41",
+            "5": "2d13b91a706c609fedfa1c0bb36ad782ece000b00bd67810803c3d3e926d5959",
+            "6": "64e35ce3361b0c8bd6e92b8476de7ae89d20006733ca4f3e7abc881b112fcd23",
+            "7": "3f4a71e379c6ce97d579a8d8ea17bf1b9e96991135fab74745bfe323043cc365"
+          },
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "meshHashes": {
+              "0": "5d2f3067dd98d119942995d064e20818626d0427d8a226d4cdbdb20bd3a1d31f",
+              "1": "11ef42f515db0b2a8c773a066cfc7d574a06a7e06d7cb4ed0c5e6dae0c1cddc0",
+              "2": "c152eeeefd0e6e88f864cb78b50aab52aa947d446fe03ba7d00ee116c5cde9f8",
+              "3": "16d96675fe72f5b46184177b23bc3aed68f61b61d7b242045e8e256943ae8498",
+              "4": "8976cc9d9f1f7ca12239b9ccc5158480e2b1170710608da724cc95845d710ca4",
+              "5": "36daf76e08fae3f389a72b8d67c1fe93e782f5b9d9191fd14d2dc391b1aa104a",
+              "6": "64e35ce3361b0c8bd6e92b8476de7ae89d20006733ca4f3e7abc881b112fcd23",
+              "7": "3f4a71e379c6ce97d579a8d8ea17bf1b9e96991135fab74745bfe323043cc365"
+            },
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "meshHashes": {
+            "0": "0d64699199de373cbbead1763a9a9da0516b38950396c67af849efcef3e667c9",
+            "1": "560be7c7defeb4d21f6852e84231987893c05196275135f7395cada45d70e1db",
+            "2": "b009d41ebebba97b6962c11b5d0cfc4ea9a5dd135c468f421c7f537312444b62",
+            "3": "6e3958cc569ec279a7dd131d50eac6d147f235053c106d55f98cd4b29579dcb3",
+            "4": "6ee9e9d879fa2d55f6a6a9dfbd2e9cbb8f42e4f4c70bdee8a63f26221d8a655c",
+            "5": "e455f86dcc7b417f9f2bffd8f5ce903360a4aafd654a71daac5e6e81979a87fa",
+            "6": "996741f64035a890d0c596e5e51879fec06904b1da7d828d17451713c9c57828",
+            "7": "f967989670ae0ab0347157d5ff00c88f05bfed64607b6bf0ad72c60639b5f696"
+          },
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "meshHashes": {
+              "0": "91de3419c5fb1bae4f43758242afbb011754d35702bd2906730c1b8ab12bc658",
+              "1": "baf035ecc536b79f7533c7dc1ec48535d7e5e6f850476c09c8c48df89c58f39e",
+              "2": "b009d41ebebba97b6962c11b5d0cfc4ea9a5dd135c468f421c7f537312444b62",
+              "3": "6e3958cc569ec279a7dd131d50eac6d147f235053c106d55f98cd4b29579dcb3",
+              "4": "fda3cec3c1eb8a4f730cf5a2a9f61ca64435f0b083a58463bf06f57a661d3fc8",
+              "5": "33ba882741975fd3cda23f2d5675d3de6b90752fa2e35f9a09425c244e408552",
+              "6": "996741f64035a890d0c596e5e51879fec06904b1da7d828d17451713c9c57828",
+              "7": "f967989670ae0ab0347157d5ff00c88f05bfed64607b6bf0ad72c60639b5f696"
+            },
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ],
+      "diagnostic": {
+        "memory": [
+          {
+            "label": "start",
+            "terrain": {
+              "meshes": 0,
+              "geometries": 0,
+              "geometryBytes": 0
+            },
+            "heap": {
+              "usedSize": 4701372,
+              "totalSize": 7376896,
+              "embedderHeapUsedSize": 1730672,
+              "backingStorageSize": 1264467
+            },
+            "dom": {
+              "documents": 3,
+              "nodes": 146,
+              "jsEventListeners": 52
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.172511,
+                "privateBytes": 53030912,
+                "residentBytes": 167755776,
+                "peakResidentBytes": 169566208
+              },
+              {
+                "id": 21688,
+                "type": "renderer",
+                "cpuTime": 0.028653,
+                "privateBytes": 16347136,
+                "residentBytes": 32251904,
+                "peakResidentBytes": 32251904
+              },
+              {
+                "id": 2716,
+                "type": "renderer",
+                "cpuTime": 0.124472,
+                "privateBytes": 36270080,
+                "residentBytes": 75923456,
+                "peakResidentBytes": 75923456
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 1.586534,
+                "privateBytes": 279969792,
+                "residentBytes": 124350464,
+                "peakResidentBytes": 131997696
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.164175,
+                "privateBytes": 13365248,
+                "residentBytes": 43724800,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.023474,
+                "privateBytes": 7729152,
+                "residentBytes": 20881408,
+                "peakResidentBytes": 20881408
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077378,
+                "privateBytes": 9838592,
+                "residentBytes": 31608832,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.01731,
+                "privateBytes": 7495680,
+                "residentBytes": 19148800,
+                "peakResidentBytes": 19148800
+              }
+            ]
+          },
+          {
+            "label": "mixed-16-edited",
+            "terrain": {
+              "meshes": 8,
+              "geometries": 8,
+              "geometryBytes": 839532
+            },
+            "heap": {
+              "usedSize": 89977032,
+              "totalSize": 150310912,
+              "embedderHeapUsedSize": 1242736,
+              "backingStorageSize": 41162077
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 144,
+              "jsEventListeners": 77
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.22359,
+                "privateBytes": 53653504,
+                "residentBytes": 168378368,
+                "peakResidentBytes": 169566208
+              },
+              {
+                "id": 21688,
+                "type": "renderer",
+                "cpuTime": 0.028708,
+                "privateBytes": 16330752,
+                "residentBytes": 32235520,
+                "peakResidentBytes": 32251904
+              },
+              {
+                "id": 2716,
+                "type": "renderer",
+                "cpuTime": 1.0512,
+                "privateBytes": 258621440,
+                "residentBytes": 308228096,
+                "peakResidentBytes": 310624256
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 1.862804,
+                "privateBytes": 282267648,
+                "residentBytes": 145031168,
+                "peakResidentBytes": 145031168
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.16755,
+                "privateBytes": 13303808,
+                "residentBytes": 43675648,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.023474,
+                "privateBytes": 7729152,
+                "residentBytes": 20881408,
+                "peakResidentBytes": 20881408
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077378,
+                "privateBytes": 9838592,
+                "residentBytes": 31608832,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.01731,
+                "privateBytes": 7495680,
+                "residentBytes": 19148800,
+                "peakResidentBytes": 19148800
+              }
+            ]
+          },
+          {
+            "label": "mixed-32-edited",
+            "terrain": {
+              "meshes": 8,
+              "geometries": 8,
+              "geometryBytes": 6974256
+            },
+            "heap": {
+              "usedSize": 101187892,
+              "totalSize": 160317440,
+              "embedderHeapUsedSize": 1092064,
+              "backingStorageSize": 22983119
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 142,
+              "jsEventListeners": 59
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.246896,
+                "privateBytes": 53604352,
+                "residentBytes": 168304640,
+                "peakResidentBytes": 169566208
+              },
+              {
+                "id": 21688,
+                "type": "renderer",
+                "cpuTime": 0.028708,
+                "privateBytes": 16330752,
+                "residentBytes": 32235520,
+                "peakResidentBytes": 32251904
+              },
+              {
+                "id": 2716,
+                "type": "renderer",
+                "cpuTime": 1.586122,
+                "privateBytes": 275513344,
+                "residentBytes": 314843136,
+                "peakResidentBytes": 424476672
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 2.069128,
+                "privateBytes": 282386432,
+                "residentBytes": 147300352,
+                "peakResidentBytes": 147300352
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.16759,
+                "privateBytes": 13303808,
+                "residentBytes": 43675648,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.023474,
+                "privateBytes": 7729152,
+                "residentBytes": 20881408,
+                "peakResidentBytes": 20881408
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077487,
+                "privateBytes": 9838592,
+                "residentBytes": 31657984,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.01731,
+                "privateBytes": 7495680,
+                "residentBytes": 19148800,
+                "peakResidentBytes": 19148800
+              }
+            ]
+          },
+          {
+            "label": "cleared",
+            "terrain": {
+              "meshes": 0,
+              "geometries": 0,
+              "geometryBytes": 0
+            },
+            "heap": {
+              "usedSize": 101572532,
+              "totalSize": 160317440,
+              "embedderHeapUsedSize": 1103480,
+              "backingStorageSize": 22983119
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 142,
+              "jsEventListeners": 59
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.250618,
+                "privateBytes": 53604352,
+                "residentBytes": 168304640,
+                "peakResidentBytes": 169566208
+              },
+              {
+                "id": 21688,
+                "type": "renderer",
+                "cpuTime": 0.028708,
+                "privateBytes": 16330752,
+                "residentBytes": 32235520,
+                "peakResidentBytes": 32251904
+              },
+              {
+                "id": 2716,
+                "type": "renderer",
+                "cpuTime": 1.624596,
+                "privateBytes": 275587072,
+                "residentBytes": 315035648,
+                "peakResidentBytes": 424476672
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 2.1443,
+                "privateBytes": 281370624,
+                "residentBytes": 146403328,
+                "peakResidentBytes": 147324928
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.16759,
+                "privateBytes": 13303808,
+                "residentBytes": 43675648,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.023474,
+                "privateBytes": 7729152,
+                "residentBytes": 20881408,
+                "peakResidentBytes": 20881408
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077487,
+                "privateBytes": 9838592,
+                "residentBytes": 31657984,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.01731,
+                "privateBytes": 7499776,
+                "residentBytes": 19161088,
+                "peakResidentBytes": 19161088
+              }
+            ]
+          }
+        ],
+        "gpu": {
+          "resolved": 546,
+          "zero": 117,
+          "disjoint": 0,
+          "unresolved": 0,
+          "saturated": 0
+        },
+        "inputDuringBuild": {
+          "total": 20,
+          "queued": 20
+        },
+        "expectedBytes": 55827244
+      }
+    },
+    {
+      "block": 3,
+      "cases": [
+        {
+          "fixture": "empty",
+          "side": 16,
+          "contentHash": "c35020473aed1b4642cd726cad727b63fff2824ad68cedd7ffb73c7cbd890479",
+          "meshHashes": {
+            "0": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "1": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "2": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "3": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "4": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "5": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "6": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936",
+            "7": "dd58511b02351d30cceab278701133b75d6e61fdf72541fce54761f1392fc936"
+          },
+          "epoch": 0,
+          "unitFaces": 0,
+          "quads": 0,
+          "seamFaces": 0,
+          "materials": [],
+          "resources": {
+            "meshes": 0,
+            "geometries": 0
+          }
+        },
+        {
+          "fixture": "solid",
+          "side": 16,
+          "contentHash": "bfa5a24faa8ddf576edcc46f4f05e2459ee4a383b8dc14ff7dba0056b9c59ed0",
+          "meshHashes": {
+            "0": "98fd9d2371ee12617ecd63839540faa878c626d7015e04d457a1b12d2f75ac93",
+            "1": "92cec0f0b6ae9bdd38012b43f806f8b1750b0866e597caf58c8e7e0a93ac3bb8",
+            "2": "2fb8540df223d3ec21395e73f3c82ffe0a7ed56c519041585f4a79a927f5beb5",
+            "3": "0b7bc01af13ecb193f7151103f06819604f20845e33cbbd47c12e965d9d71c70",
+            "4": "148bd5eef13f217cedbe383e39b0dd21ca71e62843fe6ba2d8adaf6681306b6d",
+            "5": "5acf20b0969de27e4d548764b34997d7716852932e2caef6182702083ba3c00a",
+            "6": "2dc4559dd637a5ed89fa38f3e585db29a790ca79f6a9c40ab213b74cfc9b0a36",
+            "7": "1a1a189a0c8ebfbcc6352b299b089d476b022007427f4103149f1b73f56e2d83"
+          },
+          "epoch": 0,
+          "unitFaces": 7168,
+          "quads": 28,
+          "seamFaces": 0,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "checkerboard",
+          "side": 16,
+          "contentHash": "24d0592aa85ddae47821f627605aca0c44e7b04226cecc4863ed75bc3bbaf3d0",
+          "meshHashes": {
+            "0": "26821958a891bca0318d9ed4aa3ea3ed0536a38df3bee36c9c0c511c20224b54",
+            "1": "df42bf138331d1e89f38c21fc9c285be77a38b1112043a2117c0d7f0d6e89277",
+            "2": "f4e6224c22315114ae55faf5f1396c19b5c28dc707d3d3a966f91d2ace9667bb",
+            "3": "0a974491a07fb8dad8885edb978c6a6bb04a7c58c15e74f73aba01fbb3baffab",
+            "4": "5da52ff197a4b1edefb0c87567c948316b39f5d30a0f57973e1c449ca472df86",
+            "5": "ce7dccf12b3ce8ce965bd815200f3ca30f15d51fcc0db7b0a5d67056f8e07ee0",
+            "6": "795979b2507c2aafd935a9c296188d73aa85b70b72fe2c1befb5c6d87a93c360",
+            "7": "eb49a44268b7bdd62107d77ebb87b6a399162e6d62feb54b616d89571b9e71f8"
+          },
+          "epoch": 0,
+          "unitFaces": 98304,
+          "quads": 98304,
+          "seamFaces": 2560,
+          "materials": [
+            1
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 16,
+          "contentHash": "a57b94075855af32a2f842b42cf9c0152861756723d324c94e386446ac8fd329",
+          "meshHashes": {
+            "0": "3a023b849e692ee1c31b654e5d25455ef89c6886ee22da273b52ccf0554ae245",
+            "1": "f5d33cc4d7671d664ef8ed8b3118631137403a3f2837d361a6536c388a249dd4",
+            "2": "c152eeeefd0e6e88f864cb78b50aab52aa947d446fe03ba7d00ee116c5cde9f8",
+            "3": "16d96675fe72f5b46184177b23bc3aed68f61b61d7b242045e8e256943ae8498",
+            "4": "3b0c4d0fb825fe0e2cbc10fe654f52b9eba950a05a806430d4a33d21c8d2fd41",
+            "5": "2d13b91a706c609fedfa1c0bb36ad782ece000b00bd67810803c3d3e926d5959",
+            "6": "64e35ce3361b0c8bd6e92b8476de7ae89d20006733ca4f3e7abc881b112fcd23",
+            "7": "3f4a71e379c6ce97d579a8d8ea17bf1b9e96991135fab74745bfe323043cc365"
+          },
+          "epoch": 0,
+          "unitFaces": 10448,
+          "quads": 4793,
+          "seamFaces": 457,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "43d9a74ca858ed5ab16328ac49f5085813af40abc536788fee48a32903ba90c3",
+            "meshHashes": {
+              "0": "5d2f3067dd98d119942995d064e20818626d0427d8a226d4cdbdb20bd3a1d31f",
+              "1": "11ef42f515db0b2a8c773a066cfc7d574a06a7e06d7cb4ed0c5e6dae0c1cddc0",
+              "2": "c152eeeefd0e6e88f864cb78b50aab52aa947d446fe03ba7d00ee116c5cde9f8",
+              "3": "16d96675fe72f5b46184177b23bc3aed68f61b61d7b242045e8e256943ae8498",
+              "4": "8976cc9d9f1f7ca12239b9ccc5158480e2b1170710608da724cc95845d710ca4",
+              "5": "36daf76e08fae3f389a72b8d67c1fe93e782f5b9d9191fd14d2dc391b1aa104a",
+              "6": "64e35ce3361b0c8bd6e92b8476de7ae89d20006733ca4f3e7abc881b112fcd23",
+              "7": "3f4a71e379c6ce97d579a8d8ea17bf1b9e96991135fab74745bfe323043cc365"
+            },
+            "epoch": 10,
+            "unitFaces": 10524,
+            "quads": 4881,
+            "seamFaces": 471,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        },
+        {
+          "fixture": "mixed",
+          "side": 32,
+          "contentHash": "0ef522c6692c2bca4ca439299d517dc3b70366efa316f2021163544442dfb491",
+          "meshHashes": {
+            "0": "0d64699199de373cbbead1763a9a9da0516b38950396c67af849efcef3e667c9",
+            "1": "560be7c7defeb4d21f6852e84231987893c05196275135f7395cada45d70e1db",
+            "2": "b009d41ebebba97b6962c11b5d0cfc4ea9a5dd135c468f421c7f537312444b62",
+            "3": "6e3958cc569ec279a7dd131d50eac6d147f235053c106d55f98cd4b29579dcb3",
+            "4": "6ee9e9d879fa2d55f6a6a9dfbd2e9cbb8f42e4f4c70bdee8a63f26221d8a655c",
+            "5": "e455f86dcc7b417f9f2bffd8f5ce903360a4aafd654a71daac5e6e81979a87fa",
+            "6": "996741f64035a890d0c596e5e51879fec06904b1da7d828d17451713c9c57828",
+            "7": "f967989670ae0ab0347157d5ff00c88f05bfed64607b6bf0ad72c60639b5f696"
+          },
+          "epoch": 0,
+          "unitFaces": 63400,
+          "quads": 40471,
+          "seamFaces": 1359,
+          "materials": [
+            1,
+            2,
+            3
+          ],
+          "resources": {
+            "meshes": 8,
+            "geometries": 8
+          },
+          "afterBrush": {
+            "contentHash": "7b615ba8193b3f0aa1174656790ec80a847c2966599309decbf6d4c98ae6cc95",
+            "meshHashes": {
+              "0": "91de3419c5fb1bae4f43758242afbb011754d35702bd2906730c1b8ab12bc658",
+              "1": "baf035ecc536b79f7533c7dc1ec48535d7e5e6f850476c09c8c48df89c58f39e",
+              "2": "b009d41ebebba97b6962c11b5d0cfc4ea9a5dd135c468f421c7f537312444b62",
+              "3": "6e3958cc569ec279a7dd131d50eac6d147f235053c106d55f98cd4b29579dcb3",
+              "4": "fda3cec3c1eb8a4f730cf5a2a9f61ca64435f0b083a58463bf06f57a661d3fc8",
+              "5": "33ba882741975fd3cda23f2d5675d3de6b90752fa2e35f9a09425c244e408552",
+              "6": "996741f64035a890d0c596e5e51879fec06904b1da7d828d17451713c9c57828",
+              "7": "f967989670ae0ab0347157d5ff00c88f05bfed64607b6bf0ad72c60639b5f696"
+            },
+            "epoch": 10,
+            "unitFaces": 63456,
+            "quads": 40548,
+            "seamFaces": 1353,
+            "materials": [
+              1,
+              2,
+              3
+            ],
+            "resources": {
+              "meshes": 8,
+              "geometries": 8
+            }
+          }
+        }
+      ],
+      "diagnostic": {
+        "memory": [
+          {
+            "label": "start",
+            "terrain": {
+              "meshes": 0,
+              "geometries": 0,
+              "geometryBytes": 0
+            },
+            "heap": {
+              "usedSize": 4685256,
+              "totalSize": 7376896,
+              "embedderHeapUsedSize": 1731336,
+              "backingStorageSize": 1264467
+            },
+            "dom": {
+              "documents": 3,
+              "nodes": 146,
+              "jsEventListeners": 52
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.409642,
+                "privateBytes": 54300672,
+                "residentBytes": 169082880,
+                "peakResidentBytes": 170631168
+              },
+              {
+                "id": 17708,
+                "type": "renderer",
+                "cpuTime": 0.032374,
+                "privateBytes": 16322560,
+                "residentBytes": 32247808,
+                "peakResidentBytes": 32247808
+              },
+              {
+                "id": 40472,
+                "type": "renderer",
+                "cpuTime": 0.128202,
+                "privateBytes": 35762176,
+                "residentBytes": 75341824,
+                "peakResidentBytes": 75403264
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 2.279117,
+                "privateBytes": 301613056,
+                "residentBytes": 138031104,
+                "peakResidentBytes": 147324928
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.187371,
+                "privateBytes": 13475840,
+                "residentBytes": 43823104,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.02484,
+                "privateBytes": 7741440,
+                "residentBytes": 20893696,
+                "peakResidentBytes": 20893696
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077487,
+                "privateBytes": 9838592,
+                "residentBytes": 31657984,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.017856,
+                "privateBytes": 7499776,
+                "residentBytes": 19152896,
+                "peakResidentBytes": 19161088
+              }
+            ]
+          },
+          {
+            "label": "mixed-16-edited",
+            "terrain": {
+              "meshes": 8,
+              "geometries": 8,
+              "geometryBytes": 839532
+            },
+            "heap": {
+              "usedSize": 103410612,
+              "totalSize": 149282816,
+              "embedderHeapUsedSize": 1248384,
+              "backingStorageSize": 41243395
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 144,
+              "jsEventListeners": 77
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.458804,
+                "privateBytes": 55005184,
+                "residentBytes": 169766912,
+                "peakResidentBytes": 170631168
+              },
+              {
+                "id": 17708,
+                "type": "renderer",
+                "cpuTime": 0.032418,
+                "privateBytes": 16314368,
+                "residentBytes": 32239616,
+                "peakResidentBytes": 32247808
+              },
+              {
+                "id": 40472,
+                "type": "renderer",
+                "cpuTime": 1.062299,
+                "privateBytes": 257081344,
+                "residentBytes": 306941952,
+                "peakResidentBytes": 306941952
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 2.538854,
+                "privateBytes": 302157824,
+                "residentBytes": 154112000,
+                "peakResidentBytes": 154112000
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.19071,
+                "privateBytes": 13451264,
+                "residentBytes": 43769856,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.02484,
+                "privateBytes": 7741440,
+                "residentBytes": 20893696,
+                "peakResidentBytes": 20893696
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077487,
+                "privateBytes": 9838592,
+                "residentBytes": 31657984,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.017856,
+                "privateBytes": 7499776,
+                "residentBytes": 19152896,
+                "peakResidentBytes": 19161088
+              }
+            ]
+          },
+          {
+            "label": "mixed-32-edited",
+            "terrain": {
+              "meshes": 8,
+              "geometries": 8,
+              "geometryBytes": 6974256
+            },
+            "heap": {
+              "usedSize": 128170864,
+              "totalSize": 196988928,
+              "embedderHeapUsedSize": 1100808,
+              "backingStorageSize": 21820931
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 142,
+              "jsEventListeners": 56
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.477865,
+                "privateBytes": 54960128,
+                "residentBytes": 169680896,
+                "peakResidentBytes": 170631168
+              },
+              {
+                "id": 17708,
+                "type": "renderer",
+                "cpuTime": 0.032418,
+                "privateBytes": 16314368,
+                "residentBytes": 32239616,
+                "peakResidentBytes": 32247808
+              },
+              {
+                "id": 40472,
+                "type": "renderer",
+                "cpuTime": 1.714954,
+                "privateBytes": 325390336,
+                "residentBytes": 356188160,
+                "peakResidentBytes": 454074368
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 2.764394,
+                "privateBytes": 301862912,
+                "residentBytes": 155111424,
+                "peakResidentBytes": 155111424
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.194362,
+                "privateBytes": 13467648,
+                "residentBytes": 43798528,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.02484,
+                "privateBytes": 7741440,
+                "residentBytes": 20893696,
+                "peakResidentBytes": 20893696
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077487,
+                "privateBytes": 9838592,
+                "residentBytes": 31657984,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.017856,
+                "privateBytes": 7499776,
+                "residentBytes": 19152896,
+                "peakResidentBytes": 19161088
+              }
+            ]
+          },
+          {
+            "label": "cleared",
+            "terrain": {
+              "meshes": 0,
+              "geometries": 0,
+              "geometryBytes": 0
+            },
+            "heap": {
+              "usedSize": 128529344,
+              "totalSize": 196988928,
+              "embedderHeapUsedSize": 1112624,
+              "backingStorageSize": 21820931
+            },
+            "dom": {
+              "documents": 1,
+              "nodes": 142,
+              "jsEventListeners": 56
+            },
+            "processes": [
+              {
+                "id": 11452,
+                "type": "browser",
+                "cpuTime": 1.484321,
+                "privateBytes": 54960128,
+                "residentBytes": 169680896,
+                "peakResidentBytes": 170631168
+              },
+              {
+                "id": 17708,
+                "type": "renderer",
+                "cpuTime": 0.032418,
+                "privateBytes": 16314368,
+                "residentBytes": 32239616,
+                "peakResidentBytes": 32247808
+              },
+              {
+                "id": 40472,
+                "type": "renderer",
+                "cpuTime": 1.74687,
+                "privateBytes": 325644288,
+                "residentBytes": 356642816,
+                "peakResidentBytes": 454074368
+              },
+              {
+                "id": 33992,
+                "type": "GPU",
+                "cpuTime": 2.827166,
+                "privateBytes": 301211648,
+                "residentBytes": 154509312,
+                "peakResidentBytes": 155123712
+              },
+              {
+                "id": 9244,
+                "type": "network.mojom.NetworkService",
+                "cpuTime": 0.194426,
+                "privateBytes": 13467648,
+                "residentBytes": 43798528,
+                "peakResidentBytes": 45215744
+              },
+              {
+                "id": 21956,
+                "type": "storage.mojom.StorageService",
+                "cpuTime": 0.02484,
+                "privateBytes": 7741440,
+                "residentBytes": 20893696,
+                "peakResidentBytes": 20893696
+              },
+              {
+                "id": 30692,
+                "type": "winrt_app_id.mojom.WinrtAppIdService",
+                "cpuTime": 0.077487,
+                "privateBytes": 9838592,
+                "residentBytes": 31657984,
+                "peakResidentBytes": 31674368
+              },
+              {
+                "id": 25712,
+                "type": "entity_extraction_service.mojom.Extractor",
+                "cpuTime": 0.018057,
+                "privateBytes": 7503872,
+                "residentBytes": 19165184,
+                "peakResidentBytes": 19165184
+              }
+            ]
+          }
+        ],
+        "gpu": {
+          "resolved": 532,
+          "zero": 103,
+          "disjoint": 0,
+          "unresolved": 0,
+          "saturated": 0
+        },
+        "inputDuringBuild": {
+          "total": 20,
+          "queued": 20
+        },
+        "expectedBytes": 55827244
+      }
+    }
+  ],
+  "metrics": {
+    "empty-16.initial.acceptedMs": {
+      "n": 3,
+      "p50": 6.699999988079071,
+      "p95": 7,
+      "p99": 7
+    },
+    "empty-16.initial.readyRenderMs": {
+      "n": 3,
+      "p50": 8.299999952316284,
+      "p95": 8.5,
+      "p99": 8.5
+    },
+    "empty-16.initial.frameIntervalMs": {
+      "n": 3,
+      "p50": 4.199999988079071,
+      "p95": 4.299999952316284,
+      "p99": 4.299999952316284
+    },
+    "empty-16.initial.prepareMs": {
+      "n": 3,
+      "p50": 0.9000000357627869,
+      "p95": 1.100000023841858,
+      "p99": 1.100000023841858
+    },
+    "empty-16.initial.meshMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0.09999996423721313,
+      "p99": 0.09999996423721313
+    },
+    "empty-16.initial.clipMs": {
+      "n": 3,
+      "p50": 0.10000002384185791,
+      "p95": 0.20000004768371582,
+      "p99": 0.20000004768371582
+    },
+    "empty-16.initial.submitMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0.10000002384185791,
+      "p99": 0.10000002384185791
+    },
+    "empty-16.initial.packMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "empty-16.initial.materializeMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "empty-16.initial.transferBytes": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "empty-16.initial.peakPendingChunks": {
+      "n": 3,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "empty-16.initial.peakPendingBytes": {
+      "n": 3,
+      "p50": 46656,
+      "p95": 46656,
+      "p99": 46656
+    },
+    "empty-16.initial.queueAgeMs": {
+      "n": 24,
+      "p50": 1.5,
+      "p95": 1.899999976158142,
+      "p99": 2
+    },
+    "empty-16.initial.chunksPerSecond": {
+      "n": 3,
+      "p50": 1194.029852870738,
+      "p95": 1212.121207742542,
+      "p99": 1212.121207742542
+    },
+    "solid-16.initial.acceptedMs": {
+      "n": 3,
+      "p50": 21.19999998807907,
+      "p95": 21.5,
+      "p99": 21.5
+    },
+    "solid-16.initial.readyRenderMs": {
+      "n": 3,
+      "p50": 43.89999997615814,
+      "p95": 52.69999998807907,
+      "p99": 52.69999998807907
+    },
+    "solid-16.initial.frameIntervalMs": {
+      "n": 3,
+      "p50": 4.199999988079071,
+      "p95": 4.200000047683716,
+      "p99": 4.200000047683716
+    },
+    "solid-16.initial.prepareMs": {
+      "n": 3,
+      "p50": 1.4999999403953552,
+      "p95": 1.5,
+      "p99": 1.5
+    },
+    "solid-16.initial.meshMs": {
+      "n": 3,
+      "p50": 11.100000023841858,
+      "p95": 11.199999988079071,
+      "p99": 11.199999988079071
+    },
+    "solid-16.initial.clipMs": {
+      "n": 3,
+      "p50": 0.10000002384185791,
+      "p95": 0.19999998807907104,
+      "p99": 0.19999998807907104
+    },
+    "solid-16.initial.submitMs": {
+      "n": 3,
+      "p50": 3.6000000834465027,
+      "p95": 4.100000023841858,
+      "p99": 4.100000023841858
+    },
+    "solid-16.initial.packMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "solid-16.initial.materializeMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "solid-16.initial.transferBytes": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "solid-16.initial.peakPendingChunks": {
+      "n": 3,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "solid-16.initial.peakPendingBytes": {
+      "n": 3,
+      "p50": 46656,
+      "p95": 46656,
+      "p99": 46656
+    },
+    "solid-16.initial.queueAgeMs": {
+      "n": 24,
+      "p50": 8,
+      "p95": 12,
+      "p99": 12.300000011920929
+    },
+    "solid-16.initial.chunksPerSecond": {
+      "n": 3,
+      "p50": 377.3584907782294,
+      "p95": 390.2439024390244,
+      "p99": 390.2439024390244
+    },
+    "solid-16.initial.firstDrawMs": {
+      "n": 3,
+      "p50": 43.89999997615814,
+      "p95": 52.69999998807907,
+      "p99": 52.69999998807907
+    },
+    "checkerboard-16.initial.acceptedMs": {
+      "n": 3,
+      "p50": 121.19999998807907,
+      "p95": 124.69999998807907,
+      "p99": 124.69999998807907
+    },
+    "checkerboard-16.initial.readyRenderMs": {
+      "n": 3,
+      "p50": 129.69999998807907,
+      "p95": 134,
+      "p99": 134
+    },
+    "checkerboard-16.initial.frameIntervalMs": {
+      "n": 3,
+      "p50": 3.399999976158142,
+      "p95": 3.5,
+      "p99": 3.5
+    },
+    "checkerboard-16.initial.prepareMs": {
+      "n": 3,
+      "p50": 0.6000000238418579,
+      "p95": 0.6999999284744263,
+      "p99": 0.6999999284744263
+    },
+    "checkerboard-16.initial.meshMs": {
+      "n": 3,
+      "p50": 56.69999998807907,
+      "p95": 58.10000002384186,
+      "p99": 58.10000002384186
+    },
+    "checkerboard-16.initial.clipMs": {
+      "n": 3,
+      "p50": 27.899999976158142,
+      "p95": 29.800000071525574,
+      "p99": 29.800000071525574
+    },
+    "checkerboard-16.initial.submitMs": {
+      "n": 3,
+      "p50": 29.5,
+      "p95": 29.5,
+      "p99": 29.5
+    },
+    "checkerboard-16.initial.packMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "checkerboard-16.initial.materializeMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "checkerboard-16.initial.transferBytes": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "checkerboard-16.initial.peakPendingChunks": {
+      "n": 3,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "checkerboard-16.initial.peakPendingBytes": {
+      "n": 3,
+      "p50": 46656,
+      "p95": 46656,
+      "p99": 46656
+    },
+    "checkerboard-16.initial.queueAgeMs": {
+      "n": 24,
+      "p50": 33,
+      "p95": 75,
+      "p99": 78.89999997615814
+    },
+    "checkerboard-16.initial.chunksPerSecond": {
+      "n": 3,
+      "p50": 66.00660066655826,
+      "p95": 67.96941377069038,
+      "p99": 67.96941377069038
+    },
+    "checkerboard-16.initial.firstDrawMs": {
+      "n": 3,
+      "p50": 129.69999998807907,
+      "p95": 134,
+      "p99": 134
+    },
+    "mixed-16.initial.acceptedMs": {
+      "n": 3,
+      "p50": 13.599999964237213,
+      "p95": 14.599999964237213,
+      "p99": 14.599999964237213
+    },
+    "mixed-16.initial.readyRenderMs": {
+      "n": 3,
+      "p50": 21.099999964237213,
+      "p95": 21.5,
+      "p99": 21.5
+    },
+    "mixed-16.initial.frameIntervalMs": {
+      "n": 3,
+      "p50": 3.700000047683716,
+      "p95": 4.199999988079071,
+      "p99": 4.199999988079071
+    },
+    "mixed-16.initial.prepareMs": {
+      "n": 3,
+      "p50": 0.2999998927116394,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "mixed-16.initial.meshMs": {
+      "n": 3,
+      "p50": 6.600000023841858,
+      "p95": 6.700000047683716,
+      "p99": 6.700000047683716
+    },
+    "mixed-16.initial.clipMs": {
+      "n": 3,
+      "p50": 0.6999999284744263,
+      "p95": 0.699999988079071,
+      "p99": 0.699999988079071
+    },
+    "mixed-16.initial.submitMs": {
+      "n": 3,
+      "p50": 1.600000023841858,
+      "p95": 2.599999964237213,
+      "p99": 2.599999964237213
+    },
+    "mixed-16.initial.packMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.initial.materializeMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.initial.transferBytes": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.initial.peakPendingChunks": {
+      "n": 3,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "mixed-16.initial.peakPendingBytes": {
+      "n": 3,
+      "p50": 46656,
+      "p95": 46656,
+      "p99": 46656
+    },
+    "mixed-16.initial.queueAgeMs": {
+      "n": 24,
+      "p50": 2.899999976158142,
+      "p95": 6.100000023841858,
+      "p99": 6.199999988079071
+    },
+    "mixed-16.initial.chunksPerSecond": {
+      "n": 3,
+      "p50": 588.2352956644804,
+      "p95": 634.9206337192312,
+      "p99": 634.9206337192312
+    },
+    "mixed-16.initial.firstDrawMs": {
+      "n": 3,
+      "p50": 21.099999964237213,
+      "p95": 21.5,
+      "p99": 21.5
+    },
+    "mixed-16.walk.frameIntervalMs": {
+      "n": 108,
+      "p50": 4.199999988079071,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-16.walk.renderCallMs": {
+      "n": 108,
+      "p50": 0.19999998807907104,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "mixed-16.sprint.frameIntervalMs": {
+      "n": 36,
+      "p50": 4.199999988079071,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-16.sprint.renderCallMs": {
+      "n": 36,
+      "p50": 0.19999998807907104,
+      "p95": 0.40000003576278687,
+      "p99": 0.5
+    },
+    "mixed-16.teleport.frameIntervalMs": {
+      "n": 18,
+      "p50": 4.100000023841858,
+      "p95": 4.400000035762787,
+      "p99": 4.400000035762787
+    },
+    "mixed-16.teleport.renderCallMs": {
+      "n": 18,
+      "p50": 0.19999998807907104,
+      "p95": 0.40000003576278687,
+      "p99": 0.40000003576278687
+    },
+    "mixed-16.oscillate.frameIntervalMs": {
+      "n": 54,
+      "p50": 4.199999988079071,
+      "p95": 4.300000011920929,
+      "p99": 4.5
+    },
+    "mixed-16.oscillate.renderCallMs": {
+      "n": 54,
+      "p50": 0.19999998807907104,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "mixed-16.brush.acceptedMs": {
+      "n": 30,
+      "p50": 7.100000023841858,
+      "p95": 8.600000023841858,
+      "p99": 8.699999988079071
+    },
+    "mixed-16.brush.readyRenderMs": {
+      "n": 30,
+      "p50": 8,
+      "p95": 9.199999988079071,
+      "p99": 9.300000011920929
+    },
+    "mixed-16.brush.frameIntervalMs": {
+      "n": 30,
+      "p50": 4.5,
+      "p95": 5.100000023841858,
+      "p99": 5.199999988079071
+    },
+    "mixed-16.brush.prepareMs": {
+      "n": 30,
+      "p50": 0.10000002384185791,
+      "p95": 0.30000001192092896,
+      "p99": 0.40000003576278687
+    },
+    "mixed-16.brush.meshMs": {
+      "n": 30,
+      "p50": 2.600000023841858,
+      "p95": 2.899999976158142,
+      "p99": 3.1000000834465027
+    },
+    "mixed-16.brush.clipMs": {
+      "n": 30,
+      "p50": 0.30000001192092896,
+      "p95": 0.5999999046325684,
+      "p99": 1.0999999642372131
+    },
+    "mixed-16.brush.submitMs": {
+      "n": 30,
+      "p50": 0.6999999284744263,
+      "p95": 0.8999999761581421,
+      "p99": 1.199999988079071
+    },
+    "mixed-16.brush.packMs": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.brush.materializeMs": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.brush.transferBytes": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.brush.peakPendingChunks": {
+      "n": 30,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "mixed-16.brush.peakPendingBytes": {
+      "n": 30,
+      "p50": 23328,
+      "p95": 23328,
+      "p99": 23328
+    },
+    "mixed-16.brush.queueAgeMs": {
+      "n": 96,
+      "p50": 0.800000011920929,
+      "p95": 2.5,
+      "p99": 2.800000011920929
+    },
+    "mixed-16.brush.chunksPerSecond": {
+      "n": 30,
+      "p50": 476.1904775420554,
+      "p95": 579.7101469306328,
+      "p99": 625.0000023283064
+    },
+    "mixed-16.brush.firstDrawMs": {
+      "n": 30,
+      "p50": 8,
+      "p95": 9.199999988079071,
+      "p99": 9.300000011920929
+    },
+    "mixed-16.brush.replacedChunks": {
+      "n": 30,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "mixed-16.brush.inputToFrameMs": {
+      "n": 30,
+      "p50": 2.899999976158142,
+      "p95": 3.400000035762787,
+      "p99": 3.5
+    },
+    "mixed-16.brush.queuedInputToFrameMs": {
+      "n": 30,
+      "p50": 2.899999976158142,
+      "p95": 3.400000035762787,
+      "p99": 3.5
+    },
+    "mixed-32.initial.acceptedMs": {
+      "n": 3,
+      "p50": 61.90000003576279,
+      "p95": 68.30000001192093,
+      "p99": 68.30000001192093
+    },
+    "mixed-32.initial.readyRenderMs": {
+      "n": 3,
+      "p50": 71,
+      "p95": 75.5,
+      "p99": 75.5
+    },
+    "mixed-32.initial.frameIntervalMs": {
+      "n": 3,
+      "p50": 2.5,
+      "p95": 4.099999964237213,
+      "p99": 4.099999964237213
+    },
+    "mixed-32.initial.prepareMs": {
+      "n": 3,
+      "p50": 2.300000011920929,
+      "p95": 2.3000000715255737,
+      "p99": 2.3000000715255737
+    },
+    "mixed-32.initial.meshMs": {
+      "n": 3,
+      "p50": 38.09999990463257,
+      "p95": 39.30000001192093,
+      "p99": 39.30000001192093
+    },
+    "mixed-32.initial.clipMs": {
+      "n": 3,
+      "p50": 9.400000035762787,
+      "p95": 12.700000047683716,
+      "p99": 12.700000047683716
+    },
+    "mixed-32.initial.submitMs": {
+      "n": 3,
+      "p50": 9,
+      "p95": 9.199999988079071,
+      "p99": 9.199999988079071
+    },
+    "mixed-32.initial.packMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.initial.materializeMs": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.initial.transferBytes": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.initial.peakPendingChunks": {
+      "n": 3,
+      "p50": 8,
+      "p95": 8,
+      "p99": 8
+    },
+    "mixed-32.initial.peakPendingBytes": {
+      "n": 3,
+      "p50": 314432,
+      "p95": 314432,
+      "p99": 314432
+    },
+    "mixed-32.initial.queueAgeMs": {
+      "n": 24,
+      "p50": 21.899999976158142,
+      "p95": 45.200000047683716,
+      "p99": 48.30000001192093
+    },
+    "mixed-32.initial.chunksPerSecond": {
+      "n": 3,
+      "p50": 129.24071074924058,
+      "p95": 129.449838162732,
+      "p99": 129.449838162732
+    },
+    "mixed-32.initial.firstDrawMs": {
+      "n": 3,
+      "p50": 71,
+      "p95": 75.5,
+      "p99": 75.5
+    },
+    "mixed-32.walk.frameIntervalMs": {
+      "n": 108,
+      "p50": 4.199999988079071,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.walk.renderCallMs": {
+      "n": 108,
+      "p50": 0.10000002384185791,
+      "p95": 0.20000004768371582,
+      "p99": 0.20000004768371582
+    },
+    "mixed-32.sprint.frameIntervalMs": {
+      "n": 36,
+      "p50": 4.199999988079071,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.sprint.renderCallMs": {
+      "n": 36,
+      "p50": 0.09999996423721313,
+      "p95": 0.20000004768371582,
+      "p99": 0.30000001192092896
+    },
+    "mixed-32.teleport.frameIntervalMs": {
+      "n": 18,
+      "p50": 4.199999988079071,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.teleport.renderCallMs": {
+      "n": 18,
+      "p50": 0.09999996423721313,
+      "p95": 0.20000004768371582,
+      "p99": 0.20000004768371582
+    },
+    "mixed-32.oscillate.frameIntervalMs": {
+      "n": 54,
+      "p50": 4.199999988079071,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.oscillate.renderCallMs": {
+      "n": 54,
+      "p50": 0.09999996423721313,
+      "p95": 0.19999998807907104,
+      "p99": 0.30000001192092896
+    },
+    "mixed-32.brush.acceptedMs": {
+      "n": 30,
+      "p50": 27.30000001192093,
+      "p95": 36.69999998807907,
+      "p99": 50.700000047683716
+    },
+    "mixed-32.brush.readyRenderMs": {
+      "n": 30,
+      "p50": 28.19999998807907,
+      "p95": 37.5,
+      "p99": 51.5
+    },
+    "mixed-32.brush.frameIntervalMs": {
+      "n": 30,
+      "p50": 27.400000035762787,
+      "p95": 35.10000002384186,
+      "p99": 35.10000002384186
+    },
+    "mixed-32.brush.prepareMs": {
+      "n": 30,
+      "p50": 0.9999999403953552,
+      "p95": 1.4000000357627869,
+      "p99": 3.1000000834465027
+    },
+    "mixed-32.brush.meshMs": {
+      "n": 30,
+      "p50": 17.30000001192093,
+      "p95": 20.49999988079071,
+      "p99": 20.600000023841858
+    },
+    "mixed-32.brush.clipMs": {
+      "n": 30,
+      "p50": 3.799999952316284,
+      "p95": 5.600000023841858,
+      "p99": 7.5
+    },
+    "mixed-32.brush.submitMs": {
+      "n": 30,
+      "p50": 4.100000023841858,
+      "p95": 5.200000047683716,
+      "p99": 5.399999976158142
+    },
+    "mixed-32.brush.packMs": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.brush.materializeMs": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.brush.transferBytes": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.brush.peakPendingChunks": {
+      "n": 30,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "mixed-32.brush.peakPendingBytes": {
+      "n": 30,
+      "p50": 157216,
+      "p95": 157216,
+      "p99": 157216
+    },
+    "mixed-32.brush.queueAgeMs": {
+      "n": 96,
+      "p50": 5.899999976158142,
+      "p95": 18.5,
+      "p99": 22.099999964237213
+    },
+    "mixed-32.brush.chunksPerSecond": {
+      "n": 30,
+      "p50": 125,
+      "p95": 148.14814814814815,
+      "p99": 151.51515165198495
+    },
+    "mixed-32.brush.firstDrawMs": {
+      "n": 30,
+      "p50": 28.19999998807907,
+      "p95": 37.5,
+      "p99": 51.5
+    },
+    "mixed-32.brush.replacedChunks": {
+      "n": 30,
+      "p50": 4,
+      "p95": 4,
+      "p99": 4
+    },
+    "mixed-32.brush.inputToFrameMs": {
+      "n": 30,
+      "p50": 3.300000011920929,
+      "p95": 27.399999976158142,
+      "p99": 28.899999976158142
+    },
+    "mixed-32.brush.queuedInputToFrameMs": {
+      "n": 30,
+      "p50": 3.300000011920929,
+      "p95": 27.399999976158142,
+      "p99": 28.899999976158142
+    },
+    "empty-16.initial.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.199999988079071,
+      "p95": 4.299999952316284,
+      "p99": 4.299999952316284
+    },
+    "empty-16.initial.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "empty-16.initial.drawCalls": {
+      "n": 6,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "empty-16.initial.renderCpuMs": {
+      "n": 6,
+      "p50": 0.10000002384185791,
+      "p95": 0.3999999761581421,
+      "p99": 0.3999999761581421
+    },
+    "empty-16.initial.uploadBytesPerFrame": {
+      "n": 6,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "empty-16.initial.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "solid-16.initial.maxFrameGapMs": {
+      "n": 3,
+      "p50": 17.5,
+      "p95": 17.5,
+      "p99": 17.5
+    },
+    "solid-16.initial.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "solid-16.initial.drawCalls": {
+      "n": 24,
+      "p50": 0,
+      "p95": 5,
+      "p99": 5
+    },
+    "solid-16.initial.renderCpuMs": {
+      "n": 24,
+      "p50": 0.19999998807907104,
+      "p95": 4.5,
+      "p99": 4.599999964237213
+    },
+    "solid-16.initial.uploadBytesPerFrame": {
+      "n": 24,
+      "p50": 0,
+      "p95": 4816,
+      "p99": 4816
+    },
+    "solid-16.initial.positiveGpuFrameMs": {
+      "n": 9,
+      "p50": 0.435616,
+      "p95": 15.898688,
+      "p99": 15.898688
+    },
+    "solid-16.initial.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "checkerboard-16.initial.maxFrameGapMs": {
+      "n": 3,
+      "p50": 99.40000003576279,
+      "p95": 103.10000002384186,
+      "p99": 103.10000002384186
+    },
+    "checkerboard-16.initial.missed60HzSlots": {
+      "n": 3,
+      "p50": 5,
+      "p95": 5,
+      "p99": 5
+    },
+    "checkerboard-16.initial.drawCalls": {
+      "n": 19,
+      "p50": 0,
+      "p95": 5,
+      "p99": 5
+    },
+    "checkerboard-16.initial.renderCpuMs": {
+      "n": 19,
+      "p50": 0.10000002384185791,
+      "p95": 4.700000047683716,
+      "p99": 4.700000047683716
+    },
+    "checkerboard-16.initial.uploadBytesPerFrame": {
+      "n": 19,
+      "p50": 0,
+      "p95": 6340608,
+      "p99": 6340608
+    },
+    "checkerboard-16.initial.positiveGpuFrameMs": {
+      "n": 9,
+      "p50": 0.003456,
+      "p95": 97.609504,
+      "p99": 97.609504
+    },
+    "checkerboard-16.initial.overlappingLongTasks": {
+      "n": 3,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "mixed-16.initial.maxFrameGapMs": {
+      "n": 3,
+      "p50": 9.900000035762787,
+      "p95": 10.800000011920929,
+      "p99": 10.800000011920929
+    },
+    "mixed-16.initial.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.initial.drawCalls": {
+      "n": 13,
+      "p50": 0,
+      "p95": 5,
+      "p99": 5
+    },
+    "mixed-16.initial.renderCpuMs": {
+      "n": 13,
+      "p50": 0.19999998807907104,
+      "p95": 3.699999988079071,
+      "p99": 3.699999988079071
+    },
+    "mixed-16.initial.uploadBytesPerFrame": {
+      "n": 13,
+      "p50": 0,
+      "p95": 824396,
+      "p99": 824396
+    },
+    "mixed-16.initial.positiveGpuFrameMs": {
+      "n": 3,
+      "p50": 1.656256,
+      "p95": 2.34464,
+      "p99": 2.34464
+    },
+    "mixed-16.initial.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.walk.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.300000011920929,
+      "p95": 4.400000035762787,
+      "p99": 4.400000035762787
+    },
+    "mixed-16.walk.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.walk.drawCalls": {
+      "n": 108,
+      "p50": 7,
+      "p95": 8,
+      "p99": 8
+    },
+    "mixed-16.walk.renderCpuMs": {
+      "n": 108,
+      "p50": 0.19999998807907104,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "mixed-16.walk.uploadBytesPerFrame": {
+      "n": 108,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.walk.positiveGpuFrameMs": {
+      "n": 108,
+      "p50": 0.030752,
+      "p95": 3.225056,
+      "p99": 3.801696
+    },
+    "mixed-16.walk.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.sprint.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.300000011920929,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-16.sprint.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.sprint.drawCalls": {
+      "n": 36,
+      "p50": 6,
+      "p95": 8,
+      "p99": 8
+    },
+    "mixed-16.sprint.renderCpuMs": {
+      "n": 36,
+      "p50": 0.19999998807907104,
+      "p95": 0.40000003576278687,
+      "p99": 0.5
+    },
+    "mixed-16.sprint.uploadBytesPerFrame": {
+      "n": 36,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.sprint.positiveGpuFrameMs": {
+      "n": 36,
+      "p50": 0.036768,
+      "p95": 3.226912,
+      "p99": 3.377408
+    },
+    "mixed-16.sprint.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.teleport.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.300000011920929,
+      "p95": 4.400000035762787,
+      "p99": 4.400000035762787
+    },
+    "mixed-16.teleport.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.teleport.drawCalls": {
+      "n": 18,
+      "p50": 5,
+      "p95": 5,
+      "p99": 5
+    },
+    "mixed-16.teleport.renderCpuMs": {
+      "n": 18,
+      "p50": 0.19999998807907104,
+      "p95": 0.40000003576278687,
+      "p99": 0.40000003576278687
+    },
+    "mixed-16.teleport.uploadBytesPerFrame": {
+      "n": 18,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.teleport.positiveGpuFrameMs": {
+      "n": 18,
+      "p50": 0.033248,
+      "p95": 2.642176,
+      "p99": 2.642176
+    },
+    "mixed-16.teleport.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.oscillate.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.400000035762787,
+      "p95": 4.5,
+      "p99": 4.5
+    },
+    "mixed-16.oscillate.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.oscillate.drawCalls": {
+      "n": 54,
+      "p50": 5,
+      "p95": 7,
+      "p99": 7
+    },
+    "mixed-16.oscillate.renderCpuMs": {
+      "n": 54,
+      "p50": 0.19999998807907104,
+      "p95": 0.5,
+      "p99": 0.5
+    },
+    "mixed-16.oscillate.uploadBytesPerFrame": {
+      "n": 54,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.oscillate.positiveGpuFrameMs": {
+      "n": 54,
+      "p50": 0.03728,
+      "p95": 2.63712,
+      "p99": 3.92656
+    },
+    "mixed-16.oscillate.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.brush.maxFrameGapMs": {
+      "n": 30,
+      "p50": 4.5,
+      "p95": 5.100000023841858,
+      "p99": 5.199999988079071
+    },
+    "mixed-16.brush.missed60HzSlots": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-16.brush.drawCalls": {
+      "n": 60,
+      "p50": 6,
+      "p95": 6,
+      "p99": 6
+    },
+    "mixed-16.brush.renderCpuMs": {
+      "n": 60,
+      "p50": 0.19999998807907104,
+      "p95": 0.40000003576278687,
+      "p99": 0.699999988079071
+    },
+    "mixed-16.brush.uploadBytesPerFrame": {
+      "n": 60,
+      "p50": 0,
+      "p95": 391644,
+      "p99": 392676
+    },
+    "mixed-16.brush.positiveGpuFrameMs": {
+      "n": 60,
+      "p50": 1.858464,
+      "p95": 3.742752,
+      "p99": 4.904896
+    },
+    "mixed-16.brush.overlappingLongTasks": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.initial.maxFrameGapMs": {
+      "n": 3,
+      "p50": 58.19999998807907,
+      "p95": 64.5,
+      "p99": 64.5
+    },
+    "mixed-32.initial.missed60HzSlots": {
+      "n": 3,
+      "p50": 2,
+      "p95": 3,
+      "p99": 3
+    },
+    "mixed-32.initial.drawCalls": {
+      "n": 13,
+      "p50": 0,
+      "p95": 5,
+      "p99": 5
+    },
+    "mixed-32.initial.renderCpuMs": {
+      "n": 13,
+      "p50": 0.19999998807907104,
+      "p95": 3.300000011920929,
+      "p99": 3.300000011920929
+    },
+    "mixed-32.initial.uploadBytesPerFrame": {
+      "n": 13,
+      "p50": 0,
+      "p95": 6961012,
+      "p99": 6961012
+    },
+    "mixed-32.initial.positiveGpuFrameMs": {
+      "n": 8,
+      "p50": 1.394624,
+      "p95": 57.22976,
+      "p99": 57.22976
+    },
+    "mixed-32.initial.overlappingLongTasks": {
+      "n": 3,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "mixed-32.walk.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.300000011920929,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.walk.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.walk.drawCalls": {
+      "n": 109,
+      "p50": 7,
+      "p95": 8,
+      "p99": 8
+    },
+    "mixed-32.walk.renderCpuMs": {
+      "n": 109,
+      "p50": 0.10000002384185791,
+      "p95": 0.20000004768371582,
+      "p99": 0.20000004768371582
+    },
+    "mixed-32.walk.uploadBytesPerFrame": {
+      "n": 109,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.walk.positiveGpuFrameMs": {
+      "n": 109,
+      "p50": 0.063648,
+      "p95": 2.920064,
+      "p99": 3.299264
+    },
+    "mixed-32.walk.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.sprint.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.300000011920929,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.sprint.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.sprint.drawCalls": {
+      "n": 36,
+      "p50": 6,
+      "p95": 8,
+      "p99": 8
+    },
+    "mixed-32.sprint.renderCpuMs": {
+      "n": 36,
+      "p50": 0.09999996423721313,
+      "p95": 0.20000004768371582,
+      "p99": 0.30000001192092896
+    },
+    "mixed-32.sprint.uploadBytesPerFrame": {
+      "n": 36,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.sprint.positiveGpuFrameMs": {
+      "n": 36,
+      "p50": 0.067616,
+      "p95": 2.536448,
+      "p99": 2.758176
+    },
+    "mixed-32.sprint.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.teleport.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.200000047683716,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.teleport.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.teleport.drawCalls": {
+      "n": 18,
+      "p50": 5,
+      "p95": 5,
+      "p99": 5
+    },
+    "mixed-32.teleport.renderCpuMs": {
+      "n": 18,
+      "p50": 0.09999996423721313,
+      "p95": 0.20000004768371582,
+      "p99": 0.20000004768371582
+    },
+    "mixed-32.teleport.uploadBytesPerFrame": {
+      "n": 18,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.teleport.positiveGpuFrameMs": {
+      "n": 18,
+      "p50": 0.054656,
+      "p95": 3.877248,
+      "p99": 3.877248
+    },
+    "mixed-32.teleport.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.oscillate.maxFrameGapMs": {
+      "n": 3,
+      "p50": 4.300000011920929,
+      "p95": 4.300000011920929,
+      "p99": 4.300000011920929
+    },
+    "mixed-32.oscillate.missed60HzSlots": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.oscillate.drawCalls": {
+      "n": 54,
+      "p50": 5,
+      "p95": 7,
+      "p99": 7
+    },
+    "mixed-32.oscillate.renderCpuMs": {
+      "n": 54,
+      "p50": 0.09999996423721313,
+      "p95": 0.19999998807907104,
+      "p99": 0.30000001192092896
+    },
+    "mixed-32.oscillate.uploadBytesPerFrame": {
+      "n": 54,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.oscillate.positiveGpuFrameMs": {
+      "n": 54,
+      "p50": 0.067488,
+      "p95": 3.351392,
+      "p99": 3.93168
+    },
+    "mixed-32.oscillate.overlappingLongTasks": {
+      "n": 3,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "mixed-32.brush.maxFrameGapMs": {
+      "n": 30,
+      "p50": 27.400000035762787,
+      "p95": 35.10000002384186,
+      "p99": 35.10000002384186
+    },
+    "mixed-32.brush.missed60HzSlots": {
+      "n": 30,
+      "p50": 1,
+      "p95": 1,
+      "p99": 1
+    },
+    "mixed-32.brush.drawCalls": {
+      "n": 60,
+      "p50": 6,
+      "p95": 6,
+      "p99": 6
+    },
+    "mixed-32.brush.renderCpuMs": {
+      "n": 60,
+      "p50": 0.19999998807907104,
+      "p95": 0.40000003576278687,
+      "p99": 0.5
+    },
+    "mixed-32.brush.uploadBytesPerFrame": {
+      "n": 60,
+      "p50": 0,
+      "p95": 3505188,
+      "p99": 3505188
+    },
+    "mixed-32.brush.positiveGpuFrameMs": {
+      "n": 60,
+      "p50": 0.667488,
+      "p95": 27.7288,
+      "p99": 29.57344
+    },
+    "mixed-32.brush.overlappingLongTasks": {
+      "n": 30,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0
+    }
+  }
+}
