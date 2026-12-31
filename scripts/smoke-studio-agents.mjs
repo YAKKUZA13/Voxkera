@@ -14,6 +14,18 @@ const image =
   (await readFile(imagePath ?? 'artifacts/studio-map/crop.png')).toString('base64');
 const context = contextPath ? JSON.parse(await readFile(contextPath, 'utf8')) : { game: 'Copper Relay' };
 const comment = 'StudioTest — Проверь кадр';
+const example = context.patchTargets?.recipes?.[0];
+const expected = example
+  ? JSON.stringify({
+      reason: 'Тест цвета',
+      patch: {
+        kind: 'color',
+        character: example.character,
+        material: Object.keys(example.palette)[0],
+        rgb: [0.9, 0.6, 0.1],
+      },
+    })
+  : 'Studio OK';
 const dir = await mkdtemp(join(tmpdir(), 'studio-cli-'));
 const path = process.env.PATH;
 const received = [];
@@ -21,7 +33,11 @@ const model = createServer(async (req, res) => {
   let body = '';
   for await (const chunk of req) body += chunk;
   if (body.includes('data:image/') && body.includes('StudioTest') && body.includes(context.game)) {
-    received.push({ api: req.url, tools: JSON.parse(body).tools?.length ?? 0 });
+    received.push({
+      api: req.url,
+      edit: body.includes('patchTargets') && body.includes('Верни только JSON'),
+      tools: JSON.parse(body).tools?.length ?? 0,
+    });
   }
   if (!['/v1/responses', '/v1/chat/completions'].includes(req.url)) {
     res.writeHead(404).end();
@@ -39,14 +55,14 @@ const model = createServer(async (req, res) => {
         id: 'msg_1',
         role: 'assistant',
         status: 'completed',
-        content: [{ type: 'output_text', text: 'Studio OK' }],
+        content: [{ type: 'output_text', text: expected }],
       },
     });
     send({ type: 'response.completed', response: { id: 'resp_1', status: 'completed', output: [] } });
     res.end();
   } else {
     for (const [delta, finish_reason] of [
-      [{ role: 'assistant', content: 'Studio OK' }, null],
+      [{ role: 'assistant', content: expected }, null],
       [{}, 'stop'],
     ]) {
       send({
@@ -144,7 +160,11 @@ exec codex exec -c 'model_provider="lab"' -c 'model_providers.lab={name="Lab",ba
     const response = await post(provider);
     const data = await response.json();
     assert.equal(response.status, 200, provider + ' ' + JSON.stringify(data));
-    assert.equal(data.answer, 'Studio OK');
+    assert.equal(data.answer, expected);
+    assert.ok(
+      received.every((r) => r.edit === Boolean(context.patchTargets)),
+      provider + ' incorrect proposal prompt',
+    );
     assert.ok(received.length > 0, provider + ' missing image, comment or game context');
     assert.ok(
       received.every((r) => r.tools === 0),

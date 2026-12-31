@@ -53,3 +53,7 @@
 .region-bottom select { flex: 1; min-width: 0; width: auto; background: var(--surface); color:var(--ink); border:1px solid var(--brass); font:inherit; padding:5px; height:36px }
 .region-bottom button { padding:6px 9px; white-space:nowrap }
 @media(max-width:420px){.region-bottom img{width:36px;height:32px}.region-bottom button span{display:none}}
+
+.region-proposal[hidden] { display:none }
+.region-proposal:not([hidden]) { display:flex; align-items:center; gap:8px; margin-top:10px; cursor:pointer }
+.region-proposal input { width:16px; height:16px; margin:0; accent-color:var(--brass) }

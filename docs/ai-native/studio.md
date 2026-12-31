@@ -52,6 +52,18 @@ model and checks the prompt, image, tool list and response. Pass a PNG crop and
 a context JSON file as two arguments to replay a PathOfBydlo selection.
 Tested with Codex 0.177.3, OpenCode 2.7.0 and Oh My Pi 19.9.1.
 
+### Optional host proposals
+
+The PathOfBydlo dev sandbox supplies an optional `proposal` on a selection.
+Only checking “Предложить правку” attaches the host's `patchTargets` to
+the request. The CLI returns a JSON string containing a reason and a single
+color or spawn edit. The host validates that the target was selected, compiles
+the new recipe or checks placement, renders both states and handles user
+approval and undo. The middleware runs no model-supplied commands. Neither
+the Copper Relay map nor the character editor enables patching by default.
+Pass a `*-proposal.png` and matching `*-proposal.json` from the game to the
+CLI smoke test to exercise structured responses.
+
 ## E3-01: source transactions
 
 `examples/character/src/recipe-store.ts` owns immutable CharacterRecipeV1 source,

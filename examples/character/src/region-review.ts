@@ -1,8 +1,12 @@
 import './region-review.css';
 
 export type Rect = { x: number; y: number; width: number; height: number };
+type Proposal = {
+  targets: object;
+  preview(answer: string): void;
+};
 type Options = {
-  describe(rect: Rect): { label: string; context: object } | undefined;
+  describe(rect: Rect): { label: string; context: object; proposal?: Proposal } | undefined;
   click?(x: number, y: number): void;
 };
 
@@ -30,12 +34,15 @@ export function regionReview(canvas: HTMLCanvasElement, options: Options) {
   form.innerHTML = `
     <div class="region-top"><strong></strong><button type="button" aria-label="Закрыть" title="Esc">×</button></div>
     <textarea maxlength="2000" rows="2" placeholder="Что здесь изменить?" aria-label="Комментарий к выделению"></textarea>
+    <label hidden class="region-proposal"><input type="checkbox"> Предложить правку</label>
     <div class="region-reply" role="status"></div>
     <div class="region-bottom"><img alt="Снимок области" title="Снимок для анализа">
       <select aria-label="Агент"><option value="codex">Codex</option><option value="opencode">OpenCode</option><option value="omp">OMP</option></select>
       <button type="submit" disabled>Отправить <span aria-hidden="true">↵</span></button></div>`;
   host.append(frame, form);
   const input = form.querySelector('textarea')!;
+  const propose = form.querySelector('input')!;
+  let proposal: Proposal | undefined;
   const thumbnail = form.querySelector('img')!;
   const send = form.querySelector('button[type=submit]') as HTMLButtonElement;
   const provider = form.querySelector('select')!;
@@ -46,7 +53,8 @@ export function regionReview(canvas: HTMLCanvasElement, options: Options) {
   let rect: Rect | undefined;
   function reset() {
     request?.abort();
-    request = snapshot = start = rect = undefined;
+    request = snapshot = start = rect = proposal = undefined;
+    propose.checked = propose.disabled = false;
     form.hidden = frame.hidden = true;
     input.value = reply.textContent = '';
     input.disabled = provider.disabled = false;
@@ -113,6 +121,8 @@ export function regionReview(canvas: HTMLCanvasElement, options: Options) {
     const info = options.describe(rect);
     if (!info) return reset();
     snapshot = { context: { ...info.context, rect, viewport: [canvas.clientWidth, canvas.clientHeight] }, image: crop(canvas, rect) };
+    proposal = info.proposal;
+    propose.parentElement!.hidden = !proposal;
     thumbnail.src = snapshot.image;
     form.querySelector('strong')!.textContent = info.label;
     form.hidden = false;
@@ -132,17 +142,29 @@ export function regionReview(canvas: HTMLCanvasElement, options: Options) {
     e.preventDefault();
     if (!snapshot || request || !input.value.trim()) return;
     const controller = request = new AbortController();
-    input.disabled = provider.disabled = send.disabled = true;
+    const edit = propose.checked ? proposal : undefined;
+    const context = edit ? { ...snapshot.context, patchTargets: edit.targets } : snapshot.context;
+    propose.disabled = input.disabled = provider.disabled = send.disabled = true;
     reply.textContent = provider.selectedOptions[0]!.text + ' рассматривает область…';
     try {
       const result = await fetch('/api/studio/review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...snapshot, provider: provider.value, comment: input.value.trim() }), signal: controller.signal });
+        body: JSON.stringify({ ...snapshot, context, provider: provider.value, comment: input.value.trim() }), signal: controller.signal });
       const data = await result.json();
-      if (!controller.signal.aborted) reply.textContent = result.ok && data.answer ? data.answer : data.error || 'Откройте Studio через локальный сервер Vite.';
+      if (controller.signal.aborted) return;
+      if (edit && result.ok && data.answer) {
+        try {
+          edit.preview(data.answer);
+          reset();
+        } catch (error) {
+          reply.textContent = error instanceof Error ? error.message : 'Правка отклонена.';
+        }
+        return;
+      }
+      reply.textContent = result.ok && data.answer ? data.answer : data.error || 'Откройте Studio через локальный сервер Vite.';
     } catch {
       if (!controller.signal.aborted) reply.textContent = 'Нет связи с локальной Studio. Проверьте сервер и повторите отправку.';
     } finally {
-      if (request === controller) { request = undefined; input.disabled = provider.disabled = send.disabled = false; }
+      if (request === controller) { request = undefined; propose.disabled = input.disabled = provider.disabled = send.disabled = false; }
     }
   };
   const observer = new ResizeObserver(position);
