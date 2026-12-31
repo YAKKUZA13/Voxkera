@@ -57,10 +57,19 @@ Tested with Codex 0.177.3, OpenCode 2.7.0 and Oh My Pi 19.9.1.
 The PathOfBydlo dev sandbox supplies an optional `proposal` on a selection.
 Only checking “Предложить правку” attaches the host's `patchTargets` to
 the request. The CLI returns a JSON string containing a reason and a single
-color or spawn edit. The host validates that the target was selected, compiles
-the new recipe or checks placement, renders both states and handles user
-approval and undo. The middleware runs no model-supplied commands. Neither
-the Copper Relay map nor the character editor enables patching by default.
+edit. The supported operations are palette color, attached box, part size,
+sword assembly scale, held weapon scale, rotation key, wall height and
+battlements, or a spawn position. Only targets in the selection are eligible.
+The game validates the patch and renders both states at the same tick and
+camera. For animation edits the player can inspect the key and adjacent poses.
+
+Applying a proposal restarts the local sandbox with a reversible overlay.
+A separate confirmation in the game can persist one reviewed character or
+presentation change through its local Vite middleware. The game computes
+the file path and replacement from the typed edit and checks for concurrent
+changes. Generated spawn positions stay local. The CLI receives no write
+capability. The Copper Relay map and the character editor default to text review.
+
 Pass a `*-proposal.png` and matching `*-proposal.json` from the game to the
 CLI smoke test to exercise structured responses.
 
