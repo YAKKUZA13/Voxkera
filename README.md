@@ -89,7 +89,7 @@ npm run build
 npm --workspace @voxkera/example-character run dev
 ```
 
-Open the local URL printed by Vite. Drag a rectangle on the Copper Relay map, type a comment and press Enter to [ask Codex about the selection](docs/ai-native/studio.md#map-review). This optional action requires a signed-in local Codex CLI.
+Open the local URL printed by Vite. Drag a rectangle on the Copper Relay map, type a comment and press Enter to [ask Codex, OpenCode or Oh My Pi about the selection](docs/ai-native/studio.md#map-review). This optional action requires a configured local CLI and a model with image input.
 
 Choose **Персонажи** (`/?workspace=character`) to edit character recipes, inspect parts, change poses and attach equipment. The editor consumes built public APIs and keeps fixture JSON in the examples and tests.
 

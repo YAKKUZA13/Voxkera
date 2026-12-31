@@ -26,7 +26,7 @@ document.body.innerHTML = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path stroke-dasharray="4 2" d="M20 9V3H3v17h6"/><path fill="currentColor" d="m11 11 10 4-4 2-2 4z"/>
       </svg>
-      <strong>Выделите область для Codex</strong>
+      <strong>Выделите область для анализа</strong>
       <span>ПКМ · сдвиг</span><span>Колесо · масштаб</span>
     </div>
     <div class="map-zoom">

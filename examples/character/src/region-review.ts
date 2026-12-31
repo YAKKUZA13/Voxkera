@@ -31,12 +31,14 @@ export function regionReview(canvas: HTMLCanvasElement, options: Options) {
     <div class="region-top"><strong></strong><button type="button" aria-label="Закрыть" title="Esc">×</button></div>
     <textarea maxlength="2000" rows="2" placeholder="Что здесь изменить?" aria-label="Комментарий к выделению"></textarea>
     <div class="region-reply" role="status"></div>
-    <div class="region-bottom"><img alt="Снимок области" title="Снимок для Codex">
-      <button type="submit" disabled>Отправить в Codex <span aria-hidden="true">↵</span></button></div>`;
+    <div class="region-bottom"><img alt="Снимок области" title="Снимок для анализа">
+      <select aria-label="Агент"><option value="codex">Codex</option><option value="opencode">OpenCode</option><option value="omp">OMP</option></select>
+      <button type="submit" disabled>Отправить <span aria-hidden="true">↵</span></button></div>`;
   host.append(frame, form);
   const input = form.querySelector('textarea')!;
   const thumbnail = form.querySelector('img')!;
   const send = form.querySelector('button[type=submit]') as HTMLButtonElement;
+  const provider = form.querySelector('select')!;
   const reply = form.querySelector<HTMLElement>('.region-reply')!;
   let request: AbortController | undefined;
   let start: { x: number; y: number; id: number } | undefined;
@@ -47,7 +49,7 @@ export function regionReview(canvas: HTMLCanvasElement, options: Options) {
     request = snapshot = start = rect = undefined;
     form.hidden = frame.hidden = true;
     input.value = reply.textContent = '';
-    input.disabled = false;
+    input.disabled = provider.disabled = false;
     thumbnail.removeAttribute('src');
     send.disabled = true;
     delete host.dataset.selecting;
@@ -130,17 +132,17 @@ export function regionReview(canvas: HTMLCanvasElement, options: Options) {
     e.preventDefault();
     if (!snapshot || request || !input.value.trim()) return;
     const controller = request = new AbortController();
-    input.disabled = send.disabled = true;
-    reply.textContent = 'Codex рассматривает область…';
+    input.disabled = provider.disabled = send.disabled = true;
+    reply.textContent = provider.selectedOptions[0]!.text + ' рассматривает область…';
     try {
       const result = await fetch('/api/studio/review', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...snapshot, comment: input.value.trim() }), signal: controller.signal });
+        body: JSON.stringify({ ...snapshot, provider: provider.value, comment: input.value.trim() }), signal: controller.signal });
       const data = await result.json();
       if (!controller.signal.aborted) reply.textContent = result.ok && data.answer ? data.answer : data.error || 'Откройте Studio через локальный сервер Vite.';
     } catch {
       if (!controller.signal.aborted) reply.textContent = 'Нет связи с локальной Studio. Проверьте сервер и повторите отправку.';
     } finally {
-      if (request === controller) { request = undefined; input.disabled = send.disabled = false; }
+      if (request === controller) { request = undefined; input.disabled = provider.disabled = send.disabled = false; }
     }
   };
   const observer = new ResizeObserver(position);

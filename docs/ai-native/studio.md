@@ -15,21 +15,42 @@ zooms at the cursor and F fits the map. **Персонажи** opens the charact
 editor. In its viewport, click to pick a part, drag to comment or Alt-drag to orbit.
 
 Only submitting the comment sends a PNG crop (up to 720 px on its longest
-side), the text and scene context to Codex via the local Vite server.
+side), the text and scene context to the chosen CLI via the local Vite server.
 Map context includes the four ground-plane corners in X/Z, the centers of
 selected cells with walkability, and objects intersecting the selection.
 Projected bounds can include occluded objects. The character view supplies
 part IDs, source hash and pose metadata. The reply is advisory. It never
 applies edits to the project.
 
-Install the Codex CLI on PATH and sign in with `codex login` for this action.
-Requests use the signed-in account. The server runs an ephemeral read-only
-request in a temporary directory, with shell and web search disabled.
-The route is only available to same-origin loopback clients of the Studio
-Vite dev or preview server. Serving static files alone omits this route.
+Install the desired CLI on the Vite server's PATH, sign in and choose a model
+with image input. The selector defaults to Codex. The server accepts only
+`codex`, `opencode` or `omp`. Set the corresponding environment variable
+before starting Vite to override the CLI model.
+
+- `STUDIO_CODEX_MODEL` selects the Codex model. Use `codex login` to sign in.
+  The ephemeral read-only command ignores user config, disables shell and
+  multi-agent features, and sets `web_search="disabled"` via `-c`.
+- `STUDIO_OPENCODE_MODEL` takes a provider/model ID. OpenCode runs standalone
+  with a local deny-all permission policy and sharing disabled. Its archived
+  sessions may remain in the CLI's local storage.
+- `STUDIO_OMP_MODEL` selects the Oh My Pi model. The print command disables
+  tools, sessions, skills and project context.
+
+The local server creates a private temporary directory per request. Model
+providers can receive the crop, your text and structured scene data, and may
+bill the signed-in account. Esc cancels the local request. It cannot recall
+data already sent. The route accepts only same-origin loopback requests in
+Studio dev and preview. Static hosting omits the route. The server allows
+one request at a time and stops the CLI after 120 seconds. No credentials or
+command lines are supplied by the browser.
 
 Run `node scripts/smoke-studio-map.mjs` after building to exercise the browser
 and HTTP handler with a test response, without using a model account.
+On POSIX with all three CLIs on PATH, run `node scripts/smoke-studio-agents.mjs`
+afterwards. It runs the real adapters under temporary homes against a loopback
+model and checks the prompt, image, tool list and response. Pass a PNG crop and
+a context JSON file as two arguments to replay a PathOfBydlo selection.
+Tested with Codex 0.177.3, OpenCode 2.7.0 and Oh My Pi 19.9.1.
 
 ## E3-01: source transactions
 

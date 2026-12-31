@@ -50,3 +50,6 @@
 .region-bottom button:hover:not(:disabled) { background: var(--ink) }
 .region-bottom button span { margin-left: 6px; font-size: 16px }
 .region-reply:not(:empty) { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28dvh; overflow: auto }
+.region-bottom select { flex: 1; min-width: 0; width: auto; background: var(--surface); color:var(--ink); border:1px solid var(--brass); font:inherit; padding:5px; height:36px }
+.region-bottom button { padding:6px 9px; white-space:nowrap }
+@media(max-width:420px){.region-bottom img{width:36px;height:32px}.region-bottom button span{display:none}}

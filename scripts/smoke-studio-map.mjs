@@ -60,10 +60,12 @@ try {
   await page.getByText('Ответ <b>текстом</b>').waitFor();
   assert.equal(inputs.length,2);
   assert.deepEqual(inputs[0],inputs[1]);
+  assert.equal(inputs[0].provider,'codex');
   const {comment,context,crop} = inputs[0];
   assert.equal(comment,'Добавь света\nвокруг огня');
   assert.equal(crop.readUInt32BE(16),135);
   assert.equal(crop.readUInt32BE(20),143);
+  fs.writeFileSync(path.join(output,'crop.png'),crop);
   assert.deepEqual(context.objects.map(o => o.id),['barrier/-3']);
   assert.ok(context.cells.some(c => c.blocked && c.x === -3 && c.z === 0));
   assert.equal(context.footprintXZ.length,4);
@@ -74,9 +76,11 @@ try {
   await page.mouse.wheel(0,-120);
   await page.getByText('111%').waitFor();
   await drag(580,280,720,450);
+  await page.getByLabel('Агент').selectOption('opencode');
   await input.fill('Координаты');
   await page.keyboard.press('Enter');
   await page.getByText('Ответ <b>текстом</b>').waitFor();
+  assert.equal(inputs[2].provider,'opencode');
   assert.ok(inputs[2].context.objects.some(o => o.id === 'barrier/-3'));
   assert.notDeepEqual(inputs[2].context.camera, context.camera);
   await page.keyboard.press('Escape');
@@ -93,9 +97,11 @@ try {
   await page.waitForSelector('body[data-character-ready=warden]');
   const view = await page.locator('canvas').boundingBox();
   await drag(view.x+view.width*.35,view.y+view.height*.2,view.x+view.width*.65,view.y+view.height*.7);
+  await page.getByLabel('Агент').selectOption('omp');
   await input.fill('Детали');
   await page.keyboard.press('Enter');
   await page.getByText('Ответ <b>текстом</b>').waitFor();
+  assert.equal(inputs[3].provider,'omp');
   assert.equal(inputs[3].context.character,'warden');
   assert.ok(inputs[3].context.parts.includes('head'));
   const post = (originHeader) => fetch(origin + '/api/studio/review', {
@@ -103,6 +109,13 @@ try {
   });
   assert.equal((await post('https://example.com')).status,403);
   assert.equal((await post(origin)).status,400);
+  for (const provider of ['unknown','__proto__','constructor', ['codex']]) {
+    const response = await fetch(origin + '/api/studio/review', {
+      method:'POST', headers:{Origin:origin,'Content-Type':'application/json'},
+      body: JSON.stringify({provider, comment, context, image:'data:image/png;base64,'+crop.toString('base64')}),
+    });
+    assert.equal(response.status,400);
+  }
   assert.equal(inputs.length,4);
   assert.deepEqual(errors,[]);
   console.log('PASS Studio map, crop, world context, retry, pan, zoom, phone layout, character and origin guard');
