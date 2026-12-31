@@ -1,8 +1,6 @@
 import { GridNavigator } from '@voxkera/engine-terrain';
-export const grid = { cols: 19, rows: 15, cellSize: 1 };
-export const relay = { x: 0, z: -5 };
-export const cellLocations = [{ x: -6, z: 4 }, { x: 0, z: 5 }, { x: 6, z: 4 }];
-export const blocked = (col: number, row: number) => { const x = col - 9, z = row - 7; return Math.abs(z) <= 2 && (Math.abs(x - 3) <= 1 || Math.abs(x + 3) <= 1); };
+import { blocked, grid, relay, cellLocations } from './arena-layout.js';
+export { blocked, grid, relay, cellLocations };
 export function traversable(x: number, z: number) { return Number.isFinite(x) && Number.isFinite(z) && Math.abs(x) <= 8.8 && Math.abs(z) <= 6.8 && !blocked(Math.floor(x + 9.5), Math.floor(z + 7.5)); }
 export class RelayGame {
   position = { ...relay }; delivered = new Set<number>(); carrying: number | null = null;

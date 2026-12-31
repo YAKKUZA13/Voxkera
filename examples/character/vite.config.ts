@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { studioAI } from './studio-ai.mjs';
 
 const cwd = fileURLToPath(new URL('.', import.meta.url));
 function git(args: string[]) {
@@ -10,6 +11,10 @@ function git(args: string[]) {
 
 export default defineConfig({
   plugins: [{
+    name: 'voxkera-studio-ai',
+    configureServer(server) { server.middlewares.use('/api/studio/review', studioAI()); },
+    configurePreviewServer(server) { server.middlewares.use('/api/studio/review', studioAI()); },
+  }, {
     name: 'voxkera-model-diagnostics-revision',
     config() {
       // Vite has already removed its temporary bundled config at this point.

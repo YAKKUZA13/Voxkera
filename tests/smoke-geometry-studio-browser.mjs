@@ -16,6 +16,7 @@ const server = await preview({
 let browser, page;
 try {
   browser = await chromium.launch({
+    executablePath: process.env.TOWER_CHROME,
     args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
   });
   page = await browser.newPage({ viewport: { width: 1440, height: 960 } });

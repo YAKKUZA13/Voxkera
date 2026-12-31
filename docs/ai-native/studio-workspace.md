@@ -1,5 +1,9 @@
 # Studio workspace redesign — 2026-11-05
 
+This is the historical character-editor checkpoint. For the current landing
+page and selection controls, see [Map review](studio.md#map-review).
+The character editor is now at `/?workspace=character`.
+
 The user's review identified two product failures: finding tools required scrolling
 through unrelated forms, and a mechanical animation/socket test was presented as a
 finished model. This change reorganizes the existing source-backed editor and its

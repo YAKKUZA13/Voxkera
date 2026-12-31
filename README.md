@@ -77,7 +77,7 @@ Tower uses Voxkera for the voxel buildings and units in its browser RTS. This fr
 
 Voxkera renders the dungeon's voxel scenery and animated combatants. [Capture details and archive](docs/showcase.md).
 
-## Try the character editor
+## Try Voxkera Studio
 
 For repository development, use **Node.js 24+** and **npm 11.6.2**:
 
@@ -89,7 +89,9 @@ npm run build
 npm --workspace @voxkera/example-character run dev
 ```
 
-Open the local URL printed by Vite. Edit character recipes, inspect parts, change poses and attach equipment. The editor consumes the built public APIs; fixture JSON stays in the examples and tests. Color palettes and recipe material resolution are injected by applications.
+Open the local URL printed by Vite. Drag a rectangle on the Copper Relay map, type a comment and press Enter to [ask Codex about the selection](docs/ai-native/studio.md#map-review). This optional action requires a signed-in local Codex CLI.
+
+Choose **Персонажи** (`/?workspace=character`) to edit character recipes, inspect parts, change poses and attach equipment. The editor consumes built public APIs and keeps fixture JSON in the examples and tests.
 
 The **Create with a chat** workflow exports a self-contained prompt for an ordinary chat, imports its JSON response and sends validation errors or visual revision notes back as a file. See [chat authoring](docs/chat-authoring.md). No model API key or repository access is needed in the authoring chat.
 

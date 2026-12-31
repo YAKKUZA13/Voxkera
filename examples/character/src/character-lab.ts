@@ -4,7 +4,8 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js';
 import { MeshBuilder } from '@babylonjs/core/Meshes/meshBuilder.js';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js';
 import type { Scene } from '@babylonjs/core/scene.js';
-import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents.js';
+import { regionReview } from './region-review.js';
+import { intersects } from './screen-bounds.js';
 import '@babylonjs/core/Culling/ray.js';
 import { CHARACTER_LIMITS, createCharacterAuthoringPrompt, loadCharacterRecipe } from '@voxkera/engine-recipe';
 import {compileCharacterAsset} from '@voxkera/voxel-core';
@@ -256,6 +257,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
     } finally { preparedRig?.dispose(); }
   }
   function mountAsset(nextAsset: NonNullable<typeof asset>, preserve: boolean, selection?: SelectionRemap, preview?: CharacterInstance) {
+    selectionReview.reset();
     inspector.error('');
     equipmentRequest++; attachmentLoading = false;
     const selected = { part: partSelect.value, socket: socketSelect.value, clip: clips.value, elapsed: Number(time.value), equipped: equippedSocketId };
@@ -412,11 +414,24 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   partSelect.onchange = () => { inspect(); closeLibrary(); };
   socketSelect.onchange = () => { equipmentRequest++; attachmentLoading = false; document.querySelector<HTMLInputElement>('#attachment-test')!.checked = false; inspect(); };
   explode.oninput = () => { play.checked = false; };
-  const pointerObserver = scene.onPointerObservable.add(event => {
-    if (event.type !== PointerEventTypes.POINTERPICK) return;
-    const mesh = event.pickInfo?.pickedMesh;
-    const part = mesh?.parent?.name;
-    if (asset?.recipe.parts.some(candidate => candidate.id === part)) { partSelect.value = part!; inspect(); }
+  const selectionReview = regionReview(document.querySelector<HTMLCanvasElement>('#canvas')!, {
+    click(x, y) {
+      const part = scene.pick(x, y)?.pickedMesh?.parent?.name;
+      if (asset?.recipe.parts.some(candidate => candidate.id === part)) { partSelect.value = part!; inspect(); }
+    },
+    describe(rect) {
+      if (!asset || !rig) return;
+      play.checked = false;
+      const parts = new Set(collectRigMeshes(rig.root)
+        .filter(mesh => mesh.isVisible && mesh.isEnabled() && intersects(scene, rect, mesh.getBoundingInfo().boundingBox.vectorsWorld))
+        .map(mesh => mesh.parent?.name));
+      const ids = asset.recipe.parts.filter(part => parts.has(part.id)).map(part => part.id);
+      return {
+        label: [asset.recipe.id, ...ids].join(' · '),
+        context: { character: asset.recipe.id, sourceHash: store?.snapshot.hash, parts: ids, clip: clips.value,
+          time: Number(time.value), camera: camera.position.asArray() },
+      };
+    },
   });
   time.oninput = () => { play.checked = false; elapsed = Number(time.value); };
   const observer = scene.onBeforeRenderObservable.add(() => {
@@ -552,7 +567,7 @@ export function createCharacterLab(scene: Scene, camera: ArcRotateCamera,
   }, dispose() {
     if (disposed) return;
     disposed = true; abort.abort(); previewAbort?.abort(); runtime?.dispose();
-    scene.onBeforeRenderObservable.remove(observer); scene.onPointerObservable.remove(pointerObserver);
+    scene.onBeforeRenderObservable.remove(observer); selectionReview.dispose();
     importRenderObserver?.remove();
     scene.getEngine().onResizeObservable.remove(fitObserver);
     store?.cancelPending(); geometry.dispose(); comparison.dispose(); animation.dispose(); topology.dispose(); structure.dispose(); reference.dispose();projectPanel.dispose(); inspector.dispose(); workspace?.dispose(); window.removeEventListener('keydown', keyboard);

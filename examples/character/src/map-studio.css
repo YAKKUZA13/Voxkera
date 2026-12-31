@@ -1,0 +1,74 @@
+.map-surface {
+  height: 100dvh;
+  position: relative;
+  overflow: hidden;
+  --edge: clamp(14px, 2.25vw, 40px);
+}
+.map-surface canvas { cursor: crosshair }
+.map-brand, .map-title, .map-models, .map-hint, .map-zoom {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  user-select: none;
+}
+.map-brand, .map-title, .map-models { top: var(--edge); height: 44px }
+.map-brand {
+  left: var(--edge);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: .96;
+  letter-spacing: -.06em;
+  gap: 10px;
+  pointer-events: none;
+}
+.map-brand svg { height: 40px; color: var(--brass) }
+.map-brand span { display: block; font-size: 11px; letter-spacing: .38em; margin-top: 5px; color: var(--brass) }
+.map-title {
+  left: calc(var(--edge) + 188px);
+  gap: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 2px 3px var(--surface);
+}
+.map-title::before { content: ''; width: 1px; height: 30px; background: var(--line) }
+.map-models, .map-hint, .map-zoom {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  box-shadow: 4px 4px #070708;
+  min-height: 44px;
+}
+.map-models { right: var(--edge); color: var(--ink); text-decoration: none; font-weight: bold; padding: 0 16px; gap: 16px }
+.map-models span { font-size: 19px; color: var(--brass) }
+.map-hint, .map-zoom { bottom: var(--edge) }
+.map-hint {
+  left: var(--edge);
+  padding: 0 16px;
+  gap: 14px;
+  border-left: 4px solid var(--brass);
+  pointer-events: none;
+}
+.map-hint svg { width: 23px; color: var(--brass) }
+.map-hint strong { font-size: 14px }
+.map-hint span { color: var(--muted); border-left: 1px solid var(--line); padding-left: 14px }
+.map-zoom { right: var(--edge) }
+.map-zoom button { width: 44px; margin: 0; height: 42px; font-size: 22px; background: transparent; padding: 0; border: 0 }
+.map-zoom button:nth-child(2) { width: 60px; font-size: 13px; font-weight: 700; border-inline: 1px solid var(--line) }
+.map-zoom button:hover:not(:disabled), .map-models:hover { background: var(--accent) }
+.map-surface[data-selecting] :is(.map-hint,.map-zoom,.map-title) { display:none }
+@media (max-width: 760px) {
+  .map-hint span { display: none }
+  .map-brand { font-size: 19px }
+  .map-brand svg { height: 33px }
+  .map-brand span { font-size: 9px }
+  .map-models { gap: 8px; padding: 0 10px }
+  .map-title { top: calc(var(--edge) + 46px); left: var(--edge); font-size: 12px }
+  .map-title::before { display:none }
+}
+@media (max-width: 480px) {
+  .map-zoom { bottom: calc(var(--edge) + 60px) }
+  .map-hint { justify-content:center; right: var(--edge) }
+}

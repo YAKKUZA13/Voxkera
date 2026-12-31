@@ -13,6 +13,7 @@ import '@babylonjs/core/Culling/ray.js';
 import { createVoxelStage, collectRigMeshes, type CharacterTemplate } from '@voxkera/voxel-babylon';
 import { createAssetFamilies, MAX_ASSET_BYTES, type AssetLease } from './asset-family.js';
 import { RelayGame, cellLocations, relay } from './game-state.js';
+import { barriers, sentries } from './arena-layout.js';
 import { createReplayTrace } from './replay-trace.js';
 import { FixedMovementKeys, FixedRelayFrames, interpolateRelayPose, type RelayInteraction } from './fixed-timestep.js';
 import { createTimestepTrace } from './timestep-trace.js';
@@ -39,7 +40,7 @@ function box(name: string, x: number, y: number, z: number, width: number, heigh
 const floor = box('walkable-floor', 0, -.18, 0, 19, .35, 15, floorMat); floor.isPickable = true; floor.receiveShadows = true;
 for (let x = -9; x <= 9; x++) box('tile-x', x + .5, .002, 0, .012, .004, 15, lineMat);
 for (let z = -7; z <= 7; z++) box('tile-z', 0, .002, z + .5, 19, .004, .012, lineMat);
-for (const x of [-3, 3]) { const b = box('barrier', x, .65, 0, 2, 1.3, 3.4, stone); stage.addMesh(b); box('barrier-cap', x, 1.31, 0, 2.04, .08, 3.44, burgundy); }
+for (const x of barriers) { const b = box('barrier', x, .65, 0, 2, 1.3, 3.4, stone); stage.addMesh(b); box('barrier-cap', x, 1.31, 0, 2.04, .08, 3.44, burgundy); }
 for (const x of [-9.4,9.4]) box('edge',x,.12,0,.2,.24,15,dark);
 for (const z of [-7.4,7.4]) box('edge',0,.12,z,19,.24,.2,dark);
 const pad = MeshBuilder.CreateCylinder('relay-pad', { diameter: 2.5, height: .1, tessellation: 8 }, scene); pad.position.set(relay.x,.05,relay.z); pad.material = burgundy; pad.isPickable = false;
@@ -106,7 +107,8 @@ function round(next = family) {
       const actor = spawnActor(next.template);
       nextActors.push(actor);
       actor.root.scaling.setAll(1.8);
-      actor.root.position.set(i === 0 ? relay.x : i === 1 ? -7 : 7, .9, i === 0 ? relay.z : -3);
+      const spawn = i === 0 ? relay : sentries[i - 1]!;
+      actor.root.position.set(spawn.x, .9, spawn.z);
       actorMeshes(actor).forEach(m => { stage.addMesh(m); m.isPickable = false; });
     }
     nextActors[1]!.play('scan');

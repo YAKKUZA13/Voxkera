@@ -1,0 +1,52 @@
+.region-frame, .region-note {
+  position: absolute;
+  z-index: 4;
+  color: var(--ink);
+  font: 14px/1.35 Helvetica, "Helvetica Neue", Arial, sans-serif;
+}
+.region-frame {
+  pointer-events: none;
+  border: 1px solid var(--brass);
+  background: #debb7d17;
+  box-shadow: 0 0 0 1px #0f1010aa, 0 0 0 200vmax #07070850;
+}
+.region-frame i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: solid var(--ink);
+  border-width: 3px 0 0 3px;
+  top: -3px;
+  left: -3px;
+}
+.region-frame i:nth-child(even) { left: auto; right: -3px; transform: scaleX(-1) }
+.region-frame i:nth-child(n+3) { top: auto; bottom: -3px; scale: 1 -1 }
+.region-note {
+  width: min(348px, calc(100% - 20px));
+  max-height: calc(100% - 20px);
+  overflow: auto;
+  background: var(--panel);
+  border: 2px solid var(--brass);
+  padding: 0 12px 12px;
+  box-shadow: 6px 6px var(--surface);
+}
+.region-top, .region-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.region-top strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.region-note button { margin: 0; width: auto; border: 0; font-weight: bold }
+.region-top button { background: transparent; padding: 0; font-size: 22px; min-width: 30px }
+.region-note textarea {
+  font: inherit;
+  font-size: 16px;
+  background: var(--surface);
+  min-height: 70px;
+  padding: 10px;
+  resize: none;
+  outline-offset: -1px;
+}
+.region-note textarea::placeholder { color: var(--muted) }
+.region-bottom { margin-top: 12px; font-size: 12px; color: var(--muted) }
+.region-bottom img { width: 58px; height: 40px; object-fit: contain; background: var(--surface); border: 1px solid var(--line) }
+.region-bottom button { color: var(--surface); background: var(--brass); min-height: 36px }
+.region-bottom button:hover:not(:disabled) { background: var(--ink) }
+.region-bottom button span { margin-left: 6px; font-size: 16px }
+.region-reply:not(:empty) { margin-top: 12px; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 28dvh; overflow: auto }

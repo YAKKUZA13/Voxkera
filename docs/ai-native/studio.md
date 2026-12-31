@@ -1,5 +1,36 @@
 # Studio implementation: E3
 
+## Map review
+
+After `npm run build`, start `npm --workspace @voxkera/example-character run dev`.
+The root URL opens a 3D review of Copper Relay's starting layout. Studio shares
+the game's grid, blocked cells, spawn locations and shipped owl/cell assets.
+The citadel, lighting and camera are specific to Studio. The playable game
+remains in `examples/asset-game`.
+
+Drag with the left mouse button to frame a region. The comment field receives
+focus immediately. Enter sends, Shift+Enter adds a line and Esc dismisses
+the selection or cancels an outstanding request. Right drag pans, the wheel
+zooms at the cursor and F fits the map. **Персонажи** opens the character
+editor. In its viewport, click to pick a part, drag to comment or Alt-drag to orbit.
+
+Only submitting the comment sends a PNG crop (up to 720 px on its longest
+side), the text and scene context to Codex via the local Vite server.
+Map context includes the four ground-plane corners in X/Z, the centers of
+selected cells with walkability, and objects intersecting the selection.
+Projected bounds can include occluded objects. The character view supplies
+part IDs, source hash and pose metadata. The reply is advisory. It never
+applies edits to the project.
+
+Install the Codex CLI on PATH and sign in with `codex login` for this action.
+Requests use the signed-in account. The server runs an ephemeral read-only
+request in a temporary directory, with shell and web search disabled.
+The route is only available to same-origin loopback clients of the Studio
+Vite dev or preview server. Serving static files alone omits this route.
+
+Run `node scripts/smoke-studio-map.mjs` after building to exercise the browser
+and HTTP handler with a test response, without using a model account.
+
 ## E3-01: source transactions
 
 `examples/character/src/recipe-store.ts` owns immutable CharacterRecipeV1 source,
@@ -48,8 +79,8 @@ runtime export embeds controls. See the [worked examples and checks](geometry-ke
 
 ## E3-02 / WO-04: source inspector and round-trip
 
-Start `npm --workspace @voxkera/example-character run dev` and open the printed
-localhost URL. The [current workspace layout](studio-workspace.md) keeps import,
+Open `/?workspace=character` on the Studio server.
+The [character workspace layout](studio-workspace.md) keeps import,
 export and history in the header, parts in the left outline, camera/reset above
 the viewport and animation playback below it. The contextual right inspector
 edits parent links, absolute pivots, box bounds, ellipsoid centers/radii, shape
